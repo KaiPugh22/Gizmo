@@ -17,6 +17,7 @@ prompt for camera access the first time.
     python3 tools/blink_capture.py contact     # the meter alone, no recording
     python3 tools/blink_capture.py blocks [n]  # still/blink blocks, no camera
     python3 tools/blink_capture.py camcheck    # 3 s: can it find your face?
+    python3 tools/blink_capture.py shake [tag] # still vs moving, counts transients
     python3 tools/blink_capture.py gaze [n]    # left/right gaze on CH7
     python3 tools/blink_capture.py vgaze [n]   # up/down gaze on CH2
     python3 tools/blink_capture.py vpair [n]   # up/down, derived CH2-CH4
@@ -1182,12 +1183,156 @@ def analyse_derived(rows, meta, scale, plan, block_s, stamp, pos=2, neg=4, name=
     print(f"  plot: {png}")
 
 
+# ---------------------------------------------------------------- cable A/B
+#
+# Judges a wiring change on the thing that actually hurt: MOVEMENT TRANSIENTS. The
+# 2026-12-02 recordings carried deflections up to 12.9 mV at about 22/min while the subject
+# sat passively, and mains was only 11.6 % of the band - so resting noise is the wrong
+# score. This records a STILL period and a MOVING period and counts transients in each.
+#
+# The untwisted baseline to compare against, same electrodes, good contact, counted with
+# THIS counter (0.5-8 Hz, absolute 500 uV, 0.4 s refractory) on blink-20261202-150906:
+#
+#     73 transients in 120 s = 36.5 /min
+#
+# An earlier write-up quotes 22/min for the same file; that used a 4-sigma adaptive
+# threshold of 546 uV and is NOT comparable. Always re-count the baseline with whatever
+# counter you are about to judge the new run with.
+#
+# Transients are counted on an ABSOLUTE threshold, never a multiple of the recording's own
+# median - a relative threshold adapts onto whatever it is measuring and reports every
+# recording as equally clean.
+
+SHAKE_THRESH_UV = 500.0
+SHAKE_REFRACTORY_S = 0.4
+
+
+def run_shake(fd, still_s=60, move_s=60, ch=1):
+    cue_prepare(("sit still", "move your head and the wires"))
+    sense = (BIAS_MASK[0] & -BIAS_MASK[0]).bit_length()
+    if not wait_for_contact(fd, ch=sense):
+        sys.exit("  nothing recorded.")
+    total = still_s + move_s
+    print(f"\n  {still_s} s STILL, then {move_s} s MOVING. You will hear both cues.")
+    print("  STILL: sit as motionless as you can, blink normally, do not touch anything.")
+    print("  MOVING: turn your head side to side, nod, and let the leads swing. Do NOT")
+    print("  touch the electrodes - the point is cable movement, not contact disturbance.\n")
+
+    os.write(fd, f"raw {total} {ch}\n".encode())
+    rows, meta, buf, t0, fired = [], {}, b"", None, [False, False]
+    end = time.time() + total + 10
+    while time.time() < end:
+        if t0 is not None:
+            el = time.time() - t0
+            if not fired[0] and el >= -CUE_LEAD_S:
+                cue("sit still"); print("    0.0 s  ->  STILL"); fired[0] = True
+            if not fired[1] and el >= still_s - CUE_LEAD_S:
+                cue("move your head and the wires")
+                print(f"  {still_s:5.1f} s  ->  MOVING"); fired[1] = True
+        try:
+            chunk = os.read(fd, 8192)
+        except OSError:
+            chunk = b""
+        if not chunk:
+            time.sleep(0.002); continue
+        buf += chunk
+        while b"\n" in buf:
+            line, buf = buf.split(b"\n", 1)
+            text = line.decode("utf-8", "replace").strip()
+            if text.startswith(("raw begin", "raw end")):
+                if text.startswith("raw begin"):
+                    t0 = time.time()
+                for part in text.split()[2:]:
+                    if "=" in part:
+                        k, v = part.split("=", 1); meta[k] = float(v)
+                if text.startswith("raw end"): end = 0
+            elif "," in text:
+                a, _, b = text.partition(",")
+                try: rows.append((int(a), int(b)))
+                except ValueError: pass
+        if end == 0: break
+    cue("done")
+    return rows, meta, still_s, move_s
+
+
+def analyse_shake(rows, meta, still_s, move_s, stamp, label="run"):
+    uv = np.array([r[1] for r in rows], dtype=np.float64) * meta.get("uv_per_count", 0.134110)
+    fs = float(meta.get("rate", 250.0))
+    t = np.arange(uv.size) / fs
+    os.makedirs(OUT, exist_ok=True)
+    path = os.path.join(OUT, f"shake-{stamp}.csv")
+    with open(path, "w") as fh:
+        fh.write("t_us,raw,uv\n")
+        for (tu, rw), v in zip(rows, uv):
+            fh.write(f"{tu},{rw},{v:.3f}\n")
+    print(f"\n  {uv.size} samples -> {path}")
+
+    # Band-limit the way the earlier transient analysis did, so the counts are comparable.
+    f = np.fft.rfftfreq(uv.size, 1/fs); X = np.fft.rfft(uv - uv.mean())
+    X[(f < 0.5) | (f > 8.0)] = 0
+    b = np.fft.irfft(X, n=uv.size)
+
+    def count(mask):
+        seg, tt = b[mask], t[mask]
+        if seg.size < fs: return 0, 0.0, 0.0
+        refr = int(SHAKE_REFRACTORY_S * fs)
+        hits, i = 0, 0
+        while i < seg.size:
+            if abs(seg[i]) > SHAKE_THRESH_UV:
+                j = min(i + refr, seg.size); hits += 1; i = j
+            else: i += 1
+        dur = (tt[-1] - tt[0]) or 1.0
+        return hits, hits / dur * 60.0, float(np.median(np.abs(seg - np.median(seg))) * 1.4826)
+
+    still = (t >= 2.0) & (t < still_s)
+    move = (t >= still_s + 2.0) & (t < still_s + move_s)
+    print(f"\n  {'period':8} {'transients':>11} {'per min':>9} {'robust sd':>11}")
+    out = {}
+    for name, m in (("STILL", still), ("MOVING", move)):
+        n, rate, sd = count(m)
+        out[name] = rate
+        print(f"  {name:8} {n:11} {rate:9.1f} {sd:10.1f} uV")
+    base = 36.5   # see the comment on SHAKE_THRESH_UV: same file, same counter
+    print(f"\n  untwisted baseline, same counter, same electrodes: {base:.1f} /min")
+    v = out.get("STILL", 0)
+    verdict = ("BETTER" if v < base * 0.6 else
+               "no clear change" if v < base * 1.4 else "WORSE")
+    print(f"  this run, still: {v:.1f} /min  ->  {verdict}")
+    print(f"  movement cost: {out.get('MOVING',0) - v:+.1f} /min when the leads swing")
+
+    import matplotlib
+    matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(11, 4))
+    ax.plot(t, b, lw=0.4)
+    ax.axhline(SHAKE_THRESH_UV, color="r", ls="--", lw=0.7)
+    ax.axhline(-SHAKE_THRESH_UV, color="r", ls="--", lw=0.7)
+    ax.axvspan(still_s, still_s + move_s, color="orange", alpha=0.18)
+    ax.set_title(f"0.5-8 Hz, shaded = MOVING   still {out.get('STILL',0):.1f}/min, "
+                 f"moving {out.get('MOVING',0):.1f}/min  ({label})")
+    ax.set_xlabel("seconds"); ax.set_ylabel("uV"); ax.grid(alpha=0.3)
+    fig.tight_layout()
+    png = os.path.join(OUT, f"shake-{stamp}.png")
+    fig.savefig(png, dpi=110); plt.close(fig)
+    print(f"  plot: {png}")
+
+
 def main():
     # --bias 03 before the mode word, e.g. "blink_capture.py --bias 03 alpha"
     if len(sys.argv) > 2 and sys.argv[1] == "--bias":
         BIAS_MASK[0] = int(sys.argv[2], 16)
         del sys.argv[1:3]
 
+    if len(sys.argv) > 1 and sys.argv[1] == "shake":
+        lbl = sys.argv[2] if len(sys.argv) > 2 else "run"
+        fd, port = open_port()
+        print(f"  {port}")
+        print(send(fd, f"bias 0x{BIAS_MASK[0]:02X}").strip().splitlines()[-1])
+        rows, meta, ss, ms = run_shake(fd)
+        os.close(fd)
+        if not rows:
+            sys.exit("  no samples arrived")
+        analyse_shake(rows, meta, ss, ms, time.strftime("%Y%m%d-%H%M%S"), lbl)
+        return
     if len(sys.argv) > 1 and sys.argv[1] == "vpair":
         reps = int(sys.argv[2]) if len(sys.argv) > 2 else 10
         fd, port = open_port()
