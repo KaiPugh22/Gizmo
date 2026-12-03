@@ -1718,3 +1718,50 @@ Likely sources: `say` takes a few hundred ms to start speaking, the subject need
 time, and `t0` is taken when the host READS "raw begin" rather than when the board wrote it.
 Worth measuring and compensating - it costs real amplitude on every block measurement, and
 the effects have been large enough to survive it only by luck.
+
+## The cue lag, measured and corrected (2026-12-03)
+
+Every protocol file from 2026-12-02 carried a 1.58-1.88 s lag between the nominal block
+boundary and the subject's actual response, against a 0.8 s discard window - so each block
+was being measured partly in the PREVIOUS state.
+
+Measured on this machine where the delay comes from:
+
+| | wall time | spread | audio content |
+|---|---|---|---|
+| `say "blink"` | 1.278 s | 0.049 s | 0.404 s |
+| `afplay blink.aiff` | 1.093 s | 0.012 s | 0.404 s |
+
+Fixed overhead is about **0.6 s**, constant across clip length and unchanged by playing
+something first, so it is per-process audio-device setup rather than a cold cache. `say`
+adds 0.185 s of synthesis on top, with four times the jitter.
+
+Three changes:
+
+* **Cues are pre-rendered once** at the start of a run (`cue_prepare`) and played with
+  `afplay`. Removes the synthesis cost and cuts dispatch jitter from 49 ms to 12 ms.
+* **Cues fire `CUE_LEAD_S` = 0.5 s early**, so the SOUND lands on the block boundary rather
+  than the function call.
+* **`CUE_REACTION_S` = 1.4 s is discarded** at the start of each block. What remains after
+  the dispatch fix is the subject hearing the word, disengaging the current fixation and
+  moving - physiology, which is excluded rather than scheduled away.
+
+Gaze blocks go from 3 s to 4 s, because a 1.4 s discard leaves too little of a 3 s block.
+
+### What it was costing
+
+Re-analysing 2026-12-02 with the wider window, same data, same test:
+
+| | 0.8 s discard | 1.4 s discard | gain |
+|---|---|---|---|
+| horizontal CH7 | 1047 uV | **1440 uV** | 1.38x |
+| vertical CH1 | 239 uV | **427 uV** | 1.79x |
+| vertical CH2 | 236 uV | 416 uV | 1.77x |
+
+A third to nearly half of every step was being averaged away. All three stay at P = 1.000
+(CH2 0.990, having only 1.6 s of block left) - the effects were large enough to survive the
+error, which is luck rather than design.
+
+**Do not fit the shift to the data.** Choosing the offset that maximises an effect is how
+you manufacture one. The discard is set from an independent latency measurement and the
+known direction of reaction time, and is a fixed constant.

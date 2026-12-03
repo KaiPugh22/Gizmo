@@ -518,12 +518,51 @@ def rank_sum_p(a, b, iters=20000):
     return (hits + 1) / (iters + 1)
 
 
+# Cue timing. Measured on this machine 2026-12-03:
+#   say "blink"        1.278 s wall, 0.049 s spread, 0.404 s of actual audio
+#   afplay blink.aiff  1.093 s wall, 0.012 s spread
+#   fixed overhead     ~0.6 s, constant across clip length, unaffected by pre-warming
+# So about half a second passes between the call and any sound, and `say` adds 0.185 s of
+# synthesis on top with four times the jitter. Pre-rendering removes the synthesis; firing
+# CUE_LEAD_S early removes the dispatch delay, so the SOUND lands on the block boundary.
+#
+# What is left is the subject: hearing the word, disengaging the current fixation and
+# moving. That is physiology and cannot be scheduled away - it is excluded instead, by
+# discarding CUE_REACTION_S at the start of every block. The analysis of 2026-12-02 found
+# a total lag of 1.58-1.88 s against a 0.8 s discard, which is why every block measurement
+# was reading part of the PREVIOUS state. See README, "A systematic cue-to-sample
+# misalignment".
+CUE_LEAD_S = 0.5
+CUE_REACTION_S = 1.4
+
+_CUE_FILES = {}
+
+
+def cue_prepare(words):
+    """Render each cue word once, up front. Returns silently if `say` is unavailable."""
+    import tempfile
+    d = tempfile.mkdtemp(prefix="bc-eye-cues-")
+    for w in set(words) | {"done"}:
+        f = os.path.join(d, w.replace(" ", "_") + ".aiff")
+        try:
+            subprocess.run(["say", "-r", "220", "-o", f, w], check=True,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            _CUE_FILES[w] = f
+        except Exception:
+            pass
+
+
 def cue(word):
-    subprocess.Popen(["say", "-r", "220", word],
-                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    f = _CUE_FILES.get(word)
+    if f:
+        subprocess.Popen(["afplay", f], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    else:  # not pre-rendered - fall back, accepting the extra 0.185 s and the jitter
+        subprocess.Popen(["say", "-r", "220", word],
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def run_blocks(fd, reps=REPS, block_s=BLOCK_S):
+    cue_prepare(("blink",))
     total = reps * 2 * block_s
     if not wait_for_contact(fd):
         sys.exit("  nothing recorded.")
@@ -545,7 +584,7 @@ def run_blocks(fd, reps=REPS, block_s=BLOCK_S):
     rows, meta, buf, t0, nxt = [], {}, b"", None, 0
     end = time.time() + total + 10
     while time.time() < end:
-        if t0 is not None and nxt < len(plan) and (time.time() - t0) >= plan[nxt][1]:
+        if t0 is not None and nxt < len(plan) and (time.time() - t0) >= plan[nxt][1] - CUE_LEAD_S:
             label = plan[nxt][0]
             if label == "blink":
                 cue("blink")          # the only sound; silence marks the rest period
@@ -674,12 +713,13 @@ def analyse_blocks(rows, meta, plan, block_s, stamp):
 # CH7 while the gaze is held - not band power. Drift is the enemy, not amplitude, so the
 # cues alternate every few seconds, far faster than a half-cell wanders.
 
-GAZE_BLOCK_S = 3
+GAZE_BLOCK_S = 4   # 3 s left too little after the reaction discard
 GAZE_REPS = 10
 
 
 def run_gaze(fd, reps=GAZE_REPS, block_s=GAZE_BLOCK_S, ch=7,
              a='left', b='right'):
+    cue_prepare((a, b))
     total = reps * 2 * block_s
     print(f"\n  Checking CH{ch} as well as CH1...")
     for _ in range(3):
@@ -708,7 +748,7 @@ def run_gaze(fd, reps=GAZE_REPS, block_s=GAZE_BLOCK_S, ch=7,
     rows, meta, buf, t0, nxt = [], {}, b"", None, 0
     end = time.time() + total + 10
     while time.time() < end:
-        if t0 is not None and nxt < len(plan) and (time.time() - t0) >= plan[nxt][1]:
+        if t0 is not None and nxt < len(plan) and (time.time() - t0) >= plan[nxt][1] - CUE_LEAD_S:
             cue(plan[nxt][0])
             print(f"  {time.time()-t0:5.1f} s  ->  {plan[nxt][0].upper()}")
             nxt += 1
@@ -771,7 +811,7 @@ def analyse_gaze(rows, meta, plan, block_s, stamp, ch=7, a='left', b='right'):
     groups = {a: [], b: []}
     for label, start in plan:
         # 0.8 s for the saccade and the cue's own duration.
-        sel = (t >= start + 0.8) & (t < start + block_s)
+        sel = (t >= start + CUE_REACTION_S) & (t < start + block_s)
         groups[label].append(d[sel])
     left = np.concatenate(groups[a])
     right = np.concatenate(groups[b])
@@ -828,6 +868,7 @@ ALPHA_REPS = 4
 
 
 def run_alpha(fd, reps=ALPHA_REPS, block_s=ALPHA_BLOCK_S, ch=1):
+    cue_prepare(("open", "close your eyes"))
     total = reps * 2 * block_s
     if not wait_for_contact(fd):
         sys.exit("  nothing recorded.")
@@ -845,7 +886,7 @@ def run_alpha(fd, reps=ALPHA_REPS, block_s=ALPHA_BLOCK_S, ch=1):
     rows, meta, buf, t0, nxt = [], {}, b"", None, 0
     end = time.time() + total + 10
     while time.time() < end:
-        if t0 is not None and nxt < len(plan) and (time.time() - t0) >= plan[nxt][1]:
+        if t0 is not None and nxt < len(plan) and (time.time() - t0) >= plan[nxt][1] - CUE_LEAD_S:
             lab = plan[nxt][0]
             cue("close your eyes" if lab == "closed" else "open")
             print(f"  {time.time()-t0:5.1f} s  ->  {lab.upper()}")
@@ -965,6 +1006,7 @@ def run_multi(fd, plan_labels, reps, block_s, cue_both=True, check=()):
     """Alternating cued blocks, recording every channel."""
     total = reps * 2 * block_s
     a, b = plan_labels
+    cue_prepare((a, b))
     sense = (BIAS_MASK[0] & -BIAS_MASK[0]).bit_length()   # lowest tapped channel
     if not wait_for_contact(fd, ch=sense):
         sys.exit("  nothing recorded.")
@@ -1006,7 +1048,7 @@ def run_multi(fd, plan_labels, reps, block_s, cue_both=True, check=()):
     rows, meta, scale, buf, t0, nxt = [], {}, None, b"", None, 0
     end = time.time() + total + 12
     while time.time() < end:
-        if t0 is not None and nxt < len(plan) and (time.time() - t0) >= plan[nxt][1]:
+        if t0 is not None and nxt < len(plan) and (time.time() - t0) >= plan[nxt][1] - CUE_LEAD_S:
             cue(plan[nxt][0])
             print(f"  {time.time()-t0:5.1f} s  ->  {plan[nxt][0].upper()}")
             nxt += 1
@@ -1101,7 +1143,7 @@ def analyse_derived(rows, meta, scale, plan, block_s, stamp, pos=2, neg=4, name=
                           ("blink samples excised", ~grow, np.mean)):
         g = {a: [], b: []}
         for lab, st in plan:
-            sel = (tt >= st + 0.8) & (tt < st + block_s)
+            sel = (tt >= st + CUE_REACTION_S) & (tt < st + block_s)
             if mask is not None:
                 sel = sel & mask
             if sel.sum() > fs * 0.4:
