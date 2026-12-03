@@ -108,7 +108,17 @@ cards:
   wands:
     movement_gain: 8.0        # dB-equivalent per g of movement
     hr_gain: 0.15             # dB-equivalent per bpm above baseline
-  softmax_temperature: 0.8    # 0 = always the strongest suit; higher = more chance
+  # 0 = always the strongest suit; higher = more chance. Lowered from 0.8 on 2026-12-03:
+  # the card should reflect what was measured, not be overridden by the draw. On the
+  # 2026-12-03 reading (alpha +1.64, theta +0.89, beta -1.6, movement ~0) the measured
+  # suit's chance of winning is 65% at 0.8, 79% at 0.5, 92% at 0.3 and 100% at 0.
+  # 0.3 keeps a little variation so one state does not always give the identical card.
+  #
+  # This does NOT make the reading more accurate - it makes the card track the measurement
+  # more tightly, and the measurement is a 1-2 dB change on a single frontal electrode.
+  # The `why` line still reports the margin and the draw chance, so an unconvincing
+  # reading still says so.
+  softmax_temperature: 0.3
   min_effect_db: 0.5          # below this the winning suit is not a measured state...
   min_margin_db: 0.5          # ...nor is a win by less than this over the runner-up
   stability_scale_db: 3.0     # spread (dB) that maps to a stability of ~1/e

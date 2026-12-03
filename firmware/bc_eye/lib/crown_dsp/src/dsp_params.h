@@ -7,7 +7,7 @@
 
 #include <stdint.h>
 
-#define DSP_PARAMS_CONFIG_SHA256 "e854f74f984db9775c92270f8dbd6de5dc846b69d1103df9792998b1e1b5f10d"
+#define DSP_PARAMS_CONFIG_SHA256 "9f418de655ca08a83a89a2e307719559c3159976f1d6c1b424992f393dffd2d1"
 #define DSP_PARAMS_BLINKS_SHA256 "df7e9a32885c24386dc1b9dfa5496faf0ef3fe19fc10be93c953d5893080778d"
 
 // -- processing ------------------------------------------------------------------
@@ -78,7 +78,7 @@ extern const char *const DSP_CLENCH_CHANNELS[DSP_CLENCH_CHANNEL_COUNT];
 #define DSP_SUIT_WEIGHT_WANDS 1.0f
 #define DSP_WANDS_MOVEMENT_GAIN 8.0f
 #define DSP_WANDS_HR_GAIN 0.15f
-#define DSP_SOFTMAX_TEMPERATURE 0.8f
+#define DSP_SOFTMAX_TEMPERATURE 0.3f
 #define DSP_MIN_EFFECT_DB 0.5f
 #define DSP_MIN_MARGIN_DB 0.5f
 #define DSP_STABILITY_SCALE_DB 3.0f

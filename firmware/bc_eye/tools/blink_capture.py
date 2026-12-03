@@ -1361,7 +1361,12 @@ def run_reading(fd, limit=240):
     print("  Put the crown on, sit comfortably, and follow the voice.\n")
     os.write(fd, b"read\n")
 
+    # The board prints "sealed by ..." and "card: ..." in the same instant, so without a
+    # gap the voice says "open your eyes" and the card name on top of each other. The
+    # wearer has just opened their eyes and needs a beat before being told anything.
+    OPEN_TO_CARD_S = 4.0
     buf, said, card, why = b"", set(), None, None
+    opened_at = None
     end = time.time() + limit
     while time.time() < end:
         try:
@@ -1385,12 +1390,20 @@ def run_reading(fd, limit=240):
                 if marker in text and marker not in said:
                     said.add(marker)
                     cue(words)
+                    if marker == "sealed by":
+                        opened_at = time.time()
             if "card:" in text:
                 card = text.split("card:", 1)[1].strip()
-                cue("your card is")
-                time.sleep(1.2)
+                # Let "open your eyes" finish and land before announcing anything.
+                if opened_at is not None:
+                    wait = OPEN_TO_CARD_S - (time.time() - opened_at)
+                    if wait > 0:
+                        time.sleep(wait)
                 cue_prepare([card])
+                cue("your card is")
+                time.sleep(1.6)
                 cue(card)
+                time.sleep(2.0)
             if "why:" in text:
                 why = text.split("why:", 1)[1].strip()
             if "reading: done" in text or "failed" in text:
