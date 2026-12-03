@@ -110,8 +110,22 @@ constexpr uint32_t EPD_MAX_FULL_MS = 45000;  // the driver gives up on BUSY afte
 // by. CH5 to CH7 are deliberately absent: the orbital-rim pair and the bipolar gaze
 // channel see eye movement, not cortex, and a band power taken from them would move with
 // the eyes rather than with the state being measured.
-constexpr uint8_t EEG_MONTAGE_ROWS[4] = {0, 1, 2, 3};
-constexpr const char *const EEG_MONTAGE_NAMES[4] = {"AF7", "AF8", "TP9", "TP10"};
+//
+// EEG_MONTAGE_N is how many of these are ACTUALLY FITTED with an electrode. It is not
+// cosmetic: dsp::Window::overall_quality() averages the quality score across every channel
+// in the montage, so a listed channel with nothing on it scores zero and drags the whole
+// session below config.yaml's min_accepted_share. With four listed and one fitted the
+// reading never starts, however good that one channel is.
+//
+// The full designed montage is the four below. Set N to match what is on the head, and
+// trim the two arrays to the same length.
+constexpr uint8_t EEG_MONTAGE_N = 1;
+constexpr uint8_t EEG_MONTAGE_ROWS[EEG_MONTAGE_N] = {0};
+constexpr const char *const EEG_MONTAGE_NAMES[EEG_MONTAGE_N] = {"AF7"};
+// Full montage, restore when all four are fitted:
+//   constexpr uint8_t EEG_MONTAGE_N = 4;
+//   constexpr uint8_t EEG_MONTAGE_ROWS[EEG_MONTAGE_N] = {0, 1, 2, 3};
+//   constexpr const char *const EEG_MONTAGE_NAMES[EEG_MONTAGE_N] = {"AF7","AF8","TP9","TP10"};
 
 // The ADS1299's own rail, where config.yaml carries the Muse's 1000 uV. Full scale is
 // +/- 4.5 V / gain, so about +/- 1.125 V at gain 4 - a thousand times further out, which

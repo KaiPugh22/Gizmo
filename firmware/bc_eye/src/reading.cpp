@@ -428,11 +428,19 @@ void pump() {
   AdsFrame frame;
   float sample[dsp::MAX_CHANNELS];
   while (ads_read_frame(&frame)) {
+    // EEG_MONTAGE_N, not MAX_CHANNELS: the two were equal only by coincidence, and
+    // reading past the montage array would be an out-of-bounds read the moment they
+    // differ. Unused slots are zeroed so nothing stale reaches the pipeline.
     for (uint8_t i = 0; i < dsp::MAX_CHANNELS; i++) {
-      sample[i] = ads_to_microvolts(frame.ch[EEG_MONTAGE_ROWS[i]], EEG_MONTAGE_ROWS[i]);
+      sample[i] = (i < EEG_MONTAGE_N)
+                      ? ads_to_microvolts(frame.ch[EEG_MONTAGE_ROWS[i]], EEG_MONTAGE_ROWS[i])
+                      : 0.0f;
     }
     g_pipeline.push(sample);
-    if (g_blinks_ready) {
+    // The double-blink seal works from the DIFFERENCES between the four montage
+    // channels, so it needs all four fitted. On a reduced montage it is simply off and
+    // the reading seals on config.yaml's seal_timeout_s instead.
+    if (g_blinks_ready && EEG_MONTAGE_N == 4) {
       // AF7, AF8, TP9, TP10 - EEG_MONTAGE_NAMES is in that order, which is the order the
       // detector takes them in.
       g_blinks.push(sample[0], sample[1], sample[2], sample[3]);
@@ -499,7 +507,10 @@ bool reading_begin() {
     LOG("reading: no detection-band coefficients for %lu Hz - the seal gesture is off",
         (unsigned long)ADS_SAMPLE_RATE_HZ);
   }
-  g_ready = g_pipeline.begin(EEG_MONTAGE_NAMES, 4, (float)ADS_SAMPLE_RATE_HZ, ADS_SATURATION_UV);
+  static_assert(EEG_MONTAGE_N >= 1 && EEG_MONTAGE_N <= dsp::MAX_CHANNELS,
+                "EEG_MONTAGE_N must fit the pipeline's channel limit");
+  g_ready = g_pipeline.begin(EEG_MONTAGE_NAMES, EEG_MONTAGE_N,
+                             (float)ADS_SAMPLE_RATE_HZ, ADS_SATURATION_UV);
   if (!g_ready) {
     LOG("reading: no pipeline - no filter coefficients for %lu Hz, or the window does not "
         "fit (see tools/gen_dsp.py)", (unsigned long)ADS_SAMPLE_RATE_HZ);
