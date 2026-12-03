@@ -1,0 +1,50 @@
+{
+ "record_start_wallclock": 1792777542.973517,
+ "rounds": [
+  {
+   "cue": 1792777553.308297,
+   "kind": "practice",
+   "practice": true
+  },
+  {
+   "cue": 1792777559.3073049,
+   "kind": "practice",
+   "practice": true
+  },
+  {
+   "cue": 1792777567.249215,
+   "kind": "scored",
+   "practice": false
+  },
+  {
+   "cue": 1792777573.248969,
+   "kind": "scored",
+   "practice": false
+  },
+  {
+   "cue": 1792777579.249075,
+   "kind": "scored",
+   "practice": false
+  },
+  {
+   "cue": 1792777585.251392,
+   "kind": "scored",
+   "practice": false
+  },
+  {
+   "cue": 1792777591.250918,
+   "kind": "scored",
+   "practice": false
+  },
+  {
+   "cue": 1792777603.44946,
+   "kind": "control",
+   "practice": false
+  },
+  {
+   "cue": 1792777609.447258,
+   "kind": "control",
+   "practice": false
+  }
+ ]
+}

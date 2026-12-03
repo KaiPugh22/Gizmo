@@ -1,0 +1,8 @@
+{
+  "name": "crown_log",
+  "version": "1.0.0",
+  "description": "Build-time logging for the crown boards. LOG() goes to USB CDC when BRINGUP_CONSOLE=1 and compiles away to nothing otherwise, which is what anything worn is built with. SEGGER RTT over SWD is the long-term backend and this macro is the seam it lands behind.",
+  "keywords": "logging",
+  "frameworks": "arduino",
+  "platforms": "*"
+}

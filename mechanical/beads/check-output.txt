@@ -1,0 +1,12 @@
+test pair: moon_quarter_right + facet_6, cutter 1.0 mm
+  overlap mated at nominal: 0.000000 mm^3  (OK)
+  overlap as cut:           0.000000 mm^3
+  moon_quarter_right: overall 14.50 mm, mated pitch 13.00 mm, volume 406.0 mm^3, thinnest wall 1.25 mm at x=4.92
+  facet_6: overall 10.50 mm, mated pitch 9.00 mm, volume 313.4 mm^3, thinnest wall 1.25 mm at x=1.50
+  mated pair length: 23.50 mm
+  tube used by the pair, three kerfs included: 26.50 mm; with 15 mm chuck grip and 10 mm at the tailstock: 51.50 mm
+  rotational play by cutter (seated = kerf closed, tab tip meets the root fillet;
+  wall = beads lifted apart by the cutter radius, tab sides meet):
+    0.8 mm: seated +7.16 / -7.16 deg, wall +14.14 / -14.14 deg; mated overlap 0.000000 mm^3; pair tube 25.90 mm
+    1.0 mm: seated +8.95 / -8.95 deg, wall +17.70 / -17.70 deg; mated overlap 0.000000 mm^3; pair tube 26.50 mm
+    2.0 mm: seated +18.06 / -18.06 deg, wall +35.84 / -35.84 deg; mated overlap 0.000000 mm^3; pair tube 29.50 mm

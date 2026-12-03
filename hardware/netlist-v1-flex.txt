@@ -1,0 +1,553 @@
+TAROT CROWN - ELECTRONICS NETLIST (plain text)
+===============================================
+Matches reference designators in tarot_crown_electronics_BOM.xlsx.
+
+Conventions
+  NET_NAME
+    Ref.PinName          (pin NAMES, not numbers - valid across packages)
+  (DNP)   = footprint only, not fitted at first
+  [verify] = confirm pin name/value against datasheet before layout
+  Decoupling caps sit between the listed rail and the local ground.
+
+Domains
+  EEG  = clean battery domain (ADS1299, nRF52840, e-ink, flash, sensors)
+  MAIN = noisy battery domain (LEDs, audio amp, haptics)
+  GND_EEG and GND_MAIN meet ONLY at net tie NT1.
+
+
+-------------------------------------------------
+1. CHARGE INPUT (no USB connector - pogo contacts on the dock side)
+-------------------------------------------------
+The crown has NO USB socket. 5 V arrives on two pogo pads, so "worn" and
+"charging" are physically exclusive - this is what closes review finding A1
+(a mains-derived ground could otherwise reach the wearer's earlobes).
+
+VBUS_RAW
+  J19.1                  (charge pad, +5 V from the dock)
+  F1.1
+
+VBUS
+  F1.2
+  U3.VDD                 (EEG charger input)
+  U8.IN                  (main charger input)
+  C2.1
+
+GND_MAIN (charge side)
+  J19.2                  (charge pad, 0 V)
+
+Removed with USB: J1 (USB-C), U1 (USB ESD array), R1/R2 (CC pulldowns),
+USB_DP/USB_DN, and the module's two USB data pads. PGOOD still detects input
+present, so the firmware interlock is unaffected.
+
+-------------------------------------------------
+2. POWER - EEG DOMAIN
+-------------------------------------------------
+VBAT_EEG_RAW             (cell +, charger output)
+  J2.+
+  U3.VBAT
+  R3.1                   (100 R to DW01A VCC)
+  C3.1
+  SW1.A_COM
+
+DW01A_VCC_EEG
+  R3.2
+  U2.VCC
+  C1.1
+
+CELL_EEG_NEG             (cell -)
+  J2.-
+  U2.GND
+  C1.2
+  Q1.S1
+
+Q1_GATE_OD_EEG
+  U2.OD
+  Q1.G1
+
+Q1_GATE_OC_EEG
+  U2.OC
+  Q1.G2
+
+Q1_DRAIN_EEG             (common drain, internal to FS8205A)
+  Q1.D
+
+GND_EEG (pack -)
+  Q1.S2
+  R4.1                   (2k to DW01A CS)
+  -> see GND_EEG below
+
+DW01A_CS_EEG
+  R4.2
+  U2.CS
+
+CHG_PROG_EEG
+  U3.PROG
+  R5.1                   (R5.2 -> GND_EEG)
+
+CHG_STAT_EEG
+  U3.STAT
+  R6.1                   (R6.2 -> D1 anode, D1 cathode -> GND_EEG)
+  U11.<GPIO CHG_EEG>     (also read by MCU; STAT is tri-state/open drain)
+
+VBAT_EEG                 (switched)
+  SW1.A_ON
+  U4.IN, U4.EN
+  U5.IN, U5.EN
+  U6.VIN, U6.EN [verify]
+  R7.1
+  C4.1
+
+VBAT_EEG_SENSE
+  R7.2
+  R8.1                   (R8.2 -> GND_EEG)
+  C10.1                  (C10.2 -> GND_EEG)
+  U11.<AIN VBAT_EEG_SENSE>
+
+3V3_MCU
+  U4.OUT
+  C5.1
+  U11.VDD
+  C50.1, C51.1
+  U12.VCC, U12./WP(IO2) & /HOLD(IO3) via QSPI (see bus)
+  C52.1
+  J5.VCI (e-ink logic supply) [verify pin name]
+  U16.VDD, U16.VDD_IO, U16.CS   (CS high = I2C mode)
+  C87.1, C88.1
+  R37.1, R38.1           (I2C pull-ups)
+  SW2 pull-up is internal - SW2.2 -> GND_EEG
+  J18.VCC (Tag-Connect VTref)
+
+DVDD_ADS
+  U5.OUT
+  C6.1
+  U10.DVDD (all)
+  U10.CLKSEL             (high = internal 2.048 MHz oscillator)
+  R27.1                  (RESET pull-up)
+  R28.1                  (PWDN pull-up)
+
+AVDD_P2V5
+  U6.VOUT+ [verify]
+  C7.1
+  U10.AVDD (all), U10.AVDD1
+  C22-C33 (AVDD group)
+  U19-U25.V+             (DNP buffers)
+  C43-C49.1              (DNP)
+
+AVSS_N2V5
+  U6.VOUT- [verify]
+  C8.1
+  U10.AVSS (all), U10.AVSS1
+  U10.VREFN
+  C16.2                  (VCAP1 returns to AVSS)
+  C17.2, C18.2, C19.2    [verify VCAP returns per datasheet]
+  U19-U25.V-             (DNP buffers)
+
+U6 internal nets         (flying caps, feedback) - copy from LM27762 datasheet [verify]
+  U6.C1+ / U6.C1-   -> C9
+  U6.FB+ / U6.FB-   -> feedback resistors per datasheet
+
+
+-------------------------------------------------
+3. POWER - MAIN DOMAIN
+-------------------------------------------------
+VBAT_MAIN_RAW            (cell +)
+  J3.+
+  U8.BAT
+  R9.1                   (100 R to DW01A VCC)
+  U9.CELL
+  C14.1
+
+DW01A_VCC_MAIN
+  R9.2
+  U7.VCC
+  C11.1
+
+CELL_MAIN_NEG
+  J3.-
+  U7.GND
+  C11.2
+  Q2.S1
+
+Q2_GATE_OD_MAIN
+  U7.OD
+  Q2.G1
+
+Q2_GATE_OC_MAIN
+  U7.OC
+  Q2.G2
+
+GND_MAIN (pack -)
+  Q2.S2
+  R10.1                  (R10.2 -> U7.CS)
+
+U8 programming
+  U8.ISET  -> R11 -> GND_MAIN
+  U8.ILIM  -> R12 -> GND_MAIN
+  U8.TMR   -> R13 -> GND_MAIN   (BOM row lists "ITERM" - should read TMR)
+  U8.TS    -> R14 (10k NTC or fixed 10k) -> GND_MAIN [verify]
+  U8.EN1, U8.EN2 -> set for 500 mA/ILIM mode per datasheet [verify]
+  U8.CE    -> GND_MAIN (charge enabled)
+  U8.SYSOFF -> GND_MAIN
+
+CHG_STAT_MAIN
+  U8.CHG                 (open drain, low = charging)
+  D2.cathode             (D2.anode -> R15 -> 3V3_MCU, so the GPIO never sees > 3.3 V)
+  U11.<GPIO CHG_MAIN>
+  Note: D2 only lights when SW1 is on. For a charge light with the crown
+  switched off, power D2/R15 from VSYS_MAIN_PRE and read CHG through a
+  level-safe buffer instead.
+
+PGOOD_MAIN
+  U8.PGOOD               (open drain, low = USB present)
+  U11.<GPIO PGOOD>       (internal pull-up to 3V3; used to block readings while plugged in)
+
+VSYS_MAIN_PRE
+  U8.OUT
+  C12.1, C13.1
+  SW1.B_COM
+
+VSYS_MAIN                (switched, noisy rail)
+  SW1.B_ON
+  U9.VDD
+  U13.VCC
+  D14-D17.VDD
+  C63-C66.1
+  C79.1
+  U14.VDD
+  C80.1, C81.1, C82.1
+  U15.VDD
+  C85.1, C86.1
+  U17.VLED (DNP) [verify]
+
+FG_ALRT
+  U9.ALRT
+  U11.<GPIO FG_ALRT>
+
+U9 misc
+  U9.QSTRT -> GND_MAIN
+  U9.CTG   -> GND_MAIN
+
+
+-------------------------------------------------
+4. GROUNDS
+-------------------------------------------------
+GND_EEG                  (clean ground - bottom-layer plane of flex)
+  Q1.S2 (pack -)
+  U3.VSS, U4.GND, U5.GND, U6.GND/PGND [verify]
+  U10.DGND (joined to AVSS side per datasheet - bipolar mode: DGND is 0 V)
+  U11.GND
+  U12.GND, U16.GND, U17.GND (DNP), U18.GND (DNP)
+  J5.GND, J18.GND, J16.2 & J17.2 (ear clip guards)
+  All EEG-domain decoupling returns
+  NT1.1
+
+GND_MAIN
+  Q2.S2 (pack -)
+  U8.VSS, U9.GND, U13.GND
+  D14-D17.GND
+  U14.GND, U15.GND
+  All MAIN-domain decoupling returns
+  NT1.2
+
+NOTE: Nothing else connects GND_EEG to GND_MAIN. Signals that cross
+domains (I2S, LED_DATA, I2C to U9/U15) reference their ground through NT1.
+
+
+-------------------------------------------------
+5. ADS1299 (U10)
+-------------------------------------------------
+VREFP
+  U10.VREFP
+  C20.1, C21.1           (C20.2, C21.2 -> VREFN / AVSS_N2V5)
+
+VCAP1..VCAP4
+  U10.VCAP1 -> C16 (100 uF)
+  U10.VCAP2 -> C17 (1 uF)
+  U10.VCAP3 -> C18 (1 uF)
+  U10.VCAP4 -> C19 (1 uF)
+  [verify each return rail per datasheet]
+
+BIAS_OUT
+  U10.BIASOUT
+  R25.1, C42.1           (feedback RC)
+  R26.1                  (>=270k current limit)
+
+BIAS_INV
+  U10.BIASINV
+  R25.2, C42.2
+
+BIAS_ELECTRODE
+  R26.2
+  J17.1                  (right earlobe clip)
+
+BIASREF / BIASIN         internal config per datasheet (BIASREF_INT); BIASIN unconnected [verify]
+
+REF_ELECTRODE
+  J16.1                  (left earlobe clip)
+  R24.1
+
+SRB1
+  R24.2
+  U10.SRB1
+
+SRB2                     unconnected (or test pad)
+
+Channel inputs (reference = SRB1; INxN unused unless noted)
+  E_CH1_IN  R16.2 -> U10.IN1P
+  E_CH2_IN  R17.2 -> U10.IN2P
+  E_CH3_IN  R18.2 -> U10.IN3P
+  E_CH4_IN  R19.2 -> U10.IN4P
+  E_CH5_IN  R20.2 -> U10.IN5P
+  E_CH6_IN  R21.2 -> U10.IN6P
+  E_CH7_IN  R22.2 -> U10.IN7P
+  E_CH8_IN  R23.2 -> U10.IN8P
+  Optional RC (DNP): C34-C41 from each INxP to AVSS/GND per TI ref [verify]
+  Optional ESD (DNP): D3-D10 on each electrode line before series R
+
+U10.IN1N..IN8N           unconnected (internal SRB1 routing)
+  ALT (optional eye-tracking channel): IN8P = left-temple island, IN8N = right-temple island
+
+U10 control
+  U10.START  -> R29 (pull-down) -> GND_EEG ; U11.<GPIO ADS_START>
+  U10.RESET  -> R27 (pull-up)              ; U11.<GPIO ADS_RESET>
+  U10.PWDN   -> R28 (pull-up)              ; U11.<GPIO ADS_PWDN>
+  U10.DAISY_IN -> GND_EEG
+  U10.CLK    -> test pad only
+  U10.GPIO1..4 -> TP1..TP4
+  U10.RESV1  -> per datasheet [verify]
+
+
+-------------------------------------------------
+5b. BOARD-TO-BOARD (three boards: MAIN rigid, ELEC flex, LED flex)
+-------------------------------------------------
+J20  electrode flex -> MAIN, 20-pin 0.5 mm FPC
+  Sized for the FULL option set, not just the four channels fitted first. Fitting
+  the optional islands (E_CH5-7) or the active buffers (U19-U25, which need the
+  +/-2.5 V rails on the flex) needs 14 signals across, so a 10-pin part would force
+  a flex redesign later. The extra pins cost nothing now.
+  J20.1  GND_EEG              (guard)
+  J20.2  E_CH1                (AF7 island)
+  J20.3  GND_EEG              (guard)
+  J20.4  E_CH2                (AF8 island)
+  J20.5  GND_EEG              (guard)
+  J20.6  E_CH3                (TP9 island)
+  J20.7  GND_EEG              (guard)
+  J20.8  E_CH4                (TP10 island)
+  J20.9  GND_EEG              (guard)
+  J20.10 REF_ELECTRODE        (left earlobe clip, via the flex)
+  J20.11 GND_EEG              (guard)
+  J20.12 BIAS_ELECTRODE       (right earlobe clip, via the flex)
+  J20.13 GND_EEG              (guard)
+  J20.14 E_CH5                (optional island, DNP)
+  J20.15 E_CH6                (optional island, DNP)
+  J20.16 E_CH7                (optional island, DNP)
+  J20.17 GND_EEG              (guard)
+  J20.18 AVDD_P2V5            (only needed if the buffers are fitted)
+  J20.19 AVSS_N2V5            (only needed if the buffers are fitted)
+  J20.20 GND_EEG              (guard)
+  Every electrode line has a guard beside it. R16-R23, R24 and R26 stay on MAIN
+  next to the ADS1299, so the series limit is between the flex and the silicon.
+
+J22  flex-tail pads on ELEC, 20 pads - the other end of J20
+  J22.1  GND_EEG
+  J22.2  E_CH1
+  J22.3  GND_EEG
+  J22.4  E_CH2
+  J22.5  GND_EEG
+  J22.6  E_CH3
+  J22.7  GND_EEG
+  J22.8  E_CH4
+  J22.9  GND_EEG
+  J22.10 REF_ELECTRODE
+  J22.11 GND_EEG
+  J22.12 BIAS_ELECTRODE
+  J22.13 GND_EEG
+  J22.14 E_CH5
+  J22.15 E_CH6
+  J22.16 E_CH7
+  J22.17 GND_EEG
+  J22.18 AVDD_P2V5
+  J22.19 AVSS_N2V5
+  J22.20 GND_EEG
+
+J23  flex-tail pads on LED, 4 pads - the other end of J21
+  J23.1  VSYS_MAIN
+  J23.2  LED_D0
+  J23.3  GND_MAIN
+  J23.4  GND_MAIN
+
+J21  LED flex -> MAIN, 4-pin 0.5 mm FPC
+  J21.1  VSYS_MAIN
+  J21.2  LED_D0               (after R39 on MAIN)
+  J21.3  GND_MAIN
+  J21.4  GND_MAIN             (return pair, keeps the data return tight)
+
+-------------------------------------------------
+6. ELECTRODE ISLANDS
+-------------------------------------------------
+Each island: 7 pogo pins in parallel -> 0R jumper (passive) OR buffer (active, DNP)
+-> series resistor -> ADS1299 input. Snap stud (DNP) in parallel with pins.
+
+E_AF7_PINS
+  P1, P2, P3, P4, P5, P6, P7
+  J9.1 (DNP snap)
+  R30.1
+  U19.IN+ (DNP)
+E_CH1
+  R30.2 / U19.OUT (DNP)
+  R16.1
+
+E_AF8_PINS
+  P8-P14, J10.1 (DNP), R31.1, U20.IN+ (DNP)
+E_CH2
+  R31.2 / U20.OUT (DNP), R17.1
+
+E_TP9_PINS
+  P15-P21, J11.1 (DNP), R32.1, U21.IN+ (DNP)
+E_CH3
+  R32.2 / U21.OUT (DNP), R18.1
+
+E_TP10_PINS
+  P22-P28, J12.1 (DNP), R33.1, U22.IN+ (DNP)
+E_CH4
+  R33.2 / U22.OUT (DNP), R19.1
+
+E_FZ_PINS (optional island, DNP)
+  P29-P35, J13.1, R34.1, U23.IN+
+E_CH5
+  R34.2 / U23.OUT, R20.1
+
+E_O1_PINS (optional island, DNP)
+  P36-P42, J14.1, R35.1, U24.IN+
+E_CH6
+  R35.2 / U24.OUT, R21.1
+
+E_O2_PINS (optional island, DNP)
+  P43-P49, J15.1, R36.1, U25.IN+
+E_CH7
+  R36.2 / U25.OUT, R22.1
+
+E_CH8                    spare
+  R23.1 -> test pad (or temple EOG island, see ALT above)
+
+Buffer wiring (each U19-U25, DNP): unity-gain follower, IN- tied to OUT.
+Guard: every electrode trace has GND_EEG guard traces both sides + plane beneath.
+
+
+-------------------------------------------------
+7. MCU (U11, nRF52840 module) - logical signals
+-------------------------------------------------
+Assign physical GPIOs during layout. Keep NFC pins (P0.09/P0.10) free unless
+reconfigured in UICR; VBAT_EEG_SENSE must use an AIN-capable pin.
+
+ADS SPI (SPIM3, mode 1)
+  ADS_SCLK   U11 -> U10.SCLK
+  ADS_MOSI   U11 -> U10.DIN
+  ADS_MISO   U10.DOUT -> U11
+  ADS_CS     U11 -> U10.CS
+  ADS_DRDY   U10.DRDY -> U11 (interrupt)
+
+EPD SPI (SPIM2, write-only)
+  EPD_SCK    U11 -> J5.SCL/SCK [verify]
+  EPD_MOSI   U11 -> J5.SDA/SDI [verify]
+  EPD_CS     U11 -> J5.CS
+  EPD_DC     U11 -> J5.D/C
+  EPD_RST    U11 -> J5.RES
+  EPD_BUSY   J5.BUSY -> U11
+
+QSPI flash
+  QSPI_SCK   U11 -> U12.CLK
+  QSPI_CS    U11 -> U12./CS
+  QSPI_IO0   U11 <-> U12.DI(IO0)
+  QSPI_IO1   U11 <-> U12.DO(IO1)
+  QSPI_IO2   U11 <-> U12./WP(IO2)
+  QSPI_IO3   U11 <-> U12./HOLD(IO3)
+
+I2C (TWIM0 - do not also use SPIM0)
+  I2C_SDA    U11, R37.2, U9.SDA, U15.SDA, U16.SDA, U17.SDA (DNP)
+  I2C_SCL    U11, R38.2, U9.SCL, U15.SCL, U16.SCL, U17.SCL (DNP)
+  U16.SDO/SA0 -> GND_EEG   (address 0x18)
+  Addresses: U9 0x36, U15 0x5A, U16 0x18, U17 0x57
+
+I2S audio
+  I2S_BCLK   U11 -> U14.BCLK
+  I2S_LRCK   U11 -> U14.LRCLK
+  I2S_SDOUT  U11 -> U14.DIN
+  AMP_SD     U11 -> U14.SD_MODE (via resistor per datasheet) [verify]
+
+LEDs
+  LED_DATA_3V3  U11 (PWM/EasyDMA) -> U13.A
+  LED_DATA_5V   U13.Y -> R39.1
+  LED_D0        R39.2 -> D14.DIN
+  LED chain     D14.DOUT -> D15.DIN
+                D15.DOUT -> D16.DIN
+                D16.DOUT -> D17.DIN
+                D17.DOUT unconnected (or test pad)
+  Order: D14 Wands, D15 Cups, D16 Swords, D17 Pentacles (the four suit stones)
+
+Haptics
+  HAPTIC_EN  U11 -> U15.EN
+  U15.IN/TRIG -> GND_MAIN
+  U15.REG -> C (per datasheet) [verify]
+
+Interrupts / status
+  ACC_INT1   U16.INT1 -> U11
+  FG_ALRT    U9.ALRT  -> U11
+  PPG_INT    U17.INT  -> U11 (DNP)
+  CHG_EEG    U3.STAT  -> U11
+  CHG_MAIN   U8.CHG   -> U11
+  PGOOD      U8.PGOOD -> U11
+  BTN        SW2.1    -> U11 (internal pull-up), SW2.2 -> GND_EEG
+
+Debug
+  SWDIO      U11.SWDIO -> J18
+  SWCLK      U11.SWCLK -> J18
+  nRESET     U11.P0.18/RESET -> J18
+  UART_TX    U11 -> TP5
+  UART_RX    TP6 -> U11
+
+
+-------------------------------------------------
+8. AUDIO / HAPTIC OUTPUTS
+-------------------------------------------------
+SPK_P
+  U14.OUTP
+  FB1.1 (DNP - fit 0R if unused)
+  J6.1
+  J7.1 (DNP)
+
+SPK_N
+  U14.OUTN
+  FB2.1 (DNP - fit 0R if unused)
+  J6.2
+  J7.2 (DNP)
+  (differential output - neither side to ground)
+
+AMP_GAIN
+  U14.GAIN_SLOT -> R40 -> per datasheet (lowest gain) [verify]
+
+LRA_P
+  U15.OUT+ -> J8.1
+LRA_N
+  U15.OUT- -> J8.2
+
+
+-------------------------------------------------
+9. OPTIONAL PPG (DNP)
+-------------------------------------------------
+1V8_PPG
+  U18.OUT -> U17.VDD
+  U18.IN  -> 3V3_MCU
+U17.VLED -> VSYS_MAIN [verify]
+U17.GND  -> GND_EEG
+
+
+-------------------------------------------------
+10. CHECKLIST
+-------------------------------------------------
+[ ] Every [verify] resolved from datasheets
+[ ] ERC clean in KiCad
+[ ] GND_EEG and GND_MAIN only joined at NT1
+[ ] Electrode nets guarded; LED_DATA and I2S routed away from them
+[ ] No vias/components in flex bend zones
+[ ] Firmware blocks readings while PGOOD shows USB present

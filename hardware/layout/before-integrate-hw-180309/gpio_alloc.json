@@ -1,0 +1,215 @@
+{
+  "_comment": [
+    "nRF52840 pin allocation for U11. Provisional - meant to be swapped freely during",
+    "placement. Constraints that are NOT free to move are marked 'fixed' and should be",
+    "respected even when reshuffling:",
+    "  P0.00/P0.01  LFXO (32.768 kHz crystal) - used by almost every module",
+    "  P0.09/P0.10  NFC - on J27 since 2026-10-26; needs UICR NFCPINS=0 to use as GPIO",
+    "  P0.18        nRESET",
+    "  SWDIO/SWCLK  dedicated debug pins, not GPIOs",
+    "  AIN0..AIN7   = P0.02,03,04,05,28,29,30,31 - only these can do analog",
+    "[history] Kept free on purpose: P0.31 (AIN7), P1.04-P1.07 - since then P1.06 is ACT_EN, P1.07 PWM_OE, and every spare is on J25/J27.",
+    "Audio cut 2026-10-16: no I2S, no amp, no DRV2605L. P1.07 is NOT free - it drives U22.OE. Eleven spare GPIOs come out on the J25 breakout.",
+    "BOOST_EN took P1.06 on 2026-10-16; ten spare GPIOs remain.",
+    "Powerbank supply 2026-10-16: boost, charger and protection deleted. P1.06, P0.05 and P0.28 all freed; P0.04 repurposed VBAT_SENSE -> VBUS_SENSE. THIRTEEN spare GPIOs (15 entries less the 2 NFC pins).",
+    "J25 breakout signals registered as BRK_<port> so the netlist has real connectivity on the header; they are spare pins, not committed functions.",
+    "VBAT_EEG_SENSE renamed VBUS_SENSE; ACT_EN and PWM_OE added - the netlist used all three but the table had none of them.",
+    "2026-10-18 review fixes: ACT_EN moved P0.30 -> P1.06 (P0.30 is BTN); stale FG_ALRT/PPG_INT/PGOOD entries removed; FIFTEEN spare GPIOs, of which J25 carries eleven.",
+    "2026-10-26 Tentacle sync: kicad_pinmap.py now maps every port to its ISP1807 PAD (DS1807 R19 s3 + Insight SiP's Eagle library). P1.04 is pad 63 and P1.01 is pad 64 - both bonded. The sunstone isp1807.py PINMAP omits them and its docstring says they are not bonded out; that is wrong (only P0.00/P0.01, the internal 32 kHz crystal, are unbonded). The module supply pad is VCC, not VDD; VBUS (pad 12) is tied to GND_EEG.",
+    "2026-10-26 breadboard expansion (user request): J27 brings out the last six spare ports - P0.05 (AIN3), P0.28 (AIN4), P1.02, P1.03 and the NFC pins P0.09/P0.10 (UICR NFCPINS = 0 first) - with 3V3, GND and I2C. J28 brings out PCA9685 channels 10-15 with VACT/GND_MAIN. All 17 spare bonded ports are now on J25 or J27.",
+    "2026-10-31: GPIOs cut hard (user decision). J27 and J28 deleted; J25 is 1x06 with only P0.02 and P0.03 plus I2C. The other 15 spare ports are not brought out.",
+    "2026-10-31 USB programming: module VBUS (pad 12) moves off GND_EEG onto VBUS_MCU, and D+ (pad 8) / D- (pad 10) go to J1 past U24 as USB_DP / USB_DN. No port changed."
+  ],
+  "analog": {
+    "VBUS_SENSE": {
+      "pin": "P0.04",
+      "why": "AIN2; must be an AIN-capable pin. Was VBAT_EEG_SENSE - renamed when the cell was replaced by an external powerbank. Senses cable/bank sag, not state of charge."
+    }
+  },
+  "ads1299_spi": {
+    "_why": "Any SPIM will do: the ADS1299 read needs about 4 MHz, and register traffic must stay at 4 MHz or below so each byte keeps its tSDECODE gap (SBAS499C 9.5.3.1; the old reason here, that the read needed 32 MHz, was wrong). Grouped on P1 so the whole bus can be routed as one bundle away from the analog front end.",
+    "ADS_SCLK": {
+      "pin": "P1.13"
+    },
+    "ADS_MOSI": {
+      "pin": "P1.14"
+    },
+    "ADS_MISO": {
+      "pin": "P1.15"
+    },
+    "ADS_CS": {
+      "pin": "P1.12"
+    },
+    "ADS_DRDY": {
+      "pin": "P1.11",
+      "why": "needs a dedicated GPIOTE IN channel - fires at the sample rate"
+    }
+  },
+  "ads1299_control": {
+    "ADS_START": {
+      "pin": "P1.10"
+    },
+    "ADS_RESET": {
+      "pin": "P1.09",
+      "why": "100k pull-down R13 to GND_EEG (review B5, done; was R27 in v1) - stays low until firmware drives it"
+    },
+    "ADS_PWDN": {
+      "pin": "P1.08",
+      "why": "100k pull-down R14 to GND_EEG (review B5, done; was R28 in v1)"
+    }
+  },
+  "qspi_flash": {
+    "_why": "Same mapping as the nRF52840-DK, so the QSPI driver examples work unmodified.",
+    "QSPI_SCK": {
+      "pin": "P0.19"
+    },
+    "QSPI_CS": {
+      "pin": "P0.17"
+    },
+    "QSPI_IO0": {
+      "pin": "P0.20"
+    },
+    "QSPI_IO1": {
+      "pin": "P0.21"
+    },
+    "QSPI_IO2": {
+      "pin": "P0.22"
+    },
+    "QSPI_IO3": {
+      "pin": "P0.23"
+    },
+    "_note": "U12 is DNP: the bus is routed and the pins are RESERVED, not free. Hand-solder U12 if the firmware image does not fit internal flash."
+  },
+  "i2c": {
+    "_why": "TWIM0. Do not also use SPIM0 - they share an instance.",
+    "I2C_SDA": {
+      "pin": "P0.26"
+    },
+    "I2C_SCL": {
+      "pin": "P0.27"
+    }
+  },
+  "epd_spi": {
+    "_why": "SPIM2, write-only. Slow, so placement convenience wins over pin choice.",
+    "EPD_SCK": {
+      "pin": "P0.08"
+    },
+    "EPD_MOSI": {
+      "pin": "P0.15"
+    },
+    "EPD_CS": {
+      "pin": "P0.16"
+    },
+    "EPD_DC": {
+      "pin": "P0.24"
+    },
+    "EPD_RST": {
+      "pin": "P0.25"
+    },
+    "EPD_BUSY": {
+      "pin": "P1.00"
+    }
+  },
+  "inputs_status": {
+    "_why": "All slow. These can share the GPIOTE PORT event rather than consuming one of the 8 IN channels - only ADS_DRDY needs a dedicated channel.",
+    "ACC_INT1": {
+      "pin": "P1.01"
+    }
+  },
+  "debug": {
+    "SWDIO": {
+      "pin": "SWDIO",
+      "fixed": true
+    },
+    "SWCLK": {
+      "pin": "SWCLK",
+      "fixed": true
+    },
+    "nRESET": {
+      "pin": "P0.18",
+      "fixed": true
+    },
+    "_note": "Debug output via SEGGER RTT over SWDIO/SWCLK on J18 - no UART pins consumed."
+  },
+  "_free": {
+    "P0.05": "spare, not brought out",
+    "P0.06": "spare, not brought out",
+    "P0.07": "spare, not brought out",
+    "P0.09": "spare, not brought out",
+    "P0.10": "spare, not brought out",
+    "P0.11": "spare, not brought out",
+    "P0.12": "spare, not brought out",
+    "P0.13": "spare, not brought out",
+    "P0.14": "spare, not brought out",
+    "P0.28": "spare, not brought out",
+    "P0.29": "spare, not brought out",
+    "P0.30": "spare, not brought out",
+    "P0.31": "spare, not brought out",
+    "P1.02": "spare, not brought out",
+    "P1.03": "spare, not brought out",
+    "P1.04": "spare, not brought out",
+    "P1.05": "spare, not brought out"
+  },
+  "module_fixed": {
+    "_why": "Module pads, not GPIOs: fixed by the module, wherever it lands.",
+    "VCC": {
+      "pin": "VCC",
+      "fixed": true,
+      "why": "module supply pad 26 (DS1807 calls it VCC_nRF)"
+    },
+    "VBUS": {
+      "pin": "VBUS",
+      "fixed": true,
+      "why": "pad 12, the module USB regulator input. Net VBUS_MCU since 2026-10-31: V5 through R76 || R77 (5R) into C115, for USB programming. Until then tied to GND_EEG, as on the sunstone Main Board, whose USB is the FX3's."
+    },
+    "GND": {
+      "pin": "GND",
+      "fixed": true
+    },
+    "D+": {
+      "pin": "D+",
+      "fixed": true,
+      "why": "pad 8, net USB_DP to J1 past U24 (2026-10-31). Dedicated USB pin, not a GPIO, not 5 V tolerant"
+    },
+    "D-": {
+      "pin": "D-",
+      "fixed": true,
+      "why": "pad 10, net USB_DN to J1 past U24 (2026-10-31)"
+    },
+    "P0": {
+      "pin": "P0.18",
+      "fixed": true,
+      "why": "net NRESET, pad 13 -> J18.3 (Tag-Connect); same pin as nRESET"
+    },
+    "OUT_ANT": {
+      "pin": "OUT_ANT",
+      "fixed": true,
+      "why": "pad 20, the internal antenna. Bridged in copper to OUT_MOD (net MCU_RF), no 0R - as on the sunstone Main Board."
+    },
+    "OUT_MOD": {
+      "pin": "OUT_MOD",
+      "fixed": true,
+      "why": "pad 22, the 50 ohm RF output"
+    }
+  },
+  "breakout_j25": {
+    "BRK_P0_02": {
+      "pin": "P0.02",
+      "why": "spare P0.02, brought out on the J25 breakout header"
+    },
+    "BRK_P0_03": {
+      "pin": "P0.03",
+      "why": "spare P0.03, brought out on the J25 breakout header"
+    }
+  },
+  "power_sequencing": {
+    "ACT_EN": {
+      "pin": "P1.06",
+      "why": "U21 TPS22918 enable - gates VACT. Firmware drops it for every reading. Was P0.30, which BTN also owned: BTN's internal pull-up (~13k) against R11's 100k pull-down would hold ACT_EN near 2.9 V and bring VACT up at boot. Moved 2026-10-18."
+    },
+    "PWM_OE": {
+      "pin": "P1.07",
+      "why": "U22.OE, active LOW enables the PCA9685 outputs. The hard actuator kill."
+    }
+  }
+}

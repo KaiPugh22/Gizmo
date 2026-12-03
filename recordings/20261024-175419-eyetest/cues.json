@@ -1,0 +1,75 @@
+{
+ "record_start_wallclock": 1792860870.3181188,
+ "rounds": [
+  {
+   "cue": 1792860879.082859,
+   "kind": "practice"
+  },
+  {
+   "cue": 1792860883.080945,
+   "kind": "practice"
+  },
+  {
+   "cue": 1792860889.4793348,
+   "kind": "blink"
+  },
+  {
+   "cue": 1792860893.4790232,
+   "kind": "blink"
+  },
+  {
+   "cue": 1792860897.478369,
+   "kind": "blink"
+  },
+  {
+   "cue": 1792860901.478648,
+   "kind": "blink"
+  },
+  {
+   "cue": 1792860905.479548,
+   "kind": "blink"
+  },
+  {
+   "cue": 1792860909.478973,
+   "kind": "blink"
+  },
+  {
+   "cue": 1792860913.478814,
+   "kind": "blink"
+  },
+  {
+   "cue": 1792860917.478579,
+   "kind": "blink"
+  },
+  {
+   "cue": 1792860921.4789839,
+   "kind": "blink"
+  },
+  {
+   "cue": 1792860925.478156,
+   "kind": "blink"
+  },
+  {
+   "cue": 1792860932.8614569,
+   "kind": "double blink"
+  },
+  {
+   "cue": 1792860937.861503,
+   "kind": "double blink"
+  },
+  {
+   "cue": 1792860942.8617458,
+   "kind": "double blink"
+  },
+  {
+   "cue": 1792860947.861233,
+   "kind": "double blink"
+  },
+  {
+   "cue": 1792860952.8609312,
+   "kind": "double blink"
+  }
+ ],
+ "closed_start": 1792860961.207266,
+ "closed_end": 1792860981.212558
+}

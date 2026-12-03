@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -14 324 168" width="972">
+<style>text{font:6px sans-serif;fill:#555}.d{font:4.5px sans-serif;fill:#b23}</style>
+<rect x="0" y="0" width="296" height="128" fill="#e9544733" stroke="#b23" stroke-width="0.6"/>
+<polygon points="23.01,0.00 272.99,0.00 296.00,22.91 296.00,105.09 272.99,128.00 23.01,128.00 0.00,105.09 0.00,22.91" fill="#fff" stroke="#111" stroke-width="0.8"/>
+<rect x="11.50" y="11.45" width="272.99" height="105.09" fill="none" stroke="#2f6fdb" stroke-width="0.6" stroke-dasharray="4 3"/>
+<text x="0" y="-5">0,0</text>
+<text x="296" y="-5" text-anchor="end">296 x 128 px</text>
+<text x="148" y="139" text-anchor="middle">white = seen through the bezel &#183; red = masked by the case &#183; dashed = largest centred rectangle</text>
+<text x="148" y="148" text-anchor="middle" class="d">corner cut 23 x 23 px &#183; safe rect 273 x 105 px at (12, 11)</text>
+</svg>

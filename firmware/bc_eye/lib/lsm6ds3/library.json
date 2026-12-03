@@ -1,0 +1,11 @@
+{
+  "name": "lsm6ds3",
+  "version": "1.0.0",
+  "description": "ST LSM6DS3TR-C over I2C, configured for slow postural movement rather than taps: 52 Hz, +/-2 g, +/-245 dps, one transfer for all six axes. The gyro is there to tell a head turn from a blink. The part-level register work is Adafruit_LSM6DS's; this is the board's configuration, the crown's units and the INT1 pin. See ../../docs/upstream-libraries.md.",
+  "keywords": "imu, accelerometer, gyroscope, lsm6ds3",
+  "frameworks": "arduino",
+  "platforms": "*",
+  "dependencies": {
+    "adafruit/Adafruit LSM6DS": "4.7.4"
+  }
+}

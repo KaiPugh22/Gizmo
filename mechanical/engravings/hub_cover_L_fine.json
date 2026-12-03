@@ -1,0 +1,33 @@
+{
+ "part": "hub_cover_L_fine",
+ "family": "hub",
+ "variant": "B",
+ "mm_per_pixel": 0.05,
+ "pixels": [
+  538,
+  468
+ ],
+ "size_mm": [
+  26.91,
+  23.4
+ ],
+ "black_means_depth_mm": 1.5,
+ "white_means": "untouched surface (and everything outside the part)",
+ "tool_assumed": "T2 30 degree V-bit, 0.3 mm tip",
+ "design_depth_mm": 0.5,
+ "groove_width_at_surface_mm": 0.57,
+ "chamfer_mm": 1.5,
+ "design": "fan of five rays from a dot",
+ "outline": "front face as hub_cover_body() builds it: 26.9 x 23.4, one M3 counterbore D6.5 at (-13.5, -43.5) native, 1.5 mm chamfer on the top, bottom and outer edges",
+ "view": "front face seen from the front of the crown; the _R cover (wearer's right) has its outer edge on the left",
+ "mask_file": "hub_cover_L_fine_mask.png (255 = material, 0 = outside or a hole)",
+ "checks": {
+  "nearest_cut_to_part_edge_mm": 1.5749999999999993,
+  "required_mm": 1.5,
+  "nearest_cut_to_hole_or_keepout_mm": 2.786574958618555,
+  "required_hole_mm": 1.5,
+  "nearest_cut_to_bolt_keepout_mm": null,
+  "bolt_keepout_radius_mm": null,
+  "cut_area_mm2": 15.6
+ }
+}

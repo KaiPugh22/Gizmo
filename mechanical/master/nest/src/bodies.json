@@ -1,0 +1,142 @@
+[
+ {
+  "body": "front (proposal, wood)",
+  "component": "eye_front (PROPOSAL)",
+  "occurrence": "eye_front (PROPOSAL):1",
+  "visible": true,
+  "solid": true,
+  "bbox_min_mm": [
+   -42.525,
+   121.54,
+   -25.7
+  ],
+  "bbox_max_mm": [
+   42.557,
+   141.04,
+   78.575
+  ],
+  "volume_mm3": 65815.0,
+  "stl": "/private/tmp/claude-501/-Users-kai-Documents-SideProjects-Gizmo/9842c973-2c59-4a93-b236-625e6d32a514/scratchpad/fusion_parts/eye_front__PROPOSAL__1__front__proposal__wood_.stl",
+  "exported": true
+ },
+ {
+  "body": "led_cover (wood, provisional)",
+  "component": "stone_green",
+  "occurrence": "stone_green:1",
+  "visible": true,
+  "solid": true,
+  "bbox_min_mm": [
+   86.0,
+   92.65,
+   -19.5
+  ],
+  "bbox_max_mm": [
+   114.0,
+   101.6,
+   8.5
+  ],
+  "volume_mm3": 3436.36,
+  "stl": "/private/tmp/claude-501/-Users-kai-Documents-SideProjects-Gizmo/9842c973-2c59-4a93-b236-625e6d32a514/scratchpad/fusion_parts/stone_green_1__led_cover__wood__provisional_.stl",
+  "exported": true
+ },
+ {
+  "body": "led_cover (wood, provisional)",
+  "component": "stone_yellow",
+  "occurrence": "stone_yellow:1",
+  "visible": true,
+  "solid": true,
+  "bbox_min_mm": [
+   -114.0,
+   92.65,
+   -19.5
+  ],
+  "bbox_max_mm": [
+   -86.0,
+   101.6,
+   8.5
+  ],
+  "volume_mm3": 3436.36,
+  "stl": "/private/tmp/claude-501/-Users-kai-Documents-SideProjects-Gizmo/9842c973-2c59-4a93-b236-625e6d32a514/scratchpad/fusion_parts/stone_yellow_1__led_cover__wood__provisional_.stl",
+  "exported": true
+ },
+ {
+  "body": "led_cover (wood, provisional)",
+  "component": "stone_pink",
+  "occurrence": "stone_pink:1",
+  "visible": true,
+  "solid": true,
+  "bbox_min_mm": [
+   67.222,
+   42.901,
+   47.14
+  ],
+  "bbox_max_mm": [
+   93.349,
+   69.029,
+   75.14
+  ],
+  "volume_mm3": 3436.36,
+  "stl": "/private/tmp/claude-501/-Users-kai-Documents-SideProjects-Gizmo/9842c973-2c59-4a93-b236-625e6d32a514/scratchpad/fusion_parts/stone_pink_1__led_cover__wood__provisional_.stl",
+  "exported": true
+ },
+ {
+  "body": "led_cover (wood, provisional)",
+  "component": "stone_gray",
+  "occurrence": "stone_gray:1",
+  "visible": true,
+  "solid": true,
+  "bbox_min_mm": [
+   -93.349,
+   42.901,
+   47.14
+  ],
+  "bbox_max_mm": [
+   -67.222,
+   69.029,
+   75.14
+  ],
+  "volume_mm3": 3436.36,
+  "stl": "/private/tmp/claude-501/-Users-kai-Documents-SideProjects-Gizmo/9842c973-2c59-4a93-b236-625e6d32a514/scratchpad/fusion_parts/stone_gray_1__led_cover__wood__provisional_.stl",
+  "exported": true
+ },
+ {
+  "body": "hub_cover_R (wood)",
+  "component": "hub_cover_R",
+  "occurrence": "hub_cover_R:1",
+  "visible": true,
+  "solid": true,
+  "bbox_min_mm": [
+   29.852,
+   100.898,
+   -19.044
+  ],
+  "bbox_max_mm": [
+   58.01,
+   115.65,
+   15.535
+  ],
+  "volume_mm3": 6148.5,
+  "stl": "/private/tmp/claude-501/-Users-kai-Documents-SideProjects-Gizmo/9842c973-2c59-4a93-b236-625e6d32a514/scratchpad/fusion_parts/hub_cover_R_1__hub_cover_R__wood_.stl",
+  "exported": true
+ },
+ {
+  "body": "hub_cover_L (wood)",
+  "component": "hub_cover_L",
+  "occurrence": "hub_cover_L:1",
+  "visible": true,
+  "solid": true,
+  "bbox_min_mm": [
+   -58.01,
+   100.898,
+   -19.044
+  ],
+  "bbox_max_mm": [
+   -29.852,
+   115.65,
+   15.535
+  ],
+  "volume_mm3": 6147.13,
+  "stl": "/private/tmp/claude-501/-Users-kai-Documents-SideProjects-Gizmo/9842c973-2c59-4a93-b236-625e6d32a514/scratchpad/fusion_parts/hub_cover_L_1__hub_cover_L__wood_.stl",
+  "exported": true
+ }
+]

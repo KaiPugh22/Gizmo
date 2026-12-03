@@ -1,0 +1,8 @@
+{
+  "name": "ads1299",
+  "version": "1.0.0",
+  "description": "TI ADS1299 eight-channel biopotential front end over SPI. Follows the data sheet's start-up rather than the shortcuts in circulation: it waits for VCAP1 to reach 1.1 V before the reset rather than a fixed 50 ms, keeps a tSDECODE gap after every register byte, and reads back every register it writes, dropping register traffic to a lower clock once if the read-back disagrees. DRDY is served from an interrupt into a frame queue, because the part has no FIFO and a conversion not read within one sample period is gone. The register table, the gains and the channel roles are the caller's.",
+  "keywords": "eeg, ecg, emg, ads1299, biopotential, spi",
+  "frameworks": "arduino",
+  "platforms": "*"
+}

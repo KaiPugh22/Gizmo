@@ -1,0 +1,222 @@
+==============================================================================
+BC-EYE CH1: what a blink looks like, and whether a double blink is detectable
+==============================================================================
+
+blocks-20261202-153301 (definitive burst recording, CH1 forehead, gain 4)
+  24993 samples = 99.97 s at exactly 250 Hz, 19 whole 5 s blocks
+  raw CH1 sits on a 167611 uV DC offset; raw peak-to-peak 1065 uV
+  band-passed 0.3-12 Hz, 2nd-order Butterworth applied forward and reverse
+  (zero phase, effective 4th order; measured gain 0.500 at 0.3 and 12 Hz, 0.003 at
+  50 Hz, so the mains notch is not needed in the detection band)
+
+ABSOLUTE exclusions, fixed before any blink was counted:
+  - first 5 s of every file: settling transient. In this file it reaches 45773 uV,
+    100x any blink. Block 0 is therefore dropped; analysis uses blocks 1-19, 95 s.
+  - any candidate peak above 1000 uV: cable-movement artefact, not a blink
+
+baseline, pooled late half of the rest blocks only (22.5 s): MAD 14.8 uV, robust sigma 21.9 uV
+
+------------------------------------------------------------------------------
+2. Threshold x refractory sweep, absolute thresholds, blocks 1-19
+------------------------------------------------------------------------------
+Counts are detections per nominal 5 s block. The subject was cued for 10-15 blinks
+per blink block, so about 10-15 is the target, and the rest-block column is an
+UPPER BOUND on false positives (section 5 shows most of it is burst overrun).
+
+  thr   refr |  blink   rest |  bl med  rs med |      rank p
+   50   0.10 |    123     46 |    14.0     5.0 |    8.00e-04
+   50   0.15 |    114     45 |    12.0     4.0 |    1.70e-03
+   50   0.20 |    102     42 |    11.0     4.0 |    1.80e-03
+   50   0.25 |     90     39 |    10.0     4.0 |    1.00e-03
+   75   0.10 |    121     40 |    14.0     4.0 |    1.25e-03
+   75   0.15 |    112     39 |    12.0     4.0 |    1.45e-03
+   75   0.20 |    100     36 |    11.0     4.0 |    1.15e-03
+   75   0.25 |     89     34 |    10.0     4.0 |    1.35e-03
+  100   0.10 |    120     40 |    14.0     4.0 |    1.10e-03
+  100   0.15 |    111     39 |    12.0     4.0 |    1.35e-03
+  100   0.20 |     99     36 |    11.0     4.0 |    1.35e-03
+  100   0.25 |     88     34 |     9.0     4.0 |    1.50e-03
+  120   0.10 |    117     39 |    13.0     4.0 |    1.65e-03
+  120   0.15 |    108     38 |    11.0     4.0 |    2.25e-03
+  120   0.20 |     96     35 |    10.0     4.0 |    1.90e-03
+  120   0.25 |     86     33 |     9.0     4.0 |    2.25e-03
+  150   0.10 |    105     39 |    11.0     4.0 |    2.10e-03
+  150   0.15 |    102     38 |    11.0     4.0 |    2.50e-03
+  150   0.20 |     92     35 |    10.0     4.0 |    1.80e-03
+  150   0.25 |     82     32 |     9.0     4.0 |    2.00e-03
+  200   0.10 |     86     37 |    10.0     4.0 |    4.40e-03
+  200   0.15 |     84     36 |    10.0     4.0 |    6.20e-03
+  200   0.20 |     79     34 |     8.0     4.0 |    3.15e-03
+  200   0.25 |     73     31 |     8.0     4.0 |    2.10e-03
+  250   0.10 |     62     27 |     7.0     2.0 |    3.50e-03
+  250   0.15 |     60     27 |     6.0     2.0 |    7.60e-03
+  250   0.20 |     57     27 |     6.0     2.0 |    1.15e-02
+  250   0.25 |     55     27 |     6.0     2.0 |    1.50e-02
+  300   0.10 |     31     17 |     3.0     2.0 |    8.31e-02
+  300   0.15 |     31     17 |     3.0     2.0 |    8.11e-02
+  300   0.20 |     30     17 |     3.0     2.0 |    9.67e-02
+  300   0.25 |     30     17 |     3.0     2.0 |    1.03e-01
+
+OPERATING POINT used from here on: threshold 120 uV (5.5 x baseline sigma), refractory 150 ms
+  blink blocks (n=9): [11, 8, 11, 10, 15, 12, 14, 11, 16]   median 11.0
+  rest  blocks (n=9): [14, 4, 0, 0, 1, 4, 5, 2, 8]   median 4.0
+  rank-sum permutation over 200k relabellings of the 19 block counts: p = 1.90e-03
+  146 events total in blocks 1-19
+
+amplitude distribution without the 120 uV censor (same file, same refractory, threshold dropped to 75 uV, blink blocks only, n=112):
+  quantiles (uV): 1%=102, 5%=127, 10%=137, 25%=184, 50%=255, 75%=304, 90%=365, 99%=414
+  a  75 uV threshold keeps 100.0% of them
+  a 100 uV threshold keeps  99.1% of them
+  a 125 uV threshold keeps  95.5% of them
+  a 150 uV threshold keeps  86.6% of them
+  a 200 uV threshold keeps  70.5% of them
+  a 250 uV threshold keeps  51.8% of them
+
+where the threshold stops finding blinks and starts finding noise. The detection
+rate on signal that contains only spontaneous blinks should be FLAT over any
+threshold below the smallest real blink, and climb once noise gets through:
+
+   thr |   passive files, 200 s | late-rest pool, 22.5 s
+    40 |      102 ev       30.6/min |       16 ev       42.7/min
+    50 |       84 ev       25.2/min |       11 ev       29.3/min
+    60 |       73 ev       21.9/min |        9 ev       24.0/min
+    75 |       57 ev       17.1/min |        7 ev       18.7/min
+   100 |       49 ev       14.7/min |        7 ev       18.7/min
+   120 |       47 ev       14.1/min |        7 ev       18.7/min
+   150 |       45 ev       13.5/min |        7 ev       18.7/min
+   200 |       42 ev       12.6/min |        7 ev       18.7/min
+   250 |       31 ev        9.3/min |        7 ev       18.7/min
+   300 |       19 ev        5.7/min |        5 ev       13.3/min
+
+Both columns are flat from 100 to 200 uV and climb sharply below 75 uV. That
+plateau is the operating window: every real blink is already above 100 uV and
+nothing but noise is added below it.
+
+------------------------------------------------------------------------------
+3. Natural spontaneous blinking (passive CH1, same subject, same evening)
+------------------------------------------------------------------------------
+Needed twice over: the bursts contain no isolated blink at all, so the single-blink
+waveform has to come from here; and the natural interval distribution is what a
+double-blink gesture has to be distinguished from.
+
+blink-20261202-150417.csv: 85 s used, baseline MAD 16.1 uV, 22 blinks = 15.5/min
+   amplitude median 250 uV (IQR 214-324); interval median 1.96 s (IQR 1.55-3.19), shortest 0.27 s
+blink-20261202-150906.csv: 115 s used, baseline MAD 19.8 uV, 25 blinks = 13.0/min
+   amplitude median 305 uV (IQR 253-340); interval median 1.71 s (IQR 0.97-4.80), shortest 0.50 s
+
+pooled: 47 blinks, 45 intervals, 200 s. Interval quantiles (s): 1%=0.37, 5%=0.53, 10%=0.69, 25%=1.08, 50%=1.83, 75%=4.30, 90%=7.32, 95%=10.44, 99%=26.27
+pooled amplitude: median 276 uV, IQR 234-338, min 140, max 511
+
+------------------------------------------------------------------------------
+4. The blink waveform
+------------------------------------------------------------------------------
+epochs: 22 ISOLATED (passive files, no other blink within +/-1.5 s), 146 IN-BURST (blocks file)
+in-burst events with no neighbour within +/-1.5 s: 0
+
+MEDIAN ISOLATED BLINK (n=22), peak-aligned, baseline -600..-450 ms:
+  peak amplitude           280 uV      positive-going above the eyebrow
+  10-90% rise                52 ms
+  90-10% fall               204 ms
+  FWHM                      96 ms
+  10%-to-10% width          296 ms
+  rebound after peak         2 uV     (1% of peak)
+  time above 120 uV         104 ms
+
+MEDIAN IN-BURST BLINK (n=146), from the blocks file; neighbours ride into the epoch:
+  peak 262 uV, rise 36 ms, fall 64 ms, FWHM 84 ms, rebound -73 uV, above 120 uV for 84 ms
+
+per-blink spread (medians and IQRs, never means):
+  peak amplitude  uV  | isolated    280 (IQR   236-364  ) | in-burst    324 (IQR   216-456)
+  10-90% rise     ms  | isolated     52 (IQR    42-71   ) | in-burst     48 (IQR    29-67)
+  90-10% fall     ms  | isolated    208 (IQR   132-288  ) | in-burst     60 (IQR    36-84)
+  FWHM            ms  | isolated     98 (IQR    92-114  ) | in-burst    104 (IQR    72-132)
+  10-10% width    ms  | isolated    300 (IQR   232-411  ) | in-burst    156 (IQR    97-224)
+  rebound         uV  | isolated     -7 (IQR   -29-2    ) | in-burst   -126 (IQR  -277--21)
+
+amplitude of all 146 events in blocks 1-19: median 260 uV, IQR 214-323, max 425
+median blink is 12 x the baseline sigma of 21.9 uV
+FWHM 96 ms at 250 Hz = 24 samples, so the waveform is not bandwidth limited
+
+------------------------------------------------------------------------------
+5. Inter-blink intervals, bursts vs rest vs natural
+------------------------------------------------------------------------------
+intervals lying wholly inside one nominal 5 s block (none crosses a boundary):
+  BURST (odd blocks)  n= 99  median    264 ms  IQR   214-328    min   152  max   1284
+  REST  (even blocks) n= 31  median    304 ms  IQR   256-480    min   172  max   3212
+  NATURAL (passive)   n= 45  median   1828 ms  IQR  1080-4296   min   272  max  35740
+  burst vs rest-block intervals,  rank-sum permutation p = 1.61e-02
+  burst vs natural intervals,     rank-sum permutation p = 5.00e-06
+
+burst interval quantiles (ms): 1%=160, 5%=180, 10%=192, 25%=214, 50%=264, 75%=328, 90%=511, 95%=737, 99%=1064
+the shortest observed interval is CENSORED by the refractory itself: 152 ms at a
+150 ms lockout. Dropping the lockout to 100 ms finds 9 burst intervals under
+150 ms (shortest 100 ms) out of 108, so true intervals below 150 ms do exist but are
+rare (8%). Natural shortest: 272 ms.
+longer than that starts merging real blinks, which is what the sweep shows:
+  at 120 uV the blink-cue count falls 117 -> 108 -> 96 -> 86 as the refractory goes
+  100 -> 150 -> 200 -> 250 ms. 150 ms is the longest lockout that costs nothing.
+
+where the rest-block detections actually sit:
+  first 2.5 s of a rest block: 31 events  -> the burst overrunning the cue
+  last  2.5 s of a rest block: 7 events in 22.5 s = 18.7/min (95% CI 7.5-38.5)
+  Independently, the passive recordings put this subject's spontaneous rate at
+  14.1/min (95% CI 10.4-18.8) over 200 s. The two CIs overlap heavily, so the
+  late-rest detections are spontaneous blinks, not detector false positives. On a
+  single channel the two are not separately identifiable: 18.7/min is an UPPER
+  BOUND on the false-positive rate, and the best estimate is ~0.
+  cue-to-first-blink latency: median 1.19 s, range 0.07-2.27 s. The subject lags the
+  cue and overruns it, so the nominal grid mislabels the start of each rest block.
+
+cue-clean rate test (blink cue, whole 5 s) vs (rest cue, last 2.5 s only):
+  blink-cue rates /s: [2.2, 1.6, 2.2, 2.0, 3.0, 2.4, 2.8, 2.2, 3.2]   median 2.20
+  late-rest rates /s: [1.6, 0.8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4]   median 0.00
+  rank-sum permutation p = 1.20e-04 (floor for 9 v 9 blocks is 4.1e-05)
+
+------------------------------------------------------------------------------
+6. The double-blink gesture
+------------------------------------------------------------------------------
+A deliberate double is two blinks as fast as the subject can make them, which is
+exactly what the burst recording measures. A FALSE double is two natural blinks
+landing inside the same gap window. Both rates below are measured.
+
+gap (ms)       burst in    nat in   nat/min        95% CI /min
+150-400             85%         1      0.30     0.01 - 1.67    
+150-500             89%         1      0.30     0.01 - 1.67    
+150-600             92%         4      1.20     0.33 - 3.07    
+200-450             71%         1      0.30     0.01 - 1.67    
+200-500             72%         1      0.30     0.01 - 1.67    
+200-600             75%         4      1.20     0.33 - 3.07    
+200-700             77%         5      1.50     0.49 - 3.50    
+250-600             52%         4      1.20     0.33 - 3.07    
+250-800             55%         6      1.80     0.66 - 3.92    
+300-800             28%         5      1.50     0.49 - 3.50    
+200-1000            81%        10      3.00     1.44 - 5.52    
+
+Adding gates to the 150-600 ms window (the one that catches most deliberate pairs).
+CAUTION on the last three rows: a 12-blink burst has no quiet either side, so the
+burst recording CANNOT measure what a quiet-flanks gate costs a real double blink.
+It shows the gate rejecting bursts, which is the point, but the cost to a genuine
+two-blink gesture is unmeasured here and needs its own recording.
+  gap only                                       nat 4 (1.20/min, CI 0.33-3.07), keeps 92% of burst pairs
+  gap + amplitude match >= 0.5                   nat 4 (1.20/min, CI 0.33-3.07), keeps 91% of burst pairs
+  gap + amplitude match >= 0.6                   nat 4 (1.20/min, CI 0.33-3.07), keeps 86% of burst pairs
+  gap + 1.0 s quiet either side                  nat 1 (0.30/min, CI 0.01-1.67), keeps 0% of burst pairs
+  gap + match >= 0.5 + 1.0 s quiet either side   nat 1 (0.30/min, CI 0.01-1.67), keeps 0% of burst pairs
+  gap + match >= 0.5 + 1.5 s quiet either side   nat 1 (0.30/min, CI 0.01-1.67), keeps 0% of burst pairs
+
+amplitude ratio of consecutive burst pairs (what a real double looks like):
+  n=91, median 0.84, 10th pct 0.66, 5th pct 0.58, min 0.48
+
+------------------------------------------------------------------------------
+7. What this means for the seal gesture
+------------------------------------------------------------------------------
+150-500 ms window, 15 s armed: P(a false seal) = 7% (95% CI 0-34%)
+150-500 ms window, 30 s armed: P(a false seal) = 14% (95% CI 0-57%)
+150-500 ms window, 60 s armed: P(a false seal) = 26% (95% CI 1-81%)
+
+150-600 ms window, 15 s armed: P(a false seal) = 26% (95% CI 8-54%)
+150-600 ms window, 30 s armed: P(a false seal) = 45% (95% CI 15-78%)
+150-600 ms window, 60 s armed: P(a false seal) = 70% (95% CI 28-95%)
+
+Deliberate blinks are NOT bigger than natural ones (burst median 260 uV vs natural
+median 276 uV), so an amplitude bar cannot separate the gesture from a flurry.

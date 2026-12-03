@@ -1,0 +1,181 @@
+{
+ "cover": "keystone",
+ "stl_out": "headband/stl/engraved/wood_keystone.stl",
+ "step_out": "headband/step/engraved/wood_keystone.step",
+ "frame_vs_json_band_xyz_mm": 9.464348352805629e-07,
+ "blank": {
+  "byte_identical": true
+ },
+ "tools": {
+  "strokes": 89,
+  "vcarve_hulls": 52,
+  "vcarve_floor_parts": 43,
+  "fill_pockets": 42,
+  "fill_pockets_left_out": 0,
+  "fill_parts": 692,
+  "edge_moves": 180,
+  "edge_moves_left_out": 0,
+  "flat_solids": 1053,
+  "seconds": 7.6
+ },
+ "flat_union": {
+  "valid": true,
+  "solids": 59,
+  "faces": 4968,
+  "tools_fused_in_again": 1,
+  "groups_fused_apart": 51,
+  "groups_fused_one_tool_at_a_time": 0,
+  "vs_its_tools_rendered_max_mm": 0.0034,
+  "seconds": 24.7
+ },
+ "wrapped": {
+  "valid": true,
+  "largest_tolerance_mm": 0.014061,
+  "seconds": 3.5
+ },
+ "engraved": {
+  "valid": true,
+  "solids": 1,
+  "faces": 4719,
+  "blank_volume_mm3": 9252.6824,
+  "engraved_volume_mm3": 9211.8001,
+  "seconds": 14.0
+ },
+ "f_step": {
+  "solids": 1,
+  "valid": true,
+  "volume_mm3": 9211.7913,
+  "volume_diff_mm3": 0.00879,
+  "size_mb": 49.66,
+  "pass": true
+ },
+ "d_closed_valid": {
+  "triangles": 176524,
+  "vertices": 88262,
+  "edges_not_in_two_triangles": 0,
+  "directed_edges_repeated": 0,
+  "edges_without_their_reverse": 0,
+  "triangles_with_repeated_corners": 0,
+  "least_triangle_area_mm2": 5.547435795429612e-09,
+  "zero_area_triangles": 0,
+  "brep_valid": true,
+  "brep_solids": 1,
+  "zero_area_triangles_left_out_of_the_stl": 4,
+  "stl_deflection_mm": 0.003,
+  "stl_min_size_mm": 0.02,
+  "stl_facets_off_the_surface_max_mm": 0.00496,
+  "stl_facets_rule": "each triangle's centroid and edge midpoints within 0.005 of its face's surface",
+  "self_crossing_triangle_pairs": 2,
+  "self_crossing_pairs_in_the_engraving": 0,
+  "self_crossings_band_z_mm": [
+   -7.219,
+   -7.161
+  ],
+  "self_crossings_least_distance_to_the_footprint_on_the_map_mm": 6.0,
+  "self_crossing_triangles_largest_edge_mm": 0.1026,
+  "blank_stl_self_crossing_triangle_pairs": 29,
+  "self_crossing_rule": "edge of one triangle through the inside of another that shares no corner with it; none in the engraving (the map footprint grown 2 px, from 0.01 over the face to 0.7 under it)",
+  "pass": true
+ },
+ "a_depth": {
+  "face_pixels": 367254,
+  "face_pixels_with_no_hit": 0,
+  "surface_pixels": 290677,
+  "surface_max_diff_mm": 0.0036,
+  "floor_pixels": 25947,
+  "floor_max_diff_mm": 0.0016,
+  "floor_and_surface_rule": "map flat within 2 px (0.10 mm) to 2e-05; |CAD - map| <= 0.01",
+  "wall_pixels": 50630,
+  "wall_max_diff_mm": 0.0127,
+  "wall_max_diff_at_px": [
+   351,
+   374
+  ],
+  "wall_diff_percentiles_50_95_99_mm": [
+   0.0002,
+   0.0015,
+   0.0044
+  ],
+  "wall_mean_signed_diff_mm": 7e-05,
+  "wall_px_outside_the_maps_own_3x3_range_by_0.01": 0,
+  "footprint_px_map": 59013,
+  "footprint_px_cad": 58984,
+  "footprint_px_disagree": 45,
+  "footprint_px_more_than_one_px_off": 0,
+  "cad_cut_px_outside_canvas": 0,
+  "pass": true,
+  "cad_vs_its_own_tools_rendered_max_mm": 0.01
+ },
+ "b_unchanged": {
+  "vertices": 88262,
+  "vertices_outside_the_footprint": 51383,
+  "outside_footprint_max_dev_from_blank_mm": 0.000498,
+  "outside_footprint_max_dev_from_blank_mesh_mm": 0.004219,
+  "outside_footprint_vertices_measured_to_the_blank_surfaces": 1634,
+  "blank_reference": "the blank solid from headband.py meshed as the engraved STL is; a vertex off that mesh by more than 0.0005 is projected onto the blank's own surfaces instead",
+  "footprint_rule": "map footprint dilated by 2 px, from 0.01 over the face to 0.7 under it",
+  "engraving_vertices_off_the_blank": 33394,
+  "engraving_vertices_beyond_the_canvas_mm": 0.0,
+  "cad_cut_px_outside_canvas": 0,
+  "pass": true
+ },
+ "c_volume": {
+  "cut_volume_cad_mm3": 40.8822,
+  "cut_volume_stl_mm3": 40.7283,
+  "stl_volume_note": "the blank meshed as the engraved STL, less the engraved STL",
+  "cut_volume_map_mm3": 41.0067,
+  "cut_volume_map_curvature_corrected_mm3": 40.9187,
+  "cut_volume_stl_depths_over_the_cut_pixels_curvature_corrected_mm3": 40.9208,
+  "cad_vs_map_pct": -0.303,
+  "cad_vs_map_corrected_pct": -0.089,
+  "pass": true
+ },
+ "e_least_wood": {
+  "least_wood_left_mm": 1.9676,
+  "at_map_xy": [
+   18.73,
+   13.12
+  ],
+  "depth_there_mm": 0.3504,
+  "json_least_wood_left_mm": 1.711,
+  "json_at_map_xy": [
+   28.38,
+   16.62
+  ],
+  "along_the_normal_minus_json_mm": 0.2566,
+  "least_wood_band_stars_way_mm": 1.7104,
+  "band_stars_way_minus_json_mm": -0.0006,
+  "at_the_json_point": {
+   "map_depth_mm": 0.6,
+   "cad_depth_mm": 0.6,
+   "skin_along_the_normal_mm": 3.4041,
+   "skin_band_stars_way_mm": 2.3106
+  },
+  "cut_px_with_no_surface_under": 0,
+  "pass": true,
+  "pass_rule": "along the normal >= 1.2 and never under the JSON's by more than 0.01; read band_stars.py's way on this STL, >= 1.2 and within 0.01 of the JSON's; the CAD's depth at the JSON's point within 0.01 of the map's"
+ },
+ "g_render_back": {
+  "map_deeper_than_render_max_mm": 0.0091,
+  "render_deeper_than_map_max_mm": 0.0056,
+  "moves_reach_their_depth_worst_mm": 0.0,
+  "moves_off_their_depth_by_over_0.01": 0,
+  "moves_checked": {
+   "stroke": 69,
+   "pocket": 62,
+   "edge": 180
+  },
+  "moves_reach_their_depth_worst_by_kind_mm": {
+   "stroke": 0.0,
+   "pocket": 0.0,
+   "edge": 0.0
+  },
+  "tolerances_mm": {
+   "own_points": 0.01,
+   "anywhere": 0.03
+  },
+  "pass": true
+ },
+ "all_pass": true,
+ "seconds": 94.9
+}

@@ -1,0 +1,2172 @@
+#!/usr/bin/env python3
+"""
+Parametric EEG headband for the Tarot Crown - prototype 1.
+
+Carries the eight BC-EYE electrode positions (hardware/netlist.txt section 6):
+
+    E_AF7  / E_AF8    left / right forehead          -> pod_forehead
+    E_LOR_L/ E_LOR_R  lateral orbital rim (gaze)     -> arm_rim
+    E_TP9  / E_TP10   mastoid, behind the ear        -> arm_mastoid
+    REF_BUS           left earlobe                   -> ear clip, no part needed
+    BIAS_ELECTRODE    right earlobe                  -> ear clip, no part needed
+
+Six 10 mm gold cup electrodes in the printed parts, two ear clips hanging free.
+
+COORDINATES (head frame, used for the assembly preview only):
+    x  lateral, +right          y  anterior, +forward        z  up
+    z = 0 is the lateral canthus / interpupillary line.
+
+PRINTING
+    Every part is exported lying flat on Z=0 in its own print orientation.
+    No part needs support. See README.md.
+
+Run:
+    ~/.local/share/crown-cad/bin/python -I mechanical/headband/headband.py
+"""
+
+from __future__ import annotations
+
+import math
+import os
+import sys
+
+from build123d import (
+    Align,
+    Axis,
+    Box,
+    Circle,
+    Cone,
+    Cylinder,
+    Plane,
+    Polyline,
+    Pos,
+    Vector,
+    RectangleRounded,
+    Spline,
+    export_stl,
+    extrude,
+    fillet,
+    sweep,
+    make_face,
+    mirror,
+)
+
+# ===========================================================================
+# PARAMETERS - edit these, re-run, reprint.
+# ===========================================================================
+
+# --- Head ------------------------------------------------------------------
+# The head is modelled as an ellipse in plan view at band height.
+# HEAD_A / HEAD_B are the INNER semi-axes, i.e. the band's skin-side surface.
+# Defaults are an adult ~56 cm circumference. To fit your own head:
+#   measure circumference C, head width W and head length L, then set
+#   HEAD_A = W/2, HEAD_B = L/2 and check the printed circumference below.
+HEAD_A = 78.0  # half head WIDTH, ear to ear          (mm)
+HEAD_B = 99.0  # half head LENGTH, forehead to back   (mm)
+
+# The yoke needs a head with a TOP, which the plan ellipse alone does not
+# have. At height z above the canthus line the plan shape is that same
+# ellipse scaled by s(z) = (1 - (z/HEAD_C)^HEAD_N)^(1/HEAD_N), so z = 0
+# reproduces HEAD_A x HEAD_B exactly and z = HEAD_C is the vertex.
+# HEAD_N = 3 is a flat-topped dome. A true ellipsoid (2) is too pointy and
+# under-reads every arc over the crown. Calibration: this model's bitragion
+# coronal arc against a measured 359 +- 14 mm - see README.md, "v3".
+HEAD_C = 130.0  # canthus line up to the vertex          (mm)
+HEAD_N = 3.0  # 2 = ellipsoid, 3 = flat-topped dome    (-)
+
+# --- Band ------------------------------------------------------------------
+BAND_T = 4.0  # wall thickness, radial                 (mm)
+BAND_H = 17.0  # band height: 15 mm flat inside, see README (mm)
+BAND_SWEEP = 120.0  # half sweep from forehead centre, each way (deg)
+BAND_Z = 48.0  # band centreline above the canthus line (mm)
+
+HOLE_D = 3.2  # M3 close fit - this is a PIVOT, not a clearance (mm)
+HOLE_PITCH = 10.0  # arc spacing between hole stations       (mm)
+
+# --- The pivot: ONE bolt per part, not a pair -----------------------------
+# v4. A single bolt is a PIVOT: slacken it and the arm swivels AND slides,
+# nip it and it locks. Two bolts fixed the angle, which turned out to be the
+# one thing worth adjusting - and the second row is what made the band
+# 26 mm tall. See README.md, "One row of holes".
+#
+# The stack, skin side outward, flush at BOTH ends:
+#
+#   square nut   1.8   flush in a lane cut into the band's INNER face
+#   band         4.0   pierced by the 3.2 mm rail slot
+#   arm boss     4.0   countersink 1.8 deep leaves 2.2 under the head
+#   ------------------
+#   8.0 mm  ->  M3 x 8. Countersunk or pan head, both land flush.
+#
+# NOT an M3 x 10: it stands 2 mm proud on the SKIN side, which is the
+# forehead. The nut being the skin-side part is deliberate - it puts the
+# driver on the OUTSIDE, so an arm can be re-aimed with the silicone strip
+# still glued on.
+NUT_A = 5.4  # square M3 nut across the flats, measured     (mm)
+NUT_LANE = 5.8  # lane width: nut + 0.4, slides without rattle (mm)
+NUT_T = 1.8  # square nut thickness                         (mm)
+CSK_D = 6.0  # M3 countersunk head diameter                  (mm)
+CSK_T = 1.8  # ... and its height, so the countersink depth  (mm)
+BOLT_L = 8.0  # the one bolt length this whole band uses      (mm)
+PIVOT_R = BAND_H / 2.0  # round pad: rotating sweeps nothing new  (mm)
+PIVOT_BOSS_T = 4.0  # pad at the pivot, so the csk leaves 2.2     (mm)
+PIVOT_FILLET = 1.2  # the boss's top edge, so it is not harsh     (mm)
+# A cap over the bolt, in wood or brass. Seven of them, all the same part.
+# README.md, "Dressing the band", has why it goes on the boss and not on
+# the band's face, and what it costs (nothing).
+PAD_CAP_D = 16.0  # 0.5 mm inside the pad's edge, and a 5/8 in plug  (mm)
+PAD_CAP_T = 3.0  # cap thickness - the dial, if it wants more bulk   (mm)
+PAD_CAP_RELIEF_D = 7.0  # clears the csk head, and takes the squeeze-out (mm)
+PAD_CAP_RELIEF_T = 1.0  # ... and how deep                              (mm)
+PAD_CAP_R = 0.6  # rim radius: this one sits in hair all day         (mm)
+
+# --- Wooden cover plates ---------------------------------------------------
+# Machined, curved, one per plate of the band, bolted down on the arm bolts
+# that are already there. They have to be: a plate leaves 4.0 mm past the end
+# of its rail slot and an M3 with WALL_MIN needs 11.2, so there is nowhere for
+# a fixing of their own, and the only other anchorage is an arch - which is
+# the one place stiffening the band actually costs something.
+#
+# A CHANNEL, not a flat plate. The keystone and mastoid covers sit on one bolt
+# each and would otherwise swing when the arm is turned; gripping the band's
+# top and bottom edges stops that without touching the band. The temple cover
+# has two bolts and does not need it, but gets the same section anyway.
+#
+# README.md, "Dressing the band", has the stiffness arithmetic.
+WOOD_T = 7.0  # wood over the band's outer face                   (mm)
+WOOD_FLANGE_D = 3.0  # how far the flanges reach down the sides   (mm)
+WOOD_FLANGE_T = 3.0  # flange thickness, above and below the band (mm)
+WOOD_GAP = 0.2  # slip fit over the band's height                 (mm)
+WOOD_NOTCH = 2 * PIVOT_R + 3.0  # arc cleared for one arm pad     (mm)
+WOOD_BOLT_D = 3.4  # clearance, not a pivot - the band locates it (mm)
+WOOD_R = 1.5  # machined edge radius                              (mm)
+# A flange run shorter than this is taken off rather than left standing.
+# The arms sit near the ends of the temple plate, so the flange there comes
+# out as three tabs of 2.2, 2.6 and 4.2 mm - short grain across the width of
+# the piece, which in any hardwood snaps off the first time the cover is
+# handled. That cover has two bolts and does not need a flange at all; the
+# single-bolt covers keep theirs, which is where the anti-rotation is
+# actually needed.
+WOOD_FLANGE_MIN = 6.0  # shortest flange run worth leaving on        (mm)
+
+# --- Silicone comfort strip ------------------------------------------------
+# 14.7 mm measured across, so 15 nominal, 3 mm thick, in hand. It glues to
+# the band's inner face and bridges the nut lane unglued, so a nut still
+# slides underneath it. That is why the lane is a closed-section channel and
+# not just a counterbore at each station.
+SIL_W = 15.0  # strip width, 14.7 measured                    (mm)
+SIL_T = 3.0  # strip thickness                               (mm)
+SIL_LIP = 0.6  # locating lip, proud of the inner face        (mm)
+SIL_LIP_H = 0.8  # ... and how much of the band's edge it takes (mm)
+SIL_LUG = 6.0  # one lip segment                               (mm)
+SIL_LUG_GAP = 4.0  # and the gap to the next                   (mm)
+SIL_LUG_END = 2.0  # clear of a plate's end, to miss the arch fillet (mm)
+
+# --- The thinnest wall anywhere -------------------------------------------
+# 4.0 mm, and it is a floor rather than a target. The v3 part that broke
+# was a 2.75 mm wall beside a webbing slot under permanent elastic load,
+# and every wall of that kind is now sized from this. 4.0 is 10 perimeters
+# at 0.4, so it is solid rather than two shells around sparse infill.
+WALL_MIN = 4.0  # material beside any slot that carries load  (mm)
+WALL_COMP = 2.0  # ... in COMPRESSION under a fastener head   (mm)
+#   A lower floor on purpose. The wall that broke was 2.75 mm in
+#   TENSION beside a slot with elastic pulling on it all day. Material
+#   under a bolt head is squeezed, which is the direction a printed
+#   part is strongest in, and these bolts are nipped to hold a pivot -
+#   about 0.1 Nm - not torqued down. The one real risk is a countersunk
+#   head WEDGING a thin boss apart, so every csk here keeps at least
+#   3.5 mm of wall around the cone to take that hoop load.
+SOFTEN_R = 1.2  # radius at a step - see soften()              (mm)
+ARRIS_R = 1.0  # radius along the band's visible long edges    (mm)
+HOLE_MARGIN = 24.0  # no holes within this arc length of an end
+
+# --- v3 band ---------------------------------------------------------------
+# The band must be BAND_H tall wherever an arm clamps, because PAD_HALF_U is
+# half of it. Everywhere else it can be V3_NECK. Those full-height stretches
+# are worked out from the arms themselves rather than typed: each arm's clamp
+# pad across the fitted head range, merged where two of them nearly touch.
+#
+# What comes out is a keystone across the brow, an arch, a temple plate, and
+# - if TP9/TP10 stay on the band - a second arch and a mastoid plate. The top
+# edge stays straight and the arches cut up from below, which is the shape a
+# circlet wants and also the direction the band should stay soft in.
+V3_HEADS = (52.8, 59.3)  # circumference range the slot must cover    (cm)
+V3_NECK = 10.0  # band height in an arch                      (mm)
+# v4 takes the arch out of BOTH edges, 3.5 mm each, not 8 mm off one. Two
+# reasons and the second is the real one:
+#   * an 18 mm neck does not fit in a 17 mm band at all.
+#   * hung from one edge, an arch's centroid sat 3 mm off the plates', so
+#     every plate-to-arch step fed a bending moment into the band's own
+#     load path. Centred, the neck and the plates share a neutral axis.
+# It also frees the TOP edge for the crown lug, which is why the band is no
+# longer exported upside down.
+V3_MIN_ARCH = 12.0  # shorter than this, merge the two plates     (mm)
+V3_EDGE = 4.0  # material past the last clamp pad            (mm)
+V3_SLOT_W = 3.2  # continuous slot - M3 in metal, no droop     (mm)
+V3_SLOT_INSET = 4.0  # slot stops this far inside a plate's end    (mm)
+# 2.5 was the v3 number and it is what broke: see README.md, "The wall that
+# broke". Both plate spans have 5 mm of margin either end, so this is free.
+
+# --- Crown strap, built into the band -------------------------------------
+# v4 moves the crown anchor off a bolted bracket and INTO the keystone, as a
+# lug rising above the band at theta = 0. The bracket had no home on a v3
+# band - its only clear window landed in an arch - and an integral lug has
+# no window to find. The back elastic now carries a sliding Y connector, so
+# the crown strap tees off the elastic instead of needing its own anchor.
+LUG_SLOT = 20.5  # webbing slot, along the band - 20 mm strap    (mm)
+LUG_SLOT_H = 4.0  # webbing slot, vertical                        (mm)
+LUG_BAR = 4.0  # material above the slot - it takes the pull    (mm)
+LUG_RISE = 7.0  # slot centre above the band's top edge         (mm)
+LUG_ARC = LUG_SLOT + 2 * WALL_MIN  # lug length along the band   (mm)
+# Off as of 2026-11-24, the owner's call: the elastic round the back holds
+# the band on its own, so the over-the-top crown strap is parked rather than
+# designed out. Turning it back on restores the lug, its slot, and the
+# relief in the keystone cover's top flange - nothing else changes.
+#
+# The keystone stays sized for the lug either way. v3_plan pulls it out to
+# LUG_ARC/2 + V3_EDGE + V3_SLOT_INSET, and without that pod_bias's own
+# window is only +-PIVOT_R: the keystone collapses to an 8 mm tab between
+# two 49 mm arches, which is a worse band whether or not a strap is fitted.
+CROWN_LUG = False
+#   DERIVED, not chosen. 26 was chosen and it left 2.75 mm of wall beside
+#   the webbing slot - the same figure as the v3 wall that actually broke,
+#   in the one part that takes the crown strap's whole pull.
+
+# The end fitting. v3 has no strap slots, so this is what the elastic pulls
+# on, and on the short band it is the yoke's anchor too - there being no
+# station clear of the arms on a 221 mm half-arc.
+#
+# It bolts into the far end of the rail slot and CANTILEVERS past the band,
+# which is the whole trick: the length a ladder-lock needs lives in a printed
+# part instead of in the band. Adding it to the band would have pushed the
+# long one out to 391 mm, longer than v1 - so the shrink would have been
+# imaginary.
+#
+# Bolt-to-band-end is V3_EDGE + V3_SLOT_INSET either way, so ONE part fits
+# both bands. At 59.3 cm the last arm's pad reaches over that bolt pair and
+# the two have to share it; at 55.8 cm there is 7.3 mm (long) or 3.3 mm
+# (short) of clearance. README.md, "v3".
+V3_END_T = 4.0  # plate thickness - matches PIVOT_BOSS_T so the
+#                 SAME M3 x 8 lands flush here too         (mm)
+V3_END_TAIL = 28.0  # free tail past the band's end              (mm)
+V3_END_FWD = 14.0  # plate reaches this far forward of the bolts (mm)
+V3_END_RISE = 8.0  # yoke slot centre above the band's top edge  (mm)
+V3_END_SLOT = 20.5  # webbing slot long dimension - 20 mm strap   (mm)
+V3_END_SLOT_H = 4.0  # webbing slot short dimension               (mm)
+
+# The elastic anchors on the BAND now, not on that fitting: one slot per end,
+# in a local rise. 20 mm webbing needs a 20.5 mm slot and the band is 17 mm
+# tall, so the band grows to END_BOSS_H over the last END_BOSS_ARC of each
+# end. Lying the slot along the arc instead would fit the height, but the
+# strap would then leave the band edge-on. README.md, "The elastic lands on
+# the band", has what it cost.
+END_BOSS_H = V3_END_SLOT + 2 * WALL_MIN  # 28.5: the slot plus its walls (mm)
+END_BOSS_ARC = V3_END_SLOT_H + 2 * WALL_MIN  # 12.0, along the band      (mm)
+
+STRAP_W = 20.0  # elastic webbing width                   (mm)
+STRAP_SLOT_W = 4.0  # slot width, along the band              (mm)
+STRAP_SLOT_1 = 8.0  # arc distance from the end to slot 1     (mm)
+STRAP_SLOT_2 = 18.0  # arc distance from the end to slot 2     (mm)
+
+# --- Yoke (the over-the-top strap) -----------------------------------------
+# A VR-headset crown strap. It does not carry much load - the whole assembly
+# weighs well under 100 g - but it fixes the band's HEIGHT positively instead
+# of by friction, which is what circumference tension is doing today. See
+# README.md, "v3", for the geometry and what it buys.
+#
+# One bracket, bolted to an existing hole pair, so the idea can be tested on
+# the band already printed. The bracket is YOKE_W wide, so what has to clear
+# an arm is +-YOKE_W/2 = 14 mm, NOT the arm's own PAD_HALF_V of 8.5.
+#
+# On that basis no single station is clear across the whole head range: the
+# centre would have to sit between 120.6 and 125.3 mm of arc, and the rail is
+# on a 10 mm pitch. Station 12 is clear to about a 57.5 cm head and station 13
+# from about 55.8 cm up, so every head has one - it just is not the same one.
+# 12 is right for the 55.8 cm default. v2's continuous slot removes the choice.
+# The part is symmetric about its own centreline - print two.
+YOKE_STATION = 12  # hole station the bracket bolts to, each side
+YOKE_W = 20.5 + 2 * WALL_MIN  # bracket width = slot + wall  (mm)
+#                 28.0 left 3.75 beside the slot, just under the floor
+YOKE_T = 4.0  # plate thickness - see V3_END_T              (mm)
+YOKE_SLOT_W = 20.5  # webbing slot, along the band - 20 mm strap (mm)
+YOKE_SLOT_H = 4.0  # webbing slot, vertical                     (mm)
+YOKE_RISE = 8.0  # slot centre above the band's top edge      (mm)
+YOKE_BAR = 4.0  # material above the slot - it takes the pull (mm)
+
+# --- Electrode cup ---------------------------------------------------------
+# Standard gold-plated EEG cup: 10 mm rim, ~4 mm dome, wire off the top.
+# Silver-cloth DRY electrodes on a standard ECG snap, not wet gold cups.
+#
+# The stack, skin outward:
+#
+#     skin | squidgy silver-cloth dome | arm tip land | snap socket + lead
+#                                       ^^^^^^^^^^^^^
+#                       0.8 mm, pierced by SNAP_HOLE_D
+#
+# The electrode's male stud passes through the land and the lead's female
+# snap clips on behind it, so the SNAP clamps the arm - the plastic grips
+# nothing. That is why the land is PLATE_T and not a thick boss: the stud
+# only stands 3.0-4.0 mm proud, and the snap needs ~2.5 mm of it to latch.
+# Every millimetre of plastic in the hole is a millimetre the snap loses.
+#
+# Nominal 4.0 mm adult ECG snap: 4.0 mm tip, 3.0-3.2 mm neck, 3.0-4.0 mm
+# tall. Holter kit is sometimes 3.5 mm instead - test_fit settles it.
+SNAP_TIP_D = 4.0  # stud tip, the widest part it must pass (mm)
+SNAP_HOLE_D = 4.5  # hole in the land - CLEARANCE, not a grip  (mm)
+SNAP_POST_H = 3.5  # how far the stud stands off the backing   (mm)
+LAND_T = 0.8  # land thickness at the snap - keep thin    (mm)
+
+# ONE land fits every electrode, because they all share the 4.0 mm stud:
+# 12 mm cloth, 18 mm cloth and disposable adhesive ECG pads alike. So the
+# arms do not care which has arrived - print once, swap electrodes freely.
+#
+# The land is sized off the SMALLEST dome in hand, minus a margin so the
+# plastic edge always sits inside the dome's. Going smaller still would be
+# fine for skin but the snap housing needs something to bear on.
+ELECTRODE_SIZES = (16.7, 18.0)  # the white domed pair, measured       (mm)
+# The 12 mm cups are out: the coloured ones are INSET in their housing, so
+# the cloth sits proud of the plastic and makes contact first. Dropping
+# them lets the land grow to the TIP_R cap of 7.0 mm, which is more
+# bearing under the snap and a better-looking tip. User's call, 2026-11-22.
+DOME_MARGIN = 1.0  # plastic stops this far inside the dome    (mm)
+TIP_R = 7.0  # land radius cap                            (mm)
+SNAP_BEAR_R = 5.0  # land the snap housing must bear on        (mm)
+
+# The snap sits in a SLOT, not a hole, so the electrode slides along the arm
+# and the snap's own clamp locks it wherever you set it. This is the only
+# per-wearer adjustment the arms had none of - the band rail positions the
+# arm, the bend sets the standoff, and this sets the reach.
+#
+# It is not free: sliding toward the band shortens the working spring, and
+# k goes as 1/L^3. A flat 12 mm slot swung the forehead pod from 0.32 N to
+# 2.60 N, because its spring is only 17.7 mm long - unusable at the back
+# end, where no achievable fold angle gets the force back down.
+#
+# So the travel is a FRACTION of each arm's own spring instead of a fixed
+# length. At 25% the force spans about 2.1x end to end on every arm, short
+# spring or long, which a fold adjustment can actually absorb.
+SNAP_SLOT_FRAC = 0.25  # electrode travel, as a fraction of the spring
+
+# The clamp pad gets slots too, and these are the better adjustment: the
+# arm slides vertically against the band without changing the spring at
+# all, so the electrode moves with NO force penalty. The bolts still land
+# in the band's fixed hole pairs; it is the arm that slides.
+CLAMP_SLOT = 8.0  # vertical travel at the clamp pad          (mm)
+STRAIN_D = 3.2  # cable-tie hole for lead strain relief     (mm)
+# Lead-through for a 0.5 mm electrode wire. It lands in the rigid plate at
+# s = 10.8 on every arm, NOT at the spring - the springs root at 25 to 49.
+# Why 2.0 and not 2.5: README, "The arms".
+WIRE_LOOP_D = 2.0  # wire lead-through, in the plate past the pivot pad (mm)
+
+# --- Cable clip ------------------------------------------------------------
+# The tunnel size was right first time; the walls around it were not. The
+# shell was 8.0 mm across a 7.0 mm bore, which left 0.5 mm of PLA either
+# side - one perimeter - and it snapped on the first handling. The bore is
+# unchanged and the shell is now sized FROM it.
+CLIP_BORE_W = 7.0  # tunnel width - confirmed good on print 1   (mm)
+CLIP_BORE_H = 4.0  # tunnel height                              (mm)
+CLIP_WALL = 2.0  # wall around the tunnel - was 0.5            (mm)
+CLIP_GAP = 1.25  # clearance from the shell to the lower M3 hole  (mm)
+# Tunnel centre is DERIVED, not chosen. At a hard-coded -10 the shell sat
+# over the lower bolt hole - 1.25 mm in the original, 2.25 mm once the
+# walls were thickened - which roofed the hole at z=5 and left a blind
+# pocket a bolt could not pass through. Deriving it keeps the shell clear
+# whatever the bore width or wall thickness become.
+CLIP_Y = -(HOLE_D / 2.0 + CLIP_GAP + CLIP_BORE_W / 2.0 + CLIP_WALL)
+# A rectangular tunnel roof is a flat CLIP_BORE_W bridge - 7 mm of
+# unsupported PLA, which printed badly. The bore now peaks at 45 deg, so
+# the roof needs no support and the flat span drops to
+# CLIP_BORE_W - 2*CLIP_ROOF_TAPER = 3 mm, which bridges cleanly.
+CLIP_ROOF_TAPER = 2.0  # 45 deg peak above the straight section     (mm)
+
+# --- Plate thicknesses -----------------------------------------------------
+PLATE_T = 0.8  # the spring - 2 perimeters at 0.4 mm     (mm)
+# The spring is as wide as the band and forked down the middle. Stiffness
+# follows TOTAL MATERIAL width, not how it is spread, so two rails of the
+# old half-width press exactly as the old solid blade did - no arm got
+# longer and no electrode moved. README.md, "The springs are forked".
+SPRING_W = BAND_H  # overall spring width: the band, the pivot disc   (mm)
+SPRING_FORK_RAMP = 1.5  # the slot opens over this much from the root    (mm)
+SPRING_FORK_CLOSE = 1.2  # and shuts again over this much before the land (mm)
+# The outer edge comes in to meet the land over a MUCH longer run than the
+# slot takes to shut. Tied together they stepped 17 mm down to the 14 mm
+# land in 1.2 mm, which is a square shoulder right where the load crosses
+# into the electrode. Apart, the rails converge into the land and the slot
+# narrows with them.
+SPRING_FORK_SHOULDER = 5.0  # outer edge converges into the land over this (mm)
+SPRING_FORK_MIN = 2.0  # below this much fully-open slot, stay solid     (mm)
+WING_TUCK = 0.5  # the widened run starts this far inside the plate   (mm)
+SLOT_END_R = 1.0  # the slot's ends are round, this radius. A tapered end
+# is a knife-edge face OCC cannot triangulate, and a round end is the
+# better crack-stopper anyway                                         (mm)
+BEND_T = 1.6  # the bend zones - warm and form by hand  (mm)
+PAD_T = 3.0  # clamp pad and rigid sections, total     (mm)
+RIB_INSET = 1.2  # rigid ribs are inset from the edge      (mm)
+# No TIP_T any more. The old 2.5 mm boss existed to give a wet gold cup
+# something to grip; a snap needs the opposite, so the tip is LAND_T.
+
+# The pad is a DISC of PIVOT_R centred on the bolt, so rotating the arm
+# sweeps nothing new past the band's edges. These two are what the plate
+# planner needs: both are just the disc's radius.
+PAD_HALF_U = PIVOT_R  # pad half height = BAND_H / 2            (mm)
+PAD_HALF_V = PIVOT_R  # pad half width, along the band          (mm)
+
+# --- Material --------------------------------------------------------------
+# The spring is a cantilever: k = 3EI/L^3. Only E changes with filament, and
+# I is fixed by PLATE_T and the ribbon width, so a STIFFER filament needs a
+# LONGER spring for the same contact force - not a thinner one (0.8 mm is
+# already two perimeters) and not a narrower one (the cup would rock).
+#
+#   petg      2.0 GPa   the real one: tough, forms at ~80 C, does not creep
+#   pla       3.5 GPa   prototype only: forms at ~70 C, creeps under load
+#   petg_dry  1.14 GPa  NOT a spool. A lever on spring_plan(): E_ref/1.75
+#                       shortens the spring 17 %, so an arm printed in REAL
+#                       PETG presses with 1.75x the reference force - which
+#                       is what dry contacts want. README.md, "Printing",
+#                       has the why and the numbers.
+#
+# Every arm below is dimensioned for REF_MATERIAL. spring_plan() scales it.
+# All three sets are exported on every run - print the ones that match your
+# spool, and petg_dry only if you want dry force out of PETG.
+MATERIALS = {"petg": 2000.0, "pla": 3500.0, "petg_dry": 2000.0 / 1.75}  # E, MPa
+REF_MATERIAL = "petg"
+PREVIEW_MATERIAL = "pla"
+
+# Which spool each entry is actually printed in. Only petg_dry differs from
+# its own key, because its modulus is a lever and not a material.
+PRINTED_IN = {"petg": "petg", "pla": "pla", "petg_dry": "petg"}
+
+RIB_MIN = 3.0  # rigid rib floor. Was 6 to carry the tie hole,
+#              which v4 deletes, so the spring gets those 3 mm back.
+STRAIN_BACK = 6.0  # tie hole this far back from the spring root  (mm)
+STRAIN_MARGIN = 1.2  # rigid material left around the tie hole      (mm)
+
+# --- Arms ------------------------------------------------------------------
+# Every arm is a FLAT planar part that hangs DOWNWARD from the band, so the
+# M3 pair always lines up with the band's vertical hole pairs.
+#
+# Local frame, looking at the printed part lying on the bed:
+#   +u  down the arm. u = 0 is the band centreline, so the clamp pad
+#       spans u = -13 .. +13 and the band's bottom edge is at u = +13.
+#   +v  horizontal, along the band. For a right-hand part +v is FORWARD
+#       (toward the face) at the temple, and toward the MIDLINE at the
+#       forehead - see place_on_band().
+#
+# `halfw` tapers monotonically to the tip and the LAST value is special:
+# spring_force() takes the spring's second moment from halfw[-1] alone.
+# Widening the tip to blend it into the land - which v4 tried - doubles
+# the contact force without changing a single sched number. The tip's
+# appearance is the LAND's job, and that grew from r5.0 to r7.0 when the
+# 12 mm cups were dropped.
+#
+# `sched` is the thickness schedule along the centreline's arc length s:
+#   (s0, s1, thickness, inset). Everything is PLATE_T to start with and each
+#   entry adds material on the outward (away from skin) face only, so the
+#   skin side stays flat and the whole part prints with no support.
+#
+#   Read it as: clamp pad, bend zone, rigid rib - in that order. The LAST
+#   entry is the rib, and where it ENDS is the spring root: everything past
+#   it is bare PLATE_T and is the spring. So the spring's length is
+#   sum(segments) - sched[-1][1], which is what spring_plan() works on.
+#
+# A BEND ZONE is a BEND_T stretch. A planar arm cannot follow the head -
+# the skull falls away about 16 mm between the temple and the orbital rim -
+# so warm each bend zone with a hairdryer (~80 C for PETG) and form it to
+# the wearer once. It then holds. `bend_hint` is the angle to aim for.
+
+ARMS = {
+    "pod_forehead": dict(
+        # down past the band's edge, then an L turn so the spring can run
+        # sideways along the brow: there is no room for a 20 mm cantilever
+        # in the 20 mm between the band and AF7/AF8.
+        pts=[(0, 0), (13, 0), (18, 5), (21, 12), (22, 20), (22, 30)],
+        halfw=[PIVOT_R, PIVOT_R, 6.5, 4.5, 3.4, 2.75],
+        sched=[(0, 13, PAD_T, 0.0), (13, 22, BEND_T, 1.2), (22, 28, PAD_T, RIB_INSET)],
+        theta=48.0,  # band station, deg from forehead centre
+        bend_hint=16,
+    ),
+    "arm_rim": dict(
+        # the gaze pair. Down in front of the ear and forward along the
+        # orbital rim, to where a spectacle hinge sits.
+        #
+        # The bend zone is 8.7 mm rather than a round 10 so that a 45 mm
+        # former lands exactly on this arm's target fold - in ALL THREE
+        # sets at once, because the zone no longer changes with material.
+        pts=[(0, 0), (13, 0), (22, 4), (32, 10), (40, 16), (48, 25)],
+        halfw=[PIVOT_R, PIVOT_R, 7, 5.5, 4.8, 4.5],
+        sched=[(0, 13, PAD_T, 0.0), (13, 21.7, BEND_T, 1.2), (21.7, 33, PAD_T, RIB_INSET)],
+        theta=62.0,
+        bend_hint=17,
+    ),
+    "pod_bias": dict(
+        # BIAS / driven-right-leg return. ONE of these, not a pair.
+        #
+        # v4: STRAIGHT, at theta = 0. A straight arm's LENGTH IS ITS DROP, so
+        # 40 mm is the SHORTEST it can be and still have a spring - it lands
+        # above the brow ridge at the midline and presses 1.25 N, which only
+        # a DRL return can afford. README.md, "v4", has why.
+        pts=[(0, 0), (13, 0), (24, 0), (32, 0), (40, 0)],
+        halfw=[PIVOT_R, PIVOT_R, 5.5, 3.6, 2.75],
+        sched=[(0, 13, PAD_T, 0.0), (13, 22, BEND_T, 1.2), (22, 25, PAD_T, RIB_INSET)],
+        theta=0.0,
+        bend_hint=16,
+        single=True,  # BIAS needs one contact, not a left/right pair
+    ),
+    "arm_mastoid": dict(
+        # TP9 / TP10, onto the MASTOID PROCESS - the bony lump behind the
+        # earlobe, below the ear canal.
+        #
+        # v4 hooks the tip 13 mm FORWARD and takes bend_hint from 14 to 24:
+        # a straight drop from theta = 100 lands on the occipital hairline,
+        # not the mastoid. README.md, "v4", has the anatomy.
+        pts=[(0, 0), (13, 0), (28, 2), (46, 5), (60, 9), (72, 13)],
+        halfw=[PIVOT_R, PIVOT_R, 7, 5.5, 4.8, 4.5],
+        sched=[(0, 13, PAD_T, 0.0), (13, 23, BEND_T, 1.2), (23, 49, PAD_T, RIB_INSET)],
+        theta=100.0,
+        bend_hint=24,
+    ),
+}
+
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stl")
+SOFTENED = []  # what soften() actually managed, reported at the end
+
+
+# ===========================================================================
+# Head-frame helpers
+# ===========================================================================
+
+
+def ellipse_point(theta_deg: float, a: float = HEAD_A, b: float = HEAD_B):
+    """Plan-view point on the head ellipse. theta=0 is forehead centre, +right."""
+    t = math.radians(theta_deg)
+    return (a * math.sin(t), b * math.cos(t))
+
+
+def ellipse_tangent(theta_deg: float, a: float = HEAD_A, b: float = HEAD_B):
+    t = math.radians(theta_deg)
+    tx, ty = a * math.cos(t), -b * math.sin(t)
+    n = math.hypot(tx, ty)
+    return (tx / n, ty / n)
+
+
+def ellipse_normal(theta_deg: float, a: float = HEAD_A, b: float = HEAD_B):
+    """Outward unit normal in plan view."""
+    t = math.radians(theta_deg)
+    nx, ny = b * math.sin(t), a * math.cos(t)
+    n = math.hypot(nx, ny)
+    return (nx / n, ny / n)
+
+
+def arc_length(t0: float, t1: float, steps: int = 2000) -> float:
+    """Arc length of the inner ellipse between two angles, in mm."""
+    total = 0.0
+    px, py = ellipse_point(t0)
+    for i in range(1, steps + 1):
+        t = t0 + (t1 - t0) * i / steps
+        x, y = ellipse_point(t)
+        total += math.hypot(x - px, y - py)
+        px, py = x, y
+    return total
+
+
+def crown_scale(z: float, c: float = None) -> float:
+    """How much the plan ellipse shrinks at height z above the canthus line."""
+    c = HEAD_C if c is None else c
+    return max(0.0, 1.0 - min(1.0, (abs(z) / c) ** HEAD_N)) ** (1.0 / HEAD_N)
+
+
+def coronal_arc(a: float = None, c: float = None, steps: int = 20000) -> float:
+    """Bitragion coronal arc: ear to ear straight over the crown, in mm."""
+    a = HEAD_A if a is None else a
+    c = HEAD_C if c is None else c
+    total, px, pz = 0.0, a, 0.0
+    for i in range(1, steps + 1):
+        z = c * i / steps
+        x = a * crown_scale(z, c)
+        total += math.hypot(x - px, z - pz)
+        px, pz = x, z
+    return 2 * total
+
+
+def yoke_strap(theta_deg: float, a=None, b=None, c=None, steps: int = 20000):
+    """Strap arc from one anchor over the crown to the other, plus its rise.
+
+    The anchor sits on the band's TOP edge, at BAND_Z + BAND_H/2. The path is
+    the plane section through both anchors and the vertex; for a symmetric
+    pair that plane contains the x direction, so it is fixed by the straight
+    (y, z) line from anchor to vertex, and x follows from the plan ellipse at
+    that height. Returns (length mm, rise deg at the anchor, anchor xyz).
+    """
+    a = HEAD_A if a is None else a
+    b = HEAD_B if b is None else b
+    c = HEAD_C if c is None else c
+    z0 = BAND_Z + BAND_H / 2.0
+    s0 = crown_scale(z0, c)
+    t = math.radians(theta_deg)
+    ax, ay = a * s0 * math.sin(t), b * s0 * math.cos(t)
+    half, px, py, pz, rise = 0.0, ax, ay, z0, None
+    for i in range(1, steps + 1):
+        z = z0 + (c - z0) * i / steps
+        y = ay * (c - z) / (c - z0)
+        s = crown_scale(z, c)
+        x = 0.0 if s < 1e-9 else a * s * math.sqrt(max(0.0, 1.0 - (y / (b * s)) ** 2))
+        half += math.sqrt((x - px) ** 2 + (y - py) ** 2 + (z - pz) ** 2)
+        if rise is None:
+            rise = math.degrees(math.atan2(z - pz, math.hypot(x - px, y - py)))
+        px, py, pz = x, y, z
+    return 2 * half, rise, (ax, ay, z0)
+
+
+def theta_at_arc(target_s: float, t_start: float, direction: float) -> float:
+    """Walk round the ellipse from t_start until target_s mm of arc is covered."""
+    step = 0.05 * direction
+    t = t_start
+    s = 0.0
+    px, py = ellipse_point(t)
+    while s < target_s and abs(t) <= 179.0:
+        t += step
+        x, y = ellipse_point(t)
+        s += math.hypot(x - px, y - py)
+        px, py = x, y
+    return t
+
+
+# ===========================================================================
+# Profile helpers
+# ===========================================================================
+
+
+def v3_windows():
+    """Each arm's clamp-pad span in arc mm, across the fitted head range."""
+    out = {}
+    for name, spec in ARMS.items():
+        a0 = arc_length(0.0, spec["theta"])
+        arcs = [a0 * (c / (arc_length(-180.0, 180.0) / 10.0)) for c in V3_HEADS]
+        out[name] = (min(arcs) - PAD_HALF_V, max(arcs) + PAD_HALF_V)
+    return out
+
+
+def v3_plan(keep_mastoid=True):
+    """Full-height plates and the band's end, both in arc mm.
+
+    Windows closer together than V3_MIN_ARCH are merged, because an arch too
+    short to see is just a stress riser. The first plate is pulled out to the
+    midline so the brow is one keystone rather than a sliver either side of
+    centre - pod_bias only uses one side, but an asymmetric band looks broken.
+    """
+    w = v3_windows()
+    spans = sorted(w[n] for n in w if keep_mastoid or n != "arm_mastoid")
+    merged = []
+    for lo, hi in spans:
+        if merged and lo <= merged[-1][1] + V3_MIN_ARCH:
+            merged[-1][1] = max(merged[-1][1], hi)
+        else:
+            merged.append([lo, hi])
+    merged[0][0] = 0.0
+    # pod_bias moved to theta = 0 in v4, so its own window is only +-PIVOT_R
+    # and the keystone came out an 8 mm tab between two 49 mm arches. The
+    # keystone also carries the crown lug, whose pull is the largest single
+    # load on the band, so it is sized for the lug and not for the bias pad.
+    merged[0][1] = max(merged[0][1], LUG_ARC / 2.0 + V3_EDGE + V3_SLOT_INSET)
+    # The band has to reach past the elastic slot as well. The slot sits
+    # WALL_MIN clear of the rail slot's end and keeps WALL_MIN of its own
+    # past it, which is END_BOSS_ARC from where the rail slot stops - 4 mm
+    # more than V3_EDGE alone gives, on both bands.
+    anchor = (merged[-1][1] - V3_SLOT_INSET) + END_BOSS_ARC
+    return [tuple(m) for m in merged], max(merged[-1][1] + V3_EDGE, anchor)
+
+
+def soften(shape, pick, radius):
+    """Fillet whichever edges `pick` selects. Advisory: never fails the build.
+
+    A fillet on a boolean solid is the one operation here that OCC can refuse
+    for reasons that have nothing to do with the model being wrong, and a
+    part with a sharp edge still prints. So this never raises.
+
+    OCC fillets a SET at once and fails the whole set if any member fails,
+    and it gives two different ways for that to happen: a genuinely
+    impossible edge, like the lug's base corners where three faces meet
+    tighter than the radius the rest of the band takes happily, and a set
+    that fails although every member succeeds alone - all sixteen arch steps
+    did exactly that. So: try the whole set at descending radii first, and
+    only then drop the edges that take no radius at all and retry.
+
+    Doing it one edge at a time instead does NOT work, and the reason is
+    worth keeping: a fillet creates new edges in the same place, which match
+    the predicate again, so re-selecting hands back a fillet of a fillet and
+    the loop walks off the part. Select once, apply once.
+
+    Returns (shape, n_filleted, radius_used); n = 0 nothing matched,
+    -1 nothing took.
+    """
+    try:
+        es = [e for e in shape.edges() if pick(e)]
+    except Exception:
+        return shape, -1, 0.0
+    if not es:
+        return shape, 0, 0.0
+
+    ladder = (radius, radius * 0.66, radius * 0.4, radius * 0.25)
+    try:
+        return fillet(es, radius=radius), len(es), radius
+    except Exception:
+        pass
+
+    # MOST edges at the FULL radius beats ALL of them at a token one. The
+    # point of a radius at a step is the stress riser, and 0.3 mm on a 4 mm
+    # step is decoration - so drop the edges that cannot take the real
+    # radius before reaching for a smaller one.
+    good = []
+    for e in es:
+        try:
+            fillet([e], radius=radius)
+            good.append(e)
+        except Exception:
+            pass
+    if good and len(good) < len(es):
+        try:
+            return fillet(good, radius=radius), len(good), radius
+        except Exception:
+            pass
+    for r in ladder[1:]:
+        try:
+            return fillet(es, radius=r), len(es), r
+        except Exception:
+            continue
+    for r in ladder:
+        try:
+            return fillet(good, radius=r), len(good), r
+        except Exception:
+            continue
+    return shape, -1, 0.0
+
+
+def _radial_edge_at(z, tol=0.08, signed=False, length=None):
+    """An edge that runs across the band's thickness at this height.
+
+    These are the step corners: where the lug meets the band's top edge, and
+    where a plate drops into an arch. Both are stress risers that a radius
+    fixes, and both are a line of a known length at a known z.
+
+    `length` defaults to BAND_T. The lug and the elastic anchor are both
+    BAND_T - 0.4 thick, so their steps need their own pass - at the default
+    they miss by 0.4, which is outside the 0.35 window and silently leaves
+    the sharpest corners on the band unrounded.
+    """
+    want = BAND_T if length is None else length
+
+    def pick(e):
+        try:
+            c = e.center()
+            hit = (abs(c.Z - z) < tol) if signed else (abs(abs(c.Z) - abs(z)) < tol)
+            return hit and abs(e.length - want) < 0.35
+        except Exception:
+            return False
+    return pick
+
+
+def band_path(t0, t1, n=60, offset=None):
+    """A SPLINE through the band's centreline between two angles.
+
+    It has to be a spline, not a Polyline. A polyline path makes sweep()
+    mitre a prism at every vertex, and on a 180-segment path those mitres
+    self-intersect: the result still looks right and reports the right
+    bounding box, but its volume comes out at -2.85 cm3 against a true
+    23.0 and it is not a usable solid. A spline through the same points
+    gives 23.02 and is valid.
+    """
+    off = BAND_T / 2.0 if offset is None else offset
+    pts = []
+    for i in range(n + 1):
+        th = t0 + (t1 - t0) * i / n
+        px, py = ellipse_point(th)
+        nx, ny = ellipse_normal(th)
+        pts.append((px + nx * off, py + ny * off, 0.0))
+    return Spline(*pts), pts
+
+
+def swept_bar(t0, t1, height, thick, radius, z_centre=0.0, n=60,
+               r_shift=0.0):
+    """A length of band with ROUNDED long edges, swept along its own arc.
+
+    This is what replaces extrude(ring_face(...)) for anything that shows.
+    A prism's four long arrises are square, and on this band they are not
+    even single edges to fillet afterwards - ring_face samples the ellipse
+    into a polygon, so the top arris alone is some hundreds of 0.7 mm
+    segments. Rounding the PROFILE instead gets all four in one operation,
+    and leaves a smooth surface rather than a faceted one.
+    """
+    path, pts = band_path(t0, t1, n)
+    p0 = Vector(*pts[0])
+    tan = (Vector(*pts[1]) - p0).normalized()
+    pl = Plane(origin=p0, z_dir=tan, x_dir=Vector(0, 0, 1))
+    # In that plane +x is global +z and +y is INWARD, toward the head: the
+    # frame is tan x zhat, which comes out as minus the outward normal all
+    # the way round. r_shift therefore moves the profile toward the skin.
+    prof = Pos(0, r_shift, 0) * RectangleRounded(height, thick, radius)
+    bar = sweep(pl * prof, path, is_frenet=True)
+    return Pos(0, 0, z_centre) * bar
+
+
+def _arris_at(sign):
+    """A long edge lying in a horizontal plane: the band's visible corners.
+
+    These are the arrises you see and feel - the top and bottom edges of the
+    band, the edges of each arch, and the lug's outline - as opposed to the
+    short radial edges at a step, which _radial_edge_at picks.
+
+    The |z| test is not cosmetic. The rail slot's edges sit at +-1.6 and the
+    nut lane's at +-2.9, and the nut bears on only 1.3 mm of ledge between
+    them: a 1 mm round there would eat most of it. So everything within
+    4.5 mm of the centreline is left square on purpose.
+    """
+    def pick(e):
+        try:
+            bb = e.bounding_box()
+            z = bb.center().Z
+            return (bb.size.Z < 0.1 and e.length > 8.0
+                    and abs(z) > 4.5 and (z > 0) == (sign > 0))
+        except Exception:
+            return False
+    return pick
+
+
+def ring_face(t0, t1, din=0.0, dout=0.0):
+    """Plan-view annulus segment: skin side to outer face, between two angles."""
+    n = max(8, int(abs(t1 - t0) * 2))
+    inner, outer = [], []
+    for i in range(n + 1):
+        th = t0 + (t1 - t0) * i / n
+        px, py = ellipse_point(th)
+        nx, ny = ellipse_normal(th)
+        inner.append((px - nx * din, py - ny * din))
+        outer.append((px + nx * (BAND_T + dout), py + ny * (BAND_T + dout)))
+    return face_from(outer + inner[::-1])
+
+
+def ribbon(pts, halfw):
+    """Outline polygon of a variable-width ribbon along a centreline."""
+    n = len(pts)
+    left, right = [], []
+    for i, (x, y) in enumerate(pts):
+        if i == 0:
+            tx, ty = pts[1][0] - x, pts[1][1] - y
+        elif i == n - 1:
+            tx, ty = x - pts[-2][0], y - pts[-2][1]
+        else:
+            tx, ty = pts[i + 1][0] - pts[i - 1][0], pts[i + 1][1] - pts[i - 1][1]
+        m = math.hypot(tx, ty)
+        tx, ty = tx / m, ty / m
+        nx, ny = -ty, tx
+        w = halfw[i]
+        left.append((x + nx * w, y + ny * w))
+        right.append((x - nx * w, y - ny * w))
+    return left + right[::-1]
+
+
+def face_from(poly):
+    pts3 = [(p[0], p[1], 0.0) for p in poly]
+    return make_face(Polyline(*pts3, close=True))
+
+
+def cumulative_s(pts):
+    s = [0.0]
+    for i in range(1, len(pts)):
+        s.append(s[-1] + math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]))
+    return s
+
+
+def sample_at(pts, halfw, s, target):
+    """Interpolate centreline point and half-width at arc length `target`."""
+    target = max(s[0], min(s[-1], target))
+    for i in range(len(s) - 1):
+        if s[i] <= target <= s[i + 1]:
+            span = s[i + 1] - s[i]
+            f = 0.0 if span < 1e-9 else (target - s[i]) / span
+            x = pts[i][0] + f * (pts[i + 1][0] - pts[i][0])
+            y = pts[i][1] + f * (pts[i + 1][1] - pts[i][1])
+            w = halfw[i] + f * (halfw[i + 1] - halfw[i])
+            return (x, y), w
+    return pts[-1], halfw[-1]
+
+
+def spring_plan(spec, material=REF_MATERIAL):
+    """Scale an arm's spring to a filament, and re-place its tie hole.
+
+    k = 3EI/L^3, so matching REF_MATERIAL's contact force in a stiffer
+    filament needs a spring (E/E_ref)^(1/3) longer. That length is taken out
+    of the rigid rib, which sits between the bend zone and the spring. The
+    bend zone only gives ground once the rib would drop below RIB_MIN, since
+    a shorter bend zone means a tighter fold.
+
+    The tie hole then goes as close to the spring root as the rib allows,
+    with STRAIN_MARGIN of rigid material all round. It must never land in a
+    bend zone: a 3.2 mm hole through 1.6 mm of plate, at the exact line you
+    fold, is a crack waiting to happen - in PLA especially.
+
+    Returns (sched, spring_s, strain_s) in arc length along the centreline.
+    """
+    scale = (MATERIALS[material] / MATERIALS[REF_MATERIAL]) ** (1.0 / 3.0)
+    total = cumulative_s(spec["pts"])[-1]
+    sched = [list(e) for e in spec["sched"]]
+
+    # stretch the spring, and let the rib absorb it
+    rib = sched[-1]
+    rib[1] = total - (total - rib[1]) * scale
+    rib[0] = min(rib[0], rib[1] - RIB_MIN)
+    for e in sched[:-1]:
+        e[1] = min(e[1], rib[0])
+        e[0] = min(e[0], e[1])
+
+    lo = rib[0] + STRAIN_D / 2.0 + STRAIN_MARGIN
+    hi = rib[1] - STRAIN_D / 2.0 - STRAIN_MARGIN
+    strain_s = max(lo, min(hi, rib[1] - STRAIN_BACK))
+    return [tuple(e) for e in sched], rib[1], strain_s
+
+
+def fork_profile(pts, halfw, rib_s, spring_s, land_s):
+    """Stations along the forked spring: (point, outer half-width, slot half-width).
+
+    Rail width is the ORIGINAL halfw at every station, so spring_force needs
+    no change - see README.md, "The springs are forked", for why that holds.
+
+    The stations are SPARSE on purpose: the centreline's own vertices plus
+    the few points where the profile changes slope. Resampling this every
+    0.4 mm looks tidier and breaks the mesh - `ribbon` takes its normal from
+    pts[i-1]..pts[i+1], so on a dense run through a corner the normal turns
+    inside 1 mm, and an 8.5 mm offset then folds back through itself. That
+    cost 948 non-manifold edges on pod_forehead before it was caught.
+    """
+    span = land_s - spring_s
+    ramp, shut = SPRING_FORK_RAMP, SPRING_FORK_CLOSE
+    shoulder = SPRING_FORK_SHOULDER
+    if span < ramp + shoulder + SPRING_FORK_MIN:
+        room = span - SPRING_FORK_MIN
+        if room <= 0.2:
+            return []  # nothing worth forking
+        k = room / (ramp + shoulder)
+        ramp, shoulder = ramp * k, shoulder * k
+        shut = min(shut, shoulder)
+
+    cs = cumulative_s(pts)
+    hw = SPRING_W / 2.0
+    land_r = land_radius()
+    marks = [rib_s, spring_s, spring_s + ramp,
+             land_s - shoulder, land_s - shut, land_s]
+    marks += [v for v in cs if rib_s < v < land_s]
+    stations = []
+    for t in sorted(marks):
+        if rib_s - 1e-9 <= t <= land_s + 1e-9 and (
+                not stations or t - stations[-1] > 1e-6):
+            stations.append(min(max(t, rib_s), land_s))
+
+    flare = max(spring_s - rib_s, 1e-6)
+    rows = []
+    for t in stations:
+        (x, y), w = sample_at(pts, halfw, cs, t)
+        a_out = min(1.0, max(0.0, (t - rib_s) / flare))
+        b_sh = min(1.0, (land_s - t) / shoulder) if shoulder > 0 else 1.0
+        b_sl = min(1.0, (land_s - t) / shut) if shut > 0 else 1.0
+        outer = w + (hw - w) * a_out
+        if b_sh < 1.0:
+            outer = land_r + (outer - land_r) * b_sh   # converge into the land
+        outer = max(outer, w)
+        a_slot = min(1.0, max(0.0, (t - spring_s) / ramp)) if ramp > 0 else 1.0
+        rows.append(((x, y), outer, max(0.0, (outer - w) * a_slot * b_sl)))
+
+    # Tuck the widened run's first station INSIDE the plate it grows out of.
+    # Left flush, its edge is coincident with the base ribbon's and the union
+    # pinches: one vertical edge ends up shared by four faces instead of two.
+    (x0, y0), o0, s0 = rows[0]
+    rows[0] = ((x0, y0), max(0.4, o0 - WING_TUCK), s0)
+    return rows
+
+
+def spring_force(spec, material, deflection=3.0, slot_offset=0.0, printed_in=None):
+    """Contact force at the electrode, from cantilever theory. Newtons.
+
+    `slot_offset` is where the electrode sits in its slot, negative toward
+    the band. It shortens the working spring, and k goes as 1/L^3, so this
+    is not a small effect - it is reported at both ends for that reason.
+
+    `material` picks the spring LENGTH, `printed_in` the E that length is
+    loaded with. They differ only for petg_dry, whose modulus is a lever and
+    not a spool: pass PRINTED_IN[material] and you get the force the arm in
+    your hand will press with, not the one its scaling pretended to.
+    """
+    _, spring_s, _ = spring_plan(spec, material)
+    length = cumulative_s(spec["pts"])[-1] - spring_s + slot_offset
+    inertia = 2 * spec["halfw"][-1] * PLATE_T**3 / 12.0
+    modulus = MATERIALS[printed_in or material]
+    return 3 * modulus * inertia / length**3 * deflection
+
+
+def head_position(spec, side=+1):
+    """Where an arm's electrode lands in head coordinates, as printed.
+
+    Mirrors place_on_band: local +u runs straight down, local +v runs along
+    n_hat x (-z_hat), which on the forehead points toward the midline. The
+    bend is NOT applied, so this is the flat-part position - good enough to
+    check that two electrodes are not fighting for the same patch of skin.
+    """
+    import math as _m
+    th = spec["theta"] * side
+    px, py = ellipse_point(th)
+    nx, ny = ellipse_normal(th)
+    u, v = spec["pts"][-1]
+    ox, oy = px + nx * BAND_T, py + ny * BAND_T
+    return (ox + v * -ny, oy + v * nx, BAND_Z - u)
+
+
+def tip_direction(spec):
+    """Unit vector along the arm's last segment - the way the slot runs."""
+    (x0, y0), (x1, y1) = spec["pts"][-2], spec["pts"][-1]
+    d = math.hypot(x1 - x0, y1 - y0)
+    return (x1 - x0) / d, (y1 - y0) / d
+
+
+def slot_travel(spec, material=REF_MATERIAL):
+    """Electrode travel for this arm: a fraction of its own spring."""
+    _, spring_s, _ = spring_plan(spec, material)
+    spring = cumulative_s(spec["pts"])[-1] - spring_s
+    return spec.get("slot", spring * SNAP_SLOT_FRAC)
+
+
+def slot_ends(spec, material=REF_MATERIAL):
+    """The two slot centres, nominal tip +- half the travel."""
+    tip = spec["pts"][-1]
+    dx, dy = tip_direction(spec)
+    half = slot_travel(spec, material) / 2.0
+    return ((tip[0] - dx * half, tip[1] - dy * half),
+            (tip[0] + dx * half, tip[1] + dy * half))
+
+
+def stadium(spec, radius, material=REF_MATERIAL):
+    """Faces making a stadium of the given radius along the slot axis.
+
+    Returned as a list because build123d unions the extruded solids more
+    reliably than it unions a mixed bag of sketches and faces.
+    """
+    a, b = slot_ends(spec, material)
+    faces = [Pos(a[0], a[1], 0) * Circle(radius)]
+    if math.hypot(b[0] - a[0], b[1] - a[1]) > 1e-9:
+        faces.append(Pos(b[0], b[1], 0) * Circle(radius))
+        faces.append(face_from(ribbon([a, b], [radius, radius])))
+    return faces
+
+
+def land_radius(spec=None):
+    """Radius of the snap land. One value for every arm and every electrode.
+
+    Bounded below by what the lead's snap housing has to bear on, and above
+    by the smallest dome in hand less DOME_MARGIN, so the printed edge
+    always sits inside the cloth. That makes a single set of arms work with
+    12 mm domes, 18 mm domes and disposable pads - they share the stud, and
+    the stud is the only thing the plastic actually touches.
+    """
+    smallest = min(ELECTRODE_SIZES)
+    return max(SNAP_BEAR_R, min(TIP_R, smallest / 2.0 - DOME_MARGIN))
+
+
+def slice_centreline(pts, halfw, s0, s1, inset):
+    """Centreline/width lists between two arc lengths, narrowed by `inset`."""
+    s = cumulative_s(pts)
+    s0 = max(0.0, s0)
+    s1 = min(s[-1], s1)
+    p0, w0 = sample_at(pts, halfw, s, s0)
+    cp, cw = [p0], [max(w0 - inset, 1.2)]
+    # EPS: a vertex sitting a hair from a clip boundary makes a degenerate
+    # segment, which OCC meshes as a null triangulation and leaves the solid
+    # non-manifold. Swallow any vertex within EPS of either end.
+    EPS = 0.3
+    for i, si in enumerate(s):
+        if s0 + EPS < si < s1 - EPS:
+            cp.append(pts[i])
+            cw.append(max(halfw[i] - inset, 1.2))
+    p1, w1 = sample_at(pts, halfw, s, s1)
+    cp.append(p1)
+    cw.append(max(w1 - inset, 1.2))
+    return cp, cw
+
+
+# ===========================================================================
+# Parts
+# ===========================================================================
+
+
+def build_band():
+    """The elliptical C. Printed lying flat: Z is the band height."""
+    t0, t1 = -BAND_SWEEP, BAND_SWEEP
+    steps = 240
+    inner, outer = [], []
+    for i in range(steps + 1):
+        th = t0 + (t1 - t0) * i / steps
+        px, py = ellipse_point(th)
+        nx, ny = ellipse_normal(th)
+        inner.append((px, py))
+        outer.append((px + nx * BAND_T, py + ny * BAND_T))
+    poly = outer + inner[::-1]
+    band = extrude(face_from(poly), amount=BAND_H)
+    band = Pos(0, 0, -BAND_H / 2) * band
+
+    # --- M3 hole stations, walking out from the forehead centre both ways ---
+    stations = []
+    for direction in (+1.0, -1.0):
+        s = 0.0
+        if direction < 0:
+            s = HOLE_PITCH  # don't double up on theta = 0
+        limit = arc_length(0.0, BAND_SWEEP) - HOLE_MARGIN
+        while s <= limit:
+            stations.append(theta_at_arc(s, 0.0, direction))
+            s += HOLE_PITCH
+    stations = sorted(set(round(t, 4) for t in stations))
+
+    for th in stations:
+        px, py = ellipse_point(th)
+        nx, ny = ellipse_normal(th)
+        tx, ty = ellipse_tangent(th)
+        pl = Plane(
+            origin=Vector(px + nx * BAND_T / 2, py + ny * BAND_T / 2, 0),
+            z_dir=Vector(nx, ny, 0),
+            x_dir=Vector(tx, ty, 0),
+        )
+        band -= pl * Cylinder(HOLE_D / 2, BAND_T * 4)
+
+    # --- strap slots, two per end, ladder-lock style ------------------------
+    for direction in (+1.0, -1.0):
+        end_t = BAND_SWEEP * direction
+        for s in (STRAP_SLOT_1, STRAP_SLOT_2):
+            th = theta_at_arc(arc_length(0.0, BAND_SWEEP) - s, 0.0, direction)
+            px, py = ellipse_point(th)
+            nx, ny = ellipse_normal(th)
+            tx, ty = ellipse_tangent(th)
+            pl = Plane(
+                origin=Vector(px + nx * BAND_T / 2, py + ny * BAND_T / 2, 0),
+                z_dir=Vector(nx, ny, 0),
+                x_dir=Vector(tx, ty, 0),
+            )
+            band -= pl * Box(STRAP_SLOT_W, STRAP_W, BAND_T * 4)
+
+    return band, stations
+
+
+def build_band_v3(keep_mastoid=True):
+    """The v3 band: tapered, with a continuous slot instead of a hole rail.
+
+    Built the same way it would be cut: a full-length spine at V3_NECK hung
+    from the straight top edge, plus full-height plates wherever an arm
+    clamps. The arches are what is left between them.
+
+    The slot runs within each plate, not the whole band - an arm only ever
+    clamps on a plate, and a slot crossing an arch would break out of an
+    18 mm neck, since the lower slot edge sits at -6.6 and the neck stops at
+    -5. That is the taper and the rail agreeing with each other rather than a
+    compromise.
+    """
+    plates, end_s = v3_plan(keep_mastoid)
+    end_t = theta_at_arc(end_s, 0.0, +1.0)
+    top = BAND_H / 2.0
+
+    # Cut the arches out of a full-height blank rather than joining plates to
+    # a spine. Plate and spine would share their inner and outer faces exactly
+    # - tangent along the whole length - and a union across coincident faces
+    # is what the solid kernel objects to. A cut has no such problem, and it
+    # is also how the part gets made: one blank, material removed.
+    band = swept_bar(-end_t, end_t, BAND_H, BAND_T, ARRIS_R)
+    for i in range(len(plates) - 1):
+        t0 = theta_at_arc(plates[i][1], 0.0, +1.0)
+        t1 = theta_at_arc(plates[i + 1][0], 0.0, +1.0)
+        for sgn in (+1, -1):
+            a, b = sorted((sgn * t0, sgn * t1))
+            h = (BAND_H - V3_NECK) / 2.0
+            cutter = extrude(ring_face(a, b, din=1.0, dout=1.0), amount=h)
+            band -= Pos(0, 0, -top) * cutter
+            band -= Pos(0, 0, top - h) * cutter
+
+    for lo, hi in plates:
+        # The keystone's run crosses the MIDLINE: pod_bias bolts at
+        # theta = 0 in v4, and the old inset left 5 mm of solid band
+        # exactly there. lo == 0 only ever means the keystone.
+        s0 = lo + V3_SLOT_INSET if lo > 0 else 0.0
+        s1 = hi - V3_SLOT_INSET
+        if s1 - s0 < V3_SLOT_W:
+            continue
+        t1 = theta_at_arc(s1, 0.0, +1.0)
+        t0 = theta_at_arc(s0, 0.0, +1.0) if s0 > 0 else 0.0
+        for sgn in (+1, -1):
+            a, b = sorted((sgn * t0, sgn * t1))
+            if abs(b - a) < 1e-6:
+                continue
+            # ONE rail on the centreline, and the nut lane over it. The
+            # lane is a channel, not a counterbore per station: the square
+            # nut has to be able to SLIDE along it, because that - not a
+            # slot in the arm - is where the fore-and-aft adjustment lives
+            # now. It opens on the skin face and the silicone strip bridges
+            # it, so a nut still travels with the strip glued on.
+            band -= Pos(0, 0, -V3_SLOT_W / 2.0) * extrude(
+                ring_face(a, b, din=1.0, dout=1.0), amount=V3_SLOT_W)
+            band -= Pos(0, 0, -NUT_LANE / 2.0) * extrude(
+                ring_face(a, b, din=1.0, dout=-(BAND_T - NUT_T)), amount=NUT_LANE)
+
+    # NO strap slots on this band, unlike v1. Two reasons, and the second one
+    # is why the first is not worth working around:
+    #
+    #   * They collide. The rail slot has to reach the last pad position, and
+    #     a ladder-lock pair needs ~26 mm of tail beyond it. On a band that
+    #     stops 4 mm past the last pad there is nowhere for them, and putting
+    #     them there anyway cuts the strip BETWEEN the two rail slots free -
+    #     two loose 0.12 cm3 offcuts, which is how this was found.
+    #   * v3 does not want them. The elastic and the yoke leg share one END
+    #     FITTING on one bolt pair, which is both tidier and shorter than a
+    #     strap-slot tail. That fitting is NOT modelled yet - it is the one
+    #     piece of v3 still missing, and on the long band it has to share
+    #     space with arm_mastoid, which is not yet resolved.
+    # --- crown strap lug, integral to the keystone -------------------------
+    # The v3 yoke_bracket had no home: its only window clear of both arm_rim
+    # and arm_mastoid across the head range landed in an ARCH, where there is
+    # neither slot nor full height. A lug grown out of the keystone has no
+    # window to find, and theta = 0 is also the best place for it - the crown
+    # strap's pull lands straight down the band's own centreline, and right
+    # on top of pod_bias, so the strap presses the bias contact in.
+    if CROWN_LUG:
+        lug_t = theta_at_arc(LUG_ARC / 2.0, 0.0, +1.0)
+        lug_h = LUG_RISE + LUG_SLOT_H / 2.0 + LUG_BAR
+        # Swept too, and 0.4 mm thinner than the band on purpose. Same thickness
+        # would make the lug's side faces exactly coincident with the band's over
+        # the 3 mm they overlap, and a union across tangent faces is the one
+        # thing the solid kernel objects to here - the arches are cut rather than
+        # joined for the same reason. Inset, the union is clean and the 0.2 mm
+        # step either side reads as a deliberate shoulder.
+        lug_drop = 3.0
+        band += swept_bar(-lug_t, lug_t, lug_h + lug_drop, BAND_T - 0.4, ARRIS_R,
+                          z_centre=top + lug_h / 2.0 - lug_drop / 2.0)
+        # Curved slot, not a straight box. The radius of curvature at theta = 0
+        # is a^2/b = 61 mm, so a 20.5 mm chord sags 0.9 mm - most of a 4 mm wall.
+        slot_t = theta_at_arc(LUG_SLOT / 2.0, 0.0, +1.0)
+        band -= Pos(0, 0, top + LUG_RISE - LUG_SLOT_H / 2.0) * extrude(
+            ring_face(-slot_t, slot_t, din=1.0, dout=1.0), amount=LUG_SLOT_H)
+
+    # --- the elastic anchor, one at each end -------------------------------
+    # The band rises to END_BOSS_H over the last END_BOSS_ARC of each end,
+    # because 20 mm webbing needs a 20.5 mm slot and the band is 17 mm tall.
+    #
+    # Unioned, and 0.4 mm thinner, for exactly the lug's reason: at the full
+    # BAND_T the boss's side faces would be coincident with the band's over
+    # the whole overlap. It is NOT cut from a taller blank either, which was
+    # the other way to avoid that union - cutting the blank back to BAND_H
+    # leaves the band's long arrises as sharp cut edges, and a 1.0 round-over
+    # will not then take beside the 1.2 step fillets: the arris pass dropped
+    # from every edge to 4 of 36 on one side and none on the other.
+    boss_t = theta_at_arc(end_s - END_BOSS_ARC, 0.0, +1.0)
+    for sgn in (+1, -1):
+        a, b = sorted((sgn * boss_t, sgn * end_t))
+        band += swept_bar(a, b, END_BOSS_H, BAND_T - 0.4, ARRIS_R)
+
+    # --- the elastic, one slot through each end anchor ---------------------
+    # Centred in the boss, so WALL_MIN of material either side along the arc
+    # and WALL_MIN above and below. The strap runs rearward off the band's
+    # end, so the slot's long axis is vertical, across the webbing's width.
+    smid = end_s - END_BOSS_ARC / 2.0
+    e0 = theta_at_arc(smid - V3_END_SLOT_H / 2.0, 0.0, +1.0)
+    e1 = theta_at_arc(smid + V3_END_SLOT_H / 2.0, 0.0, +1.0)
+    for sgn in (+1, -1):
+        a, b = sorted((sgn * e0, sgn * e1))
+        band -= Pos(0, 0, -V3_END_SLOT / 2.0) * extrude(
+            ring_face(a, b, din=1.0, dout=1.0), amount=V3_END_SLOT)
+
+    # Radius every step in the band. Two kinds, both square internal corners
+    # in a part loaded in bending, which is where a crack starts:
+    #   * the lug meeting the band's top edge, which takes the crown strap's
+    #     entire pull;
+    #   * each plate dropping into an arch, which has been a noted loose end
+    #     since v3 and is now two steps per end rather than one, because the
+    #     arch is centred.
+    band, n_top, r_top = soften(band, _radial_edge_at(top), SOFTEN_R)
+    # The lug and the two anchors are BAND_T - 0.4 thick, so their steps are
+    # 3.6 mm edges and the pass above misses them.
+    band, n_in, r_in = soften(
+        band, _radial_edge_at(top, length=BAND_T - 0.4), SOFTEN_R)
+    nk = V3_NECK / 2.0
+    band, n_up, r_up = soften(band, _radial_edge_at(+nk, signed=True), SOFTEN_R)
+    band, n_dn, r_dn = soften(band, _radial_edge_at(-nk, signed=True), SOFTEN_R)
+    n_arch = (n_up if n_up > 0 else 0) + (n_dn if n_dn > 0 else 0)
+    r_arch = max(r_up, r_dn)
+    if n_arch == 0:
+        n_arch = -1
+
+    # ... and only now the long arrises. This pass has to come LAST: it
+    # shortens the radial edges at every step, so _radial_edge_at would stop
+    # recognising them by length if the order were reversed.
+    # Split by sign for the same reason the arch steps are: the two halves
+    # modify the same faces and OCC refuses the pair although each is fine.
+    band, n_au, r_au = soften(band, _arris_at(+1), ARRIS_R)
+    band, n_ad, r_ad = soften(band, _arris_at(-1), ARRIS_R)
+    SOFTENED.append(("  arrises", (n_au, r_au), (n_ad, r_ad)))
+
+    # Locating lips for the silicone strip, a channel exactly SIL_W wide.
+    #
+    # LAST, after every fillet pass, and that is not tidiness: _arris_at
+    # picks any long edge with |z| > 4.5, so a lip added earlier would have
+    # its own edges rounded at r1.0 and an 0.8 mm lip would simply vanish.
+    #
+    # INTERRUPTED, and that is not tidiness either. Hoop stiffness goes as
+    # h.t^3 and these sit at the full band thickness, so a continuous pair
+    # of rails costs 7 % - as much as the 16 -> 17 change did. At 6 on,
+    # 4 off it is 4 %, the strip is just as located, and you can see its
+    # edge between the segments while the glue goes off. See README.md,
+    # "Guiding the strip".
+    #
+    # Plates only. An arch is 10 mm tall and a 14.7 strip does not fit it.
+    lip_t = SIL_LIP + BAND_T / 2.0          # out to the band's centreline
+    for lo, hi in plates:
+        s = lo + SIL_LUG_END
+        while s + SIL_LUG <= hi - SIL_LUG_END:
+            u0 = theta_at_arc(s, 0.0, +1.0)
+            u1 = theta_at_arc(s + SIL_LUG, 0.0, +1.0)
+            for sgn in (+1, -1):
+                a, b = sorted((sgn * u0, sgn * u1))
+                if abs(b - a) < 1e-6:
+                    continue
+                for zs in (+1, -1):
+                    band += swept_bar(
+                        a, b, SIL_LIP_H, lip_t, 0.2,
+                        z_centre=zs * (SIL_W / 2.0 + SIL_LIP_H / 2.0),
+                        r_shift=(BAND_T - lip_t) / 2.0 + SIL_LIP)
+            s += SIL_LUG + SIL_LUG_GAP
+
+    return band, plates, end_s
+
+
+def build_end_fitting():
+    """The band's end: the elastic on a tail, one bolt. That is all it is now.
+
+    OPTIONAL as of the integral anchor - the band carries its own elastic
+    slot at each end and does not need this part. Kept because it is still
+    the only way to move the anchor rearward of the band, which a head at
+    the top of the range may want. Nothing in the build requires it.
+
+    Local frame is the cable clip's: +x along the band, +y up with the band's
+    centreline at 0, extruded in +z which is OUTWARD. The tail runs toward
+    -x, which is REARWARD on the right-hand side - mirror it for the left,
+    where the same band transform makes +x the rear.
+
+    v4 deleted its yoke riser. v3 carried one as the fallback anchor for the
+    crown strap, because the yoke_bracket had no window to bolt to; the
+    keystone lug plus the sliding Y connector replace both, and the crown
+    strap no longer touches this part.
+
+    It is TALLER than the band, 28.5 against 17, and that is not a mistake:
+    20 mm webbing needs a 20.5 mm slot, which no longer fits inside a 17 mm
+    band. It overhangs 5.75 mm either way at the band's end, where there is
+    nothing to foul.
+
+    Flat, and printed flat. The 20.5 mm of band it covers would gap 0.4 mm at
+    a 110 mm radius if the band were rigid, but flattening that chord is
+    in-plane bending, the direction the band is deliberately limp in.
+    """
+    to_end = V3_EDGE + V3_SLOT_INSET          # bolt to the band's end
+    tail_hw = V3_END_SLOT / 2.0 + 4.0         # 4 mm of material past the slot
+    tail_x = -(to_end + V3_END_TAIL)
+
+    part = extrude(face_from([
+        (V3_END_FWD, -tail_hw),
+        (V3_END_FWD, tail_hw),
+        (tail_x, tail_hw),
+        (tail_x, -tail_hw),
+    ]), amount=V3_END_T)
+
+    # elastic: webbing runs rearward, so its slot stands ACROSS the tail
+    part -= Pos(tail_x + V3_END_TAIL / 2.5, 0, -1) * Box(
+        V3_END_SLOT_H, V3_END_SLOT, V3_END_T + 4,
+        align=(Align.CENTER, Align.CENTER, Align.MIN))
+
+    part -= Pos(0, 0, -1) * Cylinder(
+        HOLE_D / 2, V3_END_T + 4, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    part -= Pos(0, 0, V3_END_T - CSK_T) * Cone(
+        HOLE_D / 2, CSK_D / 2, CSK_T, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    return part
+
+
+def build_arm(spec, material=REF_MATERIAL):
+    """A flat planar arm, built in the XY plane, extruded up in +Z.
+
+    +Z is the OUTWARD face. The skin side stays flat at Z=0, so the part
+    prints straight onto the bed with no support.
+
+    `material` only moves the spring root and the tie hole - the outline,
+    the snap position and the clamp holes are identical in every filament.
+    """
+    pts, halfw = spec["pts"], spec["halfw"]
+    tip = pts[-1]
+    sched, _spring_s, strain_s = spring_plan(spec, material)
+    land_r = land_radius(spec)
+
+    # base plate: the whole ribbon at PLATE_T, plus the slotted snap land
+    arm = extrude(face_from(ribbon(pts, halfw)), amount=PLATE_T)
+    for f in stadium(spec, land_r, material):
+        arm += extrude(f, amount=PLATE_T)
+
+    # Widen the spring to SPRING_W and split it into two rails. The outer
+    # edge ramps out from the rib so the slot opens from nothing instead of
+    # starting as a notch, and shoulders down to the land radius so the
+    # electrode still bears on solid plastic.
+    spring_s = sched[-1][1]
+    land_s = (cumulative_s(pts)[-1] - slot_travel(spec, material) / 2.0
+              - land_r)
+    rows = fork_profile(pts, halfw, sched[-1][0], spring_s, land_s)
+    if rows:
+        fpts = [r[0] for r in rows]
+        arm += extrude(face_from(ribbon(fpts, [r[1] for r in rows])),
+                       amount=PLATE_T)
+        # Round ends, not tapered ones: a taper to zero is two coincident
+        # points at the ribbon's end, and even floored to a sliver it is a
+        # face too thin for OCC to triangulate - which silently drops it
+        # and leaves a hole in the exported mesh.
+        slot_hw = [r[2] for r in rows]
+        live = [i for i, v in enumerate(slot_hw) if v >= SLOT_END_R]
+        if len(live) >= 2:
+            i0, i1 = live[0], live[-1]
+            spts = [rows[i][0] for i in range(i0, i1 + 1)]
+            shw = [max(slot_hw[i], SLOT_END_R) for i in range(i0, i1 + 1)]
+            cut = extrude(face_from(ribbon(spts, shw)), amount=PAD_T + 4)
+            for end in (spts[0], spts[-1]):
+                cut += extrude(Pos(end[0], end[1], 0) * Circle(SLOT_END_R),
+                               amount=PAD_T + 4)
+            arm -= Pos(0, 0, -1) * cut
+    else:
+        print("  %s/%s: spring too short to fork, left solid"
+              % (spec.get("_name", "arm"), material))
+
+    # The pivot pad is a DISC, centred on the single bolt. With one bolt the
+    # arm rotates, and a rectangular pad's top corner at (-8, 8) swings 2 mm
+    # ABOVE the band's edge at only 20 deg of rotation, which is exactly the
+    # catching the user hit. A disc of BAND_H/2 sweeps nothing new at any
+    # angle, and it is the reason the ribbon now starts AT the bolt rather
+    # than 13 mm above it.
+    arm += Cylinder(PIVOT_R, PAD_T, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    boss = Cylinder(PIVOT_R - 1.5, PIVOT_BOSS_T,
+                    align=(Align.CENTER, Align.CENTER, Align.MIN))
+    try:
+        boss = fillet(boss.edges().sort_by(Axis.Z)[-1], radius=PIVOT_FILLET)
+    except Exception:
+        pass  # a chamfered boss is nice, not load-bearing
+    arm += boss
+
+    # thickness schedule: pads, bend zones and rigid ribs
+    for s0, s1, thick, inset in sched:
+        if thick <= PLATE_T:
+            continue
+        cp, cw = slice_centreline(pts, halfw, s0 - 0.2, s1 + 0.2, inset)
+        if len(cp) >= 2:
+            arm += extrude(face_from(ribbon(cp, cw)), amount=thick)
+
+    # No boss at the tip. The land stays at LAND_T so the stud keeps as much
+    # of its 3.5 mm as possible for the snap to latch onto.
+    if LAND_T > PLATE_T:
+        for f in stadium(spec, land_r, material):
+            arm += extrude(f, amount=LAND_T)
+
+    # snap stud clearance: a slot, so the electrode slides and the snap locks
+    for f in stadium(spec, SNAP_HOLE_D / 2.0, material):
+        arm -= Pos(0, 0, -1) * extrude(f, amount=LAND_T + 4)
+
+    # ONE pivot hole, countersunk from the OUTWARD face. No slot: the
+    # fore-and-aft travel moved to the band's nut lane, which gives the whole
+    # plate run instead of CLAMP_SLOT's 8 mm, and the angle is now free
+    # rather than fixed by a second bolt.
+    arm -= Pos(0, 0, -1) * Cylinder(
+        HOLE_D / 2, PIVOT_BOSS_T + 4, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    arm -= Pos(0, 0, PIVOT_BOSS_T - CSK_T) * Cone(
+        HOLE_D / 2, CSK_D / 2, CSK_T, align=(Align.CENTER, Align.CENTER, Align.MIN))
+
+    # --- lead-through, at the spring root ---------------------------------
+    # The old cable-tie hole was on the OUTBOARD rib and went because it
+    # landed in the wrong place for either lead set; RIB_MIN dropped 6 -> 3
+    # with it, so that rib is now 3 mm long and a hole with STRAIN_MARGIN
+    # all round needs WIRE_LOOP_D + 2.4 = 4.9. It will never fit there again.
+    #
+    # This one is on the INBOARD rigid plate instead, as close to the bend
+    # zone as the margin allows. That is rigid material either way, so the
+    # spring pays nothing for it - which is the whole point: anything on the
+    # 0.8 mm spring itself stiffens it hard, and a lead left free to flex
+    # generates microvolts. See README.md and design-decisions.md section 8.
+    cs = cumulative_s(pts)
+    loop_s = sched[0][1] - WIRE_LOOP_D / 2.0 - STRAIN_MARGIN
+    loop_s = max(loop_s, PIVOT_R + WIRE_LOOP_D / 2.0 + STRAIN_MARGIN)
+    if loop_s < cs[-1]:
+        (lx, ly), lw = sample_at(pts, halfw, cs, loop_s)
+        if lw >= WIRE_LOOP_D / 2.0 + STRAIN_MARGIN:
+            arm -= Pos(lx, ly, -1) * Cylinder(
+                WIRE_LOOP_D / 2.0, PAD_T + 4,
+                align=(Align.CENTER, Align.CENTER, Align.MIN))
+        else:
+            print("  WARN %s: no room for the lead-through at s=%.1f"
+                  " (half width %.1f, needs %.1f)"
+                  % (spec.get("_name", "arm"), loop_s, lw,
+                     WIRE_LOOP_D / 2.0 + STRAIN_MARGIN))
+
+
+    # Soften the plan outline. The arm is free to rotate now, so every corner
+    # in plan is an edge that can catch on the band or on hair. Cylinder and
+    # cone seams are also vertical, so the pivot's own radius is excluded -
+    # the boss there is filleted on its top edge instead.
+    def _plan_corner(e):
+        try:
+            bb = e.bounding_box()
+            if bb.size.X > 0.02 or bb.size.Y > 0.02:
+                return False
+            c = bb.center()
+            if math.hypot(c.X, c.Y) < PIVOT_R + 1.0:
+                return False
+            return 0.4 < e.length < PAD_T + 0.3
+        except Exception:
+            return False
+
+    # Two passes, by edge length, because edge length here IS the local
+    # plate thickness. A 0.5 mm radius on a 0.8 mm spring edge is a full
+    # round-over from both sides at once and OCC refuses the whole set for
+    # it - which is how pod_forehead and arm_rim came out with no fillets at
+    # all while the other two were partly softened.
+    arm, n_a, r_a = soften(arm, lambda e: _plan_corner(e) and e.length > 2.0, 0.8)
+    arm, n_b, r_b = soften(arm, lambda e: _plan_corner(e) and e.length <= 2.0, 0.3)
+    SOFTENED.append((spec.get("_name", "arm"), (n_a, r_a), (n_b, r_b)))
+    return arm
+
+
+def place_on_band(arm, spec, side=+1):
+    """Put a flat arm onto the band's outer face, for the assembly preview.
+
+    The arm hangs straight down. +u is down, +v is the horizontal direction
+    n_hat x (-z_hat), which on the right of the head points forward at the
+    temple and toward the midline at the forehead - which is what the two
+    arm families need. The bend zones are NOT applied here: the preview
+    shows the parts as printed, standing off the face by `bend_hint`.
+    """
+    th = spec["theta"] * side
+    px, py = ellipse_point(th)
+    nx, ny = ellipse_normal(th)
+    n3 = Vector(nx, ny, 0)
+    pl = Plane(
+        origin=Vector(px + nx * BAND_T, py + ny * BAND_T, BAND_Z),
+        z_dir=n3,
+        x_dir=Vector(0, 0, -1),
+    )
+    return pl * arm
+
+
+def build_pad_cap():
+    """A cap over one station's bolt. Wood or brass, seven identical.
+
+    It bonds to the boss's FLAT TOP and overhangs it, rather than seating on
+    the 1.5 mm ledge around the pad - a 1.5 mm rim is short grain and would
+    chip off. README.md, "Dressing the band", has the rest.
+
+    A disc for the same reason the pad under it is one: the arm rotates to
+    aim its pod, and a concentric disc sweeps nothing new at any angle.
+    """
+    cap = Cylinder(PAD_CAP_D / 2.0, PAD_CAP_T,
+                   align=(Align.CENTER, Align.CENTER, Align.MIN))
+    cap -= Pos(0, 0, -0.1) * Cylinder(
+        PAD_CAP_RELIEF_D / 2.0, PAD_CAP_RELIEF_T + 0.1,
+        align=(Align.CENTER, Align.CENTER, Align.MIN))
+    try:
+        cap = fillet(cap.edges().sort_by(Axis.Z)[-1], radius=PAD_CAP_R)
+    except Exception:
+        pass  # a sharp rim is worse, not fatal
+    return cap
+
+
+def wood_covers(keep_mastoid=True):
+    """One entry per wooden cover: (t0, t1, [arm thetas], name, mirrored).
+
+    The keystone cover crosses the midline and is a single symmetric part;
+    every other plate is a mirrored pair, so only the +theta one is built.
+    """
+    plates, end_s = v3_plan(keep_mastoid)
+    # The elastic anchor stands 28.5 mm tall and the last plate runs under
+    # it, so the cover has to stop where the anchor starts or its channel
+    # fouls. Costs the mastoid cover 4 mm.
+    anchor_lo = end_s - END_BOSS_ARC
+    arm_s = sorted(arc_length(0.0, spec["theta"]) for spec in ARMS.values())
+    out = []
+    for i, (lo, hi) in enumerate(plates):
+        hi = min(hi, anchor_lo)
+        here = [s for s in arm_s if lo - 0.01 <= s <= hi + 0.01]
+        t_hi = theta_at_arc(hi, 0.0, +1.0)
+        ts = [theta_at_arc(s, 0.0, +1.0) for s in here]
+        if i == 0:
+            # lo is 0: the keystone is pulled out to the midline, so its
+            # cover is one piece spanning both halves. An arm at theta 0
+            # appears once, not twice.
+            out.append((-t_hi, t_hi, ts, "keystone", False))
+        else:
+            out.append((theta_at_arc(lo, 0.0, +1.0), t_hi, ts,
+                        "plate%d" % i, True))
+    return out
+
+
+def build_wood_cover(t0, t1, arm_ts):
+    """One cover: a channel that drops over the band, notched for each arm.
+
+    Radially, with 0 at the skin line: the band is 0 to BAND_T, the flanges
+    reach in to BAND_T - WOOD_FLANGE_D, and the roof runs out to
+    BAND_T + WOOD_T. A notch takes everything out to BAND_T + PIVOT_BOSS_T,
+    which lands the roof's underside exactly on the arm's boss - so the bolt
+    clamps wood onto boss onto band onto nut with nothing bending.  The pad
+    is 1 mm shallower than the boss and clears on its own.
+    """
+    inner_h = BAND_H + 2 * WOOD_GAP
+    outer_h = inner_h + 2 * WOOD_FLANGE_T
+    total_t = WOOD_FLANGE_D + WOOD_T
+
+    def shift(centre):
+        """swept_bar's profile sits on the band path; move it to `centre`."""
+        return BAND_T / 2.0 - centre
+
+    cover = swept_bar(t0, t1, outer_h, total_t, WOOD_R,
+                      r_shift=shift(BAND_T - WOOD_FLANGE_D + total_t / 2.0))
+
+    # the channel the band sits in - run it past both ends so it is open
+    ch_t = WOOD_FLANGE_D + 1.0
+    cover -= swept_bar(t0 - 2.0, t1 + 2.0, inner_h, ch_t, 0.8,
+                       r_shift=shift(BAND_T - ch_t / 2.0))
+
+    # The crown lug rises 13 mm above the band's top edge, straight through
+    # where the top flange would be. Take the flange off over the lug's arc
+    # and let the roof bridge it - the bottom flange and the two ends still
+    # key the cover against turning.
+    lug_t = theta_at_arc(LUG_ARC / 2.0 + 0.4, 0.0, +1.0)
+    if CROWN_LUG and t0 < lug_t and t1 > -lug_t:
+        relief_h = WOOD_FLANGE_T + 1.0
+        cover -= swept_bar(max(t0 - 1.0, -lug_t), min(t1 + 1.0, lug_t),
+                           relief_h, ch_t, 0.8,
+                           z_centre=inner_h / 2.0 + relief_h / 2.0,
+                           r_shift=shift(BAND_T - ch_t / 2.0))
+
+    for ta in arm_ts:
+        sa = arc_length(0.0, abs(ta))
+        a0 = theta_at_arc(max(sa - WOOD_NOTCH / 2.0, 0.0), 0.0, +1.0)
+        a1 = theta_at_arc(sa + WOOD_NOTCH / 2.0, 0.0, +1.0)
+        if sa - WOOD_NOTCH / 2.0 < 0.0:
+            a0 = -theta_at_arc(WOOD_NOTCH / 2.0 - sa, 0.0, +1.0)
+        if ta < 0:
+            a0, a1 = -a1, -a0
+        # full height, so both flanges go; out to the boss, so the roof lands
+        # on it
+        notch_t = BAND_T + PIVOT_BOSS_T
+        cover -= swept_bar(a0, a1, outer_h + 2.0, notch_t, 0.5,
+                           r_shift=shift(notch_t / 2.0))
+
+        px, py = ellipse_point(ta)
+        nx, ny = ellipse_normal(ta)
+        axis = Plane(origin=Vector(px + nx * BAND_T, py + ny * BAND_T, 0.0),
+                     z_dir=Vector(nx, ny, 0), x_dir=Vector(0, 0, -1))
+        cover -= axis * Pos(0, 0, -1) * Cylinder(
+            WOOD_BOLT_D / 2.0, WOOD_T + PIVOT_BOSS_T + 4,
+            align=(Align.CENTER, Align.CENTER, Align.MIN))
+
+    # Take off any flange run too short to survive being handled.
+    s0 = arc_length(0.0, abs(t0)) * (-1.0 if t0 < 0 else 1.0)
+    s1 = arc_length(0.0, abs(t1)) * (-1.0 if t1 < 0 else 1.0)
+    cut = []
+    for ta in arm_ts:
+        sa = arc_length(0.0, abs(ta)) * (-1.0 if ta < 0 else 1.0)
+        cut.append((sa - WOOD_NOTCH / 2.0, sa + WOOD_NOTCH / 2.0))
+    cut.sort()
+    runs, here = [], s0
+    for c0, c1 in cut:
+        if c0 > here:
+            runs.append((here, c0))
+        here = max(here, c1)
+    if s1 > here:
+        runs.append((here, s1))
+
+    def _theta(sv):
+        t = theta_at_arc(abs(sv), 0.0, +1.0)
+        return -t if sv < 0 else t
+
+    for r0, r1 in runs:
+        if r1 - r0 >= WOOD_FLANGE_MIN:
+            continue
+        a, b = _theta(r0 - 0.5), _theta(r1 + 0.5)
+        cover -= swept_bar(min(a, b), max(a, b), outer_h + 2.0, ch_t, 0.8,
+                           r_shift=shift(BAND_T - ch_t / 2.0))
+
+    return cover
+
+
+def build_cable_clip():
+    """Bonds an electrode lead down to the band.
+
+    design-decisions.md section 8: a flexing lead generates microvolts of
+    triboelectric charge on a 100k source, which is at the measured noise
+    floor. The fix is mechanical - bond the run down, strain-relieve both
+    ends, no loose flying wire. This is that part. Bolts through any hole
+    pair on the band; the tunnel hangs below the band's lower edge.
+    """
+    half = CLIP_BORE_W / 2.0 + CLIP_WALL
+    floor_t = PIVOT_BOSS_T  # so the one M3 x 8 lands flush here too
+    roof_z = floor_t + CLIP_BORE_H + CLIP_ROOF_TAPER
+    # plate: covers both bolt holes with margin at the top, and reaches far
+    # enough down to overlap the shell by 3 mm so the joint is not a sliver
+    p_top = BAND_H / 2.0
+    p_bot = CLIP_Y + half - 3.0
+    plate = extrude(
+        Pos(0, 0, 0) * face_from([(-7, p_bot), (7, p_bot), (7, p_top), (-7, p_top)]),
+        amount=floor_t,
+    )
+    shell = extrude(
+        Pos(0, 0, 0)
+        * face_from(
+            [
+                (-7, CLIP_Y - half),
+                (7, CLIP_Y - half),
+                (7, CLIP_Y + half),
+                (-7, CLIP_Y + half),
+            ]
+        ),
+        amount=roof_z + CLIP_WALL,
+    )
+    # bore cross-section in the YZ plane: straight sides to CLIP_BORE_H,
+    # then 45 deg in to a short flat top. Extruded along X, through the
+    # shell, so the tunnel is open at both ends.
+    w = CLIP_BORE_W / 2.0
+    t = CLIP_ROOF_TAPER
+    bore = Pos(-8, 0, 0) * (
+        Plane.YZ
+        * extrude(
+            face_from(
+                [
+                    (CLIP_Y - w, floor_t),
+                    (CLIP_Y + w, floor_t),
+                    (CLIP_Y + w, floor_t + CLIP_BORE_H),
+                    (CLIP_Y + w - t, roof_z),
+                    (CLIP_Y - w + t, roof_z),
+                    (CLIP_Y - w, floor_t + CLIP_BORE_H),
+                ]
+            ),
+            amount=16,
+        )
+    )
+    clip = plate + shell - bore
+    clip -= Pos(0, 0, -1) * Cylinder(
+        HOLE_D / 2, 6.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    clip -= Pos(0, 0, floor_t - CSK_T) * Cone(
+        HOLE_D / 2, CSK_D / 2, CSK_T, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    return clip
+
+
+def build_yoke_bracket():
+    """Anchors the crown strap to the band. Bolts to any hole pair.
+
+    Same frame as the cable clip: +x along the band, +y up (the band's top
+    edge is at +BAND_H/2), extruded in +z, which is OUTWARD. So the plate's
+    skin side is flat at z=0 and it prints straight onto the bed.
+
+    Flat, not curved to the band. At station 12 the band's radius of
+    curvature is 123 mm, so a 28 mm bracket would gap 0.8 mm at its ends -
+    except that flattening that chord is in-plane bending, which is the
+    direction the band is deliberately limp in (see README.md, "Fitting it to
+    different heads"). The band conforms to the bracket, not the reverse, and
+    locally stiffening the band at the anchor is wanted rather than tolerated.
+
+    The strap pulls UP on the bar above the slot, which is in the plate's
+    plane and therefore along its layers - the strong direction for a part
+    printed flat.
+    """
+    top = BAND_H / 2.0 + YOKE_RISE + YOKE_SLOT_H / 2.0 + YOKE_BAR
+    bot = -BAND_H / 2.0
+    half = YOKE_W / 2.0
+    plate = extrude(
+        face_from([(-half, bot), (half, bot), (half, top), (-half, top)]),
+        amount=YOKE_T,
+    )
+    # webbing slot, above the band's top edge so the strap clears the band
+    slot_y = BAND_H / 2.0 + YOKE_RISE
+    plate -= Pos(0, slot_y, -1) * Box(
+        YOKE_SLOT_W, YOKE_SLOT_H, YOKE_T + 4, align=(Align.CENTER, Align.CENTER, Align.MIN)
+    )
+    plate -= Pos(0, 0, -1) * Cylinder(
+        HOLE_D / 2, YOKE_T + 4, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    plate -= Pos(0, 0, YOKE_T - CSK_T) * Cone(
+        HOLE_D / 2, CSK_D / 2, CSK_T, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    return plate
+
+
+def build_y_connector():
+    """Tees the crown strap off the back elastic. Not bolted to anything.
+
+    A triglide: the back elastic weaves through the two TALL slots, which
+    lets the piece slide along the elastic and then stay where it is put,
+    and the crown strap goes through the WIDE slot above.
+
+    This part is what let the crown anchor move into the keystone as a lug.
+    The rear end of the crown strap no longer needs a bolted bracket on the
+    band - it hangs off the elastic already running round the back of the
+    head, which is the Quest arrangement, and is also why there is nothing
+    left for the old yoke_bracket to do.
+
+    Printed flat, so both slots are in-plane and the pull runs along the
+    layers rather than across them.
+    """
+    # Width is set by whichever slot is wider PLUS 4 mm of wall each side.
+    # The elastic pair wants 24; the crown slot alone wants 28.5, and the
+    # first version took the pair's figure and left 1.75 mm beside the
+    # crown slot. README.md, 'Wall thicknesses, audited'.
+    w = max(2 * STRAP_SLOT_W + 8.0, LUG_SLOT) + 2 * WALL_MIN
+    h_low = STRAP_W + 0.5 + 2 * 4.0                 # elastic slots run TALL
+    h = h_low + 4.0 + LUG_SLOT_H + LUG_BAR          # crown slot above them
+    part = extrude(face_from([(-w / 2, 0), (w / 2, 0), (w / 2, h), (-w / 2, h)]),
+                   amount=3.0)
+    for dx in (-(4.0 + STRAP_SLOT_W / 2.0), +(4.0 + STRAP_SLOT_W / 2.0)):
+        part -= Pos(dx, h_low / 2.0, -1) * Box(
+            STRAP_SLOT_W, STRAP_W + 0.5, 5.0,
+            align=(Align.CENTER, Align.CENTER, Align.MIN))
+    part -= Pos(0, h - LUG_BAR - LUG_SLOT_H / 2.0, -1) * Box(
+        LUG_SLOT, LUG_SLOT_H, 5.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    return part
+
+
+TEST_HOLES = (4.2, 4.5, 4.8)  # stud clearance: does it pass at all?
+TEST_LANDS = (0.6, 0.8, 1.2)  # land thickness: does the snap still latch?
+
+
+def build_test_fit():
+    """A 6-up coupon for the snap, two rows of three. Print this first.
+
+    Row A varies the HOLE at the nominal land: too small and the 4.0 mm
+    stud will not pass, too large and nothing bears on the snap housing.
+    Row B varies the LAND at the nominal hole, which is the dimension that
+    actually decides it - the stud stands only 3.0-4.0 mm proud, and every
+    millimetre of plastic is a millimetre the snap cannot latch onto.
+
+    Each pad is counted in raised dots along the bar, 1-2-3, so you can
+    tell them apart afterwards. The old cup coupon could not be read: three
+    identical discs, symmetric end to end, 0.1 mm apart.
+    """
+    PITCH, ROW = 20.0, 22.0
+    coupon = None
+
+    def add(shape):
+        nonlocal coupon
+        coupon = shape if coupon is None else coupon + shape
+
+    for row, (vals, is_hole) in enumerate(((TEST_HOLES, True), (TEST_LANDS, False))):
+        y = -row * ROW
+        # the bar carrying this row
+        add(
+            Pos(PITCH, y, 0)
+            * Box(2 * PITCH + 10, 5, PLATE_T, align=(Align.CENTER, Align.CENTER, Align.MIN))
+        )
+        for i, v in enumerate(vals):
+            t = LAND_T if is_hole else v
+            add(Pos(i * PITCH, y, 0) * extrude(Circle(TIP_R), amount=t))
+            # a tag hanging off each pad, carrying its dot count 1-2-3.
+            # It overlaps the pad by 2 mm so the dots have something to
+            # stand on - a floating dot is a separate body, not a marker.
+            add(
+                Pos(i * PITCH, y - 9.0, 0)
+                * Box(10, 8, PLATE_T, align=(Align.CENTER, Align.CENTER, Align.MIN))
+            )
+            for k in range(i + 1):
+                add(
+                    Pos(i * PITCH - (i * 2.0) / 2.0 + k * 2.0, y - 9.5, 0)
+                    * Cylinder(
+                        0.7, PLATE_T + 0.6, align=(Align.CENTER, Align.CENTER, Align.MIN)
+                    )
+                )
+
+    # Spine joining the two rows. Without it the coupon is two separate
+    # solids in one STL: it still prints, but you get two loose pieces and
+    # no way to tell afterwards which row was which.
+    add(
+        Pos(PITCH, -ROW / 2.0 - 1.0, 0)
+        * Box(6, ROW, PLATE_T, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    )
+
+    # Holes LAST, after every pad and bar is joined - otherwise the bar
+    # floors the bottom 0.8 mm of each hole and the stud cannot pass.
+    for row, (vals, is_hole) in enumerate(((TEST_HOLES, True), (TEST_LANDS, False))):
+        y = -row * ROW
+        for i, v in enumerate(vals):
+            d = v if is_hole else SNAP_HOLE_D
+            coupon -= Pos(i * PITCH, y, -1) * Cylinder(
+                d / 2, 8.0, align=(Align.CENTER, Align.CENTER, Align.MIN)
+            )
+    return coupon
+
+
+# ===========================================================================
+# Main
+# ===========================================================================
+
+
+def wall_report():
+    """Every wall in the family, computed rather than remembered.
+
+    The v3 part that broke was a 2.75 mm wall beside a webbing slot, and
+    nobody had a list to check it against. This is that list. `by design`
+    marks the ones that are deliberately under WALL_MIN because thin IS the
+    function - the spring, the bend zone, the snap land - and everything
+    else has to clear it.
+    """
+    lr = land_radius()
+    yc_w = max(2 * STRAP_SLOT_W + 8.0, LUG_SLOT) + 2 * WALL_MIN
+    rows = [
+        ("band", "web under the nut lane", BAND_T - NUT_T, "csk"),
+        ("band", "ledge each side of the rail", (NUT_LANE - V3_SLOT_W) / 2,
+         "bearing"),
+        ("band", "flange above / below the lane", (BAND_H - NUT_LANE) / 2, ""),
+        ("band", "silicone lip, proud of the face", SIL_LIP, "design"),
+        ("band", "arch neck", V3_NECK, ""),
+        ("band", "plate end to slot end", V3_SLOT_INSET, ""),
+        ("lug", "beside the webbing slot", (LUG_ARC - LUG_SLOT) / 2, ""),
+        ("lug", "bar above the slot", LUG_BAR, ""),
+        ("lug", "slot down to the band's edge", LUG_RISE - LUG_SLOT_H / 2, ""),
+        ("arm", "spring plate", PLATE_T, "by design"),
+        ("arm", "bend zone", BEND_T, "by design"),
+        ("arm", "land around the snap slot", lr - SNAP_HOLE_D / 2, ""),
+        ("arm", "land thickness", LAND_T, "by design"),
+        ("arm", "boss floor under the csk", PIVOT_BOSS_T - CSK_T, "csk"),
+        ("arm", "pad around the pivot hole", PIVOT_R - HOLE_D / 2, ""),
+        ("arm", "boss wall around the csk", (PIVOT_R - 1.5) - CSK_D / 2, "csk"),
+        ("end_fitting", "beside the elastic slot", V3_END_SLOT / 2 + 4.0
+         - V3_END_SLOT / 2, ""),
+        ("end_fitting", "slot to the tail's end",
+         V3_END_TAIL - V3_END_TAIL / 2.5 - V3_END_SLOT_H / 2, ""),
+        ("end_fitting", "plate under the csk", V3_END_T - CSK_T, "csk"),
+        ("y_connector", "beside the crown slot", (yc_w - LUG_SLOT) / 2, ""),
+        ("y_connector", "bar between the elastic slots", 8.0, ""),
+        ("pad_cap", "over the bolt head", PAD_CAP_T - PAD_CAP_RELIEF_T,
+         "cosmetic"),
+        ("cable_clip", "tunnel wall", CLIP_WALL, "not slot, not loaded"),
+        ("cable_clip", "floor under the csk", PIVOT_BOSS_T - CSK_T, "csk"),
+        ("yoke_bracket", "beside the webbing slot",
+         (YOKE_W - YOKE_SLOT_W) / 2, "v1 only"),
+    ]
+    bear = 2 * ((NUT_LANE - V3_SLOT_W) / 2) * NUT_A
+    print(f"  walls: {WALL_MIN:.1f} mm beside a loaded slot,"
+          f" {WALL_COMP:.1f} mm in compression, 'design' = thin on purpose")
+    print(f"      the nut bears on {bear:.0f} mm2 - hand tight is ~25 MPa"
+          f" against PLA's ~60. Nip it, do not crank it.")
+    worry = []
+    for part, what, mm, note in rows:
+        floor, kind = WALL_MIN, "tension"
+        if note == "csk":
+            floor, kind = WALL_COMP, "compression"
+        elif note == "bearing":
+            floor, kind = 1.2, "bearing"
+        elif note:
+            floor, kind = 0.0, note
+        flag = ""
+        if mm < floor - 1e-6:
+            flag = "  <-- UNDER THE FLOOR"
+            worry.append(f"{part}: {what} ({mm:.2f} < {floor:.1f})")
+        print(f"      {part:<13}{what:<31}{mm:5.2f}  {kind:<12}{flag}")
+    if worry:
+        print(f"      {len(worry)} UNDER: " + "; ".join(worry))
+    else:
+        print("      nothing under its floor")
+    print()
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    written = []
+
+    def save(shape, name):
+        path = os.path.join(OUT, name + ".stl")
+        export_stl(shape, path)
+        written.append((name, path))
+        return path
+
+    band, stations = build_band()
+    save(band, "band")
+    v3_report = []
+    for keep, tag in ((True, "long"), (False, "short")):
+        v3, plates, end_s = build_band_v3(keep)
+        # v4 prints the RIGHT WAY UP, unlike v3. v3 was flipped because its
+        # arch hung off one edge, so standing it up started each arch 8 mm
+        # above the bed on nothing. v4's arch is centred, so each one starts
+        # only 3 mm up and bridges between two plates that are both anchored
+        # - and the top edge now carries the crown lug, which must not be the
+        # face on the bed.
+        save(v3, f"band_v3_{tag}")
+        v3_report.append((tag, plates, end_s, v3.volume / 1000.0))
+
+    preview = Pos(0, 0, BAND_Z) * band
+
+    for name, spec in ARMS.items():
+        spec["_name"] = name
+        for material in MATERIALS:
+            arm_r = build_arm(spec, material)
+            if spec.get("single"):
+                # one part, no mirror: BIAS is a single return contact
+                save(arm_r, f"{name}_{material}")
+                if material == PREVIEW_MATERIAL:
+                    preview += place_on_band(arm_r, spec, side=+1)
+                continue
+            arm_l = mirror(arm_r, about=Plane.XZ)
+            save(arm_r, f"{name}_R_{material}")
+            save(arm_l, f"{name}_L_{material}")
+
+            if material == PREVIEW_MATERIAL:
+                preview += place_on_band(arm_r, spec, side=+1)
+                preview += place_on_band(arm_l, spec, side=-1)
+
+    # The little round cap still exports: it is what covers a bolt if you do
+    # NOT fit the wooden covers, which land on the same boss. The two are
+    # alternatives, so only the covers go in the preview.
+    save(build_pad_cap(), "pad_cap")
+
+    for _t0, _t1, _ts, _nm, _mir in wood_covers(True):
+        _cover = build_wood_cover(_t0, _t1, _ts)
+        if _mir:
+            save(_cover, f"wood_{_nm}_R")
+            save(mirror(_cover, about=Plane.YZ), f"wood_{_nm}_L")
+            preview += Pos(0, 0, BAND_Z) * _cover
+            preview += Pos(0, 0, BAND_Z) * mirror(_cover, about=Plane.YZ)
+        else:
+            save(_cover, f"wood_{_nm}")
+            preview += Pos(0, 0, BAND_Z) * _cover
+
+    save(build_cable_clip(), "cable_clip")
+    save(build_yoke_bracket(), "yoke_bracket")  # v1 bands only; v4 has the lug
+    save(build_y_connector(), "y_connector")
+    end_r = build_end_fitting()
+    save(end_r, "end_fitting_R")
+    save(mirror(end_r, about=Plane.YZ), "end_fitting_L")
+    save(build_test_fit(), "test_fit")
+    save(preview, "assembly_preview")
+
+    # ---- parameters, for the Fusion port ----------------------------------
+    # fusion_headband.py rebuilds the band as native solids and needs these
+    # numbers. Writing them out beats copying them across: the geometry is
+    # derived twice either way, but the PARAMETERS cannot then drift, and
+    # drifting silently is how a second derivation goes wrong.
+    import json as _json
+    params = {k: globals()[k] for k in (
+        "HEAD_A", "HEAD_B", "BAND_T", "BAND_H", "BAND_SWEEP", "ARRIS_R",
+        "SOFTEN_R", "V3_NECK", "V3_SLOT_W", "V3_SLOT_INSET", "NUT_LANE",
+        "NUT_T", "END_BOSS_H", "END_BOSS_ARC", "V3_END_SLOT", "V3_END_SLOT_H",
+        "SIL_W", "SIL_LIP", "SIL_LIP_H", "SIL_LUG", "SIL_LUG_GAP",
+        "SIL_LUG_END", "CROWN_LUG", "LUG_ARC", "LUG_SLOT", "LUG_SLOT_H",
+        "LUG_RISE", "LUG_BAR", "PIVOT_BOSS_T", "PIVOT_R", "WALL_MIN",
+        "WOOD_T", "WOOD_FLANGE_D", "WOOD_FLANGE_T", "WOOD_GAP", "WOOD_NOTCH",
+        "WOOD_BOLT_D", "WOOD_R", "WOOD_FLANGE_MIN")}
+    params["bands"] = {}
+    for keep, tag in ((True, "long"), (False, "short")):
+        pl, es = v3_plan(keep)
+        params["bands"][tag] = {
+            "plates": [list(p) for p in pl],
+            "end_s": es,
+            "covers": [[a, b, list(c), nm, mir]
+                       for a, b, c, nm, mir in wood_covers(keep)],
+        }
+    params["arm_theta"] = {n: sp["theta"] for n, sp in ARMS.items()}
+    with open(os.path.join(OUT, "v4_params.json"), "w") as fh:
+        _json.dump(params, fh, indent=2, sort_keys=True)
+    print(f"  wrote v4_params.json ({len(params)} keys)")
+
+    # ---- report -----------------------------------------------------------
+    circ_inner = arc_length(-BAND_SWEEP, BAND_SWEEP)
+    full = arc_length(-180.0, 180.0)
+    gap = full - circ_inner
+
+    print("Tarot Crown headband - generated")
+    print(f"  head model            {2*HEAD_A:.0f} x {2*HEAD_B:.0f} mm")
+    print(f"  full head circumf.    {full:.0f} mm  ({full/10:.1f} cm)")
+    print(f"  printed band arc      {circ_inner:.0f} mm  (+-{BAND_SWEEP:.0f} deg)")
+    print(f"  elastic must span     {gap:.0f} mm at rest")
+    print(f"  band section          {BAND_H:.0f} x {BAND_T:.1f} mm")
+    print(f"  M3 hole stations      {len(stations)} single at {HOLE_PITCH:.0f} mm"
+          f"   bolt M3 x {BOLT_L:.0f} csk, flush both ends")
+    for tag, plates, end_s, vol in v3_report:
+        arches = [(plates[i][1], plates[i + 1][0]) for i in range(len(plates) - 1)]
+        print(f"  v3 band, {tag:<5}        {2*end_s:5.1f} mm of arc"
+              f"   elastic {full-2*end_s:5.1f}   {vol:5.2f} cm3")
+        print(f"      plates at         "
+              + "  ".join(f"{a:.0f}-{b:.0f}" for a, b in plates)
+              + "   arches "
+              + "  ".join(f"{b-a:.0f} mm" for a, b in arches))
+    yth = theta_at_arc(YOKE_STATION * HOLE_PITCH, 0.0, +1.0)
+    ylen, yrise, (yax, yay, yaz) = yoke_strap(yth)
+    span = [
+        yoke_strap(yth, HEAD_A * k, HEAD_B * k, HEAD_C * k)[0]
+        for k in (52.8 / (full / 10.0), 59.3 / (full / 10.0))
+    ]
+    print(f"  head height           {HEAD_C:.0f} mm canthus to vertex,"
+          f" coronal arc {coronal_arc():.0f} mm")
+    print(f"  yoke anchor           station {YOKE_STATION}"
+          f" = {YOKE_STATION*HOLE_PITCH:.0f} mm arc, theta {yth:.1f} deg")
+    print(f"  yoke strap            {ylen:.0f} mm over the crown,"
+          f" rising {yrise:.0f} deg off the band")
+    print(f"                        {span[0]:.0f} - {span[1]:.0f} mm across"
+          f" 52.8-59.3 cm, so {span[1]-span[0]:.0f} mm of adjuster")
+    print()
+    wall_report()
+    for name, spec in ARMS.items():
+        tip = spec["pts"][-1]
+        total = cumulative_s(spec["pts"])[-1]
+        hx, _hy, hz = head_position(spec, side=+1)
+        print(
+            f"  {name:<14}{'  (single)' if spec.get('single') else '':<10}"
+            f" lands at x={hx:6.1f} z={hz:5.1f}"
+            f"   land r{land_radius():.1f}   fold {spec['bend_hint']} deg"
+        )
+        for material in MATERIALS:
+            sched, spring_s, strain_s = spring_plan(spec, material)
+            bend = sched[-2]
+            radius = (bend[1] - bend[0]) / math.radians(spec["bend_hint"])
+            half = slot_travel(spec, material) / 2.0
+            spool = PRINTED_IN[material]
+            print(
+                f"      {material:<8} spring {total-spring_s:5.1f} mm"
+                f"  {spring_force(spec, material, slot_offset=-half, printed_in=spool):.2f}"
+                f" / {spring_force(spec, material, printed_in=spool):.2f}"
+                f" / {spring_force(spec, material, slot_offset=+half, printed_in=spool):.2f} N"
+                f"   fold over {bend[1]-bend[0]:4.1f} mm (r={radius:4.1f})"
+            )
+    print()
+    print(
+        f"  springs are sized for {REF_MATERIAL}; pla is scaled by"
+        f" (E/E_{REF_MATERIAL})^1/3 so its force matches.\n  petg_dry is"
+        f" scaled the same way but printed in petg, so it deliberately"
+        f" does NOT."
+    )
+    print(
+        f"  three forces are slot-back / nominal / slot-forward:"
+        f" sliding the electrode\n  toward the band shortens the spring, and"
+        f" k goes as 1/L^3. Travel is {SNAP_SLOT_FRAC:.0%} of each spring."
+        f"\n  The nut lane gives the WHOLE plate run more, with no force"
+        f" change at all - use that first, then the pivot, then the slot."
+    )
+    print(
+        f"  dry silver-cloth wants ~1-1.5 N, NOT the 0.5-0.8 N a wet gold cup"
+        f" wanted.\n  Two routes to the same 1.75x: the _{REF_MATERIAL} arms"
+        f" printed in PLA, which borrows\n  the stiffness from the filament,"
+        f" or the _petg_dry arms printed in PETG,\n  which takes it from a"
+        f" 17 % shorter spring - and does not creep."
+        f"\n  assembly_preview uses {PREVIEW_MATERIAL}"
+    )
+    print(
+        f"\n  snap: {SNAP_TIP_D:.1f} mm stud through a {SNAP_HOLE_D:.1f} mm hole,"
+        f" {LAND_T:.1f} mm land\n  leaves {SNAP_POST_H-LAND_T:.1f} mm of post"
+        f" for the socket to latch (it wants ~2.5)"
+    )
+    print()
+    ok = [s for s in SOFTENED if s[1][0] > 0 or s[2][0] > 0]
+    bad = sorted(set(s[0] for s in SOFTENED if s[1][0] == -1 or s[2][0] == -1))
+    print(f"  fillets              {len(ok)} of {len(SOFTENED)} parts softened"
+          + (f"   REFUSED on: {', '.join(bad)}" if bad else "   none refused"))
+    for nm, a, b in SOFTENED:
+        f = lambda v: "  -  " if v[0] == 0 else (
+            "REFUSED" if v[0] == -1 else f"{v[0]:>3} @ r{v[1]:.2f}")
+        print(f"      {nm:<14} {f(a):>12}   {f(b):>12}")
+    print(f"  wrote {len(written)} STLs to {OUT}")
+    for name, path in written:
+        print(f"    {name}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

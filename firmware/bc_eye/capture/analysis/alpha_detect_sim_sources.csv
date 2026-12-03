@@ -1,0 +1,9 @@
+source,group,dur_s,n_2s_win,med_rms_1_45_uv,med_rms_8_13_uv,med_inband_fraction,clean_win_T150,clean_win_T400,clean_win_T1500
+blink-150906 CH1,clean,120.0,59,18.1,5.12,0.311,35,53,55
+blink-150417 CH1,clean,90.0,44,12.0,4.38,0.276,25,43,43
+multi-160945 CH1,clean,60.0,29,43.9,7.03,0.196,7,26,27
+multi-160945 CH2,clean,60.0,29,50.9,7.44,0.201,9,26,27
+multi-161800 CH1,degraded,60.0,29,158.8,49.61,0.267,1,6,21
+multi-161800 CH2,degraded,60.0,29,149.5,49.46,0.278,1,6,21
+multi-162203 CH1,degraded,60.0,29,369.4,150.51,0.378,0,1,16
+multi-162203 CH2,degraded,60.0,29,351.6,142.66,0.387,0,1,17

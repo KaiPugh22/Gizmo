@@ -1,0 +1,8 @@
+{
+  "name": "crown_epd",
+  "version": "1.0.0",
+  "description": "A refresh wrapper for the four-colour 2.9 inch e-ink card panel. It owns three rules that the panel does not enforce itself: every release of RST counts as a boot so the refresh is always full and never partial, RST goes back low afterwards so the panel is off through whatever follows, and a refresh that returns implausibly fast is reported as the panel having ignored us. The display object and its bus belong to the board and are passed in.",
+  "keywords": "epaper, eink, gxepd2",
+  "frameworks": "arduino",
+  "platforms": "*"
+}

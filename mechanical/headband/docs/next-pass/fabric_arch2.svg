@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="70.00mm" height="78.28mm" viewBox="0 0 70.00 78.28">
+<rect x="0" y="0" width="70.00" height="78.28" fill="white"/>
+<rect x="10.00" y="10.00" width="46.81" height="30.28" fill="none" stroke="black" stroke-width="0.3" stroke-dasharray="2,1.2"/>
+<polygon points="16.55,13.00 50.26,13.00 50.26,16.00 50.81,16.00 50.81,34.28 50.26,34.28 50.26,37.28 16.55,37.28 16.55,34.28 16.00,34.28 16.00,16.00 16.55,16.00" fill="none" stroke="black" stroke-width="0.35"/>
+<line x1="16.00" y1="16.00" x2="50.81" y2="16.00" stroke="grey" stroke-width="0.25" stroke-dasharray="0.8,0.8"/>
+<line x1="16.00" y1="21.14" x2="50.81" y2="21.14" stroke="grey" stroke-width="0.25" stroke-dasharray="0.8,0.8"/>
+<line x1="16.00" y1="29.14" x2="50.81" y2="29.14" stroke="grey" stroke-width="0.25" stroke-dasharray="0.8,0.8"/>
+<line x1="16.00" y1="34.28" x2="50.81" y2="34.28" stroke="grey" stroke-width="0.25" stroke-dasharray="0.8,0.8"/>
+<text x="10.00" y="45.28" font-family="sans-serif" font-size="2.6">arch2: cut 2, both sides alike</text>
+<text x="10.00" y="48.68" font-family="sans-serif" font-size="2.6">outer face 34.8, skin face 33.7 mm</text>
+<text x="10.00" y="52.08" font-family="sans-serif" font-size="2.6">dashed = cut: +6 ends, +3 long edges</text>
+<text x="10.00" y="55.48" font-family="sans-serif" font-size="2.6">solid = finished outline</text>
+<text x="10.00" y="58.88" font-family="sans-serif" font-size="2.6">grey = folds at the band edges</text>
+<text x="10.00" y="62.28" font-family="sans-serif" font-size="2.6">grain along the long edge</text>
+<text x="10.00" y="65.68" font-family="sans-serif" font-size="2.6">the bar below must measure 50 mm</text>
+<line x1="10.00" y1="74.28" x2="60.00" y2="74.28" stroke="black" stroke-width="0.6"/>
+</svg>

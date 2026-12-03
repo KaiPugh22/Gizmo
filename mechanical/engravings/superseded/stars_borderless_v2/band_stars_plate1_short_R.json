@@ -1,0 +1,528 @@
+{
+ "part": "wood_plate1_short_R",
+ "design": "stars (a star chart), without a border",
+ "family": "band_cover",
+ "chosen": "Kai, 2026-12-02: the stars, without any border",
+ "mm_per_pixel": 0.05,
+ "pixels": [
+  1117,
+  519
+ ],
+ "size_mm": [
+  55.85,
+  25.95
+ ],
+ "size_note": "the map: the cover's own length along its outer face and height, plus 0.5 mm on every side",
+ "black_means_depth_mm": 1.0,
+ "white_means": "untouched surface, and everything off the flat face",
+ "mask_file": "band_stars_plate1_short_R_mask.png (255 = the flat outer face, where this map applies; 0 = the rolls, the countersinks, the kerf and everything outside)",
+ "view": "outer face unrolled along its own arc (w = 12.3 mm out from the skin line), seen from outside the head; the forehead end on the right",
+ "x_axis": "arc length along the outer face; x = 0 at theta 68.296 deg (headband.py's theta, + right)",
+ "y_axis": "band z + 9.200 mm (y = 0 is band z -9.200)",
+ "stl": "wood_plate1_short_R.stl",
+ "tool_assumed": "T2 30 degree V-bit, 0.3 mm tip, the only cutter (README, 'Band covers: stars')",
+ "depths_used_mm": [
+  0.2,
+  0.25,
+  0.35,
+  0.4,
+  0.45,
+  0.6
+ ],
+ "groove_widths_at_surface_mm": {
+  "0.20": 0.407,
+  "0.25": 0.434,
+  "0.35": 0.488,
+  "0.40": 0.514,
+  "0.45": 0.541,
+  "0.60": 0.622
+ },
+ "canvas_rules_mm": {
+  "roll": 0.8,
+  "sharp_end_edge": 0.8,
+  "countersink": 1.0,
+  "countersink_proud_head": 1.5,
+  "kerf_top": 1.0,
+  "land": 0.3,
+  "land_drawn": 0.35,
+  "land_tip_reach_at_0.30": 0.125,
+  "island_cut_out_under_mm2": 1.5,
+  "max_depth": 0.6,
+  "least_wood_under_a_cut": 1.2,
+  "small_stars": {
+   "spacing": 1.5,
+   "beside_an_edge_within": 1.5,
+   "row_band": 0.5,
+   "round_a_bolt_within": 2.5,
+   "ring_band": 0.5,
+   "line_tol": 0.15
+  }
+ },
+ "layout": {
+  "figures": [
+   {
+    "suit": "wands",
+    "points": 7,
+    "step": 3,
+    "R": 4.2,
+    "centre": [
+     24.225,
+     14.275
+    ],
+    "reach": 6.591
+   },
+   {
+    "suit": "cups",
+    "points": 6,
+    "step": 2,
+    "R": 3.0,
+    "centre": [
+     45.025,
+     12.075
+    ],
+    "reach": 3.767
+   }
+  ],
+  "waypoints": [
+   {
+    "centre": [
+     12.275,
+     15.675
+    ],
+    "star": "four-point star R 1.65",
+    "depth": 0.45
+   },
+   {
+    "centre": [
+     36.475,
+     15.675
+    ],
+    "star": "four-point star R 1.65",
+    "depth": 0.45
+   }
+  ],
+  "bolts": [
+   {
+    "theta": 62.0,
+    "centre": [
+     12.285,
+     9.2
+    ],
+    "rim_r": 3.224
+   },
+   {
+    "theta": 48.0,
+    "centre": [
+     36.468,
+     9.2
+    ],
+    "rim_r": 3.213
+   }
+  ],
+  "asterisms": [
+   {
+    "stars": [
+     [
+      3.383,
+      8.725
+     ],
+     [
+      5.833,
+      11.468
+     ],
+     [
+      6.983,
+      14.96
+     ]
+    ],
+    "step": 3.6,
+    "depths": [
+     0.6,
+     0.6,
+     0.6
+    ]
+   }
+  ],
+  "chords": 6,
+  "small_stars": {
+   "plunge 0.20": 18,
+   "plunge 0.40": 11,
+   "plunge 0.60": 6,
+   "pocket 0.60": 4,
+   "pocket 0.40 R0.05 (for a plunge 0.60, over thin skin)": 1,
+   "star4 to 0.45": 1,
+   "pocket 0.40 R0.20 (for a pocket 0.60, over thin skin)": 1
+  },
+  "small_stars_wanted": 42,
+  "small_star_tries_refused_for_lining_up": {
+   "a ring round a bolt": 26,
+   "four in a line": 181,
+   "a row beside an edge": 166
+  },
+  "small_stars_made_shallower_over_thin_skin": 2,
+  "other_elements_capped_for_skin": 0,
+  "land_fills": [
+   {
+    "kind": "island",
+    "centre": [
+     24.225,
+     16.978
+    ],
+    "wood_cut_mm2": 0.66,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     22.162,
+     15.918
+    ],
+    "wood_cut_mm2": 0.665,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     26.288,
+     15.918
+    ],
+    "wood_cut_mm2": 0.665,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     45.025,
+     14.033
+    ],
+    "wood_cut_mm2": 0.228,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     21.653,
+     13.697
+    ],
+    "wood_cut_mm2": 0.64,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     26.797,
+     13.697
+    ],
+    "wood_cut_mm2": 0.64,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     43.312,
+     13.068
+    ],
+    "wood_cut_mm2": 0.235,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     46.738,
+     13.068
+    ],
+    "wood_cut_mm2": 0.235,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     23.071,
+     11.866
+    ],
+    "wood_cut_mm2": 0.665,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     25.379,
+     11.866
+    ],
+    "wood_cut_mm2": 0.665,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     43.312,
+     11.082
+    ],
+    "wood_cut_mm2": 0.235,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     46.738,
+     11.082
+    ],
+    "wood_cut_mm2": 0.235,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     45.025,
+     10.118
+    ],
+    "wood_cut_mm2": 0.228,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     21.625,
+     16.325
+    ],
+    "wood_cut_mm2": 0.003,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     26.825,
+     16.325
+    ],
+    "wood_cut_mm2": 0.003,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     23.742,
+     15.308
+    ],
+    "wood_cut_mm2": 0.008,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     24.708,
+     15.308
+    ],
+    "wood_cut_mm2": 0.008,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     23.113,
+     14.525
+    ],
+    "wood_cut_mm2": 0.01,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     25.338,
+     14.525
+    ],
+    "wood_cut_mm2": 0.01,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     23.342,
+     13.542
+    ],
+    "wood_cut_mm2": 0.008,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     25.108,
+     13.542
+    ],
+    "wood_cut_mm2": 0.008,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     21.0,
+     13.525
+    ],
+    "wood_cut_mm2": 0.005,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     27.45,
+     13.525
+    ],
+    "wood_cut_mm2": 0.005,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     24.225,
+     13.1
+    ],
+    "wood_cut_mm2": 0.005,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     22.775,
+     11.275
+    ],
+    "wood_cut_mm2": 0.003,
+    "depth": 0.35
+   },
+   {
+    "kind": "island",
+    "centre": [
+     25.675,
+     11.275
+    ],
+    "wood_cut_mm2": 0.003,
+    "depth": 0.35
+   }
+  ],
+  "land_fills_note": "cut by the land rule, in the map but not among the strokes: 'island' is an enclosed piece of wood cut out whole (a solid point), 'corner' a thin tip cut off square; each is a small T2 pocket at its depth"
+ },
+ "cut_time_min": 1.7,
+ "groove_length_mm": 145.0,
+ "land_fill_passes_mm": 61.0,
+ "cut_time_assumes": "T2 strokes at 600 mm/min, plunge 300, rapid 1200, 1.0 mm retract over the surface, 0.3 s a stroke; the land rule's fills as pockets at 0.1 stepover; no tool change, no air cuts beyond the rapids",
+ "checks": {
+  "cut_outside_canvas_px": 0,
+  "nearest_cut_to_roll_start_mm": 0.95,
+  "roll_required_mm": 0.8,
+  "face_corner_depths_mm": [
+   9.7e-05,
+   0.00012
+  ],
+  "shallowest_corner_off_the_face_mm": 0.000449,
+  "face_tol_mm": 0.00034,
+  "face_tol_falls_between_them": true,
+  "roll_triangles_read": 455,
+  "sharp_end_triangles_read": 7,
+  "nearest_cut_to_true_roll_start_mm": 0.951,
+  "nearest_cut_to_sharp_end_edge_mm": 0.941,
+  "nearest_cut_to_true_countersink_rim_mm": [
+   1.81,
+   1.886
+  ],
+  "face_pixels_on_a_roll_triangle": 0,
+  "cut_pixels_on_a_roll_triangle": 0,
+  "sharp_end_required_mm": 0.8,
+  "nearest_cut_to_countersink_rim_mm": [
+   1.81,
+   1.886
+  ],
+  "countersink_required_mm": [
+   1.5,
+   1.5
+  ],
+  "nearest_cut_above_kerf_top_mm": 1.05,
+  "kerf_required_mm": 1.0,
+  "land_narrower_than": {
+   "0.25 wide, at the surface": {
+    "area_mm2": 0.095,
+    "longest_tip_mm": 0.1,
+    "tip_allowed_mm": 0.104
+   },
+   "0.30 wide, at the surface": {
+    "area_mm2": 0.325,
+    "longest_tip_mm": 0.112,
+    "tip_allowed_mm": 0.125
+   },
+   "0.25 wide, 0.10 deep (0.303 wide there)": {
+    "area_mm2": 0.36,
+    "longest_tip_mm": 0.112,
+    "tip_allowed_mm": 0.176
+   },
+   "0.30 wide, 0.10 deep (0.353 wide there)": {
+    "area_mm2": 0.39,
+    "longest_tip_mm": 0.141,
+    "tip_allowed_mm": 0.197
+   },
+   "0.25 wide, 0.24 deep (0.378 wide there)": {
+    "area_mm2": 0.3125,
+    "longest_tip_mm": 0.15,
+    "tip_allowed_mm": 0.207
+   },
+   "0.30 wide, 0.24 deep (0.428 wide there)": {
+    "area_mm2": 0.44,
+    "longest_tip_mm": 0.2,
+    "tip_allowed_mm": 0.228
+   }
+  },
+  "land_rule": {
+   "thin_land_the_strokes_leave_mm2": 2.378,
+   "pieces": 20,
+   "fills": 26,
+   "px_short_of_the_floors_beside": 0,
+   "worst_short_mm": 0.0,
+   "tolerance_mm": 0.02,
+   "newly_cut_mm2": 5.995,
+   "deepened_mm2": 10.803
+  },
+  "star_arrangement": {
+   "stars": 47,
+   "most_in_a_row_beside_one_edge": 2,
+   "row_rule": "within 1.5 of the edge, offsets within 0.5",
+   "most_round_one_bolt_at_one_radius": 2,
+   "ring_rule": "within 2.5 of the clearance, radii within 0.5",
+   "most_on_one_straight_line": 3,
+   "line_tol_mm": 0.15,
+   "allowed": {
+    "row": 2,
+    "ring": 2,
+    "line": 3
+   }
+  },
+  "cut_narrower_than_the_tool_at_its_depth": {
+   "tool_centres_every_mm": 0.007,
+   "tolerance_mm": 0.03,
+   "map_deeper_than_the_T2_can_cut_max_mm": 0.0202,
+   "area_over_tolerance_mm2": 0.0,
+   "largest_patch_px": 0
+  },
+  "elements_reach_their_depth": {
+   "elements": 86,
+   "short_by_more_than_mm": 0.01,
+   "elements_short": 0,
+   "worst_shortfall_mm": 0.0,
+   "worst_element": null
+  },
+  "deepest_mm": 0.6,
+  "limit_mm": 0.6,
+  "least_skin_under_the_face_mm": 1.649,
+  "canvas_pixels_with_no_surface_found_under": 0,
+  "least_wood_left_mm": 1.258,
+  "least_wood_required_mm": 1.2,
+  "least_wood_left_at": {
+   "x_mm": 32.38,
+   "y_mm": 17.03,
+   "band_z_mm": 7.83,
+   "theta_deg": 50.58,
+   "skin_mm": 1.858,
+   "depth_mm": 0.6,
+   "cut_by": "star plunge 0.60"
+  },
+  "face_tilt_to_milling_axis_max_deg": 12.53,
+  "widest_groove_widening_on_tilt_mm": 0.015,
+  "figures_symmetric_about_own_axis": true,
+  "all_pass": true
+ }
+}

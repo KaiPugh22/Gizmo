@@ -1,0 +1,4316 @@
+{
+ "written": "2026-11-29 16:32",
+ "by": "mechanical/master/tools/cap_shapes.py",
+ "dials": {
+  "hub_roll_w": 3.0,
+  "hub_roll_h": 3.0,
+  "hub_roll_top": 1.9,
+  "hub_eye_round": 1.5,
+  "hub_eye_gap": 0.6,
+  "hub_jog": [
+   -3.0,
+   -0.5
+  ],
+  "hub_arm_clear": 0.6,
+  "hub_jaw_min": 3.0,
+  "hub_tip_r": 1.25,
+  "hub_inner_r": 1.6,
+  "A_r_out": 58.0,
+  "A_top_deg": 8.0,
+  "A_bot_deg": -29.5,
+  "A_corner_r": 4.0,
+  "B_tips": [
+   [
+    10.0,
+    35.4
+   ],
+   [
+    -3.0,
+    58.6
+   ],
+   [
+    -25.0,
+    23.6
+   ]
+  ],
+  "B_tip_r": 2.5,
+  "C_body": [
+   [
+    -21.5,
+    29.0
+   ],
+   [
+    -21.5,
+    49.0
+   ],
+   [
+    -12.0,
+    57.8
+   ],
+   [
+    6.5,
+    57.8
+   ],
+   [
+    6.5,
+    33.0
+   ]
+  ],
+  "C_body_r": 6.0,
+  "C_straight": [
+   [
+    -13.5,
+    53.0,
+    7.0
+   ],
+   [
+    -13.5,
+    69.0,
+    2.0
+   ]
+  ],
+  "C_diag": [
+   [
+    1.5,
+    50.5,
+    7.0
+   ],
+   [
+    16.0,
+    60.5,
+    2.0
+   ]
+  ],
+  "C_valley_r": 6.0,
+  "D_box": [
+   -21.0,
+   6.2,
+   57.6
+  ],
+  "D_corner_r": 6.0,
+  "band_roll_top": 3.0,
+  "band_roll_bot": 1.5,
+  "band_overhang": 4.0,
+  "band_cross_min": 45.0,
+  "E_crest_h": 5.5,
+  "E_crest_half": 10.0,
+  "E_crest_tip_r": 2.5,
+  "E_valley_r": 5.0,
+  "band_end_r": [
+   4.0,
+   3.0
+  ],
+  "F_sun_r": 7.0,
+  "F_sun_h": 5.0,
+  "F_valley_r": 4.0,
+  "G_horn_h": 5.0,
+  "G_horn_in": 4.5,
+  "G_dip": 3.5,
+  "G_tip_r": 1.5,
+  "H_corner_r": [
+   5.0,
+   3.0
+  ],
+  "pick_hub": "A",
+  "pick_band": "E"
+ },
+ "picks": {
+  "hub": "A",
+  "hub_name": "corona arc",
+  "band": "E",
+  "band_name": "crown points"
+ },
+ "options": {
+  "hub": {
+   "A": "corona arc",
+   "B": "crescent cradle",
+   "C": "twin-ray flare",
+   "D": "soft cushion"
+  },
+  "band": {
+   "E": "crown points",
+   "F": "rising suns",
+   "G": "moon horns",
+   "H": "soft cushion"
+  }
+ },
+ "hub_cover": {
+  "frame": "the eye's native frame, as hub_cover_body() builds it through Eye().pt(): x up the module, y across (+y the wearer's right), z out of the face; mm. This is hub_cover_R; hub_cover_L is y -> -y.",
+  "outline": [
+   [
+    -16.45,
+    30.325
+   ],
+   [
+    -16.375,
+    30.305
+   ],
+   [
+    -16.225,
+    30.348
+   ],
+   [
+    -15.975,
+    30.364
+   ],
+   [
+    -14.625,
+    31.036
+   ],
+   [
+    -13.625,
+    31.486
+   ],
+   [
+    -12.275,
+    32.036
+   ],
+   [
+    -11.325,
+    32.386
+   ],
+   [
+    -9.075,
+    33.086
+   ],
+   [
+    -7.475,
+    33.486
+   ],
+   [
+    -5.325,
+    33.898
+   ],
+   [
+    -4.425,
+    34.002
+   ],
+   [
+    -4.275,
+    34.048
+   ],
+   [
+    -3.525,
+    34.102
+   ],
+   [
+    -3.375,
+    34.148
+   ],
+   [
+    -3.025,
+    34.152
+   ],
+   [
+    -0.525,
+    34.698
+   ],
+   [
+    3.825,
+    34.702
+   ],
+   [
+    4.125,
+    34.764
+   ],
+   [
+    4.425,
+    34.911
+   ],
+   [
+    4.575,
+    35.001
+   ],
+   [
+    4.749,
+    35.175
+   ],
+   [
+    4.986,
+    35.625
+   ],
+   [
+    5.048,
+    35.825
+   ],
+   [
+    5.052,
+    36.025
+   ],
+   [
+    5.198,
+    36.875
+   ],
+   [
+    5.202,
+    37.125
+   ],
+   [
+    5.248,
+    37.275
+   ],
+   [
+    5.302,
+    37.825
+   ],
+   [
+    5.348,
+    37.975
+   ],
+   [
+    5.402,
+    38.525
+   ],
+   [
+    5.448,
+    38.675
+   ],
+   [
+    5.552,
+    39.575
+   ],
+   [
+    5.648,
+    40.075
+   ],
+   [
+    5.652,
+    40.325
+   ],
+   [
+    5.748,
+    40.825
+   ],
+   [
+    5.802,
+    41.375
+   ],
+   [
+    5.848,
+    41.525
+   ],
+   [
+    6.002,
+    42.775
+   ],
+   [
+    6.048,
+    42.925
+   ],
+   [
+    6.052,
+    43.175
+   ],
+   [
+    6.098,
+    43.325
+   ],
+   [
+    6.102,
+    43.525
+   ],
+   [
+    6.248,
+    44.375
+   ],
+   [
+    6.302,
+    44.925
+   ],
+   [
+    6.348,
+    45.075
+   ],
+   [
+    6.402,
+    45.625
+   ],
+   [
+    6.498,
+    46.125
+   ],
+   [
+    6.502,
+    46.375
+   ],
+   [
+    6.548,
+    46.525
+   ],
+   [
+    6.552,
+    46.725
+   ],
+   [
+    6.598,
+    46.875
+   ],
+   [
+    6.652,
+    47.425
+   ],
+   [
+    6.698,
+    47.575
+   ],
+   [
+    6.802,
+    48.475
+   ],
+   [
+    6.948,
+    49.325
+   ],
+   [
+    6.952,
+    49.575
+   ],
+   [
+    6.998,
+    49.725
+   ],
+   [
+    7.052,
+    50.275
+   ],
+   [
+    7.098,
+    50.425
+   ],
+   [
+    7.152,
+    50.975
+   ],
+   [
+    7.248,
+    51.475
+   ],
+   [
+    7.302,
+    52.025
+   ],
+   [
+    7.348,
+    52.175
+   ],
+   [
+    7.352,
+    52.425
+   ],
+   [
+    7.498,
+    53.275
+   ],
+   [
+    7.502,
+    53.725
+   ],
+   [
+    7.533,
+    53.825
+   ],
+   [
+    7.502,
+    53.975
+   ],
+   [
+    7.498,
+    54.425
+   ],
+   [
+    7.386,
+    54.925
+   ],
+   [
+    7.236,
+    55.375
+   ],
+   [
+    6.937,
+    55.975
+   ],
+   [
+    6.737,
+    56.275
+   ],
+   [
+    6.275,
+    56.799
+   ],
+   [
+    5.942,
+    57.075
+   ],
+   [
+    5.625,
+    57.287
+   ],
+   [
+    5.025,
+    57.586
+   ],
+   [
+    4.575,
+    57.736
+   ],
+   [
+    3.725,
+    57.898
+   ],
+   [
+    3.025,
+    57.902
+   ],
+   [
+    2.825,
+    57.95
+   ],
+   [
+    1.775,
+    57.952
+   ],
+   [
+    1.575,
+    58.0
+   ],
+   [
+    -1.575,
+    58.0
+   ],
+   [
+    -1.775,
+    57.952
+   ],
+   [
+    -2.825,
+    57.95
+   ],
+   [
+    -3.025,
+    57.902
+   ],
+   [
+    -3.725,
+    57.898
+   ],
+   [
+    -3.875,
+    57.852
+   ],
+   [
+    -4.425,
+    57.848
+   ],
+   [
+    -4.575,
+    57.802
+   ],
+   [
+    -5.025,
+    57.798
+   ],
+   [
+    -5.175,
+    57.752
+   ],
+   [
+    -5.575,
+    57.748
+   ],
+   [
+    -5.725,
+    57.702
+   ],
+   [
+    -6.525,
+    57.648
+   ],
+   [
+    -6.675,
+    57.602
+   ],
+   [
+    -6.925,
+    57.598
+   ],
+   [
+    -7.075,
+    57.552
+   ],
+   [
+    -7.725,
+    57.498
+   ],
+   [
+    -8.875,
+    57.302
+   ],
+   [
+    -9.075,
+    57.298
+   ],
+   [
+    -10.375,
+    57.052
+   ],
+   [
+    -10.525,
+    57.048
+   ],
+   [
+    -12.275,
+    56.698
+   ],
+   [
+    -13.625,
+    56.386
+   ],
+   [
+    -16.425,
+    55.636
+   ],
+   [
+    -18.925,
+    54.836
+   ],
+   [
+    -20.575,
+    54.236
+   ],
+   [
+    -21.975,
+    53.686
+   ],
+   [
+    -24.275,
+    52.686
+   ],
+   [
+    -25.075,
+    52.287
+   ],
+   [
+    -25.425,
+    52.049
+   ],
+   [
+    -25.949,
+    51.575
+   ],
+   [
+    -26.225,
+    51.242
+   ],
+   [
+    -26.437,
+    50.925
+   ],
+   [
+    -26.736,
+    50.325
+   ],
+   [
+    -26.886,
+    49.875
+   ],
+   [
+    -26.998,
+    49.375
+   ],
+   [
+    -27.019,
+    48.825
+   ],
+   [
+    -26.998,
+    48.275
+   ],
+   [
+    -26.886,
+    47.775
+   ],
+   [
+    -26.736,
+    47.325
+   ],
+   [
+    -26.387,
+    46.625
+   ],
+   [
+    -25.937,
+    45.825
+   ],
+   [
+    -17.437,
+    30.825
+   ],
+   [
+    -17.225,
+    30.601
+   ],
+   [
+    -17.075,
+    30.511
+   ],
+   [
+    -16.775,
+    30.364
+   ]
+  ],
+  "outline_note": "closed polyline, counter-clockwise seen from the front (+z), first point not repeated, traced on a 0.05 mm grid and simplified to 0.02. It includes the eye-side edge.",
+  "eye_side_edge": {
+   "nose_r": 34.3,
+   "flank_y": 34.7,
+   "lean_from_x": -3.0,
+   "lean_to_x": -0.5,
+   "above_x_3.7": "the housing's own half width (eye_v63_bodies.mesh.json, Back cover) + 0.6"
+  },
+  "face": {
+   "kind": "one surface: a flat field at today's face, rolled over at every edge",
+   "z_flat": -5.89,
+   "outer_roll_width": 3.0,
+   "outer_roll_drop": 3.0,
+   "outer_roll_section": [
+    [
+     0.0,
+     3.0
+    ],
+    [
+     0.375,
+     1.548
+    ],
+    [
+     0.75,
+     1.016
+    ],
+    [
+     1.125,
+     0.658
+    ],
+    [
+     1.5,
+     0.402
+    ],
+    [
+     1.875,
+     0.219
+    ],
+    [
+     2.25,
+     0.095
+    ],
+    [
+     2.625,
+     0.024
+    ],
+    [
+     3.0,
+     0.0
+    ]
+   ],
+   "outer_roll_formula": "z = z_flat - H (1 - sqrt(1 - (1 - d/W)^2)) for d < W; d = distance in from the outline (eye-side edge excluded), W = outer_roll_width, H = outer_roll_drop",
+   "eye_side_round": 1.5,
+   "eye_side_formula": "the same with W = H = eye_side_round, d measured from the eye-side edge"
+  },
+  "body_box": {
+   "xn_lo": -28.025,
+   "xn_hi": 8.525,
+   "y_in": 29.325,
+   "y_out": 58.975,
+   "zn_back": -20.642,
+   "zf": -5.89,
+   "note": "the box hub_cover_body() starts from; zn_back stays today's (it no longer follows HUB_XOUT)"
+  },
+  "hood_back": {
+   "rule": "above x -7.5 the back is at z -20.64, or at z = 34.36 - y_end(x) where the outline's outer end y_end comes in (but stays outboard of the pocket's ridge at y 42.16 + HUB_MIN_WALL), so the hood keeps HUB_MIN_WALL (2.5, across) outside the diagonal tab's pocket",
+   "z_at_x": [
+    [
+     -7.0,
+     -20.642
+    ],
+    [
+     -6.0,
+     -20.642
+    ],
+    [
+     -5.0,
+     -20.642
+    ],
+    [
+     -4.0,
+     -20.642
+    ],
+    [
+     -3.0,
+     -20.642
+    ],
+    [
+     -2.0,
+     -20.642
+    ],
+    [
+     -1.0,
+     -20.642
+    ],
+    [
+     0.0,
+     -20.642
+    ],
+    [
+     1.0,
+     -20.642
+    ],
+    [
+     2.0,
+     -20.642
+    ],
+    [
+     3.0,
+     -20.642
+    ],
+    [
+     4.0,
+     -20.642
+    ],
+    [
+     5.0,
+     -20.642
+    ],
+    [
+     6.0,
+     -20.642
+    ],
+    [
+     7.0,
+     -20.642
+    ],
+    [
+     8.0,
+     -19.517
+    ]
+   ]
+  },
+  "outboard_of_the_ear": {
+   "where": "y > SADDLE_XL + 0.5 = 48.0",
+   "back": "the hood's depth, z -20.64, from top to bottom",
+   "straight_arm_slot": "cut from the back up to z -15.29 (the arm's front face + 0.6) over the arm's outline seen from the front, grown by 0.6; wood left under it narrower than 3.0 goes too",
+   "slot_outline": [
+    [
+     -19.125,
+     48.0
+    ],
+    [
+     -7.975,
+     48.0
+    ],
+    [
+     -7.778,
+     48.025
+    ],
+    [
+     -7.564,
+     48.725
+    ],
+    [
+     -7.398,
+     49.625
+    ],
+    [
+     -7.202,
+     50.425
+    ],
+    [
+     -6.952,
+     51.925
+    ],
+    [
+     -6.948,
+     52.475
+    ],
+    [
+     -6.9,
+     52.675
+    ],
+    [
+     -6.9,
+     54.875
+    ],
+    [
+     -6.948,
+     55.075
+    ],
+    [
+     -6.952,
+     55.475
+    ],
+    [
+     -6.998,
+     55.625
+    ],
+    [
+     -7.002,
+     55.825
+    ],
+    [
+     -7.264,
+     56.875
+    ],
+    [
+     -7.414,
+     57.375
+    ],
+    [
+     -7.474,
+     57.475
+    ],
+    [
+     -7.725,
+     57.498
+    ],
+    [
+     -7.875,
+     57.452
+    ],
+    [
+     -8.425,
+     57.398
+    ],
+    [
+     -8.875,
+     57.302
+    ],
+    [
+     -9.075,
+     57.298
+    ],
+    [
+     -9.975,
+     57.148
+    ],
+    [
+     -12.775,
+     56.586
+    ],
+    [
+     -15.375,
+     55.936
+    ],
+    [
+     -16.925,
+     55.486
+    ],
+    [
+     -18.628,
+     54.925
+    ],
+    [
+     -18.655,
+     54.875
+    ],
+    [
+     -18.625,
+     54.867
+    ],
+    [
+     -18.225,
+     54.848
+    ],
+    [
+     -17.875,
+     54.735
+    ],
+    [
+     -17.55,
+     54.525
+    ],
+    [
+     -17.325,
+     54.292
+    ],
+    [
+     -17.165,
+     54.025
+    ],
+    [
+     -17.064,
+     53.725
+    ],
+    [
+     -17.048,
+     53.475
+    ],
+    [
+     -17.005,
+     53.325
+    ],
+    [
+     -17.048,
+     53.175
+    ],
+    [
+     -17.064,
+     52.925
+    ],
+    [
+     -17.164,
+     52.625
+    ],
+    [
+     -17.536,
+     51.825
+    ],
+    [
+     -17.836,
+     51.075
+    ],
+    [
+     -18.014,
+     50.475
+    ],
+    [
+     -18.286,
+     49.725
+    ],
+    [
+     -18.514,
+     48.925
+    ],
+    [
+     -18.8,
+     48.475
+    ],
+    [
+     -19.008,
+     48.275
+    ],
+    [
+     -19.382,
+     48.075
+    ],
+    [
+     -19.41,
+     48.025
+    ]
+   ],
+   "relief": "today's straight arm relief, x -8.5 to -5.2 from y 44 outward, now from the back face up to z -15.29"
+  },
+  "checks": {
+   "today": {
+    "counterbore_wall_in_plan": 2.95,
+    "counterbore_face_drop_max": 0.0,
+    "counterbore_depth_least": 3.2,
+    "hidden_head_wall_in_plan": 1.346,
+    "wood_over_hidden_head_least": 3.476,
+    "hidden_pocket_inside_outline": true,
+    "design_A_to_flat_edge_least": 1.557,
+    "design_A_fits_where_it_is": true,
+    "tips_under_2.5_area_mm2": 2.015,
+    "tips_under_2.5_reach_mm": 1.32,
+    "inside_corners_under_R1.6_mm2": 0.063,
+    "area_mm2": 521.9,
+    "extent_x": [
+     -19.675,
+     3.675
+    ],
+    "extent_y": [
+     28.125,
+     54.975
+    ],
+    "volume_mm3": 3858.978,
+    "depth_z": [
+     -20.642,
+     -5.942
+    ],
+    "stock_thickness": 14.7,
+    "columns_with_two_runs_mm2": 5.737,
+    "clear_to_arm_straight": 0.679,
+    "clear_to_arm_diagonal": 0.236,
+    "clear_to_eye_housing": 0.589,
+    "clear_to_eye_front": 7.417,
+    "clear_to_saddle": 0.373,
+    "clear_to_back_plate": 0.123,
+    "front_face_biggest_step": 0.15,
+    "side_view_back_edge_biggest_step": 7.35,
+    "side_view_note": "every row",
+    "counterbore_wall_least": 1.52,
+    "bolt_hole_wall_least": 2.0,
+    "hidden_head_wall_least": 1.242,
+    "hood_outer_wall_least": 2.6,
+    "hood_front_wall_least": 3.0
+   },
+   "pick": {
+    "counterbore_wall_in_plan": 6.388,
+    "counterbore_face_drop_max": 0.0,
+    "counterbore_depth_least": 3.2,
+    "hidden_head_wall_in_plan": 1.346,
+    "wood_over_hidden_head_least": 3.595,
+    "hidden_pocket_inside_outline": true,
+    "design_A_to_flat_edge_least": 1.557,
+    "design_A_fits_where_it_is": true,
+    "tips_under_2.5_area_mm2": 0.0,
+    "tips_under_2.5_reach_mm": 0.0,
+    "inside_corners_under_R1.6_mm2": 0.0,
+    "area_mm2": 704.25,
+    "extent_x": [
+     -27.025,
+     7.525
+    ],
+    "extent_y": [
+     30.325,
+     57.975
+    ],
+    "volume_mm3": 6108.254,
+    "depth_z": [
+     -20.642,
+     -5.942
+    ],
+    "stock_thickness": 14.7,
+    "columns_with_two_runs_mm2": 0.0,
+    "clear_to_arm_straight": 0.539,
+    "clear_to_arm_diagonal": 0.234,
+    "clear_to_eye_housing": 0.602,
+    "clear_to_eye_front": 7.314,
+    "clear_to_saddle": 0.373,
+    "clear_to_back_plate": 0.123,
+    "front_face_biggest_step": 0.45,
+    "side_view_back_edge_biggest_step": 0.45,
+    "side_view_note": "rows through the straight arm's slot and relief left out",
+    "counterbore_wall_least": 4.365,
+    "bolt_hole_wall_least": 2.0,
+    "hidden_head_wall_least": 1.242,
+    "hood_outer_wall_least": 2.8,
+    "hood_front_wall_least": 3.1
+   }
+  }
+ },
+ "band_covers": {
+  "keystone": {
+   "frame": "headband.py's band frame (x across, y forward, z up, z 0 on the band centreline), mm. u = x e0 + y e1 along the cover's chord, the same number build_wood_cover() calls xof(); z is band z. The outline is a wall cut parallel to d, the milling axis (cover_axes()). The _R cover; _L is mirrored about the YZ plane, as main() does.",
+   "e": [
+    1.0,
+    0.0
+   ],
+   "d": [
+    -0.0,
+    1.0
+   ],
+   "theta": [
+    -16.25,
+    16.25
+   ],
+   "arm_theta": [
+    0.0
+   ],
+   "u_plate_ends_at_band_face": [
+    -23.215,
+    23.215
+   ],
+   "u_today_ends_at_face": [
+    -26.094,
+    26.094
+   ],
+   "bolt_u": [
+    0.0
+   ],
+   "outline": [
+    [
+     -24.765,
+     -8.675
+    ],
+    [
+     -24.59,
+     -8.7
+    ],
+    [
+     24.61,
+     -8.7
+    ],
+    [
+     25.01,
+     -8.636
+    ],
+    [
+     25.31,
+     -8.536
+    ],
+    [
+     25.66,
+     -8.387
+    ],
+    [
+     26.077,
+     -8.125
+    ],
+    [
+     26.634,
+     -7.575
+    ],
+    [
+     26.972,
+     -7.025
+    ],
+    [
+     27.172,
+     -6.475
+    ],
+    [
+     27.233,
+     -6.175
+    ],
+    [
+     27.235,
+     8.225
+    ],
+    [
+     27.122,
+     8.775
+    ],
+    [
+     26.972,
+     9.225
+    ],
+    [
+     26.672,
+     9.825
+    ],
+    [
+     26.46,
+     10.142
+    ],
+    [
+     26.085,
+     10.575
+    ],
+    [
+     25.677,
+     10.925
+    ],
+    [
+     25.36,
+     11.137
+    ],
+    [
+     24.76,
+     11.436
+    ],
+    [
+     24.31,
+     11.586
+    ],
+    [
+     23.81,
+     11.698
+    ],
+    [
+     8.01,
+     11.7
+    ],
+    [
+     7.21,
+     11.864
+    ],
+    [
+     6.66,
+     12.064
+    ],
+    [
+     6.16,
+     12.311
+    ],
+    [
+     5.593,
+     12.675
+    ],
+    [
+     5.26,
+     12.951
+    ],
+    [
+     4.91,
+     13.3
+    ],
+    [
+     4.584,
+     13.725
+    ],
+    [
+     4.21,
+     14.099
+    ],
+    [
+     1.36,
+     16.237
+    ],
+    [
+     0.71,
+     16.536
+    ],
+    [
+     0.41,
+     16.598
+    ],
+    [
+     0.01,
+     16.619
+    ],
+    [
+     -0.39,
+     16.598
+    ],
+    [
+     -0.69,
+     16.536
+    ],
+    [
+     -1.34,
+     16.237
+    ],
+    [
+     -4.19,
+     14.099
+    ],
+    [
+     -4.563,
+     13.725
+    ],
+    [
+     -4.89,
+     13.3
+    ],
+    [
+     -5.24,
+     12.951
+    ],
+    [
+     -5.573,
+     12.675
+    ],
+    [
+     -6.04,
+     12.363
+    ],
+    [
+     -6.64,
+     12.064
+    ],
+    [
+     -7.44,
+     11.802
+    ],
+    [
+     -7.99,
+     11.7
+    ],
+    [
+     -23.74,
+     11.7
+    ],
+    [
+     -24.29,
+     11.586
+    ],
+    [
+     -24.74,
+     11.436
+    ],
+    [
+     -25.34,
+     11.137
+    ],
+    [
+     -25.657,
+     10.925
+    ],
+    [
+     -26.065,
+     10.575
+    ],
+    [
+     -26.44,
+     10.142
+    ],
+    [
+     -26.652,
+     9.825
+    ],
+    [
+     -26.951,
+     9.225
+    ],
+    [
+     -27.101,
+     8.775
+    ],
+    [
+     -27.215,
+     8.175
+    ],
+    [
+     -27.212,
+     -6.175
+    ],
+    [
+     -27.151,
+     -6.475
+    ],
+    [
+     -26.951,
+     -7.025
+    ],
+    [
+     -26.59,
+     -7.6
+    ],
+    [
+     -26.09,
+     -8.099
+    ],
+    [
+     -25.64,
+     -8.387
+    ],
+    [
+     -24.99,
+     -8.636
+    ]
+   ],
+   "outline_note": "closed polyline in (u, z), counter-clockwise seen from outside the head along -d, first point not repeated",
+   "ends": {
+    "lo": "arch end: the outline reaches 4.0 past the band plate's end, measured at the band face; corners R4.0 (top) and R3.0 (bottom)",
+    "hi": "arch end: the outline reaches 4.0 past the band plate's end, measured at the band face; corners R4.0 (top) and R3.0 (bottom)"
+   },
+   "crests": [
+    {
+     "u": 0.0,
+     "z_base": 11.7,
+     "height": 5.5,
+     "base_half_width": 10.0,
+     "tip_r": 2.5,
+     "valley_r": 5.0
+    }
+   ],
+   "face": {
+    "kind": "today's swept face (BAND_T + WOOD_T off the skin line), rolled over at the outline",
+    "top_crest_and_end_round": 3.0,
+    "bottom_round": 1.5,
+    "formula": "the face falls back H (1 - sqrt(1 - (1 - d/H)^2)) for d < H, d the distance in from the outline; H = 3.0 from the top, the crests and the ends, 1.5 from the straight bottom edge (today's WOOD_R)"
+   },
+   "kerf_u": [
+    -21.89,
+    21.91
+   ],
+   "kerf_note": "same height and depth as today; it now stops where it would come within band_roll_top + 0.5 of the outline, so it ends in the 1.0 cutter's own round instead of running out through the end (open at an anchor end, as today)",
+   "rebate_note": "the 0.6 x 4.0 fabric tuck rebate follows each arch end's outline: everything inside the channel within WOOD_TUCK_L of the end outline, measured along u, plus the whole channel under the overhang",
+   "checks": {
+    "today": {
+     "tips_under_2.5_area_mm2": 1.11,
+     "tips_under_2.5_reach_mm": 0.461,
+     "inside_corners_under_R1.6_mm2": 0.0,
+     "area_mm2": 1064.88,
+     "extent_u": [
+      -26.09,
+      26.06
+     ],
+     "extent_z": [
+      -8.675,
+      11.675
+     ],
+     "past_plate_end_at_band_face": [
+      2.875,
+      2.846
+     ],
+     "countersink_wall_in_plan": [
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      46.45,
+      46.45
+     ],
+     "notch_open_past_outline_mm": [
+      0.0
+     ],
+     "roof_over_notch_least": 4.215,
+     "wood_behind_groove_over_notch_least": 2.415,
+     "wood_under_kerf_over_notch_least": 2.215,
+     "wood_behind_groove_least": 6.5,
+     "kerf_u": [
+      -26.09,
+      26.06
+     ],
+     "kerf_length": 52.2,
+     "kerf_open_ends": [
+      true,
+      true
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 89.989,
+      "groove_floor": 89.989,
+      "kerf_top": 89.989,
+      "kerf_bottom": 89.989
+     },
+     "crest_top_z": 11.675,
+     "height_over_band_top": 3.175
+    },
+    "pick": {
+     "tips_under_2.5_area_mm2": 0.02,
+     "tips_under_2.5_reach_mm": 0.05,
+     "inside_corners_under_R1.6_mm2": 0.005,
+     "area_mm2": 1139.743,
+     "extent_u": [
+      -27.19,
+      27.21
+     ],
+     "extent_z": [
+      -8.675,
+      16.625
+     ],
+     "past_plate_end_at_band_face": [
+      3.975,
+      3.996
+     ],
+     "countersink_wall_in_plan": [
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      46.45,
+      46.45
+     ],
+     "notch_open_past_outline_mm": [
+      0.0
+     ],
+     "roof_over_notch_least": 4.215,
+     "wood_behind_groove_over_notch_least": 2.415,
+     "wood_under_kerf_over_notch_least": 2.215,
+     "wood_behind_groove_least": 4.045,
+     "kerf_u": [
+      -21.89,
+      21.91
+     ],
+     "kerf_length": 43.85,
+     "kerf_open_ends": [
+      false,
+      false
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 79.659,
+      "groove_floor": 89.99,
+      "kerf_top": 89.99,
+      "kerf_bottom": 74.81
+     },
+     "crest_top_z": 16.625,
+     "height_over_band_top": 8.125
+    }
+   }
+  },
+  "plate1": {
+   "frame": "headband.py's band frame (x across, y forward, z up, z 0 on the band centreline), mm. u = x e0 + y e1 along the cover's chord, the same number build_wood_cover() calls xof(); z is band z. The outline is a wall cut parallel to d, the milling axis (cover_axes()). The _R cover; _L is mirrored about the YZ plane, as main() does.",
+   "e": [
+    0.479,
+    -0.878
+   ],
+   "d": [
+    0.878,
+    0.479
+   ],
+   "theta": [
+    40.15,
+    70.55
+   ],
+   "arm_theta": [
+    48.0,
+    62.0
+   ],
+   "u_plate_ends_at_band_face": [
+    -43.291,
+    7.238
+   ],
+   "u_today_ends_at_face": [
+    -45.354,
+    9.119
+   ],
+   "bolt_u": [
+    -31.529,
+    -6.724
+   ],
+   "outline": [
+    [
+     -44.841,
+     -8.675
+    ],
+    [
+     -44.666,
+     -8.7
+    ],
+    [
+     8.634,
+     -8.7
+    ],
+    [
+     9.034,
+     -8.636
+    ],
+    [
+     9.584,
+     -8.436
+    ],
+    [
+     9.934,
+     -8.237
+    ],
+    [
+     10.134,
+     -8.099
+    ],
+    [
+     10.658,
+     -7.575
+    ],
+    [
+     10.996,
+     -7.025
+    ],
+    [
+     11.196,
+     -6.475
+    ],
+    [
+     11.257,
+     -6.175
+    ],
+    [
+     11.259,
+     8.225
+    ],
+    [
+     11.146,
+     8.775
+    ],
+    [
+     10.996,
+     9.225
+    ],
+    [
+     10.696,
+     9.825
+    ],
+    [
+     10.484,
+     10.142
+    ],
+    [
+     10.109,
+     10.575
+    ],
+    [
+     9.702,
+     10.925
+    ],
+    [
+     9.384,
+     11.137
+    ],
+    [
+     8.784,
+     11.436
+    ],
+    [
+     8.334,
+     11.586
+    ],
+    [
+     7.784,
+     11.7
+    ],
+    [
+     1.234,
+     11.702
+    ],
+    [
+     0.484,
+     11.864
+    ],
+    [
+     -0.066,
+     12.064
+    ],
+    [
+     -0.666,
+     12.363
+    ],
+    [
+     -1.133,
+     12.675
+    ],
+    [
+     -1.466,
+     12.951
+    ],
+    [
+     -1.816,
+     13.3
+    ],
+    [
+     -2.142,
+     13.725
+    ],
+    [
+     -2.516,
+     14.099
+    ],
+    [
+     -5.349,
+     16.225
+    ],
+    [
+     -5.866,
+     16.486
+    ],
+    [
+     -6.316,
+     16.598
+    ],
+    [
+     -6.716,
+     16.619
+    ],
+    [
+     -7.116,
+     16.598
+    ],
+    [
+     -7.366,
+     16.548
+    ],
+    [
+     -7.566,
+     16.486
+    ],
+    [
+     -8.066,
+     16.237
+    ],
+    [
+     -10.916,
+     14.099
+    ],
+    [
+     -11.289,
+     13.725
+    ],
+    [
+     -11.616,
+     13.3
+    ],
+    [
+     -11.966,
+     12.951
+    ],
+    [
+     -12.316,
+     12.663
+    ],
+    [
+     -12.766,
+     12.363
+    ],
+    [
+     -13.616,
+     11.964
+    ],
+    [
+     -14.116,
+     11.814
+    ],
+    [
+     -14.766,
+     11.7
+    ],
+    [
+     -23.516,
+     11.7
+    ],
+    [
+     -24.316,
+     11.864
+    ],
+    [
+     -24.866,
+     12.064
+    ],
+    [
+     -25.366,
+     12.311
+    ],
+    [
+     -25.933,
+     12.675
+    ],
+    [
+     -26.266,
+     12.951
+    ],
+    [
+     -26.616,
+     13.3
+    ],
+    [
+     -26.942,
+     13.725
+    ],
+    [
+     -27.316,
+     14.099
+    ],
+    [
+     -30.166,
+     16.237
+    ],
+    [
+     -30.666,
+     16.486
+    ],
+    [
+     -31.116,
+     16.598
+    ],
+    [
+     -31.516,
+     16.619
+    ],
+    [
+     -31.916,
+     16.598
+    ],
+    [
+     -32.216,
+     16.536
+    ],
+    [
+     -32.866,
+     16.237
+    ],
+    [
+     -35.683,
+     14.125
+    ],
+    [
+     -36.089,
+     13.725
+    ],
+    [
+     -36.416,
+     13.3
+    ],
+    [
+     -37.066,
+     12.701
+    ],
+    [
+     -37.566,
+     12.363
+    ],
+    [
+     -38.166,
+     12.064
+    ],
+    [
+     -38.716,
+     11.864
+    ],
+    [
+     -39.466,
+     11.702
+    ],
+    [
+     -43.816,
+     11.7
+    ],
+    [
+     -44.366,
+     11.586
+    ],
+    [
+     -44.916,
+     11.389
+    ],
+    [
+     -45.416,
+     11.137
+    ],
+    [
+     -45.733,
+     10.925
+    ],
+    [
+     -46.239,
+     10.475
+    ],
+    [
+     -46.516,
+     10.142
+    ],
+    [
+     -46.779,
+     9.725
+    ],
+    [
+     -47.027,
+     9.225
+    ],
+    [
+     -47.177,
+     8.775
+    ],
+    [
+     -47.29,
+     8.225
+    ],
+    [
+     -47.288,
+     -6.175
+    ],
+    [
+     -47.227,
+     -6.475
+    ],
+    [
+     -47.027,
+     -7.025
+    ],
+    [
+     -46.666,
+     -7.6
+    ],
+    [
+     -46.166,
+     -8.099
+    ],
+    [
+     -45.716,
+     -8.387
+    ],
+    [
+     -45.066,
+     -8.636
+    ]
+   ],
+   "outline_note": "closed polyline in (u, z), counter-clockwise seen from outside the head along -d, first point not repeated",
+   "ends": {
+    "lo": "arch end: the outline reaches 4.0 past the band plate's end, measured at the band face; corners R4.0 (top) and R3.0 (bottom)",
+    "hi": "arch end: the outline reaches 4.0 past the band plate's end, measured at the band face; corners R4.0 (top) and R3.0 (bottom)"
+   },
+   "crests": [
+    {
+     "u": -31.529,
+     "z_base": 11.7,
+     "height": 5.5,
+     "base_half_width": 10.0,
+     "tip_r": 2.5,
+     "valley_r": 5.0
+    },
+    {
+     "u": -6.724,
+     "z_base": 11.7,
+     "height": 5.5,
+     "base_half_width": 10.0,
+     "tip_r": 2.5,
+     "valley_r": 5.0
+    }
+   ],
+   "face": {
+    "kind": "today's swept face (BAND_T + WOOD_T off the skin line), rolled over at the outline",
+    "top_crest_and_end_round": 3.0,
+    "bottom_round": 1.5,
+    "formula": "the face falls back H (1 - sqrt(1 - (1 - d/H)^2)) for d < H, d the distance in from the outline; H = 3.0 from the top, the crests and the ends, 1.5 from the straight bottom edge (today's WOOD_R)"
+   },
+   "kerf_u": [
+    -41.966,
+    5.934
+   ],
+   "kerf_note": "same height and depth as today; it now stops where it would come within band_roll_top + 0.5 of the outline, so it ends in the 1.0 cutter's own round instead of running out through the end (open at an anchor end, as today)",
+   "rebate_note": "the 0.6 x 4.0 fabric tuck rebate follows each arch end's outline: everything inside the channel within WOOD_TUCK_L of the end outline, measured along u, plus the whole channel under the overhang",
+   "checks": {
+    "today": {
+     "tips_under_2.5_area_mm2": 1.11,
+     "tips_under_2.5_reach_mm": 0.461,
+     "inside_corners_under_R1.6_mm2": 0.0,
+     "area_mm2": 1110.78,
+     "extent_u": [
+      -45.316,
+      9.084
+     ],
+     "extent_z": [
+      -8.675,
+      11.675
+     ],
+     "past_plate_end_at_band_face": [
+      2.025,
+      1.847
+     ],
+     "countersink_wall_in_plan": [
+      5.5,
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      50.55,
+      50.55
+     ],
+     "notch_open_past_outline_mm": [
+      0.0,
+      0.0
+     ],
+     "roof_over_notch_least": 3.452,
+     "wood_behind_groove_over_notch_least": 1.652,
+     "wood_under_kerf_over_notch_least": 1.452,
+     "wood_behind_groove_least": 6.5,
+     "kerf_u": [
+      -45.316,
+      9.084
+     ],
+     "kerf_length": 54.45,
+     "kerf_open_ends": [
+      true,
+      true
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 89.989,
+      "groove_floor": 89.989,
+      "kerf_top": 89.989,
+      "kerf_bottom": 89.989
+     },
+     "crest_top_z": 11.675,
+     "height_over_band_top": 3.175,
+     "clear_to_saddle_lobe_end": 6.082
+    },
+    "pick": {
+     "tips_under_2.5_area_mm2": 0.02,
+     "tips_under_2.5_reach_mm": 0.05,
+     "inside_corners_under_R1.6_mm2": 0.01,
+     "area_mm2": 1262.445,
+     "extent_u": [
+      -47.266,
+      11.234
+     ],
+     "extent_z": [
+      -8.675,
+      16.625
+     ],
+     "past_plate_end_at_band_face": [
+      3.975,
+      3.997
+     ],
+     "countersink_wall_in_plan": [
+      5.5,
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      50.55,
+      50.55
+     ],
+     "notch_open_past_outline_mm": [
+      0.0,
+      0.0
+     ],
+     "roof_over_notch_least": 3.252,
+     "wood_behind_groove_over_notch_least": 1.652,
+     "wood_under_kerf_over_notch_least": 1.452,
+     "wood_behind_groove_least": 4.045,
+     "kerf_u": [
+      -41.966,
+      5.934
+     ],
+     "kerf_length": 47.95,
+     "kerf_open_ends": [
+      false,
+      false
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 79.659,
+      "groove_floor": 89.991,
+      "kerf_top": 89.991,
+      "kerf_bottom": 74.81
+     },
+     "crest_top_z": 16.625,
+     "height_over_band_top": 8.125,
+     "clear_to_saddle_lobe_end": 3.288
+    }
+   }
+  },
+  "plate2": {
+   "frame": "headband.py's band frame (x across, y forward, z up, z 0 on the band centreline), mm. u = x e0 + y e1 along the cover's chord, the same number build_wood_cover() calls xof(); z is band z. The outline is a wall cut parallel to d, the milling axis (cover_axes()). The _R cover; _L is mirrored about the YZ plane, as main() does.",
+   "e": [
+    -0.128,
+    -0.992
+   ],
+   "d": [
+    0.992,
+    -0.128
+   ],
+   "theta": [
+    90.2,
+    108.4
+   ],
+   "arm_theta": [
+    100.0
+   ],
+   "u_plate_ends_at_band_face": [
+    -10.148,
+    22.023
+   ],
+   "u_today_ends_at_face": [
+    -11.188,
+    23.082
+   ],
+   "bolt_u": [
+    7.31
+   ],
+   "outline": [
+    [
+     -11.698,
+     -8.675
+    ],
+    [
+     -11.523,
+     -8.7
+    ],
+    [
+     32.477,
+     -8.7
+    ],
+    [
+     32.877,
+     -8.636
+    ],
+    [
+     33.177,
+     -8.536
+    ],
+    [
+     33.527,
+     -8.387
+    ],
+    [
+     33.944,
+     -8.125
+    ],
+    [
+     34.501,
+     -7.575
+    ],
+    [
+     34.838,
+     -7.025
+    ],
+    [
+     35.038,
+     -6.475
+    ],
+    [
+     35.1,
+     -6.175
+    ],
+    [
+     35.102,
+     8.225
+    ],
+    [
+     34.988,
+     8.775
+    ],
+    [
+     34.838,
+     9.225
+    ],
+    [
+     34.539,
+     9.825
+    ],
+    [
+     34.327,
+     10.142
+    ],
+    [
+     33.952,
+     10.575
+    ],
+    [
+     33.544,
+     10.925
+    ],
+    [
+     33.227,
+     11.137
+    ],
+    [
+     32.627,
+     11.436
+    ],
+    [
+     32.177,
+     11.586
+    ],
+    [
+     31.677,
+     11.698
+    ],
+    [
+     15.327,
+     11.7
+    ],
+    [
+     14.527,
+     11.864
+    ],
+    [
+     13.977,
+     12.064
+    ],
+    [
+     13.477,
+     12.311
+    ],
+    [
+     12.91,
+     12.675
+    ],
+    [
+     12.577,
+     12.951
+    ],
+    [
+     12.227,
+     13.3
+    ],
+    [
+     11.901,
+     13.725
+    ],
+    [
+     11.527,
+     14.099
+    ],
+    [
+     8.677,
+     16.237
+    ],
+    [
+     8.027,
+     16.536
+    ],
+    [
+     7.727,
+     16.598
+    ],
+    [
+     7.327,
+     16.619
+    ],
+    [
+     6.927,
+     16.598
+    ],
+    [
+     6.627,
+     16.536
+    ],
+    [
+     5.977,
+     16.237
+    ],
+    [
+     3.127,
+     14.099
+    ],
+    [
+     2.753,
+     13.725
+    ],
+    [
+     2.427,
+     13.3
+    ],
+    [
+     2.077,
+     12.951
+    ],
+    [
+     1.744,
+     12.675
+    ],
+    [
+     1.177,
+     12.311
+    ],
+    [
+     0.677,
+     12.064
+    ],
+    [
+     0.127,
+     11.864
+    ],
+    [
+     -0.673,
+     11.7
+    ],
+    [
+     -10.673,
+     11.7
+    ],
+    [
+     -11.223,
+     11.586
+    ],
+    [
+     -11.673,
+     11.436
+    ],
+    [
+     -12.273,
+     11.137
+    ],
+    [
+     -12.59,
+     10.925
+    ],
+    [
+     -12.998,
+     10.575
+    ],
+    [
+     -13.373,
+     10.142
+    ],
+    [
+     -13.585,
+     9.825
+    ],
+    [
+     -13.884,
+     9.225
+    ],
+    [
+     -14.034,
+     8.775
+    ],
+    [
+     -14.148,
+     8.175
+    ],
+    [
+     -14.146,
+     -6.175
+    ],
+    [
+     -14.084,
+     -6.475
+    ],
+    [
+     -13.884,
+     -7.025
+    ],
+    [
+     -13.523,
+     -7.6
+    ],
+    [
+     -13.023,
+     -8.099
+    ],
+    [
+     -12.573,
+     -8.387
+    ],
+    [
+     -11.923,
+     -8.636
+    ]
+   ],
+   "outline_note": "closed polyline in (u, z), counter-clockwise seen from outside the head along -d, first point not repeated",
+   "ends": {
+    "lo": "arch end: the outline reaches 4.0 past the band plate's end, measured at the band face; corners R4.0 (top) and R3.0 (bottom)",
+    "hi": "elastic-anchor end: the cover keeps today's radial end face, moved 0.3 along the skin arc away from the anchor; the outline runs 2 mm past it and does not cut there"
+   },
+   "crests": [
+    {
+     "u": 7.31,
+     "z_base": 11.7,
+     "height": 5.5,
+     "base_half_width": 10.0,
+     "tip_r": 2.5,
+     "valley_r": 5.0
+    }
+   ],
+   "face": {
+    "kind": "today's swept face (BAND_T + WOOD_T off the skin line), rolled over at the outline",
+    "top_crest_and_end_round": 3.0,
+    "bottom_round": 1.5,
+    "formula": "the face falls back H (1 - sqrt(1 - (1 - d/H)^2)) for d < H, d the distance in from the outline; H = 3.0 from the top, the crests and the ends, 1.5 from the straight bottom edge (today's WOOD_R)"
+   },
+   "kerf_u": [
+    -8.823,
+    22.777
+   ],
+   "kerf_note": "same height and depth as today; it now stops where it would come within band_roll_top + 0.5 of the outline, so it ends in the 1.0 cutter's own round instead of running out through the end (open at an anchor end, as today)",
+   "rebate_note": "the 0.6 x 4.0 fabric tuck rebate follows each arch end's outline: everything inside the channel within WOOD_TUCK_L of the end outline, measured along u, plus the whole channel under the overhang",
+   "checks": {
+    "today": {
+     "tips_under_2.5_area_mm2": 1.11,
+     "tips_under_2.5_reach_mm": 0.461,
+     "inside_corners_under_R1.6_mm2": 0.0,
+     "area_mm2": 699.72,
+     "extent_u": [
+      -11.173,
+      23.077
+     ],
+     "extent_z": [
+      -8.675,
+      11.675
+     ],
+     "past_plate_end_at_band_face": [
+      1.025,
+      1.054
+     ],
+     "countersink_wall_in_plan": [
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      32.15,
+      32.15
+     ],
+     "notch_open_past_outline_mm": [
+      0.0
+     ],
+     "roof_over_notch_least": 3.692,
+     "wood_behind_groove_over_notch_least": 1.892,
+     "wood_under_kerf_over_notch_least": 1.692,
+     "wood_behind_groove_least": 6.5,
+     "kerf_u": [
+      -11.173,
+      23.077
+     ],
+     "kerf_length": 34.3,
+     "kerf_open_ends": [
+      true,
+      true
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 90.0,
+      "groove_floor": 90.0,
+      "kerf_top": 90.0,
+      "kerf_bottom": 90.0
+     },
+     "crest_top_z": 11.675,
+     "height_over_band_top": 3.175
+    },
+    "pick": {
+     "tips_under_2.5_area_mm2": 0.565,
+     "tips_under_2.5_reach_mm": 0.461,
+     "inside_corners_under_R1.6_mm2": 0.005,
+     "area_mm2": 787.793,
+     "extent_u": [
+      -14.123,
+      22.777
+     ],
+     "extent_z": [
+      -8.675,
+      16.625
+     ],
+     "past_plate_end_at_band_face": [
+      3.975,
+      0.754
+     ],
+     "countersink_wall_in_plan": [
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      32.15,
+      32.15
+     ],
+     "notch_open_past_outline_mm": [
+      0.0
+     ],
+     "roof_over_notch_least": 3.692,
+     "wood_behind_groove_over_notch_least": 1.892,
+     "wood_under_kerf_over_notch_least": 1.692,
+     "wood_behind_groove_least": 4.045,
+     "kerf_u": [
+      -8.823,
+      22.777
+     ],
+     "kerf_length": 31.65,
+     "kerf_open_ends": [
+      false,
+      true
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 79.659,
+      "groove_floor": 89.991,
+      "kerf_top": 89.991,
+      "kerf_bottom": 74.81
+     },
+     "crest_top_z": 16.625,
+     "height_over_band_top": 8.125
+    }
+   }
+  },
+  "plate1_short": {
+   "frame": "headband.py's band frame (x across, y forward, z up, z 0 on the band centreline), mm. u = x e0 + y e1 along the cover's chord, the same number build_wood_cover() calls xof(); z is band z. The outline is a wall cut parallel to d, the milling axis (cover_axes()). The _R cover; _L is mirrored about the YZ plane, as main() does.",
+   "e": [
+    0.496,
+    -0.868
+   ],
+   "d": [
+    0.868,
+    0.496
+   ],
+   "theta": [
+    40.15,
+    68.15
+   ],
+   "arm_theta": [
+    48.0,
+    62.0
+   ],
+   "u_plate_ends_at_band_face": [
+    -41.704,
+    4.739
+   ],
+   "u_today_ends_at_face": [
+    -43.617,
+    6.491
+   ],
+   "bolt_u": [
+    -29.787,
+    -4.984
+   ],
+   "outline": [
+    [
+     -43.254,
+     -8.675
+    ],
+    [
+     -43.079,
+     -8.7
+    ],
+    [
+     15.871,
+     -8.7
+    ],
+    [
+     16.271,
+     -8.636
+    ],
+    [
+     16.821,
+     -8.436
+    ],
+    [
+     17.171,
+     -8.237
+    ],
+    [
+     17.371,
+     -8.099
+    ],
+    [
+     17.894,
+     -7.575
+    ],
+    [
+     18.232,
+     -7.025
+    ],
+    [
+     18.432,
+     -6.475
+    ],
+    [
+     18.493,
+     -6.175
+    ],
+    [
+     18.496,
+     8.225
+    ],
+    [
+     18.382,
+     8.775
+    ],
+    [
+     18.232,
+     9.225
+    ],
+    [
+     17.933,
+     9.825
+    ],
+    [
+     17.694,
+     10.175
+    ],
+    [
+     17.271,
+     10.649
+    ],
+    [
+     16.938,
+     10.925
+    ],
+    [
+     16.621,
+     11.137
+    ],
+    [
+     16.021,
+     11.436
+    ],
+    [
+     15.571,
+     11.586
+    ],
+    [
+     15.071,
+     11.698
+    ],
+    [
+     3.021,
+     11.7
+    ],
+    [
+     2.421,
+     11.814
+    ],
+    [
+     1.921,
+     11.964
+    ],
+    [
+     1.071,
+     12.363
+    ],
+    [
+     0.604,
+     12.675
+    ],
+    [
+     0.271,
+     12.951
+    ],
+    [
+     -0.079,
+     13.3
+    ],
+    [
+     -0.406,
+     13.725
+    ],
+    [
+     -0.779,
+     14.099
+    ],
+    [
+     -3.612,
+     16.225
+    ],
+    [
+     -4.129,
+     16.486
+    ],
+    [
+     -4.579,
+     16.598
+    ],
+    [
+     -4.979,
+     16.619
+    ],
+    [
+     -5.379,
+     16.598
+    ],
+    [
+     -5.629,
+     16.548
+    ],
+    [
+     -5.829,
+     16.486
+    ],
+    [
+     -6.329,
+     16.237
+    ],
+    [
+     -9.179,
+     14.099
+    ],
+    [
+     -9.553,
+     13.725
+    ],
+    [
+     -9.879,
+     13.3
+    ],
+    [
+     -10.229,
+     12.951
+    ],
+    [
+     -10.579,
+     12.663
+    ],
+    [
+     -11.029,
+     12.363
+    ],
+    [
+     -11.879,
+     11.964
+    ],
+    [
+     -12.379,
+     11.814
+    ],
+    [
+     -13.029,
+     11.7
+    ],
+    [
+     -21.779,
+     11.7
+    ],
+    [
+     -22.579,
+     11.864
+    ],
+    [
+     -23.129,
+     12.064
+    ],
+    [
+     -23.629,
+     12.311
+    ],
+    [
+     -24.196,
+     12.675
+    ],
+    [
+     -24.529,
+     12.951
+    ],
+    [
+     -24.879,
+     13.3
+    ],
+    [
+     -25.206,
+     13.725
+    ],
+    [
+     -25.579,
+     14.099
+    ],
+    [
+     -28.429,
+     16.237
+    ],
+    [
+     -28.929,
+     16.486
+    ],
+    [
+     -29.379,
+     16.598
+    ],
+    [
+     -29.779,
+     16.619
+    ],
+    [
+     -30.179,
+     16.598
+    ],
+    [
+     -30.479,
+     16.536
+    ],
+    [
+     -31.129,
+     16.237
+    ],
+    [
+     -33.946,
+     14.125
+    ],
+    [
+     -34.353,
+     13.725
+    ],
+    [
+     -34.679,
+     13.3
+    ],
+    [
+     -35.329,
+     12.701
+    ],
+    [
+     -35.829,
+     12.363
+    ],
+    [
+     -36.429,
+     12.064
+    ],
+    [
+     -36.979,
+     11.864
+    ],
+    [
+     -37.729,
+     11.702
+    ],
+    [
+     -42.229,
+     11.7
+    ],
+    [
+     -42.779,
+     11.586
+    ],
+    [
+     -43.329,
+     11.389
+    ],
+    [
+     -43.829,
+     11.137
+    ],
+    [
+     -44.146,
+     10.925
+    ],
+    [
+     -44.653,
+     10.475
+    ],
+    [
+     -44.929,
+     10.142
+    ],
+    [
+     -45.193,
+     9.725
+    ],
+    [
+     -45.441,
+     9.225
+    ],
+    [
+     -45.59,
+     8.775
+    ],
+    [
+     -45.704,
+     8.225
+    ],
+    [
+     -45.702,
+     -6.175
+    ],
+    [
+     -45.64,
+     -6.475
+    ],
+    [
+     -45.441,
+     -7.025
+    ],
+    [
+     -45.079,
+     -7.6
+    ],
+    [
+     -44.579,
+     -8.099
+    ],
+    [
+     -44.129,
+     -8.387
+    ],
+    [
+     -43.479,
+     -8.636
+    ]
+   ],
+   "outline_note": "closed polyline in (u, z), counter-clockwise seen from outside the head along -d, first point not repeated",
+   "ends": {
+    "lo": "arch end: the outline reaches 4.0 past the band plate's end, measured at the band face; corners R4.0 (top) and R3.0 (bottom)",
+    "hi": "elastic-anchor end: the cover keeps today's radial end face, moved 0.3 along the skin arc away from the anchor; the outline runs 2 mm past it and does not cut there"
+   },
+   "crests": [
+    {
+     "u": -29.787,
+     "z_base": 11.7,
+     "height": 5.5,
+     "base_half_width": 10.0,
+     "tip_r": 2.5,
+     "valley_r": 5.0
+    },
+    {
+     "u": -4.984,
+     "z_base": 11.7,
+     "height": 5.5,
+     "base_half_width": 10.0,
+     "tip_r": 2.5,
+     "valley_r": 5.0
+    }
+   ],
+   "face": {
+    "kind": "today's swept face (BAND_T + WOOD_T off the skin line), rolled over at the outline",
+    "top_crest_and_end_round": 3.0,
+    "bottom_round": 1.5,
+    "formula": "the face falls back H (1 - sqrt(1 - (1 - d/H)^2)) for d < H, d the distance in from the outline; H = 3.0 from the top, the crests and the ends, 1.5 from the straight bottom edge (today's WOOD_R)"
+   },
+   "kerf_u": [
+    -40.379,
+    6.171
+   ],
+   "kerf_note": "same height and depth as today; it now stops where it would come within band_roll_top + 0.5 of the outline, so it ends in the 1.0 cutter's own round instead of running out through the end (open at an anchor end, as today)",
+   "rebate_note": "the 0.6 x 4.0 fabric tuck rebate follows each arch end's outline: everything inside the channel within WOOD_TUCK_L of the end outline, measured along u, plus the whole channel under the overhang",
+   "checks": {
+    "today": {
+     "tips_under_2.5_area_mm2": 1.11,
+     "tips_under_2.5_reach_mm": 0.461,
+     "inside_corners_under_R1.6_mm2": 0.0,
+     "area_mm2": 1022.04,
+     "extent_u": [
+      -43.579,
+      6.471
+     ],
+     "extent_z": [
+      -8.675,
+      11.675
+     ],
+     "past_plate_end_at_band_face": [
+      1.875,
+      1.732
+     ],
+     "countersink_wall_in_plan": [
+      5.5,
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      46.45,
+      46.45
+     ],
+     "notch_open_past_outline_mm": [
+      0.0,
+      1.15
+     ],
+     "roof_over_notch_least": 3.471,
+     "wood_behind_groove_over_notch_least": 1.671,
+     "wood_under_kerf_over_notch_least": 1.471,
+     "wood_behind_groove_least": 6.5,
+     "kerf_u": [
+      -43.579,
+      6.471
+     ],
+     "kerf_length": 50.1,
+     "kerf_open_ends": [
+      true,
+      true
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 89.989,
+      "groove_floor": 89.989,
+      "kerf_top": 89.989,
+      "kerf_bottom": 89.989
+     },
+     "crest_top_z": 11.675,
+     "height_over_band_top": 3.175,
+     "clear_to_saddle_lobe_end": 6.082
+    },
+    "pick": {
+     "tips_under_2.5_area_mm2": 0.565,
+     "tips_under_2.5_reach_mm": 0.461,
+     "inside_corners_under_R1.6_mm2": 0.01,
+     "area_mm2": 1131.835,
+     "extent_u": [
+      -45.679,
+      6.171
+     ],
+     "extent_z": [
+      -8.675,
+      16.625
+     ],
+     "past_plate_end_at_band_face": [
+      3.975,
+      1.432
+     ],
+     "countersink_wall_in_plan": [
+      5.5,
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      46.45,
+      46.45
+     ],
+     "notch_open_past_outline_mm": [
+      0.0,
+      1.45
+     ],
+     "roof_over_notch_least": 3.267,
+     "wood_behind_groove_over_notch_least": 1.671,
+     "wood_under_kerf_over_notch_least": 1.471,
+     "wood_behind_groove_least": 4.045,
+     "kerf_u": [
+      -40.379,
+      6.171
+     ],
+     "kerf_length": 46.6,
+     "kerf_open_ends": [
+      false,
+      true
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 79.659,
+      "groove_floor": 89.989,
+      "kerf_top": 89.989,
+      "kerf_bottom": 74.81
+     },
+     "crest_top_z": 16.625,
+     "height_over_band_top": 8.125,
+     "clear_to_saddle_lobe_end": 3.296
+    }
+   }
+  }
+ },
+ "crown_clearances_plate1": {
+  "today": {
+   "plate1": {
+    "clear_to_arms": 8.897,
+    "clear_to_hub_covers": 19.772,
+    "clear_to_saddle": 6.457
+   },
+   "plate1_short": {
+    "clear_to_arms": 8.908,
+    "clear_to_hub_covers": 19.771,
+    "clear_to_saddle": 6.643
+   }
+  },
+  "picks": {
+   "plate1": {
+    "clear_to_arms": 9.524,
+    "clear_to_hub_covers": 18.957,
+    "clear_to_saddle": 4.512
+   },
+   "plate1_short": {
+    "clear_to_arms": 9.471,
+    "clear_to_hub_covers": 18.897,
+    "clear_to_saddle": 4.543
+   }
+  }
+ },
+ "all_options_checks": {
+  "hub": {
+   "now": {
+    "counterbore_wall_in_plan": 2.95,
+    "counterbore_face_drop_max": 0.0,
+    "counterbore_depth_least": 3.2,
+    "hidden_head_wall_in_plan": 1.346,
+    "wood_over_hidden_head_least": 3.476,
+    "hidden_pocket_inside_outline": true,
+    "design_A_to_flat_edge_least": 1.557,
+    "design_A_fits_where_it_is": true,
+    "tips_under_2.5_area_mm2": 2.015,
+    "tips_under_2.5_reach_mm": 1.32,
+    "inside_corners_under_R1.6_mm2": 0.063,
+    "area_mm2": 521.9,
+    "extent_x": [
+     -19.675,
+     3.675
+    ],
+    "extent_y": [
+     28.125,
+     54.975
+    ],
+    "volume_mm3": 3858.978,
+    "depth_z": [
+     -20.642,
+     -5.942
+    ],
+    "stock_thickness": 14.7,
+    "columns_with_two_runs_mm2": 5.737,
+    "clear_to_arm_straight": 0.679,
+    "clear_to_arm_diagonal": 0.236,
+    "clear_to_eye_housing": 0.589,
+    "clear_to_eye_front": 7.417,
+    "clear_to_saddle": 0.373,
+    "clear_to_back_plate": 0.123,
+    "front_face_biggest_step": 0.15,
+    "side_view_back_edge_biggest_step": 7.35,
+    "side_view_note": "every row",
+    "counterbore_wall_least": 1.52,
+    "bolt_hole_wall_least": 2.0,
+    "hidden_head_wall_least": 1.242,
+    "hood_outer_wall_least": 2.6,
+    "hood_front_wall_least": 3.0
+   },
+   "A": {
+    "counterbore_wall_in_plan": 6.388,
+    "counterbore_face_drop_max": 0.0,
+    "counterbore_depth_least": 3.2,
+    "hidden_head_wall_in_plan": 1.346,
+    "wood_over_hidden_head_least": 3.595,
+    "hidden_pocket_inside_outline": true,
+    "design_A_to_flat_edge_least": 1.557,
+    "design_A_fits_where_it_is": true,
+    "tips_under_2.5_area_mm2": 0.0,
+    "tips_under_2.5_reach_mm": 0.0,
+    "inside_corners_under_R1.6_mm2": 0.0,
+    "area_mm2": 704.25,
+    "extent_x": [
+     -27.025,
+     7.525
+    ],
+    "extent_y": [
+     30.325,
+     57.975
+    ],
+    "volume_mm3": 6108.254,
+    "depth_z": [
+     -20.642,
+     -5.942
+    ],
+    "stock_thickness": 14.7,
+    "columns_with_two_runs_mm2": 0.0,
+    "clear_to_arm_straight": 0.539,
+    "clear_to_arm_diagonal": 0.234,
+    "clear_to_eye_housing": 0.602,
+    "clear_to_eye_front": 7.314,
+    "clear_to_saddle": 0.373,
+    "clear_to_back_plate": 0.123,
+    "front_face_biggest_step": 0.45,
+    "side_view_back_edge_biggest_step": 0.45,
+    "side_view_note": "rows through the straight arm's slot and relief left out",
+    "counterbore_wall_least": 4.365,
+    "bolt_hole_wall_least": 2.0,
+    "hidden_head_wall_least": 1.242,
+    "hood_outer_wall_least": 2.8,
+    "hood_front_wall_least": 3.1
+   },
+   "B": {
+    "counterbore_wall_in_plan": 7.974,
+    "counterbore_face_drop_max": 0.0,
+    "counterbore_depth_least": 3.2,
+    "hidden_head_wall_in_plan": 1.346,
+    "wood_over_hidden_head_least": 3.595,
+    "hidden_pocket_inside_outline": true,
+    "design_A_to_flat_edge_least": 1.557,
+    "design_A_fits_where_it_is": true,
+    "tips_under_2.5_area_mm2": 0.0,
+    "tips_under_2.5_reach_mm": 0.0,
+    "inside_corners_under_R1.6_mm2": 0.0,
+    "area_mm2": 1008.153,
+    "extent_x": [
+     -31.725,
+     10.275
+    ],
+    "extent_y": [
+     24.625,
+     60.025
+    ],
+    "volume_mm3": 8376.304,
+    "depth_z": [
+     -20.642,
+     -5.942
+    ],
+    "stock_thickness": 14.7,
+    "columns_with_two_runs_mm2": 0.0,
+    "clear_to_arm_straight": 0.559,
+    "clear_to_arm_diagonal": 0.239,
+    "clear_to_eye_housing": 0.572,
+    "clear_to_eye_front": 7.31,
+    "clear_to_saddle": 0.373,
+    "clear_to_back_plate": 0.123,
+    "front_face_biggest_step": 0.6,
+    "side_view_back_edge_biggest_step": 5.4,
+    "side_view_note": "rows through the straight arm's slot and relief left out",
+    "counterbore_wall_least": 4.64,
+    "bolt_hole_wall_least": 2.0,
+    "hidden_head_wall_least": 1.242,
+    "hood_outer_wall_least": 0.1,
+    "hood_front_wall_least": 2.6
+   },
+   "C": {
+    "counterbore_wall_in_plan": 4.75,
+    "counterbore_face_drop_max": 0.0,
+    "counterbore_depth_least": 3.2,
+    "hidden_head_wall_in_plan": 1.346,
+    "wood_over_hidden_head_least": 3.595,
+    "hidden_pocket_inside_outline": true,
+    "design_A_to_flat_edge_least": 1.557,
+    "design_A_fits_where_it_is": true,
+    "tips_under_2.5_area_mm2": 0.0,
+    "tips_under_2.5_reach_mm": 0.0,
+    "inside_corners_under_R1.6_mm2": 0.0,
+    "area_mm2": 881.245,
+    "extent_x": [
+     -21.475,
+     17.975
+    ],
+    "extent_y": [
+     30.125,
+     70.975
+    ],
+    "volume_mm3": 8154.931,
+    "depth_z": [
+     -20.642,
+     -5.942
+    ],
+    "stock_thickness": 14.7,
+    "columns_with_two_runs_mm2": 0.0,
+    "clear_to_arm_straight": 0.523,
+    "clear_to_arm_diagonal": 0.243,
+    "clear_to_eye_housing": 0.578,
+    "clear_to_eye_front": 7.314,
+    "clear_to_saddle": 0.373,
+    "clear_to_back_plate": 0.123,
+    "front_face_biggest_step": 0.45,
+    "side_view_back_edge_biggest_step": 5.4,
+    "side_view_note": "rows through the straight arm's slot and relief left out",
+    "counterbore_wall_least": 2.72,
+    "bolt_hole_wall_least": 2.0,
+    "hidden_head_wall_least": 1.242,
+    "hood_outer_wall_least": 5.4,
+    "hood_front_wall_least": 3.2
+   },
+   "D": {
+    "counterbore_wall_in_plan": 4.25,
+    "counterbore_face_drop_max": 0.0,
+    "counterbore_depth_least": 3.2,
+    "hidden_head_wall_in_plan": 1.346,
+    "wood_over_hidden_head_least": 3.595,
+    "hidden_pocket_inside_outline": true,
+    "design_A_to_flat_edge_least": 1.557,
+    "design_A_fits_where_it_is": true,
+    "tips_under_2.5_area_mm2": 0.0,
+    "tips_under_2.5_reach_mm": 0.0,
+    "inside_corners_under_R1.6_mm2": 0.0,
+    "area_mm2": 661.948,
+    "extent_x": [
+     -20.975,
+     6.175
+    ],
+    "extent_y": [
+     28.275,
+     57.575
+    ],
+    "volume_mm3": 5513.694,
+    "depth_z": [
+     -20.642,
+     -5.942
+    ],
+    "stock_thickness": 14.7,
+    "columns_with_two_runs_mm2": 0.0,
+    "clear_to_arm_straight": 0.541,
+    "clear_to_arm_diagonal": 0.241,
+    "clear_to_eye_housing": 0.573,
+    "clear_to_eye_front": 7.311,
+    "clear_to_saddle": 0.373,
+    "clear_to_back_plate": 0.123,
+    "front_face_biggest_step": 0.6,
+    "side_view_back_edge_biggest_step": 0.75,
+    "side_view_note": "rows through the straight arm's slot and relief left out",
+    "counterbore_wall_least": 2.24,
+    "bolt_hole_wall_least": 2.0,
+    "hidden_head_wall_least": 1.242,
+    "hood_outer_wall_least": 2.6,
+    "hood_front_wall_least": 3.0
+   }
+  },
+  "band": {
+   "now": {
+    "keystone": {
+     "tips_under_2.5_area_mm2": 1.11,
+     "tips_under_2.5_reach_mm": 0.461,
+     "inside_corners_under_R1.6_mm2": 0.0,
+     "area_mm2": 1064.88,
+     "extent_u": [
+      -26.09,
+      26.06
+     ],
+     "extent_z": [
+      -8.675,
+      11.675
+     ],
+     "past_plate_end_at_band_face": [
+      2.875,
+      2.846
+     ],
+     "countersink_wall_in_plan": [
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      46.45,
+      46.45
+     ],
+     "notch_open_past_outline_mm": [
+      0.0
+     ],
+     "roof_over_notch_least": 4.215,
+     "wood_behind_groove_over_notch_least": 2.415,
+     "wood_under_kerf_over_notch_least": 2.215,
+     "wood_behind_groove_least": 6.5,
+     "kerf_u": [
+      -26.09,
+      26.06
+     ],
+     "kerf_length": 52.2,
+     "kerf_open_ends": [
+      true,
+      true
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 89.989,
+      "groove_floor": 89.989,
+      "kerf_top": 89.989,
+      "kerf_bottom": 89.989
+     },
+     "crest_top_z": 11.675,
+     "height_over_band_top": 3.175
+    },
+    "plate1": {
+     "tips_under_2.5_area_mm2": 1.11,
+     "tips_under_2.5_reach_mm": 0.461,
+     "inside_corners_under_R1.6_mm2": 0.0,
+     "area_mm2": 1110.78,
+     "extent_u": [
+      -45.316,
+      9.084
+     ],
+     "extent_z": [
+      -8.675,
+      11.675
+     ],
+     "past_plate_end_at_band_face": [
+      2.025,
+      1.847
+     ],
+     "countersink_wall_in_plan": [
+      5.5,
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      50.55,
+      50.55
+     ],
+     "notch_open_past_outline_mm": [
+      0.0,
+      0.0
+     ],
+     "roof_over_notch_least": 3.452,
+     "wood_behind_groove_over_notch_least": 1.652,
+     "wood_under_kerf_over_notch_least": 1.452,
+     "wood_behind_groove_least": 6.5,
+     "kerf_u": [
+      -45.316,
+      9.084
+     ],
+     "kerf_length": 54.45,
+     "kerf_open_ends": [
+      true,
+      true
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 89.989,
+      "groove_floor": 89.989,
+      "kerf_top": 89.989,
+      "kerf_bottom": 89.989
+     },
+     "crest_top_z": 11.675,
+     "height_over_band_top": 3.175,
+     "clear_to_saddle_lobe_end": 6.082
+    },
+    "plate2": {
+     "tips_under_2.5_area_mm2": 1.11,
+     "tips_under_2.5_reach_mm": 0.461,
+     "inside_corners_under_R1.6_mm2": 0.0,
+     "area_mm2": 699.72,
+     "extent_u": [
+      -11.173,
+      23.077
+     ],
+     "extent_z": [
+      -8.675,
+      11.675
+     ],
+     "past_plate_end_at_band_face": [
+      1.025,
+      1.054
+     ],
+     "countersink_wall_in_plan": [
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      32.15,
+      32.15
+     ],
+     "notch_open_past_outline_mm": [
+      0.0
+     ],
+     "roof_over_notch_least": 3.692,
+     "wood_behind_groove_over_notch_least": 1.892,
+     "wood_under_kerf_over_notch_least": 1.692,
+     "wood_behind_groove_least": 6.5,
+     "kerf_u": [
+      -11.173,
+      23.077
+     ],
+     "kerf_length": 34.3,
+     "kerf_open_ends": [
+      true,
+      true
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 90.0,
+      "groove_floor": 90.0,
+      "kerf_top": 90.0,
+      "kerf_bottom": 90.0
+     },
+     "crest_top_z": 11.675,
+     "height_over_band_top": 3.175
+    },
+    "plate1_short": {
+     "tips_under_2.5_area_mm2": 1.11,
+     "tips_under_2.5_reach_mm": 0.461,
+     "inside_corners_under_R1.6_mm2": 0.0,
+     "area_mm2": 1022.04,
+     "extent_u": [
+      -43.579,
+      6.471
+     ],
+     "extent_z": [
+      -8.675,
+      11.675
+     ],
+     "past_plate_end_at_band_face": [
+      1.875,
+      1.732
+     ],
+     "countersink_wall_in_plan": [
+      5.5,
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      46.45,
+      46.45
+     ],
+     "notch_open_past_outline_mm": [
+      0.0,
+      1.15
+     ],
+     "roof_over_notch_least": 3.471,
+     "wood_behind_groove_over_notch_least": 1.671,
+     "wood_under_kerf_over_notch_least": 1.471,
+     "wood_behind_groove_least": 6.5,
+     "kerf_u": [
+      -43.579,
+      6.471
+     ],
+     "kerf_length": 50.1,
+     "kerf_open_ends": [
+      true,
+      true
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 89.989,
+      "groove_floor": 89.989,
+      "kerf_top": 89.989,
+      "kerf_bottom": 89.989
+     },
+     "crest_top_z": 11.675,
+     "height_over_band_top": 3.175,
+     "clear_to_saddle_lobe_end": 6.082
+    }
+   },
+   "E": {
+    "keystone": {
+     "tips_under_2.5_area_mm2": 0.02,
+     "tips_under_2.5_reach_mm": 0.05,
+     "inside_corners_under_R1.6_mm2": 0.005,
+     "area_mm2": 1139.743,
+     "extent_u": [
+      -27.19,
+      27.21
+     ],
+     "extent_z": [
+      -8.675,
+      16.625
+     ],
+     "past_plate_end_at_band_face": [
+      3.975,
+      3.996
+     ],
+     "countersink_wall_in_plan": [
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      46.45,
+      46.45
+     ],
+     "notch_open_past_outline_mm": [
+      0.0
+     ],
+     "roof_over_notch_least": 4.215,
+     "wood_behind_groove_over_notch_least": 2.415,
+     "wood_under_kerf_over_notch_least": 2.215,
+     "wood_behind_groove_least": 4.045,
+     "kerf_u": [
+      -21.89,
+      21.91
+     ],
+     "kerf_length": 43.85,
+     "kerf_open_ends": [
+      false,
+      false
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 79.659,
+      "groove_floor": 89.99,
+      "kerf_top": 89.99,
+      "kerf_bottom": 74.81
+     },
+     "crest_top_z": 16.625,
+     "height_over_band_top": 8.125
+    },
+    "plate1": {
+     "tips_under_2.5_area_mm2": 0.02,
+     "tips_under_2.5_reach_mm": 0.05,
+     "inside_corners_under_R1.6_mm2": 0.01,
+     "area_mm2": 1262.445,
+     "extent_u": [
+      -47.266,
+      11.234
+     ],
+     "extent_z": [
+      -8.675,
+      16.625
+     ],
+     "past_plate_end_at_band_face": [
+      3.975,
+      3.997
+     ],
+     "countersink_wall_in_plan": [
+      5.5,
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      50.55,
+      50.55
+     ],
+     "notch_open_past_outline_mm": [
+      0.0,
+      0.0
+     ],
+     "roof_over_notch_least": 3.252,
+     "wood_behind_groove_over_notch_least": 1.652,
+     "wood_under_kerf_over_notch_least": 1.452,
+     "wood_behind_groove_least": 4.045,
+     "kerf_u": [
+      -41.966,
+      5.934
+     ],
+     "kerf_length": 47.95,
+     "kerf_open_ends": [
+      false,
+      false
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 79.659,
+      "groove_floor": 89.991,
+      "kerf_top": 89.991,
+      "kerf_bottom": 74.81
+     },
+     "crest_top_z": 16.625,
+     "height_over_band_top": 8.125,
+     "clear_to_saddle_lobe_end": 3.288
+    },
+    "plate2": {
+     "tips_under_2.5_area_mm2": 0.565,
+     "tips_under_2.5_reach_mm": 0.461,
+     "inside_corners_under_R1.6_mm2": 0.005,
+     "area_mm2": 787.793,
+     "extent_u": [
+      -14.123,
+      22.777
+     ],
+     "extent_z": [
+      -8.675,
+      16.625
+     ],
+     "past_plate_end_at_band_face": [
+      3.975,
+      0.754
+     ],
+     "countersink_wall_in_plan": [
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      32.15,
+      32.15
+     ],
+     "notch_open_past_outline_mm": [
+      0.0
+     ],
+     "roof_over_notch_least": 3.692,
+     "wood_behind_groove_over_notch_least": 1.892,
+     "wood_under_kerf_over_notch_least": 1.692,
+     "wood_behind_groove_least": 4.045,
+     "kerf_u": [
+      -8.823,
+      22.777
+     ],
+     "kerf_length": 31.65,
+     "kerf_open_ends": [
+      false,
+      true
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 79.659,
+      "groove_floor": 89.991,
+      "kerf_top": 89.991,
+      "kerf_bottom": 74.81
+     },
+     "crest_top_z": 16.625,
+     "height_over_band_top": 8.125
+    },
+    "plate1_short": {
+     "tips_under_2.5_area_mm2": 0.565,
+     "tips_under_2.5_reach_mm": 0.461,
+     "inside_corners_under_R1.6_mm2": 0.01,
+     "area_mm2": 1131.835,
+     "extent_u": [
+      -45.679,
+      6.171
+     ],
+     "extent_z": [
+      -8.675,
+      16.625
+     ],
+     "past_plate_end_at_band_face": [
+      3.975,
+      1.432
+     ],
+     "countersink_wall_in_plan": [
+      5.5,
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      46.45,
+      46.45
+     ],
+     "notch_open_past_outline_mm": [
+      0.0,
+      1.45
+     ],
+     "roof_over_notch_least": 3.267,
+     "wood_behind_groove_over_notch_least": 1.671,
+     "wood_under_kerf_over_notch_least": 1.471,
+     "wood_behind_groove_least": 4.045,
+     "kerf_u": [
+      -40.379,
+      6.171
+     ],
+     "kerf_length": 46.6,
+     "kerf_open_ends": [
+      false,
+      true
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 79.659,
+      "groove_floor": 89.989,
+      "kerf_top": 89.989,
+      "kerf_bottom": 74.81
+     },
+     "crest_top_z": 16.625,
+     "height_over_band_top": 8.125,
+     "clear_to_saddle_lobe_end": 3.296
+    }
+   },
+   "F": {
+    "keystone": {
+     "tips_under_2.5_area_mm2": 0.02,
+     "tips_under_2.5_reach_mm": 0.05,
+     "inside_corners_under_R1.6_mm2": 0.01,
+     "area_mm2": 1151.875,
+     "extent_u": [
+      -27.19,
+      27.21
+     ],
+     "extent_z": [
+      -8.675,
+      16.675
+     ],
+     "past_plate_end_at_band_face": [
+      3.975,
+      3.996
+     ],
+     "countersink_wall_in_plan": [
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      46.45,
+      46.45
+     ],
+     "notch_open_past_outline_mm": [
+      0.0
+     ],
+     "roof_over_notch_least": 4.215,
+     "wood_behind_groove_over_notch_least": 2.415,
+     "wood_under_kerf_over_notch_least": 2.215,
+     "wood_behind_groove_least": 4.045,
+     "kerf_u": [
+      -21.89,
+      21.91
+     ],
+     "kerf_length": 43.85,
+     "kerf_open_ends": [
+      false,
+      false
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 79.659,
+      "groove_floor": 89.99,
+      "kerf_top": 89.99,
+      "kerf_bottom": 74.81
+     },
+     "crest_top_z": 16.675,
+     "height_over_band_top": 8.175
+    },
+    "plate1": {
+     "tips_under_2.5_area_mm2": 0.02,
+     "tips_under_2.5_reach_mm": 0.05,
+     "inside_corners_under_R1.6_mm2": 0.02,
+     "area_mm2": 1286.695,
+     "extent_u": [
+      -47.266,
+      11.234
+     ],
+     "extent_z": [
+      -8.675,
+      16.675
+     ],
+     "past_plate_end_at_band_face": [
+      3.975,
+      3.997
+     ],
+     "countersink_wall_in_plan": [
+      5.5,
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      50.55,
+      50.55
+     ],
+     "notch_open_past_outline_mm": [
+      0.0,
+      0.0
+     ],
+     "roof_over_notch_least": 3.252,
+     "wood_behind_groove_over_notch_least": 1.652,
+     "wood_under_kerf_over_notch_least": 1.452,
+     "wood_behind_groove_least": 4.045,
+     "kerf_u": [
+      -41.966,
+      5.934
+     ],
+     "kerf_length": 47.95,
+     "kerf_open_ends": [
+      false,
+      false
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 79.659,
+      "groove_floor": 89.991,
+      "kerf_top": 89.991,
+      "kerf_bottom": 74.81
+     },
+     "crest_top_z": 16.675,
+     "height_over_band_top": 8.175,
+     "clear_to_saddle_lobe_end": 3.288
+    },
+    "plate2": {
+     "tips_under_2.5_area_mm2": 0.565,
+     "tips_under_2.5_reach_mm": 0.461,
+     "inside_corners_under_R1.6_mm2": 0.01,
+     "area_mm2": 799.908,
+     "extent_u": [
+      -14.123,
+      22.777
+     ],
+     "extent_z": [
+      -8.675,
+      16.675
+     ],
+     "past_plate_end_at_band_face": [
+      3.975,
+      0.754
+     ],
+     "countersink_wall_in_plan": [
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      32.15,
+      32.15
+     ],
+     "notch_open_past_outline_mm": [
+      0.0
+     ],
+     "roof_over_notch_least": 3.692,
+     "wood_behind_groove_over_notch_least": 1.892,
+     "wood_under_kerf_over_notch_least": 1.692,
+     "wood_behind_groove_least": 4.045,
+     "kerf_u": [
+      -8.823,
+      22.777
+     ],
+     "kerf_length": 31.65,
+     "kerf_open_ends": [
+      false,
+      true
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 79.659,
+      "groove_floor": 89.991,
+      "kerf_top": 89.991,
+      "kerf_bottom": 74.81
+     },
+     "crest_top_z": 16.675,
+     "height_over_band_top": 8.175
+    },
+    "plate1_short": {
+     "tips_under_2.5_area_mm2": 0.565,
+     "tips_under_2.5_reach_mm": 0.461,
+     "inside_corners_under_R1.6_mm2": 0.02,
+     "area_mm2": 1156.103,
+     "extent_u": [
+      -45.679,
+      6.171
+     ],
+     "extent_z": [
+      -8.675,
+      16.675
+     ],
+     "past_plate_end_at_band_face": [
+      3.975,
+      1.432
+     ],
+     "countersink_wall_in_plan": [
+      5.5,
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      46.45,
+      46.45
+     ],
+     "notch_open_past_outline_mm": [
+      0.0,
+      1.45
+     ],
+     "roof_over_notch_least": 3.267,
+     "wood_behind_groove_over_notch_least": 1.671,
+     "wood_under_kerf_over_notch_least": 1.471,
+     "wood_behind_groove_least": 4.045,
+     "kerf_u": [
+      -40.379,
+      6.171
+     ],
+     "kerf_length": 46.6,
+     "kerf_open_ends": [
+      false,
+      true
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 79.659,
+      "groove_floor": 89.989,
+      "kerf_top": 89.989,
+      "kerf_bottom": 74.81
+     },
+     "crest_top_z": 16.675,
+     "height_over_band_top": 8.175,
+     "clear_to_saddle_lobe_end": 3.296
+    }
+   },
+   "G": {
+    "keystone": {
+     "tips_under_2.5_area_mm2": 0.03,
+     "tips_under_2.5_reach_mm": 0.05,
+     "inside_corners_under_R1.6_mm2": 0.01,
+     "area_mm2": 1174.27,
+     "extent_u": [
+      -27.19,
+      27.21
+     ],
+     "extent_z": [
+      -8.675,
+      16.625
+     ],
+     "past_plate_end_at_band_face": [
+      3.975,
+      3.996
+     ],
+     "countersink_wall_in_plan": [
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      46.45,
+      46.45
+     ],
+     "notch_open_past_outline_mm": [
+      0.0
+     ],
+     "roof_over_notch_least": 4.215,
+     "wood_behind_groove_over_notch_least": 2.415,
+     "wood_under_kerf_over_notch_least": 2.215,
+     "wood_behind_groove_least": 4.045,
+     "kerf_u": [
+      -21.89,
+      21.91
+     ],
+     "kerf_length": 43.85,
+     "kerf_open_ends": [
+      false,
+      false
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 79.659,
+      "groove_floor": 89.991,
+      "kerf_top": 89.991,
+      "kerf_bottom": 74.81
+     },
+     "crest_top_z": 16.625,
+     "height_over_band_top": 8.125
+    },
+    "plate1": {
+     "tips_under_2.5_area_mm2": 0.03,
+     "tips_under_2.5_reach_mm": 0.05,
+     "inside_corners_under_R1.6_mm2": 0.01,
+     "area_mm2": 1257.938,
+     "extent_u": [
+      -47.266,
+      11.234
+     ],
+     "extent_z": [
+      -8.675,
+      16.625
+     ],
+     "past_plate_end_at_band_face": [
+      3.975,
+      3.997
+     ],
+     "countersink_wall_in_plan": [
+      5.5,
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      50.55,
+      50.55
+     ],
+     "notch_open_past_outline_mm": [
+      0.0,
+      0.0
+     ],
+     "roof_over_notch_least": 3.252,
+     "wood_behind_groove_over_notch_least": 1.652,
+     "wood_under_kerf_over_notch_least": 1.452,
+     "wood_behind_groove_least": 4.045,
+     "kerf_u": [
+      -41.966,
+      5.934
+     ],
+     "kerf_length": 47.95,
+     "kerf_open_ends": [
+      false,
+      false
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 79.659,
+      "groove_floor": 89.991,
+      "kerf_top": 89.991,
+      "kerf_bottom": 74.81
+     },
+     "crest_top_z": 16.625,
+     "height_over_band_top": 8.125,
+     "clear_to_saddle_lobe_end": 3.288
+    },
+    "plate2": {
+     "tips_under_2.5_area_mm2": 0.57,
+     "tips_under_2.5_reach_mm": 0.461,
+     "inside_corners_under_R1.6_mm2": 0.005,
+     "area_mm2": 785.623,
+     "extent_u": [
+      -14.123,
+      22.777
+     ],
+     "extent_z": [
+      -8.675,
+      16.675
+     ],
+     "past_plate_end_at_band_face": [
+      3.975,
+      0.754
+     ],
+     "countersink_wall_in_plan": [
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      32.15,
+      32.15
+     ],
+     "notch_open_past_outline_mm": [
+      0.0
+     ],
+     "roof_over_notch_least": 3.692,
+     "wood_behind_groove_over_notch_least": 1.892,
+     "wood_under_kerf_over_notch_least": 1.692,
+     "wood_behind_groove_least": 4.045,
+     "kerf_u": [
+      -8.823,
+      22.777
+     ],
+     "kerf_length": 31.65,
+     "kerf_open_ends": [
+      false,
+      true
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 79.659,
+      "groove_floor": 90.0,
+      "kerf_top": 90.0,
+      "kerf_bottom": 74.81
+     },
+     "crest_top_z": 16.675,
+     "height_over_band_top": 8.175
+    },
+    "plate1_short": {
+     "tips_under_2.5_area_mm2": 0.57,
+     "tips_under_2.5_reach_mm": 0.461,
+     "inside_corners_under_R1.6_mm2": 0.005,
+     "area_mm2": 1090.603,
+     "extent_u": [
+      -45.679,
+      6.171
+     ],
+     "extent_z": [
+      -8.675,
+      16.675
+     ],
+     "past_plate_end_at_band_face": [
+      3.975,
+      1.432
+     ],
+     "countersink_wall_in_plan": [
+      5.5,
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      46.45,
+      46.45
+     ],
+     "notch_open_past_outline_mm": [
+      0.0,
+      1.45
+     ],
+     "roof_over_notch_least": 3.267,
+     "wood_behind_groove_over_notch_least": 1.671,
+     "wood_under_kerf_over_notch_least": 1.471,
+     "wood_behind_groove_least": 4.045,
+     "kerf_u": [
+      -40.379,
+      6.171
+     ],
+     "kerf_length": 46.6,
+     "kerf_open_ends": [
+      false,
+      true
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 79.659,
+      "groove_floor": 89.989,
+      "kerf_top": 89.989,
+      "kerf_bottom": 74.81
+     },
+     "crest_top_z": 16.675,
+     "height_over_band_top": 8.175,
+     "clear_to_saddle_lobe_end": 3.296
+    }
+   },
+   "H": {
+    "keystone": {
+     "tips_under_2.5_area_mm2": 0.02,
+     "tips_under_2.5_reach_mm": 0.05,
+     "inside_corners_under_R1.6_mm2": 0.0,
+     "area_mm2": 1096.95,
+     "extent_u": [
+      -27.19,
+      27.21
+     ],
+     "extent_z": [
+      -8.675,
+      11.675
+     ],
+     "past_plate_end_at_band_face": [
+      3.975,
+      3.996
+     ],
+     "countersink_wall_in_plan": [
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      45.95,
+      46.45
+     ],
+     "notch_open_past_outline_mm": [
+      0.0
+     ],
+     "roof_over_notch_least": 4.215,
+     "wood_behind_groove_over_notch_least": 2.415,
+     "wood_under_kerf_over_notch_least": 2.215,
+     "wood_behind_groove_least": 4.045,
+     "kerf_u": [
+      -21.89,
+      21.91
+     ],
+     "kerf_length": 43.85,
+     "kerf_open_ends": [
+      false,
+      false
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 63.484,
+      "groove_floor": 89.991,
+      "kerf_top": 89.991,
+      "kerf_bottom": 74.81
+     },
+     "crest_top_z": 11.675,
+     "height_over_band_top": 3.175
+    },
+    "plate1": {
+     "tips_under_2.5_area_mm2": 0.02,
+     "tips_under_2.5_reach_mm": 0.05,
+     "inside_corners_under_R1.6_mm2": 0.0,
+     "area_mm2": 1180.59,
+     "extent_u": [
+      -47.266,
+      11.234
+     ],
+     "extent_z": [
+      -8.675,
+      11.675
+     ],
+     "past_plate_end_at_band_face": [
+      3.975,
+      3.997
+     ],
+     "countersink_wall_in_plan": [
+      5.5,
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      50.05,
+      50.55
+     ],
+     "notch_open_past_outline_mm": [
+      0.0,
+      0.0
+     ],
+     "roof_over_notch_least": 3.252,
+     "wood_behind_groove_over_notch_least": 1.652,
+     "wood_under_kerf_over_notch_least": 1.452,
+     "wood_behind_groove_least": 4.045,
+     "kerf_u": [
+      -41.966,
+      5.934
+     ],
+     "kerf_length": 47.95,
+     "kerf_open_ends": [
+      false,
+      false
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 63.484,
+      "groove_floor": 89.991,
+      "kerf_top": 89.991,
+      "kerf_bottom": 74.81
+     },
+     "crest_top_z": 11.675,
+     "height_over_band_top": 3.175,
+     "clear_to_saddle_lobe_end": 3.288
+    },
+    "plate2": {
+     "tips_under_2.5_area_mm2": 0.565,
+     "tips_under_2.5_reach_mm": 0.461,
+     "inside_corners_under_R1.6_mm2": 0.0,
+     "area_mm2": 746.865,
+     "extent_u": [
+      -14.123,
+      22.777
+     ],
+     "extent_z": [
+      -8.675,
+      11.675
+     ],
+     "past_plate_end_at_band_face": [
+      3.975,
+      0.754
+     ],
+     "countersink_wall_in_plan": [
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      31.9,
+      32.15
+     ],
+     "notch_open_past_outline_mm": [
+      0.0
+     ],
+     "roof_over_notch_least": 3.692,
+     "wood_behind_groove_over_notch_least": 1.892,
+     "wood_under_kerf_over_notch_least": 1.692,
+     "wood_behind_groove_least": 4.045,
+     "kerf_u": [
+      -8.823,
+      22.777
+     ],
+     "kerf_length": 31.65,
+     "kerf_open_ends": [
+      false,
+      true
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 63.484,
+      "groove_floor": 89.99,
+      "kerf_top": 89.99,
+      "kerf_bottom": 74.81
+     },
+     "crest_top_z": 11.675,
+     "height_over_band_top": 3.175
+    },
+    "plate1_short": {
+     "tips_under_2.5_area_mm2": 0.565,
+     "tips_under_2.5_reach_mm": 0.461,
+     "inside_corners_under_R1.6_mm2": 0.0,
+     "area_mm2": 1051.845,
+     "extent_u": [
+      -45.679,
+      6.171
+     ],
+     "extent_z": [
+      -8.675,
+      11.675
+     ],
+     "past_plate_end_at_band_face": [
+      3.975,
+      1.432
+     ],
+     "countersink_wall_in_plan": [
+      5.5,
+      5.5
+     ],
+     "countersink_face_drop_max": 0.0,
+     "plate_face_left_bare_mm2": 0.0,
+     "top_flange_over_plate": [
+      46.2,
+      46.45
+     ],
+     "notch_open_past_outline_mm": [
+      0.0,
+      1.45
+     ],
+     "roof_over_notch_least": 3.267,
+     "wood_behind_groove_over_notch_least": 1.671,
+     "wood_under_kerf_over_notch_least": 1.471,
+     "wood_behind_groove_least": 4.045,
+     "kerf_u": [
+      -40.379,
+      6.171
+     ],
+     "kerf_length": 46.6,
+     "kerf_open_ends": [
+      false,
+      true
+     ],
+     "crossing_angle_least": {
+      "channel_ceiling": 63.484,
+      "groove_floor": 89.989,
+      "kerf_top": 89.989,
+      "kerf_bottom": 74.81
+     },
+     "crest_top_z": 11.675,
+     "height_over_band_top": 3.175,
+     "clear_to_saddle_lobe_end": 3.296
+    }
+   }
+  }
+ }
+}

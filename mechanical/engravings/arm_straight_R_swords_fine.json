@@ -1,0 +1,33 @@
+{
+ "part": "arm_straight_R_swords_fine",
+ "family": "arm",
+ "variant": "B",
+ "mm_per_pixel": 0.05,
+ "pixels": [
+  1660,
+  560
+ ],
+ "size_mm": [
+  83.0,
+  28.0
+ ],
+ "black_means_depth_mm": 0.5,
+ "white_means": "untouched surface (and everything outside the part)",
+ "tool_assumed": "T2 30 degree V-bit, 0.3 mm tip",
+ "design_depth_mm": 0.3,
+ "groove_width_at_surface_mm": 0.46,
+ "chamfer_mm": null,
+ "design": "ruled border and 6 single-point marks",
+ "outline": "tab + ray + R14 ring - bore - 2 screw holes",
+ "view": "engraved face seen from +z in the arm's own sketch frame (x right, y up), as fusion_master.py draws it",
+ "mask_file": "arm_straight_R_swords_fine_mask.png (255 = material, 0 = outside or a hole)",
+ "checks": {
+  "nearest_cut_to_part_edge_mm": 0.7158910531638177,
+  "required_mm": 0.7,
+  "nearest_cut_to_hole_or_keepout_mm": 2.960152023123137,
+  "required_hole_mm": null,
+  "nearest_cut_to_bolt_keepout_mm": null,
+  "bolt_keepout_radius_mm": null,
+  "cut_area_mm2": 45.5
+ }
+}

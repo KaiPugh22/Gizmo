@@ -1,0 +1,157 @@
+{
+ "verdict": "claim replicates; one circular sub-argument",
+ "filter_gain": {
+  "0.3Hz": 0.5,
+  "12Hz": 0.5,
+  "50Hz": 0.0018
+ },
+ "noise": {
+  "MAD_uV": 14.78,
+  "robust_sigma_uV": 21.92,
+  "blink_sigmas": 12.691605839416058
+ },
+ "isolated_n": 21,
+ "isolated": {
+  "peak_uV": 278.2,
+  "rise_ms": 52,
+  "fall_ms": 204,
+  "fwhm_ms": 100,
+  "w10_ms": 300,
+  "rebound_uV": -13.5,
+  "above120_ms": 96
+ },
+ "inburst_n": 113,
+ "inburst": {
+  "peak_uV": 284,
+  "rise_ms": 36,
+  "fall_ms": 56,
+  "fwhm_ms": 96,
+  "rebound_uV": -189
+ },
+ "counts": {
+  "blink_cue": [
+   12,
+   8,
+   12,
+   11,
+   15,
+   14,
+   14,
+   11,
+   16
+  ],
+  "rest_cue": [
+   14,
+   4,
+   0,
+   0,
+   1,
+   5,
+   5,
+   3,
+   8
+  ],
+  "rest_first2_5s": 33,
+  "rest_total": 40,
+  "cue_clean_rest_events": 7,
+  "cue_clean_rest_rate_per_min": 18.67,
+  "cue_clean_CI": [
+   7.5,
+   38.46
+  ]
+ },
+ "spontaneous": {
+  "rate_per_min": 15.6,
+  "CI": [
+   11.5,
+   20.6
+  ],
+  "artefact_masked": true,
+  "as_claimed_1000uV_guard_only": 15.9
+ },
+ "pvalues": {
+  "nominal_grid_9v9": 0.0014,
+  "cue_clean_9v9": 9e-05,
+  "floor_9v9": 4.11e-05,
+  "burst_vs_natural_intervals": "<5e-6 (permutation floor)"
+ },
+ "robustness": {
+  "thr_60_to_250_p": [
+   0.0011,
+   0.00078,
+   0.0011,
+   0.0013,
+   0.0015,
+   0.0047,
+   0.0062
+  ],
+  "bands_tested_p": {
+   "0.3-12": 0.0013,
+   "0.1-12": 0.037,
+   "1-12": 0.0013,
+   "0.3-30": 0.00078,
+   "0.5-8": 0.0025,
+   "2-20": 0.0015,
+   "0.3-45": 0.0011
+  },
+  "no_filter_running_median_p": 0.0008,
+  "mains_50Hz_blink_vs_rest_p": 0.842,
+  "mains_100Hz_p": 0.545,
+  "low_band_power_p": "<2e-5"
+ },
+ "out_of_sample": {
+  "blocks-152020": {
+   "blink": 18,
+   "rest": 3,
+   "p": 0.0015
+  },
+  "blocks-151645": {
+   "blink": [
+    2,
+    2,
+    3,
+    3
+   ],
+   "rest": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "p": 0.028,
+   "note": "= exact 4v4 permutation floor, perfect separation"
+  },
+  "blocks-144851": {
+   "note": "only 2 usable blocks, untestable"
+  }
+ },
+ "double_blink": {
+  "capture_pct": {
+   "150-400": 80,
+   "150-500": 87,
+   "150-600": 88,
+   "250-600": 52,
+   "200-1000": 77
+  },
+  "natural_false_doubles_per_200s": {
+   "150-400": 1,
+   "150-500": 2,
+   "150-600": 4,
+   "250-600": 4,
+   "200-1000": 10
+  }
+ },
+ "template_corr": {
+  "passive": 0.941,
+  "cue_clean_rest": 0.677,
+  "random_late_rest_noise": 0.157
+ },
+ "defects": [
+  "'independently measured 14.1/min' is the same detector on the passive files (report.txt L162), not an independent modality, so it cannot bound the FP rate; point-estimate excess is +3 to +5/min, not zero",
+  "interval stats self-contradict: 5th pct 180 ms vs '8% under 150 ms' (my run: 153 ms / 4.8%)",
+  "burst-vs-natural p=5.0e-6 is the 200k permutation floor, should read '<5e-6'",
+  "'flat 100-200 uV (14.7->12.6/min)' is a 14-20% decline; the flat series is the late-rest pool (18.7/min, 75-250 uV)",
+  "'>=0.5 match gate is free' rejects 1 of 104 burst pairs (min ratio 0.48)",
+  "120 uV absolute threshold is contact-dependent: 60/min on poor-contact blink-143619 (sigma 76 uV)"
+ ]
+}

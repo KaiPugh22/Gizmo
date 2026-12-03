@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Crown")(type "KiCad")(uri "${KIPRJMOD}/../../hardware/Crown.pretty")(options "")(descr "Tarot Crown footprints - ISP1807 land copied from the sunstone Main Board"))
+)

@@ -1,0 +1,158 @@
+{
+ "record_start_wallclock": 1792861079.101808,
+ "hold_s": 3.0,
+ "holds": [
+  {
+   "start": 1792861086.425181,
+   "position": "centre"
+  },
+  {
+   "start": 1792861089.433602,
+   "position": "left"
+  },
+  {
+   "start": 1792861092.442081,
+   "position": "centre"
+  },
+  {
+   "start": 1792861095.46442,
+   "position": "right"
+  },
+  {
+   "start": 1792861098.473372,
+   "position": "centre"
+  },
+  {
+   "start": 1792861101.47907,
+   "position": "left"
+  },
+  {
+   "start": 1792861104.488272,
+   "position": "centre"
+  },
+  {
+   "start": 1792861107.491779,
+   "position": "right"
+  },
+  {
+   "start": 1792861110.499583,
+   "position": "centre"
+  },
+  {
+   "start": 1792861113.509792,
+   "position": "left"
+  },
+  {
+   "start": 1792861116.518579,
+   "position": "centre"
+  },
+  {
+   "start": 1792861119.5367098,
+   "position": "right"
+  },
+  {
+   "start": 1792861122.554253,
+   "position": "centre"
+  },
+  {
+   "start": 1792861125.558306,
+   "position": "left"
+  },
+  {
+   "start": 1792861128.5673778,
+   "position": "centre"
+  },
+  {
+   "start": 1792861131.575816,
+   "position": "right"
+  },
+  {
+   "start": 1792861134.5841768,
+   "position": "centre"
+  },
+  {
+   "start": 1792861137.593052,
+   "position": "left"
+  },
+  {
+   "start": 1792861140.600074,
+   "position": "centre"
+  },
+  {
+   "start": 1792861143.6095612,
+   "position": "right"
+  },
+  {
+   "start": 1792861146.622098,
+   "position": "centre"
+  },
+  {
+   "start": 1792861149.6354098,
+   "position": "left"
+  },
+  {
+   "start": 1792861152.6514812,
+   "position": "centre"
+  },
+  {
+   "start": 1792861155.6581702,
+   "position": "right"
+  },
+  {
+   "start": 1792861158.667875,
+   "position": "centre"
+  },
+  {
+   "start": 1792861163.160964,
+   "position": "centre"
+  },
+  {
+   "start": 1792861166.166395,
+   "position": "up"
+  },
+  {
+   "start": 1792861169.170778,
+   "position": "centre"
+  },
+  {
+   "start": 1792861172.185508,
+   "position": "down"
+  },
+  {
+   "start": 1792861175.1918452,
+   "position": "centre"
+  },
+  {
+   "start": 1792861178.1989381,
+   "position": "up"
+  },
+  {
+   "start": 1792861181.205041,
+   "position": "centre"
+  },
+  {
+   "start": 1792861184.21599,
+   "position": "down"
+  },
+  {
+   "start": 1792861187.2380779,
+   "position": "centre"
+  },
+  {
+   "start": 1792861190.2473521,
+   "position": "up"
+  },
+  {
+   "start": 1792861193.270205,
+   "position": "centre"
+  },
+  {
+   "start": 1792861196.2871091,
+   "position": "down"
+  },
+  {
+   "start": 1792861199.301888,
+   "position": "centre"
+  }
+ ]
+}

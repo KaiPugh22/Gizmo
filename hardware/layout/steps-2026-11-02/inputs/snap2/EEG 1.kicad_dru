@@ -1,0 +1,13 @@
+(version 1)
+
+# U11's interior pads sit on a 0.65 mm staggered grid against the antenna keep-out. The
+# lanes between its fan-out vias are 0.35 mm, and a 0.1 mm track needs 0.1 clearance to
+# fit, so the board's 0.127 mm default cannot route out of the module. Relaxed around the
+# module only; the rest of the board keeps its defaults.
+(rule "u11_fanout_clearance"
+	(constraint clearance (min 0.1mm))
+	(condition "A.intersectsCourtyard('U11') || B.intersectsCourtyard('U11')"))
+
+(rule "u11_fanout_hole"
+	(constraint hole_clearance (min 0.175mm))
+	(condition "A.intersectsCourtyard('U11') || B.intersectsCourtyard('U11')"))

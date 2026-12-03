@@ -1,0 +1,21 @@
+{
+  "crown_version": "0.1.0",
+  "recorded_at": "2026-10-23T18:33:05",
+  "disclaimer": "The crown measures electrical activity at the scalp and maps it to a card. It reports states like calm, busy or drowsy. It does not read thoughts.",
+  "counts": {
+    "eeg": 14088,
+    "imu": 2790,
+    "ppg": 3522,
+    "bands": 220,
+    "events": 15
+  },
+  "source": "muse",
+  "channels": [
+    "TP9",
+    "AF7",
+    "AF8",
+    "TP10"
+  ],
+  "sample_rate": 256.0,
+  "requested_seconds": 55.0
+}

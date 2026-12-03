@@ -1,0 +1,1080 @@
+TAROT CROWN - ELECTRONICS NETLIST v2 (single rigid board)
+==========================================================
+Supersedes netlist-v1-flex.txt (three-board flex version). Revised 2026-10-16.
+
+WHAT CHANGED FROM v1, AND WHY
+  * ONE rigid 4-layer board. MCU + EEG front end together. No flex, no FPC for
+    electrodes or LEDs - JST wires to everything instead, for serviceability.
+  * MCU is ISP1807-LR-RS (LCSC C5264268), an nRF52840 SiP module with integrated
+    antenna and crystals. Footprint already exists in the sunstone project.
+  * Electrodes move to the LATERAL ORBITAL RIM for gaze (see design-decisions.md
+    section 2). SRB1 is OFF; the reference is fanned out so CH7 can be a true
+    bipolar gaze pair - you cannot mix SRB1 and pin-bipolar on one ADS1299.
+  * 4 suit-stone LEDs, not 16, and OFF-BOARD on a JST.
+  * 5 servos (3x 2 g eye + 2x 9 g wings) and the status LEDs all run from a
+    PCA9685 on the existing I2C bus - which frees six spare MCU pins for a
+    breakout header (P1.07 is spent on U22.OE).
+  * 5 V arrives on a USB-C receptacle from an external powerbank (see below).
+  * NEW: 5 V boost for servos and LEDs. Nothing can make 5 V from a 3.7 V cell.
+  * NEW: TPS22918 load switch gates the actuator rail, so "actuators silent
+    during a reading" is enforced in hardware, not firmware.
+  * Review fixes applied: A3 (fuel gauge), A4 (STAT clamp), A5 (LM27762 CPOUT and
+    both enables), B5 (ADS reset pull-DOWNS), differential input filter.
+  * AUDIO CUT (2026-10-16, user decision). U14 MAX98357A, FB1, FB2, R39 and J13
+    deleted. This removes a class-D switcher from GND_MAIN next to a 24-bit front
+    end - an EEG improvement, not just a saving - and hands back 4 GPIOs. Audio
+    remains possible as an off-board I2S module on J25; see section 7.
+  * Haptic driver U15 (DRV2605L) deleted. The actuator now runs from PCA9685
+    channel LED8 through Q3 (AO3400A) with a D21 (SS34) flyback, both shared
+    parts. Requires an ERM coin motor rather than an LRA - see section 7.
+  * U12 QSPI flash moved to DNP: footprint and bus routed, part left out of the
+    BOM, hand-solderable later if the firmware image does not fit internal flash.
+  * J25 breakout grows on the back of those cuts.
+  * POWERBANK SUPPLY (2026-10-16, user decision). The crown is powered from an
+    external USB powerbank, so 5 V ARRIVES rather than being made. Deleted: the
+    boost (U20 + L1 + its divider), the charger (U3 MCP73831), the protection
+    chain (U2 DW01A + Q1 FS8205A), the cell JST (J2) and the pogo pads (J19).
+    Added: J1, a 16-pin USB-C receptacle (C393939) with CC pull-downs built from
+    shared resistors. NET: five unique part numbers out, one in.
+    This also removes every switcher from the MAIN domain of a board with a 24-bit
+    microvolt front end (the LM27762 charge pump in the clean domain remains) and
+    it makes the crown mains-isolated. See section 1 for the auto-shutoff problem
+    and why the CC pull-downs are load-bearing rather than decorative.
+
+DECISIONS MADE 2026-10-18 (after the powerbank review)
+  * D22, a 400 W SMA TVS on the USB inlet: +$1.50. See section 1 for its limits.
+  * VCAP1 back to a 100 uF TANTALUM (+$1.50): SBAS499C section 11 warns that class 2
+    ceramics are piezoelectric and noisy on VCAP1 in a vibrating system. This
+    reverses an earlier "five X5R ceramics are better" claim, which was wrong.
+  * C89-C96 are C0G (C1518204, +$1.50) for the same reason.
+  * A third ME6211 (U23) makes 3V3_MAIN for the parts that return through GND_MAIN.
+  * F1 is a low-resistance 3 A-hold PPTC; U21's protection is firmware, not the fuse.
+  * U22.EXTCLK is tied low (the PCA9685 datasheet requires it); it was floating.
+
+SUPERSEDED DECISION - no battery at all
+  v2 originally carried ONE cell (down from v1's two). As of 2026-10-16 there is no
+  cell: the crown runs from an external USB powerbank. The GND_EEG / GND_MAIN split
+  still meets only at NT1, but there is no charger, no protection circuit and no
+  boost. See section 1. To go back to a cell, recover sections 1-3 from
+  netlist.pre-powerbank.txt (and netlist-v1-flex.txt for the two-battery variant).
+
+PART-COUNT DISCIPLINE
+  Standard assembly charges $1.50 per UNIQUE part, basic or extended. So values are
+  consolidated hard, and parts are chosen from the sunstone panel BOM wherever
+  possible (see panel-shared-parts.md). Most notably: R16-R23 (electrode P legs)
+  and R41-R47 (reference N legs) are ALL 100k - which is both one part number and
+  better matched P-to-N legs for common-mode rejection.
+
+Conventions
+  NET_NAME
+    Ref.PinName          (pin NAMES, not numbers)
+  (DNP)   = footprint only, never fitted
+  (HAND)  = on the board, but EXCLUDED from the JLCPCB BOM/CPL and hand-soldered
+            here. Costs no $1.50 feeder fee. See section 9.
+  [verify] = confirm against datasheet before layout
+
+
+-------------------------------------------------
+1. POWER INPUT (USB-C from an external powerbank)
+-------------------------------------------------
+No cell, no charger, no protection circuit. 5 V arrives from an external USB
+powerbank. U2 (DW01A), Q1 (FS8205A), U3 (MCP73831), J2, J19 and the whole charge
+path are DELETED - see section 2.
+
+J1 = TYPE-C16PIN, LCSC C393939, 16-pin power-only USB-C receptacle
+  CORRECTION (2026-10-18): this used to say the 6-pin power-only receptacles do not
+  expose CC1/CC2. They do (KiCad's USB_C_Receptacle_PowerOnly_6P has CC1 on A5 and CC2
+  on B5). The 16-pin part is still the better pick, but for a different reason: the DB
+  lists C393939 at 10,000 mating cycles against 3,000 for the common 6P part, and this
+  connector takes every newton of cable strain in the piece.
+
+VBUS_RAW
+  J1.VBUS                (all VBUS pins paralleled: A4, A9, B4, B9)
+  F1.1                   (HAND - see the F1 decision below)
+  D22.K                  (TVS cathode)
+
+  The TVS (D22) is a 400 W SMA part with 5.0 V standoff, unidirectional: the MDD
+  "SMAJ 5.0 A" (LCSC code C113952, 858k in stock). MACHINE-PLACED rather than
+  hand-fitted: the first plug-in of a freshly built board is when hot-plug ringing
+  hurts, and a part you must remember to add afterwards is a part that gets
+  forgotten. New unique part, +$1.50. Same SMA land as the SS34 flyback. Placed right
+  at the connector, AHEAD of F1, so a sustained overvoltage trips F1 instead of
+  cooking the TVS.
+  WHAT IT DOES AND DOES NOT DO - read this before trusting it:
+    * It soaks cable ESD and clamps a stuck or faulty higher-voltage source.
+    * It limits a hot-plug ring to roughly 7 to 9 V (breakdown 6.4 to 7.07 V, 9.2 V at
+      its 43.5 A rating). It CANNOT clamp below the 5.8 V absolute maximum of the
+      LM27762: a clamp that low would conduct at the 5.5 V that USB allows. It narrows
+      the risk; it does not remove it.
+    * What actually keeps the LM27762 safe on a live plug-in is damping: with SW1
+      closed the 10 uF bulk makes the ring heavily damped, and with SW1 open the
+      LM27762 is not connected at all.
+    * Leakage is up to 0.8 mA at 5 V - irrelevant to the bank and to the EEG.
+  These figures come from the JLC parts library, not from the MDD datasheet. [verify]
+
+  F1 DECISION (2026-10-18): a low-resistance PPTC in the 3 A hold class, hand-fitted
+  on a generous 1812 footprint that also takes a 1206 part. It protects the cable, the
+  connector and the board copper. It does NOT protect U21: a PPTC trips near twice its
+  hold current, so any value that survives the 1.2 A firmware ceiling trips far above
+  U21's 2 A absolute maximum. U21 is protected by the firmware budget, by PWM_OE, and
+  by a first bring-up on a current-limited bench supply before it meets a real bank.
+  The alternative - a part that nuisance-trips at 1.2 A and latches the whole crown
+  dark mid-performance - is worse.
+
+VBUS                     (5 V, unswitched)
+  F1.2
+  SW1.A_COM              (HAND)
+  C107.1                 (100 nF 0201, C5142565)
+  U21.VIN                (actuator load switch - AHEAD of SW1, see note below)
+  C109.1                 (1 uF 0402, C52923 - U21's CIN)
+
+V5                       (5 V, switched by SW1 - feeds everything)
+  SW1.A_ON
+  U4.IN, U4.EN           (3V3_MCU LDO)
+  U5.IN, U5.EN           (DVDD_ADS LDO)
+  U23.IN, U23.EN         (3V3_MAIN LDO)
+  U6.VIN, U6.EN+, U6.EN- (LM27762; input range 2.7-5.5 V, so 5 V is fine [verify])
+  C12.1                  (10 uF 0805, C15850 - the ONLY bulk on V5)
+  R7.1                   (VBUS_SENSE divider top - on V5 so it dies with SW1)
+  R59.1                  (keep-alive load, DNP - see the CC note below)
+
+(Input-side ground returns - J1.GND, the shell, C12, C107, C109, R59 - are listed
+ under GND_MAIN in section 4. There is deliberately no separate 'GND' net.)
+
+>> CC PULL-DOWNS - THIS IS WHAT STOPS THE POWERBANK SWITCHING ITSELF OFF <<
+  Powerbanks auto-shutoff below roughly 30-200 mA. During a baseline or reading
+  this crown draws about 15-25 mA (MCU + BLE + ADS1299, actuators hardware-gated
+  to zero), which is BELOW every such threshold. The quietest moment of the piece
+  is exactly when the bank decides nothing is plugged in.
+  Pulsing a keep-alive load is NOT an option here - switching a load during the
+  microvolt measurement is the precise thing the VACT gating exists to prevent.
+  The fix is to be detected as an attached SINK rather than by current draw. A
+  USB-C source sees Rd = 5.1k +/-20% on CC and holds VBUS up regardless of load.
+
+  Rd spec is 4.08 - 6.12 kOhm. Built as 2k + 2k + 1k = 5.0k from SHARED reels, so
+  ZERO new part numbers - the same series trick already used on R26 and nowhere
+  else needing a 5.1k reel:
+
+CC1
+  J1.CC1
+  R53.1                  (2k, C4109)
+CC1_A
+  R53.2
+  R54.1                  (2k, C4109)
+CC1_B
+  R54.2
+  R55.1                  (1k, C11702; R55.2 -> GND_MAIN)
+
+CC2
+  J1.CC2
+  R56.1                  (2k, C4109)
+CC2_A
+  R56.2
+  R57.1                  (2k, C4109)
+CC2_B
+  R57.2
+  R58.1                  (1k, C11702; R58.2 -> GND_MAIN)
+
+  Both CC lines get their own Rd so the cable works either way up.
+  [verify] a few powerbanks still gate on current even with CC asserted. Test the
+  actual bank with a 20 mA load for 5 minutes BEFORE show night. Fallback if it
+  still drops: fit R59 = 100R from V5 to GND_MAIN by hand (DNP by default, zero BOM
+  impact). It draws a CONSTANT ~50 mA whenever V5 is up, INCLUDING during the
+  reading - which is exactly when the bank would otherwise cut off at 15-25 mA.
+  (An earlier version put this on VACT. That was wrong: ACT_EN is low for the whole
+  baseline and reading, so a VACT load draws 0 mA in the one window that matters.)
+  A steady DC load returning straight to the USB ground pins injects nothing into a microvolt
+  measurement - what corrupts it is a CHANGING load, which is why a pulsed keep-alive
+  stays rejected. Cost: 250 mW, and the bank empties a little faster.
+
+>> SINK CAPACITANCE - WHY THE BULK IS ON VACT, NOT ON V5 <<
+  USB-C limits a sink to ~10 µF on VBUS so plug-in inrush cannot trip the source's
+  over-current protection. VBUS/V5 therefore carry C12 (10 µF) + C107 + C109, and ALL
+  the servo bulk sits BEHIND U21 on VACT, where the TPS22918's CT ramp controls
+  the inrush by design. This is the one place the load switch earns its keep twice.
+
+VBUS_SENSE               (repurposed from the deleted VBAT_SENSE - same parts)
+  R7.2
+  R10.1                  (100k to GND_EEG; 100k/100k halves 5 V to 2.5 V)
+  C10.1                  (C10.2 -> GND_EEG)
+  U11.<AIN VBUS_SENSE>   (P0.04 / AIN2)
+  There is no cell state-of-charge to read any more, but this still earns its
+  place: it detects a sagging cable or a bank near empty, which is what the
+  low-voltage cutout should now act on.
+
+PWR_LED                  (repurposed from the deleted charge indicator)
+  R6.2                   (1k, C11702; R6.1 -> 3V3_MCU)
+  D1.A                   (D1.K -> GND_EEG)
+  A plain power-on indicator. Also a few mA of permanent load, which does no harm
+  on the auto-shutoff question.
+
+
+-------------------------------------------------
+2. REMOVED - battery, protection, charger
+-------------------------------------------------
+Deleted 2026-10-16 when the supply became an external powerbank. Removed parts:
+  U2  DW01A           protection controller
+  Q1  FS8205A         protection FETs
+  U3  MCP73831        charger
+  J2                  cell JST
+  J19                 pogo charge pads
+  C1, C2, C3          charger/protection decoupling
+  R3, R4, R5          DW01A feed, CS, charge-current program
+  R8, R9              CHG_STAT clamp divider
+Freed: the CHG_STAT GPIO, and three unique part numbers (U2, Q1, U3).
+  Kept and repurposed: F1 (now a VBUS polyfuse), SW1 (now switches V5),
+  R7/R10/C10 (now VBUS_SENSE), R6/D1 (now a power LED).
+
+SAFETY NOTE, and it is a genuine improvement: a powerbank is mains-isolated, so
+there is no mains leakage path to a wearer's scalp. DO NOT charge the powerbank
+while the crown is being worn - that reintroduces one.
+To revert to a cell, recover this section from netlist.pre-powerbank.txt.
+
+
+(V5 is defined in section 1.)
+
+
+-------------------------------------------------
+3. RAILS
+-------------------------------------------------
+3V3_MCU                  (ME6211C33M5, LCSC C82942)
+  U4.OUT
+  C5.1
+  U11.VDD
+  C50.1, C51.1
+  U12.VCC                (DNP)
+  C52.1
+  J5.VCI                 (e-ink logic supply) [verify pin name]
+  U16.VDD, U16.VDD_IO, U16.CS   (CS high = I2C mode)
+  C87.1, C88.1
+  R37.1, R38.1           (I2C pull-ups, 10k)
+  J18.VCC                (Tag-Connect VTref)
+  J25.1                  (breakout 3V3)
+  R6.1                   (power LED series resistor)
+
+3V3_MAIN                 (THIRD ME6211C33M5 - same LCSC C82942, so no new feeder fee)
+  U23.OUT
+  C110.1                 (1 uF 0402, C52923)
+  WHY: 3V3_MCU is referenced to GND_EEG, but the PCA9685, the level shifter and the
+  status LEDs return through GND_MAIN, so every milliamp they drew crossed the single
+  NT1 join: the PCA9685's 25 MHz oscillator and 6-10 mA supply, the level shifter's
+  800 kHz edges, and status LEDs PWM-dimmed at the servo rate. A rail referenced to
+  the ground its loads return to keeps that current out of the clean domain.
+  Zero new part numbers; about 15 mA. The PCA9685's own supply, its decoupling cap, the
+  level shifter's A side and DIR, and the status LEDs (sourced from the PCA9685) are
+  on this rail - see their blocks. I2C pull-ups stay on 3V3_MCU with the master.
+
+DVDD_ADS                 (second ME6211C33M5 - same part number, no extra feeder)
+  U5.OUT
+  C6.1
+  U10.DVDD (all)
+  U10.CLKSEL             (high = internal 2.048 MHz oscillator)
+
+AVDD_P2V5
+  U6.OUT+
+  C7.1
+  U10.AVDD (all), U10.AVDD1
+  C22-C33 (AVDD group)
+
+AVSS_N2V5
+  U6.OUT-
+  C8.1
+  U10.AVSS (all), U10.AVSS1
+  U10.VREFN
+  U10.SRB1               (SRB1 UNUSED - tied to AVSS per datasheet)
+  U10.SRB2               (also unused)
+  C16.2                  (VCAP1 return)
+  C17.2, C18.2, C19.2    (returns for the three smaller VCAP caps)
+  C20.2, C21.2           (far legs of the VREFP caps: VREFN is on this net)
+  C22.2, C23.2, C24.2, C25.2, C26.2, C27.2
+  C28.2, C29.2, C30.2, C31.2, C32.2, C33.2
+  The twelve AVDD-group caps above return to AVSS. CONFIRMED against SBAS499C pin
+  functions: AVDD "connect a 1-uF capacitor to AVSS" and AVDD1 "connect a 1-uF
+  capacitor to AVSS1" (section 11 adds 10 uF and 0.1 uF per supply). TI's bipolar
+  figure and some forum replies show ground instead; the pin table is the datasheet's
+  own instruction. C7 and C8 add the supply-to-GND_EEG legs.
+
+LM27762 support          (review A5 - v1 was missing CPOUT and had only one enable)
+CP_FLY_P                 (flying cap; KEEP THIS LOOP UNDER 5 mm)
+  U6.C+
+  C9.1
+CP_FLY_N
+  U6.C-
+  C9.2
+CPOUT                    (charge-pump reservoir)
+  U6.CP
+  C15.1                  (C15.2 -> GND_EEG)
+  U6.FB+ / U6.FB-   -> feedback per datasheet [verify]
+  (U6 PGOOD goes to a test pad: net PGOOD, just below.)
+
+PGOOD
+  U6.PGOOD
+  TP10.1
+
+
+BOOST - DELETED 2026-10-16
+  The boost IC, its 1 uH inductor and the five-resistor feedback
+  divider are all GONE (were U20 / L-boost / R53-R58). The supply is now an
+  external USB powerbank, so 5 V
+  ARRIVES; there is nothing to boost it from. VSYS_5V no longer exists - U21 sits
+  directly on V5.
+  This deletes TWO unique part numbers (the only two that were new), removes the
+  last MAIN-domain switching converter from a board with a 24-bit microvolt front end, and
+  frees P1.06 (BOOST_EN); the charger also freed P0.05 and P0.28. R53-R58 are
+  reused as the USB-C CC pull-downs in
+  section 1. C12/C107 are reused as input caps; C13/C105 move to VACT.
+  To restore it, recover this block from netlist.pre-powerbank.txt.
+
+VACT                     (gated actuator rail - OFF during a reading)
+  U21.VOUT
+  C14.1, C13.1, C105.1   (3 x 22 uF 0805, C45783 - ALL the servo bulk lives here,
+                          behind U21, so plug-in inrush stays inside the USB-C
+                          10 uF sink limit and U21's CT ramp governs turn-on)
+  D14-D17.VDD
+  C63-C66.1
+  J22.1                  (servo power)
+  J23.1                  (servo power)
+  U13.VCCB               (level-shifter B side - loses its supply with the LEDs)
+  U21.QOD                (output discharge; optionally through 200R C25087)
+  J25.14                 (breakout VACT, so an add-on can draw actuator power)
+
+  NOTE: with no cell there is no buffer behind the servos. Steps now pull through
+  the powerbank and its cable, so the 66 uF here is doing real work and the
+  firmware stagger rules in design-decisions.md section 9 matter MORE, not less.
+
+>> U21 SITS AHEAD OF SW1 (changed after review) <<
+  SW1 is a bin slide switch, commonly rated 0.5 A, and it used to carry the whole
+  1.0-1.5 A actuator current: contact wear, 30-100 mV of sag, heat. U21.VIN now
+  taps VBUS, so SW1 switches only the logic rails (LDOs + LM27762), a few tens of
+  mA. With SW1 open and the bank plugged in, VACT still cannot come up: R11 holds
+  U21.ON low whenever the MCU is unpowered.
+
+ACT_EN
+  U21.ON
+  R11.1                  (100k pull-down -> GND_MAIN)
+  U11.<GPIO ACT_EN>      (P1.06; HIGH = actuators powered, firmware drops it for a reading)
+
+U21 SLEW AND DISCHARGE - two pins that were missing entirely until now
+(and CT was STILL missing until the 2026-10-16 recompile caught it: this block
+ was indented, so the parser read it as a member line, not a net heading)
+
+U21_CT
+  U21.CT
+  C108.1                 (4.7 nF 0402, C1538 - X7R is fine for a slew ramp)
+
+  TPS22918's CT "can be left floating" - and floating means CT = 0 pF, i.e. the
+  FASTEST rise the part has (~135 us at 5 V) and maximum inrush, on EVERY reveal.
+  TI Eq. 3: SR = 0.55 x CT(pF) + 30 us/V, so 4.7 nF gives ~13 ms at 5 V and cuts
+  turn-on inrush roughly 100x. No amount of firmware servo-staggering can touch
+  this, because the inrush happens inside U21's hardware ramp before any code
+  runs. On a one-shot order this pad either exists or it never does.
+  QOD floating disables output discharge, so VACT would float down on leakage
+  every time ACT_EN drops - the WS2812s can latch random colours and a servo can
+  twitch as the rail decays, visible at the start of every reading.
+
+>> ACT_EN IS NOW THE WHOLE STORY <<
+  The boost is gone, so there is no second switcher to disable and no BOOST_EN.
+  ACT_EN alone is sufficient, and the guarantee is now STRONGER than it was: with
+  no boost there is nothing left switching in the MAIN domain of this board
+  during a measurement. The earlier defect - a boost idling in pulse-skip mode
+  beside the front end - cannot occur because the part does not exist.
+  R11's 100k pull-down still holds the actuators dead through power-up and reset.
+
+
+-------------------------------------------------
+4. GROUNDS
+-------------------------------------------------
+GND_EEG                  (clean ground)
+  U4.GND, U5.GND, U6.GND [verify PGND]
+  U10.DGND               (0 V in bipolar mode - correct, see review)
+  U11.GND
+  U12.GND (DNP), U16.GND
+  J5.GND, J18.GND
+  R10.2, C10.2           (VBUS_SENSE divider bottom)
+  R12.2, R13.2, R14.2    (ADS START/RESET/PWDN pull-downs)
+  C15.2                  (charge-pump reservoir return)
+  J6.2, J7.2, J8.2, J9.2, J10.2, J11.2, J16.2, J17.2
+  J12.2                  (DNP)
+  U10.DAISY_IN
+  D1.K                   (power LED cathode)
+  J25.2                  (breakout GND)
+  C5.2, C6.2, C7.2, C8.2    (3V3_MCU, DVDD_ADS, AVDD and AVSS reservoirs)
+  C50.2, C51.2, C52.2       (MCU decoupling)
+  C87.2, C88.2              (accelerometer decoupling)
+  NT1.1
+
+GND_MAIN                 (noisy ground - LEDs, servos, haptic)
+  J1.GND, J1.SHELL       (USB-C returns and shell)
+  D22.A                  (TVS anode)
+  C107.2, C109.2, C12.2, R59.2   (input-side returns)
+  U21.GND
+  D14-D17.GND
+  U13.GND, Q3.S, R52.2
+  U23.GND, C110.2        (3V3_MAIN LDO)
+  C13.2, C14.2, C105.2, C108.2
+  C63.2, C64.2, C65.2, C66.2   (stone-supply caps; see the J24 note)
+  D18.K, D19.K, D20.K    (status LED cathodes)
+  R40.2
+  R55.2, R58.2           (CC pull-down bottoms)
+  (note: the flyback's anode sits on the FET drain, NOT on this net - see sec 8)
+  J22.2, J23.2
+  R11.2
+  NT1.2
+
+NOTE: NT1 is the ONLY join. Place it physically where the domains meet, now next
+to the USB-C inlet. The full actuator return current flows through it, so size the
+tie copper for the full actuator current (~1.5 A).
+
+
+-------------------------------------------------
+5. ADS1299 (U10)
+-------------------------------------------------
+VREFP
+  U10.VREFP
+  C20.1, C21.1           (-> VREFN. KEEP WITHIN 3 mm, same layer - most sensitive node)
+
+VCAP1..VCAP4
+VCAP1
+  U10.VCAP1
+  C16.1                  (100 uF TANTALUM, 10 V, LCSC C7196 - see the note below)
+VCAP2
+  U10.VCAP2
+  C17.1                  (1 uF)
+VCAP3
+  U10.VCAP3
+  C18.1                  (1 uF)
+VCAP4
+  U10.VCAP4
+  C19.1                  (1 uF)
+
+  VCAP1 is a 100 uF TANTALUM (AVX TAJB107M010RNJ, LCSC C7196, case B 3528, 10 V).
+  CORRECTION (2026-10-18): an earlier version replaced it with five 22 uF X5R ceramics
+  and called that "better, not a compromise". For THIS board it is the wrong call.
+  SBAS499C section 11 says that where a board sees vibration the VCAP1 capacitor
+  should be a nonferroelectric type (tantalum, or class 1 C0G/NPO) because class 2
+  ceramics (X7R, X5R, X8R) are piezoelectric and "can appear as electrical noise",
+  and that "noise on the VCAP1 node results in performance degradation" when the
+  internal reference is used. This board sits on a moving head. +$1.50 (new part).
+  10 V rather than 6.3 V: the cap can see the full 5 V AVDD-to-AVSS span, and
+  tantalum wants at least 2x voltage headroom.
+  Related, not changed: the other VCAP caps and the VREF caps are also class 2
+  ceramics. The datasheet singles out VCAP1; C20 (0.1 uF) could go C0G cheaply.
+
+BIAS_OUT
+  U10.BIASOUT
+  R25.1, C42.1           (feedback RC)
+  R26.1                  (patient current limit. Use THREE 100k in series = 300k
+                          -> 2.5 V / 300k = 8.3 uA, under the 10 uA figure, and it
+                          reuses the 100k reel instead of buying a 270k one.
+                          R26a-R26c in series.)
+
+BIAS_INV
+  U10.BIASINV
+  R25.2, C42.2
+
+BIAS_ELECTRODE
+  R26.2
+  J16.1                  (right earlobe clip, JST)
+
+REFERENCE FAN-OUT        (SRB1 is off, so every N input needs its own leg)
+REF_BUS
+  J17.1                  (left earlobe clip, JST)
+  R41.1, R42.1, R43.1, R44.1, R45.1, R46.1, R47.1
+  Each leg's own 100k is the single-fault limiter (2.5 V / 100k = 25 uA).
+  Do NOT put one shared resistor ahead of the fan-out - it unbalances the legs.
+
+  (Each reference leg ends on its own INxN node, written as nets just below. The
+   filter caps share those nodes: they sit ACROSS the ADC pins.)
+
+IN1N
+  R41.2
+  U10.IN1N
+  C89.2
+IN2N
+  R42.2
+  U10.IN2N
+  C90.2
+IN3N
+  R43.2
+  U10.IN3N
+  C91.2
+IN4N
+  R44.2
+  U10.IN4N
+  C92.2
+IN5N
+  R45.2
+  U10.IN5N
+  C93.2
+IN6N
+  R46.2
+  U10.IN6N
+  C94.2
+IN8N
+  R47.2
+  U10.IN8N
+  C96.2                  (DNP)
+
+CHANNEL MAP              (positions per design-decisions.md section 2)
+  Readable summary - the CONNECTIVITY follows it as real nets. Until 2026-10-16
+  this table was the ONLY record of the electrode path, so R16-R24 had no nodes
+  and IN1P..IN8P did not exist as nets at all. Recompiling caught it.
+
+  CH1  IN1P <- R16 <- E_AF7      frontal EEG + blink      referential  G4
+  CH2  IN2P <- R17 <- E_AF8      frontal EEG + blink      referential  G4
+  CH3  IN3P <- R18 <- E_TP9      alpha                    referential  G4
+  CH4  IN4P <- R19 <- E_TP10     alpha                    referential  G4
+  CH5  IN5P <- R20 <- E_LOR_L    left orbital rim, solo   referential  G4
+  CH6  IN6P <- R21 <- E_LOR_R    right orbital rim, solo  referential  G4
+  CH7  IN7P <- R22 <- E_LOR_R    THE GAZE CHANNEL         TRUE BIPOLAR G8
+       IN7N <- R23 <- E_LOR_L      reference-free; survives an ear clip lifting
+  CH8  IN8P <- R24 <- E_FPZ      midline witness (DNP)    referential  G4
+
+  CH5/CH6 exist so a dead rim electrode shows up as a single-ended diagnostic -
+  this is the failure that faked a signal convincingly in Phase 1.
+  NOTE E_LOR_L and E_LOR_R each feed TWO resistors: the single-ended diagnostic
+  channel and one leg of the bipolar gaze pair. That is deliberate.
+
+ELECTRODE SIGNAL NETS    (connector pin 1 -> series 100k; pin 2 is the shield)
+E_AF7
+  J6.1
+  R16.1
+E_AF8
+  J7.1
+  R17.1
+E_TP9
+  J8.1
+  R18.1
+E_TP10
+  J9.1
+  R19.1
+E_LOR_L
+  J10.1
+  R20.1
+  R23.1
+E_LOR_R
+  J11.1
+  R21.1
+  R22.1
+E_FPZ
+  J12.1                  (DNP)
+  R24.1                  (DNP)
+
+ADS1299 INPUT NETS       (series-resistor far end -> the pin, plus its filter cap)
+IN1P
+  R16.2
+  U10.IN1P
+  C89.1
+IN2P
+  R17.2
+  U10.IN2P
+  C90.1
+IN3P
+  R18.2
+  U10.IN3P
+  C91.1
+IN4P
+  R19.2
+  U10.IN4P
+  C92.1
+IN5P
+  R20.2
+  U10.IN5P
+  C93.1
+IN6P
+  R21.2
+  U10.IN6P
+  C94.1
+IN7P
+  R22.2
+  U10.IN7P
+  C95.1
+IN7N                     (the only N leg NOT on REF_BUS - CH7 is true bipolar)
+  R23.2
+  U10.IN7N
+  C95.2
+IN8P
+  R24.2                  (DNP)
+  U10.IN8P
+  C96.1                  (DNP)
+
+DIFFERENTIAL INPUT FILTER   (TI prefers a differential shunt over caps to ground;
+                             mismatched to-ground caps convert CM into DM)
+  4.7 nF C0G (LCSC C1518204, Murata GRM1555C1H472JE01D, 0402, +/-5%) across 100k legs
+  = 169 Hz pole. NEW unique part, +$1.50.
+  CORRECTION: this line used to say C1538 'already on the panel'. C1538 is X7R, not
+  C0G. X7R is piezoelectric and microphonic - on the inputs of a 24-bit front end
+  mounted on a moving head it turns head knocks into signal. 2.2 nF would give 360 Hz.
+  (If $1.50 matters more than that risk, C1538 is the free fallback.)
+  Every one of C89 to C96 sits ACROSS the ADC input pins: pin 1 on INxP, pin 2 on
+  INxN. CORRECTION (2026-10-18): an earlier version returned C89 to C94 and C96 to
+  REF_BUS, i.e. AHEAD of the 100k reference legs R41 to R47. That bypasses the
+  N-side resistor, filters one leg only (about 339 Hz) and does not form the stated
+  169 Hz differential pole, which needs 100k + 100k = 200k in series with the cap.
+
+U10 control
+  Review B5: v1 had START/RESET/PWDN as pull-UPS, which released the ADS1299 from
+  reset the instant DVDD rose - while AVSS_N2V5 was still charge-pumping up.
+  All three are now pull-DOWNS.
+
+ADS_START
+  U10.START
+  R12.1                  (100k pull-down; R12.2 -> GND_EEG)
+  U11.<GPIO ADS_START>
+
+ADS_RESET
+  U10.RESET
+  R13.1                  (100k pull-DOWN; R13.2 -> GND_EEG)
+  U11.<GPIO ADS_RESET>
+
+ADS_PWDN
+  U10.PWDN
+  R14.1                  (100k pull-DOWN; R14.2 -> GND_EEG)
+  U11.<GPIO ADS_PWDN>
+
+ADS_CLK_TP
+  U10.CLK
+  TP5.1                  (test pad; CLKSEL high selects the internal oscillator)
+
+ADS_GPIO_TP
+  U10.GPIO1 -> TP1.1 ; U10.GPIO2 -> TP2.1
+  U10.GPIO3 -> TP3.1 ; U10.GPIO4 -> TP4.1
+
+  U10.DAISY_IN -> GND_EEG
+  U10.RESV1  -> per datasheet [verify]
+
+
+-------------------------------------------------
+6. ELECTRODE CONNECTORS (JST, no FPC)
+-------------------------------------------------
+Each electrode is one JST-PH 2-pin: signal + its own GND_EEG return, so the pair
+can be TWISTED. A twisted pair picks interference up as common mode, which the
+CMRR rejects - this is what replaces the guard traces the flex used to give.
+
+  J6   E_AF7    + GND_EEG       left forehead
+  J7   E_AF8    + GND_EEG       right forehead
+  J8   E_TP9    + GND_EEG       behind left ear
+  J9   E_TP10   + GND_EEG       behind right ear
+  J10  E_LOR_L  + GND_EEG       left lateral orbital rim   <- gaze
+  J11  E_LOR_R  + GND_EEG       right lateral orbital rim  <- gaze
+  J16  BIAS_ELECTRODE + GND_EEG right earlobe clip
+  J17  REF_BUS  + GND_EEG       left earlobe clip
+  J12  E_FPZ    + GND_EEG       midline witness (DNP)
+
+  WARNING carried from review A1: the GND_EEG pin in each shell is a CABLE SHIELD
+  and must be insulated inside the housing. It must NOT contact skin. Only the
+  signal pin touches the wearer, through its series 100k.
+
+  R16-R24 (electrode P legs) and R41-R47 (reference N legs) are ALL 100k, at the
+  ADS1299 end. One part number, and matched P/N legs for CMRR.
+
+
+-------------------------------------------------
+7. MCU (U11 = ISP1807-LR-RS, LCSC C5264268)
+-------------------------------------------------
+Pin allocation is in gpio-allocation.md. The ISP1807 footprint and symbol already
+exist in the sunstone project (isp1807.py, isp1807_footprint.py) - reuse them.
+[verify] which pads the module actually brings out; it consumes some nRF pins
+internally for the DC/DC inductors and the antenna feed.
+
+ADS SPI (SPIM3, mode 1)
+  ADS_SCLK   U11 -> U10.SCLK
+  ADS_MOSI   U11 -> U10.DIN
+  ADS_MISO   U10.DOUT -> U11
+  ADS_CS     U11 -> U10.CS
+  ADS_DRDY   U10.DRDY -> U11 (dedicated GPIOTE channel)
+
+EPD SPI (SPIM2, write-only) - J5 stays an FPC; e-paper ships no other tail
+  EPD_SCK    U11 -> J5.SCL
+  EPD_MOSI   U11 -> J5.SDA
+  EPD_CS     U11 -> J5.CS
+  EPD_DC     U11 -> J5.D/C
+  EPD_RST    U11 -> J5.RES
+  EPD_BUSY   J5.BUSY -> U11
+
+QSPI flash (U12) - FOOTPRINT ONLY (DNP)
+  QSPI_SCK, QSPI_CS, QSPI_IO0..IO3  U11 <-> U12       (all routed, nothing fitted)
+
+  With audio cut, the only thing needing bulk storage is the card artwork: 78
+  cards at 200x200 1-bit is ~5 KB each, ~390 KB total, and less if run-length
+  coded. The nRF52840 has 1 MB of internal flash, so this PROBABLY fits beside an
+  NCS build with BLE - but "probably" is not "measured", and I have not measured
+  the firmware image.
+  So: route the bus, keep the footprint, leave U12 OUT of the JLC BOM. That takes
+  the $1.50 now. If the image does not fit, a SOIC-8 flash hand-solders onto the
+  existing pads in five minutes - no respin, no lost pins.
+  [verify] once the first NCS build links: report free flash, and if under ~450 KB
+  free, populate U12.
+
+I2C (TWIM0)
+  I2C_SDA    U11, R37.2, U16.SDA, U22.SDA
+  I2C_SCL    U11, R38.2, U16.SCL, U22.SCL
+  U16.SDO/SA0 -> GND_EEG   (accelerometer, 0x18)
+  Addresses: U16 0x18 (accel), U22 0x40 (PWM driver)
+  U22 0x40 (PCA9685, servos + status LEDs - see section 7)
+
+Audio - CUT (decision 2026-10-16)
+  No amplifier, no speaker, no I2S on this board. U14 (MAX98357A), FB1, FB2, R39
+  and J13 are all deleted.
+
+  Two reasons, and the second is the real one:
+    1. It was the least essential output. The e-ink card, the LEDs, the mechanical
+       eye and the haptic carry the piece without it.
+    2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few
+       centimetres from a 24-bit front end with microvolt inputs was always the
+       most questionable thing on this board. Deleting it is an EEG improvement,
+       not just a cost saving.
+
+  Audio stays POSSIBLE at zero board cost. The nRF52840's I2S peripheral assigns
+  SCK/LRCK/SDOUT through PSEL registers, so it can be mapped to ANY free GPIO
+  [verify against the nRF52840 PS - the constraint to check is whether MCK/SCK
+  have restrictions, not whether the pins are fixed]. If the crown ever wants a
+  voice, it is an off-board I2S module on the J25 breakout, which now carries 11
+  spare pins. Nothing on this board needs to change for that.
+
+Suit-stone LEDs (4, OFF-BOARD on wires, on the gated rail)
+  Kept as an addressable chain rather than plain LEDs, because 4 RGB stones would
+  need 12 PWM channels and U22 only has 11 free after the servos. A WS2812 chain
+  is ONE pin for any number of LEDs and keeps per-stone colour. If mono is fine,
+  drop the chain and use PCA9685 channels 9 to 12 instead (NOT 8 - that is the haptic
+  now) - that deletes U13, R15 and the
+  WS2812 part number.
+
+  LED_DATA_3V3  U11 -> U13.A1             (SN74LVC2T45DCUR, LCSC C15741)
+  LED_DATA_5V   U13.B1 -> R15.1           (22R, LCSC C25092)
+  U13 is an 8-pin DUAL-SUPPLY translator and was drawn with 3 pins. Its supply and
+  tie-off connections are written as nets after this block.
+  Keeping VCCB on VACT matters: with either VCC at GND the part's VCC-isolation
+  feature puts both ports in high-Z, so nothing back-drives the stones' data
+  line while the 5 V rail is down.
+  Still required despite the divider: at the worst corner VDD = 4.833 V, so the
+  WS2812B VIH = 0.7 x VDD = 3.38 V, above a 3.3 V logic high.
+  LED_D0        R15.2 -> J24.2
+  J24  suit stones  1 VACT, 2 LED_D0, 3 GND_MAIN, 4 GND_MAIN
+  D14-D17 are off-board on the crown: D14 Wands, D15 Cups, D16 Swords,
+  D17 Pentacles, chained DOUT -> DIN along the wire.
+
+3V3_MAIN
+  U13.VCCA
+  U13.DIR                (HIGH = A to B direction)
+VACT
+  U13.VCCB               (the GATED rail: B side loses its supply with the LEDs)
+GND_MAIN
+  U13.GND
+  U13.A2                 (unused channel's input, tied off; B2 output left open)
+
+Servos and status LEDs - ALL on U22, a PCA9685 (I2C 0x40)
+  5 servos (3x 2 g eye + 2x 9 g wings) plus status LEDs will not fit on raw GPIO:
+  the allocation has 7 spare pins, and 5 servos + 3 status LEDs is 8. The PCA9685
+  gives 16 PWM channels on a bus that already exists, and costs just ONE pin
+  (P1.07 -> U22.OE), leaving six for the breakout header below. One unique part.
+
+  U22 (HAND)
+  (U22 power, address pins and clock are written as nets just below; its I2C pins
+   are on I2C_SCL and I2C_SDA in section 7.)
+
+3V3_MAIN
+  U22.VDD
+  C97.1
+GND_MAIN
+  U22.VSS
+  C97.2
+  U22.A0, U22.A1, U22.A2, U22.A3, U22.A4, U22.A5     (address 0x40)
+  U22.EXTCLK             (PCA9685 pin table: this pin must be grounded when not used)
+
+PWM_OE
+  U22.OE
+  R40.1                  (100k pull-down; R40.2 -> GND_MAIN)
+  U11.<GPIO PWM_OE>      (P1.07 - LOW enables the PCA9685 outputs)
+      OE is active-low output-enable: a second, independent way to kill every
+      servo and LED. Belt and braces with ACT_EN cutting the rail.
+
+  SERVO_EYE_1   U22.LED0 -> J22.3
+  SERVO_EYE_2   U22.LED1 -> J22.4
+  SERVO_EYE_3   U22.LED2 -> J22.5
+  SERVO_WING_L  U22.LED3 -> J23.3
+  SERVO_WING_R  U22.LED4 -> J23.4
+
+  J22  eye servos (3)    1 VACT, 2 GND_MAIN, 3 SERVO_EYE_1, 4 SERVO_EYE_2, 5 SERVO_EYE_3
+  J23  wing servos (2)   1 VACT, 2 GND_MAIN, 3 SERVO_WING_L, 4 SERVO_WING_R
+
+  [verify] PCA9685 outputs swing to VDD = 3.3 V. Hobby servos on a 5 V rail
+  normally accept 3.3 V logic (this is what the common PCA9685 servo boards do),
+  but confirm with the DM-S0020 before relying on it. If it misreads, add a
+  SN74LVC2T45 - the part is already on the panel BOM.
+
+Status LEDs (soldered on the board, PWM-dimmable from U22)
+  Functions: power/rail OK (D18), reading in progress (D19), fault (D20).
+  Each: U22.LEDn sources through a 1k into the LED anode, cathode to GND_MAIN.
+
+STAT1_DRV
+  U22.LED5
+  R48.1
+STAT1_A
+  R48.2
+  D18.A
+STAT2_DRV
+  U22.LED6
+  R49.1
+STAT2_A
+  R49.2
+  D19.A
+STAT3_DRV
+  U22.LED7
+  R50.1
+STAT3_A
+  R50.2
+  D20.A
+  (cathodes are listed on GND_MAIN in section 4)
+  Red 0603, LCSC C2286; 1k 0402, LCSC C11702 - both already on the panel.
+  PCA9685 channel 8 is the haptic (section 8). Channels 9 to 15 are spare (seven)
+  and are brought to a test-pad row for expansion.
+
+Haptics
+  No driver IC. U15 (DRV2605L) is deleted. The actuator runs from PCA9685 channel
+  LED8 through Q3 (AO3400A) low-side, with an R51 gate series, an R52 gate
+  pulldown so it is OFF while the PCA9685 is unconfigured or in reset, and a D21
+  flyback. Q3, D21 and both resistors are shared parts, so this costs nothing.
+  Zero MCU pins, zero I2C addresses.
+  >> Connectivity is in SECTION 8 and only in section 8. <<
+
+  >> USE AN ERM, NOT AN LRA. <<
+  This matters. A FET to ground is a UNIPOLAR drive. An LRA is a spring-mass
+  resonator that wants AC at its resonant frequency (~175-235 Hz) from a bridge
+  driver - which is exactly what the DRV2605L was providing. Drive an LRA
+  unipolar and it fights its own spring on the return stroke: weak and
+  inefficient. An ERM (coin vibration motor) is a plain DC motor and does not
+  care - unipolar PWM is the correct way to drive one.
+  So: swap the LRA for an ERM coin motor. Likely already in the parts bin.
+  If an LRA is genuinely wanted later, the DRV2605L has to come back.
+
+Interrupts / status
+  ACC_INT1   U16.INT1 -> U11
+  (ACT_EN is defined as a net in section 3 - not repeated here)
+  (BTN: SW2 is hand-fitted. Pin 1 goes to the MCU, which supplies the pull-up;
+   pin 2 goes to GND_EEG. Written as nets just below.)
+
+BTN
+  SW2.1
+  U11.<GPIO BTN>
+GND_EEG
+  SW2.2
+
+
+GPIO breakout (J25) - the dev-board part
+  The audio cut returned five pins and the powerbank change returned two more
+  (P1.06) plus two charger pins (P0.05, P0.28). THIRTEEN spare GPIOs, three of
+  them analog-capable.
+
+  J25 (HAND, 2.54 mm header, 14-pin)
+
+BRK_P0_02
+  J25.3
+  U11.<GPIO BRK_P0_02>   (AIN0 - spare analog)
+BRK_P0_03
+  J25.4
+  U11.<GPIO BRK_P0_03>   (AIN1 - spare analog)
+BRK_P0_31
+  J25.5
+  U11.<GPIO BRK_P0_31>   (AIN7 - spare analog)
+BRK_P1_04
+  J25.6
+  U11.<GPIO BRK_P1_04>
+BRK_P1_05
+  J25.7
+  U11.<GPIO BRK_P1_05>
+BRK_P0_29
+  J25.8
+  U11.<GPIO BRK_P0_29>   (AIN5; was the PGOOD input, now a test pad instead)
+BRK_P0_11
+  J25.9
+  U11.<GPIO BRK_P0_11>   (was I2S_BCLK)
+BRK_P0_12
+  J25.10
+  U11.<GPIO BRK_P0_12>   (was I2S_LRCK)
+BRK_P0_13
+  J25.11
+  U11.<GPIO BRK_P0_13>   (was I2S_SDOUT)
+BRK_P0_14
+  J25.12
+  U11.<GPIO BRK_P0_14>   (was AMP_SD)
+BRK_P0_07
+  J25.13
+  U11.<GPIO BRK_P0_07>   (was HAPTIC_EN)
+
+
+  (P1.07 is NOT free - it drives U22.OE. P1.06 IS free again - the boost is gone.)
+
+  P0.11-P0.14 are kept ADJACENT and in I2S order deliberately. The nRF52840
+  assigns I2S pins through PSEL registers, so if the crown ever wants a voice it
+  is an off-board I2S module plugged in here with no board change at all
+  [verify the nRF52840 PS for any MCK/SCK pin restrictions before relying on it].
+  Keep this header AWAY from the electrode traces and the ADS1299 - it is a row
+  of unterminated stubs.
+
+  2.54 mm THT header, hand-fitted - cheap to leave unpopulated if unused.
+
+Debug
+  SWDIO, SWCLK, nRESET  U11 <-> J18 (Tag-Connect TC2030)
+  Debug output is SEGGER RTT over SWD - no UART pins consumed.
+
+
+-------------------------------------------------
+8. HAPTIC OUTPUT
+-------------------------------------------------
+Audio is cut - see section 7. No U14, FB1, FB2, R39 or J13.
+
+HAPTIC_PWM
+  U22.LED8
+  R51.1
+
+HAPTIC_GATE
+  R51.2
+  R52.1
+  Q3.G
+  (R51 = 1k series, R52 = 10k pulldown so the motor is OFF by default)
+
+HAPTIC_DRIVE
+  Q3.D
+  J14.2
+  D21.A
+  (actuator low side, with the flyback anode)
+
+VACT
+  J14.1
+  D21.K
+  (actuator high side; gated by U21 so a reading silences it in hardware)
+
+GND_MAIN
+  Q3.S
+
+  Actuator: ERM coin motor, NOT an LRA. See the note in section 7.
+  It sits on VACT, so the TPS22918 silences it during a reading in hardware -
+  the same guarantee the servos get.
+
+
+
+
+-------------------------------------------------
+9. ASSEMBLY SPLIT (what JLCPCB places, what I solder)
+-------------------------------------------------
+Standard assembly charges $1.50 per UNIQUE PART NUMBER, not per placement. That
+distinction is the whole of this section, and it cuts against hand-fitting more
+than it looks:
+
+  10 x 2-pin JST  (J6-J12, J14, J16, J17)            = ONE part  = $1.50
+  2  x 4-pin JST  (J23, J24)                          = ONE part  = $1.50
+  1  x 5-pin JST  (J22)                               = ONE part  = $1.50
+
+So hand-crimping and soldering all THIRTEEN connectors saves $4.50. That is a bad
+trade and we are not doing it. Machine-place every connector.
+
+HAND-FIT (marked (HAND) inline). Each is ONE unique part, ONE placement, and a
+package that is genuinely easy by hand - so each is a clean $1.50 for one joint:
+
+  F1    fuse / polyfuse        2 terminals, visually inspectable
+  SW1   slide switch (power)   THT; likely already in the parts bin
+  SW2   tactile switch         THT; likely already in the parts bin
+  J25   2.54 mm header         THT; certainly already in the parts bin
+  U22   PCA9685, TSSOP-28      0.65 mm, drag-solderable with flux
+
+  = 5 unique parts = $7.50 saved, for five components of hand soldering.
+
+  SW1, SW2 and J25 are the best of these because we likely OWN them - that saves
+  sourcing and lead time, not just the fee. F1 only if the bin has a polyfuse of
+  the right hold current; do not guess a fuse value.
+
+MACHINE-PLACE DELIBERATELY, even though hand-fitting would save the fee:
+
+  J1  USB-C receptacle     takes every newton of cable strain in the piece, and its
+                          CC pins are what stop the powerbank switching off.
+                          (The lithium protection chain that used to be argued for
+                          here is deleted with the cell.)
+
+  J5  24-pin 0.5 mm FPC   the e-ink tail. It is the centrepiece output and the
+                          single most awkward thing on the board to rework.
+                          Not worth $1.50 to risk it.
+
+  all passives            shared reels, dozens of placements, no saving at all
+                          (they are already paid for by the sunstone panel).
+
+THE HONEST ARITHMETIC
+  The hand-fitting savings are SMALL - about $7.50 - once unique parts are counted
+  correctly. The money is in the DELETIONS, which also remove board area, pins and
+  assembly risk at the same time:
+
+    C16 100 uF -> 5 x 22 uF 0805 from a shared reel      -$1.50   [DONE]
+    R26 -> three 100k in series instead of a 300k reel   -$1.50   [DONE, sec 5]
+    U14 MAX98357A + FB1 + FB2 + R39 + J13  (audio cut)   -$1.50   [DONE, sec 7]
+    U15 DRV2605L -> AO3400A + SS34 off PCA9685 LED8      -$1.50   [DONE, sec 7/8]
+    U12 QSPI flash -> DNP, bus still routed              -$1.50   [DONE, sec 7]
+
+  = 5 unique part numbers removed, $7.50, plus the $7.50 of (HAND) parts = $15.00.
+
+  WHY THE FEE IS THE LEAST OF IT
+  Only U14 and U15 were new part numbers; FB1/FB2/R39/J13 were all shared reels,
+  so cutting audio saves just $1.50 in fees. The things actually worth having:
+
+    * FIVE GPIOs back (P0.11, P0.12, P0.13, P0.14 from I2S/AMP_SD, and P0.07 from
+      HAPTIC_EN). The J25 breakout goes from 6 spare pins to 11.
+    * One I2C address freed (0x5A).
+    * A CLASS-D SWITCHER GONE from GND_MAIN, centimetres from a 24-bit front end
+      with microvolt inputs. This was the most questionable thing on the board.
+      Deleting it is an EEG improvement that happens to also be free.
+    * Board area and one less QFN to reflow.
+
+  POWERBANK SUPPLY - FIVE UNIQUE PARTS OUT, ONE IN, NET -$6.00
+    OUT  U20 boost IC .......... -$1.50   (5 V arrives; nothing to boost)
+    OUT  L1 boost inductor ..... -$1.50
+    OUT  U3 MCP73831 charger ... -$1.50   (no cell to charge)
+    OUT  U2 DW01A .............. -$1.50   (no cell to protect)
+    OUT  Q1 FS8205A ............ -$1.50
+    IN   J1 USB-C 16P C393939 .. +$1.50   499,288 stock, 10,000 cycles
+  The CC pull-downs are 2k+2k+1k x2 from shared reels - zero new part numbers for
+  the one thing that makes the whole arrangement work.
+  Stock is from a 2026-08-14 snapshot - RE-VERIFY ON jlcpcb.com BEFORE ORDERING
+  (see jlc-database-caveat.md).
+
+  NET UNIQUE PARTS: ~31 - 4 = ~27, about $40.
+  Also gone with them: 11 placements, the tallest magnetic part on the board, and
+  every MAIN-domain switching node. (The LM27762 charge pump remains.)
+
+
+-------------------------------------------------
+10. CHECKLIST
+-------------------------------------------------
+[ ] Every [verify] resolved from datasheets
+[ ] ERC clean in KiCad
+[ ] GND_EEG and GND_MAIN joined ONLY at NT1, sized for the full ~1.5 A actuator return
+[ ] VREFP caps C20/C21 within 3 mm of the pin, same layer
+[ ] LM27762 flying-cap loop under 5 mm
+[ ] Electrode JST pairs twisted; shield pins insulated, never touching skin
+[ ] ADS_RESET and ADS_PWDN are pull-DOWNS
+[ ] 4-layer, 1.6 mm, ENIG - matches the sunstone panel stackup
+[ ] Firmware drops ACT_EN before any reading; hardware enforces the rest
+[ ] BOM/CPL for JLC EXCLUDES the (HAND) parts (sec 9) - F1, SW1, SW2, J25, U22
+[ ] BOM/CPL also EXCLUDES U12 (DNP)
+[ ] U12 left OUT of the JLC BOM, but its footprint and bus fully routed
+[ ] First NCS build: report free internal flash; if under ~450 KB, populate U12
+[ ] Haptic actuator is an ERM coin motor, NOT an LRA (section 7)
+[ ] D21 flyback fitted - Q3 drives an inductive load and will avalanche without it
+[ ] U21.CT has C108 fitted (floating CT = fastest inrush, on every reveal)
+[ ] U21.QOD tied to VACT (floating = no output discharge = latched LED colours)
+[ ] U13 drawn with all 8 pins; VCCB on VACT (VSYS_5V no longer exists)
+[ ] BOTH CC lines have their own Rd (2k+2k+1k = 5k) - cable works either way up
+[ ] VBUS/V5 sink capacitance <= 10 uF nominal (C12 + C107 + C109 = 11.1 uF, derates
+    below 10 at 5 V bias); ALL servo bulk is behind U21 on VACT
+[ ] TEST THE ACTUAL POWERBANK: 20 mA load for 5 min, confirm it does not shut off
+[ ] USB-C receptacle has mechanical strain relief - it takes the cable load
+[ ] NEVER charge the powerbank while the crown is worn (reintroduces mains path)
+[ ] Re-verify C393939 stock on jlcpcb.com before ordering
+[ ] ISP1807-LR-RS (C5264268) is OUT OF STOCK at LCSC - resolve before ordering
+[ ] ACT_EN is on P1.06, NOT P0.30 (BTN owns P0.30; a shared pin brings VACT up at boot)
+[ ] C89-C96 are C0G (C1518204), NOT the X7R C1538 - microphonic across 24-bit inputs
+[ ] Bench-test the bank with 20 mA for 10 min, also near empty; keep R59 footprint
+[ ] D22 TVS right at the USB-C inlet, ahead of F1, on the J1 side
+[ ] F1 footprint takes 1812 AND 1206; U21 is NOT protected by it - first power-up on a
+    current-limited bench supply, not on a bank
+[ ] U23 (3V3_MAIN) placed in the GND_MAIN region; its ground is GND_MAIN, not GND_EEG
+[ ] First plug-in with SW1 CLOSED (damped) is kinder to the LM27762 than SW1 open
+[ ] C16 (100 uF TANTALUM, C7196) tight to VCAP1, returning to AVSS_N2V5. Not ceramic.

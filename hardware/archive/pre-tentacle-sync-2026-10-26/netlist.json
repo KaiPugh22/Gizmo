@@ -1,0 +1,5468 @@
+{
+  "sections": [
+    "1. POWER INPUT (USB-C from an external powerbank)",
+    "2. REMOVED - battery, protection, charger",
+    "3. RAILS",
+    "4. GROUNDS",
+    "5. ADS1299 (U10)",
+    "6. ELECTRODE CONNECTORS (JST, no FPC)",
+    "7. MCU (U11 = ISP1807-LR-RS, LCSC C5264268)",
+    "1. It was the least essential output. The e-ink card, the LEDs, the mechanical",
+    "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+    "8. HAPTIC OUTPUT",
+    "9. ASSEMBLY SPLIT (what JLCPCB places, what I solder)",
+    "10. CHECKLIST"
+  ],
+  "nets": [
+    {
+      "name": "VBUS_RAW",
+      "comment": "",
+      "section": "1. POWER INPUT (USB-C from an external powerbank)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J1",
+          "pin": "VBUS",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "F1",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D22",
+          "pin": "K",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "VBUS",
+      "comment": "5 V, unswitched",
+      "section": "1. POWER INPUT (USB-C from an external powerbank)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "F1",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "SW1",
+          "pin": "A_COM",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C107",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U21",
+          "pin": "VIN",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C109",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "V5",
+      "comment": "5 V, switched by SW1 - feeds everything",
+      "section": "1. POWER INPUT (USB-C from an external powerbank)",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "SW1",
+          "pin": "A_ON",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U4",
+          "pin": "IN",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U4",
+          "pin": "EN",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U5",
+          "pin": "IN",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U5",
+          "pin": "EN",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U23",
+          "pin": "IN",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U23",
+          "pin": "EN",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U6",
+          "pin": "VIN",
+          "note": "[verify]",
+          "inferred": false
+        },
+        {
+          "ref": "U6",
+          "pin": "EN+",
+          "note": "[verify]",
+          "inferred": false
+        },
+        {
+          "ref": "U6",
+          "pin": "EN-",
+          "note": "[verify]",
+          "inferred": false
+        },
+        {
+          "ref": "C12",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R7",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R59",
+          "pin": "1",
+          "note": "DNP",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "_BLOCK:(Input-side ground returns - J1.GND, the shell, C12, C107, C109, R59 - are listed",
+      "comment": "prose block",
+      "section": "1. POWER INPUT (USB-C from an external powerbank)",
+      "dnp": false,
+      "nodes": []
+    },
+    {
+      "name": "CC1",
+      "comment": "",
+      "section": "1. POWER INPUT (USB-C from an external powerbank)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J1",
+          "pin": "CC1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R53",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "CC1_A",
+      "comment": "",
+      "section": "1. POWER INPUT (USB-C from an external powerbank)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R53",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R54",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "CC1_B",
+      "comment": "",
+      "section": "1. POWER INPUT (USB-C from an external powerbank)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R54",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R55",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "GND_MAIN",
+      "comment": "noisy ground - LEDs, servos, haptic",
+      "section": "1. POWER INPUT (USB-C from an external powerbank)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R55",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R58",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J1",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J1",
+          "pin": "SHELL",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D22",
+          "pin": "A",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C107",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C109",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C12",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R59",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U21",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D14",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D15",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D16",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D17",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U13",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "Q3",
+          "pin": "S",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R52",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U23",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C110",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C13",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C14",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C105",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C108",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C63",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C64",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C65",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C66",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D18",
+          "pin": "K",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D19",
+          "pin": "K",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D20",
+          "pin": "K",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R40",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J23",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R11",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "NT1",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U13",
+          "pin": "A2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U22",
+          "pin": "VSS",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C97",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U22",
+          "pin": "A0",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U22",
+          "pin": "A1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U22",
+          "pin": "A2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U22",
+          "pin": "A3",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U22",
+          "pin": "A4",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U22",
+          "pin": "A5",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U22",
+          "pin": "EXTCLK",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "CC2",
+      "comment": "",
+      "section": "1. POWER INPUT (USB-C from an external powerbank)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J1",
+          "pin": "CC2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R56",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "CC2_A",
+      "comment": "",
+      "section": "1. POWER INPUT (USB-C from an external powerbank)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R56",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R57",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "CC2_B",
+      "comment": "",
+      "section": "1. POWER INPUT (USB-C from an external powerbank)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R57",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R58",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "VBUS_SENSE",
+      "comment": "repurposed from the deleted VBAT_SENSE - same parts",
+      "section": "1. POWER INPUT (USB-C from an external powerbank)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R7",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R10",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C10",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<AIN VBUS_SENSE>",
+          "note": "unassigned pin",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "GND_EEG",
+      "comment": "clean ground",
+      "section": "1. POWER INPUT (USB-C from an external powerbank)",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "C10",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D1",
+          "pin": "K",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C15",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U4",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U5",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U6",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "DGND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U12",
+          "pin": "GND",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U16",
+          "pin": "GND",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "J5",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J18",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R10",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R12",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R13",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R14",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J6",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J7",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J8",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J9",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J10",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J11",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J16",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J17",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J12",
+          "pin": "2",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "DAISY_IN",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J25",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C5",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C6",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C7",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C8",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C50",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C51",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C52",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C87",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C88",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "NT1",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U16",
+          "pin": "SDO/SA0",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "SW2",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "PWR_LED",
+      "comment": "repurposed from the deleted charge indicator",
+      "section": "1. POWER INPUT (USB-C from an external powerbank)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R6",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D1",
+          "pin": "A",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "3V3_MCU",
+      "comment": "ME6211C33M5, LCSC C82942",
+      "section": "3. RAILS",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "U4",
+          "pin": "OUT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C5",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "VDD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C50",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C51",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U12",
+          "pin": "VCC",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "C52",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J5",
+          "pin": "VCI",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U16",
+          "pin": "VDD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U16",
+          "pin": "VDD_IO",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U16",
+          "pin": "CS",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C87",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C88",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R37",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R38",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J18",
+          "pin": "VCC",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J25",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R6",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "3V3_MAIN",
+      "comment": "THIRD ME6211C33M5 - same LCSC C82942, so no new feeder fee",
+      "section": "3. RAILS",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U23",
+          "pin": "OUT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C110",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U13",
+          "pin": "VCCA",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U13",
+          "pin": "DIR",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U22",
+          "pin": "VDD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C97",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "DVDD_ADS",
+      "comment": "second ME6211C33M5 - same part number, no extra feeder",
+      "section": "3. RAILS",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U5",
+          "pin": "OUT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C6",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "DVDD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "CLKSEL",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "AVDD_P2V5",
+      "comment": "",
+      "section": "3. RAILS",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U6",
+          "pin": "OUT+",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C7",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "AVDD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "AVDD1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C22",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C23",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C24",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C25",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C26",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C27",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C28",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C29",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C30",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C31",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C32",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C33",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "AVSS_N2V5",
+      "comment": "",
+      "section": "3. RAILS",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U6",
+          "pin": "OUT-",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C8",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "AVSS",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "AVSS1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "VREFN",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "SRB1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "SRB2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C16",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C17",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C18",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C19",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C20",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C21",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C22",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C23",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C24",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C25",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C26",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C27",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C28",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C29",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C30",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C31",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C32",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C33",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "CP_FLY_P",
+      "comment": "flying cap; KEEP THIS LOOP UNDER 5 mm",
+      "section": "3. RAILS",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U6",
+          "pin": "C+",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C9",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "CP_FLY_N",
+      "comment": "",
+      "section": "3. RAILS",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U6",
+          "pin": "C-",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C9",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "CPOUT",
+      "comment": "charge-pump reservoir",
+      "section": "3. RAILS",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U6",
+          "pin": "CP",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C15",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U6",
+          "pin": "FB+",
+          "note": "[verify]",
+          "inferred": false
+        },
+        {
+          "ref": "U6",
+          "pin": "FB-",
+          "note": "[verify]",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "PGOOD",
+      "comment": "",
+      "section": "3. RAILS",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U6",
+          "pin": "PGOOD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "TP10",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "VACT",
+      "comment": "gated actuator rail - OFF during a reading",
+      "section": "3. RAILS",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U21",
+          "pin": "VOUT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C14",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C13",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C105",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D14",
+          "pin": "VDD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D15",
+          "pin": "VDD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D16",
+          "pin": "VDD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D17",
+          "pin": "VDD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C63",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C64",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C65",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C66",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J23",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U13",
+          "pin": "VCCB",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U21",
+          "pin": "QOD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J25",
+          "pin": "14",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J14",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D21",
+          "pin": "K",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "ACT_EN",
+      "comment": "",
+      "section": "3. RAILS",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U21",
+          "pin": "ON",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R11",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO ACT_EN>",
+          "note": "unassigned pin",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "U21_CT",
+      "comment": "",
+      "section": "3. RAILS",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U21",
+          "pin": "CT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C108",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "VREFP",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U10",
+          "pin": "VREFP",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C20",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C21",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "VCAP1..VCAP4",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": []
+    },
+    {
+      "name": "VCAP1",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U10",
+          "pin": "VCAP1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C16",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "VCAP2",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U10",
+          "pin": "VCAP2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C17",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "VCAP3",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U10",
+          "pin": "VCAP3",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C18",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "VCAP4",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U10",
+          "pin": "VCAP4",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C19",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "BIAS_OUT",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U10",
+          "pin": "BIASOUT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R25",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C42",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R26",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "BIAS_INV",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U10",
+          "pin": "BIASINV",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R25",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C42",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "BIAS_ELECTRODE",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R26",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J16",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "REF_BUS",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J17",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R41",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R42",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R43",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R44",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R45",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R46",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R47",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "IN1N",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R41",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN1N",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C89",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "IN2N",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R42",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN2N",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C90",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "IN3N",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R43",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN3N",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C91",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "IN4N",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R44",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN4N",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C92",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "IN5N",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R45",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN5N",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C93",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "IN6N",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R46",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN6N",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C94",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "IN8N",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "R47",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN8N",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C96",
+          "pin": "2",
+          "note": "(DNP) DNP",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "ELECTRODE",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": []
+    },
+    {
+      "name": "E_AF7",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J6",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R16",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_AF8",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J7",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R17",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_TP9",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J8",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R18",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_TP10",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J9",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R19",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_LOR_L",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J10",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R20",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R23",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_LOR_R",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J11",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R21",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R22",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_FPZ",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "J12",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "R24",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "ADS1299",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": []
+    },
+    {
+      "name": "IN1P",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R16",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN1P",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C89",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "IN2P",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R17",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN2P",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C90",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "IN3P",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R18",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN3P",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C91",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "IN4P",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R19",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN4P",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C92",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "IN5P",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R20",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN5P",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C93",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "IN6P",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R21",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN6P",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C94",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "IN7P",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R22",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN7P",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C95",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "IN7N",
+      "comment": "the only N leg NOT on REF_BUS - CH7 is true bipolar",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R23",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN7N",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C95",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "IN8P",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "R24",
+          "pin": "2",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN8P",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C96",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "ADS_START",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U10",
+          "pin": "START",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R12",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO ADS_START>",
+          "note": "unassigned pin",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "ADS_RESET",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U10",
+          "pin": "RESET",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R13",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO ADS_RESET>",
+          "note": "unassigned pin",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "ADS_PWDN",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U10",
+          "pin": "PWDN",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R14",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO ADS_PWDN>",
+          "note": "unassigned pin",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "ADS_CLK_TP",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U10",
+          "pin": "CLK",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "TP5",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "ADS_GPIO_TP",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U10",
+          "pin": "GPIO1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "TP1",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "GPIO2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "TP2",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "GPIO3",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "TP3",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "GPIO4",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "TP4",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "RESV1",
+          "note": "[verify]",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "ADS_SCLK",
+      "comment": "",
+      "section": "7. MCU (U11 = ISP1807-LR-RS, LCSC C5264268)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<ADS_SCLK>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U10",
+          "pin": "SCLK",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "ADS_MOSI",
+      "comment": "",
+      "section": "7. MCU (U11 = ISP1807-LR-RS, LCSC C5264268)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<ADS_MOSI>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U10",
+          "pin": "DIN",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "ADS_MISO",
+      "comment": "",
+      "section": "7. MCU (U11 = ISP1807-LR-RS, LCSC C5264268)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U10",
+          "pin": "DOUT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<ADS_MISO>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "name": "ADS_CS",
+      "comment": "",
+      "section": "7. MCU (U11 = ISP1807-LR-RS, LCSC C5264268)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<ADS_CS>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U10",
+          "pin": "CS",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "ADS_DRDY",
+      "comment": "",
+      "section": "7. MCU (U11 = ISP1807-LR-RS, LCSC C5264268)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U10",
+          "pin": "DRDY",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<ADS_DRDY>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "name": "EPD_SCK",
+      "comment": "",
+      "section": "7. MCU (U11 = ISP1807-LR-RS, LCSC C5264268)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<EPD_SCK>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "J5",
+          "pin": "SCL",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "EPD_MOSI",
+      "comment": "",
+      "section": "7. MCU (U11 = ISP1807-LR-RS, LCSC C5264268)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<EPD_MOSI>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "J5",
+          "pin": "SDA",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "EPD_CS",
+      "comment": "",
+      "section": "7. MCU (U11 = ISP1807-LR-RS, LCSC C5264268)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<EPD_CS>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "J5",
+          "pin": "CS",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "EPD_DC",
+      "comment": "",
+      "section": "7. MCU (U11 = ISP1807-LR-RS, LCSC C5264268)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<EPD_DC>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "J5",
+          "pin": "D/C",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "EPD_RST",
+      "comment": "",
+      "section": "7. MCU (U11 = ISP1807-LR-RS, LCSC C5264268)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<EPD_RST>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "J5",
+          "pin": "RES",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "EPD_BUSY",
+      "comment": "",
+      "section": "7. MCU (U11 = ISP1807-LR-RS, LCSC C5264268)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J5",
+          "pin": "BUSY",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<EPD_BUSY>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "name": "I2C_SDA",
+      "comment": "",
+      "section": "7. MCU (U11 = ISP1807-LR-RS, LCSC C5264268)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<I2C_SDA>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "R37",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U16",
+          "pin": "SDA",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U22",
+          "pin": "SDA",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "I2C_SCL",
+      "comment": "",
+      "section": "7. MCU (U11 = ISP1807-LR-RS, LCSC C5264268)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<I2C_SCL>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "R38",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U16",
+          "pin": "SCL",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U22",
+          "pin": "SCL",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "LED_DATA_3V3",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<LED_DATA_3V3>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U13",
+          "pin": "A1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "LED_DATA_5V",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U13",
+          "pin": "B1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R15",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "LED_D0",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R15",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J24",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "D17",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": []
+    },
+    {
+      "name": "PWM_OE",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U22",
+          "pin": "OE",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R40",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO PWM_OE>",
+          "note": "unassigned pin",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "SERVO_EYE_1",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U22",
+          "pin": "LED0",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "3",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "SERVO_EYE_2",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U22",
+          "pin": "LED1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "4",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "SERVO_EYE_3",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U22",
+          "pin": "LED2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "5",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "SERVO_WING_L",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U22",
+          "pin": "LED3",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J23",
+          "pin": "3",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "SERVO_WING_R",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U22",
+          "pin": "LED4",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J23",
+          "pin": "4",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "STAT1_DRV",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U22",
+          "pin": "LED5",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R48",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "STAT1_A",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R48",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D18",
+          "pin": "A",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "STAT2_DRV",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U22",
+          "pin": "LED6",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R49",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "STAT2_A",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R49",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D19",
+          "pin": "A",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "STAT3_DRV",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U22",
+          "pin": "LED7",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R50",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "STAT3_A",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R50",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D20",
+          "pin": "A",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "ACC_INT1",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U16",
+          "pin": "INT1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<ACC_INT1>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "name": "BTN",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "SW2",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO BTN>",
+          "note": "unassigned pin",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "BRK_P0_02",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J25",
+          "pin": "3",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO BRK_P0_02>",
+          "note": "unassigned pin",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "BRK_P0_03",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J25",
+          "pin": "4",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO BRK_P0_03>",
+          "note": "unassigned pin",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "BRK_P0_31",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J25",
+          "pin": "5",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO BRK_P0_31>",
+          "note": "unassigned pin",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "BRK_P1_04",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J25",
+          "pin": "6",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO BRK_P1_04>",
+          "note": "unassigned pin",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "BRK_P1_05",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J25",
+          "pin": "7",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO BRK_P1_05>",
+          "note": "unassigned pin",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "BRK_P0_29",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J25",
+          "pin": "8",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO BRK_P0_29>",
+          "note": "unassigned pin",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "BRK_P0_11",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J25",
+          "pin": "9",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO BRK_P0_11>",
+          "note": "unassigned pin",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "BRK_P0_12",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J25",
+          "pin": "10",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO BRK_P0_12>",
+          "note": "unassigned pin",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "BRK_P0_13",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J25",
+          "pin": "11",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO BRK_P0_13>",
+          "note": "unassigned pin",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "BRK_P0_14",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J25",
+          "pin": "12",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO BRK_P0_14>",
+          "note": "unassigned pin",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "BRK_P0_07",
+      "comment": "",
+      "section": "2. A class-D amplifier is a SWITCHER. Putting one on GND_MAIN a few",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J25",
+          "pin": "13",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO BRK_P0_07>",
+          "note": "unassigned pin",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "HAPTIC_PWM",
+      "comment": "",
+      "section": "8. HAPTIC OUTPUT",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U22",
+          "pin": "LED8",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R51",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "HAPTIC_GATE",
+      "comment": "",
+      "section": "8. HAPTIC OUTPUT",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R51",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R52",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "Q3",
+          "pin": "G",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "HAPTIC_DRIVE",
+      "comment": "",
+      "section": "8. HAPTIC OUTPUT",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "Q3",
+          "pin": "D",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J14",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D21",
+          "pin": "A",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    }
+  ],
+  "components": {
+    "C10": [
+      "1",
+      "2"
+    ],
+    "C105": [
+      "1",
+      "2"
+    ],
+    "C107": [
+      "1",
+      "2"
+    ],
+    "C108": [
+      "1",
+      "2"
+    ],
+    "C109": [
+      "1",
+      "2"
+    ],
+    "C110": [
+      "1",
+      "2"
+    ],
+    "C12": [
+      "1",
+      "2"
+    ],
+    "C13": [
+      "1",
+      "2"
+    ],
+    "C14": [
+      "1",
+      "2"
+    ],
+    "C15": [
+      "1",
+      "2"
+    ],
+    "C16": [
+      "1",
+      "2"
+    ],
+    "C17": [
+      "1",
+      "2"
+    ],
+    "C18": [
+      "1",
+      "2"
+    ],
+    "C19": [
+      "1",
+      "2"
+    ],
+    "C20": [
+      "1",
+      "2"
+    ],
+    "C21": [
+      "1",
+      "2"
+    ],
+    "C22": [
+      "1",
+      "2"
+    ],
+    "C23": [
+      "1",
+      "2"
+    ],
+    "C24": [
+      "1",
+      "2"
+    ],
+    "C25": [
+      "1",
+      "2"
+    ],
+    "C26": [
+      "1",
+      "2"
+    ],
+    "C27": [
+      "1",
+      "2"
+    ],
+    "C28": [
+      "1",
+      "2"
+    ],
+    "C29": [
+      "1",
+      "2"
+    ],
+    "C30": [
+      "1",
+      "2"
+    ],
+    "C31": [
+      "1",
+      "2"
+    ],
+    "C32": [
+      "1",
+      "2"
+    ],
+    "C33": [
+      "1",
+      "2"
+    ],
+    "C42": [
+      "1",
+      "2"
+    ],
+    "C5": [
+      "1",
+      "2"
+    ],
+    "C50": [
+      "1",
+      "2"
+    ],
+    "C51": [
+      "1",
+      "2"
+    ],
+    "C52": [
+      "1",
+      "2"
+    ],
+    "C6": [
+      "1",
+      "2"
+    ],
+    "C63": [
+      "1",
+      "2"
+    ],
+    "C64": [
+      "1",
+      "2"
+    ],
+    "C65": [
+      "1",
+      "2"
+    ],
+    "C66": [
+      "1",
+      "2"
+    ],
+    "C7": [
+      "1",
+      "2"
+    ],
+    "C8": [
+      "1",
+      "2"
+    ],
+    "C87": [
+      "1",
+      "2"
+    ],
+    "C88": [
+      "1",
+      "2"
+    ],
+    "C89": [
+      "1",
+      "2"
+    ],
+    "C9": [
+      "1",
+      "2"
+    ],
+    "C90": [
+      "1",
+      "2"
+    ],
+    "C91": [
+      "1",
+      "2"
+    ],
+    "C92": [
+      "1",
+      "2"
+    ],
+    "C93": [
+      "1",
+      "2"
+    ],
+    "C94": [
+      "1",
+      "2"
+    ],
+    "C95": [
+      "1",
+      "2"
+    ],
+    "C96": [
+      "1",
+      "2"
+    ],
+    "C97": [
+      "1",
+      "2"
+    ],
+    "D1": [
+      "A",
+      "K"
+    ],
+    "D14": [
+      "GND",
+      "VDD"
+    ],
+    "D15": [
+      "GND",
+      "VDD"
+    ],
+    "D16": [
+      "GND",
+      "VDD"
+    ],
+    "D17": [
+      "GND",
+      "VDD"
+    ],
+    "D18": [
+      "A",
+      "K"
+    ],
+    "D19": [
+      "A",
+      "K"
+    ],
+    "D20": [
+      "A",
+      "K"
+    ],
+    "D21": [
+      "A",
+      "K"
+    ],
+    "D22": [
+      "A",
+      "K"
+    ],
+    "F1": [
+      "1",
+      "2"
+    ],
+    "J1": [
+      "CC1",
+      "CC2",
+      "GND",
+      "SHELL",
+      "VBUS"
+    ],
+    "J10": [
+      "1",
+      "2"
+    ],
+    "J11": [
+      "1",
+      "2"
+    ],
+    "J12": [
+      "1",
+      "2"
+    ],
+    "J14": [
+      "1",
+      "2"
+    ],
+    "J16": [
+      "1",
+      "2"
+    ],
+    "J17": [
+      "1",
+      "2"
+    ],
+    "J18": [
+      "GND",
+      "VCC"
+    ],
+    "J22": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "J23": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "J24": [
+      "2"
+    ],
+    "J25": [
+      "1",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "J5": [
+      "BUSY",
+      "CS",
+      "D/C",
+      "GND",
+      "RES",
+      "SCL",
+      "SDA",
+      "VCI"
+    ],
+    "J6": [
+      "1",
+      "2"
+    ],
+    "J7": [
+      "1",
+      "2"
+    ],
+    "J8": [
+      "1",
+      "2"
+    ],
+    "J9": [
+      "1",
+      "2"
+    ],
+    "NT1": [
+      "1",
+      "2"
+    ],
+    "Q3": [
+      "D",
+      "G",
+      "S"
+    ],
+    "R10": [
+      "1",
+      "2"
+    ],
+    "R11": [
+      "1",
+      "2"
+    ],
+    "R12": [
+      "1",
+      "2"
+    ],
+    "R13": [
+      "1",
+      "2"
+    ],
+    "R14": [
+      "1",
+      "2"
+    ],
+    "R15": [
+      "1",
+      "2"
+    ],
+    "R16": [
+      "1",
+      "2"
+    ],
+    "R17": [
+      "1",
+      "2"
+    ],
+    "R18": [
+      "1",
+      "2"
+    ],
+    "R19": [
+      "1",
+      "2"
+    ],
+    "R20": [
+      "1",
+      "2"
+    ],
+    "R21": [
+      "1",
+      "2"
+    ],
+    "R22": [
+      "1",
+      "2"
+    ],
+    "R23": [
+      "1",
+      "2"
+    ],
+    "R24": [
+      "1",
+      "2"
+    ],
+    "R25": [
+      "1",
+      "2"
+    ],
+    "R26": [
+      "1",
+      "2"
+    ],
+    "R37": [
+      "1",
+      "2"
+    ],
+    "R38": [
+      "1",
+      "2"
+    ],
+    "R40": [
+      "1",
+      "2"
+    ],
+    "R41": [
+      "1",
+      "2"
+    ],
+    "R42": [
+      "1",
+      "2"
+    ],
+    "R43": [
+      "1",
+      "2"
+    ],
+    "R44": [
+      "1",
+      "2"
+    ],
+    "R45": [
+      "1",
+      "2"
+    ],
+    "R46": [
+      "1",
+      "2"
+    ],
+    "R47": [
+      "1",
+      "2"
+    ],
+    "R48": [
+      "1",
+      "2"
+    ],
+    "R49": [
+      "1",
+      "2"
+    ],
+    "R50": [
+      "1",
+      "2"
+    ],
+    "R51": [
+      "1",
+      "2"
+    ],
+    "R52": [
+      "1",
+      "2"
+    ],
+    "R53": [
+      "1",
+      "2"
+    ],
+    "R54": [
+      "1",
+      "2"
+    ],
+    "R55": [
+      "1",
+      "2"
+    ],
+    "R56": [
+      "1",
+      "2"
+    ],
+    "R57": [
+      "1",
+      "2"
+    ],
+    "R58": [
+      "1",
+      "2"
+    ],
+    "R59": [
+      "1",
+      "2"
+    ],
+    "R6": [
+      "1",
+      "2"
+    ],
+    "R7": [
+      "1",
+      "2"
+    ],
+    "SW1": [
+      "A_COM",
+      "A_ON"
+    ],
+    "SW2": [
+      "1",
+      "2"
+    ],
+    "TP1": [
+      "1"
+    ],
+    "TP10": [
+      "1"
+    ],
+    "TP2": [
+      "1"
+    ],
+    "TP3": [
+      "1"
+    ],
+    "TP4": [
+      "1"
+    ],
+    "TP5": [
+      "1"
+    ],
+    "U10": [
+      "AVDD",
+      "AVDD1",
+      "AVSS",
+      "AVSS1",
+      "BIASINV",
+      "BIASOUT",
+      "CLK",
+      "CLKSEL",
+      "CS",
+      "DAISY_IN",
+      "DGND",
+      "DIN",
+      "DOUT",
+      "DRDY",
+      "DVDD",
+      "GPIO1",
+      "GPIO2",
+      "GPIO3",
+      "GPIO4",
+      "IN1N",
+      "IN1P",
+      "IN2N",
+      "IN2P",
+      "IN3N",
+      "IN3P",
+      "IN4N",
+      "IN4P",
+      "IN5N",
+      "IN5P",
+      "IN6N",
+      "IN6P",
+      "IN7N",
+      "IN7P",
+      "IN8N",
+      "IN8P",
+      "PWDN",
+      "RESET",
+      "RESV1",
+      "SCLK",
+      "SRB1",
+      "SRB2",
+      "START",
+      "VCAP1",
+      "VCAP2",
+      "VCAP3",
+      "VCAP4",
+      "VREFN",
+      "VREFP"
+    ],
+    "U11": [
+      "<ACC_INT1>",
+      "<ADS_CS>",
+      "<ADS_DRDY>",
+      "<ADS_MISO>",
+      "<ADS_MOSI>",
+      "<ADS_SCLK>",
+      "<AIN VBUS_SENSE>",
+      "<EPD_BUSY>",
+      "<EPD_CS>",
+      "<EPD_DC>",
+      "<EPD_MOSI>",
+      "<EPD_RST>",
+      "<EPD_SCK>",
+      "<GPIO ACT_EN>",
+      "<GPIO ADS_PWDN>",
+      "<GPIO ADS_RESET>",
+      "<GPIO ADS_START>",
+      "<GPIO BRK_P0_02>",
+      "<GPIO BRK_P0_03>",
+      "<GPIO BRK_P0_07>",
+      "<GPIO BRK_P0_11>",
+      "<GPIO BRK_P0_12>",
+      "<GPIO BRK_P0_13>",
+      "<GPIO BRK_P0_14>",
+      "<GPIO BRK_P0_29>",
+      "<GPIO BRK_P0_31>",
+      "<GPIO BRK_P1_04>",
+      "<GPIO BRK_P1_05>",
+      "<GPIO BTN>",
+      "<GPIO PWM_OE>",
+      "<I2C_SCL>",
+      "<I2C_SDA>",
+      "<LED_DATA_3V3>",
+      "GND",
+      "VDD"
+    ],
+    "U12": [
+      "GND",
+      "VCC"
+    ],
+    "U13": [
+      "A1",
+      "A2",
+      "B1",
+      "DIR",
+      "GND",
+      "VCCA",
+      "VCCB"
+    ],
+    "U16": [
+      "CS",
+      "GND",
+      "INT1",
+      "SCL",
+      "SDA",
+      "SDO/SA0",
+      "VDD",
+      "VDD_IO"
+    ],
+    "U21": [
+      "CT",
+      "GND",
+      "ON",
+      "QOD",
+      "VIN",
+      "VOUT"
+    ],
+    "U22": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "EXTCLK",
+      "LED0",
+      "LED1",
+      "LED2",
+      "LED3",
+      "LED4",
+      "LED5",
+      "LED6",
+      "LED7",
+      "LED8",
+      "OE",
+      "SCL",
+      "SDA",
+      "VDD",
+      "VSS"
+    ],
+    "U23": [
+      "EN",
+      "GND",
+      "IN",
+      "OUT"
+    ],
+    "U4": [
+      "EN",
+      "GND",
+      "IN",
+      "OUT"
+    ],
+    "U5": [
+      "EN",
+      "GND",
+      "IN",
+      "OUT"
+    ],
+    "U6": [
+      "C+",
+      "C-",
+      "CP",
+      "EN+",
+      "EN-",
+      "FB+",
+      "FB-",
+      "GND",
+      "OUT+",
+      "OUT-",
+      "PGOOD",
+      "VIN"
+    ]
+  },
+  "unparsed": [
+    {
+      "line": 80,
+      "text": "No cell, no charger, no protection circuit. 5 V arrives from an external USB"
+    },
+    {
+      "line": 81,
+      "text": "powerbank. U2 (DW01A), Q1 (FS8205A), U3 (MCP73831), J2, J19 and the whole charge"
+    },
+    {
+      "line": 82,
+      "text": "path are DELETED - see section 2."
+    },
+    {
+      "line": 84,
+      "text": "J1 = TYPE-C16PIN, LCSC C393939, 16-pin power-only USB-C receptacle"
+    },
+    {
+      "line": 85,
+      "text": "CORRECTION  : this used to say the 6-pin power-only receptacles do not"
+    },
+    {
+      "line": 86,
+      "text": "expose CC1/CC2. They do (KiCad's USB_C_Receptacle_PowerOnly_6P has CC1 on A5 and CC2"
+    },
+    {
+      "line": 87,
+      "text": "on B5). The 16-pin part is still the better pick, but for a different reason: the DB"
+    },
+    {
+      "line": 88,
+      "text": "lists C393939 at 10,000 mating cycles against 3,000 for the common 6P part, and this"
+    },
+    {
+      "line": 89,
+      "text": "connector takes every newton of cable strain in the piece."
+    },
+    {
+      "line": 96,
+      "text": "The TVS   is a 400 W SMA part with 5.0 V standoff, unidirectional: the MDD"
+    },
+    {
+      "line": 97,
+      "text": "\"SMAJ 5.0 A\"  . MACHINE-PLACED rather than"
+    },
+    {
+      "line": 98,
+      "text": "hand-fitted: the first plug-in of a freshly built board is when hot-plug ringing"
+    },
+    {
+      "line": 99,
+      "text": "hurts, and a part you must remember to add afterwards is a part that gets"
+    },
+    {
+      "line": 100,
+      "text": "forgotten. New unique part, +$1.50. Same SMA land as the SS34 flyback. Placed right"
+    },
+    {
+      "line": 101,
+      "text": "at the connector, AHEAD of F1, so a sustained overvoltage trips F1 instead of"
+    },
+    {
+      "line": 102,
+      "text": "cooking the TVS."
+    },
+    {
+      "line": 103,
+      "text": "WHAT IT DOES AND DOES NOT DO - read this before trusting it:"
+    },
+    {
+      "line": 104,
+      "text": "* It soaks cable ESD and clamps a stuck or faulty higher-voltage source."
+    },
+    {
+      "line": 105,
+      "text": "* It limits a hot-plug ring to roughly 7 to 9 V (breakdown 6.4 to 7.07 V, 9.2 V at"
+    },
+    {
+      "line": 106,
+      "text": "its 43.5 A rating). It CANNOT clamp below the 5.8 V absolute maximum of the"
+    },
+    {
+      "line": 107,
+      "text": "LM27762: a clamp that low would conduct at the 5.5 V that USB allows. It narrows"
+    },
+    {
+      "line": 108,
+      "text": "the risk; it does not remove it."
+    },
+    {
+      "line": 109,
+      "text": "* What actually keeps the LM27762 safe on a live plug-in is damping: with SW1"
+    },
+    {
+      "line": 110,
+      "text": "closed the 10 uF bulk makes the ring heavily damped, and with SW1 open the"
+    },
+    {
+      "line": 111,
+      "text": "LM27762 is not connected at all."
+    },
+    {
+      "line": 112,
+      "text": "* Leakage is up to 0.8 mA at 5 V - irrelevant to the bank and to the EEG."
+    },
+    {
+      "line": 113,
+      "text": "These figures come from the JLC parts library, not from the MDD datasheet. [verify]"
+    },
+    {
+      "line": 115,
+      "text": "F1 DECISION  : a low-resistance PPTC in the 3 A hold class, hand-fitted"
+    },
+    {
+      "line": 116,
+      "text": "on a generous 1812 footprint that also takes a 1206 part. It protects the cable, the"
+    },
+    {
+      "line": 117,
+      "text": "connector and the board copper. It does NOT protect U21: a PPTC trips near twice its"
+    },
+    {
+      "line": 118,
+      "text": "hold current, so any value that survives the 1.2 A firmware ceiling trips far above"
+    },
+    {
+      "line": 119,
+      "text": "U21's 2 A absolute maximum. U21 is protected by the firmware budget, by PWM_OE, and"
+    },
+    {
+      "line": 120,
+      "text": "by a first bring-up on a current-limited bench supply before it meets a real bank."
+    },
+    {
+      "line": 121,
+      "text": "The alternative - a part that nuisance-trips at 1.2 A and latches the whole crown"
+    },
+    {
+      "line": 122,
+      "text": "dark mid-performance - is worse."
+    },
+    {
+      "line": 142,
+      "text": "under GND_MAIN in section 4. There is deliberately no separate 'GND' net.)"
+    },
+    {
+      "line": 144,
+      "text": ">> CC PULL-DOWNS - THIS IS WHAT STOPS THE POWERBANK SWITCHING ITSELF OFF <<"
+    },
+    {
+      "line": 145,
+      "text": "Powerbanks auto-shutoff below roughly 30-200 mA. During a baseline or reading"
+    },
+    {
+      "line": 146,
+      "text": "this crown draws about 15-25 mA (MCU + BLE + ADS1299, actuators hardware-gated"
+    },
+    {
+      "line": 147,
+      "text": "to zero), which is BELOW every such threshold. The quietest moment of the piece"
+    },
+    {
+      "line": 148,
+      "text": "is exactly when the bank decides nothing is plugged in."
+    },
+    {
+      "line": 149,
+      "text": "Pulsing a keep-alive load is NOT an option here - switching a load during the"
+    },
+    {
+      "line": 150,
+      "text": "microvolt measurement is the precise thing the VACT gating exists to prevent."
+    },
+    {
+      "line": 151,
+      "text": "The fix is to be detected as an attached SINK rather than by current draw. A"
+    },
+    {
+      "line": 152,
+      "text": "USB-C source sees Rd = 5.1k +/-20% on CC and holds VBUS up regardless of load."
+    },
+    {
+      "line": 154,
+      "text": "Rd spec is 4.08 - 6.12 kOhm. Built as 2k + 2k + 1k = 5.0k from SHARED reels, so"
+    },
+    {
+      "line": 155,
+      "text": "ZERO new part numbers - the same series trick already used on R26 and nowhere"
+    },
+    {
+      "line": 156,
+      "text": "else needing a 5.1k reel:"
+    },
+    {
+      "line": 178,
+      "text": "Both CC lines get their own Rd so the cable works either way up."
+    },
+    {
+      "line": 180,
+      "text": "actual bank with a 20 mA load for 5 minutes BEFORE show night. Fallback if it"
+    },
+    {
+      "line": 181,
+      "text": "still drops: fit R59 = 100R from V5 to GND_MAIN by hand (DNP by default, zero BOM"
+    },
+    {
+      "line": 182,
+      "text": "impact). It draws a CONSTANT ~50 mA whenever V5 is up, INCLUDING during the"
+    },
+    {
+      "line": 183,
+      "text": "reading - which is exactly when the bank would otherwise cut off at 15-25 mA."
+    },
+    {
+      "line": 185,
+      "text": "baseline and reading, so a VACT load draws 0 mA in the one window that matters.)"
+    },
+    {
+      "line": 186,
+      "text": "A steady DC load returning straight to the USB ground pins injects nothing into a microvolt"
+    },
+    {
+      "line": 187,
+      "text": "measurement - what corrupts it is a CHANGING load, which is why a pulsed keep-alive"
+    },
+    {
+      "line": 188,
+      "text": "stays rejected. Cost: 250 mW, and the bank empties a little faster."
+    },
+    {
+      "line": 190,
+      "text": ">> SINK CAPACITANCE - WHY THE BULK IS ON VACT, NOT ON V5 <<"
+    },
+    {
+      "line": 191,
+      "text": "USB-C limits a sink to ~10 \u00b5F on VBUS so plug-in inrush cannot trip the source's"
+    },
+    {
+      "line": 192,
+      "text": "over-current protection. VBUS/V5 therefore carry C12   + C107 + C109, and ALL"
+    },
+    {
+      "line": 193,
+      "text": "the servo bulk sits BEHIND U21 on VACT, where the TPS22918's CT ramp controls"
+    },
+    {
+      "line": 194,
+      "text": "the inrush by design. This is the one place the load switch earns its keep twice."
+    },
+    {
+      "line": 201,
+      "text": "There is no cell state-of-charge to read any more, but this still earns its"
+    },
+    {
+      "line": 202,
+      "text": "place: it detects a sagging cable or a bank near empty, which is what the"
+    },
+    {
+      "line": 203,
+      "text": "low-voltage cutout should now act on."
+    },
+    {
+      "line": 208,
+      "text": "A plain power-on indicator. Also a few mA of permanent load, which does no harm"
+    },
+    {
+      "line": 209,
+      "text": "on the auto-shutoff question."
+    },
+    {
+      "line": 215,
+      "text": "Deleted 2026-10-16 when the supply became an external powerbank. Removed parts:"
+    },
+    {
+      "line": 216,
+      "text": "U2  DW01A           protection controller"
+    },
+    {
+      "line": 217,
+      "text": "Q1  FS8205A         protection FETs"
+    },
+    {
+      "line": 218,
+      "text": "U3  MCP73831        charger"
+    },
+    {
+      "line": 219,
+      "text": "J2                  cell JST"
+    },
+    {
+      "line": 220,
+      "text": "J19                 pogo charge pads"
+    },
+    {
+      "line": 221,
+      "text": "C1, C2, C3          charger/protection decoupling"
+    },
+    {
+      "line": 222,
+      "text": "R3, R4, R5          DW01A feed, CS, charge-current program"
+    },
+    {
+      "line": 223,
+      "text": "R8, R9              CHG_STAT clamp divider"
+    },
+    {
+      "line": 224,
+      "text": "Freed: the CHG_STAT GPIO, and three unique part numbers (U2, Q1, U3)."
+    },
+    {
+      "line": 225,
+      "text": "Kept and repurposed: F1  , SW1  ,"
+    },
+    {
+      "line": 226,
+      "text": "R7/R10/C10  , R6/D1  ."
+    },
+    {
+      "line": 228,
+      "text": "SAFETY NOTE, and it is a genuine improvement: a powerbank is mains-isolated, so"
+    },
+    {
+      "line": 229,
+      "text": "there is no mains leakage path to a wearer's scalp. DO NOT charge the powerbank"
+    },
+    {
+      "line": 230,
+      "text": "while the crown is being worn - that reintroduces one."
+    },
+    {
+      "line": 231,
+      "text": "To revert to a cell, recover this section from netlist.pre-powerbank.txt."
+    },
+    {
+      "line": 234,
+      "text": "(V5 is defined in section 1.)"
+    },
+    {
+      "line": 258,
+      "text": "WHY: 3V3_MCU is referenced to GND_EEG, but the PCA9685, the level shifter and the"
+    },
+    {
+      "line": 259,
+      "text": "status LEDs return through GND_MAIN, so every milliamp they drew crossed the single"
+    },
+    {
+      "line": 260,
+      "text": "NT1 join: the PCA9685's 25 MHz oscillator and 6-10 mA supply, the level shifter's"
+    },
+    {
+      "line": 261,
+      "text": "800 kHz edges, and status LEDs PWM-dimmed at the servo rate. A rail referenced to"
+    },
+    {
+      "line": 262,
+      "text": "the ground its loads return to keeps that current out of the clean domain."
+    },
+    {
+      "line": 263,
+      "text": "Zero new part numbers; about 15 mA. The PCA9685's own supply, its decoupling cap, the"
+    },
+    {
+      "line": 264,
+      "text": "level shifter's A side and DIR, and the status LEDs   are"
+    },
+    {
+      "line": 265,
+      "text": "on this rail - see their blocks. I2C pull-ups stay on 3V3_MCU with the master."
+    },
+    {
+      "line": 291,
+      "text": "The twelve AVDD-group caps above return to AVSS. CONFIRMED against SBAS499C pin"
+    },
+    {
+      "line": 292,
+      "text": "functions: AVDD \"connect a 1-uF capacitor to AVSS\" and AVDD1 \"connect a 1-uF"
+    },
+    {
+      "line": 293,
+      "text": "capacitor to AVSS1\"  . TI's bipolar"
+    },
+    {
+      "line": 294,
+      "text": "figure and some forum replies show ground instead; the pin table is the datasheet's"
+    },
+    {
+      "line": 295,
+      "text": "own instruction. C7 and C8 add the supply-to-GND_EEG legs."
+    },
+    {
+      "line": 297,
+      "text": "LM27762 support          (review A5 - v1 was missing CPOUT and had only one enable)"
+    },
+    {
+      "line": 315,
+      "text": "BOOST - DELETED 2026-10-16"
+    },
+    {
+      "line": 316,
+      "text": "The boost IC, its 1 uH inductor and the five-resistor feedback"
+    },
+    {
+      "line": 317,
+      "text": "divider are all GONE  . The supply is now an"
+    },
+    {
+      "line": 318,
+      "text": "external USB powerbank, so 5 V"
+    },
+    {
+      "line": 319,
+      "text": "ARRIVES; there is nothing to boost it from. VSYS_5V no longer exists - U21 sits"
+    },
+    {
+      "line": 320,
+      "text": "directly on V5."
+    },
+    {
+      "line": 321,
+      "text": "This deletes TWO unique part numbers  , removes the"
+    },
+    {
+      "line": 322,
+      "text": "last MAIN-domain switching converter from a board with a 24-bit microvolt front end, and"
+    },
+    {
+      "line": 323,
+      "text": "frees P1.06  ; the charger also freed P0.05 and P0.28. R53-R58 are"
+    },
+    {
+      "line": 324,
+      "text": "reused as the USB-C CC pull-downs in"
+    },
+    {
+      "line": 325,
+      "text": "section 1. C12/C107 are reused as input caps; C13/C105 move to VACT."
+    },
+    {
+      "line": 326,
+      "text": "To restore it, recover this block from netlist.pre-powerbank.txt."
+    },
+    {
+      "line": 331,
+      "text": "behind U21, so plug-in inrush stays inside the USB-C"
+    },
+    {
+      "line": 332,
+      "text": "10 uF sink limit and U21's CT ramp governs turn-on)"
+    },
+    {
+      "line": 342,
+      "text": "the powerbank and its cable, so the 66 uF here is doing real work and the"
+    },
+    {
+      "line": 343,
+      "text": "firmware stagger rules in design-decisions.md section 9 matter MORE, not less."
+    },
+    {
+      "line": 345,
+      "text": ">> U21 SITS AHEAD OF SW1 (changed after review) <<"
+    },
+    {
+      "line": 346,
+      "text": "SW1 is a bin slide switch, commonly rated 0.5 A, and it used to carry the whole"
+    },
+    {
+      "line": 347,
+      "text": "1.0-1.5 A actuator current: contact wear, 30-100 mV of sag, heat. U21.VIN now"
+    },
+    {
+      "line": 348,
+      "text": "taps VBUS, so SW1 switches only the logic rails  , a few tens of"
+    },
+    {
+      "line": 349,
+      "text": "mA. With SW1 open and the bank plugged in, VACT still cannot come up: R11 holds"
+    },
+    {
+      "line": 350,
+      "text": "U21.ON low whenever the MCU is unpowered."
+    },
+    {
+      "line": 357,
+      "text": "U21 SLEW AND DISCHARGE - two pins that were missing entirely until now"
+    },
+    {
+      "line": 358,
+      "text": "(and CT was STILL missing until the 2026-10-16 recompile caught it: this block"
+    },
+    {
+      "line": 359,
+      "text": "was indented, so the parser read it as a member line, not a net heading)"
+    },
+    {
+      "line": 365,
+      "text": "TPS22918's CT \"can be left floating\" - and floating means CT = 0 pF, i.e. the"
+    },
+    {
+      "line": 366,
+      "text": "FASTEST rise the part has   and maximum inrush, on EVERY reveal."
+    },
+    {
+      "line": 367,
+      "text": "TI Eq. 3: SR = 0.55 x CT  + 30 us/V, so 4.7 nF gives ~13 ms at 5 V and cuts"
+    },
+    {
+      "line": 368,
+      "text": "turn-on inrush roughly 100x. No amount of firmware servo-staggering can touch"
+    },
+    {
+      "line": 369,
+      "text": "this, because the inrush happens inside U21's hardware ramp before any code"
+    },
+    {
+      "line": 370,
+      "text": "runs. On a one-shot order this pad either exists or it never does."
+    },
+    {
+      "line": 371,
+      "text": "QOD floating disables output discharge, so VACT would float down on leakage"
+    },
+    {
+      "line": 372,
+      "text": "every time ACT_EN drops - the WS2812s can latch random colours and a servo can"
+    },
+    {
+      "line": 373,
+      "text": "twitch as the rail decays, visible at the start of every reading."
+    },
+    {
+      "line": 375,
+      "text": ">> ACT_EN IS NOW THE WHOLE STORY <<"
+    },
+    {
+      "line": 376,
+      "text": "The boost is gone, so there is no second switcher to disable and no BOOST_EN."
+    },
+    {
+      "line": 377,
+      "text": "ACT_EN alone is sufficient, and the guarantee is now STRONGER than it was: with"
+    },
+    {
+      "line": 378,
+      "text": "no boost there is nothing left switching in the MAIN domain of this board"
+    },
+    {
+      "line": 379,
+      "text": "during a measurement. The earlier defect - a boost idling in pulse-skip mode"
+    },
+    {
+      "line": 380,
+      "text": "beside the front end - cannot occur because the part does not exist."
+    },
+    {
+      "line": 381,
+      "text": "R11's 100k pull-down still holds the actuators dead through power-up and reset."
+    },
+    {
+      "line": 425,
+      "text": "to the USB-C inlet. The full actuator return current flows through it, so size the"
+    },
+    {
+      "line": 426,
+      "text": "tie copper for the full actuator current (~1.5 A)."
+    },
+    {
+      "line": 450,
+      "text": "VCAP1 is a 100 uF TANTALUM  ."
+    },
+    {
+      "line": 451,
+      "text": "CORRECTION  : an earlier version replaced it with five 22 uF X5R ceramics"
+    },
+    {
+      "line": 452,
+      "text": "and called that \"better, not a compromise\". For THIS board it is the wrong call."
+    },
+    {
+      "line": 453,
+      "text": "SBAS499C section 11 says that where a board sees vibration the VCAP1 capacitor"
+    },
+    {
+      "line": 454,
+      "text": "should be a nonferroelectric type   because class 2"
+    },
+    {
+      "line": 455,
+      "text": "ceramics   are piezoelectric and \"can appear as electrical noise\","
+    },
+    {
+      "line": 456,
+      "text": "and that \"noise on the VCAP1 node results in performance degradation\" when the"
+    },
+    {
+      "line": 457,
+      "text": "internal reference is used. This board sits on a moving head. +$1.50  ."
+    },
+    {
+      "line": 458,
+      "text": "10 V rather than 6.3 V: the cap can see the full 5 V AVDD-to-AVSS span, and"
+    },
+    {
+      "line": 459,
+      "text": "tantalum wants at least 2x voltage headroom."
+    },
+    {
+      "line": 460,
+      "text": "Related, not changed: the other VCAP caps and the VREF caps are also class 2"
+    },
+    {
+      "line": 461,
+      "text": "ceramics. The datasheet singles out VCAP1; C20   could go C0G cheaply."
+    },
+    {
+      "line": 468,
+      "text": "reuses the 100k reel instead of buying a 270k one."
+    },
+    {
+      "line": 469,
+      "text": "R26a-R26c in series.)"
+    },
+    {
+      "line": 479,
+      "text": "REFERENCE FAN-OUT        (SRB1 is off, so every N input needs its own leg)"
+    },
+    {
+      "line": 483,
+      "text": "Each leg's own 100k is the single-fault limiter  ."
+    },
+    {
+      "line": 484,
+      "text": "Do NOT put one shared resistor ahead of the fan-out - it unbalances the legs."
+    },
+    {
+      "line": 487,
+      "text": "filter caps share those nodes: they sit ACROSS the ADC pins.)"
+    },
+    {
+      "line": 518,
+      "text": "CHANNEL MAP              (positions per design-decisions.md section 2)"
+    },
+    {
+      "line": 519,
+      "text": "Readable summary - the CONNECTIVITY follows it as real nets. Until 2026-10-16"
+    },
+    {
+      "line": 520,
+      "text": "this table was the ONLY record of the electrode path, so R16-R24 had no nodes"
+    },
+    {
+      "line": 521,
+      "text": "and IN1P..IN8P did not exist as nets at all. Recompiling caught it."
+    },
+    {
+      "line": 523,
+      "text": "CH1  IN1P <- R16 <- E_AF7      frontal EEG + blink      referential  G4"
+    },
+    {
+      "line": 524,
+      "text": "CH2  IN2P <- R17 <- E_AF8      frontal EEG + blink      referential  G4"
+    },
+    {
+      "line": 525,
+      "text": "CH3  IN3P <- R18 <- E_TP9      alpha                    referential  G4"
+    },
+    {
+      "line": 526,
+      "text": "CH4  IN4P <- R19 <- E_TP10     alpha                    referential  G4"
+    },
+    {
+      "line": 527,
+      "text": "CH5  IN5P <- R20 <- E_LOR_L    left orbital rim, solo   referential  G4"
+    },
+    {
+      "line": 528,
+      "text": "CH6  IN6P <- R21 <- E_LOR_R    right orbital rim, solo  referential  G4"
+    },
+    {
+      "line": 529,
+      "text": "CH7  IN7P <- R22 <- E_LOR_R    THE GAZE CHANNEL         TRUE BIPOLAR G8"
+    },
+    {
+      "line": 530,
+      "text": "IN7N <- R23 <- E_LOR_L      reference-free; survives an ear clip lifting"
+    },
+    {
+      "line": 531,
+      "text": "CH8  IN8P <- R24 <- E_FPZ      midline witness      referential  G4"
+    },
+    {
+      "line": 533,
+      "text": "CH5/CH6 exist so a dead rim electrode shows up as a single-ended diagnostic -"
+    },
+    {
+      "line": 534,
+      "text": "this is the failure that faked a signal convincingly in Phase 1."
+    },
+    {
+      "line": 536,
+      "text": "channel and one leg of the bipolar gaze pair. That is deliberate."
+    },
+    {
+      "line": 601,
+      "text": "DIFFERENTIAL INPUT FILTER   (TI prefers a differential shunt over caps to ground;"
+    },
+    {
+      "line": 602,
+      "text": "mismatched to-ground caps convert CM into DM)"
+    },
+    {
+      "line": 603,
+      "text": "4.7 nF C0G   across 100k legs"
+    },
+    {
+      "line": 604,
+      "text": "= 169 Hz pole. NEW unique part, +$1.50."
+    },
+    {
+      "line": 605,
+      "text": "CORRECTION: this line used to say C1538 'already on the panel'. C1538 is X7R, not"
+    },
+    {
+      "line": 606,
+      "text": "C0G. X7R is piezoelectric and microphonic - on the inputs of a 24-bit front end"
+    },
+    {
+      "line": 607,
+      "text": "mounted on a moving head it turns head knocks into signal. 2.2 nF would give 360 Hz."
+    },
+    {
+      "line": 609,
+      "text": "Every one of C89 to C96 sits ACROSS the ADC input pins: pin 1 on INxP, pin 2 on"
+    },
+    {
+      "line": 610,
+      "text": "INxN. CORRECTION  : an earlier version returned C89 to C94 and C96 to"
+    },
+    {
+      "line": 611,
+      "text": "REF_BUS, i.e. AHEAD of the 100k reference legs R41 to R47. That bypasses the"
+    },
+    {
+      "line": 612,
+      "text": "N-side resistor, filters one leg only   and does not form the stated"
+    },
+    {
+      "line": 613,
+      "text": "169 Hz differential pole, which needs 100k + 100k = 200k in series with the cap."
+    },
+    {
+      "line": 615,
+      "text": "U10 control"
+    },
+    {
+      "line": 616,
+      "text": "Review B5: v1 had START/RESET/PWDN as pull-UPS, which released the ADS1299 from"
+    },
+    {
+      "line": 617,
+      "text": "reset the instant DVDD rose - while AVSS_N2V5 was still charge-pumping up."
+    },
+    {
+      "line": 618,
+      "text": "All three are now pull-DOWNS."
+    },
+    {
+      "line": 650,
+      "text": "Each electrode is one JST-PH 2-pin: signal + its own GND_EEG return, so the pair"
+    },
+    {
+      "line": 651,
+      "text": "can be TWISTED. A twisted pair picks interference up as common mode, which the"
+    },
+    {
+      "line": 652,
+      "text": "CMRR rejects - this is what replaces the guard traces the flex used to give."
+    },
+    {
+      "line": 654,
+      "text": "J6   E_AF7    + GND_EEG       left forehead"
+    },
+    {
+      "line": 655,
+      "text": "J7   E_AF8    + GND_EEG       right forehead"
+    },
+    {
+      "line": 656,
+      "text": "J8   E_TP9    + GND_EEG       behind left ear"
+    },
+    {
+      "line": 657,
+      "text": "J9   E_TP10   + GND_EEG       behind right ear"
+    },
+    {
+      "line": 658,
+      "text": "J10  E_LOR_L  + GND_EEG       left lateral orbital rim   <- gaze"
+    },
+    {
+      "line": 659,
+      "text": "J11  E_LOR_R  + GND_EEG       right lateral orbital rim  <- gaze"
+    },
+    {
+      "line": 660,
+      "text": "J16  BIAS_ELECTRODE + GND_EEG right earlobe clip"
+    },
+    {
+      "line": 661,
+      "text": "J17  REF_BUS  + GND_EEG       left earlobe clip"
+    },
+    {
+      "line": 662,
+      "text": "J12  E_FPZ    + GND_EEG       midline witness"
+    },
+    {
+      "line": 664,
+      "text": "WARNING carried from review A1: the GND_EEG pin in each shell is a CABLE SHIELD"
+    },
+    {
+      "line": 665,
+      "text": "and must be insulated inside the housing. It must NOT contact skin. Only the"
+    },
+    {
+      "line": 666,
+      "text": "signal pin touches the wearer, through its series 100k."
+    },
+    {
+      "line": 668,
+      "text": "R16-R24   and R41-R47   are ALL 100k, at the"
+    },
+    {
+      "line": 669,
+      "text": "ADS1299 end. One part number, and matched P/N legs for CMRR."
+    },
+    {
+      "line": 675,
+      "text": "Pin allocation is in gpio-allocation.md. The ISP1807 footprint and symbol already"
+    },
+    {
+      "line": 676,
+      "text": "exist in the sunstone project (isp1807.py, isp1807_footprint.py) - reuse them."
+    },
+    {
+      "line": 678,
+      "text": "internally for the DC/DC inductors and the antenna feed."
+    },
+    {
+      "line": 680,
+      "text": "ADS SPI (SPIM3, mode 1)"
+    },
+    {
+      "line": 687,
+      "text": "EPD SPI (SPIM2, write-only) - J5 stays an FPC; e-paper ships no other tail"
+    },
+    {
+      "line": 695,
+      "text": "QSPI flash (U12) - FOOTPRINT ONLY (DNP)"
+    },
+    {
+      "line": 696,
+      "text": "QSPI_SCK, QSPI_CS, QSPI_IO0..IO3  U11 <-> U12"
+    },
+    {
+      "line": 698,
+      "text": "With audio cut, the only thing needing bulk storage is the card artwork: 78"
+    },
+    {
+      "line": 699,
+      "text": "cards at 200x200 1-bit is ~5 KB each, ~390 KB total, and less if run-length"
+    },
+    {
+      "line": 700,
+      "text": "coded. The nRF52840 has 1 MB of internal flash, so this PROBABLY fits beside an"
+    },
+    {
+      "line": 701,
+      "text": "NCS build with BLE - but \"probably\" is not \"measured\", and I have not measured"
+    },
+    {
+      "line": 702,
+      "text": "the firmware image."
+    },
+    {
+      "line": 703,
+      "text": "So: route the bus, keep the footprint, leave U12 OUT of the JLC BOM. That takes"
+    },
+    {
+      "line": 704,
+      "text": "the $1.50 now. If the image does not fit, a SOIC-8 flash hand-solders onto the"
+    },
+    {
+      "line": 705,
+      "text": "existing pads in five minutes - no respin, no lost pins."
+    },
+    {
+      "line": 707,
+      "text": "free, populate U12."
+    },
+    {
+      "line": 714,
+      "text": "U22 0x40"
+    },
+    {
+      "line": 716,
+      "text": "Audio - CUT (decision 2026-10-16)"
+    },
+    {
+      "line": 717,
+      "text": "No amplifier, no speaker, no I2S on this board. U14  , FB1, FB2, R39"
+    },
+    {
+      "line": 718,
+      "text": "and J13 are all deleted."
+    },
+    {
+      "line": 720,
+      "text": "Two reasons, and the second is the real one:"
+    },
+    {
+      "line": 722,
+      "text": "eye and the haptic carry the piece without it."
+    },
+    {
+      "line": 724,
+      "text": "centimetres from a 24-bit front end with microvolt inputs was always the"
+    },
+    {
+      "line": 725,
+      "text": "most questionable thing on this board. Deleting it is an EEG improvement,"
+    },
+    {
+      "line": 726,
+      "text": "not just a cost saving."
+    },
+    {
+      "line": 728,
+      "text": "Audio stays POSSIBLE at zero board cost. The nRF52840's I2S peripheral assigns"
+    },
+    {
+      "line": 729,
+      "text": "SCK/LRCK/SDOUT through PSEL registers, so it can be mapped to ANY free GPIO"
+    },
+    {
+      "line": 731,
+      "text": "have restrictions, not whether the pins are fixed]. If the crown ever wants a"
+    },
+    {
+      "line": 732,
+      "text": "voice, it is an off-board I2S module on the J25 breakout, which now carries 11"
+    },
+    {
+      "line": 733,
+      "text": "spare pins. Nothing on this board needs to change for that."
+    },
+    {
+      "line": 735,
+      "text": "Suit-stone LEDs (4, OFF-BOARD on wires, on the gated rail)"
+    },
+    {
+      "line": 736,
+      "text": "Kept as an addressable chain rather than plain LEDs, because 4 RGB stones would"
+    },
+    {
+      "line": 737,
+      "text": "need 12 PWM channels and U22 only has 11 free after the servos. A WS2812 chain"
+    },
+    {
+      "line": 738,
+      "text": "is ONE pin for any number of LEDs and keeps per-stone colour. If mono is fine,"
+    },
+    {
+      "line": 739,
+      "text": "drop the chain and use PCA9685 channels 9 to 12 instead (NOT 8 - that is the haptic"
+    },
+    {
+      "line": 740,
+      "text": "now) - that deletes U13, R15 and the"
+    },
+    {
+      "line": 741,
+      "text": "WS2812 part number."
+    },
+    {
+      "line": 745,
+      "text": "U13 is an 8-pin DUAL-SUPPLY translator and was drawn with 3 pins. Its supply and"
+    },
+    {
+      "line": 746,
+      "text": "tie-off connections are written as nets after this block."
+    },
+    {
+      "line": 747,
+      "text": "Keeping VCCB on VACT matters: with either VCC at GND the part's VCC-isolation"
+    },
+    {
+      "line": 748,
+      "text": "feature puts both ports in high-Z, so nothing back-drives the stones' data"
+    },
+    {
+      "line": 749,
+      "text": "line while the 5 V rail is down."
+    },
+    {
+      "line": 750,
+      "text": "Still required despite the divider: at the worst corner VDD = 4.833 V, so the"
+    },
+    {
+      "line": 751,
+      "text": "WS2812B VIH = 0.7 x VDD = 3.38 V, above a 3.3 V logic high."
+    },
+    {
+      "line": 753,
+      "text": "J24  suit stones  1 VACT, 2 LED_D0, 3 GND_MAIN, 4 GND_MAIN"
+    },
+    {
+      "line": 754,
+      "text": "D14-D17 are off-board on the crown: D14 Wands, D15 Cups, D16 Swords,"
+    },
+    {
+      "line": 766,
+      "text": "Servos and status LEDs - ALL on U22, a PCA9685 (I2C 0x40)"
+    },
+    {
+      "line": 767,
+      "text": "5 servos   plus status LEDs will not fit on raw GPIO:"
+    },
+    {
+      "line": 768,
+      "text": "the allocation has 7 spare pins, and 5 servos + 3 status LEDs is 8. The PCA9685"
+    },
+    {
+      "line": 769,
+      "text": "gives 16 PWM channels on a bus that already exists, and costs just ONE pin"
+    },
+    {
+      "line": 770,
+      "text": ", leaving six for the breakout header below. One unique part."
+    },
+    {
+      "line": 772,
+      "text": "U22"
+    },
+    {
+      "line": 773,
+      "text": "(U22 power, address pins and clock are written as nets just below; its I2C pins"
+    },
+    {
+      "line": 774,
+      "text": "are on I2C_SCL and I2C_SDA in section 7.)"
+    },
+    {
+      "line": 789,
+      "text": "OE is active-low output-enable: a second, independent way to kill every"
+    },
+    {
+      "line": 790,
+      "text": "servo and LED. Belt and braces with ACT_EN cutting the rail."
+    },
+    {
+      "line": 798,
+      "text": "J22  eye servos      1 VACT, 2 GND_MAIN, 3 SERVO_EYE_1, 4 SERVO_EYE_2, 5 SERVO_EYE_3"
+    },
+    {
+      "line": 799,
+      "text": "J23  wing servos     1 VACT, 2 GND_MAIN, 3 SERVO_WING_L, 4 SERVO_WING_R"
+    },
+    {
+      "line": 802,
+      "text": "normally accept 3.3 V logic  ,"
+    },
+    {
+      "line": 803,
+      "text": "but confirm with the DM-S0020 before relying on it. If it misreads, add a"
+    },
+    {
+      "line": 804,
+      "text": "SN74LVC2T45 - the part is already on the panel BOM."
+    },
+    {
+      "line": 806,
+      "text": "Status LEDs (soldered on the board, PWM-dimmable from U22)"
+    },
+    {
+      "line": 807,
+      "text": "Functions: power/rail OK  , reading in progress  , fault  ."
+    },
+    {
+      "line": 808,
+      "text": "Each: U22.LEDn sources through a 1k into the LED anode, cathode to GND_MAIN."
+    },
+    {
+      "line": 829,
+      "text": "Red 0603, LCSC C2286; 1k 0402, LCSC C11702 - both already on the panel."
+    },
+    {
+      "line": 830,
+      "text": "PCA9685 channel 8 is the haptic  . Channels 9 to 15 are spare"
+    },
+    {
+      "line": 831,
+      "text": "and are brought to a test-pad row for expansion."
+    },
+    {
+      "line": 833,
+      "text": "Haptics"
+    },
+    {
+      "line": 834,
+      "text": "No driver IC. U15   is deleted. The actuator runs from PCA9685 channel"
+    },
+    {
+      "line": 835,
+      "text": "LED8 through Q3   low-side, with an R51 gate series, an R52 gate"
+    },
+    {
+      "line": 836,
+      "text": "pulldown so it is OFF while the PCA9685 is unconfigured or in reset, and a D21"
+    },
+    {
+      "line": 837,
+      "text": "flyback. Q3, D21 and both resistors are shared parts, so this costs nothing."
+    },
+    {
+      "line": 838,
+      "text": "Zero MCU pins, zero I2C addresses."
+    },
+    {
+      "line": 839,
+      "text": ">> Connectivity is in SECTION 8 and only in section 8. <<"
+    },
+    {
+      "line": 841,
+      "text": ">> USE AN ERM, NOT AN LRA. <<"
+    },
+    {
+      "line": 842,
+      "text": "This matters. A FET to ground is a UNIPOLAR drive. An LRA is a spring-mass"
+    },
+    {
+      "line": 843,
+      "text": "resonator that wants AC at its resonant frequency   from a bridge"
+    },
+    {
+      "line": 844,
+      "text": "driver - which is exactly what the DRV2605L was providing. Drive an LRA"
+    },
+    {
+      "line": 845,
+      "text": "unipolar and it fights its own spring on the return stroke: weak and"
+    },
+    {
+      "line": 846,
+      "text": "inefficient. An ERM   is a plain DC motor and does not"
+    },
+    {
+      "line": 847,
+      "text": "care - unipolar PWM is the correct way to drive one."
+    },
+    {
+      "line": 848,
+      "text": "So: swap the LRA for an ERM coin motor. Likely already in the parts bin."
+    },
+    {
+      "line": 849,
+      "text": "If an LRA is genuinely wanted later, the DRV2605L has to come back."
+    },
+    {
+      "line": 851,
+      "text": "Interrupts / status"
+    },
+    {
+      "line": 854,
+      "text": "(BTN: SW2 is hand-fitted. Pin 1 goes to the MCU, which supplies the pull-up;"
+    },
+    {
+      "line": 855,
+      "text": "pin 2 goes to GND_EEG. Written as nets just below.)"
+    },
+    {
+      "line": 864,
+      "text": "GPIO breakout (J25) - the dev-board part"
+    },
+    {
+      "line": 865,
+      "text": "The audio cut returned five pins and the powerbank change returned two more"
+    },
+    {
+      "line": 866,
+      "text": "plus two charger pins  . THIRTEEN spare GPIOs, three of"
+    },
+    {
+      "line": 867,
+      "text": "them analog-capable."
+    },
+    {
+      "line": 869,
+      "text": "J25"
+    },
+    {
+      "line": 908,
+      "text": "P0.11-P0.14 are kept ADJACENT and in I2S order deliberately. The nRF52840"
+    },
+    {
+      "line": 909,
+      "text": "assigns I2S pins through PSEL registers, so if the crown ever wants a voice it"
+    },
+    {
+      "line": 910,
+      "text": "is an off-board I2S module plugged in here with no board change at all"
+    },
+    {
+      "line": 912,
+      "text": "Keep this header AWAY from the electrode traces and the ADS1299 - it is a row"
+    },
+    {
+      "line": 913,
+      "text": "of unterminated stubs."
+    },
+    {
+      "line": 915,
+      "text": "2.54 mm THT header, hand-fitted - cheap to leave unpopulated if unused."
+    },
+    {
+      "line": 917,
+      "text": "Debug"
+    },
+    {
+      "line": 918,
+      "text": "SWDIO, SWCLK, nRESET  U11 <-> J18"
+    },
+    {
+      "line": 919,
+      "text": "Debug output is SEGGER RTT over SWD - no UART pins consumed."
+    },
+    {
+      "line": 925,
+      "text": "Audio is cut - see section 7. No U14, FB1, FB2, R39 or J13."
+    },
+    {
+      "line": 951,
+      "text": "Actuator: ERM coin motor, NOT an LRA. See the note in section 7."
+    },
+    {
+      "line": 952,
+      "text": "It sits on VACT, so the TPS22918 silences it during a reading in hardware -"
+    },
+    {
+      "line": 953,
+      "text": "the same guarantee the servos get."
+    }
+  ]
+}

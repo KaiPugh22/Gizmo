@@ -1,0 +1,29 @@
+# BC-EYE heartbeat search - RESULT: NULL. No cardiac signal detected.
+# Pipeline (frozen before the survey): time = sample_index/250 Hz (t_us never used).
+"#   8-30 Hz zero-phase FFT band-pass (QRS energy band; excludes 50 Hz mains, no notch used)"
+"#   8 s NON-OVERLAPPING epochs; epoch rejected if |band signal| > 300 uV (ABSOLUTE, identical everywhere)"
+"#   statistic = interior LOCAL maximum of the epoch-averaged Hilbert-envelope ACF, lag 0.45-1.30 s (46-133 bpm)"
+#   a boundary maximum is rejected as non-peak (monotone ACF decay)
+#   p_phase = 4000 phase-randomised surrogates; p_aaft = 4000 amplitude-adjusted FT surrogates
+"# Detection limit (injected 74 bpm QRS train, 5% RR jitter): ~30 uV peak. 20 uV not detected."
+# 19 targets tested -> Bonferroni alpha = 0.0026. CH4 floating / CH8 off excluded.
+"# Corroborating tests ALL fail for the nominally significant rows: CV(RR) 55-60% (white noise 36%,"
+#   real resting ECG 2-8%); per-epoch rate scatters 48-150 bpm; the 103 bpm in blocks-153301 comes
+"#   from the voluntary blink bursts (present in BLINK blocks, absent in REST blocks)."
+target,epochs_kept,epochs_total,acf_stat,surrogate_p95,best_bpm,p_phase,p_aaft
+blink-20261202-150417,11,11,0.0190,0.0514,80.6,0.6746,0.6963
+blink-20261202-150906,11,14,0.1143,0.0849,73.9,0.0035,0.0035
+gaze-20261202-154540,7,7,0.0458,0.0768,92.6,0.3584,0.3549
+blocks-20261202-153301,12,12,0.3212,0.0714,103.4,0.0002,0.0002
+blocks-20261202-152020,12,12,0.0022,0.0534,60.0,0.9550,0.9498
+blocks-20261202-151645,7,7,0.0674,0.0720,125.0,0.0717,0.0645
+blink-20261202-143619,4,5,0.1643,0.0979,77.7,0.0002,0.0005
+multi-20261202-160945 CH1,5,7,-0.0323,0.0999,51.4,0.9983,0.9998
+multi-20261202-160945 CH2,5,7,0.0015,0.0938,121.0,0.9525,0.9635
+multi-20261202-160945 CH3,3,7,0.2754,0.3025,50.8,0.1102,
+multi-20261202-160945 CH5,5,7,0.0521,0.0979,49.8,0.5599,0.5584
+multi-20261202-160945 CH6,5,7,0.0522,0.0887,119.0,0.4269,0.4446
+multi-20261202-160945 CH7,7,7,0.0339,0.0732,74.3,0.5501,0.5076
+"multi-20261202-160945 REFAVG(1,2,5,6)",5,7,0.0090,0.0947,122.0,0.9410,0.9475
+multi-20261202-161800 CH7,3,7,0.0205,0.1119,77.3,0.9420,
+multi-20261202-162203 CH7,5,7,0.0628,0.0883,63.0,0.3367,

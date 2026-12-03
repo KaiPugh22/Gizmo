@@ -1,0 +1,248 @@
+{
+  "_comment": [
+    "nRF52840 pin allocation for U11. Provisional - meant to be swapped freely during",
+    "placement. Constraints that are NOT free to move are marked 'fixed' and should be",
+    "respected even when reshuffling:",
+    "  P0.00/P0.01  LFXO (32.768 kHz crystal) - used by almost every module",
+    "  P0.09/P0.10  NFC - left free per the netlist; needs a UICR change to use as GPIO",
+    "  P0.18        nRESET",
+    "  SWDIO/SWCLK  dedicated debug pins, not GPIOs",
+    "  AIN0..AIN7   = P0.02,03,04,05,28,29,30,31 - only these can do analog",
+    "Kept free on purpose: P0.31 (AIN7, spare analog), P1.04-P1.07 (spare GPIO).",
+    "Audio cut 2026-10-16: no I2S, no amp, no DRV2605L. P1.07 is NOT free - it drives U22.OE. Eleven spare GPIOs come out on the J25 breakout.",
+    "BOOST_EN took P1.06 on 2026-10-16; ten spare GPIOs remain.",
+    "Powerbank supply 2026-10-16: boost, charger and protection deleted. P1.06, P0.05 and P0.28 all freed; P0.04 repurposed VBAT_SENSE -> VBUS_SENSE. THIRTEEN spare GPIOs (15 entries less the 2 NFC pins).",
+    "J25 breakout signals registered as BRK_<port> so the netlist has real connectivity on the header; they are spare pins, not committed functions.",
+    "VBAT_EEG_SENSE renamed VBUS_SENSE; ACT_EN and PWM_OE added - the netlist used all three but the table had none of them.",
+    "2026-10-18 review fixes: ACT_EN moved P0.30 -> P1.06 (P0.30 is BTN); stale FG_ALRT/PPG_INT/PGOOD entries removed; FIFTEEN spare GPIOs, of which J25 carries eleven."
+  ],
+  "analog": {
+    "VBUS_SENSE": {
+      "pin": "P0.04",
+      "why": "AIN2; must be an AIN-capable pin. Was VBAT_EEG_SENSE - renamed when the cell was replaced by an external powerbank. Senses cable/bank sag, not state of charge."
+    }
+  },
+  "ads1299_spi": {
+    "_why": "SPIM3 is the only instance that reaches 32 MHz, which the 8-channel read needs. Grouped on P1 so the whole bus can be routed as one bundle away from the analog front end.",
+    "ADS_SCLK": {
+      "pin": "P1.13"
+    },
+    "ADS_MOSI": {
+      "pin": "P1.14"
+    },
+    "ADS_MISO": {
+      "pin": "P1.15"
+    },
+    "ADS_CS": {
+      "pin": "P1.12"
+    },
+    "ADS_DRDY": {
+      "pin": "P1.11",
+      "why": "needs a dedicated GPIOTE IN channel - fires at the sample rate"
+    }
+  },
+  "ads1299_control": {
+    "ADS_START": {
+      "pin": "P1.10"
+    },
+    "ADS_RESET": {
+      "pin": "P1.09",
+      "why": "review B5: make R27 a pull-DOWN so this stays low until firmware drives it"
+    },
+    "ADS_PWDN": {
+      "pin": "P1.08",
+      "why": "review B5: make R28 a pull-DOWN for the same reason"
+    }
+  },
+  "qspi_flash": {
+    "_why": "Same mapping as the nRF52840-DK, so the QSPI driver examples work unmodified.",
+    "QSPI_SCK": {
+      "pin": "P0.19"
+    },
+    "QSPI_CS": {
+      "pin": "P0.17"
+    },
+    "QSPI_IO0": {
+      "pin": "P0.20"
+    },
+    "QSPI_IO1": {
+      "pin": "P0.21"
+    },
+    "QSPI_IO2": {
+      "pin": "P0.22"
+    },
+    "QSPI_IO3": {
+      "pin": "P0.23"
+    },
+    "_note": "U12 is DNP: the bus is routed and the pins are RESERVED, not free. Hand-solder U12 if the firmware image does not fit internal flash."
+  },
+  "i2c": {
+    "_why": "TWIM0. Do not also use SPIM0 - they share an instance.",
+    "I2C_SDA": {
+      "pin": "P0.26"
+    },
+    "I2C_SCL": {
+      "pin": "P0.27"
+    }
+  },
+  "epd_spi": {
+    "_why": "SPIM2, write-only. Slow, so placement convenience wins over pin choice.",
+    "EPD_SCK": {
+      "pin": "P0.08"
+    },
+    "EPD_MOSI": {
+      "pin": "P0.15"
+    },
+    "EPD_CS": {
+      "pin": "P0.16"
+    },
+    "EPD_DC": {
+      "pin": "P0.24"
+    },
+    "EPD_RST": {
+      "pin": "P0.25"
+    },
+    "EPD_BUSY": {
+      "pin": "P1.00"
+    }
+  },
+  "outputs": {
+    "LED_DATA_3V3": {
+      "pin": "P0.06",
+      "why": "PWM/EasyDMA for the WS2812 chain; keep it away from the electrode traces"
+    }
+  },
+  "inputs_status": {
+    "_why": "All slow. These can share the GPIOTE PORT event rather than consuming one of the 8 IN channels - only ADS_DRDY needs a dedicated channel.",
+    "ACC_INT1": {
+      "pin": "P1.01"
+    },
+    "BTN": {
+      "pin": "P0.30",
+      "why": "internal pull-up; SW2 to GND_EEG"
+    }
+  },
+  "debug": {
+    "SWDIO": {
+      "pin": "SWDIO",
+      "fixed": true
+    },
+    "SWCLK": {
+      "pin": "SWCLK",
+      "fixed": true
+    },
+    "nRESET": {
+      "pin": "P0.18",
+      "fixed": true
+    },
+    "_note": "Debug output via SEGGER RTT over SWDIO/SWCLK - no UART pins consumed. TP5/TP6 stay as pads; wire them to spare pins only if a hardware UART is genuinely wanted.",
+    "UART_TX": {
+      "pin": "P1.04",
+      "note": "optional - shares P1.04 with the J25 breakout; fit one or the other, not both"
+    },
+    "UART_RX": {
+      "pin": "P1.05",
+      "note": "optional - shares P1.05 with the J25 breakout; fit one or the other, not both"
+    }
+  },
+  "_free": {
+    "P0.02": "AIN0 - spare analog",
+    "P0.03": "AIN1 - spare analog",
+    "P0.31": "AIN7 - spare analog",
+    "P1.04": "spare digital",
+    "P1.05": "spare digital",
+    "P0.11": "freed by the audio cut (was I2S_BCLK) - keep adjacent for a future I2S module",
+    "P0.12": "freed by the audio cut (was I2S_LRCK) - keep adjacent for a future I2S module",
+    "P0.13": "freed by the audio cut (was I2S_SDOUT) - keep adjacent for a future I2S module",
+    "P0.14": "freed by the audio cut (was AMP_SD)",
+    "P0.07": "freed by the haptic-driver cut (was HAPTIC_EN)",
+    "P0.05": "freed by the powerbank change (was CHG_EEG)",
+    "P0.28": "freed by the powerbank change (was CHG_MAIN)",
+    "P0.09": "NFC1 - usable only with a UICR change",
+    "P0.10": "NFC2 - same",
+    "P1.02": "freed 2026-10-18: was FG_ALRT (no fuel gauge on this board)",
+    "P1.03": "freed 2026-10-18: was PPG_INT (no PPG sensor on this board)",
+    "P0.29": "freed 2026-10-18: was PGOOD (LM27762 PGOOD goes to a test pad); now on J25.8"
+  },
+  "module_fixed": {
+    "_why": "Module pads, not GPIOs: fixed by the module, wherever it lands.",
+    "VDD": {
+      "pin": "VDD",
+      "fixed": true
+    },
+    "GND": {
+      "pin": "GND",
+      "fixed": true
+    },
+    "D+": {
+      "pin": "D+",
+      "fixed": true,
+      "why": "USB, dedicated pins on the die"
+    },
+    "D-": {
+      "pin": "D-",
+      "fixed": true
+    },
+    "P0": {
+      "pin": "P0.18",
+      "fixed": true,
+      "why": "the netlist writes this as U11.P0.18/RESET - same pin as nRESET"
+    }
+  },
+  "breakout_j25": {
+    "BRK_P0_02": {
+      "pin": "P0.02",
+      "why": "spare P0.02, brought out on the J25 breakout header"
+    },
+    "BRK_P0_03": {
+      "pin": "P0.03",
+      "why": "spare P0.03, brought out on the J25 breakout header"
+    },
+    "BRK_P0_31": {
+      "pin": "P0.31",
+      "why": "spare P0.31, brought out on the J25 breakout header"
+    },
+    "BRK_P1_04": {
+      "pin": "P1.04",
+      "why": "spare P1.04, brought out on the J25 breakout header"
+    },
+    "BRK_P1_05": {
+      "pin": "P1.05",
+      "why": "spare P1.05, brought out on the J25 breakout header"
+    },
+    "BRK_P0_11": {
+      "pin": "P0.11",
+      "why": "spare P0.11, brought out on the J25 breakout header"
+    },
+    "BRK_P0_12": {
+      "pin": "P0.12",
+      "why": "spare P0.12, brought out on the J25 breakout header"
+    },
+    "BRK_P0_13": {
+      "pin": "P0.13",
+      "why": "spare P0.13, brought out on the J25 breakout header"
+    },
+    "BRK_P0_14": {
+      "pin": "P0.14",
+      "why": "spare P0.14, brought out on the J25 breakout header"
+    },
+    "BRK_P0_07": {
+      "pin": "P0.07",
+      "why": "spare P0.07, brought out on the J25 breakout header"
+    },
+    "BRK_P0_29": {
+      "pin": "P0.29",
+      "why": "spare P0.29 (AIN5; was PGOOD, now a test pad), brought out on the J25 breakout header"
+    }
+  },
+  "power_sequencing": {
+    "ACT_EN": {
+      "pin": "P1.06",
+      "why": "U21 TPS22918 enable - gates VACT. Firmware drops it for every reading. Was P0.30, which BTN also owned: BTN's internal pull-up (~13k) against R11's 100k pull-down would hold ACT_EN near 2.9 V and bring VACT up at boot. Moved 2026-10-18."
+    },
+    "PWM_OE": {
+      "pin": "P1.07",
+      "why": "U22.OE, active LOW enables the PCA9685 outputs. The hard actuator kill."
+    }
+  }
+}

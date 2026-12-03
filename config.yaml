@@ -1,0 +1,116 @@
+# Tarot Crown configuration.
+# Thresholds are in one place so they can be tuned without touching code - except the blink
+# events and the double-blink seal, whose rules live in BlinkConfig in crown/processing/blinks.py.
+
+source:
+  kind: muse                  # muse | osc | replay | synthetic
+  muse:
+    board: muse_2             # muse_2 | muse_s | muse_2016
+    # Pinned to this Muse. macOS does not always return a device name in BLE scan
+    # results, and BrainFlow matches on the name when no address is given - so leaving
+    # this blank makes connection intermittent. From `crown scan`: Muse-F206.
+    mac_address: "0073D32E-E3FB-28B1-08B5-E983769043B2"
+    serial_number: ""         # optional; the device name, e.g. "Muse-1A2B"
+    timeout: 20               # BLE discovery timeout, seconds
+    enable_ppg: true
+    ppg_command: ""           # blank = by model: p50 for Muse 2, p61 for Muse S
+    drop_channels: ["AUX", "Right AUX", "OTHER"]
+  osc:                        # Mind Monitor app -> this laptop (fallback source)
+    host: "0.0.0.0"
+    port: 5000
+    sample_rate: 256.0
+  replay:
+    realtime: true            # false = replay as fast as possible
+  synthetic:
+    seed: 7
+    alpha_cycle_s: 20.0       # fake eyes-open/eyes-closed alternation, for dev without hardware
+
+processing:
+  notch_hz: 50.0              # UK mains
+  notch_q: 30.0
+  bandpass: [1.0, 40.0]
+  filter_order: 4
+  window_seconds: 2.0
+  hop_seconds: 0.25           # -> 4 feature updates per second
+  pad_seconds: 1.0            # extra data filtered either side of the window to kill edge effects
+  reject_peak_to_peak_uv: 150.0
+  bands:
+    delta: [1.0, 4.0]
+    theta: [4.0, 8.0]
+    alpha: [8.0, 13.0]
+    beta: [13.0, 30.0]
+    gamma: [30.0, 40.0]       # recorded and reported, but never used for card choice (muscle noise)
+  # Denominator for relative power. Starts at 4 Hz so ocular drift in delta cannot
+  # swamp every other band's share (delta itself is still measured and reported, and
+  # its share may exceed 100% - a high value means drift, i.e. poor contact).
+  total_band: [4.0, 40.0]
+
+artefacts:
+  blink:
+    channels: ["AF7", "AF8"]
+    threshold_uv: 75.0
+    mad_multiplier: 4.0       # adaptive floor: threshold = max(threshold_uv, mad_multiplier * MAD)
+    min_interval_s: 0.30
+    long_blink_s: 0.25        # a blink wider than this is reported as a "long blink" (not a seal gesture)
+  clench:
+    channels: ["TP9", "TP10"]
+    band: [20.0, 40.0]
+    ratio_threshold: 4.0      # power in that band vs rolling median
+    min_interval_s: 1.0
+    reference_windows: 80     # rolling median length for the reference
+    max_episode_s: 5.0        # longer above threshold = a new level, not a clench: re-baseline
+
+quality:
+  rms_range_uv: [1.0, 60.0]   # plausible resting EEG RMS
+  line_noise_ratio_max: 0.40  # 50 Hz power / total 1-45 Hz power
+  rail_uv: 400.0              # excursion from the channel's own DC level (not from zero)
+  saturation_uv: 1000.0       # the Muse ADC rail - measured clipping at exactly +/-1000 uV
+  saturation_fraction: 0.002  # share of clipped samples that counts as saturated
+  good_score: 0.70
+  fair_score: 0.45
+
+baseline:
+  seconds: 25.0
+  min_accepted_windows: 40
+
+session:
+  quality_settle_s: 8.0       # rolling window the contact gate judges over
+  min_accepted_share: 0.5     # ...and the share of it that must be artefact-free
+                              # (not 1.0 - one blink rejects ~8 overlapping windows)
+  quality_timeout_s: 180.0
+  reading_seconds: 45.0
+  min_reading_seconds: 30.0
+  seal_timeout_s: 30.0        # if no double blink by then, seal automatically
+  countdown: true
+
+cards:
+  # suit <- dominant band change vs the wearer's own baseline
+  suit_weights:
+    cups: 1.0                 # alpha up   -> calm
+    swords: 1.0               # beta up    -> busy mind
+    pentacles: 1.0            # theta up   -> grounded / drowsy
+    wands: 1.0                # movement / arousal
+  wands:
+    movement_gain: 8.0        # dB-equivalent per g of movement
+    hr_gain: 0.15             # dB-equivalent per bpm above baseline
+  softmax_temperature: 0.8    # 0 = always the strongest suit; higher = more chance
+  min_effect_db: 0.5          # below this the winning suit is not a measured state...
+  min_margin_db: 0.5          # ...nor is a win by less than this over the runner-up
+  stability_scale_db: 3.0     # spread (dB) that maps to a stability of ~1/e
+  rank_jitter: 1              # +/- ranks of seeded randomness
+  reversed_instability: 0.55  # reversed when instability exceeds this (0-1)
+  reversed_movement_g: 0.05   # ...or when movement exceeds this
+  major:
+    min_change_db: 4.0
+    min_stability: 0.75
+    probability: 0.6          # chance of a Major when both thresholds are met
+
+outputs:
+  osc:
+    enabled: true
+    host: "127.0.0.1"
+    port: 9000
+  console: true
+  recorder:
+    enabled: true
+    dir: "recordings"

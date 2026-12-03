@@ -1,0 +1,109 @@
+{
+ "record_start_wallclock": 1792860393.7777689,
+ "rounds": [
+  {
+   "cue": 1792860401.6355698,
+   "kind": "practice"
+  },
+  {
+   "cue": 1792860406.63678,
+   "kind": "practice"
+  },
+  {
+   "cue": 1792860412.895052,
+   "kind": "clench, eyes open"
+  },
+  {
+   "cue": 1792860417.8967412,
+   "kind": "clench, eyes open"
+  },
+  {
+   "cue": 1792860422.895307,
+   "kind": "clench, eyes open"
+  },
+  {
+   "cue": 1792860427.895176,
+   "kind": "clench, eyes open"
+  },
+  {
+   "cue": 1792860432.8946261,
+   "kind": "clench, eyes open"
+  },
+  {
+   "cue": 1792860441.417773,
+   "kind": "clench, eyes closed"
+  },
+  {
+   "cue": 1792860446.418207,
+   "kind": "clench, eyes closed"
+  },
+  {
+   "cue": 1792860451.418856,
+   "kind": "clench, eyes closed"
+  },
+  {
+   "cue": 1792860456.4193358,
+   "kind": "clench, eyes closed"
+  },
+  {
+   "cue": 1792860461.419465,
+   "kind": "clench, eyes closed"
+  },
+  {
+   "cue": 1792860472.927825,
+   "kind": "head turn"
+  },
+  {
+   "cue": 1792860477.926042,
+   "kind": "head turn"
+  },
+  {
+   "cue": 1792860482.9272268,
+   "kind": "head turn"
+  },
+  {
+   "cue": 1792860489.9161348,
+   "kind": "swallow"
+  },
+  {
+   "cue": 1792860494.9169269,
+   "kind": "swallow"
+  },
+  {
+   "cue": 1792860499.917017,
+   "kind": "swallow"
+  },
+  {
+   "cue": 1792860507.0816069,
+   "kind": "eyebrows"
+  },
+  {
+   "cue": 1792860512.081588,
+   "kind": "eyebrows"
+  },
+  {
+   "cue": 1792860517.08072,
+   "kind": "eyebrows"
+  },
+  {
+   "cue": 1792860525.3705149,
+   "kind": "frown"
+  },
+  {
+   "cue": 1792860530.3714209,
+   "kind": "frown"
+  },
+  {
+   "cue": 1792860535.371219,
+   "kind": "frown"
+  },
+  {
+   "cue": 1792860545.994695,
+   "kind": "turn then clench"
+  },
+  {
+   "cue": 1792860550.993873,
+   "kind": "turn then clench"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "plate1_R": {
+  "paths": 316,
+  "points": 3417,
+  "deepest_z": -6.469,
+  "face_top_z": -3.293,
+  "mapping_error": 5.620022136554326e-07
+ },
+ "plate1_L": {
+  "paths": 316,
+  "points": 3410,
+  "deepest_z": -6.467,
+  "face_top_z": -3.293,
+  "mapping_error": 4.2801691790828045e-07
+ },
+ "plate2_R": {
+  "paths": 312,
+  "points": 3083,
+  "deepest_z": -5.741,
+  "face_top_z": -4.449,
+  "mapping_error": 3.773095000880744e-07
+ },
+ "plate2_L": {
+  "paths": 312,
+  "points": 3086,
+  "deepest_z": -5.74,
+  "face_top_z": -4.449,
+  "mapping_error": 2.7625375764728233e-07
+ }
+}

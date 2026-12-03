@@ -1,0 +1,205 @@
+board,ref,footprint,pins,note
+ELEC,C42,Capacitor_SMD:C_0201_0603Metric,2,
+ELEC,C43,Capacitor_SMD:C_0201_0603Metric,1,
+ELEC,C44,Capacitor_SMD:C_0201_0603Metric,1,
+ELEC,C45,Capacitor_SMD:C_0201_0603Metric,1,
+ELEC,C46,Capacitor_SMD:C_0201_0603Metric,1,
+ELEC,C47,Capacitor_SMD:C_0201_0603Metric,1,
+ELEC,C48,Capacitor_SMD:C_0201_0603Metric,1,
+ELEC,C49,Capacitor_SMD:C_0201_0603Metric,1,
+ELEC,J9,crown:SnapStud_4mm,1,
+ELEC,J10,crown:SnapStud_4mm,1,
+ELEC,J11,crown:SnapStud_4mm,1,
+ELEC,J12,crown:SnapStud_4mm,1,
+ELEC,J13,crown:SnapStud_4mm,1,
+ELEC,J14,crown:SnapStud_4mm,1,
+ELEC,J15,crown:SnapStud_4mm,1,
+ELEC,J16,Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal,2,
+ELEC,J17,Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal,2,
+ELEC,J22,crown:FlexTail_1x20_P0.5mm,20,
+ELEC,P1,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P2,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P3,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P4,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P5,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P6,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P7,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P8,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P9,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P10,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P11,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P12,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P13,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P14,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P15,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P16,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P17,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P18,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P19,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P20,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P21,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P22,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P23,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P24,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P25,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P26,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P27,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P28,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P29,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P30,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P31,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P32,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P33,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P34,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P35,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P36,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P37,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P38,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P39,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P40,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P41,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P42,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P43,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P44,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P45,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P46,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P47,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P48,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,P49,crown:PogoPad_D1.5mm,1,one pad per pogo pin
+ELEC,R30,Resistor_SMD:R_0201_0603Metric,2,
+ELEC,R31,Resistor_SMD:R_0201_0603Metric,2,
+ELEC,R32,Resistor_SMD:R_0201_0603Metric,2,
+ELEC,R33,Resistor_SMD:R_0201_0603Metric,2,
+ELEC,R34,Resistor_SMD:R_0201_0603Metric,2,
+ELEC,R35,Resistor_SMD:R_0201_0603Metric,2,
+ELEC,R36,Resistor_SMD:R_0201_0603Metric,2,
+ELEC,U19,Package_TO_SOT_SMD:SOT-23-5,4,DNP unity buffer
+ELEC,U20,Package_TO_SOT_SMD:SOT-23-5,4,DNP unity buffer
+ELEC,U21,Package_TO_SOT_SMD:SOT-23-5,4,DNP unity buffer
+ELEC,U22,Package_TO_SOT_SMD:SOT-23-5,4,DNP unity buffer
+ELEC,U23,Package_TO_SOT_SMD:SOT-23-5,4,DNP unity buffer
+ELEC,U24,Package_TO_SOT_SMD:SOT-23-5,4,DNP unity buffer
+ELEC,U25,Package_TO_SOT_SMD:SOT-23-5,4,DNP unity buffer
+LED,C63,Capacitor_SMD:C_0201_0603Metric,1,
+LED,C64,Capacitor_SMD:C_0201_0603Metric,1,
+LED,C65,Capacitor_SMD:C_0201_0603Metric,1,
+LED,C66,Capacitor_SMD:C_0201_0603Metric,1,
+LED,C79,Capacitor_SMD:C_0805_2012Metric,1,LED rail bulk
+LED,D14,LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm,4,swap to the 5050 for more brightness
+LED,D15,LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm,4,swap to the 5050 for more brightness
+LED,D16,LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm,4,swap to the 5050 for more brightness
+LED,D17,LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm,3,swap to the 5050 for more brightness
+LED,J23,crown:FlexTail_1x04_P0.5mm,4,
+MAIN,C1,Capacitor_SMD:C_0201_0603Metric,2,
+MAIN,C2,Capacitor_SMD:C_0805_2012Metric,1,charge input bulk
+MAIN,C3,Capacitor_SMD:C_0805_2012Metric,1,EEG cell bulk
+MAIN,C4,Capacitor_SMD:C_0805_2012Metric,1,VBAT_EEG bulk
+MAIN,C5,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C6,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C7,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C8,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C9,Capacitor_SMD:C_0805_2012Metric,1,"LM27762 flying cap - needs low ESR, not 0201"
+MAIN,C10,Capacitor_SMD:C_0201_0603Metric,2,
+MAIN,C11,Capacitor_SMD:C_0201_0603Metric,2,
+MAIN,C12,Capacitor_SMD:C_0805_2012Metric,1,VSYS_MAIN bulk
+MAIN,C13,Capacitor_SMD:C_0805_2012Metric,1,VSYS_MAIN bulk
+MAIN,C14,Capacitor_SMD:C_0805_2012Metric,1,MAIN cell bulk
+MAIN,C16,Capacitor_SMD:C_1206_3216Metric,2,"100 uF ADS1299 VCAP1 - bulk, must be 1206 or a tantalum"
+MAIN,C17,Capacitor_SMD:C_0201_0603Metric,2,
+MAIN,C18,Capacitor_SMD:C_0201_0603Metric,2,
+MAIN,C19,Capacitor_SMD:C_0201_0603Metric,2,
+MAIN,C20,Capacitor_SMD:C_0201_0603Metric,2,
+MAIN,C21,Capacitor_SMD:C_0201_0603Metric,2,
+MAIN,C22,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C23,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C24,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C25,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C26,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C27,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C28,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C29,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C30,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C31,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C32,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C33,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C50,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C51,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C52,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C80,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C81,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C82,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C85,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C86,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C87,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,C88,Capacitor_SMD:C_0201_0603Metric,1,
+MAIN,D1,LED_SMD:LED_0603_1608Metric,1,
+MAIN,D2,LED_SMD:LED_0603_1608Metric,2,
+MAIN,F1,Fuse:Fuse_1206_3216Metric,2,
+MAIN,FB1,Inductor_SMD:L_0402_1005Metric,1,
+MAIN,FB2,Inductor_SMD:L_0402_1005Metric,1,
+MAIN,J2,Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal,2,
+MAIN,J3,Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal,2,
+MAIN,J5,Connector_FFC-FPC:Hirose_FH12-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal,8,
+MAIN,J6,Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal,2,
+MAIN,J7,Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal,2,
+MAIN,J8,Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal,2,
+MAIN,J18,Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical,5,
+MAIN,J19,crown:ChargePad_2x_Pogo,2,
+MAIN,J20,Connector_FFC-FPC:Hirose_FH12-20S-0.5SH_1x20-1MP_P0.50mm_Horizontal,20,
+MAIN,J21,Connector_FFC-FPC:Hirose_FH12-6S-0.5SH_1x06-1MP_P0.50mm_Horizontal,4,
+MAIN,NT1,NetTie:NetTie-2_SMD_Pad0.5mm,2,
+MAIN,Q1,Package_TO_SOT_SMD:SOT-23-6,5,
+MAIN,Q2,Package_TO_SOT_SMD:SOT-23-6,4,
+MAIN,R3,Resistor_SMD:R_0201_0603Metric,2,
+MAIN,R4,Resistor_SMD:R_0201_0603Metric,2,
+MAIN,R5,Resistor_SMD:R_0201_0603Metric,2,
+MAIN,R6,Resistor_SMD:R_0201_0603Metric,2,
+MAIN,R7,Resistor_SMD:R_0201_0603Metric,2,
+MAIN,R8,Resistor_SMD:R_0201_0603Metric,2,
+MAIN,R9,Resistor_SMD:R_0201_0603Metric,2,
+MAIN,R10,Resistor_SMD:R_0201_0603Metric,2,
+MAIN,R11,Resistor_SMD:R_0201_0603Metric,1,
+MAIN,R12,Resistor_SMD:R_0201_0603Metric,1,
+MAIN,R13,Resistor_SMD:R_0201_0603Metric,1,
+MAIN,R14,Resistor_SMD:R_0201_0603Metric,1,
+MAIN,R15,Resistor_SMD:R_0201_0603Metric,1,
+MAIN,R16,Resistor_SMD:R_0201_0603Metric,2,
+MAIN,R17,Resistor_SMD:R_0201_0603Metric,2,
+MAIN,R18,Resistor_SMD:R_0201_0603Metric,2,
+MAIN,R19,Resistor_SMD:R_0201_0603Metric,2,
+MAIN,R20,Resistor_SMD:R_0201_0603Metric,2,
+MAIN,R21,Resistor_SMD:R_0201_0603Metric,2,
+MAIN,R22,Resistor_SMD:R_0201_0603Metric,2,
+MAIN,R23,Resistor_SMD:R_0201_0603Metric,2,
+MAIN,R24,Resistor_SMD:R_0201_0603Metric,2,
+MAIN,R25,Resistor_SMD:R_0201_0603Metric,2,
+MAIN,R26,Resistor_SMD:R_0201_0603Metric,2,
+MAIN,R27,Resistor_SMD:R_0201_0603Metric,1,
+MAIN,R28,Resistor_SMD:R_0201_0603Metric,1,
+MAIN,R29,Resistor_SMD:R_0201_0603Metric,1,
+MAIN,R37,Resistor_SMD:R_0201_0603Metric,2,
+MAIN,R38,Resistor_SMD:R_0201_0603Metric,2,
+MAIN,R39,Resistor_SMD:R_0201_0603Metric,2,
+MAIN,R40,Resistor_SMD:R_0201_0603Metric,1,
+MAIN,SW1,crown:SW_DPDT_Slide,4,
+MAIN,SW2,Button_Switch_SMD:SW_SPST_PTS810,2,
+MAIN,TP1,TestPoint:TestPoint_Pad_D1.0mm,1,
+MAIN,TP5,TestPoint:TestPoint_Pad_D1.0mm,1,
+MAIN,TP6,TestPoint:TestPoint_Pad_D1.0mm,1,
+MAIN,U2,Package_TO_SOT_SMD:SOT-23-6,5,
+MAIN,U3,Package_TO_SOT_SMD:SOT-23-5,5,
+MAIN,U4,Package_TO_SOT_SMD:SOT-23-5,4,
+MAIN,U5,Package_TO_SOT_SMD:SOT-23-5,4,
+MAIN,U6,Package_DFN_QFN:DFN-10-1EP_3x3mm_P0.5mm_EP1.55x2.48mm,9,
+MAIN,U7,Package_TO_SOT_SMD:SOT-23-6,5,
+MAIN,U8,Package_DFN_QFN:QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm,14,
+MAIN,U9,Package_DFN_QFN:DFN-8-1EP_2x2mm_P0.5mm_EP0.6x1.2mm,8,
+MAIN,U10,Package_QFP:TQFP-64_10x10mm_P0.5mm,36,
+MAIN,U11,,46,module-specific - set when chosen
+MAIN,U12,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,8,
+MAIN,U13,Package_TO_SOT_SMD:SOT-23-6,4,
+MAIN,U14,Package_DFN_QFN:QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm,9,
+MAIN,U15,Package_SO:MSOP-10-1EP_3x3mm_P0.5mm_EP1.68x1.88mm,9,
+MAIN,U16,Package_LGA:LGA-16_3x3mm_P0.5mm,8,
+MAIN,U17,OptoDevice:MAXIM_OLGA-14_3.3x5.6mm,6,
+MAIN,U18,Package_TO_SOT_SMD:SOT-23-5,3,

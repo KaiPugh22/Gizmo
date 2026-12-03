@@ -1,0 +1,191 @@
+BC-EYE CONTACT QUALITY BUDGET
+===============================================================================
+How much worse can contact get before each measurement stops working?
+Derived empirically by degrading the two definitive recordings with REAL noise
+taken from the degraded late-session recordings.  2026-12-02 data, one subject.
+
+
+1. THE TABLE
+-------------------------------------------------------------------------------
+
+Floor = in-band noise floor: band-pass 0.5-45 Hz, notch 50 Hz Q=30, split into
+NON-OVERLAPPING 1 s windows, remove a linear trend from each, take the MEDIAN of
+the per-window RMS.  Measured on passive rest.
+
+                        achieved   MAX TOLERABLE FLOOR, uV RMS         head-
+  measurement            floor    conservative  typical   benign      room
+  -------------------------------------------------------------------------
+  Blink burst vs rest       14 uV        48          61       124      3.4x
+  Horizontal gaze L/R       75 uV       345         619      1896      4.6x
+  Occipital-style alpha     15 uV         -           -         -        -
+  Vertical gaze U/D          -            -           -         -        -
+
+  USE THE CONSERVATIVE COLUMN as the go/no-go number:
+     blink work needs an in-band floor below   48 uV RMS
+     horizontal gaze needs below             345 uV RMS
+
+  Alpha: NO BUDGET. Not a contact problem - see section 5.
+  Vertical gaze: NO BUDGET. The effect was never established - see section 6.
+
+  The three columns are the limit derived from three different sets of real
+  degraded electrodes (section 4). 'typical' uses all 12 donor channels;
+  95% CI on it: blink 58-67 uV, gaze 563-664 uV.
+
+
+2. A TIGHTER CHECK: MEASURE THE FLOOR IN THE TEST'S OWN BAND
+-------------------------------------------------------------------------------
+The 0.5-45 Hz floor above is convenient but loose, because noise outside the
+band a test uses inflates it without hurting the test. Measuring the floor in
+the band the test actually uses gives a sharper limit:
+
+  measurement            band        achieved   max tolerable   headroom
+  -----------------------------------------------------------------
+  Blink burst vs rest   1-4 Hz        13.9 uV        38 uV      2.7x
+  Horizontal gaze L/R   0.05-1 Hz    105.5 uV       381 uV      3.6x
+
+  95% CI: blink 36-41 uV, gaze 348-402 uV.
+
+
+3. MAINS IS ALMOST FREE - DO NOT USE BROADBAND RMS AS THE CHECK
+-------------------------------------------------------------------------------
+The real degraded recordings are 97-99.99% 50 Hz by power (multi-162203 CH1 is
+40 mV RMS broadband but only 477 uV in-band). Degrading with the 50 Hz component
+alone, detection NEVER failed at any level tested, up to 600,000 uV (0.6 V) RMS
+added - P(detect) stayed at 1.000 for both measurements. The Q=30 notch absorbs
+all of it. (This is a floor on the mains tolerance, not a measured limit: the
+sweep ran out of range before the measurement did. Do not quote an extrapolated
+number.)
+
+Consequence: across the 12 real degraded channels the broadband floor is 3-85x
+the in-band floor, with no fixed ratio. A broadband RMS reading therefore cannot
+predict whether a measurement will work. NOTCH FIRST, THEN MEASURE.
+
+
+4. THE LIMIT DEPENDS ON THE CHARACTER OF THE BAD CONTACT, NOT JUST ITS RMS
+-------------------------------------------------------------------------------
+Re-deriving the limit from each subset of donor electrodes separately:
+
+  donor set                    blink limit        gaze limit      donor
+                                                                 kurtosis
+  ----------------------------------------------------------------------
+  all 12 donors (headline)       62 uV [  55-  68]    696 uV [ 614- 790]    31
+  162203 only (worst)            79 uV [  72-  86]   1029 uV [ 944-1169]    36
+  161800 only                    48 uV [  40-  54]    345 uV [ 297- 395]    21
+  CH7 bipolar donors            124 uV [ 117- 134]   1896 uV [1767-2100]    39
+
+The limit moves 2.6x (blink) and 5.5x (gaze) between donor sets at the SAME
+measured floor, and it tracks kurtosis: the more impulsive the noise, the higher
+the tolerable RMS, because rank-based tests survive rare spikes while the RMS
+metric is dominated by them. The 161800 set is the least impulsive (kurtosis 21)
+and gives the tightest limit, which is why it is the conservative column.
+
+Related: adding a FIXED ABSOLUTE 5 mV peak-to-peak per-block rejection (an
+absolute threshold, so it cannot adapt onto the effect) raises the typical limit
+from 61 to 114 uV for blinks and 619 to 872 uV for gaze, then collapses
+abruptly once it starts rejecting most blocks. It is worth having, but it buys
+roughly a factor of 2, not an order of magnitude.
+
+
+5. ALPHA: A CONFIDENT NULL, NOT A BUDGET
+-------------------------------------------------------------------------------
+Re-tested independently on the three quietest records (in-band floor 14-17 uV),
+8-13 Hz power against a 1/f fit, null from phase-randomised surrogates:
+  blink-150417   +1.45 dB  p=0.126       blink-150906  +0.05 dB  p=0.751
+  blocks-152020  -1.51 dB  p=0.106
+There is no alpha at the BEST floor this board has ever achieved, so there is
+nothing to degrade and no empirical budget can exist.
+
+And contact is NOT the binding constraint. At a 14.8 uV in-band floor the 8-13 Hz
+background is only 3.5 uV RMS, and the surrogate null puts the minimum detectable
+alpha at ~0.57x that, i.e. ~2 uV RMS - which any real alpha rhythm would clear.
+The missing ingredients are the SITE (every electrode is frontal; alpha is
+occipital) and the CONDITION (eyes were open throughout, and alpha needs eyes
+closed). Fix those before blaming contact.
+
+For reference only, and unvalidated: the floor at which a 5 uV-RMS alpha WOULD
+become detectable is ~21 uV in-band, i.e. about what the board already achieves.
+
+
+6. VERTICAL GAZE: NO BUDGET
+-------------------------------------------------------------------------------
+gaze2-20261202-155613 and all three multi-* files failed to establish the effect,
+and CH2/CH3 degraded during the session. You cannot budget an effect you have
+never measured. Re-record vertical gaze on a known-good contact first; only then
+is this analysis worth repeating for it.
+
+
+7. METHOD
+-------------------------------------------------------------------------------
+Signal - the two recordings where the effect is established:
+  blink  blocks-20261202-153301  clean p=7.5e-05, AUC=0.967, floor 14.2 uV in-band
+         (blink-block 1-4 Hz power is 27x rest by median)
+  gaze   gaze-20261202-154540    clean p=1.5e-05, AUC=1.000, floor 75.2 uV in-band
+         (1305 uV median L->R step, zero overlap between the two block sets)
+
+Noise - REAL degraded-electrode noise, 12 channels from multi-20261202-162203
+  and multi-20261202-161800 (CH4 floating near 1 V and CH8 powered down excluded).
+  Assembled in 8 s chunks, each a random donor channel at a random start with
+  random sign and random time direction, joined by 1 s cosine crossfades so no
+  artificial step discontinuity is introduced. Each chunk normalised to unit
+  in-band RMS, then the whole realisation scaled. In-band residual kurtosis is
+  15-45, so the impulsiveness is preserved rather than Gaussianised. Checked:
+  protocol-locked (1/6 Hz) content in the donors is <0.01% of their 0.05-2 Hz
+  amplitude, so the donors carry contact noise and essentially no EOG of their
+  own - they cannot smuggle the effect back in.
+
+Test - permutation rank-sum (Mann-Whitney), one-sided in the direction fixed from
+  the clean record, 4000 permutations, alpha=0.05:
+  blink: 1-4 Hz band power of 10 NON-OVERLAPPING 5 s blocks per condition
+         (middle 4 s of each block used, so cue transitions are excluded)
+  gaze:  per-block level (median of the middle 2 s of each 3 s block)
+  Detection probability over 250 independent noise realisations per level, 13
+  levels per measurement. Limit = the P(detect)=0.8 crossing of a two-parameter
+  logistic in log10(floor), fitted by grid maximum likelihood; 95% CI from a
+  2000-sample binomial bootstrap. The fitter recovers a known synthetic
+  threshold to within 0.3%.
+
+  No artefact rejection in the headline figures - any adaptive threshold would
+  adapt onto the effect being measured. The one rejection variant reported uses
+  an ABSOLUTE 5 mV threshold.
+
+Timing - sample_index/250.0 throughout. t_us was never used (2.4% fast).
+
+Calibration check - at the highest noise levels tested, detection falls to
+  0.042 (blink) and 0.058 (gaze), against a nominal alpha of 0.05. The test is
+  therefore correctly calibrated and slightly conservative: the curves decay to
+  the false-positive rate rather than drifting to spurious significance, so the
+  0.8 crossing is not an artefact of the pipeline.
+
+
+8. CAVEATS - WHAT WOULD MAKE THIS WRONG
+-------------------------------------------------------------------------------
+* THE BIG ONE: added noise is INDEPENDENT of the signal. Real bad contact also
+  ATTENUATES the signal, because a higher source impedance into a finite input
+  impedance divides it down, and it shifts the electrode half-cell potential.
+  This analysis only ever adds noise, so every limit here is OPTIMISTIC.
+  Treat them as a ceiling you will not reach, not a target.
+* One subject, one evening, ONE recording per effect. The limits are properties
+  of these two records plus this noise, not population numbers. The CIs cover
+  noise-realisation variability only - not between-session or between-subject.
+* The budget is tied to the protocol: 10 vs 10 blocks, ~1-2 min of cued data.
+  Fewer blocks means less averaging and a lower limit; the limit should scale
+  roughly as the square root of the block count, but that was not tested here.
+* The donors are failing-electrode noise specifically. EMG, a loose cable, or a
+  swinging lead have different spectra and would give different limits -
+  section 4 shows that character matters by a factor of 2-5.
+* The in-band floor metric is not predictive for NARROWBAND interference: the
+  mains sweep pushed the metric to 5000 uV with no loss of detection at all,
+  because notch leakage sits at 50 Hz and not in the 1-4 Hz or DC bands.
+  The section 2 band floor is the more honest axis.
+* Electrodes degraded monotonically through the session, so the donors are also
+  the latest recordings. Any time-of-evening confound in the noise (temperature,
+  gel drying, subject fatigue) is baked into them.
+
+FILES
+-------------------------------------------------------------------------------
+  contact_budget_table.csv          the table, machine-readable
+  contact_quality_budget.txt        this document
+  contact_budget_curves.png         detection vs floor + per-donor-set limits
+  contact_budget_axes.png           band-floor axis, mains axis, bb-vs-in-band
+  contact_budget_examples.png       traces at achieved / at-limit / past-limit
+  contact_budget_noise_donors.png   donor spectra

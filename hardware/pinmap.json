@@ -1,0 +1,1534 @@
+{
+  "C10": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100nF 10V X5R",
+    "_lcsc": "C5142565",
+    "_fit": "JLC"
+  },
+  "C105": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "22uF 25V X5R",
+    "_lcsc": "C45783",
+    "_fit": "JLC"
+  },
+  "C107": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100nF 10V X5R",
+    "_lcsc": "C5142565",
+    "_fit": "JLC"
+  },
+  "C108": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1nF 25V C0G 5%",
+    "_lcsc": "C161371",
+    "_fit": "JLC"
+  },
+  "C109": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1uF 25V X5R",
+    "_lcsc": "C52923",
+    "_fit": "JLC"
+  },
+  "C110": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "2.2uF 10V X5R",
+    "_lcsc": "C335106",
+    "_fit": "JLC"
+  },
+  "C111": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "22uF 10V X5R",
+    "_lcsc": "C86295",
+    "_fit": "JLC"
+  },
+  "C112": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100nF 10V X5R",
+    "_lcsc": "C5142565",
+    "_fit": "JLC"
+  },
+  "C113": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100nF 25V X5R",
+    "_lcsc": "C76939",
+    "_fit": "JLC"
+  },
+  "C114": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "10uF 6.3V X5R",
+    "_lcsc": "C15525",
+    "_fit": "JLC"
+  },
+  "C115": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "10uF 6.3V X5R",
+    "_lcsc": "C15525",
+    "_fit": "JLC"
+  },
+  "C116": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1nF 25V C0G 5%",
+    "_lcsc": "C161371",
+    "_fit": "DNP"
+  },
+  "C117": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "10uF 6.3V X5R",
+    "_lcsc": "C15525",
+    "_fit": "JLC"
+  },
+  "C118": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "10uF 6.3V X5R",
+    "_lcsc": "C15525",
+    "_fit": "JLC"
+  },
+  "C12": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "22uF 10V X5R",
+    "_lcsc": "C86295",
+    "_fit": "JLC"
+  },
+  "C13": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "22uF 25V X5R",
+    "_lcsc": "C45783",
+    "_fit": "JLC"
+  },
+  "C14": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "22uF 25V X5R",
+    "_lcsc": "C45783",
+    "_fit": "JLC"
+  },
+  "C15": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "10uF 25V X5R",
+    "_lcsc": "C15850",
+    "_fit": "JLC"
+  },
+  "C16": {
+    "_part": "",
+    "_footprint": "Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B",
+    "1": "1",
+    "2": "2",
+    "_value": "100uF 10V tantalum",
+    "_lcsc": "C7196",
+    "_fit": "JLC"
+  },
+  "C17": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "2.2uF 10V X5R",
+    "_lcsc": "C335106",
+    "_fit": "JLC"
+  },
+  "C18": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1uF 25V X5R",
+    "_lcsc": "C52923",
+    "_fit": "JLC"
+  },
+  "C19": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "2.2uF 10V X5R",
+    "_lcsc": "C335106",
+    "_fit": "JLC"
+  },
+  "C20": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100nF 25V X5R",
+    "_lcsc": "C76939",
+    "_fit": "JLC"
+  },
+  "C21": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "22uF 25V X5R",
+    "_lcsc": "C45783",
+    "_fit": "JLC"
+  },
+  "C22": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1uF 25V X5R",
+    "_lcsc": "C52923",
+    "_fit": "JLC"
+  },
+  "C23": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1uF 25V X5R",
+    "_lcsc": "C52923",
+    "_fit": "JLC"
+  },
+  "C24": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1uF 25V X5R",
+    "_lcsc": "C52923",
+    "_fit": "JLC"
+  },
+  "C25": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1uF 25V X5R",
+    "_lcsc": "C52923",
+    "_fit": "JLC"
+  },
+  "C26": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1uF 25V X5R",
+    "_lcsc": "C52923",
+    "_fit": "JLC"
+  },
+  "C27": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1uF 25V X5R",
+    "_lcsc": "C52923",
+    "_fit": "JLC"
+  },
+  "C28": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100nF 25V X5R",
+    "_lcsc": "C76939",
+    "_fit": "JLC"
+  },
+  "C29": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100nF 25V X5R",
+    "_lcsc": "C76939",
+    "_fit": "JLC"
+  },
+  "C30": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100nF 25V X5R",
+    "_lcsc": "C76939",
+    "_fit": "JLC"
+  },
+  "C31": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100nF 25V X5R",
+    "_lcsc": "C76939",
+    "_fit": "JLC"
+  },
+  "C32": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100nF 25V X5R",
+    "_lcsc": "C76939",
+    "_fit": "JLC"
+  },
+  "C33": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100nF 25V X5R",
+    "_lcsc": "C76939",
+    "_fit": "JLC"
+  },
+  "C42": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1nF 25V C0G 5%",
+    "_lcsc": "C161371",
+    "_fit": "JLC"
+  },
+  "C5": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "2.2uF 10V X5R",
+    "_lcsc": "C335106",
+    "_fit": "JLC"
+  },
+  "C50": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100nF 10V X5R",
+    "_lcsc": "C5142565",
+    "_fit": "JLC"
+  },
+  "C51": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "2.2uF 10V X5R",
+    "_lcsc": "C335106",
+    "_fit": "JLC"
+  },
+  "C52": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "10uF 6.3V X5R",
+    "_lcsc": "C15525",
+    "_fit": "JLC"
+  },
+  "C6": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "10uF 6.3V X5R",
+    "_lcsc": "C15525",
+    "_fit": "JLC"
+  },
+  "C63": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100nF 10V X5R",
+    "_lcsc": "C5142565",
+    "_fit": "JLC"
+  },
+  "C64": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100nF 10V X5R",
+    "_lcsc": "C5142565",
+    "_fit": "JLC"
+  },
+  "C65": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100nF 10V X5R",
+    "_lcsc": "C5142565",
+    "_fit": "JLC"
+  },
+  "C7": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "10uF 6.3V X5R",
+    "_lcsc": "C15525",
+    "_fit": "JLC"
+  },
+  "C8": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "10uF 6.3V X5R",
+    "_lcsc": "C15525",
+    "_fit": "JLC"
+  },
+  "C87": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100nF 10V X5R",
+    "_lcsc": "C5142565",
+    "_fit": "JLC"
+  },
+  "C88": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100nF 10V X5R",
+    "_lcsc": "C5142565",
+    "_fit": "JLC"
+  },
+  "C89": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1nF 25V C0G 5%",
+    "_lcsc": "C161371",
+    "_fit": "JLC"
+  },
+  "C9": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "2.2uF 10V X5R",
+    "_lcsc": "C335106",
+    "_fit": "JLC"
+  },
+  "C90": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1nF 25V C0G 5%",
+    "_lcsc": "C161371",
+    "_fit": "JLC"
+  },
+  "C91": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1nF 25V C0G 5%",
+    "_lcsc": "C161371",
+    "_fit": "JLC"
+  },
+  "C92": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1nF 25V C0G 5%",
+    "_lcsc": "C161371",
+    "_fit": "JLC"
+  },
+  "C93": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1nF 25V C0G 5%",
+    "_lcsc": "C161371",
+    "_fit": "JLC"
+  },
+  "C94": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1nF 25V C0G 5%",
+    "_lcsc": "C161371",
+    "_fit": "JLC"
+  },
+  "C95": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1nF 25V C0G 5%",
+    "_lcsc": "C161371",
+    "_fit": "JLC"
+  },
+  "C97": {
+    "_part": "",
+    "_footprint": "Capacitor_SMD:C_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100nF 10V X5R",
+    "_lcsc": "C5142565",
+    "_fit": "JLC"
+  },
+  "D1": {
+    "_part": "",
+    "_footprint": "LED_SMD:LED_0603_1608Metric",
+    "A": "2",
+    "K": "1",
+    "_value": "red LED",
+    "_lcsc": "C2286",
+    "_fit": "JLC"
+  },
+  "D22": {
+    "_part": "",
+    "_footprint": "Diode_SMD:D_SMA",
+    "A": "2",
+    "K": "1",
+    "_value": "SMAJ5.0A",
+    "_lcsc": "C113952",
+    "_fit": "JLC"
+  },
+  "F1": {
+    "_part": "Fuse",
+    "_footprint": "Fuse:Fuse_1812_4532Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "PPTC 3A hold",
+    "_lcsc": "C883162",
+    "_fit": "JLC"
+  },
+  "H1": {
+    "_part": "MountingHole_Pad",
+    "_footprint": "MountingHole:MountingHole_2.2mm_M2_Pad",
+    "_value": "M2 mounting hole",
+    "_lcsc": "",
+    "_fit": "PCB"
+  },
+  "H2": {
+    "_part": "MountingHole_Pad",
+    "_footprint": "MountingHole:MountingHole_2.2mm_M2_Pad",
+    "_value": "M2 mounting hole",
+    "_lcsc": "",
+    "_fit": "PCB"
+  },
+  "H3": {
+    "_part": "MountingHole_Pad",
+    "_footprint": "MountingHole:MountingHole_2.2mm_M2_Pad",
+    "_value": "M2 mounting hole",
+    "_lcsc": "",
+    "_fit": "PCB"
+  },
+  "J1": {
+    "_part": "USB_C_Receptacle_USB2.0_16P",
+    "_footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+    "CC1": "A5",
+    "CC2": "B5",
+    "D+": [
+      "A6",
+      "B6"
+    ],
+    "D-": [
+      "A7",
+      "B7"
+    ],
+    "GND": [
+      "A1",
+      "A12",
+      "B1",
+      "B12"
+    ],
+    "SHELL": "SH",
+    "VBUS": [
+      "A4",
+      "A9",
+      "B4",
+      "B9"
+    ],
+    "_value": "USB-C 16P TYPE-C16PIN",
+    "_lcsc": "C393939",
+    "_fit": "JLC"
+  },
+  "J18": {
+    "_part": "Conn_02x05_Odd_Even",
+    "_footprint": "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical",
+    "1": "1",
+    "10": "10",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "5": "5",
+    "6": "6",
+    "7": "7",
+    "8": "8",
+    "9": "9",
+    "_value": "2x05 2.54mm male header",
+    "_lcsc": "",
+    "_fit": "HAND"
+  },
+  "J22": {
+    "_part": "Conn_02x06_Odd_Even",
+    "_footprint": "Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Vertical",
+    "1": "1",
+    "10": "10",
+    "11": "11",
+    "12": "12",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "5": "5",
+    "6": "6",
+    "7": "7",
+    "8": "8",
+    "9": "9",
+    "_value": "2x06 2.54mm male header",
+    "_lcsc": "",
+    "_fit": "HAND"
+  },
+  "J24": {
+    "_part": "Conn_01x06_Pin",
+    "_footprint": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
+    "1": "1",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "5": "5",
+    "6": "6",
+    "_value": "1x06 2.54mm male header",
+    "_lcsc": "",
+    "_fit": "HAND"
+  },
+  "J5": {
+    "_part": "Conn_01x08_Pin",
+    "_footprint": "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical",
+    "1": "1",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "5": "5",
+    "6": "6",
+    "7": "7",
+    "8": "8",
+    "_value": "1x08 2.54mm male header",
+    "_lcsc": "",
+    "_fit": "HAND"
+  },
+  "J6": {
+    "_part": "Conn_02x08_Odd_Even",
+    "_footprint": "Connector_PinSocket_2.54mm:PinSocket_2x08_P2.54mm_Vertical",
+    "1": "1",
+    "10": "10",
+    "11": "11",
+    "12": "12",
+    "13": "13",
+    "14": "14",
+    "15": "15",
+    "16": "16",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "5": "5",
+    "6": "6",
+    "7": "7",
+    "8": "8",
+    "9": "9",
+    "_value": "2x08 2.54mm female socket",
+    "_lcsc": "",
+    "_fit": "HAND"
+  },
+  "NT1": {
+    "_part": "NetTie_2",
+    "_footprint": "NetTie:NetTie-2_SMD_Pad2.0mm",
+    "1": "1",
+    "2": "2",
+    "_value": "net tie",
+    "_lcsc": "",
+    "_fit": "PCB"
+  },
+  "Q1": {
+    "_part": "LBSS138DW1T1G",
+    "_footprint": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+    "_source": "MANUAL - datasheet, [verify]",
+    "D1": "6",
+    "D2": "3",
+    "G1": "2",
+    "G2": "5",
+    "S1": "1",
+    "S2": "4",
+    "_value": "LBSS138DW1T1G",
+    "_lcsc": "C525406",
+    "_fit": "JLC"
+  },
+  "Q2": {
+    "_part": "LBSS138DW1T1G",
+    "_footprint": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+    "_source": "MANUAL - datasheet, [verify]",
+    "D1": "6",
+    "D2": "3",
+    "G1": "2",
+    "G2": "5",
+    "S1": "1",
+    "S2": "4",
+    "_value": "LBSS138DW1T1G",
+    "_lcsc": "C525406",
+    "_fit": "JLC"
+  },
+  "R10": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R11": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R12": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R13": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R14": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R16": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R17": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R18": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R19": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R20": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R21": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R22": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R23": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R25": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1M 1%",
+    "_lcsc": "C473482",
+    "_fit": "JLC"
+  },
+  "R26": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R37": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "10k 1%",
+    "_lcsc": "C473048",
+    "_fit": "JLC"
+  },
+  "R38": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "10k 1%",
+    "_lcsc": "C473048",
+    "_fit": "JLC"
+  },
+  "R40": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R41": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R42": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R43": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R44": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R45": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R46": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R53": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "5.1k 1%",
+    "_lcsc": "C270344",
+    "_fit": "JLC"
+  },
+  "R56": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "5.1k 1%",
+    "_lcsc": "C270344",
+    "_fit": "JLC"
+  },
+  "R59": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_1206_3216Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100R 500mW",
+    "_lcsc": "",
+    "_fit": "DNP"
+  },
+  "R6": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1k5 1%",
+    "_lcsc": "C270361",
+    "_fit": "JLC"
+  },
+  "R60": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R61": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "10k 1%",
+    "_lcsc": "C473048",
+    "_fit": "JLC"
+  },
+  "R62": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R63": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1k5 1%",
+    "_lcsc": "C270361",
+    "_fit": "JLC"
+  },
+  "R64": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R65": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "5.1k 1%",
+    "_lcsc": "C270344",
+    "_fit": "JLC"
+  },
+  "R66": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R68": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R69": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R7": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R70": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R71": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R72": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R73": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R74": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R75": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R76": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "10R 1%",
+    "_lcsc": "C25077",
+    "_fit": "JLC"
+  },
+  "R77": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "10R 1%",
+    "_lcsc": "C25077",
+    "_fit": "JLC"
+  },
+  "R78": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_1206_3216Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1.1R 1%",
+    "_lcsc": "C17890",
+    "_fit": "JLC"
+  },
+  "R79": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_1206_3216Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "0.47R 1%",
+    "_lcsc": "C327076",
+    "_fit": "JLC"
+  },
+  "R80": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0201_0603Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "100k 1%",
+    "_lcsc": "C106224",
+    "_fit": "JLC"
+  },
+  "R82": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "150R 1% 100mW",
+    "_lcsc": "C159952",
+    "_fit": "JLC"
+  },
+  "R83": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "150R 1% 100mW",
+    "_lcsc": "C159952",
+    "_fit": "JLC"
+  },
+  "R84": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "150R 1% 100mW",
+    "_lcsc": "C159952",
+    "_fit": "JLC"
+  },
+  "R85": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "150R 1% 100mW",
+    "_lcsc": "C159952",
+    "_fit": "JLC"
+  },
+  "R86": {
+    "_part": "",
+    "_footprint": "Resistor_SMD:R_0402_1005Metric",
+    "1": "1",
+    "2": "2",
+    "_value": "1k 1%",
+    "_lcsc": "C11702",
+    "_fit": "JLC"
+  },
+  "TP1": {
+    "_part": "TestPoint",
+    "_footprint": "TestPoint:TestPoint_Pad_D2.0mm",
+    "1": "1",
+    "_value": "test pad",
+    "_lcsc": "",
+    "_fit": "PCB"
+  },
+  "TP10": {
+    "_part": "TestPoint",
+    "_footprint": "TestPoint:TestPoint_Pad_D2.0mm",
+    "1": "1",
+    "_value": "test pad",
+    "_lcsc": "",
+    "_fit": "PCB"
+  },
+  "TP2": {
+    "_part": "TestPoint",
+    "_footprint": "TestPoint:TestPoint_Pad_D2.0mm",
+    "1": "1",
+    "_value": "test pad",
+    "_lcsc": "",
+    "_fit": "PCB"
+  },
+  "TP3": {
+    "_part": "TestPoint",
+    "_footprint": "TestPoint:TestPoint_Pad_D2.0mm",
+    "1": "1",
+    "_value": "test pad",
+    "_lcsc": "",
+    "_fit": "PCB"
+  },
+  "TP4": {
+    "_part": "TestPoint",
+    "_footprint": "TestPoint:TestPoint_Pad_D2.0mm",
+    "1": "1",
+    "_value": "test pad",
+    "_lcsc": "",
+    "_fit": "PCB"
+  },
+  "TP5": {
+    "_part": "TestPoint",
+    "_footprint": "TestPoint:TestPoint_Pad_D2.0mm",
+    "1": "1",
+    "_value": "test pad",
+    "_lcsc": "",
+    "_fit": "PCB"
+  },
+  "U10": {
+    "_part": "ADS1299",
+    "_footprint": "Package_QFP:TQFP-64_10x10mm_P0.5mm",
+    "AVDD": [
+      "19",
+      "21",
+      "22",
+      "56",
+      "59"
+    ],
+    "AVDD1": "54",
+    "AVSS": [
+      "20",
+      "23",
+      "32",
+      "57",
+      "58"
+    ],
+    "AVSS1": "53",
+    "BIASIN": "62",
+    "BIASINV": "61",
+    "BIASOUT": "63",
+    "BIASREF": "60",
+    "CLK": "37",
+    "CLKSEL": "52",
+    "CS": "39",
+    "DAISY_IN": "41",
+    "DGND": [
+      "33",
+      "49",
+      "51"
+    ],
+    "DIN": "34",
+    "DOUT": "43",
+    "DRDY": "47",
+    "DVDD": [
+      "48",
+      "50"
+    ],
+    "GPIO1": "42",
+    "GPIO2": "44",
+    "GPIO3": "45",
+    "GPIO4": "46",
+    "IN1N": "15",
+    "IN1P": "16",
+    "IN2N": "13",
+    "IN2P": "14",
+    "IN3N": "11",
+    "IN3P": "12",
+    "IN4N": "9",
+    "IN4P": "10",
+    "IN5N": "7",
+    "IN5P": "8",
+    "IN6N": "5",
+    "IN6P": "6",
+    "IN7N": "3",
+    "IN7P": "4",
+    "IN8N": "1",
+    "IN8P": "2",
+    "PWDN": "35",
+    "RESET": "36",
+    "RESV1": "31",
+    "SCLK": "40",
+    "START": "38",
+    "VCAP1": "28",
+    "VCAP2": "30",
+    "VCAP3": "55",
+    "VCAP4": "26",
+    "VREFN": "25",
+    "VREFP": "24",
+    "_value": "ADS1299IPAGR",
+    "_lcsc": "C476817",
+    "_fit": "JLC"
+  },
+  "U11": {
+    "_part": "HJ-840",
+    "_footprint": "Crown:HJSIP_HJ-840_LGA-64_7.0x6.2mm",
+    "_source": "MANUAL - datasheet, [verify]",
+    "D+": "F1",
+    "D-": "G1",
+    "GND": [
+      "A1",
+      "H8"
+    ],
+    "OUT_ANT": "A8",
+    "OUT_MOD": "A7",
+    "VBUS": "F2",
+    "VCC": [
+      "H2",
+      "H3",
+      "H4"
+    ],
+    "<ACC_INT1>": "F3",
+    "<ADS_CS>": "B4",
+    "<ADS_DRDY>": "A5",
+    "<ADS_MISO>": "A4",
+    "<ADS_MOSI>": "C1",
+    "<ADS_SCLK>": "A3",
+    "<AIN VBUS_SENSE>": "E7",
+    "<EPD_BUSY>": "F4",
+    "<EPD_CS>": "B2",
+    "<EPD_DC>": "D4",
+    "<EPD_MOSI>": "E3",
+    "<EPD_RST>": "D3",
+    "<EPD_SCK>": "D2",
+    "<GPIO ACT_EN>": "E2",
+    "<GPIO ADS_PWDN>": "B3",
+    "<GPIO ADS_RESET>": "A2",
+    "<GPIO ADS_START>": "A6",
+    "<GPIO BRK_P0_02>": "E6",
+    "<GPIO BRK_P0_03>": "E8",
+    "<GPIO PWM_OE>": "G3",
+    "<I2C_SCL>": "D1",
+    "<I2C_SDA>": "B1",
+    "<NRESET>": "E1",
+    "<SWCLK>": "C3",
+    "<SWDIO>": "C2",
+    "_value": "HJ-840",
+    "_lcsc": "C50052094",
+    "_fit": "JLC"
+  },
+  "U16": {
+    "_part": "LSM6DS3",
+    "_footprint": "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y",
+    "CS": "12",
+    "GND": [
+      "6",
+      "7"
+    ],
+    "INT1": "4",
+    "SCL": "13",
+    "SCX": "3",
+    "SDA": "14",
+    "SDO/SA0": "1",
+    "SDX": "2",
+    "VDD": "8",
+    "VDDIO": "5",
+    "_value": "LSM6DS3TR-C",
+    "_lcsc": "C967633",
+    "_fit": "JLC"
+  },
+  "U21": {
+    "_part": "TPS22918DBVR",
+    "_footprint": "Package_TO_SOT_SMD:SOT-23-6",
+    "_source": "MANUAL - datasheet, [verify]",
+    "CT": "4",
+    "GND": "2",
+    "ON": "3",
+    "QOD": "5",
+    "VIN": "1",
+    "VOUT": "6",
+    "_value": "TPS22918DBVR",
+    "_lcsc": "C131941",
+    "_fit": "JLC"
+  },
+  "U22": {
+    "_part": "PCA9685PW",
+    "_footprint": "Package_SO:TSSOP-28_4.4x9.7mm_P0.65mm",
+    "A0": "1",
+    "A1": "2",
+    "A2": "3",
+    "A3": "4",
+    "A4": "5",
+    "A5": "24",
+    "EXTCLK": "25",
+    "LED0": "6",
+    "LED1": "7",
+    "LED2": "8",
+    "LED3": "9",
+    "LED4": "10",
+    "LED5": "11",
+    "LED6": "12",
+    "LED7": "13",
+    "LED8": "15",
+    "LED9": "16",
+    "OE": "23",
+    "SCL": "26",
+    "SDA": "27",
+    "VDD": "28",
+    "VSS": "14",
+    "_value": "PCA9685PW",
+    "_lcsc": "C2678753",
+    "_fit": "JLC"
+  },
+  "U23": {
+    "_part": "ME6211C33M5",
+    "_footprint": "Package_TO_SOT_SMD:SOT-23-5",
+    "EN": "3",
+    "GND": "2",
+    "IN": "1",
+    "OUT": "5",
+    "_value": "ME6211C33M5",
+    "_lcsc": "C82942",
+    "_fit": "JLC"
+  },
+  "U24": {
+    "_part": "TPD4E1B06DCKR",
+    "_footprint": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+    "_source": "MANUAL - datasheet, [verify]",
+    "GND": "3",
+    "IO1": "1",
+    "IO2": "2",
+    "_value": "TPD4E1B06DCKR",
+    "_lcsc": "C840093",
+    "_fit": "JLC"
+  },
+  "U25": {
+    "_part": "TPD4E1B06DCKR",
+    "_footprint": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+    "_source": "MANUAL - datasheet, [verify]",
+    "GND": "3",
+    "IO1": "1",
+    "IO2": "2",
+    "IO3": "4",
+    "IO4": "5",
+    "_value": "TPD4E1B06DCKR",
+    "_lcsc": "C840093",
+    "_fit": "JLC"
+  },
+  "U26": {
+    "_part": "TPD4E1B06DCKR",
+    "_footprint": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+    "_source": "MANUAL - datasheet, [verify]",
+    "GND": "3",
+    "IO1": "1",
+    "IO2": "2",
+    "IO3": "4",
+    "IO4": "5",
+    "_value": "TPD4E1B06DCKR",
+    "_lcsc": "C840093",
+    "_fit": "JLC"
+  },
+  "U4": {
+    "_part": "ME6211C33M5",
+    "_footprint": "Package_TO_SOT_SMD:SOT-23-5",
+    "EN": "3",
+    "GND": "2",
+    "IN": "1",
+    "OUT": "5",
+    "_value": "ME6211C33M5",
+    "_lcsc": "C82942",
+    "_fit": "JLC"
+  },
+  "U5": {
+    "_part": "ME6211C33M5",
+    "_footprint": "Package_TO_SOT_SMD:SOT-23-5",
+    "EN": "3",
+    "GND": "2",
+    "IN": "1",
+    "OUT": "5",
+    "_value": "ME6211C33M5",
+    "_lcsc": "C82942",
+    "_fit": "JLC"
+  },
+  "U6": {
+    "_part": "LM27762",
+    "_footprint": "Package_SON:WSON-12-1EP_3x2mm_P0.5mm_EP1x2.65_ThermalVias",
+    "C+": "10",
+    "C-": "9",
+    "CP": "5",
+    "EN+": "12",
+    "EN-": "8",
+    "FB+": "2",
+    "FB-": "7",
+    "GND": "4",
+    "OUT+": "11",
+    "OUT-": "6",
+    "PAD": "13",
+    "PGOOD": "1",
+    "VIN": "3",
+    "_value": "LM27762DSSR",
+    "_lcsc": "C473398",
+    "_fit": "JLC"
+  }
+}

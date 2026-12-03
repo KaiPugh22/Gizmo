@@ -1,0 +1,5 @@
+measurement,site,test_band,achieved_inband_floor_uVrms,tolerable_conservative_uVrms,tolerable_typical_uVrms,tolerable_typical_ci95_lo,tolerable_typical_ci95_hi,tolerable_benign_uVrms,headroom_conservative_x,headroom_typical_x,achieved_band_floor_uVrms,tolerable_band_floor_uVrms,tolerable_with_abs_5mV_block_rejection_uVrms,basis
+Blink burst vs rest,CH1 forehead,1-4 Hz,14.2,48,61,58,67,124,3.36,4.31,13.9,38,114,MEASURED
+Horizontal gaze L/R,CH7 bipolar canthi (gain 8),0.05-1 Hz,75.2,345,619,563,664,1896,4.58,8.23,105.5,381,872,MEASURED
+Occipital-style alpha,CH1 forehead (wrong site),8-13 Hz,14.8,,,,,,,,3.5,,,INFERRED ONLY - effect absent at the best floor ever achieved (p=0.11-0.75)
+Vertical gaze U/D,CH2 / CH3 below eye,0.05-1 Hz,,,,,,,,,,,,NO BUDGET - effect never established on any recording

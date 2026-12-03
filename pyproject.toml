@@ -1,0 +1,27 @@
+[project]
+name = "tarot-crown"
+version = "0.1.0"
+description = "EEG reader for the Tarot Crown: Muse 2 -> brain-state features -> tarot card"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pyyaml>=6.0",
+    "python-osc>=1.8",
+    "brainflow>=5.12",
+    "bleak>=0.22",
+]
+
+[project.optional-dependencies]
+plot = ["pyqtgraph>=0.13", "PyQt6>=6.6"]
+
+[project.scripts]
+crown = "crown.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["crown*"]

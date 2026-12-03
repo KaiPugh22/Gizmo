@@ -1,0 +1,48 @@
+# ---------------------------------------------------------------- generated CAD
+# The mechanical design is script-driven: mechanical/master/fusion_master.py and the
+# per-part scripts BUILD these. The scripts are the source; these are their output, they
+# are large and binary, and git cannot delta-compress them.
+*.stl
+*.step
+*.stp
+*.3mf
+*.gcode
+*.f3d
+*.f3z
+*.mesh.json
+
+# ---------------------------------------------------------------- capture media
+# Raw webcam footage from the EEG sessions. Large, regenerable only by re-recording, and
+# it is video of a person's face - it does not belong in a shared repository.
+# The .csv next to them IS kept: those are the measurements and cannot be recreated.
+*.mp4
+*.gray
+
+# ---------------------------------------------------------------- environments
+.venv/
+__pycache__/
+*.pyc
+.pio/
+.cache/
+
+# ---------------------------------------------------------------- downloads
+# Third-party archives pulled in from elsewhere; re-downloadable.
+mechanical/downloads/
+*.zip
+
+# ---------------------------------------------------------------- OS and editors
+.DS_Store
+*.swp
+*~
+
+# ---------------------------------------------------------------- CAM output
+# Toolpaths generated from the CAM setup, same category as gcode - big, regenerable,
+# and several are superseded copies of each other.
+*.cnc
+*.nc
+*.tap
+
+# ---------------------------------------------------------------- KiCad local history
+# KiCad keeps its own git repo here for file-level undo (see the Local History note in
+# the project docs). A nested repo cannot be committed as content, and it is tool state.
+PCB/*/.history/

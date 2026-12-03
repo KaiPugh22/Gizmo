@@ -1,0 +1,171 @@
+{
+ "record_start_wallclock": 1792861560.224288,
+ "hold_s": 2.5,
+ "holds": [
+  {
+   "start": 1792861571.920392,
+   "position": "centre"
+  },
+  {
+   "start": 1792861573.925388,
+   "position": "left"
+  },
+  {
+   "start": 1792861576.718345,
+   "position": "centre"
+  },
+  {
+   "start": 1792861579.970706,
+   "position": "left"
+  },
+  {
+   "start": 1792861582.852031,
+   "position": "centre"
+  },
+  {
+   "start": 1792861587.58743,
+   "position": "left"
+  },
+  {
+   "start": 1792861590.933942,
+   "position": "centre"
+  },
+  {
+   "start": 1792861595.035009,
+   "position": "right"
+  },
+  {
+   "start": 1792861598.350888,
+   "position": "centre"
+  },
+  {
+   "start": 1792861601.938951,
+   "position": "right"
+  },
+  {
+   "start": 1792861605.342984,
+   "position": "centre"
+  },
+  {
+   "start": 1792861610.041195,
+   "position": "down"
+  },
+  {
+   "start": 1792861612.9278321,
+   "position": "centre"
+  },
+  {
+   "start": 1792861616.80848,
+   "position": "left"
+  },
+  {
+   "start": 1792861619.63693,
+   "position": "centre"
+  },
+  {
+   "start": 1792861624.631683,
+   "position": "left"
+  },
+  {
+   "start": 1792861628.041368,
+   "position": "centre"
+  },
+  {
+   "start": 1792861632.169226,
+   "position": "down"
+  },
+  {
+   "start": 1792861635.152077,
+   "position": "centre"
+  },
+  {
+   "start": 1792861638.2463949,
+   "position": "right"
+  },
+  {
+   "start": 1792861641.0371258,
+   "position": "centre"
+  },
+  {
+   "start": 1792861644.8103712,
+   "position": "right"
+  },
+  {
+   "start": 1792861647.590399,
+   "position": "centre"
+  },
+  {
+   "start": 1792861651.2247071,
+   "position": "right"
+  },
+  {
+   "start": 1792861654.512279,
+   "position": "centre"
+  },
+  {
+   "start": 1792861659.323103,
+   "position": "right"
+  },
+  {
+   "start": 1792861662.248843,
+   "position": "centre"
+  },
+  {
+   "start": 1792861666.5465128,
+   "position": "up"
+  },
+  {
+   "start": 1792861669.572421,
+   "position": "centre"
+  },
+  {
+   "start": 1792861674.2707698,
+   "position": "up"
+  },
+  {
+   "start": 1792861676.822291,
+   "position": "centre"
+  },
+  {
+   "start": 1792861680.632513,
+   "position": "left"
+  },
+  {
+   "start": 1792861683.9480839,
+   "position": "centre"
+  },
+  {
+   "start": 1792861687.9096918,
+   "position": "right"
+  },
+  {
+   "start": 1792861691.041235,
+   "position": "centre"
+  },
+  {
+   "start": 1792861695.2887402,
+   "position": "right"
+  },
+  {
+   "start": 1792861697.826546,
+   "position": "centre"
+  },
+  {
+   "start": 1792861702.667466,
+   "position": "left"
+  },
+  {
+   "start": 1792861706.1045141,
+   "position": "centre"
+  },
+  {
+   "start": 1792861710.6270258,
+   "position": "left"
+  },
+  {
+   "start": 1792861713.9318552,
+   "position": "centre"
+  }
+ ],
+ "protocol": "random single shifts"
+}

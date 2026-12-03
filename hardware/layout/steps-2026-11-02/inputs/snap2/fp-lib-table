@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Crown")(type "KiCad")(uri "/Users/kai/Documents/SideProjects/Gizmo/hardware/Crown.pretty")(options "")(descr ""))
+)

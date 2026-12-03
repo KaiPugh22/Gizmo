@@ -1,0 +1,206 @@
+{
+  "_comment": [
+    "nRF52840 pin allocation for U11. Provisional - meant to be swapped freely during",
+    "placement. Constraints that are NOT free to move are marked 'fixed' and should be",
+    "respected even when reshuffling:",
+    "  P0.00/P0.01  LFXO (32.768 kHz crystal) - used by almost every module",
+    "  P0.09/P0.10  NFC - unused and not brought out (J27 deleted 2026-10-31); needs UICR NFCPINS=0 to use as GPIO",
+    "  P0.18        nRESET",
+    "  SWDIO/SWCLK  dedicated debug pins, not GPIOs",
+    "  AIN0..AIN7   = P0.02,03,04,05,28,29,30,31 - only these can do analog",
+    "  LF-only      P0.02,03,09,10,28-31, P1.01-07, P1.10-15 - Nordic: 'Standard drive, low frequency I/O only', up to 10 kHz. The module's die is the nRF52840-CKAA (DS1807 R19 s2.9) and the WLCSP table marks the same 21. Nothing above 10 kHz goes on these.",
+    "[history] Kept free on purpose: P0.31 (AIN7), P1.04-P1.07 - since then P1.06 is ACT_EN, P1.07 PWM_OE, and every spare is on J25/J27.",
+    "Audio cut 2026-10-16: no I2S, no amp, no DRV2605L. P1.07 is NOT free - it drives U22.OE. Eleven spare GPIOs come out on the J25 breakout.",
+    "BOOST_EN took P1.06 on 2026-10-16; ten spare GPIOs remain.",
+    "Powerbank supply 2026-10-16: boost, charger and protection deleted. P1.06, P0.05 and P0.28 all freed; P0.04 repurposed VBAT_SENSE -> VBUS_SENSE. THIRTEEN spare GPIOs (15 entries less the 2 NFC pins).",
+    "J25 breakout signals registered as BRK_<port> so the netlist has real connectivity on the header; they are spare pins, not committed functions.",
+    "VBAT_EEG_SENSE renamed VBUS_SENSE; ACT_EN and PWM_OE added - the netlist used all three but the table had none of them.",
+    "2026-10-18 review fixes: ACT_EN moved P0.30 -> P1.06 (P0.30 is BTN); stale FG_ALRT/PPG_INT/PGOOD entries removed; FIFTEEN spare GPIOs, of which J25 carries eleven.",
+    "2026-10-26 Tentacle sync: kicad_pinmap.py now maps every port to its ISP1807 PAD (DS1807 R19 s3 + Insight SiP's Eagle library). P1.04 is pad 63 and P1.01 is pad 64 - both bonded. The sunstone isp1807.py PINMAP omits them and its docstring says they are not bonded out; that is wrong (only P0.00/P0.01, the internal 32 kHz crystal, are unbonded). The module supply pad is VCC, not VDD; VBUS (pad 12) is tied to GND_EEG.",
+    "2026-10-26 breadboard expansion (user request): J27 brings out the last six spare ports - P0.05 (AIN3), P0.28 (AIN4), P1.02, P1.03 and the NFC pins P0.09/P0.10 (UICR NFCPINS = 0 first) - with 3V3, GND and I2C. J28 brings out PCA9685 channels 10-15 with VACT/GND_MAIN. All 17 spare bonded ports are now on J25 or J27.",
+    "2026-10-31: GPIOs cut hard (user decision). J27 and J28 deleted; J25 is 1x06 with only P0.02 and P0.03 plus I2C. The other 15 spare ports are not brought out.",
+    "2026-10-31 USB programming: module VBUS (pad 12) moves off GND_EEG onto VBUS_MCU, and D+ (pad 8) / D- (pad 10) go to J1 past U24 as USB_DP / USB_DN. No port changed.",
+    "2026-11-02 pin review on final/base.kicad_pcb (U24 at J1, U12 at x 40.10; U11 at local (39.62, 5.30), rot 180, keep-out to the north, U10 to the west). ADS_SCLK, ADS_MOSI and ADS_MISO were 4 MHz nets on LF-only P1.13-15. The rest of the moves put nets on the module side they leave from, and spread the vias so each one fits off its pad at JLC's 0.2 mm hole clearance (CORRECTED 2026-11-02: that via plan is replaced. Installed: 24 filled and capped 0.40/0.20 vias under U11, 2 at NT1, 4 stitch vias; see gpio-allocation.md, 'Pin review'). SW1, U13 and the P0.06 LED data line are gone; P0.06 now carries an EPD net, and every pin in _free is unclaimed.",
+    "breakout_j25 renamed breakout_j18: J25 was cut on 2026-10-31 and the two ports went to J18.9 and J18.10. Group names are not read by the pipeline.",
+    "2026-11-02, later: U12, R81 and the six QSPI nets removed, because all 78 cards fit in internal flash at 1 bit. P0.17, P0.19, P0.20, P0.21, P0.22 and P0.23 are spare, with no net and no via.",
+    "2026-11-04 U11 swap ISP1807 -> HJSIP HJ-840 (JLC C50052094; the ISP1807 had no stock). Same nRF52840, so the LF-only list, the AIN list and every constraint here are unchanged, but the pads moved, so the ports were re-picked against the board: each signal now sits on the HJ-840 pad facing where its trace leaves the module, SCLK/MOSI/MISO and both I2C lines on standard-drive pins, VBUS_SENSE on an AIN, BRK_P0_02/03 kept on the ports they are named after. No nRF firmware exists yet, so nothing else moves. Moved: VBUS_SENSE P0.04->P0.28; ADS_SCLK P0.13->P0.21; ADS_MOSI P0.07->P0.25; ADS_MISO P1.00->P0.20; ADS_CS P1.12->P0.09; ADS_DRDY P1.03->P0.17; ADS_START P1.10->P0.14; ADS_RESET P1.02->P1.01; ADS_PWDN P1.06->P1.07; I2C_SDA P0.15->P0.22; I2C_SCL P0.27->P0.19; EPD_SCK P0.06->P1.00; EPD_MOSI P0.08->P0.16; EPD_CS P0.05->P1.04; EPD_DC P0.25->P1.03; EPD_RST P0.31->P1.02; EPD_BUSY P0.30->P0.07; ACC_INT1 P1.13->P0.11; ACT_EN P0.29->P0.15; PWM_OE P0.28->P0.12. P0.00/P0.01 are bonded on this module and kept free for an optional crystal. Pads are listed in kicad_pinmap.py (HJ840_PADS)."
+  ],
+  "analog": {
+    "VBUS_SENSE": {
+      "pin": "P0.28",
+      "why": "AIN4 (P0.28) since the 2026-11-04 HJ-840 swap, AIN2 before; must be an AIN-capable pin. Was VBAT_EEG_SENSE - renamed when the cell was replaced by an external powerbank. Senses cable/bank sag, not state of charge."
+    }
+  },
+  "ads1299_spi": {
+    "_why": "Any SPIM will do: the ADS1299 read needs about 4 MHz, and register traffic must stay at 4 MHz or below so each byte keeps its tSDECODE gap (SBAS499C 9.5.3.1; the old reason here, that the read needed 32 MHz, was wrong). SCLK, MOSI and MISO must not sit on LF-only pins. Since the 2026-11-04 HJ-840 swap the ADS nets sit on the module's west column (A2-A6, B3, B4) and C1, facing U10, and leave west on the inner layers.",
+    "ADS_SCLK": {
+      "pin": "P0.21"
+    },
+    "ADS_MOSI": {
+      "pin": "P0.25"
+    },
+    "ADS_MISO": {
+      "pin": "P0.20"
+    },
+    "ADS_CS": {
+      "pin": "P0.09"
+    },
+    "ADS_DRDY": {
+      "pin": "P0.17",
+      "why": "needs a dedicated GPIOTE IN channel - fires at the sample rate"
+    }
+  },
+  "ads1299_control": {
+    "ADS_START": {
+      "pin": "P0.14"
+    },
+    "ADS_RESET": {
+      "pin": "P1.01",
+      "why": "100k pull-down R13 to GND_EEG (review B5, done; was R27 in v1) - stays low until firmware drives it"
+    },
+    "ADS_PWDN": {
+      "pin": "P1.07",
+      "why": "100k pull-down R14 to GND_EEG (review B5, done; was R28 in v1)"
+    }
+  },
+  "i2c": {
+    "_why": "TWIM0. Do not also use SPIM0 - they share an instance.",
+    "I2C_SDA": {
+      "pin": "P0.22"
+    },
+    "I2C_SCL": {
+      "pin": "P0.19"
+    }
+  },
+  "epd_spi": {
+    "_why": "SPIM2, write-only. Slow, so placement convenience wins, as long as SCK, MOSI, CS and DC stay off LF-only pins (RST and BUSY are slow enough for them). The south-side pads run west to east in J5 pin order.",
+    "EPD_SCK": {
+      "pin": "P1.00"
+    },
+    "EPD_MOSI": {
+      "pin": "P0.16"
+    },
+    "EPD_CS": {
+      "pin": "P1.04"
+    },
+    "EPD_DC": {
+      "pin": "P1.03"
+    },
+    "EPD_RST": {
+      "pin": "P1.02"
+    },
+    "EPD_BUSY": {
+      "pin": "P0.07"
+    }
+  },
+  "inputs_status": {
+    "_why": "All slow. These can share the GPIOTE PORT event rather than consuming one of the 8 IN channels - only ADS_DRDY needs a dedicated channel.",
+    "ACC_INT1": {
+      "pin": "P0.11"
+    }
+  },
+  "debug": {
+    "SWDIO": {
+      "pin": "SWDIO",
+      "fixed": true
+    },
+    "SWCLK": {
+      "pin": "SWCLK",
+      "fixed": true
+    },
+    "nRESET": {
+      "pin": "P0.18",
+      "fixed": true
+    },
+    "_note": "Debug output via SEGGER RTT over SWDIO/SWCLK on J18 - no UART pins consumed."
+  },
+  "_free": {
+    "P0.04": "spare, not brought out (HJ-840 pad H7)",
+    "P0.05": "spare, not brought out (HJ-840 pad G5)",
+    "P0.06": "spare, not brought out (HJ-840 pad G8)",
+    "P0.08": "spare, not brought out (HJ-840 pad H5)",
+    "P0.10": "spare, not brought out, LF-only, NFC (HJ-840 pad C5)",
+    "P0.13": "spare, not brought out (HJ-840 pad C6)",
+    "P0.23": "spare, not brought out (HJ-840 pad D5)",
+    "P0.24": "spare, not brought out (HJ-840 pad B6)",
+    "P0.26": "spare, not brought out (HJ-840 pad G7)",
+    "P0.27": "spare, not brought out (HJ-840 pad F5)",
+    "P0.29": "spare, not brought out, LF-only (HJ-840 pad F8)",
+    "P0.30": "spare, not brought out, LF-only (HJ-840 pad F7)",
+    "P0.31": "spare, not brought out, LF-only (HJ-840 pad D8)",
+    "P1.05": "spare, not brought out, LF-only (HJ-840 pad B5)",
+    "P1.06": "spare, not brought out, LF-only (HJ-840 pad B7)",
+    "P1.08": "spare, not brought out (HJ-840 pad E4)",
+    "P1.09": "spare, not brought out (HJ-840 pad G4)",
+    "P1.10": "spare, not brought out, LF-only (HJ-840 pad D6)",
+    "P1.11": "spare, not brought out, LF-only (HJ-840 pad C7)",
+    "P1.12": "spare, not brought out, LF-only (HJ-840 pad C8)",
+    "P1.13": "spare, not brought out, LF-only (HJ-840 pad D7)",
+    "P1.14": "spare, not brought out, LF-only (HJ-840 pad B8)",
+    "P1.15": "spare, not brought out, LF-only (HJ-840 pad E5)",
+    "P0.00": "kept free: the HJ-840 has no 32 kHz crystal, so these take one if the RC oscillator is not enough (pad F6)",
+    "P0.01": "kept free: the HJ-840 has no 32 kHz crystal, so these take one if the RC oscillator is not enough (pad G6)"
+  },
+  "module_fixed": {
+    "_why": "Module pads, not GPIOs: fixed by the module, wherever it lands.",
+    "VCC": {
+      "pin": "VCC",
+      "fixed": true,
+      "why": "module supply pad 26 (DS1807 calls it VCC_nRF)"
+    },
+    "VBUS": {
+      "pin": "VBUS",
+      "fixed": true,
+      "why": "pad 12, the module USB regulator input. Net VBUS_MCU since 2026-10-31: VBUS through R76 || R77 (5R) into C115, for USB programming. Until then tied to GND_EEG, as on the sunstone Main Board, whose USB is the FX3's."
+    },
+    "GND": {
+      "pin": "GND",
+      "fixed": true
+    },
+    "D+": {
+      "pin": "D+",
+      "fixed": true,
+      "why": "pad 8, net USB_DP to J1 past U24 (2026-10-31). Dedicated USB pin, not a GPIO, not 5 V tolerant"
+    },
+    "D-": {
+      "pin": "D-",
+      "fixed": true,
+      "why": "pad 10, net USB_DN to J1 past U24 (2026-10-31)"
+    },
+    "P0": {
+      "pin": "P0.18",
+      "fixed": true,
+      "why": "net NRESET, pad 13 -> J18.5; same pin as nRESET"
+    },
+    "OUT_ANT": {
+      "pin": "OUT_ANT",
+      "fixed": true,
+      "why": "pad 20, the internal antenna. Bridged in copper to OUT_MOD (net MCU_RF), no 0R - as on the sunstone Main Board."
+    },
+    "OUT_MOD": {
+      "pin": "OUT_MOD",
+      "fixed": true,
+      "why": "pad 22, the 50 ohm RF output"
+    }
+  },
+  "breakout_j18": {
+    "BRK_P0_02": {
+      "pin": "P0.02",
+      "why": "spare P0.02 (AIN0, LF-only), brought out on J18.9"
+    },
+    "BRK_P0_03": {
+      "pin": "P0.03",
+      "why": "spare P0.03 (AIN1, LF-only), brought out on J18.10"
+    }
+  },
+  "power_sequencing": {
+    "ACT_EN": {
+      "pin": "P0.15",
+      "why": "U21 TPS22918 enable - gates VACT. Firmware must drop it for every reading (requirement: no firmware exists yet). Was P0.30, which BTN also owned: BTN's internal pull-up (~13k) against R11's 100k pull-down would hold ACT_EN near 2.9 V and bring VACT up at boot. Moved 2026-10-18. Moved again 2026-11-02, P1.06 to P0.29: a south outer pad, no via in pad, and it can run on F.Cu to U21."
+    },
+    "PWM_OE": {
+      "pin": "P0.12",
+      "why": "U22.OE, active LOW enables the PCA9685 outputs. The hard actuator kill. Moved 2026-11-02, P1.07 to P0.28: a south outer pad, no via in pad, and it leaves east of every E-ink net."
+    }
+  }
+}

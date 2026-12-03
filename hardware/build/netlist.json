@@ -1,0 +1,5130 @@
+{
+  "sections": [
+    "1. CHARGE INPUT (no USB connector - pogo contacts on the dock side)",
+    "2. POWER - EEG DOMAIN",
+    "3. POWER - MAIN DOMAIN",
+    "4. GROUNDS",
+    "5. ADS1299 (U10)",
+    "6. ELECTRODE ISLANDS",
+    "7. MCU (U11, nRF52840 module) - logical signals",
+    "8. AUDIO / HAPTIC OUTPUTS",
+    "9. OPTIONAL PPG (DNP)",
+    "10. CHECKLIST"
+  ],
+  "nets": [
+    {
+      "name": "VBUS_RAW",
+      "comment": "",
+      "section": "1. CHARGE INPUT (no USB connector - pogo contacts on the dock side)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J19",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "F1",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "VBUS",
+      "comment": "",
+      "section": "1. CHARGE INPUT (no USB connector - pogo contacts on the dock side)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "F1",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U3",
+          "pin": "VDD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U8",
+          "pin": "IN",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C2",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "GND_MAIN",
+      "comment": "charge side",
+      "section": "1. CHARGE INPUT (no USB connector - pogo contacts on the dock side)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J19",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "Q2",
+          "pin": "S2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R10",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R10",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U7",
+          "pin": "CS",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U8",
+          "pin": "ISET",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R11",
+          "pin": "<unassigned>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U8",
+          "pin": "ILIM",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R12",
+          "pin": "<unassigned>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U8",
+          "pin": "TMR",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R13",
+          "pin": "<unassigned>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U8",
+          "pin": "TS",
+          "note": "[verify]",
+          "inferred": false
+        },
+        {
+          "ref": "R14",
+          "pin": "<unassigned>",
+          "note": "[verify]",
+          "inferred": true
+        },
+        {
+          "ref": "U8",
+          "pin": "EN1",
+          "note": "[verify]",
+          "inferred": false
+        },
+        {
+          "ref": "U8",
+          "pin": "EN2",
+          "note": "[verify]",
+          "inferred": false
+        },
+        {
+          "ref": "U8",
+          "pin": "CE",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U8",
+          "pin": "SYSOFF",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U9",
+          "pin": "QSTRT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U9",
+          "pin": "CTG",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U8",
+          "pin": "VSS",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U9",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U13",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D14",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D15",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D16",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D17",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U14",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U15",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "NT1",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J23",
+          "pin": "3",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J23",
+          "pin": "4",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J21",
+          "pin": "3",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J21",
+          "pin": "4",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U15",
+          "pin": "IN/TRIG",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "VBAT_EEG_RAW",
+      "comment": "cell +, charger output",
+      "section": "2. POWER - EEG DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J2",
+          "pin": "+",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U3",
+          "pin": "VBAT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R3",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C3",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "SW1",
+          "pin": "A_COM",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "DW01A_VCC_EEG",
+      "comment": "",
+      "section": "2. POWER - EEG DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R3",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U2",
+          "pin": "VCC",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C1",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "CELL_EEG_NEG",
+      "comment": "cell -",
+      "section": "2. POWER - EEG DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J2",
+          "pin": "-",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U2",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C1",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "Q1",
+          "pin": "S1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "Q1_GATE_OD_EEG",
+      "comment": "",
+      "section": "2. POWER - EEG DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U2",
+          "pin": "OD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "Q1",
+          "pin": "G1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "Q1_GATE_OC_EEG",
+      "comment": "",
+      "section": "2. POWER - EEG DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U2",
+          "pin": "OC",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "Q1",
+          "pin": "G2",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "Q1_DRAIN_EEG",
+      "comment": "common drain, internal to FS8205A",
+      "section": "2. POWER - EEG DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "Q1",
+          "pin": "D",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "GND_EEG",
+      "comment": "pack -",
+      "section": "2. POWER - EEG DOMAIN",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "Q1",
+          "pin": "S2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R4",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U3",
+          "pin": "VSS",
+          "note": "[verify]",
+          "inferred": false
+        },
+        {
+          "ref": "U4",
+          "pin": "GND",
+          "note": "[verify]",
+          "inferred": false
+        },
+        {
+          "ref": "U5",
+          "pin": "GND",
+          "note": "[verify]",
+          "inferred": false
+        },
+        {
+          "ref": "U6",
+          "pin": "GND/PGND",
+          "note": "[verify]",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "DGND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U12",
+          "pin": "GND",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U16",
+          "pin": "GND",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U17",
+          "pin": "GND",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U18",
+          "pin": "GND",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "J5",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J18",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J16",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J17",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "NT1",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "DAISY_IN",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J20",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J20",
+          "pin": "3",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J20",
+          "pin": "5",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J20",
+          "pin": "7",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J20",
+          "pin": "9",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J20",
+          "pin": "11",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J20",
+          "pin": "13",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J20",
+          "pin": "17",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J20",
+          "pin": "20",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "3",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "5",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "7",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "9",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "11",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "13",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "17",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "20",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "DW01A_CS_EEG",
+      "comment": "",
+      "section": "2. POWER - EEG DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R4",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U2",
+          "pin": "CS",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "CHG_PROG_EEG",
+      "comment": "",
+      "section": "2. POWER - EEG DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U3",
+          "pin": "PROG",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R5",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R5",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "CHG_STAT_EEG",
+      "comment": "",
+      "section": "2. POWER - EEG DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U3",
+          "pin": "STAT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R6",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R6",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D1",
+          "pin": "<unassigned>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO CHG_EEG>",
+          "note": "unassigned pin",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "VBAT_EEG",
+      "comment": "switched",
+      "section": "2. POWER - EEG DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "SW1",
+          "pin": "A_ON",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U4",
+          "pin": "IN",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U4",
+          "pin": "EN",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U5",
+          "pin": "IN",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U5",
+          "pin": "EN",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U6",
+          "pin": "VIN",
+          "note": "[verify]",
+          "inferred": false
+        },
+        {
+          "ref": "U6",
+          "pin": "EN",
+          "note": "[verify]",
+          "inferred": false
+        },
+        {
+          "ref": "R7",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C4",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "VBAT_EEG_SENSE",
+      "comment": "",
+      "section": "2. POWER - EEG DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R7",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R8",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R8",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C10",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C10",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<AIN VBAT_EEG_SENSE>",
+          "note": "unassigned pin",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "3V3_MCU",
+      "comment": "",
+      "section": "2. POWER - EEG DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U4",
+          "pin": "OUT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C5",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "VDD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C50",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C51",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U12",
+          "pin": "VCC",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U12",
+          "pin": "/WP(IO2)",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C52",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J5",
+          "pin": "VCI",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U16",
+          "pin": "VDD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U16",
+          "pin": "VDD_IO",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U16",
+          "pin": "CS",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C87",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C88",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R37",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R38",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J18",
+          "pin": "VCC",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U18",
+          "pin": "IN",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "SW2",
+      "comment": "",
+      "section": "2. POWER - EEG DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "SW2",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "DVDD_ADS",
+      "comment": "",
+      "section": "2. POWER - EEG DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U5",
+          "pin": "OUT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C6",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "DVDD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "CLKSEL",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R27",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R28",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "AVDD_P2V5",
+      "comment": "",
+      "section": "2. POWER - EEG DOMAIN",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "U6",
+          "pin": "VOUT+",
+          "note": "[verify]",
+          "inferred": false
+        },
+        {
+          "ref": "C7",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "AVDD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "AVDD1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C22",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C23",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C24",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C25",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C26",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C27",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C28",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C29",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C30",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C31",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C32",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C33",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U19",
+          "pin": "V+",
+          "note": "DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U20",
+          "pin": "V+",
+          "note": "DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U21",
+          "pin": "V+",
+          "note": "DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U22",
+          "pin": "V+",
+          "note": "DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U23",
+          "pin": "V+",
+          "note": "DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U24",
+          "pin": "V+",
+          "note": "DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U25",
+          "pin": "V+",
+          "note": "DNP",
+          "inferred": false
+        },
+        {
+          "ref": "C43",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "C44",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "C45",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "C46",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "C47",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "C48",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "C49",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "J20",
+          "pin": "18",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "18",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "AVSS_N2V5",
+      "comment": "",
+      "section": "2. POWER - EEG DOMAIN",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "U6",
+          "pin": "VOUT-",
+          "note": "[verify]",
+          "inferred": false
+        },
+        {
+          "ref": "C8",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "AVSS",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "AVSS1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "VREFN",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C16",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C17",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C18",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C19",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U19",
+          "pin": "V-",
+          "note": "DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U20",
+          "pin": "V-",
+          "note": "DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U21",
+          "pin": "V-",
+          "note": "DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U22",
+          "pin": "V-",
+          "note": "DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U23",
+          "pin": "V-",
+          "note": "DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U24",
+          "pin": "V-",
+          "note": "DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U25",
+          "pin": "V-",
+          "note": "DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U6",
+          "pin": "C1+",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U6",
+          "pin": "C1-",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C9",
+          "pin": "<unassigned>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U6",
+          "pin": "FB+",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U6",
+          "pin": "FB-",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J20",
+          "pin": "19",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "19",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "VBAT_MAIN_RAW",
+      "comment": "cell +",
+      "section": "3. POWER - MAIN DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J3",
+          "pin": "+",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U8",
+          "pin": "BAT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R9",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U9",
+          "pin": "CELL",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C14",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "DW01A_VCC_MAIN",
+      "comment": "",
+      "section": "3. POWER - MAIN DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R9",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U7",
+          "pin": "VCC",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C11",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "CELL_MAIN_NEG",
+      "comment": "",
+      "section": "3. POWER - MAIN DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J3",
+          "pin": "-",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U7",
+          "pin": "GND",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C11",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "Q2",
+          "pin": "S1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "Q2_GATE_OD_MAIN",
+      "comment": "",
+      "section": "3. POWER - MAIN DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U7",
+          "pin": "OD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "Q2",
+          "pin": "G1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "Q2_GATE_OC_MAIN",
+      "comment": "",
+      "section": "3. POWER - MAIN DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U7",
+          "pin": "OC",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "Q2",
+          "pin": "G2",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "CHG_STAT_MAIN",
+      "comment": "",
+      "section": "3. POWER - MAIN DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U8",
+          "pin": "CHG",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D2",
+          "pin": "cathode",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D2",
+          "pin": "anode",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R15",
+          "pin": "<unassigned>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO CHG_MAIN>",
+          "note": "unassigned pin",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "PGOOD_MAIN",
+      "comment": "",
+      "section": "3. POWER - MAIN DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U8",
+          "pin": "PGOOD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO PGOOD>",
+          "note": "unassigned pin",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "VSYS_MAIN_PRE",
+      "comment": "",
+      "section": "3. POWER - MAIN DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U8",
+          "pin": "OUT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C12",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C13",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "SW1",
+          "pin": "B_COM",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "VSYS_MAIN",
+      "comment": "switched, noisy rail",
+      "section": "3. POWER - MAIN DOMAIN",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "SW1",
+          "pin": "B_ON",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U9",
+          "pin": "VDD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U13",
+          "pin": "VCC",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D14",
+          "pin": "VDD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D15",
+          "pin": "VDD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D16",
+          "pin": "VDD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D17",
+          "pin": "VDD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C63",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C64",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C65",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C66",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C79",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U14",
+          "pin": "VDD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C80",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C81",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C82",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U15",
+          "pin": "VDD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C85",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C86",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U17",
+          "pin": "VLED",
+          "note": "[verify] (DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "J23",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J21",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "FG_ALRT",
+      "comment": "",
+      "section": "3. POWER - MAIN DOMAIN",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U9",
+          "pin": "ALRT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO FG_ALRT>",
+          "note": "unassigned pin",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<FG_ALRT>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "name": "VREFP",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U10",
+          "pin": "VREFP",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C20",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C21",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C20",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C21",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "VCAP1..VCAP4",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U10",
+          "pin": "VCAP1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C16",
+          "pin": "<unassigned>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U10",
+          "pin": "VCAP2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C17",
+          "pin": "<unassigned>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U10",
+          "pin": "VCAP3",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C18",
+          "pin": "<unassigned>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U10",
+          "pin": "VCAP4",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C19",
+          "pin": "<unassigned>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "name": "BIAS_OUT",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U10",
+          "pin": "BIASOUT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R25",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C42",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R26",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "BIAS_INV",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U10",
+          "pin": "BIASINV",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R25",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "C42",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "BIAS_ELECTRODE",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R26",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J17",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J20",
+          "pin": "12",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "12",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "REF_ELECTRODE",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J16",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R24",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J20",
+          "pin": "10",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "10",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "SRB1",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R24",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "SRB1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_CH1_IN",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R16",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN1P",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_CH2_IN",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R17",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN2P",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_CH3_IN",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R18",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN3P",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_CH4_IN",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R19",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN4P",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_CH5_IN",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R20",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN5P",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_CH6_IN",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R21",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN6P",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_CH7_IN",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R22",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN7P",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_CH8_IN",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "R23",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "IN8P",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "_BLOCK:U10.IN1N..IN8N           unconnected (internal SRB1 routing)",
+      "comment": "prose block",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U10",
+          "pin": "START",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R29",
+          "pin": "<unassigned>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO ADS_START>",
+          "note": "unassigned pin",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "RESET",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO ADS_RESET>",
+          "note": "unassigned pin",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "PWDN",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<GPIO ADS_PWDN>",
+          "note": "unassigned pin",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "CLK",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U10",
+          "pin": "GPIO1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "TP1",
+          "pin": "<unassigned>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U10",
+          "pin": "RESV1",
+          "note": "[verify]",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "J20",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": []
+    },
+    {
+      "name": "E_CH1",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "J20",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R30",
+          "pin": "2",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U19",
+          "pin": "OUT",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "R16",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_CH2",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "J20",
+          "pin": "4",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "4",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R31",
+          "pin": "2",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U20",
+          "pin": "OUT",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "R17",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_CH3",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "J20",
+          "pin": "6",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "6",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R32",
+          "pin": "2",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U21",
+          "pin": "OUT",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "R18",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_CH4",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "J20",
+          "pin": "8",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "8",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R33",
+          "pin": "2",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U22",
+          "pin": "OUT",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "R19",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_CH5",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "J20",
+          "pin": "14",
+          "note": "DNP",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "14",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R34",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U23",
+          "pin": "OUT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R20",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_CH6",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "J20",
+          "pin": "15",
+          "note": "DNP",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "15",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R35",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U24",
+          "pin": "OUT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R21",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_CH7",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "J20",
+          "pin": "16",
+          "note": "DNP",
+          "inferred": false
+        },
+        {
+          "ref": "J22",
+          "pin": "16",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R36",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U25",
+          "pin": "OUT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R22",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R23",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "LED_D0",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J23",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J21",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R39",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D14",
+          "pin": "DIN",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "J21",
+      "comment": "",
+      "section": "5. ADS1299 (U10)",
+      "dnp": false,
+      "nodes": []
+    },
+    {
+      "name": "E_AF7_PINS",
+      "comment": "",
+      "section": "6. ELECTRODE ISLANDS",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "P1",
+          "pin": "1",
+          "note": "",
+          "inferred": true
+        },
+        {
+          "ref": "P2",
+          "pin": "1",
+          "note": "",
+          "inferred": true
+        },
+        {
+          "ref": "P3",
+          "pin": "1",
+          "note": "",
+          "inferred": true
+        },
+        {
+          "ref": "P4",
+          "pin": "1",
+          "note": "",
+          "inferred": true
+        },
+        {
+          "ref": "P5",
+          "pin": "1",
+          "note": "",
+          "inferred": true
+        },
+        {
+          "ref": "P6",
+          "pin": "1",
+          "note": "",
+          "inferred": true
+        },
+        {
+          "ref": "P7",
+          "pin": "1",
+          "note": "",
+          "inferred": true
+        },
+        {
+          "ref": "J9",
+          "pin": "1",
+          "note": "DNP",
+          "inferred": false
+        },
+        {
+          "ref": "R30",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U19",
+          "pin": "IN+",
+          "note": "(DNP) DNP",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_AF8_PINS",
+      "comment": "",
+      "section": "6. ELECTRODE ISLANDS",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "P8",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "P9",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "P10",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "P11",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "P12",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "P13",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "P14",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "J10",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "R31",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U20",
+          "pin": "IN+",
+          "note": "(DNP) DNP",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_TP9_PINS",
+      "comment": "",
+      "section": "6. ELECTRODE ISLANDS",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "P15",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "P16",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "P17",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "P18",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "P19",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "P20",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "P21",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "J11",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "R32",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U21",
+          "pin": "IN+",
+          "note": "(DNP) DNP",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_TP10_PINS",
+      "comment": "",
+      "section": "6. ELECTRODE ISLANDS",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "P22",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "P23",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "P24",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "P25",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "P26",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "P27",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "P28",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "J12",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "R33",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U22",
+          "pin": "IN+",
+          "note": "(DNP) DNP",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_FZ_PINS",
+      "comment": "optional island, DNP",
+      "section": "6. ELECTRODE ISLANDS",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "P29",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "P30",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "P31",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "P32",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "P33",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "P34",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "P35",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J13",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R34",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U23",
+          "pin": "IN+",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_O1_PINS",
+      "comment": "optional island, DNP",
+      "section": "6. ELECTRODE ISLANDS",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "P36",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "P37",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "P38",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "P39",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "P40",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "P41",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "P42",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J14",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R35",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U24",
+          "pin": "IN+",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "E_O2_PINS",
+      "comment": "optional island, DNP",
+      "section": "6. ELECTRODE ISLANDS",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "P43",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "P44",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "P45",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "P46",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "P47",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "P48",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "P49",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J15",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R36",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U25",
+          "pin": "IN+",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "ADS_SCLK",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<ADS_SCLK>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U10",
+          "pin": "SCLK",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "ADS_MOSI",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<ADS_MOSI>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U10",
+          "pin": "DIN",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "ADS_MISO",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U10",
+          "pin": "DOUT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<ADS_MISO>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "name": "ADS_CS",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<ADS_CS>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U10",
+          "pin": "CS",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "ADS_DRDY",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U10",
+          "pin": "DRDY",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<ADS_DRDY>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "name": "EPD_SCK",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<EPD_SCK>",
+          "note": "[verify]",
+          "inferred": true
+        },
+        {
+          "ref": "J5",
+          "pin": "SCL/SCK",
+          "note": "[verify]",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "EPD_MOSI",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<EPD_MOSI>",
+          "note": "[verify]",
+          "inferred": true
+        },
+        {
+          "ref": "J5",
+          "pin": "SDA/SDI",
+          "note": "[verify]",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "EPD_CS",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<EPD_CS>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "J5",
+          "pin": "CS",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "EPD_DC",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<EPD_DC>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "J5",
+          "pin": "D/C",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "EPD_RST",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<EPD_RST>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "J5",
+          "pin": "RES",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "EPD_BUSY",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "J5",
+          "pin": "BUSY",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<EPD_BUSY>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "name": "QSPI_SCK",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<QSPI_SCK>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U12",
+          "pin": "CLK",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "QSPI_CS",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<QSPI_CS>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U12",
+          "pin": "/CS",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "QSPI_IO0",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<QSPI_IO0>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U12",
+          "pin": "DI(IO0)",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "QSPI_IO1",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<QSPI_IO1>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U12",
+          "pin": "DO(IO1)",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "QSPI_IO2",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<QSPI_IO2>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U12",
+          "pin": "/WP(IO2)",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "QSPI_IO3",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<QSPI_IO3>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U12",
+          "pin": "/HOLD(IO3)",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "I2C_SDA",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<I2C_SDA>",
+          "note": "(DNP) DNP",
+          "inferred": true
+        },
+        {
+          "ref": "R37",
+          "pin": "2",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U9",
+          "pin": "SDA",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U15",
+          "pin": "SDA",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U16",
+          "pin": "SDA",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U17",
+          "pin": "SDA",
+          "note": "(DNP) DNP",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "I2C_SCL",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<I2C_SCL>",
+          "note": "(DNP) DNP",
+          "inferred": true
+        },
+        {
+          "ref": "R38",
+          "pin": "2",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U9",
+          "pin": "SCL",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U15",
+          "pin": "SCL",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U16",
+          "pin": "SCL",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U17",
+          "pin": "SCL",
+          "note": "(DNP) DNP",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "_CHAIN:U16.SDO/SA0>GND_EEG   (address 0x18)",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U16",
+          "pin": "SDO/SA0",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "I2S_BCLK",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<I2S_BCLK>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U14",
+          "pin": "BCLK",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "I2S_LRCK",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<I2S_LRCK>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U14",
+          "pin": "LRCLK",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "I2S_SDOUT",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<I2S_SDOUT>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U14",
+          "pin": "DIN",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "AMP_SD",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<AMP_SD>",
+          "note": "[verify]",
+          "inferred": true
+        },
+        {
+          "ref": "U14",
+          "pin": "SD_MODE",
+          "note": "[verify]",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "LED_DATA_3V3",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<LED_DATA_3V3>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U13",
+          "pin": "A",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "LED_DATA_5V",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U13",
+          "pin": "Y",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "R39",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "LED",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "D14",
+          "pin": "DOUT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D15",
+          "pin": "DIN",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "_CHAIN:D15.DOUT>D16.DIN",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "D15",
+          "pin": "DOUT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D16",
+          "pin": "DIN",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "_CHAIN:D16.DOUT>D17.DIN",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "D16",
+          "pin": "DOUT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "D17",
+          "pin": "DIN",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "HAPTIC_EN",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<HAPTIC_EN>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U15",
+          "pin": "EN",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "_CHAIN:U15.REG>C (per datasheet)",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U15",
+          "pin": "REG",
+          "note": "[verify]",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "ACC_INT1",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U16",
+          "pin": "INT1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<ACC_INT1>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "name": "PPG_INT",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "U17",
+          "pin": "INT",
+          "note": "(DNP) DNP",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<PPG_INT>",
+          "note": "(DNP) DNP",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "name": "CHG_EEG",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U3",
+          "pin": "STAT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<CHG_EEG>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "name": "CHG_MAIN",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U8",
+          "pin": "CHG",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<CHG_MAIN>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "name": "PGOOD",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U8",
+          "pin": "PGOOD",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U11",
+          "pin": "<PGOOD>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "name": "BTN",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "SW2",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "SW2",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "SWDIO",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "SWDIO",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J18",
+          "pin": "<SWDIO>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "name": "SWCLK",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "SWCLK",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J18",
+          "pin": "<SWCLK>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "name": "_CHAIN:nRESET     U11.P0.18/RESET>J18",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "P0",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J18",
+          "pin": "<unassigned>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "name": "UART_TX",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U11",
+          "pin": "<UART_TX>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "TP5",
+          "pin": "<UART_TX>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "name": "UART_RX",
+      "comment": "",
+      "section": "7. MCU (U11, nRF52840 module) - logical signals",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "TP6",
+          "pin": "<UART_RX>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        },
+        {
+          "ref": "U11",
+          "pin": "<UART_RX>",
+          "note": "pin not yet assigned",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "name": "SPK_P",
+      "comment": "",
+      "section": "8. AUDIO / HAPTIC OUTPUTS",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "U14",
+          "pin": "OUTP",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "FB1",
+          "pin": "1",
+          "note": "DNP",
+          "inferred": false
+        },
+        {
+          "ref": "J6",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J7",
+          "pin": "1",
+          "note": "(DNP) DNP",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "SPK_N",
+      "comment": "",
+      "section": "8. AUDIO / HAPTIC OUTPUTS",
+      "dnp": true,
+      "nodes": [
+        {
+          "ref": "U14",
+          "pin": "OUTN",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "FB2",
+          "pin": "1",
+          "note": "DNP",
+          "inferred": false
+        },
+        {
+          "ref": "J6",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J7",
+          "pin": "2",
+          "note": "(DNP) DNP",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "AMP_GAIN",
+      "comment": "",
+      "section": "8. AUDIO / HAPTIC OUTPUTS",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U14",
+          "pin": "GAIN_SLOT",
+          "note": "[verify]",
+          "inferred": false
+        },
+        {
+          "ref": "R40",
+          "pin": "<unassigned>",
+          "note": "[verify]",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "name": "LRA_P",
+      "comment": "",
+      "section": "8. AUDIO / HAPTIC OUTPUTS",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U15",
+          "pin": "OUT+",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J8",
+          "pin": "1",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "LRA_N",
+      "comment": "",
+      "section": "8. AUDIO / HAPTIC OUTPUTS",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U15",
+          "pin": "OUT-",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "J8",
+          "pin": "2",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "name": "1V8_PPG",
+      "comment": "",
+      "section": "9. OPTIONAL PPG (DNP)",
+      "dnp": false,
+      "nodes": [
+        {
+          "ref": "U18",
+          "pin": "OUT",
+          "note": "",
+          "inferred": false
+        },
+        {
+          "ref": "U17",
+          "pin": "VDD",
+          "note": "",
+          "inferred": false
+        }
+      ]
+    }
+  ],
+  "components": {
+    "C1": [
+      "1",
+      "2"
+    ],
+    "C10": [
+      "1",
+      "2"
+    ],
+    "C11": [
+      "1",
+      "2"
+    ],
+    "C12": [
+      "1"
+    ],
+    "C13": [
+      "1"
+    ],
+    "C14": [
+      "1"
+    ],
+    "C16": [
+      "2",
+      "<unassigned>"
+    ],
+    "C17": [
+      "2",
+      "<unassigned>"
+    ],
+    "C18": [
+      "2",
+      "<unassigned>"
+    ],
+    "C19": [
+      "2",
+      "<unassigned>"
+    ],
+    "C2": [
+      "1"
+    ],
+    "C20": [
+      "1",
+      "2"
+    ],
+    "C21": [
+      "1",
+      "2"
+    ],
+    "C22": [
+      "1"
+    ],
+    "C23": [
+      "1"
+    ],
+    "C24": [
+      "1"
+    ],
+    "C25": [
+      "1"
+    ],
+    "C26": [
+      "1"
+    ],
+    "C27": [
+      "1"
+    ],
+    "C28": [
+      "1"
+    ],
+    "C29": [
+      "1"
+    ],
+    "C3": [
+      "1"
+    ],
+    "C30": [
+      "1"
+    ],
+    "C31": [
+      "1"
+    ],
+    "C32": [
+      "1"
+    ],
+    "C33": [
+      "1"
+    ],
+    "C4": [
+      "1"
+    ],
+    "C42": [
+      "1",
+      "2"
+    ],
+    "C43": [
+      "1"
+    ],
+    "C44": [
+      "1"
+    ],
+    "C45": [
+      "1"
+    ],
+    "C46": [
+      "1"
+    ],
+    "C47": [
+      "1"
+    ],
+    "C48": [
+      "1"
+    ],
+    "C49": [
+      "1"
+    ],
+    "C5": [
+      "1"
+    ],
+    "C50": [
+      "1"
+    ],
+    "C51": [
+      "1"
+    ],
+    "C52": [
+      "1"
+    ],
+    "C6": [
+      "1"
+    ],
+    "C63": [
+      "1"
+    ],
+    "C64": [
+      "1"
+    ],
+    "C65": [
+      "1"
+    ],
+    "C66": [
+      "1"
+    ],
+    "C7": [
+      "1"
+    ],
+    "C79": [
+      "1"
+    ],
+    "C8": [
+      "1"
+    ],
+    "C80": [
+      "1"
+    ],
+    "C81": [
+      "1"
+    ],
+    "C82": [
+      "1"
+    ],
+    "C85": [
+      "1"
+    ],
+    "C86": [
+      "1"
+    ],
+    "C87": [
+      "1"
+    ],
+    "C88": [
+      "1"
+    ],
+    "C9": [
+      "<unassigned>"
+    ],
+    "D1": [
+      "<unassigned>"
+    ],
+    "D14": [
+      "DIN",
+      "DOUT",
+      "GND",
+      "VDD"
+    ],
+    "D15": [
+      "DIN",
+      "DOUT",
+      "GND",
+      "VDD"
+    ],
+    "D16": [
+      "DIN",
+      "DOUT",
+      "GND",
+      "VDD"
+    ],
+    "D17": [
+      "DIN",
+      "GND",
+      "VDD"
+    ],
+    "D2": [
+      "anode",
+      "cathode"
+    ],
+    "F1": [
+      "1",
+      "2"
+    ],
+    "FB1": [
+      "1"
+    ],
+    "FB2": [
+      "1"
+    ],
+    "J10": [
+      "1"
+    ],
+    "J11": [
+      "1"
+    ],
+    "J12": [
+      "1"
+    ],
+    "J13": [
+      "1"
+    ],
+    "J14": [
+      "1"
+    ],
+    "J15": [
+      "1"
+    ],
+    "J16": [
+      "1",
+      "2"
+    ],
+    "J17": [
+      "1",
+      "2"
+    ],
+    "J18": [
+      "<SWCLK>",
+      "<SWDIO>",
+      "<unassigned>",
+      "GND",
+      "VCC"
+    ],
+    "J19": [
+      "1",
+      "2"
+    ],
+    "J2": [
+      "+",
+      "-"
+    ],
+    "J20": [
+      "1",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "2",
+      "20",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "J21": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "J22": [
+      "1",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "2",
+      "20",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "J23": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "J3": [
+      "+",
+      "-"
+    ],
+    "J5": [
+      "BUSY",
+      "CS",
+      "D/C",
+      "GND",
+      "RES",
+      "SCL/SCK",
+      "SDA/SDI",
+      "VCI"
+    ],
+    "J6": [
+      "1",
+      "2"
+    ],
+    "J7": [
+      "1",
+      "2"
+    ],
+    "J8": [
+      "1",
+      "2"
+    ],
+    "J9": [
+      "1"
+    ],
+    "NT1": [
+      "1",
+      "2"
+    ],
+    "P1": [
+      "1"
+    ],
+    "P10": [
+      "1"
+    ],
+    "P11": [
+      "1"
+    ],
+    "P12": [
+      "1"
+    ],
+    "P13": [
+      "1"
+    ],
+    "P14": [
+      "1"
+    ],
+    "P15": [
+      "1"
+    ],
+    "P16": [
+      "1"
+    ],
+    "P17": [
+      "1"
+    ],
+    "P18": [
+      "1"
+    ],
+    "P19": [
+      "1"
+    ],
+    "P2": [
+      "1"
+    ],
+    "P20": [
+      "1"
+    ],
+    "P21": [
+      "1"
+    ],
+    "P22": [
+      "1"
+    ],
+    "P23": [
+      "1"
+    ],
+    "P24": [
+      "1"
+    ],
+    "P25": [
+      "1"
+    ],
+    "P26": [
+      "1"
+    ],
+    "P27": [
+      "1"
+    ],
+    "P28": [
+      "1"
+    ],
+    "P29": [
+      "1"
+    ],
+    "P3": [
+      "1"
+    ],
+    "P30": [
+      "1"
+    ],
+    "P31": [
+      "1"
+    ],
+    "P32": [
+      "1"
+    ],
+    "P33": [
+      "1"
+    ],
+    "P34": [
+      "1"
+    ],
+    "P35": [
+      "1"
+    ],
+    "P36": [
+      "1"
+    ],
+    "P37": [
+      "1"
+    ],
+    "P38": [
+      "1"
+    ],
+    "P39": [
+      "1"
+    ],
+    "P4": [
+      "1"
+    ],
+    "P40": [
+      "1"
+    ],
+    "P41": [
+      "1"
+    ],
+    "P42": [
+      "1"
+    ],
+    "P43": [
+      "1"
+    ],
+    "P44": [
+      "1"
+    ],
+    "P45": [
+      "1"
+    ],
+    "P46": [
+      "1"
+    ],
+    "P47": [
+      "1"
+    ],
+    "P48": [
+      "1"
+    ],
+    "P49": [
+      "1"
+    ],
+    "P5": [
+      "1"
+    ],
+    "P6": [
+      "1"
+    ],
+    "P7": [
+      "1"
+    ],
+    "P8": [
+      "1"
+    ],
+    "P9": [
+      "1"
+    ],
+    "Q1": [
+      "D",
+      "G1",
+      "G2",
+      "S1",
+      "S2"
+    ],
+    "Q2": [
+      "G1",
+      "G2",
+      "S1",
+      "S2"
+    ],
+    "R10": [
+      "1",
+      "2"
+    ],
+    "R11": [
+      "<unassigned>"
+    ],
+    "R12": [
+      "<unassigned>"
+    ],
+    "R13": [
+      "<unassigned>"
+    ],
+    "R14": [
+      "<unassigned>"
+    ],
+    "R15": [
+      "<unassigned>"
+    ],
+    "R16": [
+      "1",
+      "2"
+    ],
+    "R17": [
+      "1",
+      "2"
+    ],
+    "R18": [
+      "1",
+      "2"
+    ],
+    "R19": [
+      "1",
+      "2"
+    ],
+    "R20": [
+      "1",
+      "2"
+    ],
+    "R21": [
+      "1",
+      "2"
+    ],
+    "R22": [
+      "1",
+      "2"
+    ],
+    "R23": [
+      "1",
+      "2"
+    ],
+    "R24": [
+      "1",
+      "2"
+    ],
+    "R25": [
+      "1",
+      "2"
+    ],
+    "R26": [
+      "1",
+      "2"
+    ],
+    "R27": [
+      "1"
+    ],
+    "R28": [
+      "1"
+    ],
+    "R29": [
+      "<unassigned>"
+    ],
+    "R3": [
+      "1",
+      "2"
+    ],
+    "R30": [
+      "1",
+      "2"
+    ],
+    "R31": [
+      "1",
+      "2"
+    ],
+    "R32": [
+      "1",
+      "2"
+    ],
+    "R33": [
+      "1",
+      "2"
+    ],
+    "R34": [
+      "1",
+      "2"
+    ],
+    "R35": [
+      "1",
+      "2"
+    ],
+    "R36": [
+      "1",
+      "2"
+    ],
+    "R37": [
+      "1",
+      "2"
+    ],
+    "R38": [
+      "1",
+      "2"
+    ],
+    "R39": [
+      "1",
+      "2"
+    ],
+    "R4": [
+      "1",
+      "2"
+    ],
+    "R40": [
+      "<unassigned>"
+    ],
+    "R5": [
+      "1",
+      "2"
+    ],
+    "R6": [
+      "1",
+      "2"
+    ],
+    "R7": [
+      "1",
+      "2"
+    ],
+    "R8": [
+      "1",
+      "2"
+    ],
+    "R9": [
+      "1",
+      "2"
+    ],
+    "SW1": [
+      "A_COM",
+      "A_ON",
+      "B_COM",
+      "B_ON"
+    ],
+    "SW2": [
+      "1",
+      "2"
+    ],
+    "TP1": [
+      "<unassigned>"
+    ],
+    "TP5": [
+      "<UART_TX>"
+    ],
+    "TP6": [
+      "<UART_RX>"
+    ],
+    "U10": [
+      "AVDD",
+      "AVDD1",
+      "AVSS",
+      "AVSS1",
+      "BIASINV",
+      "BIASOUT",
+      "CLK",
+      "CLKSEL",
+      "CS",
+      "DAISY_IN",
+      "DGND",
+      "DIN",
+      "DOUT",
+      "DRDY",
+      "DVDD",
+      "GPIO1",
+      "IN1P",
+      "IN2P",
+      "IN3P",
+      "IN4P",
+      "IN5P",
+      "IN6P",
+      "IN7P",
+      "IN8P",
+      "PWDN",
+      "RESET",
+      "RESV1",
+      "SCLK",
+      "SRB1",
+      "START",
+      "VCAP1",
+      "VCAP2",
+      "VCAP3",
+      "VCAP4",
+      "VREFN",
+      "VREFP"
+    ],
+    "U11": [
+      "<ACC_INT1>",
+      "<ADS_CS>",
+      "<ADS_DRDY>",
+      "<ADS_MISO>",
+      "<ADS_MOSI>",
+      "<ADS_SCLK>",
+      "<AIN VBAT_EEG_SENSE>",
+      "<AMP_SD>",
+      "<CHG_EEG>",
+      "<CHG_MAIN>",
+      "<EPD_BUSY>",
+      "<EPD_CS>",
+      "<EPD_DC>",
+      "<EPD_MOSI>",
+      "<EPD_RST>",
+      "<EPD_SCK>",
+      "<FG_ALRT>",
+      "<GPIO ADS_PWDN>",
+      "<GPIO ADS_RESET>",
+      "<GPIO ADS_START>",
+      "<GPIO CHG_EEG>",
+      "<GPIO CHG_MAIN>",
+      "<GPIO FG_ALRT>",
+      "<GPIO PGOOD>",
+      "<HAPTIC_EN>",
+      "<I2C_SCL>",
+      "<I2C_SDA>",
+      "<I2S_BCLK>",
+      "<I2S_LRCK>",
+      "<I2S_SDOUT>",
+      "<LED_DATA_3V3>",
+      "<PGOOD>",
+      "<PPG_INT>",
+      "<QSPI_CS>",
+      "<QSPI_IO0>",
+      "<QSPI_IO1>",
+      "<QSPI_IO2>",
+      "<QSPI_IO3>",
+      "<QSPI_SCK>",
+      "<UART_RX>",
+      "<UART_TX>",
+      "GND",
+      "P0",
+      "SWCLK",
+      "SWDIO",
+      "VDD"
+    ],
+    "U12": [
+      "/CS",
+      "/HOLD(IO3)",
+      "/WP(IO2)",
+      "CLK",
+      "DI(IO0)",
+      "DO(IO1)",
+      "GND",
+      "VCC"
+    ],
+    "U13": [
+      "A",
+      "GND",
+      "VCC",
+      "Y"
+    ],
+    "U14": [
+      "BCLK",
+      "DIN",
+      "GAIN_SLOT",
+      "GND",
+      "LRCLK",
+      "OUTN",
+      "OUTP",
+      "SD_MODE",
+      "VDD"
+    ],
+    "U15": [
+      "EN",
+      "GND",
+      "IN/TRIG",
+      "OUT+",
+      "OUT-",
+      "REG",
+      "SCL",
+      "SDA",
+      "VDD"
+    ],
+    "U16": [
+      "CS",
+      "GND",
+      "INT1",
+      "SCL",
+      "SDA",
+      "SDO/SA0",
+      "VDD",
+      "VDD_IO"
+    ],
+    "U17": [
+      "GND",
+      "INT",
+      "SCL",
+      "SDA",
+      "VDD",
+      "VLED"
+    ],
+    "U18": [
+      "GND",
+      "IN",
+      "OUT"
+    ],
+    "U19": [
+      "IN+",
+      "OUT",
+      "V+",
+      "V-"
+    ],
+    "U2": [
+      "CS",
+      "GND",
+      "OC",
+      "OD",
+      "VCC"
+    ],
+    "U20": [
+      "IN+",
+      "OUT",
+      "V+",
+      "V-"
+    ],
+    "U21": [
+      "IN+",
+      "OUT",
+      "V+",
+      "V-"
+    ],
+    "U22": [
+      "IN+",
+      "OUT",
+      "V+",
+      "V-"
+    ],
+    "U23": [
+      "IN+",
+      "OUT",
+      "V+",
+      "V-"
+    ],
+    "U24": [
+      "IN+",
+      "OUT",
+      "V+",
+      "V-"
+    ],
+    "U25": [
+      "IN+",
+      "OUT",
+      "V+",
+      "V-"
+    ],
+    "U3": [
+      "PROG",
+      "STAT",
+      "VBAT",
+      "VDD",
+      "VSS"
+    ],
+    "U4": [
+      "EN",
+      "GND",
+      "IN",
+      "OUT"
+    ],
+    "U5": [
+      "EN",
+      "GND",
+      "IN",
+      "OUT"
+    ],
+    "U6": [
+      "C1+",
+      "C1-",
+      "EN",
+      "FB+",
+      "FB-",
+      "GND/PGND",
+      "VIN",
+      "VOUT+",
+      "VOUT-"
+    ],
+    "U7": [
+      "CS",
+      "GND",
+      "OC",
+      "OD",
+      "VCC"
+    ],
+    "U8": [
+      "BAT",
+      "CE",
+      "CHG",
+      "EN1",
+      "EN2",
+      "ILIM",
+      "IN",
+      "ISET",
+      "OUT",
+      "PGOOD",
+      "SYSOFF",
+      "TMR",
+      "TS",
+      "VSS"
+    ],
+    "U9": [
+      "ALRT",
+      "CELL",
+      "CTG",
+      "GND",
+      "QSTRT",
+      "SCL",
+      "SDA",
+      "VDD"
+    ]
+  },
+  "unparsed": [
+    {
+      "line": 21,
+      "text": "The crown has NO USB socket. 5 V arrives on two pogo pads, so \"worn\" and"
+    },
+    {
+      "line": 22,
+      "text": "\"charging\" are physically exclusive - this is what closes review finding A1"
+    },
+    {
+      "line": 23,
+      "text": "(a mains-derived ground could otherwise reach the wearer's earlobes)."
+    },
+    {
+      "line": 38,
+      "text": "Removed with USB: J1 (USB-C), U1 (USB ESD array), R1/R2 (CC pulldowns),"
+    },
+    {
+      "line": 39,
+      "text": "USB_DP/USB_DN, and the module's two USB data pads. PGOOD still detects input"
+    },
+    {
+      "line": 40,
+      "text": "present, so the firmware interlock is unaffected."
+    },
+    {
+      "line": 145,
+      "text": "U6 internal nets         (flying caps, feedback) - copy from LM27762 datasheet [verify]"
+    },
+    {
+      "line": 183,
+      "text": "U8 programming"
+    },
+    {
+      "line": 197,
+      "text": "switched off, power D2/R15 from VSYS_MAIN_PRE and read CHG through a"
+    },
+    {
+      "line": 198,
+      "text": "level-safe buffer instead."
+    },
+    {
+      "line": 226,
+      "text": "U9 misc"
+    },
+    {
+      "line": 241,
+      "text": "All EEG-domain decoupling returns"
+    },
+    {
+      "line": 249,
+      "text": "All MAIN-domain decoupling returns"
+    },
+    {
+      "line": 253,
+      "text": "domains (I2S, LED_DATA, I2C to U9/U15) reference their ground through NT1."
+    },
+    {
+      "line": 283,
+      "text": "BIASREF / BIASIN         internal config per datasheet (BIASREF_INT); BIASIN unconnected [verify]"
+    },
+    {
+      "line": 293,
+      "text": "SRB2                     unconnected (or test pad)"
+    },
+    {
+      "line": 295,
+      "text": "Channel inputs (reference = SRB1; INxN unused unless noted)"
+    },
+    {
+      "line": 310,
+      "text": "U10 control"
+    },
+    {
+      "line": 321,
+      "text": "5b. BOARD-TO-BOARD (three boards: MAIN rigid, ELEC flex, LED flex)"
+    },
+    {
+      "line": 324,
+      "text": "Sized for the FULL option set, not just the four channels fitted first. Fitting"
+    },
+    {
+      "line": 325,
+      "text": "the optional islands (E_CH5-7) or the active buffers (U19-U25, which need the"
+    },
+    {
+      "line": 326,
+      "text": "+/-2.5 V rails on the flex) needs 14 signals across, so a 10-pin part would force"
+    },
+    {
+      "line": 327,
+      "text": "a flex redesign later. The extra pins cost nothing now."
+    },
+    {
+      "line": 348,
+      "text": "Every electrode line has a guard beside it. R16-R23, R24 and R26 stay on MAIN"
+    },
+    {
+      "line": 349,
+      "text": "next to the ADS1299, so the series limit is between the flex and the silicon."
+    },
+    {
+      "line": 351,
+      "text": "J22  flex-tail pads on ELEC, 20 pads - the other end of J20"
+    },
+    {
+      "line": 373,
+      "text": "J23  flex-tail pads on LED, 4 pads - the other end of J21"
+    },
+    {
+      "line": 389,
+      "text": "-> series resistor -> ADS1299 input. Snap stud (DNP) in parallel with pins."
+    },
+    {
+      "line": 430,
+      "text": "E_CH8                    spare"
+    },
+    {
+      "line": 441,
+      "text": "reconfigured in UICR; VBAT_EEG_SENSE must use an AIN-capable pin."
+    },
+    {
+      "line": 443,
+      "text": "ADS SPI (SPIM3, mode 1)"
+    },
+    {
+      "line": 450,
+      "text": "EPD SPI (SPIM2, write-only)"
+    },
+    {
+      "line": 458,
+      "text": "QSPI flash"
+    },
+    {
+      "line": 472,
+      "text": "I2S audio"
+    },
+    {
+      "line": 478,
+      "text": "LEDs"
+    },
+    {
+      "line": 485,
+      "text": "D17.DOUT unconnected (or test pad)"
+    },
+    {
+      "line": 486,
+      "text": "Order: D14 Wands, D15 Cups, D16 Swords, D17 Pentacles (the four suit stones)"
+    },
+    {
+      "line": 488,
+      "text": "Haptics"
+    },
+    {
+      "line": 493,
+      "text": "Interrupts / status"
+    },
+    {
+      "line": 502,
+      "text": "Debug"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+ "record_start_wallclock": 1792776983.2188,
+ "rounds": [
+  {
+   "cue": 1792776989.0702631,
+   "practice": true
+  },
+  {
+   "cue": 1792776993.07027,
+   "practice": true
+  },
+  {
+   "cue": 1792776995.6943202,
+   "practice": false
+  },
+  {
+   "cue": 1792776999.6945899,
+   "practice": false
+  },
+  {
+   "cue": 1792777003.695615,
+   "practice": false
+  },
+  {
+   "cue": 1792777007.695785,
+   "practice": false
+  },
+  {
+   "cue": 1792777011.694474,
+   "practice": false
+  }
+ ]
+}

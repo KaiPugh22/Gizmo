@@ -1,0 +1,128 @@
+{
+ "part": "band_rays_plate2_L",
+ "cover": "plate2_L",
+ "family": "band_cover",
+ "design": "rays",
+ "stl": "../headband/stl/wood_plate2_L.stl",
+ "mm_per_pixel": 0.05,
+ "pixels": [
+  791,
+  495
+ ],
+ "size_mm": [
+  39.55,
+  24.75
+ ],
+ "black_means_depth_mm": 1.0,
+ "white_means": "untouched surface (and everything outside the flat face)",
+ "frame": "x_mm = -154.40 - s, y_mm = band z; s = arc length along the outer face (12.3 out from the skin line) from the forehead centre, + toward the wearer's right; image row 0 is z 15.45",
+ "view": "outer face unrolled, seen from outside the head; forehead end on the left",
+ "mask_file": "band_rays_plate2_L_mask.png (255 = the flat outer face; 0 = the rolls, countersinks, kerf and outside)",
+ "tools": "T2 30 degree V, 0.3 flat tip, only: groove width at the surface = 0.3 + 0.536 x depth",
+ "design_notes": "Each countersunk bolt is a sun on the horizon: the double rule, inset from the face, arches round it, and its rays fan out over the face, straight ones (ramped deeper outward, pointed at the tip) between shorter wavy ones. The keystone's sun stands upright and its fan is symmetric. On the side covers every ray bends toward the back, more the further the bolt is round the head (SWEEP x theta), and the fan reaches further back than forward, so the band reads as rays streaming away from the eye. Four-point stars, crossed V strokes deepest at the centre, fill the empty ground. Where a neck is too narrow for both rules (the anchor end of plate1_short) the inner rule splits into panels inside the one outer rule.",
+ "depths_mm": {
+  "outer rule": 0.7,
+  "inner rule": 0.35,
+  "straight ray": "0.12 at the root to 0.50 at 60% of its length to 0.03 at the point",
+  "wavy ray": 0.3,
+  "star": "0.50 at the centre to 0.02 at the points"
+ },
+ "canvas_rules_mm": {
+  "to a roll's start or the face's edge": 0.8,
+  "to a countersink rim": 1.5,
+  "above the kerf's top": 1.0,
+  "land": 0.3,
+  "max depth": 0.6,
+  "max depth, a rule": 0.8
+ },
+ "counts": {
+  "straight rays": 7,
+  "wavy rays": 5,
+  "stars": 7,
+  "suns (bolts)": 1
+ },
+ "suns": [
+  {
+   "x": 23.32,
+   "z": -0.0,
+   "theta": -99.97,
+   "rim_r": 3.209
+  }
+ ],
+ "layout": {
+  "outer_rule_in_from_canvas_edge": 0.388,
+  "rule_spacing": 1.031,
+  "ray_and_star_edge_to_inner_rule_centre": 0.744,
+  "inner_panels": 1,
+  "sweep_rad_per_mm": [
+   0.05
+  ],
+  "ray_envelope": {
+   "r": 12.5,
+   "shifted_back": 2.5
+  },
+  "cells_split_at_x": []
+ },
+ "cut_time_estimate": {
+  "minutes": 0.7,
+  "groove_length_mm": 262,
+  "grooves": 28,
+  "travel_mm": 74,
+  "assumed": "cut 1000 mm/min (T2 hardwood preset), travel 1200, plunge 300, 3 mm up and down per groove; one T2 pass at full depth (the preset's stepdown is 1.0)"
+ },
+ "face": {
+  "triangles_on_face": 890,
+  "w_spread_mm": [
+   -0.003,
+   0.0
+  ],
+  "flat_face_area_mm2": 541.7,
+  "canvas_area_mm2": 400.5
+ },
+ "checks": {
+  "inside_canvas": true,
+  "cut_pixels_outside_canvas": 0,
+  "margins": {
+   "to_roll_or_face_edge_mm": 0.846,
+   "required_roll": 0.8,
+   "to_countersink_rim_mm": 1.549,
+   "required_countersink": 1.5,
+   "above_kerf_top_mm": 1.062,
+   "required_kerf": 1.0,
+   "kerf_top_z": -5.7
+  },
+  "land": {
+   "least_land_mm": 0.444,
+   "at_xy": [
+    20.1,
+    10.09
+   ],
+   "between": [
+    "frame_outer",
+    "frame_inner"
+   ],
+   "pairs_under_rule": 0,
+   "least_land_not_between_the_two_rules_mm": 0.449
+  },
+  "land_in_map": {
+   "thin_mm2": 0.0525,
+   "reach_mm": 0.1
+  },
+  "tool_opening": {
+   "max_mm": 0.116,
+   "p99_mm": 0.093,
+   "pixels_over_0_15": 0
+  },
+  "deepest_mm": 0.7,
+  "deepest_not_frame_mm": 0.5,
+  "deepest_frame_mm": 0.7,
+  "depth_limits_ok": true,
+  "L_face_vs_mirrored_R_face": {
+   "pixels_differ": 0,
+   "of": 216672,
+   "iou": 1.0
+  },
+  "L_is_mirror_of_R": true,
+  "all_pass": true
+ }
+}
