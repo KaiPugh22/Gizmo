@@ -18,6 +18,7 @@ prompt for camera access the first time.
     python3 tools/blink_capture.py blocks [n]  # still/blink blocks, no camera
     python3 tools/blink_capture.py camcheck    # 3 s: can it find your face?
     python3 tools/blink_capture.py shake [tag] # still vs moving, counts transients
+    python3 tools/blink_capture.py reading     # a full reading, spoken aloud
     python3 tools/blink_capture.py gaze [n]    # left/right gaze on CH7
     python3 tools/blink_capture.py vgaze [n]   # up/down gaze on CH2
     python3 tools/blink_capture.py vpair [n]   # up/down, derived CH2-CH4
@@ -1336,12 +1337,85 @@ def analyse_shake(rows, meta, still_s, move_s, stamp, label="run"):
     print(f"  plot: {png}")
 
 
+# ---------------------------------------------------------------- spoken reading
+#
+# `read` prints its phase changes to a console the wearer is not looking at - and cannot
+# look at, since half the session is eyes-closed. The first real reading on 2026-12-03 was
+# taken with the subject's eyes OPEN throughout because the instruction to close them only
+# ever appeared as text. This speaks each phase as it happens, so the session can be run
+# with the crown on and nothing to watch.
+
+READ_CUES = [
+    ("contact check",   "hold still while I check the contact"),
+    ("Baseline next",   "eyes open. look at one spot and keep still"),
+    ("now up to",       "now close your eyes and keep them closed"),
+    ("sealed by",       "open your eyes"),
+    ("failed",          "that one did not work"),
+]
+
+
+def run_reading(fd, limit=240):
+    """Send `read` and speak each phase as the board announces it."""
+    cue_prepare([c for _, c in READ_CUES] + ["your card is"])
+    print("\n  Starting a reading. Everything is spoken - you do not need to watch this.")
+    print("  Put the crown on, sit comfortably, and follow the voice.\n")
+    os.write(fd, b"read\n")
+
+    buf, said, card, why = b"", set(), None, None
+    end = time.time() + limit
+    while time.time() < end:
+        try:
+            chunk = os.read(fd, 8192)
+        except OSError:
+            chunk = b""
+        if not chunk:
+            time.sleep(0.02)
+            continue
+        buf += chunk
+        while b"\n" in buf:
+            line, buf = buf.split(b"\n", 1)
+            text = line.decode("utf-8", "replace").rstrip()
+            if not text:
+                continue
+            # The supervisor chatters once a second; it is not news to the wearer.
+            if "supervise" in text or "PD_BIAS" in text or "bias set now" in text:
+                continue
+            print("   ", text)
+            for marker, words in READ_CUES:
+                if marker in text and marker not in said:
+                    said.add(marker)
+                    cue(words)
+            if "card:" in text:
+                card = text.split("card:", 1)[1].strip()
+                cue("your card is")
+                time.sleep(1.2)
+                cue_prepare([card])
+                cue(card)
+            if "why:" in text:
+                why = text.split("why:", 1)[1].strip()
+            if "reading: done" in text or "failed" in text:
+                end = min(end, time.time() + 3)
+    if card:
+        print(f"\n  CARD: {card}")
+        if why:
+            print(f"  WHY:  {why}")
+    else:
+        print("\n  no card this time")
+    return card, why
+
+
 def main():
     # --bias 03 before the mode word, e.g. "blink_capture.py --bias 03 alpha"
     if len(sys.argv) > 2 and sys.argv[1] == "--bias":
         BIAS_MASK[0] = int(sys.argv[2], 16)
         del sys.argv[1:3]
 
+    if len(sys.argv) > 1 and sys.argv[1] in ("reading", "read"):
+        fd, port = open_port()
+        print(f"  {port}")
+        run_reading(fd)
+        os.close(fd)
+        return
     if len(sys.argv) > 1 and sys.argv[1] == "shake":
         lbl = sys.argv[2] if len(sys.argv) > 2 else "run"
         fd, port = open_port()

@@ -17,7 +17,9 @@ appear under **Local > Carvera Z1** and **Machine Library > Local > Carvera Z1**
 Both were loaded back through Fusion's own CAM API to confirm it parses every
 tool, preset and axis limit.
 
-Read next: [feeds-and-speeds.md](feeds-and-speeds.md) for the numbers and the
+Read next: [toolpath-strategy.md](toolpath-strategy.md) for how to lay out any
+job (one feature at a time, contours round outlines, the freeing cut last),
+[feeds-and-speeds.md](feeds-and-speeds.md) for the numbers and the
 model behind them, [machine-setup.md](machine-setup.md) for the machine
 definition and the post processor.
 
