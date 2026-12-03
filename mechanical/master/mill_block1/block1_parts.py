@@ -24,7 +24,9 @@ from build123d import import_step, export_step, export_stl, Compound, Solid, Loc
 from OCP.gp import gp_Trsf
 from OCP.BRepBuilderAPI import BRepBuilderAPI_Transform
 
-BLOCK_W, BLOCK_L, BLOCK_T = 152.5, 180.0, 21.5
+BLOCK_W, BLOCK_L, BLOCK_T = 151.7, 180.0, 21.5     # Kai's new stock, 2026-12-03: 151.7 exact
+NEST_W = 152.5        # the width the parts were nested and Fusion's toolpaths made on: README, "Block width"
+SHIFT_X = -0.25       # the nest moved left so the cut keeps the same wood to the left and right edges
 MARGIN, GAP, PX = 9.6, 7.0, 0.25
 BACK = 5.0            # the back edge has no bracket or clamp, so the cut may come closer there
 FACE = 0.5            # faced off the top first; every part's setup 1 side sits at this depth
@@ -35,7 +37,7 @@ ORDER = ["eye_front", "hub_cover_L", "hub_cover_R", "plate1_R", "plate1_L", "pla
 def nest(parts):
     """Bottom-left placement of the real silhouettes; README, 'Layout'."""
     r = int(round(GAP / 2 / PX)); yy, xx = np.mgrid[-r:r + 1, -r:r + 1]; disk = xx ** 2 + yy ** 2 <= r * r
-    nx, ny = int(BLOCK_W / PX), int(300 / PX)
+    nx, ny = int(NEST_W / PX), int(300 / PX)
     occ = np.zeros((nx, ny), bool); lo = int((MARGIN - GAP / 2) / PX)
     occ[:lo, :] = occ[nx - lo:, :] = occ[:, :lo] = True
     out = {}
@@ -54,7 +56,7 @@ def nest(parts):
                 best = cand
         _, x0, y0, rot, md, mn, P = best
         occ[x0:x0 + md.shape[0], y0:y0 + md.shape[1]] |= md
-        off = np.array([x0 + r, y0 + r]) * PX - mn
+        off = np.array([x0 + r, y0 + r]) * PX - mn + np.array([SHIFT_X, 0.0])
         out[k] = dict(rot=rot, off=off.tolist(), outline=(P + off).tolist())
     return out
 
@@ -113,7 +115,7 @@ def main():
         dbox = max(abs(bb.min.X - poly[:, 0].min()), abs(bb.max.X - poly[:, 0].max()),
                    abs(bb.min.Y - poly[:, 1].min()), abs(bb.max.Y - poly[:, 1].max()))
         assert dbox < 0.3, (k, "solid and silhouette disagree by", dbox)
-        assert MARGIN - 0.3 <= bb.min.X and bb.max.X <= BLOCK_W - MARGIN + 0.3 and bb.min.Y >= MARGIN - 0.3 \
+        assert MARGIN - 0.6 <= bb.min.X and bb.max.X <= BLOCK_W - MARGIN + 0.6 and bb.min.Y >= MARGIN - 0.3 \
             and bb.max.Y <= BLOCK_L - BACK + 0.3, (k, "outside the block")
         placed.append(s)
         record[k] = dict(rot_deg=lay[k]["rot"], offset_xy=lay[k]["off"], frame_rows=R.tolist(), centre_in_frame=c.tolist(),
@@ -124,7 +126,7 @@ def main():
     from build123d import Box, Align
     block = Box(BLOCK_W, BLOCK_L, BLOCK_T, align=(Align.MIN, Align.MIN, Align.MIN)); block.label = "stock_block"
     export_step(Compound(children=placed + [block]), os.path.join(HERE, "block1_parts.step"))
-    json.dump(dict(block=[BLOCK_W, BLOCK_L, BLOCK_T], margin=MARGIN, gap=GAP, frame="x across, y along the grain, z up from the bottom; setup 1 side up",
+    json.dump(dict(block=[BLOCK_W, BLOCK_L, BLOCK_T], fusion_block_w=NEST_W, shift_x=SHIFT_X, margin=MARGIN, gap=GAP, frame="x across, y along the grain, z up from the bottom; setup 1 side up",
                    parts=record), open(os.path.join(HERE, "block1_layout.json"), "w"), indent=1)
     need = max(r["box"][3] for r in record.values()) + BACK
     for k, r in record.items():

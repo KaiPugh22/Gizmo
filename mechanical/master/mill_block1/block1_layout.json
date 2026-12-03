@@ -1,9 +1,11 @@
 {
  "block": [
-  152.5,
+  151.7,
   180.0,
   21.5
  ],
+ "fusion_block_w": 152.5,
+ "shift_x": -0.25,
  "margin": 9.6,
  "gap": 7.0,
  "frame": "x across, y along the grain, z up from the bottom; setup 1 side up",
@@ -11,7 +13,7 @@
   "eye_front": {
    "rot_deg": 0,
    "offset_xy": [
-    52.041,
+    51.791,
     61.638
    ],
    "frame_rows": [
@@ -40,9 +42,9 @@
    "z_bottom": 1.5,
    "z_top": 21.0,
    "box": [
+    9.25,
     9.5,
-    9.5,
-    94.58,
+    94.33,
     113.78
    ],
    "volume_mm3": 65749.9,
@@ -52,7 +54,7 @@
   "hub_cover_L": {
    "rot_deg": 0,
    "offset_xy": [
-    106.289,
+    106.039,
     23.579
    ],
    "frame_rows": [
@@ -81,9 +83,9 @@
    "z_bottom": 6.248,
    "z_top": 21.0,
    "box": [
-    89.0,
+    88.75,
     9.5,
-    123.58,
+    123.33,
     37.66
    ],
    "volume_mm3": 6137.7,
@@ -93,7 +95,7 @@
   "hub_cover_R": {
    "rot_deg": 0,
    "offset_xy": [
-    122.539,
+    122.289,
     54.079
    ],
    "frame_rows": [
@@ -122,9 +124,9 @@
    "z_bottom": 6.248,
    "z_top": 21.0,
    "box": [
-    105.25,
+    105.0,
     40.0,
-    139.83,
+    139.58,
     68.16
    ],
    "volume_mm3": 6138.1,
@@ -134,7 +136,7 @@
   "plate1_R": {
    "rot_deg": 0,
    "offset_xy": [
-    129.597,
+    129.347,
     103.264
    ],
    "frame_rows": [
@@ -163,19 +165,19 @@
    "z_bottom": 6.086,
    "z_top": 21.0,
    "box": [
-    116.5,
+    116.25,
     74.0,
-    142.69,
+    142.44,
     132.53
    ],
-   "volume_mm3": 7761.1,
+   "volume_mm3": 7760.6,
    "setup1_side": "inside up",
    "provisional": false
   },
   "plate1_L": {
    "rot_deg": 180,
    "offset_xy": [
-    97.353,
+    97.103,
     143.486
    ],
    "frame_rows": [
@@ -204,19 +206,19 @@
    "z_bottom": 6.086,
    "z_top": 21.0,
    "box": [
-    84.26,
+    84.01,
     114.22,
-    110.45,
+    110.2,
     172.75
    ],
-   "volume_mm3": 7761.2,
+   "volume_mm3": 7761.4,
    "setup1_side": "inside up",
    "provisional": false
   },
   "plate2_R": {
    "rot_deg": 180,
    "offset_xy": [
-    21.246000000000002,
+    20.996000000000002,
     137.762
    ],
    "frame_rows": [
@@ -245,9 +247,9 @@
    "z_bottom": 8.398,
    "z_top": 21.0,
    "box": [
-    9.49,
+    9.24,
     119.27,
-    33.0,
+    32.75,
     156.25
    ],
    "volume_mm3": 4419.9,
@@ -257,7 +259,7 @@
   "plate2_L": {
    "rot_deg": 180,
    "offset_xy": [
-    59.496,
+    59.246,
     139.262
    ],
    "frame_rows": [
@@ -286,12 +288,12 @@
    "z_bottom": 8.398,
    "z_top": 21.0,
    "box": [
-    47.74,
+    47.49,
     120.77,
-    71.25,
+    71.0,
     157.75
    ],
-   "volume_mm3": 4419.8,
+   "volume_mm3": 4420.0,
    "setup1_side": "inside up",
    "provisional": false
   }

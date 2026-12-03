@@ -16,7 +16,11 @@ checkers; not cut, not run through Fusion's own stock simulation. The Fusion doc
 
 ## The block
 
-Oak **152.5 × 180 × 21.5**: Kai's 152.5 × 220, sawn to 180. Grain along the 180. The parts need 177.8.
+Oak **151.7 × 180 × 21.5**. Kai, 2026-12-03, new stock: "151.7 is the exact width ... roughly the same on the
+y-axis ... thickness is about the same, 21.5". The first block was 152.5 × 220, sawn to 180. Grain along
+the 180. **Length: anything from about 178.5 to 185.5 works.** The parts and their rings reach 178.3 from
+the front edge. The facing reaches 185.8, and it must cover the whole top, since the faced top goes down on
+the tape after the flip. So a block still near 220 long has to be sawn to about 180 first.
 
 ![layout](layout.png)
 
@@ -31,9 +35,9 @@ The controller stops at every tool change for the swap and measures the new bit 
 
 **Top side:** faces 0.5 off the top with passes that **run along Y, past the front and back edges**
 (and past the left and right edges too: figures under "Holding"), cuts a ring round each part 12 deep, roughs and finishes the parts' backs, then
-drills the pilot holes that open on the back.
+drills the pilot holes that open on the back. The eye's bore is pocketed straight after the facing (below).
 
-**Bottom side:** thins the block over the parts' faces and roughs and finishes them; drills the pilot
+**Bottom side:** first pockets the eye's bore from below to meet the top side's pocket, then thins the block over the parts' faces and roughs and finishes them; drills the pilot
 holes that open on the face; cuts the **countersinks**; cuts the **star chart** into the four band
 covers; then, last, cuts round every part's edge down to 17, which meets the top side's ring and frees
 the parts **with no tabs**: the tape holds them.
@@ -72,8 +76,8 @@ the bit can go (20 mm stick-out, 2 mm clear under the collet). They are stand-in
 
 ## Holding
 
-The parts sit **9.6 mm in from the front, left and right edges**, and the ring round them is 4 mm, so
-below 4 mm deep the cutter keeps **at least 2.2 mm of wood** between itself and those edges, on both
+The parts sit **9.6 mm in from the front edge and about 9.25 from the left and right**, and the ring round them is 4 mm, so
+below 4 mm deep the cutter keeps **at least 1.97 mm of wood** (2.2 at the front) between itself and those edges, on both
 sides: the bracket and the clamp are safe if they sit at least 4 mm below the top, as for the pendant,
 and a hand-set zero can be a couple of millimetres out. The back edge has no fixture; the ring round
 plate1 reaches it (a 0.5 mm web is left there).
@@ -105,6 +109,39 @@ free, I'll tape": the last pass cuts them fully free and he tapes or supports th
   star, a groove about 1 mm wide along one edge of each band cover's face, narrow reliefs on the
   front's back), and the pilot holes opened to size. `nc_sim.json` lists every place more than 0.5 mm
   is left.
+
+## Block width
+
+The parts were nested, and Fusion's toolpaths made, on the first block, 152.5 wide. For the 151.7 block,
+`block1_parts.py` keeps that nest and moves it 0.25 to the left (`NEST_W`, `SHIFT_X`), so the cut keeps
+the same wood to the left and right edges (1.97 and 1.98). Every part moves by the same amount, so
+Fusion's moves only need shifting in X: `holes_nc.py` moves the top side's by -0.25, and the bottom
+side's, which are mirrored about the block's width, by -0.55 (0.8 narrower, less the 0.25). The star
+chart, the pilot holes, the countersinks and the eye's bore are written from the layout, so they follow
+it. The Fusion document is still the 152.5 one; `layout.png` too (0.25 is not visible at its scale).
+Checked: the shifted cuts match the old ones cell for cell, and `nc_sim.py` gives the same results. The
+152.5 files are in `superseded/w152_5/`.
+
+## The eye's bore
+
+Kai, 2026-12-03: "just create like a single operation new file with just like the pocketing of that
+eye on the top side". Fusion's ops treat the front's 48 mm bore as outside the part. They cut a ring
+round its edge from both sides and never touch the middle, so the two programs alone free a 37 mm
+plug, 21 mm tall (1456 mm²). That plug is held only by the tape, mid-way through the bottom side.
+Then: "Can you just put it in the main setup?" `eye_pocket.py` writes one pocket per side, and
+`holes_nc.py` puts them into the two programs. Both use T20 in concentric climb circles from a helix in
+the middle, centre 51.80 / 40.95 on the 151.7 block, tool centre out to r 22.26 (0.25 left on the bore's wall):
+
+- **Top side, section "1b Eye bore"**, straight after the facing: 17 deep in three 5.67 levels.
+- **Bottom side, section "0 Eye bore"**, first, before any ring cut: 5 deep, which meets the top
+  pocket 0.5 over its floor. Without it, a 4.5 mm disc would be left at the bore's bottom, and the
+  ring cuts would free it.
+
+About 5 minutes on the top side and 2 on the bottom. Checked in `nc_sim.py` (unchanged results: no
+gouges beyond the 0.17 at the 1.0 holes, no rapids into wood, every part free and on the tape), and
+by a connectivity check of what is left: no loose waste anywhere (the plug was the only piece), the
+bore clear through inside r 22. The separate eye programs from earlier the same day are in
+`superseded/before_eye_bore/`.
 
 ## Checking the programs
 

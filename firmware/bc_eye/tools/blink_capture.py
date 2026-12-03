@@ -172,7 +172,7 @@ def read_bias(fd):
     return mv, (mv is not None and abs(mv) <= BIAS_OK_MV)
 
 
-def wait_for_contact(fd, need=3, limit=180, ch=1):
+def wait_for_contact(fd, need=6, limit=240, ch=1):
     """Live contact meter. Returns once the bias loop has held control for `need` cycles.
 
     Positioning an electrode by running a 45 s capture and reading the wreckage afterwards
@@ -191,7 +191,10 @@ def wait_for_contact(fd, need=3, limit=180, ch=1):
             print("  no samples from the board")
             continue
         offset, ac, railed = st
-        good = good + 1 if (ok and railed < 0.02) else 0
+        # Also require the channel itself to be quiet, and consistently so. Passing on
+        # three good seconds let a run start that then spent two minutes between 43 uV and
+        # 64 mV (2026-12-03). A single bad cycle resets the count to zero.
+        good = good + 1 if (ok and railed < 0.02 and ac < 500.0) else 0
         tag = f"GOOD {good}/{need}" if good else "adjust"
         bias_txt = f"{mv:+7.1f} mV" if mv is not None else "   ?    "
         print(f"  BIASOUT {bias_txt} {'OK        ' if ok else 'too far   '} |"
@@ -1190,14 +1193,16 @@ def analyse_derived(rows, meta, scale, plan, block_s, stamp, pos=2, neg=4, name=
 # sat passively, and mains was only 11.6 % of the band - so resting noise is the wrong
 # score. This records a STILL period and a MOVING period and counts transients in each.
 #
-# The untwisted baseline to compare against, same electrodes, good contact, counted with
-# THIS counter (0.5-8 Hz, absolute 500 uV, 0.4 s refractory) on blink-20261202-150906:
+# The untwisted baseline, same electrodes, good contact, scored the way analyse_shake
+# scores (median 0.5-8 Hz amplitude over detrended 4 s windows), blink-20261202-150906:
 #
-#     73 transients in 120 s = 36.5 /min
+#     median 43 uV, 90th percentile 376 uV, 29 windows
 #
-# An earlier write-up quotes 22/min for the same file; that used a 4-sigma adaptive
-# threshold of 546 uV and is NOT comparable. Always re-count the baseline with whatever
-# counter you are about to judge the new run with.
+# Two earlier figures for the SAME file are not comparable and must not be used: 22/min
+# (4-sigma adaptive threshold) and 36.5/min (absolute 500 uV threshold count). The count
+# was abandoned because it saturates - with a 0.4 s refractory it cannot exceed 150/min,
+# and on 2026-12-03 it returned 144 and 142 for two periods differing 3.5x. Always
+# re-measure the baseline with whatever score you are about to judge a new run with.
 #
 # Transients are counted on an ABSOLUTE threshold, never a multiple of the recording's own
 # median - a relative threshold adapts onto whatever it is measuring and reports every
@@ -1272,33 +1277,48 @@ def analyse_shake(rows, meta, still_s, move_s, stamp, label="run"):
     X[(f < 0.5) | (f > 8.0)] = 0
     b = np.fft.irfft(X, n=uv.size)
 
-    def count(mask):
-        seg, tt = b[mask], t[mask]
-        if seg.size < fs: return 0, 0.0, 0.0
-        refr = int(SHAKE_REFRACTORY_S * fs)
-        hits, i = 0, 0
-        while i < seg.size:
-            if abs(seg[i]) > SHAKE_THRESH_UV:
-                j = min(i + refr, seg.size); hits += 1; i = j
-            else: i += 1
-        dur = (tt[-1] - tt[0]) or 1.0
-        return hits, hits / dur * 60.0, float(np.median(np.abs(seg - np.median(seg))) * 1.4826)
+    def score(mask):
+        """Median and 90th-percentile band amplitude over independent 4 s windows.
+
+        NOT a threshold count. A count with a refractory period saturates at
+        1/SHAKE_REFRACTORY_S per second, and on 2026-12-03 it returned 144 and 142 of a
+        possible 150 for two periods that actually differed 3.5x. A median over windows
+        has no ceiling and is still robust to the odd huge spike."""
+        seg = uv[mask]
+        n = int(4.0 * fs)
+        if seg.size < n * 2:
+            return 0.0, 0.0, 0
+        out = []
+        for i in range(0, seg.size - n, n):
+            x = seg[i:i + n]
+            x = x - np.polyval(np.polyfit(np.arange(n), x, 1), np.arange(n))  # detrend
+            ff = np.fft.rfftfreq(n, 1 / fs)
+            X = np.fft.rfft(x * np.hanning(n))
+            X[(ff < 0.5) | (ff > 8.0)] = 0
+            out.append(np.fft.irfft(X, n=n).std() * np.sqrt(8 / 3))
+        out = np.array(out)
+        return float(np.median(out)), float(np.percentile(out, 90)), out.size
 
     still = (t >= 2.0) & (t < still_s)
     move = (t >= still_s + 2.0) & (t < still_s + move_s)
-    print(f"\n  {'period':8} {'transients':>11} {'per min':>9} {'robust sd':>11}")
+    print(f"\n  {'period':8} {'median':>12} {'90th pct':>12} {'windows':>9}")
     out = {}
     for name, m in (("STILL", still), ("MOVING", move)):
-        n, rate, sd = count(m)
-        out[name] = rate
-        print(f"  {name:8} {n:11} {rate:9.1f} {sd:10.1f} uV")
-    base = 36.5   # see the comment on SHAKE_THRESH_UV: same file, same counter
-    print(f"\n  untwisted baseline, same counter, same electrodes: {base:.1f} /min")
-    v = out.get("STILL", 0)
-    verdict = ("BETTER" if v < base * 0.6 else
-               "no clear change" if v < base * 1.4 else "WORSE")
-    print(f"  this run, still: {v:.1f} /min  ->  {verdict}")
-    print(f"  movement cost: {out.get('MOVING',0) - v:+.1f} /min when the leads swing")
+        med, p90, nw = score(m)
+        out[name] = med
+        print(f"  {name:8} {med:9.0f} uV {p90:9.0f} uV {nw:9}")
+    base = 43.0   # blink-20261202-150906, untwisted, measured with THIS score:
+                  # median 43 uV over 29 windows, 90th percentile 376 uV
+    v, mv = out.get("STILL", 0.0), out.get("MOVING", 0.0)
+    print(f"\n  untwisted baseline, same score, same electrodes: {base:.0f} uV")
+    if v > base * 8:
+        print(f"  this run, still: {v:.0f} uV - CONTACT WAS BAD, {v/base:.0f}x the baseline.")
+        print("  This says nothing about the wiring: fix the contact and run it again.")
+    else:
+        verdict = ("BETTER" if v < base * 0.7 else
+                   "no clear change" if v < base * 1.5 else "WORSE")
+        print(f"  this run, still: {v:.0f} uV  ->  {verdict}")
+    print(f"  movement cost: {mv/max(v,1e-9):.1f}x worse when the leads swing")
 
     import matplotlib
     matplotlib.use("Agg"); import matplotlib.pyplot as plt

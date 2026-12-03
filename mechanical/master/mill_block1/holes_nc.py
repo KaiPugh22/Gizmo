@@ -282,6 +282,15 @@ def body(path):
     return lines[start:end + 1]
 
 
+def moved_x(lines, dx):
+    """Fusion's posted moves, made on the block width it was given, moved dx in
+    X for the block as it is: README, "Block width"."""
+    def one(line):
+        parts = re.split(r"(\(.*?\))", line)
+        return "".join(q if q.startswith("(") else re.sub(r"X([-+]?\d*\.?\d+)", lambda m: "X" + (("%.3f" % (float(m.group(1)) + dx)).rstrip("0").rstrip(".") or "0"), q) for q in parts)
+    return [one(l) for l in lines] if abs(dx) > 1e-9 else lines
+
+
 def header(path, title):
     lines = open(path).read().splitlines()
     start = next(i for i, s in enumerate(lines) if s.startswith("G90"))
@@ -295,7 +304,14 @@ def main():
     parts_dir = os.path.join(HERE, "nc", "parts")
     # Top side: Fusion's setup 1, then its pilot holes.
     A = header(os.path.join(parts_dir, "block1_1_top.cnc"), "block 1 TOP SIDE - as it comes, zero front-left corner, Z on the top")
-    A += body(os.path.join(parts_dir, "block1_1_top.cnc"))
+    import eye_pocket
+    eye_top, eye_bottom = eye_pocket.sections()
+    LAY = json.load(open(os.path.join(HERE, "block1_layout.json")))
+    dx_top = LAY.get("shift_x", 0.0)                                       # setup 1: x as the model
+    dx_bottom = (W - LAY.get("fusion_block_w", W)) - LAY.get("shift_x", 0.0)   # setup 2: W - x
+    top_body = moved_x(body(os.path.join(parts_dir, "block1_1_top.cnc")), dx_top)
+    k = top_body.index("(2 Rough round the parts)")          # the eye's bore straight after the facing
+    A += top_body[:k] + eye_top + [""] + top_body[k:]
     for _, tn, _, _ in PILOTS:
         items = [h for h in drills["top"] if h["T"] == tn]
         if items:
@@ -304,7 +320,9 @@ def main():
     # Bottom side: setup 2 up to its finishing, pilots, countersinks, the star chart, then the edges that free the parts.
     B = header(os.path.join(parts_dir, "block1_2_turned.cnc"),
                "block 1 BOTTOM SIDE - turned over like a page, zero front-left corner again, Z on the new top")
-    B += body(os.path.join(parts_dir, "block1_2_turned.cnc"))
+    turned = moved_x(body(os.path.join(parts_dir, "block1_2_turned.cnc")), dx_bottom)
+    k = turned.index("M7") + 1                               # the eye's bore first, before any ring cut
+    B += turned[:k] + eye_bottom + [""] + turned[k:]
     for _, tn, _, _ in PILOTS:
         items = [h for h in drills["bottom"] if h["T"] == tn]
         if items:
@@ -313,7 +331,7 @@ def main():
     eng = open(os.path.join(parts_dir, "block1_3_engrave.cnc")).read().splitlines()
     s0 = eng.index("(Star chart)"); s1 = max(i for i, s in enumerate(eng) if s.strip() == "M852")
     B += [""] + ["M400", "M9"] + eng[s0 + 1:s1 + 1]
-    edges = body(os.path.join(parts_dir, "block1_4_edges_free.cnc"))
+    edges = moved_x(body(os.path.join(parts_dir, "block1_4_edges_free.cnc")), dx_bottom)
     B += [s for s in edges if not s.startswith(("G90", "G17", "G21"))]
     B += ["G28", "M30", ""]
     plA, otA, slA = analyse(A, lambda x, y: (x, y))
