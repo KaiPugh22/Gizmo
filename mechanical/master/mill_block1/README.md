@@ -28,19 +28,21 @@ the tape after the flip. So a block still near 220 long has to be sawn to about 
 
 | Program | Block | Zero | Bits, in order | Time |
 |---|---|---|---|---|
-| `nc/block1_TOP.cnc` | as it comes, on tape, L bracket on the front and left edges, clamp on the right | front-left corner, Z on the top | T20, T12, T9 | 3 h 45 by Fusion's times, up to 5 h 30 counting every move at its programmed feed |
-| `nc/block1_BOTTOM.cnc` | **turned over left to right like a page**, fresh tape under the whole face, pushed back into the bracket (the front edge stays at the front) | front-left corner again, Z on the new top | T20, T12, T5, T3, T2, T20 | 2 h by Fusion's times, up to 3 h the same way |
+| `nc/block1_TOP.cnc` | as it comes, on tape, L bracket on the front and left edges, clamp on the right | front-left corner, Z on the top | T20, T12, T9 | about 2 h 50 counting every move at its programmed feed (was 4 h 25) |
+| `nc/block1_BOTTOM.cnc` | **turned over left to right like a page**, fresh tape under the whole face, pushed back into the bracket (the front edge stays at the front) | front-left corner again, Z on the new top | T20, T12, T5, T3, T2, T20 | about 2 h 10 the same way (was 2 h 15, with rougher face edges) |
 
 The controller stops at every tool change for the swap and measures the new bit itself.
 
 **Top side:** faces 0.5 off the top with passes that **run along Y, past the front and back edges**
-(and past the left and right edges too: figures under "Holding"), cuts a ring round each part 12 deep, roughs and finishes the parts' backs, then
-drills the pilot holes that open on the back. The eye's bore is pocketed straight after the facing (below).
+(and past the left and right edges too: figures under "Holding"), pockets the eye's bore (below), then
+**one part at a time**: contours round it 12 deep and through its hollows, Fusion's passes inside it, and
+its finishing; then drills the pilot holes that open on the back. "Part by part", below.
 
-**Bottom side:** first pockets the eye's bore from below to meet the top side's pocket, then thins the block over the parts' faces and roughs and finishes them; drills the pilot
-holes that open on the face; cuts the **countersinks**; cuts the **star chart** into the four band
-covers; then, last, cuts round every part's edge down to 17, which meets the top side's ring and frees
-the parts **with no tabs**: the tape holds them.
+**Bottom side:** first pockets the eye's bore from below to meet the top side's pocket, then **one part
+at a time**: contours round it and over its face 9 deep, Fusion's passes over its face, its finishing;
+drills the pilot holes that open on the face; cuts the **countersinks**; cuts the **star chart** into
+the four band covers; then, last, a slot round every part from 9 to 17, **level by level over all the
+parts**, so none comes free until the last level, **with no tabs**: the tape holds them.
 
 Pictures of every cutting move, one colour per bit: `program_TOP.png`, `program_BOTTOM.png` (the star
 chart in red, the countersinks in orange) and `program_BOTTOM_covers.png`.
@@ -66,6 +68,42 @@ chart in red, the countersinks in orange) and `program_BOTTOM_covers.png`.
   T2 section of the bottom program**. The simulation measures what T2 takes off: 95 mm² on each
   plate1, 65 on each plate2, median depth 0.30 to 0.35, deepest 0.70.
 
+## Part by part
+
+Kai, 2026-12-03, watching the top side run: "it's using adaptive clearing too much. It needs to do one
+part at a time to reduce travel time ... more use of like contouring rather than like adaptive clearing
+around an outline", and "when you're doing roughing stuff, do it part by part", but not the last cut,
+the one that goes all the way through. The program he was running then is in
+`superseded/before_eye_bore/block1_TOP_w151_7_adaptive.cnc`.
+
+Fusion's ring round the parts was an adaptive pass over the whole block, 245,000 moves of 0.3 mm on
+average and 4,600 hops between parts, and its wall finishing a 3D contour of 0.07 to 0.14 mm moves.
+`ring_nc.py` replaces both (Fusion's ops 2 and 4 on the top, 1, 5 and 6 on the bottom) with plain
+contours, worked out on the 0.1 mm height map of the parts:
+
+- **Roughing**, per part and per level (top 4, 8, 12; bottom 4.5, 9): concentric loops 1.4 apart over
+  the band Fusion's ring cleared (to 7.28 from the outline, which Fusion's inside passes count on) and
+  on into any hollow above the part, leaving 0.3 on walls and 0.2 over surfaces. Each loop ramps in at
+  3 degrees and climb-mills. The first loop in a patch of wood is a full slot, at most 4.5 deep, at F940
+  (the library's slot preset allows 5); the loops beside it take 1.4 of the bit at F1200.
+- **Finishing round the outline**, per part: a full loop at 6 and 12 deep (top) or 5 and 9 (bottom), and
+  in between, every 1 mm on the top and 0.5 on the bottom (the faces), passes only along the stretches
+  where the outline moves with depth: its chamfers, rounds and the band covers' curve. F940.
+- **Fusion's passes inside the parts** (rough inside, walls inside, tops and floors) are cut at their
+  retracts and regrouped by part. Six pieces that cross between two parts are finishing passes,
+  which run after every rough of their parts. Each piece starts with a rapid up, over and down to where it began.
+- **The last cut** (bottom): only a slot 0.3 off each part, then its finishing, at 13 and then 17, over all
+  the parts at each level. The rest of the ring keeps a 0.5 web between the two sides' cuts, so all the
+  waste stays in one piece with the frame, as before.
+
+Checked: the same gouges as before (only the 0.17 at the 1.0 holes), no rapid into wood, every part
+cut free and only by the last level, no loose waste, the bore clear. Less wood is left on the parts than
+with Fusion's wall passes, most of all on the faces' edges (below, the front 39 mm² over 0.5 against
+184). Before each move the simulation reads the wood under the bit: no slot is deeper than 4.5, and
+every deeper move takes less than a third of the bit's width (a wall's last 0.3, as Fusion's finishing
+did). Times count every move at its programmed feed. Fusion's tiny segments ran slower than that on the
+machine, so the real gain should be larger.
+
 ## Why the parts sit flush with the top
 
 Every part's back is at the same height, 0.5 under the block's top, and only a ring is cut round
@@ -76,11 +114,11 @@ the bit can go (20 mm stick-out, 2 mm clear under the collet). They are stand-in
 
 ## Holding
 
-The parts sit **9.6 mm in from the front edge and about 9.25 from the left and right**, and the ring round them is 4 mm, so
-below 4 mm deep the cutter keeps **at least 1.97 mm of wood** (2.2 at the front) between itself and those edges, on both
+The parts sit **9.6 mm in from the front edge and about 9.25 from the left and right**, and the ring round them reaches 7.28 from
+the outline, so below 4 mm deep the cutter keeps **at least 1.94 mm of wood** (2.24 at the front) between itself and those edges, on both
 sides: the bracket and the clamp are safe if they sit at least 4 mm below the top, as for the pendant,
 and a hand-set zero can be a couple of millimetres out. The back edge has no fixture; the ring round
-plate1 reaches it (a 0.5 mm web is left there).
+plate1 reaches it and runs 0.06 past it on a block exactly 180 long.
 
 **Y travel:** see the facing figures in `nc_sim.json` (`xy_range_prog1`); the block's front edge must sit
 close to the machine's Y zero, since the facing needs about 192 mm of the 200 (the 198 mm block tripped
@@ -97,10 +135,10 @@ free, I'll tape": the last pass cuts them fully free and he tapes or supports th
   plain block as it runs and reads the highest wood under the whole bit before every move down. Any
   move that would go more than 0.5 mm into wood, or a rapid that would stop within 0.5 mm of it (a
   re-measured bit may be that far out), becomes a rapid to 0.5 over the wood and then 1 mm pecks at
-  F250, lifting back between pecks (470 on the top side, 193 on the bottom; the deepest is 8.9 mm, where
-  Fusion starts a finishing pass on the web between two rings). Steep moves down that are not quite
+  F250, lifting back between pecks (1072 on the top side, 813 on the bottom; the deepest is 5.7 mm). Most are
+  where a contour of `ring_nc.py` starts by going straight down: it is written that way and left to this step. Steep moves down that are not quite
   vertical (most in the top side's floor finishing) and go more than 0.5 mm into wood keep their path
-  but run at F250 (474 top, 26 bottom). No rapid carries a feed word. Running the same check on the
+  but run at F250 (538 top, 23 bottom). No rapid carries a feed word. Running the same check on the
   output finds nothing left.
 - **Finishing passes that slot.** In a few places (the front's back near Y 104) a wall-finishing pass
   runs full width up to 2.9 mm deep at F940, because roughing left the floor there. That is within the
@@ -170,7 +208,7 @@ every back on the tape, 17.0 deep at most, nothing past the front, left or right
 then `fusion_block1.py` through the Fusion MCP, one stage per call: `new`, `setups`, `ops('1')`,
 `ops('2')`, generate, and post into `nc/parts/`: `post(S1, parts)`,
 `post(S2, parts, 'block1_2_turned', [1, 2, 3, 4])`, `post(S2, parts, 'block1_4_edges_free', [5, 6])`;
-then join and check:
+then join and check (`holes_nc.py` also writes the contours round the parts, with `ring_nc.py`, and regroups Fusion's passes by part):
 
 ```bash
 ~/.local/share/crown-cad/bin/python -I mechanical/master/mill_block1/holes_nc.py

@@ -630,8 +630,13 @@ Phase reading_tick() {
         return g_phase;
       }
       if (!g_collector.finalize(g_baseline)) {
-        fail("the baseline needs more clean windows than the contact gave it - hold still "
-             "and try again");
+        static char why[128];
+        snprintf(why, sizeof(why),
+                 "baseline got %u clean windows of the %d it needs in %.0f s - hold "
+                 "stiller, blink less, or improve contact",
+                 (unsigned)g_collector.accepted(), DSP_BASELINE_MIN_WINDOWS,
+                 (double)DSP_BASELINE_SECONDS);
+        fail(why);
         return g_phase;
       }
       LOG("reading: baseline from %u clean windows over %.1f s, movement %.4f g",

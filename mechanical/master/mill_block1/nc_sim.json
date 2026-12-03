@@ -30,10 +30,10 @@
  "gouge_from_top_worst": 0.0,
  "gouge_from_below_cells": 153,
  "gouge_from_below_worst": 0.17180247243757485,
- "wood_left_on_top_p95": 0.32590125247485613,
- "wood_left_on_top_max": 15.612586444186938,
- "wood_left_below_p95": 0.5072711665179953,
- "wood_left_below_max": 16.162038622146902,
+ "wood_left_on_top_p95": 0.3393091108686963,
+ "wood_left_on_top_max": 16.013263940477053,
+ "wood_left_below_p95": 0.40002312850952126,
+ "wood_left_below_max": 16.192038622146903,
  "wood_left_spots_top": [
   {
    "part": "eye_front",
@@ -44,31 +44,31 @@
   },
   {
    "part": "hub_cover_R",
-   "mm2": 34.5,
+   "mm2": 34.8,
    "max_left": 1.65,
-   "x": 113.6,
+   "x": 113.5,
    "y": 52.3
   },
   {
    "part": "hub_cover_L",
-   "mm2": 33.4,
+   "mm2": 34.0,
    "max_left": 2.93,
-   "x": 97.5,
+   "x": 97.4,
    "y": 25.4
   },
   {
    "part": "eye_front",
-   "mm2": 15.4,
-   "max_left": 3.56,
-   "x": 32.6,
-   "y": 31.0
+   "mm2": 15.6,
+   "max_left": 2.03,
+   "x": 26.0,
+   "y": 44.1
   },
   {
    "part": "eye_front",
    "mm2": 15.1,
-   "max_left": 3.51,
-   "x": 70.7,
-   "y": 30.5
+   "max_left": 2.35,
+   "x": 77.5,
+   "y": 43.7
   },
   {
    "part": "plate2_R",
@@ -78,25 +78,25 @@
    "y": 139.0
   },
   {
-   "part": "eye_front",
-   "mm2": 10.3,
-   "max_left": 1.91,
-   "x": 76.5,
-   "y": 46.1
+   "part": "plate2_R",
+   "mm2": 9.9,
+   "max_left": 1.7,
+   "x": 20.6,
+   "y": 119.6
   },
   {
-   "part": "eye_front",
-   "mm2": 10.2,
-   "max_left": 1.91,
-   "x": 27.0,
-   "y": 46.1
+   "part": "plate2_L",
+   "mm2": 9.9,
+   "max_left": 1.7,
+   "x": 59.4,
+   "y": 121.1
   },
   {
    "part": "plate1_R",
-   "mm2": 9.7,
+   "mm2": 9.9,
    "max_left": 9.66,
-   "x": 126.7,
-   "y": 106.0
+   "x": 126.9,
+   "y": 106.3
   },
   {
    "part": "eye_front",
@@ -106,18 +106,25 @@
    "y": 87.0
   },
   {
-   "part": "plate2_R",
-   "mm2": 6.7,
-   "max_left": 2.74,
-   "x": 21.4,
-   "y": 119.7
+   "part": "hub_cover_L",
+   "mm2": 6.9,
+   "max_left": 7.8,
+   "x": 113.4,
+   "y": 19.7
   },
   {
-   "part": "plate2_L",
-   "mm2": 6.7,
-   "max_left": 2.74,
-   "x": 58.7,
-   "y": 121.2
+   "part": "plate1_L",
+   "mm2": 6.5,
+   "max_left": 6.88,
+   "x": 84.4,
+   "y": 144.0
+  },
+  {
+   "part": "plate1_R",
+   "mm2": 6.5,
+   "max_left": 7.02,
+   "x": 116.6,
+   "y": 102.5
   },
   {
    "part": "plate2_L",
@@ -127,32 +134,11 @@
    "y": 149.1
   },
   {
-   "part": "hub_cover_L",
-   "mm2": 6.4,
-   "max_left": 2.3,
-   "x": 112.6,
-   "y": 19.6
-  },
-  {
-   "part": "plate2_L",
-   "mm2": 4.2,
-   "max_left": 2.85,
-   "x": 47.9,
-   "y": 139.6
-  },
-  {
    "part": "plate1_R",
    "mm2": 4.2,
    "max_left": 2.76,
    "x": 135.4,
    "y": 77.2
-  },
-  {
-   "part": "plate2_R",
-   "mm2": 4.1,
-   "max_left": 1.09,
-   "x": 32.3,
-   "y": 138.3
   },
   {
    "part": "eye_front",
@@ -176,6 +162,20 @@
    "y": 149.7
   },
   {
+   "part": "plate2_L",
+   "mm2": 3.2,
+   "max_left": 4.11,
+   "x": 48.0,
+   "y": 137.4
+  },
+  {
+   "part": "plate2_R",
+   "mm2": 3.1,
+   "max_left": 5.82,
+   "x": 32.2,
+   "y": 136.1
+  },
+  {
    "part": "eye_front",
    "mm2": 3.1,
    "max_left": 8.59,
@@ -197,55 +197,34 @@
    "y": 78.3
   },
   {
-   "part": "plate1_R",
-   "mm2": 2.8,
-   "max_left": 5.94,
-   "x": 116.5,
-   "y": 103.2
+   "part": "plate2_L",
+   "mm2": 2.6,
+   "max_left": 2.62,
+   "x": 60.2,
+   "y": 123.4
   },
   {
-   "part": "plate1_L",
-   "mm2": 2.7,
-   "max_left": 3.38,
-   "x": 84.3,
-   "y": 140.7
+   "part": "hub_cover_R",
+   "mm2": 2.6,
+   "max_left": 7.8,
+   "x": 127.3,
+   "y": 57.8
   }
  ],
  "wood_left_spots_below": [
   {
-   "part": "eye_front",
-   "mm2": 146.2,
-   "max_left": 16.16,
-   "x": 50.8,
-   "y": 97.8
-  },
-  {
    "part": "plate1_L",
-   "mm2": 70.8,
-   "max_left": 2.47,
-   "x": 105.0,
-   "y": 133.6
+   "mm2": 52.1,
+   "max_left": 2.3,
+   "x": 107.7,
+   "y": 140.2
   },
   {
    "part": "plate1_R",
-   "mm2": 68.8,
-   "max_left": 2.42,
-   "x": 137.3,
-   "y": 112.5
-  },
-  {
-   "part": "plate2_R",
-   "mm2": 41.0,
-   "max_left": 7.57,
-   "x": 24.0,
-   "y": 146.8
-  },
-  {
-   "part": "plate2_L",
-   "mm2": 40.6,
-   "max_left": 2.76,
-   "x": 55.9,
-   "y": 148.2
+   "mm2": 52.0,
+   "max_left": 2.32,
+   "x": 139.8,
+   "y": 106.5
   },
   {
    "part": "plate2_R",
@@ -262,134 +241,155 @@
    "y": 136.1
   },
   {
-   "part": "eye_front",
-   "mm2": 22.1,
-   "max_left": 0.98,
-   "x": 51.9,
-   "y": 15.3
-  },
-  {
-   "part": "plate1_L",
-   "mm2": 21.7,
-   "max_left": 2.73,
-   "x": 99.0,
-   "y": 171.7
-  },
-  {
-   "part": "plate1_R",
-   "mm2": 20.0,
-   "max_left": 2.25,
-   "x": 131.0,
-   "y": 75.0
-  },
-  {
-   "part": "plate1_L",
-   "mm2": 10.8,
-   "max_left": 3.67,
-   "x": 84.8,
-   "y": 143.4
-  },
-  {
-   "part": "plate1_R",
-   "mm2": 10.6,
-   "max_left": 6.57,
-   "x": 117.1,
-   "y": 103.6
-  },
-  {
-   "part": "eye_front",
-   "mm2": 5.2,
-   "max_left": 0.97,
-   "x": 18.0,
-   "y": 45.0
-  },
-  {
-   "part": "eye_front",
-   "mm2": 5.1,
-   "max_left": 0.9,
-   "x": 85.5,
-   "y": 45.0
+   "part": "plate2_R",
+   "mm2": 2.7,
+   "max_left": 0.99,
+   "x": 18.9,
+   "y": 156.1
   },
   {
    "part": "plate2_L",
-   "mm2": 2.6,
-   "max_left": 0.7,
-   "x": 70.8,
-   "y": 137.6
-  },
-  {
-   "part": "plate2_R",
-   "mm2": 2.3,
-   "max_left": 0.71,
-   "x": 9.3,
-   "y": 135.9
-  },
-  {
-   "part": "plate1_L",
-   "mm2": 1.9,
-   "max_left": 0.78,
-   "x": 110.1,
-   "y": 160.8
-  },
-  {
-   "part": "plate1_L",
-   "mm2": 1.7,
-   "max_left": 0.79,
-   "x": 110.1,
-   "y": 127.3
+   "mm2": 2.7,
+   "max_left": 0.99,
+   "x": 61.2,
+   "y": 157.6
   },
   {
    "part": "plate1_R",
+   "mm2": 1.7,
+   "max_left": 0.78,
+   "x": 132.6,
+   "y": 74.0
+  },
+  {
+   "part": "plate2_L",
+   "mm2": 1.6,
+   "max_left": 0.76,
+   "x": 70.9,
+   "y": 137.7
+  },
+  {
+   "part": "plate2_L",
    "mm2": 1.5,
-   "max_left": 0.71,
-   "x": 142.3,
-   "y": 85.0
+   "max_left": 0.56,
+   "x": 61.3,
+   "y": 157.3
+  },
+  {
+   "part": "plate2_R",
+   "mm2": 1.4,
+   "max_left": 0.55,
+   "x": 18.9,
+   "y": 155.8
+  },
+  {
+   "part": "plate2_R",
+   "mm2": 1.4,
+   "max_left": 0.59,
+   "x": 18.8,
+   "y": 155.5
+  },
+  {
+   "part": "plate2_L",
+   "mm2": 1.4,
+   "max_left": 0.59,
+   "x": 61.4,
+   "y": 157.0
+  },
+  {
+   "part": "plate1_L",
+   "mm2": 1.4,
+   "max_left": 0.55,
+   "x": 100.5,
+   "y": 172.2
+  },
+  {
+   "part": "plate1_L",
+   "mm2": 1.4,
+   "max_left": 0.64,
+   "x": 100.4,
+   "y": 172.5
+  },
+  {
+   "part": "plate1_L",
+   "mm2": 1.4,
+   "max_left": 0.55,
+   "x": 100.5,
+   "y": 171.8
+  },
+  {
+   "part": "plate1_R",
+   "mm2": 1.4,
+   "max_left": 0.62,
+   "x": 132.7,
+   "y": 74.4
+  },
+  {
+   "part": "eye_front",
+   "mm2": 1.3,
+   "max_left": 16.19,
+   "x": 53.8,
+   "y": 113.6
+  },
+  {
+   "part": "plate1_L",
+   "mm2": 1.3,
+   "max_left": 1.18,
+   "x": 100.5,
+   "y": 172.7
+  },
+  {
+   "part": "plate1_R",
+   "mm2": 1.3,
+   "max_left": 0.56,
+   "x": 132.8,
+   "y": 74.8
   },
   {
    "part": "plate2_R",
    "mm2": 1.2,
-   "max_left": 1.22,
+   "max_left": 0.92,
    "x": 9.2,
-   "y": 123.8
+   "y": 136.1
+  },
+  {
+   "part": "eye_front",
+   "mm2": 1.2,
+   "max_left": 0.7,
+   "x": 52.0,
+   "y": 113.4
+  },
+  {
+   "part": "eye_front",
+   "mm2": 1.1,
+   "max_left": 0.7,
+   "x": 51.8,
+   "y": 113.2
   },
   {
    "part": "plate1_R",
    "mm2": 1.1,
-   "max_left": 0.72,
+   "max_left": 0.71,
    "x": 142.3,
-   "y": 119.3
+   "y": 102.5
   },
   {
-   "part": "plate2_L",
+   "part": "plate1_L",
+   "mm2": 0.9,
+   "max_left": 0.86,
+   "x": 97.2,
+   "y": 114.2
+  },
+  {
+   "part": "plate2_R",
    "mm2": 0.8,
-   "max_left": 0.95,
-   "x": 70.9,
-   "y": 123.8
-  },
-  {
-   "part": "hub_cover_R",
-   "mm2": 0.4,
-   "max_left": 0.52,
-   "x": 111.0,
-   "y": 44.8
-  },
-  {
-   "part": "eye_front",
-   "mm2": 0.3,
-   "max_left": 0.93,
-   "x": 16.8,
-   "y": 60.0
-  },
-  {
-   "part": "eye_front",
-   "mm2": 0.3,
-   "max_left": 2.68,
-   "x": 34.4,
-   "y": 101.9
+   "max_left": 0.87,
+   "x": 9.2,
+   "y": 126.7
   }
  ],
  "cut_free_fraction_of_ring": {
-  "eye_front": 1.0,
+  "eye_front": 0.9993984962406015,
   "hub_cover_L": 1.0,
   "hub_cover_R": 1.0,
   "plate1_R": 1.0,
@@ -397,8 +397,8 @@
   "plate2_R": 1.0,
   "plate2_L": 1.0
  },
- "frame_kept_from_top": 0.8972571896428206,
- "frame_kept_from_below": 0.8972725411933272,
+ "frame_kept_from_top": 0.8995241019342953,
+ "frame_kept_from_below": 0.899513867567291,
  "part_backs_on_the_tape": {
   "eye_front": true,
   "hub_cover_L": true,
@@ -416,22 +416,22 @@
    "median": 0.349
   },
   "plate1_L": {
-   "cells": 9512,
+   "cells": 9511,
    "area_mm2": 95.1,
    "deepest": 0.703,
    "median": 0.349
   },
   "plate2_R": {
-   "cells": 6483,
+   "cells": 6479,
    "area_mm2": 64.8,
-   "deepest": 0.65,
-   "median": 0.303
+   "deepest": 0.645,
+   "median": 0.301
   },
   "plate2_L": {
-   "cells": 6491,
+   "cells": 6488,
    "area_mm2": 64.9,
-   "deepest": 0.652,
-   "median": 0.303
+   "deepest": 0.649,
+   "median": 0.301
   }
  },
  "rapid_moves_into_wood": {
@@ -441,35 +441,35 @@
  "cutter_past_block_edges_mm_and_depth": {
   "top": {
    "back": [
-    0.03,
+    0.06,
     -12.0
    ]
   },
   "bottom": {
    "back": [
-    0.03,
+    0.06,
     -9.0
    ]
   }
  },
  "closest_to_fixture_edges_below_4mm": {
   "top": {
-   "left": -1.97,
-   "right": -1.98,
-   "front": -2.23
+   "left": -1.94,
+   "right": -2.04,
+   "front": -2.24
   },
   "bottom": {
-   "left": -1.98,
-   "right": -1.97,
-   "front": -2.23
+   "left": -2.04,
+   "right": -1.94,
+   "front": -2.24
   }
  },
  "deepest_from_top": 17.0,
  "deepest_from_below": 17.0,
  "within_reach": true,
  "moves_off_the_block_samples": [
-  21843,
-  271
+  22140,
+  428
  ],
  "xy_range_prog1": [
   -1.2189999999999999,
@@ -478,10 +478,10 @@
   184.198
  ],
  "xy_range_prog2": [
-  3.567966911627569,
-  148.1462141807009,
-  3.818,
-  178.43803308837244
+  3.631,
+  148.17,
+  3.83,
+  178.47
  ],
  "max_feed": 1200.0,
  "max_spindle": 12000.0,

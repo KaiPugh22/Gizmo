@@ -31,8 +31,10 @@ const Ads1299Reg ADS_TABLE[] = {
     {0x0A, 0x20},  // CH6SET
     {0x0B, 0x40},  // CH7SET: gain 8, the bipolar gaze pair
     {0x0C, 0x81},  // CH8SET: powered down, input shorted
-    {0x0D, 0x0F},  // BIAS_SENSP: CH1 to CH4 in the bias loop
-    {0x0E, 0x0F},  // BIAS_SENSN
+    // Boot value of the bias tap set, sized to the fitted montage for the same reason as
+    // bias_channels above. ads_bias_supervise() may narrow it further at run time.
+    {0x0D, (uint8_t)((1u << EEG_MONTAGE_N) - 1u)},  // BIAS_SENSP
+    {0x0E, (uint8_t)((1u << EEG_MONTAGE_N) - 1u)},  // BIAS_SENSN
     {0x0F, 0x00},  // LOFF_SENSP: off during readings
     {0x10, 0x00},  // LOFF_SENSN
     {0x11, 0x00},  // LOFF_FLIP
@@ -64,7 +66,12 @@ Ads1299Config board_ads1299_config() {
   config.table = ADS_TABLE;
   config.table_len = (uint8_t)(sizeof(ADS_TABLE) / sizeof(ADS_TABLE[0]));
   config.gain = ADS_CHANNEL_GAIN;
-  config.bias_channels = 4;
+  // Follows the fitted montage, not a constant. With EEG_MONTAGE_N = 1 and this left at
+  // 4 the supervisor taps CH1-CH4, sees the three empty ones as off-range, bounces
+  // PD_BIAS in a loop, and eventually drops the ONE real electrode in favour of three
+  // dead ones. Observed 2026-12-03. The bias can only sense through channels that have
+  // electrodes on them, which is exactly what the montage declares.
+  config.bias_channels = EEG_MONTAGE_N;
   // CH1 to CH6: every scalp and rim electrode once. Nothing on CH7 or CH8, because the
   // rim leads feed two pins each.
   config.lead_off_sensp = 0x3F;

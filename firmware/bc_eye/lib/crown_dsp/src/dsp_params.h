@@ -7,7 +7,7 @@
 
 #include <stdint.h>
 
-#define DSP_PARAMS_CONFIG_SHA256 "8c4730d17fba0e71bad2485f5e21b3b092fd3091e82e4354f2c8279840256bf7"
+#define DSP_PARAMS_CONFIG_SHA256 "e854f74f984db9775c92270f8dbd6de5dc846b69d1103df9792998b1e1b5f10d"
 #define DSP_PARAMS_BLINKS_SHA256 "df7e9a32885c24386dc1b9dfa5496faf0ef3fe19fc10be93c953d5893080778d"
 
 // -- processing ------------------------------------------------------------------
@@ -19,7 +19,7 @@
 #define DSP_WINDOW_SECONDS 2.0f
 #define DSP_HOP_SECONDS 0.25f
 #define DSP_PAD_SECONDS 1.0f
-#define DSP_REJECT_P2P_UV 150.0f
+#define DSP_REJECT_P2P_UV 300.0f
 #define DSP_TOTAL_BAND_LO_HZ 4.0f
 #define DSP_TOTAL_BAND_HI_HZ 40.0f
 
@@ -63,7 +63,7 @@ extern const char *const DSP_CLENCH_CHANNELS[DSP_CLENCH_CHANNEL_COUNT];
 
 // -- baseline and session -------------------------------------------------------
 #define DSP_BASELINE_SECONDS 25.0f
-#define DSP_BASELINE_MIN_WINDOWS 40
+#define DSP_BASELINE_MIN_WINDOWS 30
 #define DSP_QUALITY_SETTLE_S 8.0f
 #define DSP_MIN_ACCEPTED_SHARE 0.5f
 #define DSP_QUALITY_TIMEOUT_S 180.0f

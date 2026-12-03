@@ -287,7 +287,7 @@ def moved_x(lines, dx):
     X for the block as it is: README, "Block width"."""
     def one(line):
         parts = re.split(r"(\(.*?\))", line)
-        return "".join(q if q.startswith("(") else re.sub(r"X([-+]?\d*\.?\d+)", lambda m: "X" + (("%.3f" % (float(m.group(1)) + dx)).rstrip("0").rstrip(".") or "0"), q) for q in parts)
+        return "".join(q if q.startswith("(") else re.sub(r"X([-+]?(?:\d+\.?\d*|\.\d+))", lambda m: "X" + (("%.3f" % (float(m.group(1)) + dx)).rstrip("0").rstrip(".") or "0"), q) for q in parts)
     return [one(l) for l in lines] if abs(dx) > 1e-9 else lines
 
 
@@ -310,19 +310,52 @@ def main():
     dx_top = LAY.get("shift_x", 0.0)                                       # setup 1: x as the model
     dx_bottom = (W - LAY.get("fusion_block_w", W)) - LAY.get("shift_x", 0.0)   # setup 2: W - x
     top_body = moved_x(body(os.path.join(parts_dir, "block1_1_top.cnc")), dx_top)
-    k = top_body.index("(2 Rough round the parts)")          # the eye's bore straight after the facing
-    A += top_body[:k] + eye_top + [""] + top_body[k:]
+    turned = moved_x(body(os.path.join(parts_dir, "block1_2_turned.cnc")), dx_bottom)
+    # Round the parts: ring_nc.py's contours, part by part, each followed by
+    # Fusion's own passes inside that part (README, "Part by part").
+    import ring_nc as RN
+    top_env, bot_env = N.envelopes()
+    P = {n: RN.Part(n, top_env, bot_env) for n in LAY["parts"]}
+    boxes = {n: LAY["parts"][n]["box"] for n in LAY["parts"]}
+    spans = []
+
+    def by_part(body_lines, titles, to_model):
+        got = {n: [] for n in P}
+        for t in titles:
+            for c in RN.chunks(RN.op_lines(body_lines, t), to_model, boxes):
+                if c["part"] is None:
+                    continue
+                if c.get("spans", 1) > 1:
+                    spans.append((t, c["part"], c["spans"]))
+                got[c["part"]].append(c)
+        return got
+    k = top_body.index("(2 Rough round the parts)")          # the facing, then the eye's bore
+    A += top_body[:k] + eye_top + [""]
+    inside = by_part(top_body, ["3 Rough inside the parts", "5 Finish walls inside the parts", "6 Finish tops and floors"], lambda x, y: (x, y))
+    for n in RN.order({n: P[n].centre for n in P}, (0.0, 0.0)):
+        A += RN.ring_section(P[n], "top", RN.TOP_ROUGH, RN.TOP_FINISH, "Round the part, contours 12 deep")
+        A += ["", "(Inside the part - %s - Fusion's passes 3, 5, 6)" % n]
+        for c in inside[n]:
+            A += RN.chunk_code(c)
+    A += end_block()
     for _, tn, _, _ in PILOTS:
         items = [h for h in drills["top"] if h["T"] == tn]
         if items:
             A += drill_section("top", items, tn)
     A += ["G28", "M30", ""]
-    # Bottom side: setup 2 up to its finishing, pilots, countersinks, the star chart, then the edges that free the parts.
+    # Bottom side: the eye's bore, then part by part as on the top; pilots,
+    # countersinks, the star chart; then the cut that frees the parts, level by level over all of them.
     B = header(os.path.join(parts_dir, "block1_2_turned.cnc"),
                "block 1 BOTTOM SIDE - turned over like a page, zero front-left corner again, Z on the new top")
-    turned = moved_x(body(os.path.join(parts_dir, "block1_2_turned.cnc")), dx_bottom)
-    k = turned.index("M7") + 1                               # the eye's bore first, before any ring cut
-    B += turned[:k] + eye_bottom + [""] + turned[k:]
+    k = turned.index("M7") + 1
+    B += turned[:k] + eye_bottom + [""]
+    inside = by_part(turned, ["2 Rough inside the parts", "3 Finish walls inside the parts", "4 Finish tops and floors"], lambda x, y: (W - x, y))
+    for n in RN.order({n: P[n].centre for n in P}, (W, 0.0)):
+        B += RN.ring_section(P[n], "bottom", RN.BOT_ROUGH, RN.BOT_FINISH, "Round the part, contours 9 deep")
+        B += ["", "(Inside the part - %s - Fusion's passes 2, 3, 4)" % n]
+        for c in inside[n]:
+            B += RN.chunk_code(c)
+    B += end_block()
     for _, tn, _, _ in PILOTS:
         items = [h for h in drills["bottom"] if h["T"] == tn]
         if items:
@@ -331,9 +364,12 @@ def main():
     eng = open(os.path.join(parts_dir, "block1_3_engrave.cnc")).read().splitlines()
     s0 = eng.index("(Star chart)"); s1 = max(i for i, s in enumerate(eng) if s.strip() == "M852")
     B += [""] + ["M400", "M9"] + eng[s0 + 1:s1 + 1]
-    edges = moved_x(body(os.path.join(parts_dir, "block1_4_edges_free.cnc")), dx_bottom)
-    B += [s for s in edges if not s.startswith(("G90", "G17", "G21"))]
+    B += tool_block(20, 12000, "Free the parts - T20 contours 9 to 17 deep, level by level over every part")
+    B += RN.through_section([P[n] for n in RN.order({n: P[n].centre for n in P}, (W, 0.0))], "bottom",
+                            RN.THRU_ROUGH, RN.THRU_FINISH, 9.0, "Free the parts - level by level, all parts free only at the last")
+    B += end_block()
     B += ["G28", "M30", ""]
+    print("Fusion pieces touching more than one part:", len(spans), spans[:10])
     plA, otA, slA = analyse(A, lambda x, y: (x, y))
     plB, otB, slB = analyse(B, lambda x, y: (W - x, y))
     deepA = sorted(((v[2] - v[1], k) for k, v in plA.items() if k != "_patch"), reverse=True)[:5]

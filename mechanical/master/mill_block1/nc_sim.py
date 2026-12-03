@@ -25,12 +25,12 @@ def stl_tris(path):
     return a["v"].astype(float)
 
 
-def envelopes():
-    """For each grid cell: the parts' highest and lowest z, NaN outside them."""
+def envelopes(names=None):
+    """For each grid cell: the parts' (or the named parts') highest and lowest z, NaN outside them."""
     nx, ny = int(round(W / PX)), int(round(L / PX))
     top = np.full((nx, ny), np.nan); bot = np.full((nx, ny), np.nan)
     xs = (np.arange(nx) + 0.5) * PX; ys = (np.arange(ny) + 0.5) * PX
-    for k in LAY["parts"]:
+    for k in (names or LAY["parts"]):
         V = stl_tris(os.path.join(HERE, "parts", k + ".stl"))
         for tri in V:
             (x0, y0, z0), (x1, y1, z1), (x2, y2, z2) = tri

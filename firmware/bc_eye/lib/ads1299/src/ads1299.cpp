@@ -55,12 +55,26 @@ volatile uint8_t g_fifo_peak = 0;
 // by ads_bias_supervise(). 90% of full scale, compared against the raw code so the
 // interrupt does no floating-point work. Why a supervisor at all, and why the rail rather
 // than LOFF_STATP during a reading: firmware/bc_eye/README.md, "The bias supervisor".
-// 10% of each channel's own full scale: the threshold at which a tapped channel is
+// 35% of each channel's own full scale: the threshold at which a tapped channel is
 // treated as having no electrode on it. A fraction rather than a voltage, so the
 // comparison in the interrupt needs no per-channel gain arithmetic and stays integer.
-// Why it is 10% and not the 90% rail test this started as, with the bench numbers behind
-// it: README.md, "The off-range threshold, not a rail test".
-constexpr int32_t ADS_OFFRANGE_RAW = 838861;  // 0.10 * 8388607
+//
+// This number has been wrong twice, in both directions, and the bench evidence for 35% is:
+//
+//   connected electrode on skin   150-230 mV offset  (half-cell of a disposable
+//                                                     against an earlobe reference)
+//   floating channel              284-1044 mV
+//
+// 90% of full scale (the first attempt) caught none of the floating channels it existed
+// for. 10% (the second) flagged every HEALTHY electrode on skin, because a half-cell of
+// 223 mV exceeds 112 mV - the supervisor then bounced PD_BIAS forever on a good channel.
+// 35% is 394 mV at gain 4: above any plausible half-cell, below most floating levels.
+//
+// The honest limitation: a floating channel that happens to sit below 394 mV is missed.
+// Instantaneous level cannot fully separate the two - a connected electrode is defined by
+// a STABLE offset and low AC, not by a small offset - so this is a cheap approximation
+// that the interrupt can afford. README.md, "The off-range threshold".
+constexpr int32_t ADS_OFFRANGE_RAW = 2936012;  // 0.35 * 8388607
 volatile uint8_t g_offrange_seen = 0;
 uint32_t g_bias_last_ms = 0;
 // Set by ads_bias_set_mask(), the manual path. An operator who names a tap set KNOWS which
