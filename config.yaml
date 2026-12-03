@@ -118,17 +118,23 @@ cards:
   # more tightly, and the measurement is a 1-2 dB change on a single frontal electrode.
   # The `why` line still reports the margin and the draw chance, so an unconvincing
   # reading still says so.
-  softmax_temperature: 0.3
+  # 0 = the strongest suit, always. The card is meant to be DETERMINED by the
+  # measurement, not seeded by it: at 0.8 the measured suit won 65% of the time and the
+  # 2026-12-03 reading measured Cups and drew Pentacles. At 0 the suit IS the dominant
+  # band change, every time, and two identical readings give the same suit.
+  softmax_temperature: 0.0
   min_effect_db: 0.5          # below this the winning suit is not a measured state...
   min_margin_db: 0.5          # ...nor is a win by less than this over the runner-up
   stability_scale_db: 3.0     # spread (dB) that maps to a stability of ~1/e
-  rank_jitter: 1              # +/- ranks of seeded randomness
+  rank_jitter: 0              # 0 = the rank is stability alone, no seeded wobble
   reversed_instability: 0.55  # reversed when instability exceeds this (0-1)
   reversed_movement_g: 0.05   # ...or when movement exceeds this
   major:
     min_change_db: 4.0
     min_stability: 0.75
-    probability: 0.6          # chance of a Major when both thresholds are met
+    probability: 1.0          # 1.0 = a Major WHENEVER both thresholds are met, no coin
+                              # flip. Raise min_change_db / min_stability if Majors come
+                              # up too often now that the chance has gone.
 
 outputs:
   osc:

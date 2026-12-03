@@ -7,7 +7,7 @@
 
 #include <stdint.h>
 
-#define DSP_PARAMS_CONFIG_SHA256 "9f418de655ca08a83a89a2e307719559c3159976f1d6c1b424992f393dffd2d1"
+#define DSP_PARAMS_CONFIG_SHA256 "b2b5a1319e2fe7427336623a1a85531e4c63062e70aff18c4f1c9a4bb693f5f4"
 #define DSP_PARAMS_BLINKS_SHA256 "df7e9a32885c24386dc1b9dfa5496faf0ef3fe19fc10be93c953d5893080778d"
 
 // -- processing ------------------------------------------------------------------
@@ -78,16 +78,16 @@ extern const char *const DSP_CLENCH_CHANNELS[DSP_CLENCH_CHANNEL_COUNT];
 #define DSP_SUIT_WEIGHT_WANDS 1.0f
 #define DSP_WANDS_MOVEMENT_GAIN 8.0f
 #define DSP_WANDS_HR_GAIN 0.15f
-#define DSP_SOFTMAX_TEMPERATURE 0.3f
+#define DSP_SOFTMAX_TEMPERATURE 0.0f
 #define DSP_MIN_EFFECT_DB 0.5f
 #define DSP_MIN_MARGIN_DB 0.5f
 #define DSP_STABILITY_SCALE_DB 3.0f
-#define DSP_RANK_JITTER 1
+#define DSP_RANK_JITTER 0
 #define DSP_REVERSED_INSTABILITY 0.55f
 #define DSP_REVERSED_MOVEMENT_G 0.05f
 #define DSP_MAJOR_MIN_CHANGE_DB 4.0f
 #define DSP_MAJOR_MIN_STABILITY 0.75f
-#define DSP_MAJOR_PROBABILITY 0.6f
+#define DSP_MAJOR_PROBABILITY 1.0f
 
 // -- blinks ---------------------------------------------------------------------
 //

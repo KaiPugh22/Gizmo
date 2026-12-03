@@ -19,6 +19,8 @@ prompt for camera access the first time.
     python3 tools/blink_capture.py camcheck    # 3 s: can it find your face?
     python3 tools/blink_capture.py shake [tag] # still vs moving, counts transients
     python3 tools/blink_capture.py reading     # a full reading, spoken aloud
+    python3 tools/blink_capture.py eyes [secs] # detect eyes closed for 5 s
+    python3 tools/blink_capture.py eyecal [n]  # labelled open/closed, for tuning
     python3 tools/blink_capture.py gaze [n]    # left/right gaze on CH7
     python3 tools/blink_capture.py vgaze [n]   # up/down gaze on CH2
     python3 tools/blink_capture.py vpair [n]   # up/down, derived CH2-CH4
@@ -1417,12 +1419,223 @@ def run_reading(fd, limit=240):
     return card, why
 
 
+# ---------------------------------------------------------------- eye-closure trigger
+#
+# Closing the eyes rolls the eyeball up (Bell's phenomenon) and HOLDS it there, so the
+# corneo-retinal dipole lifts a frontal electrode's DC level and keeps it lifted. A blink
+# is a transient that returns. That difference is what separates them.
+#
+# Measured on eyecal-20261203-180344, 120 s of labelled open/closed with normal blinking:
+#
+#   feature                          open      closed     AUC
+#   DC vs trailing-20 s baseline   -133 uV    +160 uV    0.981
+#   peak-to-peak                     93 uV      60 uV    0.325
+#   transients/s, 1-4 Hz, 8-13 Hz                     0.42-0.43
+#
+# The FIRST version of this detector used the quiet - no transient for 5 s - on the
+# reasoning that such a gap was unlikely while blinking. At 13 blinks a minute the mean
+# interval is 4.6 s and P(gap > 5 s) = 0.34, so a third of ordinary gaps triggered it, and
+# a blink is indistinguishable from an eye-opening to a threshold. It fired constantly
+# with the eyes open. Quiet turned out to be the weakest feature available (AUC 0.325);
+# combining it with DC made things worse (0.938), so DC is used alone.
+#
+# At +100 uV over the trailing baseline: 75% of closed seconds detected, 0% false alarms
+# on open. Requiring EYES_HOLD_S consecutive seconds costs detection and keeps 0% false.
+#
+# The baseline is fed only by eyes-OPEN seconds. A trailing median that includes closed
+# seconds creeps toward the closed level during a long closure - measured decaying from
+# +545 to +52 uV across 33 s, releasing late - because it is supposed to represent the
+# open state, not the recent past.
+
+EYES_STEP_UV = 100.0       # DC rise over the trailing baseline that means "closed"
+EYES_BASELINE_S = 20       # trailing median length, so slow electrode drift cancels
+EYES_HOLD_S = 3            # consecutive seconds required before calling it
+EYES_CHUNK_S = 1.0
+
+
+def run_eyes(fd, limit=180, ch=1):
+    """Announce eyes closed / open, from the sustained DC shift of Bell's phenomenon."""
+    cue_prepare(["eyes closed", "eyes open"])
+    print(f"\n  Watching CH{ch}. Close your eyes and it should notice after about")
+    print(f"  {EYES_HOLD_S} s; open them and it should notice at once. Blink normally -")
+    print("  blinking is what the previous version could not cope with. Ctrl-C to stop.\n")
+
+    os.write(fd, f"raw {limit} {ch}\n".encode())
+    buf, scale, vals = b"", 0.134110, []
+    hist, closed, run, t0 = [], False, 0, None
+    end = time.time() + limit + 8
+    while time.time() < end:
+        try:
+            chunk = os.read(fd, 8192)
+        except OSError:
+            chunk = b""
+        if not chunk:
+            time.sleep(0.002)
+            continue
+        buf += chunk
+        while b"\n" in buf:
+            line, buf = buf.split(b"\n", 1)
+            text = line.decode("utf-8", "replace").strip()
+            if text.startswith("raw begin"):
+                t0 = time.time()
+                for part in text.split()[2:]:
+                    if part.startswith("uv_per_count="):
+                        scale = float(part.split("=", 1)[1])
+            elif text.startswith("raw end"):
+                end = 0
+            elif "," in text and not text.startswith("raw"):
+                try:
+                    vals.append(int(text.split(",", 1)[1]) * scale)
+                except ValueError:
+                    pass
+        if end == 0:
+            break
+
+        n = int(EYES_CHUNK_S * 250)
+        while len(vals) >= n:
+            med = float(np.median(np.array(vals[:n]))); del vals[:n]
+            # Only EYES-OPEN seconds update the baseline. Observed 2026-12-03: during a
+            # 33 s closure the trailing median crept toward the closed level, the margin
+            # decayed +545 -> +52 uV and the detector released late. The baseline is
+            # meant to represent "eyes open", so a closed second must not go into it.
+            if not closed:
+                hist.append(med)
+            if len(hist) < 6:
+                continue
+            base = float(np.median(hist[-EYES_BASELINE_S:]))
+            rel = med - base
+            run = run + 1 if rel > EYES_STEP_UV else 0
+            now = time.time() - (t0 or time.time())
+            if not closed and run >= EYES_HOLD_S:
+                closed = True
+                print(f"  {now:6.1f}s  EYES CLOSED   +{rel:.0f} uV over baseline")
+                cue("eyes closed")
+            elif closed and rel < EYES_STEP_UV * 0.4:
+                closed = False
+                print(f"  {now:6.1f}s  EYES OPEN     {rel:+.0f} uV")
+                cue("eyes open")
+            else:
+                print(f"  {now:6.1f}s  {rel:+7.0f} uV   run {run}"
+                      f"{'   [closed]' if closed else ''}")
+    return closed
+
+
+# ---------------------------------------------------------------- labelled eye states
+#
+# Records CH1 with KNOWN eyes-open and eyes-closed periods, so an eye-closure detector can
+# be built against ground truth instead of tuned live on someone's face.
+#
+# The first attempt detected "eyes closed" from five quiet seconds, on the reasoning that a
+# gap that long was unlikely while blinking. It is not: at a measured 13 blinks a minute,
+# the mean interval is 4.6 s and P(gap > 5 s) = exp(-5/4.6) = 0.34. A third of ordinary
+# inter-blink gaps trigger it, and a blink is indistinguishable from an eye-opening to a
+# threshold detector - so it fired repeatedly with the eyes open.
+#
+# What should separate them is the DC LEVEL: closing the eyes rolls the eyeball up
+# (Bell's phenomenon) and holds the corneo-retinal dipole there, so a frontal electrode
+# sees a SUSTAINED step. A blink is a transient that returns. This recording is what lets
+# that be measured rather than assumed.
+
+EYECAL_BLOCK_S = 12
+EYECAL_REPS = 5
+
+
+def run_eyecal(fd, reps=EYECAL_REPS, block_s=EYECAL_BLOCK_S, ch=1):
+    cue_prepare(["open your eyes", "close your eyes", "all done"])
+    total = reps * 2 * block_s
+    sense = (BIAS_MASK[0] & -BIAS_MASK[0]).bit_length()
+    if not wait_for_contact(fd, ch=sense):
+        sys.exit("  nothing recorded.")
+    print(f"\n  {reps} x ({block_s} s eyes OPEN, {block_s} s eyes CLOSED) = {total} s.")
+    print("  Follow the voice. During OPEN, blink normally - do NOT try to suppress it,")
+    print("  because the detector has to work with your real blinking. During CLOSED,")
+    print("  just keep them shut. You will hear \"all done\" at the end.\n")
+
+    plan = []
+    for r in range(reps):
+        plan.append(("open", r * 2 * block_s))
+        plan.append(("closed", (r * 2 + 1) * block_s))
+
+    os.write(fd, f"raw {total} {ch}\n".encode())
+    rows, meta, buf, t0, nxt = [], {}, b"", None, 0
+    end = time.time() + total + 10
+    while time.time() < end:
+        if t0 is not None and nxt < len(plan) and (time.time() - t0) >= plan[nxt][1] - CUE_LEAD_S:
+            lab = plan[nxt][0]
+            cue("close your eyes" if lab == "closed" else "open your eyes")
+            print(f"  {time.time()-t0:5.1f} s  ->  {lab.upper()}")
+            nxt += 1
+        try:
+            chunk = os.read(fd, 8192)
+        except OSError:
+            chunk = b""
+        if not chunk:
+            time.sleep(0.002)
+            continue
+        buf += chunk
+        while b"\n" in buf:
+            line, buf = buf.split(b"\n", 1)
+            text = line.decode("utf-8", "replace").strip()
+            if text.startswith(("raw begin", "raw end")):
+                if text.startswith("raw begin"):
+                    t0 = time.time()
+                for part in text.split()[2:]:
+                    if "=" in part:
+                        k, v = part.split("=", 1)
+                        meta[k] = float(v)
+                if text.startswith("raw end"):
+                    end = 0
+            elif "," in text:
+                a, _, b = text.partition(",")
+                try:
+                    rows.append((int(a), int(b)))
+                except ValueError:
+                    pass
+        if end == 0:
+            break
+    cue("all done")
+    time.sleep(1.5)
+
+    uv = np.array([r[1] for r in rows], dtype=np.float64) * meta.get("uv_per_count", 0.134110)
+    os.makedirs(OUT, exist_ok=True)
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    path = os.path.join(OUT, f"eyecal-{stamp}.csv")
+    with open(path, "w") as fh:
+        fh.write("t_s,uv,state\n")
+        fs = float(meta.get("rate", 250.0))
+        for i, v in enumerate(uv):
+            t = i / fs
+            st = "open"
+            for lab, start in plan:
+                if start <= t < start + block_s:
+                    st = lab
+            fh.write(f"{t:.4f},{v:.3f},{st}\n")
+    print(f"\n  {uv.size} labelled samples -> {path}")
+    return path
+
+
 def main():
     # --bias 03 before the mode word, e.g. "blink_capture.py --bias 03 alpha"
     if len(sys.argv) > 2 and sys.argv[1] == "--bias":
         BIAS_MASK[0] = int(sys.argv[2], 16)
         del sys.argv[1:3]
 
+    if len(sys.argv) > 1 and sys.argv[1] == "eyecal":
+        reps = int(sys.argv[2]) if len(sys.argv) > 2 else EYECAL_REPS
+        fd, port = open_port()
+        print(f"  {port}")
+        print(send(fd, f"bias 0x{BIAS_MASK[0]:02X}").strip().splitlines()[-1])
+        run_eyecal(fd, reps)
+        os.close(fd)
+        return
+    if len(sys.argv) > 1 and sys.argv[1] == "eyes":
+        secs = int(sys.argv[2]) if len(sys.argv) > 2 else 120
+        fd, port = open_port()
+        print(f"  {port}")
+        print(send(fd, f"bias 0x{BIAS_MASK[0]:02X}").strip().splitlines()[-1])
+        run_eyes(fd, limit=secs)
+        os.close(fd)
+        return
     if len(sys.argv) > 1 and sys.argv[1] in ("reading", "read"):
         fd, port = open_port()
         print(f"  {port}")
