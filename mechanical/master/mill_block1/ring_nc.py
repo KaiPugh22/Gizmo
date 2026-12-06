@@ -14,24 +14,33 @@ import nc_sim as S          # noqa: E402
 
 W, L, T, PX = S.W, S.L, S.T, S.PX
 R = 3.175 / 2
-RING = 5.69                 # tool centre up to this far out from a part's outline: the 7.28 band Fusion's ring cut cleared, which its inside passes count on
-LEAVE, VLEAVE = 0.3, 0.2    # roughing leaves this on walls and over surfaces
-STEP = 1.4                  # between concentric loops, under the bit's radius
+RING = S.LAY.get("ring", 5.69)   # tool centre up to this far out from a part's outline: the 7.28 band Fusion's ring cut cleared,
+                                 # which its inside passes count on; a tight blank may ask for one bit's width (front_offcut.py)
+LEAVE, VLEAVE = 0.2, 0.15   # roughing leaves this on walls and over surfaces: one small finishing pass
+STEP = 2.4                  # between concentric loops (Kai, 2026-12-03: more aggressive step-overs); cover() fills what this leaves
+COVER_MIN = 0.5             # mm2: uncut spots smaller than this get no loop of their own (bigger ones would meet the next level standing taller)
 RAMP_DEG = 3.0
-F_SLOT, F_FINISH, F_PLUNGE = 940, 940, 280        # the library's "Hardwood - slot & profile"
-F_ROUGH = 1200              # loops beside a cut one take STEP of the bit's side: the adaptive preset's feed
+# Chip load: the feed is capped at 1200, so light cuts run at a lower RPM (README, "Chip load")
+S_ROUGH, S_FINISH = 10000, 8000
+F_SLOT, F_FINISH, F_PLUNGE = 1000, 1200, 280
+F_ROUGH = 1200              # loops beside a cut one take up to STEP of the bit's side, 4.5 deep at most: under the adaptive preset's load (1.21 x 10)
 LINK = 1.0                  # rapids between loops this far over the block's top
 SAFE = 15.0
 MARGIN = RING + R + 5.0
+SPIRAL_LAP = None            # mm per lap for a full-width first loop (aggressive(): spiral down instead of slotting a whole level)
+ONE_FINISH = False          # aggressive(): one finishing loop at the deepest level, no stepped runs
+STEP_SIDE = {}              # per-side step-over, if set
 FINE_STEP = {"top": 1.0, "bottom": 0.5}   # finishing follows chamfers and slopes in steps this deep: finer on the faces
 MOVED = 0.05                # an outline that moved more than this since the level above gets a pass
 EXTEND = 2.0                # each such pass runs on this far either side
 EDGE_IN = 1.0               # only along the outline: tool centre at most this far inside it (the rest is Fusion's inside passes)
 
 # depths from the top of the side being cut
+MEET, SKIN, DEEPEST = 12.0, 0.5, 17.0
 TOP_ROUGH, TOP_FINISH = [4.0, 8.0, 12.0], [6.0, 12.0]
-BOT_ROUGH, BOT_FINISH = [4.5, 9.0], [5.0, 9.0]          # stops short of the meet (12 from the top, 9.5 from here)
-THRU_ROUGH, THRU_FINISH = [13.0, 17.0], [13.0, 17.0]
+BOT_DEPTH = T - MEET - SKIN                              # stops SKIN short of the top side's ring: 9.0 on 21.5, 7.5 on 20
+BOT_ROUGH, BOT_FINISH = [BOT_DEPTH / 2, BOT_DEPTH], ([5.0, BOT_DEPTH] if BOT_DEPTH > 5.5 else [BOT_DEPTH])
+THRU_ROUGH = THRU_FINISH = [round((BOT_DEPTH + DEEPEST) / 2, 2), DEEPEST]
 
 
 # ---------------------------------------------------------------- contours
@@ -188,15 +197,33 @@ class Part:
         sil = np.isfinite(t)
         I, J = np.nonzero(sil)
         m = int(MARGIN / PX)
-        self.i0, self.j0 = max(I.min() - m, 0), max(J.min() - m, 0)
-        self.i1, self.j1 = min(I.max() + m + 1, t.shape[0]), min(J.max() + m + 1, t.shape[1])
-        win = (slice(self.i0, self.i1), slice(self.j0, self.j1))
+        # The window may reach past the block's edges (padded with "no part"),
+        # so a ring that runs off a free edge is worked out in the air there,
+        # not closed off along the grid's edge (front_offcut.py's tight blank).
+        self.i0, self.j0 = I.min() - m, J.min() - m
+        self.i1, self.j1 = I.max() + m + 1, J.max() + m + 1
+
+        def cut_out(a):
+            w = np.full((self.i1 - self.i0, self.j1 - self.j0), np.nan)
+            a0, b0 = max(self.i0, 0), max(self.j0, 0)
+            a1, b1 = min(self.i1, a.shape[0]), min(self.j1, a.shape[1])
+            w[a0 - self.i0:a1 - self.i0, b0 - self.j0:b1 - self.j0] = a[a0:a1, b0:b1]
+            return w
         self.name = name
-        self.top, self.bot = t[win], b[win]
-        self.top_all, self.bot_all = top_all[win], bot_all[win]
-        self.sil = sil[win]
+        self.top, self.bot = cut_out(t), cut_out(b)
+        self.top_all, self.bot_all = cut_out(top_all), cut_out(bot_all)
+        self.sil = np.isfinite(self.top)
         self.d_sil = np.maximum(distance_transform_edt(~self.sil) * PX - PX / 2, 0.0)
         self.d_in = distance_transform_edt(self.sil) * PX          # how far inside the outline
+        # the outline with its small holes filled (bolt holes, counterbores), for the 3D
+        # finishing; the eye's 48 mm bore stays open (ocl_finish.py)
+        from scipy.ndimage import binary_fill_holes, label as _label
+        holes = binary_fill_holes(self.sil) & ~self.sil
+        hl, hn = _label(holes)
+        self.sil_filled = self.sil.copy()
+        for k in range(1, hn + 1):
+            if (hl == k).sum() * PX * PX < 100.0:
+                self.sil_filled |= hl == k
         self.centre = ((I.mean() + 0.5) * PX, (J.mean() + 0.5) * PX)
 
     def forbidden(self, side, zl, vleave, own=False):
@@ -217,15 +244,91 @@ class Part:
         d_all = self.dist(self.forbidden(side, zl, VLEAVE))
         g = np.minimum(d_all - (R + LEAVE), RING - self.d_sil + self.d_in)   # a distance inside the outline too, so the loops keep going into hollows
         out = []
-        e = 0.02
+        tight = RING < R + LEAVE + 0.6
+        if tight:
+            # A ring about one bit wide is narrower than the grid can hold as a band:
+            # one exact slot follows the part's full outline (the same at every level,
+            # so a deeper slot never steps out into wood nothing above it cut) at
+            # R + LEAVE, and the concentric loops are kept for hollows inside the outline.
+            f = np.minimum(d_all, self.d_sil) - (R + LEAVE)
+            for lp in contours(f / PX, 0.0):
+                m = self.to_model(climb(simplify(lp, 0.15), f))
+                ii = (m[:, 0] / PX - self.i0).astype(int).clip(0, self.sil.shape[0] - 1)
+                jj = (m[:, 1] / PX - self.j0).astype(int).clip(0, self.sil.shape[1] - 1)
+                if np.median(self.d_sil[ii, jj]) <= RING + 0.5:
+                    out.append((m, True))
+            g = np.where(self.d_in > 0, g, -1.0)
+            if g.max() <= 0:
+                return out
+        e = min(0.02, max(g.max(), 0.0) / 2)      # a ring only a bit wide peaks under 0.02
         levels = []
+        step = STEP_SIDE.get(side, STEP)
         while e < g.max():
-            levels.append(e); e += STEP
+            levels.append(e); e += step
+        grid_loops = []
         for e in reversed(levels):
             for lp in contours(g / PX, e / PX):
                 lp = climb(simplify(lp, 0.15), g)
+                grid_loops.append(lp)
                 out.append((self.to_model(lp), self.is_slot(lp, g, e)))
-        return out
+        return out + [(self.to_model(lp), False) for lp in self.cover(g, grid_loops)]
+
+    def cover(self, g, loops):
+        """Loops STEP apart can leave a strip uncut in the middle of a patch
+        (where g peaks between two levels). Each such strip gets one more loop
+        of g just under its peak, so it stays clear of the part, added until the
+        strip is within the bit's radius of a path."""
+        from scipy.ndimage import label, binary_dilation
+        allowed = g >= 0.02
+        if not allowed.any():
+            return []
+        need = (distance_transform_edt(~allowed) * PX) <= R - 0.1
+
+        def covered(ls):
+            m = np.zeros(g.shape, bool)
+            for lp in ls:
+                q = np.vstack([lp, lp[:1]])
+                for a, b in zip(q[:-1], q[1:]):
+                    n = max(1, int(np.hypot(*(b - a)) / 0.5))
+                    t = np.linspace(0, 1, n + 1)[:, None]
+                    pts = (a + (b - a) * t).round().astype(int)
+                    ok = (pts[:, 0] >= 0) & (pts[:, 0] < g.shape[0]) & (pts[:, 1] >= 0) & (pts[:, 1] < g.shape[1])
+                    m[pts[ok, 0], pts[ok, 1]] = True
+            return (distance_transform_edt(~m) * PX) <= R - 0.05
+        extra = []
+        for _ in range(4):
+            lab, n = label(need & ~covered(loops + extra))
+            comps = [lab == k for k in range(1, n + 1)]
+            comps = [c for c in comps if c.sum() * PX * PX >= COVER_MIN]
+            if not comps:
+                break
+            for comp in comps:
+                # the level from the strip itself (its lowest stretch), so the loop runs along it
+                level = max(0.02, float(np.percentile(g[comp], 10)) - 0.3)
+                near = binary_dilation(comp, iterations=int(1.5 / PX))
+                g_loc = np.where(near, g, -1e9)
+                for lp in sorted(contours(g_loc / PX, level / PX), key=len, reverse=True):
+                    extra.append(climb(simplify(lp, 0.15), g))
+                    if (comp & ~covered(loops + extra)).sum() * PX * PX < COVER_MIN:
+                        break
+        return extra
+
+    def rough_area(self, side, zl):
+        """Where the first level's roughing reaches (tool centres plus the bit's radius), for grouping regions."""
+        from scipy.ndimage import binary_dilation
+        d_all = self.dist(self.forbidden(side, zl, VLEAVE))
+        g = np.minimum(d_all - (R + LEAVE), RING - self.d_sil + self.d_in)
+        area = g >= -0.05
+        if RING < R + LEAVE + 0.6:
+            area |= np.abs(d_all - (R + LEAVE)) < 0.1
+        return binary_dilation(area, iterations=int(R / PX))
+
+    def region_of(self, lp, regions):
+        """The region (label) most of a model-frame loop lies in; 0 if none."""
+        ii = (lp[:, 0] / PX - self.i0).astype(int).clip(0, regions.shape[0] - 1)
+        jj = (lp[:, 1] / PX - self.j0).astype(int).clip(0, regions.shape[1] - 1)
+        v = regions[ii, jj]; v = v[v > 0]
+        return int(np.bincount(v).argmax()) if len(v) else 0
 
     def is_slot(self, lp, g, e):
         """A loop with no loop of the next level beside it (on its left, where g
@@ -259,6 +362,12 @@ class Part:
         loop where the part's outline has moved since the level above (its
         chamfers, rounds and slopes)."""
         out = []
+        if ONE_FINISH:
+            last = [d for d in full if d_from < d <= d_to + 1e-6]
+            if not last or max(last) < max(full) - 1e-6:
+                return []
+            mask = self.forbidden(side, model_z(side, max(last)), 0.0, own=True)
+            return [("loop", lp, max(last)) for lp in self.finish_loops(side, model_z(side, max(last)), mask)]
         levels = sorted(set([round(d, 3) for d in np.arange(d_from + FINE_STEP[side], d_to + 1e-6, FINE_STEP[side])] +
                             [d for d in full if d_from < d <= d_to + 1e-6]))
         prev = self.forbidden(side, model_z(side, d_from), 0.0, own=True) if d_from > 0 else None
@@ -299,10 +408,10 @@ class Part:
 # ---------------------------------------------------------------- G-code
 
 def frame(side, x, y):
-    return (x, y) if side == "top" else (W - x, y)
+    return (x, y) if side == "top" else S.bottom_xy(x, y)
 
 
-def loop_code(side, loop, z_from, z_to, feed, pos):
+def loop_code(side, loop, z_from, z_to, feed, pos, per_lap=None):
     """One closed loop: start nearest pos, rapid to just over z_from, ramp down
     along the loop to z_to, one full lap. Returns lines and the end point."""
     P = np.array([frame(side, x, y) for x, y in loop])
@@ -314,6 +423,8 @@ def loop_code(side, loop, z_from, z_to, feed, pos):
     out = ["G0 Z%.1f" % LINK, "G0 X%.3f Y%.3f" % tuple(P[0]), "G0 Z%.3f" % (z_from + 0.3)]
     seg = np.hypot(*(np.roll(P, -1, axis=0) - P).T)
     drop_per_mm = math.tan(math.radians(RAMP_DEG))
+    if per_lap:                                     # spiral: per_lap down each time round, never a full-depth slot
+        drop_per_mm = min(drop_per_mm, per_lap / max(seg.sum(), 1e-6))
     z = z_from + 0.3; k = 0; first = True; n = len(P)
     while z > z_to + 1e-6:
         z = max(z_to, z - seg[k % n] * drop_per_mm)
@@ -362,18 +473,42 @@ def model_z(side, depth):
     return T - depth if side == "top" else depth
 
 
-def ring_section(part, side, rough, finish, title, z_start=None):
-    """Rough then finish round one part, level by level."""
-    out = ["", "(%s - %s)" % (title, part.name), "G0 Z%.1f" % SAFE]
+def ring_section(part, side, rough, finish, title, z_start=None, which="both"):
+    """Rough then finish round one part, level by level. which: "inside" (only
+    loops whose tool centre lies inside the part's outline: faces and hollows,
+    no finishing), "outline" (the ring round it and its wall finish) or "both".
+    Kai, 2026-12-04: carve inside first, cut the outline near the end (README, "Outline last")."""
+    out = ["", "(%s - %s)" % (title, part.name), "G0 Z%.1f" % SAFE, "S%d M3" % S_ROUGH]
     pos = None
-    prev = surface_z(side) if z_start is None else -z_start
-    for d in rough:
+    top = surface_z(side) if z_start is None else -z_start
+    # Depth first (Kai, 2026-12-04): each region of wood (the ring, each hollow) is taken
+    # all the way down before the next. Regions are the patches of the first level's
+    # cut; deeper patches sit inside them. README, "Chip load".
+    from scipy.ndimage import label
+    first = part.rough_area(side, model_z(side, rough[0]))
+    regions, _ = label(first)
+    items = []
+    for k, d in enumerate(rough):
+        z_from = top if k == 0 else -rough[k - 1]
         for lp, slot in part.rough_loops(side, model_z(side, d)):
-            lines, pos = loop_code(side, lp, prev, -d, F_SLOT if slot else F_ROUGH, pos)
+            if which != "both":
+                ii = (lp[:, 0] / PX - part.i0).astype(int).clip(0, part.d_sil.shape[0] - 1)
+                jj = (lp[:, 1] / PX - part.j0).astype(int).clip(0, part.d_sil.shape[1] - 1)
+                outside = np.median(part.d_sil[ii, jj]) > 0.3
+                if outside != (which == "outline"):
+                    continue
+            items.append((part.region_of(lp, regions), k, z_from, d, lp, slot))
+    seen = []
+    for it in items:
+        if it[0] not in seen:
+            seen.append(it[0])
+    for reg in seen:
+        for _, k, z_from, d, lp, slot in sorted((it for it in items if it[0] == reg), key=lambda it: it[1]):
+            lines, pos = loop_code(side, lp, z_from, -d, F_SLOT if slot else F_ROUGH, pos, SPIRAL_LAP if slot else None)
             out += lines
-        prev = -d
-    lines, pos = finish_code(side, part.finish_paths(side, 0.0, finish[-1], finish), surface_z(side), pos)
-    out += lines
+    if which != "inside":
+        lines, pos = finish_code(side, part.finish_paths(side, 0.0, finish[-1], finish), surface_z(side), pos)
+        out += ["S%d M3" % S_FINISH] + lines
     out.append("G0 Z%.1f" % SAFE)
     return out
 
@@ -385,10 +520,11 @@ def through_section(parts, side, rough, finish, z_start, title):
     pos = None; prev = -z_start
     for d, df in zip(rough, finish):
         for p in parts:
+            out.append("S%d M3" % S_ROUGH)
             for lp in p.slot_loops(side, model_z(side, d)):
                 lines, pos = loop_code(side, lp, prev, -d, F_SLOT, pos); out += lines
             lines, pos = finish_code(side, p.finish_paths(side, -prev, df, finish), prev, pos)
-            out += lines
+            out += ["S%d M3" % S_FINISH] + lines
         prev = -d
     out.append("G0 Z%.1f" % SAFE)
     return out
@@ -433,11 +569,26 @@ def chunks(lines, to_model, boxes):
     return out
 
 
+def entry_xy(c):
+    """Where the piece first heads down towards the wood: always over its own
+    part. The piece's start (where the previous piece ended in Fusion's order)
+    may be over another part, or off a smaller blank once the part is moved."""
+    x, y, z = c["start"]
+    for raw in c["lines"]:
+        s = re.sub(r"\(.*?\)", "", raw).strip().upper()
+        w = dict((k, float(v)) for k, v in re.findall(r"([XYZ])([-+]?(?:\d+\.?\d*|\.\d+))", s))
+        x, y, z = w.get("X", x), w.get("Y", y), w.get("Z", z)
+        if z is not None and z < 4.99 and x is not None:
+            return x, y
+    return x, y
+
+
 def chunk_code(c):
     x, y, z = c["start"]
     head = ["G0 Z%.1f" % SAFE]
     if x is not None:
-        head += ["G0 X%.3f Y%.3f" % (x, y), "G0 Z%.3f" % max(z, LINK)]
+        ex, ey = entry_xy(c)
+        head += ["G0 X%.3f Y%.3f" % (ex, ey), "G0 Z%.3f" % max(z, LINK)]
     body = list(c["lines"])
     # the first feed move gets the feed that was in force
     mode = 0
@@ -471,3 +622,15 @@ def order(names, start=(0.0, 0.0)):
         n = min(cs, key=lambda k: np.hypot(*(np.array(cs[k]) - p)))
         out.append(n); p = np.array(cs.pop(n))
     return out
+
+
+def aggressive():
+    """Kai, 2026-12-04: "I want one finishing pass, not loads. And then everything else should be
+    aggressive step downs and roughing." Deeper levels, about the deep-adaptive preset's load per
+    pass, a spiral first loop, one finishing loop. README.md, "Aggressive profile"."""
+    global TOP_ROUGH, TOP_FINISH, BOT_FINISH, THRU_FINISH, SPIRAL_LAP, ONE_FINISH, STEP_SIDE
+    TOP_ROUGH, TOP_FINISH = [6.0, 12.0], [12.0]
+    BOT_FINISH = [BOT_DEPTH]
+    SPIRAL_LAP = 3.0
+    ONE_FINISH = True
+    STEP_SIDE = {"top": 2.0, "bottom": 2.4}

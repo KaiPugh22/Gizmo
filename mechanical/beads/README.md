@@ -106,7 +106,7 @@ about ±8.1°), a smaller cutter (0.8 mm, ±7.2°), or both.
 
 ### Tools: what the handoff assumes, and what is in the library
 
-The Z1 here has only the integrated 1/8" (3.175 mm) collet (`cnc/docs/handoff.md`).
+The Z1 here has only the integrated 1/8" (3.175 mm) collet (`~/.claude/skills/opencamlib-cam/carvera-z1/docs/handoff.md`).
 
 | Handoff tool | Owned? | Nearest owned (library T#) | What it does to the design |
 |---|---|---|---|
@@ -172,7 +172,7 @@ Do not use the Carvera (92 x 240 mm) or Carvera Air (92 x 200 mm) module
 figures; they are different products.
 
 Things the repo does not record: whether Kai owns the module, and the Fusion
-machine definition `cnc/Carvera Z1.mch` is 3-axis only. It needs an A axis
+machine definition `~/.claude/skills/opencamlib-cam/carvera-z1/Carvera Z1.mch` is 3-axis only. It needs an A axis
 before Fusion will post a 4th-axis toolpath, and whether the installed Makera
 post handles A was not checked.
 

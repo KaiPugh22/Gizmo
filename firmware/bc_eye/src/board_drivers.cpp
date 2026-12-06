@@ -33,8 +33,8 @@ const Ads1299Reg ADS_TABLE[] = {
     {0x0C, 0x81},  // CH8SET: powered down, input shorted
     // Boot value of the bias tap set, sized to the fitted montage for the same reason as
     // bias_channels above. ads_bias_supervise() may narrow it further at run time.
-    {0x0D, (uint8_t)((1u << EEG_MONTAGE_N) - 1u)},  // BIAS_SENSP
-    {0x0E, (uint8_t)((1u << EEG_MONTAGE_N) - 1u)},  // BIAS_SENSN
+    {0x0D, EEG_MONTAGE_MASK},  // BIAS_SENSP
+    {0x0E, EEG_MONTAGE_MASK},  // BIAS_SENSN
     {0x0F, 0x00},  // LOFF_SENSP: off during readings
     {0x10, 0x00},  // LOFF_SENSN
     {0x11, 0x00},  // LOFF_FLIP

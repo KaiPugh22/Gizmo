@@ -11,9 +11,15 @@ import numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LAY = json.load(open(os.path.join(HERE, "block1_layout.json")))
+LAY = json.load(open(os.environ.get("BLOCK1_LAYOUT") or os.path.join(HERE, "block1_layout.json")))   # another blank: small_blank.py
 W, L, T = LAY["block"]
 PX = 0.1
+FLIP = LAY.get("flip", "x")    # how the block is turned for the bottom side: "x" like a page (left-right), "y" end over end
+
+
+def bottom_xy(x, y):
+    """Model x, y -> the bottom setup's X, Y (and back: the map is its own inverse)."""
+    return (W - x, y) if FLIP == "x" else (x, L - y)
 MEET = 12.0
 REACH = 18.0        # 20 mm stick-out less 2 mm under the collet
 
@@ -31,7 +37,7 @@ def envelopes(names=None):
     top = np.full((nx, ny), np.nan); bot = np.full((nx, ny), np.nan)
     xs = (np.arange(nx) + 0.5) * PX; ys = (np.arange(ny) + 0.5) * PX
     for k in (names or LAY["parts"]):
-        V = stl_tris(os.path.join(HERE, "parts", k + ".stl"))
+        V = stl_tris(os.path.join(LAY.get("parts_dir") or os.path.join(HERE, "parts"), k + ".stl"))
         for tri in V:
             (x0, y0, z0), (x1, y1, z1), (x2, y2, z2) = tri
             det = (y1 - y2) * (x0 - x2) + (x2 - x1) * (y0 - y2)
@@ -54,10 +60,14 @@ def envelopes(names=None):
     return top, bot
 
 
-def moves(path):
-    """(x, y, z, tool, rapid) points along the program, arcs broken into 0.2 mm chords."""
-    x = y = z = None; tool = None; mode = 0; out = []; feeds = []; spindle = []
-    for raw in open(path):
+def moves(path, state=None):
+    """(x, y, z, tool, rapid) points along the program, arcs broken into 0.2 mm chords.
+    path may also be a list of lines; state (a dict: x, y, z, tool, mode) carries
+    the modal position in and out, for a program read a piece at a time."""
+    st = state if state is not None else {}
+    x, y, z, tool, mode = st.get("x"), st.get("y"), st.get("z"), st.get("tool"), st.get("mode", 0)
+    out = []; feeds = []; spindle = []
+    for raw in (path if isinstance(path, list) else open(path)):
         line = re.sub(r"\(.*?\)|;.*", "", raw).strip().upper()
         if not line:
             continue
@@ -94,12 +104,14 @@ def moves(path):
         else:
             out.append((nx_, ny_, nz_, tool, mode == 0))
         x, y, z = nx_, ny_, nz_
+    st.update(x=x, y=y, z=z, tool=tool, mode=mode)
     return out, feeds, spindle
 
 
 TOOLS = {   # T: (diameter, tip diameter, half angle in degrees; 90 = flat)
     1: (3.175, 3.175, 90), 20: (3.175, 3.175, 90), 12: (3.0, 3.0, 90), 9: (2.0, 2.0, 90), 5: (1.0, 1.0, 90),
-    7: (1.5, 1.5, 90), 3: (3.175, 0.1, 45), 2: (3.175, 0.3, 15)}
+    7: (1.5, 1.5, 90), 3: (3.175, 0.1, 45), 2: (3.175, 0.3, 15),
+    14: (3.175, 1.0, 4.147)}   # tapered ball nose: a 1.0 ball, then 4.147 deg per side (kernel())
 
 
 RAPID_CUTS = []     # (x, y, z, tool, depth of wood met) for every rapid move that would cut
@@ -114,6 +126,12 @@ def kernel(tool):
     k = np.where(rho <= dia / 2, 0.0, np.inf)
     if half < 90:
         k = np.where(rho <= dia / 2, np.maximum(0.0, rho - tip / 2) / math.tan(math.radians(half)), np.inf)
+    if tool == 14:                         # ball of radius tip/2, then the taper on its tangent
+        rb = tip / 2; a = math.radians(half)
+        rt, zt = rb * math.cos(a), rb - rb * math.sin(a)
+        ball = rb - np.sqrt(np.maximum(rb * rb - rho * rho, 0.0))
+        cone = zt + (rho - rt) / math.tan(a)
+        k = np.where(rho <= dia / 2, np.where(rho <= rt, ball, cone), np.inf)
     return r, k
 
 
@@ -233,7 +251,7 @@ def main():
     from scipy.ndimage import binary_dilation, label
     ring_ok = {}
     for k, pinfo in LAY["parts"].items():
-        V = stl_tris(os.path.join(HERE, "parts", k + ".stl"))
+        V = stl_tris(os.path.join(LAY.get("parts_dir") or os.path.join(HERE, "parts"), k + ".stl"))
         x0, y0, x1, y1 = pinfo["box"]
         sel = np.zeros_like(inside)
         sel[max(0, int((x0 - 1.5) / PX)):int((x1 + 1.5) / PX) + 1, max(0, int((y0 - 1.5) / PX)):int((y1 + 1.5) / PX) + 1] = True

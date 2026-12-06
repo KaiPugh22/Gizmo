@@ -59,7 +59,9 @@ plate prints at 245 °C nozzle and 70 °C bed, with the fan off for 3 layers.
   filament wants; 65 °C is right for PLA on textured PEI.
 - **Arms and material go together.** In PETG, use the `_petg_dry` shapes with `pod_bias_petg`, as on
   the PETG plate. In PLA, use the `_petg` shapes with `pod_bias_pla`, as on the PLA plate. Both give the
-  press dry cloth wants: about 1.3 / 0.9 / 0.8 N at forehead, rim and mastoid, and 1.25 N at the centre.
+  press dry cloth wants: with the folds in section 6, about 1.6 / 1.1 / 1.6 N at forehead, rim and
+  mastoid, and 1.4 N at the centre (raised 2026-12-04, [arm-preload.md](arm-preload.md)). At that preload
+  **print the arms in PETG**: the PLA arms would be strained up to what PLA takes.
   The plain `_petg` shapes printed in PETG are the soft wet-gel sizing, so don't mix the two.
 - The short band (`print/band_v3_short_pla_a1`, 43 min) has the same fixes. Print it only if the mastoid
   contact fails (section 12).
@@ -151,20 +153,29 @@ This is the one real force reading, and it has never been taken (handoff Open #4
 | `pod_bias` | 128 g | 190 g |
 
 The figures are the same for both plates: the `_petg_dry` arms in PETG and the `_petg` arms in PLA are
-sized to the same force. Dry cloth wants about 100–150 g (1–1.5 N). The figures are beam theory and can be off by a third. Under
+sized to the same force. This is a stiffness test at a fixed 3 mm, so the 2026-12-04 preload change does
+not move these figures: the springs were not touched, only the fold. Dry cloth wants about 100–150 g (1–1.5 N) when worn. The figures are beam theory and can be off by a third. Under
 half or over double: stop and check which files were printed. Write the readings down.
 
 ## 6. Bend each arm once, warm
 
 The fold is what sets the force: an unbent arm stands off the face, and the fold brings the electrode to
-the skin plus about 3 mm of press-in.
+the skin and then past it by the preload, which the spring presses back with. Since 2026-12-04 the
+preload is 3.6 mm on the forehead pods and rims, about 3.45 mm on `pod_bias` and 6.0 mm on the mastoids
+(it was 3 mm everywhere). [arm-preload.md](arm-preload.md) has why, the forces, and how to re-form arms
+printed before that.
 
 | arm | bend zone (the 1.6 mm thin stretch) | former | fold it gives |
 |---|---|---|---|
-| `pod_forehead` | 9.0 mm, starting 13 mm from the bolt | 45 mm can | 22° |
-| `arm_rim` | 8.7 mm, from 13 mm | 45 mm can | 21° |
-| `arm_mastoid` | 10.0 mm, from 13 mm | 40 mm tube (not a drinks can: it leaves the electrode short of the skin) | 27.5° |
-| `pod_bias` | 5.9 mm, from 13 mm | 27 mm tube, folded square across the arm | 24° |
+| `pod_forehead` | 10.0 mm, starting 13 mm from the bolt | 45 mm can | 24.6° |
+| `arm_rim` | 9.1 mm, from 13 mm | 45 mm can | 22.4° |
+| `arm_mastoid` | 11.0 mm, from 13 mm | 40 mm tube (not a drinks can: it leaves the electrode short of the skin) | 30.3° |
+| `pod_bias_petg` (PETG plate) | 9.0 mm, from 13 mm | **40 mm tube**, folded square across the arm | 24.8° |
+| `pod_bias_pla` (PLA plate) | 5.9 mm, from 13 mm | 27 mm tube, folded square across the arm | 23.7° |
+
+Until 2026-12-04 this table gave the 27 mm tube for `pod_bias` on both plates. On `pod_bias_petg` that
+folds to 36°, more than twice the force and past what PETG takes. If you folded one that way, re-form it
+over the 40 mm tube; if it no longer springs back flat, reprint it.
 
 1. Shield everything from the thick rib outward (spring, paddle) with folded card or foil: the 0.8 mm
    spring is half as thick as the bend zone and softens first, and on `pod_bias` it starts only 3 mm past

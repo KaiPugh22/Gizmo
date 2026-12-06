@@ -32,7 +32,9 @@ import numpy as np
 from scipy import ndimage as ndi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LIBRARY = os.path.join(HERE, "..", "..", "cnc", "Carvera Z1.json")
+# The Z1 machine setup is not project data: it lives in the opencamlib-cam skill.
+LIBRARY = os.path.expanduser(
+    "~/.claude/skills/opencamlib-cam/carvera-z1/Carvera Z1.json")
 
 # Tool numbers in the Z1 library, per side. The first does nearly everything;
 # the second from behind is for the four pilot holes only.

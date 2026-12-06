@@ -108,7 +108,7 @@ STAR_R_MAX, STAR_R_MIN = 2.6, 1.1     # a pocket star's point radius
 STAR_RIN = 0.36                       # inner radius of a four-point star, as depthmaps.star4
 MIN_PIECE = 1.0                       # a clipped wave line shorter than this is dropped
 
-# ------------------------------------------------------------------ cut time (cnc/docs/feeds-and-speeds.md)
+# ------------------------------------------------------------------ cut time (~/.claude/skills/opencamlib-cam/carvera-z1/docs/feeds-and-speeds.md)
 F_CUT = 1000.0                        # T2 hardwood engrave, Makera, mm/min
 F_DERATE = 0.6                        # short curved moves and the 3D follow of the face
 T_START = 0.3 / 60                    # the machine slowing and starting at each groove, min

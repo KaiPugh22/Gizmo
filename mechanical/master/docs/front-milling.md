@@ -11,7 +11,7 @@ run 2026-11-28 in two ways:
   raster gets wrong: volume, flat areas, hole and counterbore sizes, the ring's
   lowest point, the plate's rim under the star and the 8.45 slots.
 
-The tool table is `cnc/Carvera Z1.json`. Where a number is an estimate, it
+The tool table is `~/.claude/skills/opencamlib-cam/carvera-z1/Carvera Z1.json`. Where a number is an estimate, it
 says so. Where the STEP and the raster disagree, the STEP is quoted.
 
 ```bash
@@ -194,7 +194,7 @@ the front over a cavity that is already hollow. In oak that is fine.
 
 ## 4. The operations
 
-Feeds are the library's hardwood presets (`cnc/docs/feeds-and-speeds.md`).
+Feeds are the library's hardwood presets (`~/.claude/skills/opencamlib-cam/carvera-z1/docs/feeds-and-speeds.md`).
 
 The checks applied to every operation:
 

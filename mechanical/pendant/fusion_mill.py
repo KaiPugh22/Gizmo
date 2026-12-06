@@ -329,7 +329,7 @@ def library_tools():
     root = libs.urlByLocation(adsk.cam.LibraryLocations.LocalLibraryLocation)
     urls = [u for u in libs.childAssetURLs(root) if LIBRARY in u.toString()]
     if not urls:
-        raise RuntimeError("no '%s' tool library in Fusion's Local folder - see cnc/docs/handoff.md" % LIBRARY)
+        raise RuntimeError("no '%s' tool library in Fusion's Local folder - see ~/.claude/skills/opencamlib-cam/carvera-z1/docs/handoff.md" % LIBRARY)
     lib = libs.toolLibraryAtURL(urls[0])
     return {int(lib.item(i).parameters.itemByName("tool_number").value.value): lib.item(i)
             for i in range(lib.count)}
@@ -351,7 +351,7 @@ def machine():
     for m in lib.childMachines(lib.urlByLocation(adsk.cam.LibraryLocations.LocalLibraryLocation)):
         if m.model == MACHINE:
             return m
-    raise RuntimeError("no '%s' machine in Fusion's Local folder - see cnc/docs/machine-setup.md" % MACHINE)
+    raise RuntimeError("no '%s' machine in Fusion's Local folder - see ~/.claude/skills/opencamlib-cam/carvera-z1/docs/machine-setup.md" % MACHINE)
 
 
 def put(params, **values):
@@ -705,7 +705,7 @@ def stage_generate(which=None, wait=75.0):
 
 
 RAPID = 1200.0 / 600.0        # the Z1's 1200 mm/min, in the cm per second the API wants
-TOOL_CHANGE = 45.0            # seconds, as in cnc/docs/machine-setup.md
+TOOL_CHANGE = 45.0            # seconds, as in ~/.claude/skills/opencamlib-cam/carvera-z1/docs/machine-setup.md
 
 
 def stage_report(which=None):

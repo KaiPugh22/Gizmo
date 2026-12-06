@@ -153,6 +153,14 @@ bool choose_card(const StateFeatures &f, Reading &out) {
   out.drawn_suit = suit;
 
   // Rank tracks how steady the state was: steadier -> higher court cards.
+  // Ranks the draw is allowed to use: Ace, Page, Knight, Queen, King. The pip cards
+  // Two to Ten carry little meaning in a reading, and "Seven of Pentacles" is a dull
+  // thing to be handed. Restricting the SELECTION leaves the deck itself untouched -
+  // all 78 cards keep their indices and their art - which matters because deck.json
+  // warns that the art and reading numberings are independent and must not be swapped.
+  static const uint8_t ALLOWED_RANKS[] = {1, 11, 12, 13, 14};
+  constexpr int32_t ALLOWED_N = (int32_t)(sizeof(ALLOWED_RANKS) / sizeof(ALLOWED_RANKS[0]));
+
   const float base = 1.0f + f.stability * (float)(RANK_COUNT - 1);
   const int32_t jitter =
       DSP_RANK_JITTER ? rng.integers(-DSP_RANK_JITTER, DSP_RANK_JITTER + 1) : 0;
@@ -164,6 +172,17 @@ bool choose_card(const StateFeatures &f, Reading &out) {
   if (rank > RANK_COUNT) {
     rank = RANK_COUNT;
   }
+  // Map the 1..RANK_COUNT position onto the allowed set, keeping stability's ordering:
+  // a steadier reading still gives a higher court card.
+  int32_t slot = (int32_t)rintf((float)(rank - 1) / (float)(RANK_COUNT - 1) *
+                                (float)(ALLOWED_N - 1));
+  if (slot < 0) {
+    slot = 0;
+  }
+  if (slot >= ALLOWED_N) {
+    slot = ALLOWED_N - 1;
+  }
+  rank = (int32_t)ALLOWED_RANKS[slot];
   out.card = make_minor(suit, rank, reversed);
   out.card.display(out.display, sizeof(out.display));
 

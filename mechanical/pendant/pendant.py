@@ -91,7 +91,7 @@ WIRE_SPACE = 9.0              # beyond the PCB's top edge, for the pins' turn
 BOTTOM_EXIT = False           # True: cord leaves both ends, not just the top
 CORNER_R = 6.0                # outer corner radius
 # Milled variant only. The machine is a Makera Z1 with a 1/8 in collet, so its
-# biggest cutter is 3.175 mm (cnc/docs/handoff.md). Every inside corner is this
+# biggest cutter is 3.175 mm (~/.claude/skills/opencamlib-cam/carvera-z1/docs/handoff.md). Every inside corner is this
 # radius, a little over the cutter's own, so the cutter turns the corner
 # instead of stopping in it. README.md, "Machining the front shell", has the
 # reasoning behind everything marked "milled".

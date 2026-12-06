@@ -119,9 +119,21 @@ constexpr uint32_t EPD_MAX_FULL_MS = 45000;  // the driver gives up on BUSY afte
 //
 // The full designed montage is the four below. Set N to match what is on the head, and
 // trim the two arrays to the same length.
-constexpr uint8_t EEG_MONTAGE_N = 1;
-constexpr uint8_t EEG_MONTAGE_ROWS[EEG_MONTAGE_N] = {0};
-constexpr const char *const EEG_MONTAGE_NAMES[EEG_MONTAGE_N] = {"AF7"};
+constexpr uint8_t EEG_MONTAGE_N = 2;
+constexpr uint8_t EEG_MONTAGE_ROWS[EEG_MONTAGE_N] = {0, 1};
+constexpr const char *const EEG_MONTAGE_NAMES[EEG_MONTAGE_N] = {"AF7", "AF8"};
+
+// The bias tap mask, built from the ROWS above and NOT from N. It used to be
+// (1 << N) - 1, which silently assumes the fitted rows are 0..N-1 contiguous - so a
+// perfectly reasonable montage of {0, 1, 4, 5} (two frontal plus the orbital pair)
+// would have tapped rows 0-3 instead, two of which have nothing on them. Recursive
+// rather than a loop so it stays constexpr under C++11.
+constexpr uint8_t eeg_mask_from(uint8_t i) {
+  return i >= EEG_MONTAGE_N
+             ? (uint8_t)0u
+             : (uint8_t)((1u << EEG_MONTAGE_ROWS[i]) | eeg_mask_from((uint8_t)(i + 1)));
+}
+constexpr uint8_t EEG_MONTAGE_MASK = eeg_mask_from(0);
 // Full montage, restore when all four are fitted:
 //   constexpr uint8_t EEG_MONTAGE_N = 4;
 //   constexpr uint8_t EEG_MONTAGE_ROWS[EEG_MONTAGE_N] = {0, 1, 2, 3};

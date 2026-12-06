@@ -1,0 +1,207 @@
+{
+ "order": [
+  "eye_front",
+  "plate2_L",
+  "plate1_L",
+  "plate1_R",
+  "hub_cover_R",
+  "hub_cover_L",
+  "plate2_R"
+ ],
+ "block": [
+  152.0,
+  180.0,
+  21.5
+ ],
+ "programs": [
+  {
+   "part": "eye_front",
+   "top": "01_eye_front_TOP.cnc",
+   "bottom": "01_eye_front_BOTTOM.cnc",
+   "safe_entries": [
+    894,
+    474
+   ],
+   "slowed": [
+    572,
+    109
+   ],
+   "other_rapids_into_wood": [
+    0,
+    0
+   ],
+   "air_passes_dropped": [
+    [
+     50,
+     690
+    ],
+    [
+     49,
+     544
+    ]
+   ]
+  },
+  {
+   "part": "plate2_L",
+   "top": "02_plate2_L_TOP.cnc",
+   "bottom": "02_plate2_L_BOTTOM.cnc",
+   "safe_entries": [
+    100,
+    93
+   ],
+   "slowed": [
+    82,
+    21
+   ],
+   "other_rapids_into_wood": [
+    0,
+    0
+   ],
+   "air_passes_dropped": [
+    [
+     4,
+     106
+    ],
+    [
+     2,
+     99
+    ]
+   ]
+  },
+  {
+   "part": "plate1_L",
+   "top": "03_plate1_L_TOP.cnc",
+   "bottom": "03_plate1_L_BOTTOM.cnc",
+   "safe_entries": [
+    197,
+    157
+   ],
+   "slowed": [
+    118,
+    27
+   ],
+   "other_rapids_into_wood": [
+    0,
+    0
+   ],
+   "air_passes_dropped": [
+    [
+     2,
+     198
+    ],
+    [
+     15,
+     177
+    ]
+   ]
+  },
+  {
+   "part": "plate1_R",
+   "top": "04_plate1_R_TOP.cnc",
+   "bottom": "04_plate1_R_BOTTOM.cnc",
+   "safe_entries": [
+    202,
+    151
+   ],
+   "slowed": [
+    116,
+    22
+   ],
+   "other_rapids_into_wood": [
+    0,
+    0
+   ],
+   "air_passes_dropped": [
+    [
+     3,
+     205
+    ],
+    [
+     5,
+     164
+    ]
+   ]
+  },
+  {
+   "part": "hub_cover_R",
+   "top": "05_hub_cover_R_TOP.cnc",
+   "bottom": "05_hub_cover_R_BOTTOM.cnc",
+   "safe_entries": [
+    80,
+    59
+   ],
+   "slowed": [
+    54,
+    12
+   ],
+   "other_rapids_into_wood": [
+    0,
+    0
+   ],
+   "air_passes_dropped": [
+    [
+     2,
+     80
+    ],
+    [
+     9,
+     106
+    ]
+   ]
+  },
+  {
+   "part": "hub_cover_L",
+   "top": "06_hub_cover_L_TOP.cnc",
+   "bottom": "06_hub_cover_L_BOTTOM.cnc",
+   "safe_entries": [
+    81,
+    58
+   ],
+   "slowed": [
+    53,
+    14
+   ],
+   "other_rapids_into_wood": [
+    0,
+    0
+   ],
+   "air_passes_dropped": [
+    [
+     5,
+     87
+    ],
+    [
+     6,
+     102
+    ]
+   ]
+  },
+  {
+   "part": "plate2_R",
+   "top": "07_plate2_R_TOP.cnc",
+   "bottom": "07_plate2_R_BOTTOM.cnc",
+   "safe_entries": [
+    99,
+    93
+   ],
+   "slowed": [
+    87,
+    17
+   ],
+   "other_rapids_into_wood": [
+    0,
+    0
+   ],
+   "air_passes_dropped": [
+    [
+     4,
+     106
+    ],
+    [
+     1,
+     97
+    ]
+   ]
+  }
+ ]
+}

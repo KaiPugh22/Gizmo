@@ -88,7 +88,7 @@ Covered above (fabric on the band, covers for springs, wire channels). No separa
 
 | Request | Kai's words | Touches | Class | Next step |
 |---|---|---|---|---|
-| Machined necklace beads; test pair first, wooden spacers | "2 test ones. We can put spaces in as wooden" | `mechanical/beads/` | in progress | He has 60 cm of stock. The test pair is modelled in `mechanical/beads/` and uses 26.5 mm of tube. Makera's 4th axis module takes 80 mm diameter by 150 mm long (sources in the beads README); the Z1 machine definition in `cnc/` is still 3-axis. Suns and the Wheel of Fortune: "I don't quite get the vision". |
+| Machined necklace beads; test pair first, wooden spacers | "2 test ones. We can put spaces in as wooden" | `mechanical/beads/` | in progress | He has 60 cm of stock. The test pair is modelled in `mechanical/beads/` and uses 26.5 mm of tube. Makera's 4th axis module takes 80 mm diameter by 150 mm long (sources in the beads README); the Z1 machine definition in `~/.claude/skills/opencamlib-cam/carvera-z1/` is still 3-axis. Suns and the Wheel of Fortune: "I don't quite get the vision". |
 
 ### Test pieces
 
@@ -110,7 +110,7 @@ Covered above (fabric on the band, covers for springs, wire channels). No separa
 
 ## What can be machined now, and what needs a test first
 
-The Z1 has a 1/8 in collet only, a 3.175 mm cutter at the largest, 1200 mm/min, no probe (`cnc/docs/handoff.md`). Anything with an inside corner will come off at R1.6. No probe means a nested second setup. Tools that do not fit: T17, T18, T19.
+The Z1 has a 1/8 in collet only, a 3.175 mm cutter at the largest, 1200 mm/min, no probe (`~/.claude/skills/opencamlib-cam/carvera-z1/docs/handoff.md`). Anything with an inside corner will come off at R1.6. No probe means a nested second setup. Tools that do not fit: T17, T18, T19.
 
 **Nothing in the master is final**: the eye height and tilt, hub cover geometry, arm thickness, the LED cap and wooden cover, and wings are all open. So:
 
@@ -142,7 +142,7 @@ The Z1 has a 1/8 in collet only, a 3.175 mm cutter at the largest, 1200 mm/min, 
 
 **"Where do wires go now?"** In `headband.py`, a lead groove in each cover, 1.8 deep and 4.8 tall, built for three 1.5 mm leads that nobody has measured. The old 2.0 mm lead-through on each arm and `cable_clip` remain. The master's wiring is not drawn (master handoff, "Open, technical").
 
-**"Fourth axis space for the beads?"** 80 mm diameter by 150 mm long, per Makera (cited in `mechanical/beads/README.md`). Whether Kai owns the module is not recorded, and `cnc/Carvera Z1.mch` has no rotary axis yet.
+**"Fourth axis space for the beads?"** 80 mm diameter by 150 mm long, per Makera (cited in `mechanical/beads/README.md`). Whether Kai owns the module is not recorded, and `~/.claude/skills/opencamlib-cam/carvera-z1/Carvera Z1.mch` has no rotary axis yet.
 
 ## Things in his list already done or contradicted by the docs
 

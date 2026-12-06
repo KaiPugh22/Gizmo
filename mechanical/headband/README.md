@@ -2817,6 +2817,10 @@ the crown strap it used to fall back to is cut.
 
 ### Contact force, v4
 
+> **2026-12-04: superseded.** The table below is at the old 3 mm preload. Every arm now has its own
+> preload, 3.6 mm and 6.0 mm on the mastoids, with new bend zones and formers. See
+> [docs/arm-preload.md](docs/arm-preload.md).
+
 Three figures are slot-back / nominal / slot-forward. `_petg` arms printed in
 PLA, and `_petg_dry` arms printed in PETG, both give the 1.75× that dry
 silver cloth wants; see "Contact force" above for why there are two routes.

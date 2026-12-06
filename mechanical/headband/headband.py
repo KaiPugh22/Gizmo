@@ -524,7 +524,15 @@ STRAIN_MARGIN = 1.2  # rigid material left around the tie hole      (mm)
 # A BEND ZONE is a BEND_T stretch. A planar arm cannot follow the head -
 # the skull falls away about 16 mm between the temple and the orbital rim -
 # so warm each bend zone with a hairdryer (~80 C for PETG) and form it to
-# the wearer once. It then holds. `bend_hint` is the angle to aim for.
+# the wearer once. It then holds. `bend_hint` is the angle at which the
+# electrode just TOUCHES - zero force.
+#
+# `preload` is the tip deflection the fold adds on top of that, which is what
+# presses: F = k * preload. `former` is the outer diameter of the cylinder the
+# bend zone is wrapped round, and the bend zone's length is solved so that
+# zone / (former/2 + BEND_T/2) = bend_hint + preload / lever. Raised
+# 2026-12-04, mastoid most: docs/arm-preload.md has the why and the numbers.
+PRELOAD = 3.0  # the old design deflection, still the default    (mm)
 
 ARMS = {
     "pod_forehead": dict(
@@ -533,22 +541,28 @@ ARMS = {
         # in the 20 mm between the band and AF7/AF8.
         pts=[(0, 0), (13, 0), (18, 5), (21, 12), (22, 20), (22, 30)],
         halfw=[PIVOT_R, PIVOT_R, 6.5, 4.5, 3.4, 2.75],
-        sched=[(0, 13, PAD_T, 0.0), (13, 22, BEND_T, 1.2), (22, 28, PAD_T, RIB_INSET)],
+        sched=[(0, 13, PAD_T, 0.0), (13, 23, BEND_T, 1.2), (23, 28, PAD_T, RIB_INSET)],
         theta=48.0,  # band station, deg from forehead centre
         bend_hint=16,
+        preload=3.6,  # was 3.0 on a 9.0 mm zone: docs/arm-preload.md
+        # the _pla (wet) set's rib clamps its zone to 8.4: 40 mm gives 3.0
+        former={"petg": 45.0, "petg_dry": 45.0, "pla": 40.0},
     ),
     "arm_rim": dict(
         # the gaze pair. Down in front of the ear and forward along the
         # orbital rim, to where a spectacle hinge sits.
         #
-        # The bend zone is 8.7 mm rather than a round 10 so that a 45 mm
-        # former lands exactly on this arm's target fold - in ALL THREE
-        # sets at once, because the zone no longer changes with material.
+        # The bend zone is solved, not round, so that a 45 mm former lands
+        # exactly on this arm's target fold - in ALL THREE sets at once,
+        # because the zone no longer changes with material. 8.7 mm until
+        # 2026-12-04, 9.1 for the raised preload.
         pts=[(0, 0), (13, 0), (22, 4), (32, 10), (40, 16), (48, 25)],
         halfw=[PIVOT_R, PIVOT_R, 7, 5.5, 4.8, 4.5],
-        sched=[(0, 13, PAD_T, 0.0), (13, 21.7, BEND_T, 1.2), (21.7, 33, PAD_T, RIB_INSET)],
+        sched=[(0, 13, PAD_T, 0.0), (13, 22.1, BEND_T, 1.2), (22.1, 33, PAD_T, RIB_INSET)],
         theta=62.0,
         bend_hint=17,
+        preload=3.6,  # was 3.0: docs/arm-preload.md
+        former=45.0,
     ),
     "pod_bias": dict(
         # BIAS / driven-right-leg return. ONE of these, not a pair.
@@ -562,6 +576,11 @@ ARMS = {
         sched=[(0, 13, PAD_T, 0.0), (13, 22, BEND_T, 1.2), (22, 25, PAD_T, RIB_INSET)],
         theta=0.0,
         bend_hint=16,
+        # its rib is already RIB_MIN, so the zone cannot grow: the preload
+        # comes from the former instead, the 40 mm tube giving 3.45 of 3.6.
+        # The _pla set's rib clamps its zone to 5.9, which wants the 27 mm.
+        preload=3.6,  # was 3.0: docs/arm-preload.md
+        former={"petg": 40.0, "petg_dry": 40.0, "pla": 27.0},
         single=True,  # BIAS needs one contact, not a left/right pair
         fixed=CENTRE_FIXED,  # clamped flat, no boss: see CENTRE_PAD_T
     ),
@@ -574,9 +593,12 @@ ARMS = {
         # not the mastoid. README.md, "v4", has the anatomy.
         pts=[(0, 0), (13, 0), (28, 2), (46, 5), (60, 9), (72, 13)],
         halfw=[PIVOT_R, PIVOT_R, 7, 5.5, 4.8, 4.5],
-        sched=[(0, 13, PAD_T, 0.0), (13, 23, BEND_T, 1.2), (23, 49, PAD_T, RIB_INSET)],
+        sched=[(0, 13, PAD_T, 0.0), (13, 24, BEND_T, 1.2), (24, 49, PAD_T, RIB_INSET)],
         theta=100.0,
         bend_hint=24,
+        # Kai, 2026-12-04: the mastoids "are not given enough pressure".
+        preload=6.0,  # was 3.0 on a 10 mm zone: docs/arm-preload.md
+        former=40.0,
     ),
 }
 
@@ -1036,8 +1058,10 @@ def fork_profile(pts, halfw, rib_s, spring_s, land_s):
     return rows
 
 
-def spring_force(spec, material, deflection=3.0, slot_offset=0.0, printed_in=None):
+def spring_force(spec, material, deflection=None, slot_offset=0.0, printed_in=None):
     """Contact force at the electrode, from cantilever theory. Newtons.
+
+    `deflection` defaults to the arm's own `preload` (PRELOAD if it has none).
 
     `slot_offset` is where the electrode sits in its slot, negative toward
     the band. It shortens the working spring, and k goes as 1/L^3, so this
@@ -1048,11 +1072,41 @@ def spring_force(spec, material, deflection=3.0, slot_offset=0.0, printed_in=Non
     not a spool: pass PRINTED_IN[material] and you get the force the arm in
     your hand will press with, not the one its scaling pretended to.
     """
+    if deflection is None:
+        deflection = spec.get("preload", PRELOAD)
     _, spring_s, _ = spring_plan(spec, material)
     length = cumulative_s(spec["pts"])[-1] - spring_s + slot_offset
     inertia = 2 * spec["halfw"][-1] * PLATE_T**3 / 12.0
     modulus = MATERIALS[printed_in or material]
     return 3 * modulus * inertia / length**3 * deflection
+
+
+def fold_plan(spec, material=REF_MATERIAL):
+    """(zone length, lever, target fold, fold the former gives, preload it gives).
+
+    The lever is the in-plane distance from the bend zone's middle to the
+    electrode, measured along the waist: a fold of a radians moves the
+    electrode a * lever out of the plane. Angles in degrees, lengths in mm.
+    """
+    sched, _, _ = spring_plan(spec, material)
+    b0, b1 = sched[-2][0], sched[-2][1]
+    pts, hw = spec["pts"], spec["halfw"]
+    cs = cumulative_s(pts)
+    (x0, y0), _ = sample_at(pts, hw, cs, b0)
+    (x1, y1), _ = sample_at(pts, hw, cs, b1)
+    d = math.hypot(x1 - x0, y1 - y0)
+    tx, ty = pts[-1]
+    lever = ((tx - (x0 + x1) / 2) * (x1 - x0) + (ty - (y0 + y1) / 2) * (y1 - y0)) / d
+    target = spec["bend_hint"] + math.degrees(spec.get("preload", PRELOAD) / lever)
+    od = former_od(spec, material)
+    gives = math.degrees((b1 - b0) / (od / 2 + BEND_T / 2)) if od else float("nan")
+    return b1 - b0, lever, target, gives, math.radians(gives - spec["bend_hint"]) * lever
+
+
+def former_od(spec, material=REF_MATERIAL):
+    """The arm's former OD for this set: `former` is a number or a per-set dict."""
+    f = spec.get("former")
+    return f.get(material) if isinstance(f, dict) else f
 
 
 def head_position(spec, side=+1):
@@ -3062,12 +3116,12 @@ def main():
         print(
             f"  {name:<14}{'  (single)' if spec.get('single') else '':<10}"
             f" lands at x={hx:6.1f} z={hz:5.1f}"
-            f"   land r{land_radius():.1f}   fold {spec['bend_hint']} deg"
+            f"   land r{land_radius():.1f}   touches at {spec['bend_hint']} deg,"
+            f" preload {spec.get('preload', PRELOAD):.1f} mm"
         )
         for material in MATERIALS:
             sched, spring_s, strain_s = spring_plan(spec, material)
-            bend = sched[-2]
-            radius = (bend[1] - bend[0]) / math.radians(spec["bend_hint"])
+            zone, lever, target, gives, got = fold_plan(spec, material)
             half = slot_travel(spec, material) / 2.0
             spool = PRINTED_IN[material]
             print(
@@ -3075,7 +3129,9 @@ def main():
                 f"  {spring_force(spec, material, slot_offset=-half, printed_in=spool):.2f}"
                 f" / {spring_force(spec, material, printed_in=spool):.2f}"
                 f" / {spring_force(spec, material, slot_offset=+half, printed_in=spool):.2f} N"
-                f"   fold over {bend[1]-bend[0]:4.1f} mm (r={radius:4.1f})"
+                f"   fold over {zone:4.1f} mm: target {target:4.1f},"
+                f" {former_od(spec, material) or 0:.0f} mm former gives"
+                f" {gives:4.1f} = {got:.2f} mm preload"
             )
     print()
     print(

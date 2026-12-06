@@ -1,0 +1,104 @@
+{
+ "POS": {
+  "board_hatch": [
+   8.0,
+   96.6
+  ],
+  "core_pip": [
+   66.6,
+   96.6
+  ],
+  "eyeball": [
+   156.0,
+   96.6
+  ],
+  "link_lower": [
+   209.1,
+   96.6
+  ],
+  "socket_upper": [
+   8.0,
+   180.0
+  ],
+  "link_upper": [
+   33.9,
+   180.0
+  ],
+  "yaw_rod": [
+   55.6,
+   180.0
+  ],
+  "socket_lower": [
+   114.5,
+   180.0
+  ],
+  "yaw_crank": [
+   140.4,
+   180.0
+  ]
+ },
+ "OVR": {
+  "board_hatch": {
+   "enable_support": "1",
+   "brim_type": "outer_only",
+   "brim_width": "8",
+   "wall_loops": "3",
+   "ironing_type": "top",
+   "ironing_flow": "10%",
+   "ironing_spacing": "0.1",
+   "ironing_speed": "30",
+   "support_type": "normal(auto)",
+   "support_style": "grid",
+   "support_threshold_angle": "50"
+  },
+  "core_pip": {
+   "enable_support": "1",
+   "support_type": "normal(auto)",
+   "support_style": "grid",
+   "support_threshold_angle": "80",
+   "support_remove_small_overhang": "0",
+   "brim_type": "outer_only",
+   "brim_width": "8"
+  },
+  "eyeball": {
+   "brim_type": "outer_only",
+   "brim_width": "8",
+   "support_critical_regions_only": "1",
+   "support_type": "normal(auto)",
+   "support_style": "grid"
+  },
+  "link_lower": {
+   "enable_support": "0",
+   "brim_type": "outer_only",
+   "brim_width": "5"
+  },
+  "yaw_crank": {
+   "enable_support": "0",
+   "brim_type": "outer_only",
+   "brim_width": "5"
+  },
+  "link_upper": {
+   "enable_support": "0",
+   "brim_type": "outer_only",
+   "brim_width": "5"
+  },
+  "yaw_rod": {
+   "brim_type": "outer_only",
+   "brim_width": "8",
+   "support_critical_regions_only": "1",
+   "support_type": "normal(auto)",
+   "support_style": "grid"
+  },
+  "socket_lower": {
+   "enable_support": "0",
+   "brim_type": "outer_only",
+   "brim_width": "5"
+  },
+  "socket_upper": {
+   "enable_support": "0",
+   "brim_type": "outer_only",
+   "brim_width": "5"
+  }
+ },
+ "title": "Third Eye Small - mechanism, v63/v64 geometry, brim on every part (2026-12-04)"
+}

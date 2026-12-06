@@ -1,0 +1,244 @@
+{
+ "block": [
+  106.0,
+  106.0,
+  20.0
+ ],
+ "parts": {
+  "hub_cover_L": {
+   "rot_deg": 0,
+   "offset_xy": [
+    106.18900000000001,
+    23.579
+   ],
+   "frame_rows": [
+    [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   ],
+   "centre_in_frame": [
+    1.7542514096739552,
+    -43.93109983799666,
+    -108.274011537018
+   ],
+   "thickness": 14.752,
+   "z_bottom": 4.748,
+   "z_top": 19.5,
+   "box": [
+    9.400000000000006,
+    9.6,
+    43.980000000000004,
+    37.76
+   ],
+   "volume_mm3": 6137.7,
+   "setup1_side": "back up",
+   "provisional": false,
+   "moved_from_152": [
+    -79.5,
+    0.1,
+    -1.5
+   ]
+  },
+  "hub_cover_R": {
+   "rot_deg": 0,
+   "offset_xy": [
+    122.43900000000001,
+    54.079
+   ],
+   "frame_rows": [
+    [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   ],
+   "centre_in_frame": [
+    1.7542514096739552,
+    43.93109983799682,
+    -108.274011537018
+   ],
+   "thickness": 14.752,
+   "z_bottom": 4.748,
+   "z_top": 19.5,
+   "box": [
+    49.150000000000006,
+    9.600000000000001,
+    83.72999999999999,
+    37.76
+   ],
+   "volume_mm3": 6138.1,
+   "setup1_side": "back up",
+   "provisional": false,
+   "moved_from_152": [
+    -56.0,
+    -30.4,
+    -1.5
+   ]
+  },
+  "plate1_L": {
+   "rot_deg": 180,
+   "offset_xy": [
+    97.253,
+    143.486
+   ],
+   "frame_rows": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     -0.479425,
+     -0.877583,
+     0.0
+    ],
+    [
+     0.877583,
+     -0.479425,
+     0.0
+    ]
+   ],
+   "centre_in_frame": [
+    4.397319481068745,
+    -18.026389015310166,
+    -88.13954678742337
+   ],
+   "thickness": 14.914,
+   "z_bottom": 4.586,
+   "z_top": 19.5,
+   "box": [
+    70.36,
+    40.620000000000005,
+    96.55,
+    99.15
+   ],
+   "volume_mm3": 7760.5,
+   "setup1_side": "inside up",
+   "provisional": false,
+   "moved_from_152": [
+    -13.8,
+    -73.6,
+    -1.5
+   ]
+  },
+  "plate2_L": {
+   "rot_deg": 180,
+   "offset_xy": [
+    59.396,
+    139.262
+   ],
+   "frame_rows": [
+    [
+     -0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.12807,
+     -0.991765,
+     0.0
+    ],
+    [
+     0.991765,
+     0.12807,
+     0.0
+    ]
+   ],
+   "centre_in_frame": [
+    3.054551031661931,
+    4.340437780573416,
+    -84.38904197685224
+   ],
+   "thickness": 12.602,
+   "z_bottom": 6.898,
+   "z_top": 19.5,
+   "box": [
+    9.439999999999998,
+    44.17,
+    32.95,
+    81.15
+   ],
+   "volume_mm3": 4419.8,
+   "setup1_side": "inside up",
+   "provisional": false,
+   "moved_from_152": [
+    -38.2,
+    -76.6,
+    -1.5
+   ]
+  },
+  "plate2_R": {
+   "rot_deg": 180,
+   "offset_xy": [
+    21.146,
+    137.762
+   ],
+   "frame_rows": [
+    [
+     -0.0,
+     0.0,
+     -1.0
+    ],
+    [
+     -0.12807,
+     -0.991765,
+     0.0
+    ],
+    [
+     -0.991765,
+     0.12807,
+     0.0
+    ]
+   ],
+   "centre_in_frame": [
+    -3.054551031661931,
+    4.340437780573416,
+    -84.38904197685224
+   ],
+   "thickness": 12.602,
+   "z_bottom": 6.898,
+   "z_top": 19.5,
+   "box": [
+    39.79,
+    44.56999999999999,
+    63.3,
+    81.55
+   ],
+   "volume_mm3": 4419.9,
+   "setup1_side": "inside up",
+   "provisional": false,
+   "moved_from_152": [
+    30.4,
+    -74.7,
+    -1.5
+   ]
+  }
+ },
+ "parts_dir": "/Users/kai/Documents/SideProjects/Gizmo/mechanical/master/mill_block1/small_106/parts",
+ "holes_file": "/Users/kai/Documents/SideProjects/Gizmo/mechanical/master/mill_block1/small_106/holes.json",
+ "shift_x": 0.0,
+ "fusion_block_w": 106.0,
+ "frame": "as block1_layout.json; parts moved from the 152 block, orientation kept"
+}

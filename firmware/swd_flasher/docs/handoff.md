@@ -19,9 +19,13 @@ on `J1` forever.
 | ESP32 | BC-EYE J18 | Needed |
 |---|---|---|
 | GPIO 4 | pin 3, SWDIO | yes |
-| GPIO 17 | pin 4, SWCLK | yes |
+| GPIO 16 | pin 4, SWCLK | yes |
 | any `G` | pin 2, GND_EEG | yes |
-| GPIO 16 | pin 5, NRESET | only to rescue a failed connect |
+| GPIO 17 | pin 5, NRESET | only to rescue a failed connect |
+
+*(Corrected 2026-12-04: this table had SWCLK and NRESET the wrong way round against
+`src/pins.h`, which is and was the truth. Wiring to the old table puts SWCLK on the
+reset line and the identify step fails with no reply.)*
 
 Use female-to-female jumpers straight between the two male headers and keep them short. A
 breadboard adds two contact pairs per signal and buys nothing for four wires.

@@ -24,9 +24,9 @@ from build123d import import_step, export_step, export_stl, Compound, Solid, Loc
 from OCP.gp import gp_Trsf
 from OCP.BRepBuilderAPI import BRepBuilderAPI_Transform
 
-BLOCK_W, BLOCK_L, BLOCK_T = 151.7, 180.0, 21.5     # Kai's new stock, 2026-12-03: 151.7 exact
+BLOCK_W, BLOCK_L, BLOCK_T = 152.0, 180.0, 21.5     # the second blank, 2026-12-03: "the width is 152" (151.7 for the first: superseded/w151_7)
 NEST_W = 152.5        # the width the parts were nested and Fusion's toolpaths made on: README, "Block width"
-SHIFT_X = -0.25       # the nest moved left so the cut keeps the same wood to the left and right edges
+SHIFT_X = -0.10       # the nest moved left so the cut keeps the same wood to the left and right edges (-0.25 on the 151.7 block)
 MARGIN, GAP, PX = 9.6, 7.0, 0.25
 BACK = 5.0            # the back edge has no bracket or clamp, so the cut may come closer there
 FACE = 0.5            # faced off the top first; every part's setup 1 side sits at this depth

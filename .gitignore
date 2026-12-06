@@ -46,3 +46,12 @@ mechanical/downloads/
 # KiCad keeps its own git repo here for file-level undo (see the Local History note in
 # the project docs). A nested repo cannot be committed as content, and it is tool state.
 PCB/*/.history/
+
+# ---------------------------------------------------------------- CAM cache
+# OpenCAMLib drop-cutter / waterline results, keyed by a hash of the job. 267 MB
+# and regenerated on demand by the mill_block1 scripts.
+ocl_cache/
+
+# ---------------------------------------------------------------- ML models
+# Third-party model weights, re-downloadable from the vendor.
+*.task

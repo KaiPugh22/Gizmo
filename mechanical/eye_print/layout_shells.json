@@ -1,0 +1,41 @@
+{
+ "POS": {
+  "front_frame": [
+   8.0,
+   8.0
+  ],
+  "back_cover": [
+   134.0,
+   8.0
+  ]
+ },
+ "OVR": {
+  "front_frame": {
+   "enable_support": "0",
+   "brim_type": "outer_only",
+   "brim_width": "10",
+   "sparse_infill_density": "5%",
+   "wall_loops": "3",
+   "sparse_infill_pattern": "lightning",
+   "ironing_type": "top",
+   "ironing_flow": "10%",
+   "ironing_spacing": "0.1",
+   "ironing_speed": "30"
+  },
+  "back_cover": {
+   "enable_support": "1",
+   "brim_type": "outer_only",
+   "brim_width": "10",
+   "sparse_infill_density": "5%",
+   "wall_loops": "3",
+   "sparse_infill_pattern": "lightning",
+   "ironing_type": "top",
+   "ironing_flow": "10%",
+   "ironing_spacing": "0.1",
+   "ironing_speed": "30",
+   "support_type": "tree(auto)",
+   "support_critical_regions_only": "1"
+  }
+ },
+ "title": "Third Eye Small - shells, v63/v64 geometry, 10 mm brim (2026-12-04)"
+}

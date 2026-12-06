@@ -1,0 +1,28 @@
+{
+ "order": [
+  "hub_cover_L",
+  "hub_cover_R",
+  "plate2_R",
+  "plate2_L",
+  "plate1_L"
+ ],
+ "block": [
+  106.0,
+  106.0,
+  20.0
+ ],
+ "top": "small_TOP.cnc",
+ "bottom": "small_BOTTOM.cnc",
+ "safe_entries": [
+  304,
+  381
+ ],
+ "slowed": [
+  79,
+  10
+ ],
+ "other_rapids_into_wood": [
+  0,
+  0
+ ]
+}

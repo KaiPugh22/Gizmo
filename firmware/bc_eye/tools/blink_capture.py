@@ -1556,8 +1556,14 @@ def run_eyecal(fd, reps=EYECAL_REPS, block_s=EYECAL_BLOCK_S, ch=1):
         plan.append(("open", r * 2 * block_s))
         plan.append(("closed", (r * 2 + 1) * block_s))
 
-    os.write(fd, f"raw {total} {ch}\n".encode())
+    # Every channel, not just `ch`. A labelled capture costs two minutes of someone's
+    # attention, and a single-channel one cannot answer questions about agreement
+    # BETWEEN channels - which is what separates a real closure, common to both
+    # forehead electrodes, from drift local to one of them. All eight costs nothing
+    # extra and leaves the gaze channels labelled too.
+    os.write(fd, f"raw {total} 0\n".encode())
     rows, meta, buf, t0, nxt = [], {}, b"", None, 0
+    scales = None
     end = time.time() + total + 10
     while time.time() < end:
         if t0 is not None and nxt < len(plan) and (time.time() - t0) >= plan[nxt][1] - CUE_LEAD_S:
@@ -1585,23 +1591,32 @@ def run_eyecal(fd, reps=EYECAL_REPS, block_s=EYECAL_BLOCK_S, ch=1):
                         meta[k] = float(v)
                 if text.startswith("raw end"):
                     end = 0
+            elif text.startswith("raw scale"):
+                scales = [float(x) for x in text.split()[2:]]
             elif "," in text:
-                a, _, b = text.partition(",")
-                try:
-                    rows.append((int(a), int(b)))
-                except ValueError:
-                    pass
+                f = text.split(",")
+                if len(f) >= 9:
+                    try:
+                        rows.append(tuple(int(x) for x in f[:9]))
+                    except ValueError:
+                        pass
         if end == 0:
             break
     cue("all done")
     time.sleep(1.5)
 
-    uv = np.array([r[1] for r in rows], dtype=np.float64) * meta.get("uv_per_count", 0.134110)
+    if not rows:
+        sys.exit("  no samples captured.")
+    sc = scales or [meta.get("uv_per_count", 0.134110)] * 8
+    uvs = np.array([r[1:9] for r in rows], dtype=np.float64) * np.array(sc)
+    uv = uvs[:, 0]
     os.makedirs(OUT, exist_ok=True)
     stamp = time.strftime("%Y%m%d-%H%M%S")
     path = os.path.join(OUT, f"eyecal-{stamp}.csv")
     with open(path, "w") as fh:
-        fh.write("t_s,uv,state\n")
+        # `uv` stays column 2 and still means CH1, so every tool written against the
+        # single-channel format keeps working unchanged.
+        fh.write("t_s,uv," + ",".join(f"ch{c+1}_uv" for c in range(8)) + ",state\n")
         fs = float(meta.get("rate", 250.0))
         for i, v in enumerate(uv):
             t = i / fs
@@ -1609,8 +1624,9 @@ def run_eyecal(fd, reps=EYECAL_REPS, block_s=EYECAL_BLOCK_S, ch=1):
             for lab, start in plan:
                 if start <= t < start + block_s:
                     st = lab
-            fh.write(f"{t:.4f},{v:.3f},{st}\n")
-    print(f"\n  {uv.size} labelled samples -> {path}")
+            fh.write(f"{t:.4f},{v:.3f},"
+                     + ",".join(f"{x:.3f}" for x in uvs[i]) + f",{st}\n")
+    print(f"\n  {uv.size} labelled samples, all 8 channels -> {path}")
     return path
 
 

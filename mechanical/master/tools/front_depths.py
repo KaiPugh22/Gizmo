@@ -3,7 +3,7 @@
     ~/.local/share/crown-gaze-venv/bin/python -I tools/front_depths.py [out.json]
     ~/.local/share/crown-cad/bin/python -I tools/front_depths.py --step
 
-Reads ref/eye_front_one_piece.mesh.json and the tool table in cnc/Carvera Z1.json, prints a
+Reads ref/eye_front_one_piece.mesh.json and the tool table in ~/.claude/skills/opencamlib-cam/carvera-z1/Carvera Z1.json, prints a
 report, writes front-depth-front.png and front-depth-back.png beside ../README.md, and the
 numbers as JSON (to the path given, else front_depths.json in the system temp folder),
 and the maps beside it as <name>_maps.npz. Takes about 80 s.
@@ -26,7 +26,9 @@ from scipy import ndimage as nd
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MESH = os.path.join(HERE, 'ref', 'eye_front_one_piece.mesh.json')
 STEP = os.path.join(HERE, 'step', 'eye_front_proposal.step')
-LIBRARY = os.path.join(HERE, '..', '..', 'cnc', 'Carvera Z1.json')
+# The Z1 machine setup is not project data: it lives in the opencamlib-cam skill.
+LIBRARY = os.path.expanduser(
+    '~/.claude/skills/opencamlib-cam/carvera-z1/Carvera Z1.json')
 OUT_JSON = (sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] != '--step'
             else os.path.join(tempfile.gettempdir(), 'front_depths.json'))
 RES = 0.1

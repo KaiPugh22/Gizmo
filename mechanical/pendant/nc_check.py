@@ -446,7 +446,9 @@ def main():
         picture(ops, n, to, out)
         print("wrote", out)
     if "--expect" in sys.argv:
-        lib = json.load(open(os.path.join(HERE, "..", "..", "cnc", "Carvera Z1.json")))["data"]
+        # The Z1 machine setup lives in the opencamlib-cam skill, not the project.
+        lib = json.load(open(os.path.expanduser(
+            "~/.claude/skills/opencamlib-cam/carvera-z1/Carvera Z1.json")))["data"]
         tools = {int(t["post-process"]["number"]): dict(dia=t["geometry"]["DC"], flute=t["geometry"]["LCF"],
                                                        out=t["geometry"]["LB"]) for t in lib}
         print()

@@ -61,6 +61,19 @@ is CMSIS-DSP's on the board and the portable one on the host. See
 [`docs/upstream-libraries.md`](docs/upstream-libraries.md), which says what that costs and
 how to back it out.
 
+The thresholds the blink and closure detectors run on are **not** in `config.yaml` with
+the rest of the tuning. They are per-placement, they live in the board's own flash, and
+they are re-measured by a single command rather than reflashed:
+[`docs/calibration.md`](docs/calibration.md).
+
+`tools/make_app.sh` builds three clickable apps into `~/Applications`. **BC-EYE** is a
+native window over both jobs and the one to use; **BC-EYE Calibrate** and **BC-EYE Flash**
+are the Terminal-window versions, kept because the window runs the same Python underneath
+and when that Python is what is being diagnosed, a shell is where you want to be. Flashing does not disturb a saved
+calibration. [`docs/flashing.md`](docs/flashing.md) covers the one real trap: the board has
+no reset button, so flashing `bc_eye_worn` - which has USB off by design - locks it out of
+USB uploads until a jumper is fitted at `J18`.
+
 **[`lib/ads1299`](lib/ads1299)** - the eight-channel front end. It waits for VCAP1 rather
 than a fixed 50 ms, keeps a tSDECODE gap after every register byte, reads back every
 register it writes, and serves DRDY from an interrupt into a frame queue. The montage is
@@ -158,7 +171,11 @@ every page read back and compared, 0 errors. Verified afterwards: MBR vector tab
 and `UICR.BOOTLOADERADDR = 0x000F4000`.
 
 So the crown now mounts as a drive over USB on `J1` and `pio run -t upload` works over
-serial DFU. The **second board has not been done** and still needs the same treatment.
+serial DFU. **The second board was done the same way on 2026-12-04** and also takes USB
+uploads now. Its first attempt reported 35 errors across 48 pages: that was contact, not
+the board. The pogo-style bent pins were re-seated and the retry read back 48 pages with
+0 errors. If a flash reports scattered page errors, re-seat before suspecting anything
+else.
 
 `J18` also covers recovery, RTT and a locked debug port. Bootloader entry with no button
 is a jumper from `J18` pin 10 to pin 6, fitted **with USB out**, then USB plugged in.
@@ -1765,3 +1782,427 @@ error, which is luck rather than design.
 **Do not fit the shift to the data.** Choosing the offset that maximises an effect is how
 you manufacture one. The discard is set from an independent latency measurement and the
 known direction of reaction time, and is a fixed constant.
+
+## Eye-closure detection and the live simulator (2026-12-03)
+
+`tools/sim.py` watches CH1 and draws a tarot card when the eyes are held closed. The
+rules below are referenced by short pointers in the code; the reasoning lives here.
+
+### What the signal actually does when the eyes close
+
+Bell's phenomenon rolls the eyeball upward on closure, which puts a sustained DC step on
+a frontal electrode. On the labelled recording `capture/eyecal-20261203-180344.csv`
+(120 s, 5 deliberate 12 s closures, webcam-labelled) the five steps measured:
+
+| closure at | step |
+|---|---|
+| 12.0 s | +364 uV |
+| 36.0 s | +291 uV |
+| 60.0 s | +216 uV |
+| 84.0 s | +325 uV |
+| 108.0 s | +171 uV |
+
+Feature AUCs over that recording: DC level vs the trailing baseline **0.981**, and
+"quiet" (low p2p) only **0.325** — quiet is the *weakest* feature, not the strongest. An
+earlier detector built on "5 s of quiet" was wrong in principle, and the user was right
+to say it failed because he had to blink.
+
+### The rule
+
+1. **Edge** — median level rises more than `EYES_RISE_UV` (300 uV) over 1 s.
+2. **Plateau** — the level stays more than `EYES_PLATEAU_UV` (200 uV) above where it was
+   before the edge, for `EYES_HOLD_HALVES` (4) half-second chunks.
+3. **Quiet** — the *mean* p2p across that hold is under `EYES_QUIET_P2P` (150 uV).
+
+Scores **5/5 closures caught, 0 false alarms in 120 s**, firing +1.5 to +2.0 s after the
+real closure.
+
+### Four mistakes worth not repeating
+
+**Quiet must be a mean over the hold, never a per-chunk gate.** Closing the eyes is
+itself a movement transient, so the half-second right after the edge is always noisy. A
+per-chunk `p2p > limit` disarm killed every single real closure; the mean absorbs that
+one noisy chunk. This was a deviation from the validated rule introduced when porting it
+to live code, and it is the reason the first live attempt never fired.
+
+**Candidates must be a list, not one slot.** With a single `armed` slot the detector
+scores 4/5 where the rule scores 5/5: it arms on a near-miss, the real edge arrives while
+it is still armed, and the dip that drops the near-miss has already eaten the real one.
+
+**The card needs 6 s of closed signal, not 3 s.** `pick_card` derives stability from the
+spread of band power across 1 s chunks and guards on `len > 2`. The chunk count is
+`size/n - 1`, so 3 s gives exactly **2** chunks — the guard fails, `spread` collapses to
+0.0, `stability` pins at 1.0, and since 1.0 clears `MAJOR_MIN_STAB` *every reading returns
+the same Major*. 6 s gives 5 chunks. `EYES_SEED_S` moves the confirmation hold's own
+samples (which are eyes-closed too) into the closed buffer so a 6 s card still lands about
+5 s after the eyes actually close.
+
+**The card fires on a timer while the eyes are still closed, not on release.** Waiting for
+the release lost a card outright: one episode released after 2.5 s, under the 3 s
+`pick_card` needs, so it detected the closure and then had nothing to draw from. It also
+matches what was asked for — hold for about 5 s and a card appears.
+
+### Two latch bugs found on hardware, not in replay
+
+`EYES_NEED_OPEN_S` — the detector must not fire until that much eyes-open signal is
+banked. Without it, a closure in the first seconds of a run takes the whole of `openbuf`
+as its seed and leaves nothing to compare against; `openbuf[:-seed]` on a list shorter
+than `seed` returns **empty**, so the card branch reported "not enough eyes-open signal",
+set `drawn = True` with `card = None`, and the release test (which required `drawn`) could
+then never fire. Observed live: latched closed for 47 s and drew nothing.
+
+`EYES_MAX_S` — a hard 20 s dwell cap, so no combination of states can leave it stuck
+closed for the rest of a run. The longest *legitimate* latch in replay is 18.5 s, so the
+cap does not clip real closures.
+
+### Card selection
+
+`ALLOWED_RANKS = {1, 11, 12, 13, 14}` restricts *selection* to Ace and the courts. This
+deliberately leaves all 78 card indices and their art untouched, avoiding the trap
+`cards/deck.json` warns about: two independent 0..77 numberings that must not be swapped.
+Majors need `min_change_db` 1.2 and `min_stability` 0.45 — lowered from 4.0/0.75, which
+measured readings (1.0-1.7 dB, stability 0.47-0.64) could never reach.
+
+Note on wording: with the eyes closed **every band usually falls**, because the eyes-open
+baseline carries blinks and movement the closed stretch does not. So `max()` picks the
+band that held up best rather than one that rose, and the readout says so instead of
+printing "up" regardless of sign.
+
+## Rejecting a knocked electrode (2026-12-03)
+
+A bumped electrode steps the DC level, settles, and goes quiet. That is the *exact*
+signature the closure detector is built on, so the lower bounds (edge, plateau, quiet)
+cannot tell the two apart — and did not. Observed live in
+`capture/sim-20261203-184148.csv`, with the owner not even attempting a closure:
+
+```
+  8.5s  p2p 2737  rise +1395   movement starts, arms a candidate
+  9.0s  p2p 3124  rise +1839   arms another
+  9.5s  p2p  181               movement ENDS, level settled ~2300 uV higher
+ 10.0s  p2p  135
+ 10.5s  p2p   67
+ 11.5s  mean p2p 120 < 150     "quiet plateau" confirmed -> FIRED, drew a card
+```
+
+The magnitudes do separate them. Measured at the arming chunk:
+
+| | real closures (n=5) | the false fire (n=1) |
+|---|---|---|
+| rise | 508 - 711 uV | **1839 uV** |
+| p2p at the edge | 80 - 1380 uV | **2737 uV** |
+
+So `EYES_RISE_MAX_UV = 1000` (1.4x above the largest real closure, 1.8x below the
+artefact) and `EYES_EDGE_P2P_MAX_UV = 2000` (1.45x above the noisiest real edge, 1.37x
+below the artefact). Re-running the labelled recording with both bounds in place still
+gives **5/5 caught, 0 false alarms** — the bounds cost nothing on the real closures.
+
+**How much to trust this.** The separation is clean but it rests on five real closures and
+exactly one observed false fire. The bounds are a floor-and-ceiling sanity check, not a
+characterised rejection rate, and a slower knock that steps the level by only ~400 uV
+would still pass every test. The honest statement is that one specific, repeatedly
+observed failure mode is now rejected with margin, not that movement artefacts are solved.
+The run that produced it had p2p median 605 uV with 20 of 43 chunks over 1000 uV, i.e. far
+noisier than the labelled recording — worth remembering when the detector seems worse on
+a given day than the numbers here suggest.
+
+## The latch that ate every second attempt (2026-12-03)
+
+Reported as "the first attempt worked really well, but now kind of less so". It was not
+the detector — it was the **release**. Measured in `capture/sim-20261203-190455.csv`:
+
+```
+  fired 11.5s -> released after 19.5 s   <-- hit the 20 s dwell cap
+  21.5s  rise 404 uV  IGNORED - already "closed"
+  fired 47.0s -> released after  4.4 s
+  fired 81.1s -> released after  4.4 s
+```
+
+The first closure registered, then sat latched for 19.5 s and discarded a perfectly good
+404 uV attempt at 21.5 s. The run spent 30% of its time in the closed state.
+
+**Why.** Release required the level to come back within 100 uV of the pre-closure level.
+Electrode drift runs 4-17 uV/s, which over a 10 s closure is 40-170 uV of lift that never
+comes back, so the condition frequently never became true. Across the five labelled
+closures that rule released **9.0 s, 33.0 s, 1.0 s, 1.5 s and never**. It was never going
+to be reliable, and the 20 s dwell cap was doing most of the releasing.
+
+**Fix.** Release on the downward step when the eyes open. Measured at the five labelled
+openings: -397, -278, -260, -4201 and -0 uV. `EYES_DROP_UV = 150` catches 4 of 5 (the -0
+is the last closure, which runs to the end of the recording and has no opening in it).
+A symmetric -300 uV would catch only 2 of 5, so the release threshold must be *lower*
+than the arming threshold, not equal to it. The old level test and the p2p burst are kept
+as additional routes out, and `EYES_MAX_S` drops 20 s -> 10 s since the card is out by
+about 3 s and nothing needs a longer hold.
+
+Replay with the new rule: **5/5 caught, 0 false alarms, 0 attempts lost to latching**,
+releasing 1.0 s after the eyes open in 3 of 5 cases, and never held closed longer than the
+10 s cap.
+
+### Also fixed: it asked for a closure it could not accept
+
+`EYES_NEED_OPEN_S` means no closure can be accepted until that much eyes-open baseline is
+banked, but the voice prompt fired from t=0 - so the first attempt of every run was
+refused. Seen live: steps of 458 uV at 4.0 s and 335 uV at 4.5 s, both refused, and the
+owner had to go again ("it did take 2 goes"). The prompt now waits for the baseline, and
+the screen says "banking the baseline it compares against" instead of showing nothing.
+
+## Why the card moved (2026-12-03)
+
+Reported as "I keep getting Page of Pentacles". It was three separate defects, two of them
+mine, and the headline one was **not** in the card rule at all.
+
+### The measured window was never the closure
+
+`EYES_SEED_S` moves the detector's confirmation hold into the closed buffer so a 6 s card
+can be drawn without waiting 6 s. But the detector fires 1.5-2 s *after* the eyes close and
+the seed reaches 3 s back from the fire, so the measured window **started before the eyes
+were shut**. Measured against the webcam labels:
+
+| fire | window started, relative to the real closure | labelled-open fraction of it |
+|---|---|---|
+| 14.0s | -1.0 s | 17% |
+| 37.5s | -1.5 s | 25% |
+| 62.0s | -1.0 s | 17% |
+| 91.0s | +4.0 s | 0% |
+| 109.5s | -1.5 s | 25% |
+
+So up to a quarter of the "eyes closed" measurement was eyes-open signal, and worse, the
+window straddled the closure's own DC step. A step is not removed by linear detrending —
+it dumps its energy straight into 1-4 Hz, which swamped the band comparison and pinned the
+result. Fixed by collecting 9 s and **measuring only the last 6 s** (`EYES_MEASURE_S`), so
+the window begins at the fire. The seed is still collected, because the detector needs it;
+it is simply no longer measured.
+
+Cost: the card now arrives about 6 s after the detector fires, so roughly **8 s** after the
+eyes close rather than 5 s. That is the price of measuring a window that is actually the
+closure, and it is a deliberate trade.
+
+### Comparing raw dB across bands measured the common fall, not the state
+
+Every band falls when the eyes close, by a similar amount (median delta -4.1, theta -2.0,
+alpha -3.6, beta -3.0 dB) and the four correlate at 0.98-1.00. So `max()` over raw changes
+was mostly reading which band happens to fall least — theta — which is why Pentacles won
+60% of readings. Each statistic now goes through its **own measured distribution** (a
+hard-coded 10/30/50/70/90th-percentile table), which makes it roughly uniform, and the
+card is cut from those uniform variables.
+
+### Wands reads MOVEMENT, not delta
+
+I instructed that Wands be given the unused delta band, since Wands had `band: None` and
+was unreachable. **That instruction was wrong** and the design work was right to refuse it.
+`deck.json` already says what Wands reads:
+
+```
+Wands   reads: MOVEMENT   meaning: movement and arousal up - restless energy
+```
+
+and every candidate design that gave Wands delta collapsed to Wands on live windows,
+because the closure step's energy lands in delta. Wands is now EMG amplitude (30-45 and
+55-70 Hz, skipping 45-55 to avoid 50 Hz mains) plus baseline wobble. Delta survives only
+inside the common mode. `deck.json` is unchanged — this is selection, not renumbering.
+
+### Result
+
+Leave-one-closure-out, calibration tables rebuilt from four closures per fold: Majors
+20.0-22.9% (target 20-35), 13 distinct cards, commonest card 20%, all four suits at
+11-29%, zero pip cards. In-sample 25.7%, so the held-out/in-sample gap is small.
+
+The number that matters is the one card per hold actually spoken aloud. Replaying the full
+detector plus the new rule over the five labelled closures:
+
+```
+  20.0 s  Knight of Wands      movement led, restless; steadiness 0.58
+  43.5 s  The Hanged Man       theta led clearly and the hold had a rhythm to it
+  68.0 s  King of Pentacles    theta led, grounded, inward; steadiness 0.89
+  97.0 s  The Hermit           theta led clearly and the hold had a rhythm to it
+ 115.5 s  Knight of Cups       alpha led, calm, settled; steadiness 0.53
+```
+
+Five holds, five distinct cards, three suits including Wands, two Majors. Before the fix
+the same five holds gave Queen of Cups, Page of Pentacles, Death, Page of Pentacles, Page
+of Pentacles — three distinct.
+
+### What this still does not settle
+
+Five real closures from one session. The percentile tables are measured, not fitted at run
+time, and nothing reads the clock, so the mapping is deterministic — but the distribution
+they encode is one evening's signal from one electrode placement. Expect the suit balance
+to shift with placement, and re-derive the tables if `EYES_CARD_S`, `EYES_MEASURE_S` or
+`EYES_SEED_S` change, since they are specific to this window geometry.
+
+**The firmware has NOT been ported.** `config.yaml` and `lib/crown_dsp/src/dsp_cards.cpp`
+still select by the old rule, so a standalone reading on the board will not agree with the
+simulator.
+
+## The noise floor test is only valid with the leads unplugged (2026-12-03)
+
+`noise` sets the input MUX to its shorted mode and prints RMS per channel, and its own
+output used to claim that anything above the floor "is the part or its supply, never the
+leads or the electrodes". **That is wrong**, and it cost an evening.
+
+Same board, same command, two minutes apart:
+
+| | CH1 RMS | verdict it invites |
+|---|---|---|
+| electrodes on a head | **12.553 uV** | "the front end has regressed 100x" |
+| leads unplugged from J6 | **0.136 uV** | at the datasheet floor |
+
+All eight channels read 0.131-0.142 uV with the leads off. The MUX short does lift the
+PGA inputs off the pins, but a body on the electrodes still couples mains into the
+measurement, so the test says nothing about the part while anything is connected. The
+console text now says so.
+
+### What the socket phantom proved at the same time
+
+With every electrode off and a jumper between J6 pin 3 and pin 15 (never pin 1 - that is
+the driven bias output, and shorting it to the reference latches the input network to a
+rail):
+
+| | measured | recorded healthy value |
+|---|---|---|
+| `loff` CH1 | p-p 1157 uV, loop 96 k | 719.6 uV, against 117 k of series legs |
+| `stream` CH1 | **RMS 145.8 uV** | **156.6 uV** |
+
+So the board, both header joints and the reference fan-out are all good, and every fault
+seen that evening was in the leads or on the skin. Run this BEFORE suspecting the board:
+it takes one jumper wire and it is the only test that cleanly separates the two.
+
+### The diagnostic order that would have saved the evening
+
+1. `bias` - a bad bias drags every channel down at once and reads as a whole-system fault.
+2. `loff` step 2 - isolates the reference leg. An open reference makes every referential
+   channel float, which looks exactly like a dead signal electrode.
+3. Socket phantom - separates board from leads and skin.
+4. `noise` with the leads OFF - the part itself.
+5. Only then start re-seating electrodes.
+
+Re-seating first produced eight different answers from eight attempts and sent us after a
+fresh pad and a replacement lead, neither of which was at fault. An offset that flips sign
+and a p2p that moves 40x in ten seconds is an intermittent connection, not contact
+quality - skin impedance cannot change that fast.
+
+## Wet cloth electrodes beat worn disposables by 700x (2026-12-03, late)
+
+After an evening fighting contact with disposable hydrogel pads, swapping to the
+conductive **cloth** electrodes the crown is designed around fixed it immediately — and
+the owner noted they were "not pushing that hard".
+
+**These are WET cloth, not dry.** Conductive fabric wetted with water, held against the
+head (here by elastic, not yet the sprung headband). Corrected after this section was
+first written as "dry"; the distinction matters because the failure mode is evaporation,
+not loss of contact force — see the degradation note below.
+
+| | CH1 p2p floor | DC offset | bias | stability over 2 min |
+|---|---|---|---|---|
+| best hydrogel pads, 19:07 | 85 uV | +218 mV | 1-3% | n/a |
+| worn hydrogel pads, 21:13 | 95,000 - 419,000 uV | wandering | 10-38% | 5-100x swings |
+| **wet cloth, 21:35** | **136 uV** | **-5.5 mV** | **1-4%** | **1.05x, flat** |
+
+`loff` called CH1 "CONNECTED - loop reads 111 k, under the 117 k of series legs", i.e. the
+electrode contributes essentially nothing to the loop. Five closures detected in 120 s.
+
+### Why it was not just "fresher"
+
+**Stability, not amplitude, was the real win.** Every wet-pad run that evening oscillated
+between good and terrible windows (floors of 1322, 7729, 1451, 3326, 1684, 4894 uV in one
+run) while the DC offset stayed rock steady. Stable DC with unstable AC is a mechanical
+contact making and breaking, and a hydrogel pad holds position by *adhesive* — which is
+exactly what degrades with repeated peeling and re-sticking. A dry electrode held under
+pressure has no adhesive in the load path, so it has no such failure mode. The dry run's
+floor moved 1.05x across six windows.
+
+**Matched electrodes cancel.** Offset went from +218 mV (hydrogel pad referenced against a
+metal ear clip, two dissimilar interfaces) to -5.5 mV (two matched cloth electrodes). That
+also matters for common-mode rejection: CMRR depends on the signal and reference
+IMPEDANCES matching, so a low-impedance wet reference against a high-impedance dry signal
+is worse than two matched dry ones. Mixing electrode types is itself a fault mode.
+
+### They dry out, and that is the failure mode to watch
+
+A later run degraded **monotonically** rather than episodically: floor 57, 54, 173, 182,
+212, 210 uV across six 20 s windows — a 3.7x climb in two minutes, with no flapping. That
+is the water evaporating out of the cloth, and it is a different signature from the
+hydrogel pads' intermittency (which flaps between good and bad windows while the DC stays
+steady). A monotonic climb means re-wet; an episodic one means a mechanical fault.
+
+This was first written up as pressure decay on the assumption these were dry electrodes.
+They are not, and the correction matters: pressure decay would not be fixed by re-wetting.
+
+### What this means for the crown
+
+The headband's sprung arms supply the constant pressure cloth electrodes need (see
+`mechanical/` and the `_petg` arm sizing). This is the first direct evidence on this board
+that the cloth-electrode design choice is not a compromise against disposables but better
+than them for a session of any length. Expect the opposite of the usual advice: reach for
+the cloth electrodes first, keep disposables for one-off bring-up, and budget for re-wetting
+every few minutes until the session length is characterised.
+
+Blinks were initially marked "not measurable" at a 136 uV floor on the old peak-to-peak
+rule. They were recovered by detecting in a 2-8 Hz band instead - see "Blinks are detected
+in a 2-8 Hz band" in `tools/sim.py`.
+
+## Blink detection: the measure was wrong, not the signal (2026-12-03, late)
+
+Blink detection used raw peak-to-peak over a 0.5 s chunk against a fixed 300 uV
+threshold. At a good contact it worked; at a poor one it reported 67 blinks/min of pure
+movement. The reason it could not be rescued by tuning:
+
+| | eyes-open p90 | eyes-closed p90 | separability |
+|---|---|---|---|
+| raw p2p | 1312 uV | **1519 uV** | **1.10** |
+| 2-8 Hz band | 625 uV | 348 uV | 1.80 |
+| **2-8 Hz, measured** | **452 uV** | **162 uV** | **2.79** |
+
+Eyes-CLOSED measured NOISIER than eyes-open on raw p2p. That is the tell: p2p counts
+everything to 125 Hz, which here is dominated by noise, while a blink is a slow 1-8 Hz
+deflection. The signal was always there; the statistic was wrong.
+
+### The rule
+
+1. Causal 2nd-order Butterworth band-pass, **2-8 Hz**, filter state carried across chunks
+   so the validated figures are the ones it actually achieves live (not `filtfilt`).
+2. Peak-to-peak of the filtered 0.5 s chunk.
+3. Threshold = **4.5x the rolling median** of that amplitude over 30 s, so it follows the
+   contact instead of assuming one.
+4. **1.0 s refractory.** A blink lasts ~300 ms but is evaluated in 0.5 s chunks, so one
+   straddling a boundary fires twice - the owner saw the eye blink twice for one blink,
+   and it measured 32% of all detections.
+
+Validated on `capture/eyecal-20261203-214236.csv`: **12 blinks/min eyes-open against
+2.0/min eyes-closed**, a 17% false rate, where a real rate is 10-25/min. Without the
+refractory the open rate reads 19/min, inflated by duplicates.
+
+### A second discriminator that does NOT work
+
+People stop blinking when their eyes shut (12/min vs 2/min here), so "no blink during the
+hold" looks like free, orthogonal evidence for a closure. Tested: it costs a catch on both
+recordings (4/5 to 3/5) and removes no false alarms. **Closing your eyes is itself a lid
+movement**, so the closure registers as a blink in the 2-8 Hz band and the gate rejects
+the very thing it is meant to confirm. Do not re-try this.
+
+## Why the closure hold is 3 s and the card takes 9 s
+
+The arming edge cannot discriminate a closure from drift. On a good-contact run, 10% of
+ALL chunks exceeded the 300 uV arming threshold and the p90 rise (639 uV) was LARGER than
+a real closure's 419 uV. Only duration separates them. Swept over both labelled
+recordings:
+
+| hold | caught | false |
+|---|---|---|
+| 2.0 s | 9/10 | 1 |
+| 3.0 s | 8/10 | 1 |
+| 5.0 s | 8/10 | 0 |
+
+5.0 s is the best on this data but felt too slow to hold, and the owner chose 3.0 s. Note
+those recordings contain a single false alarm across four minutes of sitting still
+following cues, so the sweep very likely understates the false rate in real use.
+
+A step-vs-ramp "flatness" test was tried first on the theory that a closure is a step and
+drift is a ramp. It does **not** work: real closures carry 379-561 uV of residual rise
+during the hold against drift's median of 259, so they are not flatter.
+
+**The 9 s total is the measurement, not the detection** — 3 s to confirm plus 6 s to
+measure. The 6 s cannot be shortened below 4 s: `pick_card` derives stability from 1 s
+chunks and needs more than two of them, so at 3 s the spread collapses to zero, stability
+pins at 1.0, and every reading returns the same Major. Offered the trade of a ~7 s hold
+for a noisier three-chunk stability estimate, the owner kept 9 s.

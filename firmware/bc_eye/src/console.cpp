@@ -16,6 +16,7 @@
 
 #include "actuators.h"
 #include "board_drivers.h"  // and through it the drivers, the pin map and crown_epd
+#include "calibration.h"
 #include "config.h"
 #include "cards_display.h"
 #include "power.h"
@@ -64,6 +65,9 @@ void print_help() {
       "\ncommands\n"
       "  v                 V5 in mV, and the supply state\n"
       "  cal <mv>          suggest VBUS_SENSE_CAL_PPT against a measured V5\n"
+      "  tune [k [v]|save|reset]  per-placement thresholds in flash\n"
+      "  reboot            restart the board\n"
+      "  ver               build date and time of what is running\n"
       "  id                ADS1299 ID and IMU WHO_AM_I\n"
       "  reg               dump the ADS1299 registers\n"
       "  self              ADS1299 rail check and test signal\n"
@@ -124,6 +128,58 @@ void cmd_cal(const char *arg) {
   const long suggested = (measured * (long)VBUS_SENSE_CAL_PPT) / (long)reported;
   LOG("cal: reads %lu mV, you measured %ld mV -> set VBUS_SENSE_CAL_PPT = %ld",
       (unsigned long)reported, measured, suggested);
+}
+
+// The per-placement thresholds in flash. Deliberately not merged into `cal` above: that
+// one suggests a compile-time constant for a property of the board, these are runtime
+// values that change whenever the headband moves.
+//
+// `tune` alone prints them in the same "name value" form the host app parses, so a laptop
+// can read the board's current set, fit a new one and write it back without a second
+// format to keep in step.
+void cmd_tune(const char *arg) {
+  if (!*arg) {
+    cal_print();
+    return;
+  }
+  if (!strcmp(arg, "save")) {
+    LOG("tune: %s", cal_save() ? "saved - survives a power cycle" : "SAVE FAILED");
+    return;
+  }
+  if (!strcmp(arg, "reset")) {
+    cal_reset();
+    cal_print();
+    return;
+  }
+
+  // "<key> <value>". Split on the first space.
+  char key[32];
+  const char *sp = strchr(arg, ' ');
+  if (!sp) {
+    float v = 0;
+    if (cal_get(arg, &v)) {
+      LOG_RAW("%s %.4f\n", arg, (double)v);
+    } else {
+      LOG("tune: no field called '%s' - `tune` lists them", arg);
+    }
+    return;
+  }
+  size_t n = (size_t)(sp - arg);
+  if (n >= sizeof(key)) n = sizeof(key) - 1;
+  memcpy(key, arg, n);
+  key[n] = '\0';
+  while (*sp == ' ') sp++;
+
+  const float value = (float)atof(sp);
+  if (!cal_set(key, value)) {
+    // One message for both failures on purpose: the ranges are in calibration.cpp and
+    // repeating them here would be a second copy to get wrong.
+    LOG("tune: '%s' is not a field, or %s is outside its range", key, sp);
+    return;
+  }
+  float back = 0;
+  cal_get(key, &back);
+  LOG("tune: %s = %.4f (live only - `tune save` to keep it)", key, (double)back);
 }
 
 void cmd_registers() {
@@ -318,9 +374,16 @@ void cmd_noise(const char *arg) {
             ADS_NAME[ch], sqrt(var > 0.0 ? var : 0.0), (double)(hi[ch] - lo[ch]), mean);
   }
   if (gain == 24) {
+    // The old wording here claimed anything above the floor "is the part or its supply,
+    // never the leads or the electrodes". That is wrong and it cost an evening on
+    // 2026-12-03: with electrodes on a head this read 12.5 uV RMS, and with the same
+    // board two minutes later, leads off, it read 0.136 uV. The MUX short disconnects
+    // the pins, but body-coupled mains still reaches the measurement. Only trust this
+    // test with the leads OFF.
     LOG_TEXT("  want 0.09 to 0.14 uV RMS - the datasheet floor, which OpenBCI and Cerelog\n"
-             "  both reach. Nothing outside the part is connected in this test, so anything\n"
-             "  higher is the part or its supply, never the leads or the electrodes.\n");
+             "  both reach. VALID ONLY WITH THE LEADS UNPLUGGED: the MUX short lifts the\n"
+             "  pins, but a body on the electrodes still couples mains in and can read\n"
+             "  100x the floor. Leads off, a high figure is the part or its supply.\n");
   }
 }
 
@@ -469,6 +532,12 @@ void cmd_raw(const char *arg) {
   }
   uint32_t n = 0;
   uint32_t skipped = 0;
+  // NO IMU IN THIS STREAM. Interleaving "imu ax ay az" at 2 Hz for head-tilt was tried
+  // on 2026-12-04 and corrupted the sample stream: lines merged, producing a parsed
+  // CH7 of 3.4e12 uV, and a lost newline on the scale line gave "0.134110imu". Adding
+  // a second writer to a 17 kB/s stream that is already managing its own backpressure
+  // through Serial.availableForWrite() is not safe for a feature nothing depends on.
+  // If head tilt is wanted, give it its own command and read it between captures.
   const uint32_t until = millis() + (uint32_t)(secs * 1000);
   while (millis() < until) {
     // A host that stops reading - Ctrl-C, a crashed script, an unplugged cable - leaves
@@ -974,6 +1043,19 @@ void handle_line(char *line) {
   if (!strcmp(line, "?") || !strcmp(line, "help")) print_help();
   else if (!strcmp(line, "v")) cmd_supply();
   else if (!strcmp(line, "cal")) cmd_cal(arg);
+  else if (!strcmp(line, "tune")) cmd_tune(arg);
+  // What is actually running, on demand. The boot banner says the same thing, but it is
+  // printed before the host can open the port and is therefore unreadable in practice -
+  // which made "did the upload take?" unanswerable. tools/flash.py asks this instead.
+  else if (!strcmp(line, "ver"))
+    LOG("ver: built " __DATE__ " " __TIME__ " | pins " BOARD_PINS_ALLOC_SHA256);
+  // Here because verifying that a saved calibration survives a restart otherwise means
+  // unplugging the board, and a test that needs hands is a test that gets skipped.
+  else if (!strcmp(line, "reboot")) {
+    LOG("reboot: restarting");
+    delay(50);  // let the line reach the host before the port disappears
+    NVIC_SystemReset();
+  }
   else if (!strcmp(line, "id"))
     LOG("ads ID 0x%02X | imu WHO_AM_I 0x%02X | pca9685 %s", ads_read_register(0x00),
         lsm6ds3_who_am_i(), g_found.pca9685 ? "ok" : "absent");

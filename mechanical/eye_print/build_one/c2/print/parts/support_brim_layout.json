@@ -1,0 +1,46 @@
+{
+ "POS": {
+  "brim_back_cover": [
+   114.4,
+   214.45
+  ],
+  "brim_board_hatch": [
+   -2.8,
+   86.05
+  ],
+  "brim_core_pip": [
+   60.4,
+   85.45
+  ],
+  "brim_eyeball": [
+   145.4,
+   85.85
+  ],
+  "brim_yaw_rod": [
+   43.6,
+   168.45
+  ]
+ },
+ "OVR": {
+  "brim_back_cover": {
+   "enable_support": "0",
+   "brim_type": "no_brim"
+  },
+  "brim_board_hatch": {
+   "enable_support": "0",
+   "brim_type": "no_brim"
+  },
+  "brim_core_pip": {
+   "enable_support": "0",
+   "brim_type": "no_brim"
+  },
+  "brim_eyeball": {
+   "enable_support": "0",
+   "brim_type": "no_brim"
+  },
+  "brim_yaw_rod": {
+   "enable_support": "0",
+   "brim_type": "no_brim"
+  }
+ }
+}

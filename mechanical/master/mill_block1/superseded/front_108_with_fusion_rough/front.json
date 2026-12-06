@@ -1,0 +1,21 @@
+{
+ "block": [
+  108.2,
+  107.7,
+  20.5
+ ],
+ "top": "front_TOP.cnc",
+ "bottom": "front_BOTTOM.cnc",
+ "safe_entries": [
+  616,
+  275
+ ],
+ "slowed": [
+  437,
+  5
+ ],
+ "other_rapids_into_wood": [
+  0,
+  0
+ ]
+}

@@ -16,6 +16,21 @@ Kai, 2026-12-01: "finalize the actual headband, so I can start putting in the el
 it ... the electronics is now here." **[build-guide.md](build-guide.md) is the bench guide for the bare v4
 band with dry electrodes**, from the snap test to a first wear. What changed that day:
 
+- **2026-12-04: more preload on every arm, the mastoids twice as much** (Kai: the mastoids "are not given
+  enough pressure ... all of them could do with a little bit more"). Each arm in `ARMS` now has a `preload`
+  and a `former`. Preload went from 3.0 to 3.6 mm on the forehead pods and rims, to 3.45 mm on `pod_bias`
+  and to 6.0 mm on the mastoids. The bend zones were re-solved to the same formers: 10.0 / 9.1 / 11.0 mm,
+  with `pod_bias` unchanged at 9.0 but now folded on the 40 mm tube. The springs are untouched. On the
+  PETG plate that gives 1.59 / 1.11 / 1.63 / 1.44 N by the generator, or 1.47 / 0.82 / 0.83 / 1.83 N by the
+  whole-arm model. The mastoid was 0.81 / 0.43 N, the weakest by far. The PETG plate takes it, with the pods
+  near yield only with the electrode at the band end of its slot. The PLA plate does not take it.
+  **The build guide had `pod_bias` on the 27 mm tube**, which is right only for `pod_bias_pla`: on
+  `pod_bias_petg` it folds to 36°. Fixed. The 21 arm STLs were regenerated (the other 18 STLs are byte for
+  byte the same; the old arms are in `stl/before_preload/`). Both arm plates were re-sliced:
+  `v4_arms_dry_petg_a1` 1 h 34 m 32 s, 21.13 g, and `v4_arms_dry_pla_a1` 1 h 22 m 9 s. The old plates are
+  in `print/superseded/*.PRELOAD-3MM.*`. The Fusion document and `stl/placed_for_fusion/` still have the
+  old arms, a 0.4 to 1.0 mm shift of the bend-zone edge. Everything, including how to re-form arms printed
+  before this change, is in [arm-preload.md](arm-preload.md).
 - **2026-12-02: the star chart is cut into all seven covers' CAD** (Kai: "Yes, into CAD"). Engraved covers
   are in `stl/engraved/wood_*.stl` (and `step/engraved/wood_*.step`), one valid solid each, every check
   passing. `next-pass/fusion_reimport.py` now points its seven `wood_*` entries there, and

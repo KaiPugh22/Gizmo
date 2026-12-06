@@ -18,8 +18,8 @@ SAFE = 20.0                 # the post's own clearance over the block's top
 NEAR = 1.0                  # fast down to this far over a hole's mouth
 REACH = 17.0                # deepest below either face of the block
 PILOTS = [(3.0, 12, 3.0, 11.0), (2.0, 9, 2.0, 9.5), (0.9, 5, 1.0, 6.0)]   # (smallest hole, T, bit dia, deepest per side)
-PECK, F_DRILL, S_DRILL = 0.5, 60, 12000
-CSK_D, CSK_TIPS, F_CSK, S_CSK = 6.3, (0.5, 1.0, 1.45), 300, 12000          # T3's flutes are 1.54 long
+PECK, F_DRILL, S_DRILL = 1.0, 150, 10000     # pecks 0.5 for bits under 2 mm (drill_section)
+CSK_D, CSK_TIPS, F_CSK, S_CSK = 6.3, (0.5, 1.0, 1.45), 600, 10000          # T3's flutes are 1.54 long
 
 
 def open_ends(top, bot, x, y, r, z0, z1):
@@ -36,7 +36,7 @@ def open_ends(top, bot, x, y, r, z0, z1):
 
 
 def plan():
-    holes = json.load(open(os.path.join(HERE, "holes.json")))
+    holes = json.load(open(N.LAY.get("holes_file") or os.path.join(HERE, "holes.json")))
     top, bot = N.envelopes()
     drills = {"top": [], "bottom": []}; csks = []; skipped = []
     # merge faces that share an axis (two half-cylinders, or the same hole split)
@@ -80,7 +80,8 @@ def to_m(side, x, y, z):
     """Model -> machine, as fusion_block1.py's two setups put the zero."""
     if side == "top":
         return x, y, z - T
-    return W - x, y, -z
+    bx, by = N.bottom_xy(x, y)
+    return bx, by, -z
 
 
 def tool_block(tn, s, comment):
@@ -99,9 +100,9 @@ def drill_section(side, items, tn):
         x, y, z_start = to_m(side, h["x"], h["y"], h["start"])
         _, _, z_stop = to_m(side, h["x"], h["y"], h["stop"])
         out += ["(%s, hole %.1f)" % (h["part"], h["d"]), "G0 X%.3f Y%.3f" % (x, y), "G0 Z%.3f" % (z_start + NEAR)]
-        z = z_start
+        z = z_start; peck = PECK if h["bit"] >= 2.0 else 0.5
         while z > z_stop + 1e-6:
-            z = max(z - PECK, z_stop)
+            z = max(z - peck, z_stop)
             out.append("G1 Z%.3f F%d" % (z, F_DRILL))
             out.append("G0 Z%.3f" % (z_start + 0.5))
             if z > z_stop + 1e-6:
@@ -125,12 +126,12 @@ def csk_section(items):
     return out + end_block()
 
 
-F_PLUNGE = 250              # no straight move down into wood faster than this
-PECK_T20 = 1.0              # and no more than this at a time, then back up to clear the chips
+F_PLUNGE = 360              # no straight move down into wood faster than this (the adaptive preset's plunge)
+PECK_T20 = 1.5              # and no more than this at a time, then back up to clear the chips
 LIFT_OVER = 0.5             # rapids stop this far over the highest wood under the bit
 
 
-def analyse(lines, to_model):
+def analyse(lines, to_model, surf=None):
     """Cut the program into a plain block (z 0 on its top) as it runs, and
     find every move down onto wood. For each, the highest wood under the whole
     bit is read before the move, so a plunge is judged by its full depth.
@@ -138,7 +139,7 @@ def analyse(lines, to_model):
     straight moves down that go more than 0.5 into wood (or a rapid that stops
     within LIFT_OVER of it), and the set of other rapids that meet wood."""
     nx, ny = int(round(W / N.PX)), int(round(L / N.PX))
-    surf = np.zeros((nx, ny)); kern = {}
+    surf = np.zeros((nx, ny)) if surf is None else surf.copy(); kern = {}     # surf: the block as already cut, if not plain
     mode, tool, feed = 0, 20, 1000.0; x = y = z = None
     plunges, other, slow = {}, set(), {}
     for i, raw in enumerate(lines):
@@ -274,6 +275,67 @@ def make_safe(lines, plunges, other, slow=None):
     return out
 
 
+TRAVEL_PAST = 2.5           # mm past the block's left and right edges any move may go: the facing's reach
+TRAVEL_PAST_Y = 4.5         # and past the front and back (the facing runs on past them in Y)
+Z_TOP, Z_BOTTOM = 20.0, -(REACH + 0.05)
+
+
+class TravelError(RuntimeError):
+    pass
+
+
+def check_travel(lines, name, W_=None, L_=None):
+    """Every point a program moves through, arcs swept in full, must lie over
+    the block plus the facing's margin, and between Z_TOP and Z_BOTTOM. The
+    work zero sits wherever the block sits, so the block is the only travel
+    this program can count on: README, "Travel check". Raises TravelError
+    naming the first move outside, so no file is written with one."""
+    W_ = W if W_ is None else W_; L_ = L if L_ is None else L_
+    x0, x1, y0, y1 = -TRAVEL_PAST, W_ + TRAVEL_PAST, -TRAVEL_PAST_Y, L_ + TRAVEL_PAST_Y
+    x = y = z = None; mode = 0; absolute = None
+    for i, raw in enumerate(lines, 1):
+        s = re.sub(r"\(.*?\)", "", raw).strip().upper()
+        if not s:
+            continue
+        if re.search(r"\bG91\b", s):
+            raise TravelError("%s line %d: relative mode (G91): %s" % (name, i, raw))
+        if re.search(r"\bG90\b", s):
+            absolute = True
+        if re.match(r"G28\b", s) or re.match(r"G53\b", s):
+            continue                                   # machine home / machine coordinates: not work travel
+        for g in re.findall(r"G(\d+)", s):
+            if int(g) in (0, 1, 2, 3):
+                mode = int(g)
+        w = dict((k, float(v)) for k, v in re.findall(r"([XYZIJ])([-+]?(?:\d+\.?\d*|\.\d+))", s))
+        if not any(k in w for k in "XYZ"):
+            continue
+        if absolute is None:
+            raise TravelError("%s line %d: a move before G90: %s" % (name, i, raw))
+        nx_, ny_, nz_ = w.get("X", x), w.get("Y", y), w.get("Z", z)
+        pts = [(nx_, ny_, nz_)]
+        if mode in (2, 3) and ("I" in w or "J" in w) and x is not None:
+            cx, cy = x + w.get("I", 0.0), y + w.get("J", 0.0); rr = math.hypot(x - cx, y - cy)
+            a0 = math.atan2(y - cy, x - cx); a1 = math.atan2(ny_ - cy, nx_ - cx)
+            if mode == 2:
+                while a1 >= a0 - 1e-9: a1 -= 2 * math.pi
+            else:
+                while a1 <= a0 + 1e-9: a1 += 2 * math.pi
+            n = max(4, int(abs(a1 - a0) * rr / 0.5))
+            pts = [(cx + rr * math.cos(a0 + (a1 - a0) * k / n), cy + rr * math.sin(a0 + (a1 - a0) * k / n), nz_) for k in range(n + 1)]
+        for px, py, pz in pts:
+            if (px is not None and not x0 <= px <= x1) or (py is not None and not y0 <= py <= y1) \
+                    or (pz is not None and not Z_BOTTOM <= pz <= Z_TOP):
+                raise TravelError("%s line %d goes to X %s Y %s Z %s, outside X %.1f..%.1f Y %.1f..%.1f Z %.2f..%.1f: %s"
+                                  % (name, i, px, py, pz, x0, x1, y0, y1, Z_BOTTOM, Z_TOP, raw.strip()))
+        x, y, z = nx_, ny_, nz_
+
+
+def write_program(path, lines, W_=None, L_=None):
+    """The only way the scripts write a program: checked first."""
+    check_travel(lines, os.path.basename(path), W_, L_)
+    open(path, "w").write("\n".join(lines))
+
+
 def body(path):
     """A posted program's moves without its header comments and its ending."""
     lines = open(path).read().splitlines()
@@ -366,7 +428,7 @@ def main():
     B += [""] + ["M400", "M9"] + eng[s0 + 1:s1 + 1]
     B += tool_block(20, 12000, "Free the parts - T20 contours 9 to 17 deep, level by level over every part")
     B += RN.through_section([P[n] for n in RN.order({n: P[n].centre for n in P}, (W, 0.0))], "bottom",
-                            RN.THRU_ROUGH, RN.THRU_FINISH, 9.0, "Free the parts - level by level, all parts free only at the last")
+                            RN.THRU_ROUGH, RN.THRU_FINISH, RN.BOT_DEPTH, "Free the parts - level by level, all parts free only at the last")
     B += end_block()
     B += ["G28", "M30", ""]
     print("Fusion pieces touching more than one part:", len(spans), spans[:10])
@@ -379,8 +441,8 @@ def main():
     print("moves down onto wood made safe (rapid over, pecks at F%d): top %d, bottom %d; other rapids into wood: %d, %d"
           % (F_PLUNGE, len([k for k in plA if k != "_patch"]), len([k for k in plB if k != "_patch"]), len(otA), len(otB)))
     print("   deepest top", [(round(d, 2), k + 1) for d, k in deepA], "bottom", [(round(d, 2), k + 1) for d, k in deepB])
-    open(os.path.join(nc, "block1_TOP.cnc"), "w").write("\n".join(A))
-    open(os.path.join(nc, "block1_BOTTOM.cnc"), "w").write("\n".join(B))
+    write_program(os.path.join(nc, "block1_TOP.cnc"), A)
+    write_program(os.path.join(nc, "block1_BOTTOM.cnc"), B)
     rep = dict(pilots_top=len(drills["top"]), pilots_bottom=len(drills["bottom"]),
                countersinks=len([c for c in csks if c.get("open_bottom")]), countersinks_not_open=len([c for c in csks if not c.get("open_bottom")]),
                holes_closed_both_ends=skipped, drills=drills, countersinks_list=csks)
@@ -395,3 +457,129 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+AIR_MM3 = 0.5               # a pass between two lifts that removes less wood than this is dropped
+
+
+def drop_air(lines, to_model, surf, min_mm3=AIR_MM3):
+    """Cut the program into surf (the block as it stands, this side's frame)
+    pass by pass and drop every pass between two lifts to LINK that removes
+    less than min_mm3: on the Z1 an air move costs as much time as a cut.
+    README, "Chip load". Returns the kept lines and (passes dropped, passes)."""
+    import ring_nc as RN
+    link = "G0 Z%.1f" % RN.LINK
+    out = []; state = {"tool": 20}; dropped = total = 0
+    marks = [i for i, s in enumerate(lines) if s.strip() == link]
+
+    def cut_all(seg):
+        pts, _, _ = N.moves(seg, state)
+        if pts:
+            N.cut(surf, pts, 0, to_model)
+    prev = 0
+    for a, b in zip(marks[:-1], marks[1:]):
+        body = lines[a + 1:b]
+        out_seg = lines[prev:a + 1]
+        cut_all(out_seg); out += out_seg
+        prev = b
+        plain = body and all(re.match(r"^G[01]\b", s.strip()) and not re.search(r"[MST]\d", re.sub(r"\(.*?\)", "", s)) for s in body if s.strip())
+        if not plain:
+            cut_all(body); out += body; continue
+        total += 1
+        st0 = dict(state)
+        pts, _, _ = N.moves([link] + body, dict(st0))
+        xy = [to_model(p[0], p[1]) for p in pts if p[0] is not None]
+        if not xy:
+            N.moves([link] + body, state); out += body; continue
+        mx = np.array(xy)
+        r = int(2.0 / N.PX) + 2
+        i0, j0 = max(int(mx[:, 0].min() / N.PX) - r, 0), max(int(mx[:, 1].min() / N.PX) - r, 0)
+        i1, j1 = min(int(mx[:, 0].max() / N.PX) + r, surf.shape[0]), min(int(mx[:, 1].max() / N.PX) + r, surf.shape[1])
+        if i1 <= i0 or j1 <= j0:
+            dropped += 1; N.moves([link] + body, state); continue
+        before = surf[i0:i1, j0:j1].copy()
+        N.cut(surf, pts, 0, to_model)                     # cut the real map (exact cells), put it back if dropped
+        vol = float((before - surf[i0:i1, j0:j1]).sum()) * N.PX * N.PX
+        N.moves([link] + body, state)                     # the modal position moves on either way
+        if vol < min_mm3:
+            surf[i0:i1, j0:j1] = before
+            dropped += 1
+            continue
+        out += body
+    tail = lines[prev:]
+    cut_all(tail); out += tail
+    return out, (dropped, total)
+
+
+LINK_MARGIN = 0.5           # links clear the highest wood under the bit's footprint by this much
+FIXTURE_Z = -3.5            # off the block, links stay this high: bracket and clamps sit 4 mm or more under the top
+
+
+def _plain_rapid(s):
+    c = re.sub(r"\(.*?\)", "", s).strip().upper()
+    return bool(re.match(r"^G0\b", c)) and not re.search(r"[MSTF]\d", c) and not re.search(r"[IJ]", c)
+
+
+def relink(lines, to_model, surf, margin=LINK_MARGIN):
+    """Replace each run of rapids between two passes by: up only as far as the
+    wood under the bit's path needs (plus margin), across, down. The wood is the
+    block as cut so far, simulated line by line. Off the block the link stays
+    at FIXTURE_Z or higher. README, "Links at local clearance".
+    Returns (lines, links rewritten, mm of Z travel saved)."""
+    import ring_nc as RN
+    out = []; state = {"tool": 20}; i = 0; n = len(lines); done = 0; saved = 0.0
+    nx, ny = surf.shape
+    rc = int((RN.R + 0.05) / N.PX) + 1                          # the bit's own round footprint, plus 0.05
+    yy, xx = np.mgrid[-rc:rc + 1, -rc:rc + 1]
+    disc = np.hypot(xx * N.PX, yy * N.PX) <= RN.R + 0.05
+
+    def wood_top(sx, sy):
+        mx, my = to_model(sx, sy)
+        top = FIXTURE_Z if (mx < RN.R or my < RN.R or mx > N.W - RN.R or my > N.L - RN.R) else -1e9
+        ci, cj = int(mx / N.PX), int(my / N.PX)
+        a0, a1 = max(ci - rc, 0), min(ci + rc + 1, nx)
+        b0, b1 = max(cj - rc, 0), min(cj + rc + 1, ny)
+        if a1 > a0 and b1 > b0:
+            d = disc[a0 - (ci - rc):a1 - (ci - rc), b0 - (cj - rc):b1 - (cj - rc)]
+            if d.any():
+                top = max(top, float(surf[a0:a1, b0:b1][d].max()))
+        return top
+
+    def cut(seg):
+        if not seg:
+            return
+        x0, y0, z0 = state.get("x"), state.get("y"), state.get("z")
+        pts, _, _ = N.moves(seg, state)
+        if pts:
+            if None not in (x0, y0, z0):
+                pts = [(x0, y0, z0, state.get("tool"), False)] + pts
+            N.cut(surf, pts, 0, to_model)
+    pending = []
+    while i < n:
+        if not _plain_rapid(lines[i]):
+            pending.append(lines[i]); i += 1; continue
+        j = i
+        while j < n and _plain_rapid(lines[j]):
+            j += 1
+        seq = lines[i:j]
+        cut(pending); out += pending; pending = []
+        x0, y0, z0 = state.get("x"), state.get("y"), state.get("z")
+        st = dict(state); N.moves(seq, st)
+        x1, y1, z1 = st.get("x"), st.get("y"), st.get("z")
+        if None in (x0, y0, z0, x1, y1, z1) or (abs(x1 - x0) < 1e-6 and abs(y1 - y0) < 1e-6):
+            out += seq; N.moves(seq, state); i = j; continue
+        L = math.hypot(x1 - x0, y1 - y0); k = max(1, int(L / 0.25))
+        clear = max(wood_top(x0 + (x1 - x0) * t / k, y0 + (y1 - y0) * t / k) for t in range(k + 1)) + margin
+        h = max(z0, z1, clear)
+        old_up = max([z0] + [float(m) for s in seq for m in re.findall(r"Z([-+]?\d*\.?\d+)", re.sub(r"\(.*?\)", "", s))])
+        new = []
+        if h > z0 + 1e-6:
+            new.append("G0 Z%.3f" % h)
+        new.append("G0 X%.3f Y%.3f" % (x1, y1))
+        if z1 < h - 1e-6:
+            new.append("G0 Z%.3f" % z1)
+        out += new; N.moves(seq, state)
+        saved += 2 * max(0.0, old_up - h); done += 1
+        i = j
+    cut(pending); out += pending
+    return out, done, saved

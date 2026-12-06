@@ -130,8 +130,12 @@ cards:
   reversed_instability: 0.55  # reversed when instability exceeds this (0-1)
   reversed_movement_g: 0.05   # ...or when movement exceeds this
   major:
-    min_change_db: 4.0
-    min_stability: 0.75
+    # Lowered 2026-12-03. At 4.0 dB / 0.75 a Major was unreachable: measured readings run
+    # 1.0-1.7 dB with stability 0.47-0.64, so the thresholds could never be met and the
+    # probability below was moot. 1.2 / 0.45 makes a Major a regular outcome for a clear,
+    # steady reading without making it the only outcome.
+    min_change_db: 1.2
+    min_stability: 0.45
     probability: 1.0          # 1.0 = a Major WHENEVER both thresholds are met, no coin
                               # flip. Raise min_change_db / min_stability if Majors come
                               # up too often now that the chance has gone.

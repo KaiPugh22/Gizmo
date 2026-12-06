@@ -16,7 +16,7 @@ checkers; not cut, not run through Fusion's own stock simulation. The Fusion doc
 
 ## The block
 
-Oak **151.7 × 180 × 21.5**. Kai, 2026-12-03, new stock: "151.7 is the exact width ... roughly the same on the
+Oak **152 × 180 × 21.5** for the second blank (one part at a time, below); the first was 151.7. Kai, 2026-12-03, new stock: "151.7 is the exact width ... roughly the same on the
 y-axis ... thickness is about the same, 21.5". The first block was 152.5 × 220, sawn to 180. Grain along
 the 180. **Length: anything from about 178.5 to 185.5 works.** The parts and their rings reach 178.3 from
 the front edge. The facing reaches 185.8, and it must cover the whole top, since the faced top goes down on
@@ -81,11 +81,13 @@ average and 4,600 hops between parts, and its wall finishing a 3D contour of 0.0
 `ring_nc.py` replaces both (Fusion's ops 2 and 4 on the top, 1, 5 and 6 on the bottom) with plain
 contours, worked out on the 0.1 mm height map of the parts:
 
-- **Roughing**, per part and per level (top 4, 8, 12; bottom 4.5, 9): concentric loops 1.4 apart over
+- **Roughing**, per part and per level (top 4, 8, 12; bottom half and all of the depth to the skin, 4.5 and 9 on a 21.5 block): concentric loops 2.4 apart (Kai, 2026-12-03: "you can be a little bit more aggressive with step overs"; was 1.4), with an extra loop wherever that spacing would leave a strip standing (`cover()`), over
   the band Fusion's ring cleared (to 7.28 from the outline, which Fusion's inside passes count on) and
   on into any hollow above the part, leaving 0.3 on walls and 0.2 over surfaces. Each loop ramps in at
   3 degrees and climb-mills. The first loop in a patch of wood is a full slot, at most 4.5 deep, at F940
-  (the library's slot preset allows 5); the loops beside it take 1.4 of the bit at F1200.
+  (the library's slot preset allows 5); the loops beside it take up to 2.4 of the bit at F1200, under the
+  deep adaptive preset's load (1.21 x 10). The path is 15 to 25% shorter than at 1.4, but the programs
+  are only about 3% quicker: most of their time is Fusion's finishing inside the parts.
 - **Finishing round the outline**, per part: a full loop at 6 and 12 deep (top) or 5 and 9 (bottom), and
   in between, every 1 mm on the top and 0.5 on the bottom (the faces), passes only along the stretches
   where the outline moves with depth: its chamfers, rounds and the band covers' curve. F940.
@@ -103,6 +105,192 @@ with Fusion's wall passes, most of all on the faces' edges (below, the front 39 
 every deeper move takes less than a third of the bit's width (a wall's last 0.3, as Fusion's finishing
 did). Times count every move at its programmed feed. Fusion's tiny segments ran slower than that on the
 machine, so the real gain should be larger.
+
+## One part at a time (the second blank, 152 wide)
+
+Kai, 2026-12-03, after the first block bent badly part-way through its top side: "Can we have it so it
+does one part at a time? Like I do one part with the setup and everything, and then go on to the next
+one", for tomorrow's blank, "the width is 152", same stock otherwise. `block1_parts.py` now lays the nest
+on 152 (`SHIFT_X` -0.1, so about 2.1 mm of wood is left at both side edges). `by_part_nc.py` writes
+`nc/by_part/`, two programs per part, run in this order:
+
+| # | Part | Programs |
+|---|---|---|
+| 1 | eye_front | `01_eye_front_TOP.cnc` (faces the whole block first), `01_eye_front_BOTTOM.cnc` |
+| 2 | plate2_L | `02_plate2_L_TOP.cnc`, `02_plate2_L_BOTTOM.cnc` |
+| 3 | plate1_L | `03_...` |
+| 4 | plate1_R | `04_...` |
+| 5 | hub_cover_R | `05_...` |
+| 6 | hub_cover_L | `06_...` |
+| 7 | plate2_R | `07_...` |
+
+For each part: the **TOP** program, with the block the right way up, is T20 (the eye's bore for the front,
+the contours round the part, Fusion's passes inside it), then its top pilot holes. Turn the block over like
+a page, onto fresh tape, into the bracket. The **BOTTOM** program is T20 (the bore's other half for the front,
+the contours, Fusion's passes over the face), its pilot holes, countersinks and star chart, then T20 again
+for the slot that frees it. Lift the block off and take the freed part from the tape. Turn the block back
+for the next part's TOP. The zero is the front-left corner on whichever face is up, as before. The front
+goes first, while the block is at its stiffest.
+
+Each program is made safe against the block as the earlier ones leave it. Fusion's passes are cut at
+their retracts and given to their part. Four that cut round two neighbouring parts without lifting are
+split where they cross: each half starts with a rapid over, a move straight down (pecks where there is
+wood), and its own mode and feed. Simulated as a sequence:
+- after each BOTTOM program, that part and the ones before it are free, and every later part is still
+  held by the frame;
+- no loose waste at any stage, no rapid into wood;
+- no gouges beyond the 0.17 at the 1.0 holes;
+- the star chart is the same as before (95 and 65 mm²);
+- no move deeper than 5.5 takes over a third of the bit's width.
+
+At programmed feed: the front about 2 h 10 for both sides (including the facing), each band cover 25 to
+40 min, each hub cover about 20.
+
+The first block's files (151.7 wide: `nc/block1_TOP.cnc`, `nc/block1_BOTTOM.cnc`,
+`nc/block1_TOP_resume.cnc`) are copied in `superseded/w151_7/`, with that block's layout. Running
+`holes_nc.py` or `resume_top.py` now would rewrite them for 152.
+
+Kai's reviewer found one defect in the first version: where a Fusion pass is split between two parts,
+the second half restarted inside the other part's zone. In the part-by-part order, that meant a link at
+depth across wood not yet cut: a 6.25 mm full-width slot at F940 in `02_plate2_L_BOTTOM.cnc`. Each half
+now starts where its move enters its own part's zone, whose ring is always cut first. The sweep that
+found it replays the programs in order with both faces combined. It is run on every set now, and it
+flags nothing. (The first version is in `superseded/by_part_v1/`.)
+
+**Fusion's fine roughing dropped, 2026-12-04.** Kai, watching the offcut's top side: "for the 3D carving ...
+you could have a much bigger step over, and then just do the 3D contouring at the end ... the roughing pass
+is kind of too fine", then "not for the top one of the file I'm currently running, but ... for everything
+else, do it". `by_part_nc.TOP_OPS` / `BOT_OPS` now take only Fusion's finishing passes, not its "Rough inside
+the parts" (adaptive at 1.21, 38% of the bit). `ring_nc`'s loops already rough the hollows at 2.4, leaving
+0.3, and the finishing takes the shape. Rebuilt: the 152 set, the offcut's two programs (the running
+`small_TOP_continue.cnc` is unchanged) and the front. All re-verified, with wood left on the parts unchanged.
+At 3 mm deep the both-faces sweep finds the same number of loaded moves as before, and the heaviest are
+the designed roughing slots, not finishing. Times: 152 set 4 h 45 to 4 h 21, offcut 2 h 04 to 1 h 53, front
+1 h 51 to 1 h 45. The versions with Fusion's roughing are in `superseded/*_with_fusion_rough/`.
+
+## The small offcut (106 x 106 x 20)
+
+Kai, 2026-12-03 evening: "Can you fit just like a few items onto a thing it's 106 mil by 106 mil ... that
+could be done fairly quickly tonight", then "The thickness is 20 exactly". `small_blank.py` nests the
+parts there without turning them: both hub covers, both plate2, plate1_L (the front does not fit). Each
+part is moved there, 1.5 lower since the blank is 20 thick, and keeps Fusion's passes, holes and star
+chart, moved with it. The bottom ring stops at 7.5, not 9 (`ring_nc.BOT_DEPTH`, from the thickness),
+so the parts still come free only at the last cut. Then: "combine the smaller offcut plate into just a top
+and bottom". `nc/small_106/small_TOP.cnc` faces the top, then works part by part (contours round the
+part, Fusion's passes inside it), then drills the top pilots (T20, T12). Turn the block over like a page.
+`small_BOTTOM.cnc` works part by part, then the pilots, countersinks and star chart, then frees every part
+with a slot, level by level over all of them (T20, T12, T5, T3, T2, T20). `small_106/layout.png` shows
+where each part sits, with the front edge at the bottom. Checked: every part still held just before the
+last cut, all five free after it, no loose waste, no rapid into wood, gouges only at the 1.0 holes, and
+the both-faces sweep flags nothing. About 1 h 10 for the top and 1 h for the bottom at programmed feed.
+The per-part version from earlier that evening is in `superseded/small_106_by_part/`.
+
+**Soft-limit stop, 2026-12-04.** Kai: the top side stopped twice on a soft limit at the same place,
+on the second hub cover. Each regrouped Fusion piece started with a rapid to where the previous
+piece had ended in Fusion's own order, which is often over another part. Moved onto the offcut, that point
+can be far off it: line 52730 was `G0 X-34.396 Y94.073`, the first move of hub_cover_R's inside passes.
+These rapids ran 5 to 15 over the top, so nothing was cut. `ring_nc.chunk_code()` now starts each piece
+over its own entry point (`entry_xy()`), so every program stays inside the facing's own range.
+`nc/small_106/small_TOP_continue.cnc` carries on from hub_cover_R's inside passes. It is checked against the
+block as the stopped run left it: no extra pecks, no rapid into wood. `small_BOTTOM.cnc` and the 152
+set in `nc/by_part/` were rebuilt the same way and re-verified. The old files are in `superseded/small_106_v2_head_bug/`
+and `superseded/by_part_v2_head/`.
+
+## The front on the tongue-and-groove offcut (108.2 x 107.7 x 20.5)
+
+Kai, 2026-12-04: the front alone on an offcut 20.5 thick, "the y-axis is 107.7 [the solid board, excluding
+the groove], and then the x-axis is 108.2". He asked to "flip it on its side", for "just the room of one bit
+around, contouring around it", with the L bracket as the anchor and a clamp "at the top" (the back edge),
+and no clamp on the right. `front_offcut.py` writes `nc/front_108/front_TOP.cnc` and `front_BOTTOM.cnc`.
+
+- **Turned +90 degrees.** The front's 104.3 length runs across X. That leaves 3.9 spare across 108.2: the plate
+  sits 0.2 off the right edge, and the left (bracket) edge gets the rest. Front to back it is centred, with
+  11.3 each side.
+- **The ring is one bit wide** (`ring` 1.95 in the layout). That is narrower than the 0.1 grid can hold as a band,
+  so `ring_nc.rough_loops` cuts one exact slot 0.3 off the part at each level instead, plus concentric
+  loops only inside the outline. Part windows are padded past the block's edges, so the ring runs off
+  the free right edge into the air rather than being closed off along the grid's edge.
+- **Turned END OVER END for the bottom side** (`flip: "y"`: X = x, Y = L - y). Turned like a page, the
+  right edge, where the cut runs off the block, would go against the bracket and the cutter would hit it.
+  End over end, the same left edge stays on the bracket for both sides, and front and back swap.
+- **The bracket side.** Below 4 mm deep the cutter comes within 0.225 of the block's left edge (an independent
+  check measured it; my first figure, 0.35, was optimistic). A hand-set zero a little off would reach the
+  bracket. **Put a wood or plastic spacer of about 3 mm between the block and the L's left leg**, and set X
+  zero on the block's own left edge, not on the bracket. The front and back keep 7.82 of wood. On the tongue-and-groove edges, set Y zero on the board's face edge, not on the tongue.
+- **Checked:**
+  - the part comes free only at the last cut, with no loose waste;
+  - no gouges, no rapids into wood, the bore clear through;
+  - every move passes the travel check;
+  - an independent review (2026-12-04) rederived the turn from the original posts and found every one of
+    Fusion's moves in place, the end-over-end frame the same in every bottom section, climb milling on
+    both sides, and no depth left at the old thickness.
+  
+  The both-faces sweep flags six short moves (1 mm or less) in the freeing slot, 12.5 and 17 deep from
+  below, at 44% of the bit's width. With a ring this narrow the slot paths at different depths don't
+  quite line up where the face's edge curves. That is a lighter load than the full-width 5 mm slot the
+  library's preset allows. About 1 h 10 for the top and 40 min for the bottom at programmed feed.
+
+## How the programs are made now (2026-12-04)
+
+Kai's toolpath preferences, in his words and dated, are in the `opencamlib-cam` skill
+(`~/.claude/skills/opencamlib-cam/SKILL.md`). This is how the code follows them.
+
+- **Chip load.** The feed is capped at 1200, so light cuts run at lower RPM: roughing at 10000, finishing at
+  8000 (`ring_nc.S_ROUGH`, `S_FINISH`), with finishing and rest passes at F1200. Drills peck 1.0 (0.5 under 2 mm)
+  at F150, and countersinks run at F600. `holes_nc.drop_air()` cuts each program into a height map pass by
+  pass and drops any pass between two lifts that removes under 0.5 mm³.
+- **Depth first.** `ring_section` takes each region (the ring, each hollow) all the way down before the next.
+- **3D finishing with OpenCAMLib** (`ocl_finish.py`). Contours every `DZ` on steep ground, each stretch cut at
+  the last level before it changes shape. Rows every `ROW` on shallow ground. Bit positions over small holes
+  count as inside, so counterbores are reached. Then a rest pass (T3, or T14 in the aggressive profile)
+  where the flat bit left more than 0.3 and the rest bit would take at least `CONE_GAIN` off.
+- **Outline last.** `ring_section(..., which="inside")` carves inside the outline first.
+  `which="outline"` cuts the ring and its wall later: on the top after the holes, and on the bottom right
+  before the freeing cut. The front uses this order.
+- **Tabs** (`tabs.py`). 3 to 6 per part, 3 wide and 2.5 thick, each at the top of the part's own wall where it
+  meets the back. Over a tab, top-side moves stay above it and bottom-side moves outside the part stay
+  below it. Checked by cutting the tabs away in the simulation: every part must then come free.
+- **Aggressive profile** (`ring_nc.aggressive()`, `ocl_finish.aggressive()`), used for the 152 set:
+  top levels 6 and 12, loops 2.0 apart on the top and 2.4 on the bottom, a first loop that spirals 3 mm per
+  lap, one finishing loop, coarser 3D finishing (contours every 0.4, rows every 0.8) and T14 for the rest.
+- **The travel check** (`write_program`) runs on everything written.
+- **Resuming at any point** (`resume_at.py PROGRAM --percent P` or `--line N`). It simulates what was cut, backs
+  up to the last safe lift, and writes `PROGRAM_from_LINE.cnc`: the bit's tool block and speed, a rapid
+  over the restart, and the rest of the program, made safe against what is cut, with air passes dropped.
+  `--save-state` keeps the height map, so the rest can be rebuilt knowing what is already gone.
+- **What's still open:** the research in `~/.claude/skills/opencamlib-cam/carvera-z1/docs/cam-speed-research.md` ranks the next steps. First is
+  linking at local clearance instead of lifting to 1 mm over the top every time (the Z1's rapids are no
+  faster than its feed). Then ordering by nearest neighbour, dropping air within a pass, and ramps
+  instead of pecks.
+
+## Resuming the top side
+
+Kai, 2026-12-03, about the earlier top program (Fusion's order, now
+`superseded/before_eye_bore/block1_TOP_w151_7_adaptive.cnc`): "I accidentally stopped it at 41% ... can you
+make a file that's the rest of that from like 40% onwards or something safe, but with the faster setup". 41%
+of that file, by lines or by bytes, is inside its op 4, "Finish walls round the parts" (26.7% to 60%), so
+the facing, the eye's bore, the ring roughing and the rough inside the parts were all done.
+`resume_top.py` writes `nc/block1_TOP_resume.cnc`, the rest done the new way. For each part in turn, it
+runs `ring_nc.py`'s finishing round the part and then Fusion's passes 5 and 6 inside it. The pilot holes come last.
+The safety step judges every move against the block as cut up to the end of op 3. That is less than was
+really cut, so the only cost is a few extra pecks. Simulated after a stop at the end of op 3, or at 41%: no gouges, no rapid into wood,
+and the backs end as the old program would have left them (317 mm² over 0.5 against 325). Fusion's
+passes meet no more than 5.4 mm of wood. The contours' deeper moves are all a wall's last 0.3. About
+1 h 35 at programmed feed; the old program's remainder was about 1 h 45, in 0.07 mm moves.
+
+## Travel check
+
+Kai, 2026-12-04, after the offcut's soft-limit stop: "Can you add like checks to make sure that it won't
+go out of [travel]?" Every script now writes its programs through `holes_nc.write_program()`, which runs
+`check_travel()` first and refuses to write the file if any point fails. The checks:
+- every point a move passes through (arcs swept in full) is over the block, plus 2.5 at the left and
+  right and 4.5 at the front and back (the facing's own reach);
+- every point is between 20 over the top and 17.05 under it;
+- G90 comes before the first move, and there is no G91.
+
+The work zero sits wherever the block sits, so the block is the only travel a program can count on. Run on
+the file that stopped, it names line 6525 (`G0 X-10.135`), an earlier rapid off the block that the machine
+happened to reach. Every current program passes.
 
 ## Why the parts sit flush with the top
 

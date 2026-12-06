@@ -322,13 +322,27 @@ AdsResult ads_begin(const Ads1299Config &config) {
   ads_write_register(REG_CONFIG3, g_config.config3);
   delay(g_config.reference_ms);
 
+  // The bias tap set must be seeded from the TABLE before the table is applied.
+  // ads_verify_registers() writes live_value() for BIAS_SENSP/N, which returns
+  // g_bias_mask - and at this point that is still its file-scope default. So the chip
+  // was written with the default while the line further down then set g_bias_mask to
+  // what the montage asked for, leaving the two permanently disagreeing: observed
+  // 2026-12-03 with `bias` reporting 0x03 (CH1 CH2) while `reg` read 0x0F on silicon,
+  // i.e. the loop was tapping CH3 and CH4 with nothing on them. live_value() itself is
+  // correct and deliberate - see "The table is the boot value" - it just must not run
+  // before g_bias_mask means anything.
+  g_bias_mask = table_value(REG_BIAS_SENSP, g_bias_mask);
+
   // Step 5: the rest of the table, and read it back.
   const AdsResult verified = ads_verify_registers();
   if (verified != ADS_OK) {
     return verified;
   }
 
-  g_bias_mask = (uint8_t)((1u << g_config.bias_channels) - 1u);
+  // NOT recomputed from bias_channels here. That assumed the fitted rows were 0..N-1
+  // contiguous, so a montage of {0, 1, 4, 5} would have tapped rows 0-3. The table's
+  // value, seeded above, is the one source of truth and it is built from the montage's
+  // actual rows (EEG_MONTAGE_MASK in src/config.h).
 
   char gains[48];
   int at = 0;

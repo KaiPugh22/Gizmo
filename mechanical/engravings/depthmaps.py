@@ -36,7 +36,7 @@ ARM_SUIT = {
     "arm_diagonal_R": "wands",
 }
 
-# --- machine limits (cnc/docs/handoff.md)
+# --- machine limits (~/.claude/skills/opencamlib-cam/carvera-z1/docs/handoff.md)
 V_HALF = math.radians(15.0)      # T2: 30 degree included
 V_TIP = 0.30                     # T2: flat at the tip
 BALL_R = 0.5                     # T14: tapered ball nose R0.5

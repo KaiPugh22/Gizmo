@@ -24,6 +24,7 @@
 #include "actuators.h"
 #include "board_drivers.h"
 #include "board_pins.h"
+#include "calibration.h"
 #include "config.h"
 #include "console.h"
 #include "phase.h"
@@ -48,6 +49,11 @@ void epd_busy_tick() {
 // --------------------------------------------------------------------------- boot
 
 void boot_sequence() {
+  // 0. The saved per-placement calibration, before anything that reads it. Touches only
+  //    the internal filesystem, so it cannot interfere with the supply order below, and
+  //    it must come first because reading_begin() in step 6 takes its thresholds from it.
+  cal_begin();
+
   // 1. The two gates, taken over from their pull resistors. Nothing else may come first.
   power_begin();
   // So a sag guard or a fault cuts the pulses through the actuator module rather than

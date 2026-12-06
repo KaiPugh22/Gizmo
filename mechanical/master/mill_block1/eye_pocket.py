@@ -15,13 +15,13 @@ W, L, T, PX = S.W, S.L, S.T, S.PX
 R = 3.175 / 2
 WALL = 0.25                 # left on the bore's wall
 TOP_FLOOR = T - 17.0        # model z: 17 down from the block's top, the flutes' length
-BOT_FLOOR = 5.0             # model z: from below, 0.5 past the top pocket's floor
-STEP_OVER = 1.2             # as the library's adaptive preset
+BOT_FLOOR = TOP_FLOOR + 0.5 # model z: from below, 0.5 past the top pocket's floor (5.0 on a 21.5 block)
+STEP_OVER = 1.6             # half the bit
 HELIX_R = 1.0
 RAMP_DEG = 3.0
-S_RPM, F_CUT, F_STEP, F_RAMP = 12000, 1000, 500, 280
+S_RPM, F_CUT, F_STEP, F_RAMP = 10000, 1200, 600, 280
 SAFE = 15.0
-NEAR = (52.0, 41.0)         # roughly the bore's centre, block frame
+NEAR = tuple(S.LAY.get("eye_near", (52.0, 41.0)))   # roughly the bore's centre, block frame
 
 
 def centre_and_radius(open_mask, centre=None):
@@ -38,7 +38,7 @@ def centre_and_radius(open_mask, centre=None):
 
 
 def pocket(cx, cy, r_max, z_start, levels, title, setup):
-    out = ["", "(%s)" % title, "(%s)" % setup, "G0 Z%.1f" % SAFE]
+    out = ["", "(%s)" % title, "(%s)" % setup, "G0 Z%.1f" % SAFE, "S%d M3" % S_RPM]
     z_from = z_start
     for z in levels:
         out.append("(level Z%.3f)" % z)
@@ -74,8 +74,9 @@ def sections():
     levels = [-(depth * (k + 1) / n) for k in range(n)]
     a = pocket(c[0], c[1], r_top, 0.0, levels, "1b Eye bore - pocket 17 deep, T20 circles from the middle out",
                "centre %.2f %.2f, tool centre out to r %.2f" % (c[0], c[1], r_top))
-    b = pocket(W - c[0], c[1], r_bot, 0.0, [-BOT_FLOOR], "0 Eye bore - pocket 5 deep to meet the top side's, T20 circles from the middle out",
-               "centre %.2f %.2f, tool centre out to r %.2f" % (W - c[0], c[1], r_bot))
+    bx, by = S.bottom_xy(c[0], c[1])
+    b = pocket(bx, by, r_bot, 0.0, [-BOT_FLOOR], "0 Eye bore - pocket %g deep to meet the top side's, T20 circles from the middle out" % BOT_FLOOR,
+               "centre %.2f %.2f, tool centre out to r %.2f" % (bx, by, r_bot))
     return a, b
 
 

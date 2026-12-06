@@ -261,7 +261,7 @@ headless CLI — see `mechanical/headband/README.md` for why, and for the
 ## Machining the front shell
 
 The milled shell is its own part, `front_shell_milled()` in `pendant.py`, drawn
-for one machine: the Makera Z1 described in `cnc/docs/handoff.md`. Its 1/8 in
+for one machine: the Makera Z1 described in `~/.claude/skills/opencamlib-cam/carvera-z1/docs/handoff.md`. Its 1/8 in
 collet takes nothing bigger than a 3.175 mm cutter, and the whole shell is cut
 with that one cutter, a 1.5 mm one for four pilot holes, and the chamfer bit.
 
@@ -376,7 +376,7 @@ outline of its own locating rib.
 
 ### What `mill_check.py` tests
 
-Run on 2026-11-26, against tools 1, 3 and 7 of `cnc/Carvera Z1.json`:
+Run on 2026-11-26, against tools 1, 3 and 7 of `~/.claude/skills/opencamlib-cam/carvera-z1/Carvera Z1.json`:
 
 | Test | Result |
 | --- | --- |

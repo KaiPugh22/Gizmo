@@ -88,7 +88,7 @@ STAR_LAND = 0.50              # wood round a star
 STAR_SPACING = 2.6            # least distance between two stars' centres
 STAR_SEED = 20261201
 
-# ------------------------------------------------------------------ the machine (cnc/docs/feeds-and-speeds.md, T2 hardwood)
+# ------------------------------------------------------------------ the machine (~/.claude/skills/opencamlib-cam/carvera-z1/docs/feeds-and-speeds.md, T2 hardwood)
 FEED = 1000.0                 # mm/min, T2 "Hardwood - engrave / V-carve"
 RAPID = 1200.0                # mm/min, the Z1's travel ceiling
 PLUNGE = 300.0                # mm/min, down into each groove
