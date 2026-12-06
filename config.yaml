@@ -1,6 +1,6 @@
 # Tarot Crown configuration.
 # Thresholds are in one place so they can be tuned without touching code - except the blink
-# events and the double-blink seal, whose rules live in BlinkConfig in crown/processing/blinks.py.
+# events and the double-blink seal, whose rules live in BlinkConfig in software/crown/processing/blinks.py.
 
 source:
   kind: muse                  # muse | osc | replay | synthetic

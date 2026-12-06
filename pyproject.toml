@@ -24,4 +24,6 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
+# the package moved under software/ when the tree was restructured
+where = ["software"]
 include = ["crown*"]

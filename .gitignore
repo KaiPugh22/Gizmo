@@ -27,7 +27,7 @@ __pycache__/
 
 # ---------------------------------------------------------------- downloads
 # Third-party archives pulled in from elsewhere; re-downloadable.
-mechanical/downloads/
+hardware/cad/reference-eyemech/
 *.zip
 
 # ---------------------------------------------------------------- OS and editors
@@ -45,7 +45,7 @@ mechanical/downloads/
 # ---------------------------------------------------------------- KiCad local history
 # KiCad keeps its own git repo here for file-level undo (see the Local History note in
 # the project docs). A nested repo cannot be committed as content, and it is tool state.
-PCB/*/.history/
+hardware/electronics/pcb/*/.history/
 
 # ---------------------------------------------------------------- CAM cache
 # OpenCAMLib drop-cutter / waterline results, keyed by a hash of the job. 267 MB

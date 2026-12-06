@@ -125,9 +125,9 @@ uv run python -m crown check                      # preflight: connected? worn? 
 uv run python -m crown check --watch              # ...and keep re-checking while you adjust
 uv run python -m crown scan                       # find a Muse over BLE
 uv run python -m crown stream                     # live quality + band powers
-uv run python -m crown record --seconds 60        # raw data -> recordings/<stamp>-record/
+uv run python -m crown record --seconds 60        # raw data -> data/recordings/<stamp>-record/
 uv run python -m crown record --seconds 60 --wait-quality --cue --say
-uv run python -m crown replay recordings/<dir>    # same pipeline, no headset
+uv run python -m crown replay data/recordings/<dir>    # same pipeline, no headset
 uv run python -m crown plot                       # live raw EEG + band powers (needs Qt)
 uv run python -m crown blinks                     # live blink detector
 uv run python -m crown blinks --calibrate --say   # measure your own blinks (does not tune the seal)
@@ -159,7 +159,7 @@ uv run python -m crown session --source synthetic
 ## Architecture
 
 ```
-crown/
+software/crown/
   types.py          Chunk, WindowFeatures, Event, ChannelQuality — the common format
   config.py         typed config, loaded from config.yaml
   sources/          base.Source (the swappable interface)
@@ -192,7 +192,7 @@ config.yaml         ports, thresholds, band edges, mapping weights
 
 Subclass `crown.sources.base.Source`, implement `open`, `close`, `read`,
 `eeg_channels` and `eeg_sample_rate`, yield `Chunk(kind="eeg", ...)` in microvolts,
-and register it in `crown/sources/__init__.py:make_source`. Nothing in
+and register it in `software/crown/sources/__init__.py:make_source`. Nothing in
 `processing/`, `state/`, `cards/` or `outputs/` needs to change.
 
 ---
@@ -217,7 +217,7 @@ and register it in `crown/sources/__init__.py:make_source`. Nothing in
   (an AF7/AF8 excursion over the larger of 75 µV and 4×MAD) or a jaw clench (20–40 Hz
   power on TP9/TP10 over 4× a rolling median; every window of the episode, not only the
   first, up to 5 s - longer is taken as a new level and re-baselined). Blink *events* come
-  from `crown/processing/blinks.py` (see Blink detection).
+  from `software/crown/processing/blinks.py` (see Blink detection).
   Clench events are sent over OSC but do not seal a reading. **The clench is not
   validated on the Muse:** no cued clench has been recorded, and none of the 11 clench
   events in the recordings to 2026-10-23 is confirmed as a clench (head movement, one
@@ -290,7 +290,7 @@ dry electrodes it is mostly drift and eye movement, so it is never credited with
 ## Blink detection
 
 Blink events — the on-screen eye, `/crown/event/blink`, and the double-blink seal — come from
-`crown/processing/blinks.py` (`BlinkStream`). The per-channel AF7/AF8 detector in `artefacts.py`
+`software/crown/processing/blinks.py` (`BlinkStream`). The per-channel AF7/AF8 detector in `artefacts.py`
 only marks analysis windows.
 
 **Forehead minus ear, on each side.** Every Muse channel is referenced to Fpz on the forehead,
@@ -315,8 +315,8 @@ and destroys its shape), with noise tracked over 30 s.
 the 4 s of signal ending 0.5 s after it. A blink is therefore reported about 0.55–0.6 s after it
 happens (up to ~0.8 s). The result does not depend on how the signal arrives in chunks, nor - after
 the first ~35 s, while the 30 s noise estimate fills - on when the stream started, provided the gyro
-is no more than 1.5 s behind the EEG (`tests/test_blinks_reference_free.py`,
-`tests/test_stream_on_recordings.py`).
+is no more than 1.5 s behind the EEG (`software/tests/test_blinks_reference_free.py`,
+`software/tests/test_stream_on_recordings.py`).
 
 **The seal** is a double blink: two blinks 0.25–0.6 s apart, the smaller at least half the larger.
 
@@ -412,10 +412,10 @@ check `python -m crown stream` shows GOOD on all four channels first.
 ### A note on the live plot
 
 The plot is written against pyqtgraph and works on a replay as well as a headset
-(`python -m crown plot --source replay recordings/<dir>`). It is the one milestone that
+(`python -m crown plot --source replay data/recordings/<dir>`). It is the one milestone that
 could not be run here: on this Mac PyQt6 installs and its libraries load, but Qt refuses to
 enumerate its own platform plugins and exits with *"could not find the Qt platform plugin"*.
-`crown/outputs/plot.py` already points Qt at the plugin directory inside the wheel, which
+`software/crown/outputs/plot.py` already points Qt at the plugin directory inside the wheel, which
 fixes the common uv-managed-Python case. If it still fails, run it from Terminal.app; if Qt
 stays stubborn, `python -m crown stream` gives the same numbers in the terminal with no Qt
 involved.

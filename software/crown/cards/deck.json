@@ -1,0 +1,105 @@
+{
+  "_note": "The deck of record: what a card is, and what it is drawn as. Four things used to declare this independently - software/crown/cards/deck.py, graphics/cards/cards.py, graphics/cards/majors.py and the firmware's dsp_deck.cpp - and two of them numbered the cards differently. Why it is one file now, and what the numbering trap was, is in graphics/cards/STYLE.md under 'One map'. Read by software/crown/cards/deck.py, graphics/cards/cards.py, graphics/cards/majors.py and software/firmware/bc_eye/tools/gen_deck.py.",
+
+  "inks": {
+    "white": "#ffffff",
+    "red": "#cf3030",
+    "yellow": "#d8b02a"
+  },
+
+  "suits": [
+    {
+      "name": "cups",
+      "title": "Cups",
+      "band": "alpha",
+      "reads": "ALPHA",
+      "short": "calm, settled",
+      "meaning": "alpha up - a calm, settled state",
+      "accent": {"a": "yellow"},
+      "mark": "open points, warm"
+    },
+    {
+      "name": "swords",
+      "title": "Swords",
+      "band": "beta",
+      "reads": "BETA",
+      "short": "busy, active",
+      "meaning": "beta up - a busy, active mind",
+      "accent": {"a": "red"},
+      "mark": "spikes"
+    },
+    {
+      "name": "pentacles",
+      "title": "Pentacles",
+      "band": "theta",
+      "reads": "THETA",
+      "short": "grounded, inward",
+      "meaning": "theta up - grounded, drowsy, inward",
+      "accent": {"a": "red", "b": "yellow"},
+      "mark": "solid points inside rings"
+    },
+    {
+      "name": "wands",
+      "title": "Wands",
+      "band": null,
+      "reads": "MOVEMENT",
+      "short": "restless",
+      "meaning": "movement and arousal up - restless energy",
+      "accent": {"a": "red", "b": "yellow"},
+      "mark": "red tips on yellow rays"
+    }
+  ],
+
+  "ranks": [
+    {"rank": 1, "name": "Ace"},
+    {"rank": 2, "name": "Two"},
+    {"rank": 3, "name": "Three", "step": 1},
+    {"rank": 4, "name": "Four", "step": 1},
+    {"rank": 5, "name": "Five", "step": 2},
+    {"rank": 6, "name": "Six", "step": 2},
+    {"rank": 7, "name": "Seven", "step": 3},
+    {"rank": 8, "name": "Eight", "step": 3},
+    {"rank": 9, "name": "Nine", "step": 4},
+    {"rank": 10, "name": "Ten", "step": 3},
+    {"rank": 11, "name": "Page", "step": 5, "drawing": "court_11"},
+    {"rank": 12, "name": "Knight", "step": 5, "drawing": "court_12"},
+    {"rank": 13, "name": "Queen", "step": 6, "drawing": "court_13"},
+    {"rank": 14, "name": "King", "step": 5, "drawing": "court_14"}
+  ],
+
+  "majors": [
+    {"index": 0,  "name": "The Fool",           "accent": "yellow", "drawing": "major_00", "of": "the leap"},
+    {"index": 1,  "name": "The Magician",       "accent": "yellow", "drawing": "major_01", "of": "the lemniscate"},
+    {"index": 2,  "name": "The High Priestess", "accent": "yellow", "drawing": "major_02", "of": "the crescent"},
+    {"index": 3,  "name": "The Empress",        "accent": "yellow", "drawing": "major_03", "of": "the stars over the wheat"},
+    {"index": 4,  "name": "The Emperor",        "accent": "red",    "drawing": "major_04", "of": "the orb in the throne"},
+    {"index": 5,  "name": "The Hierophant",     "accent": "yellow", "drawing": "major_05", "of": "the keys"},
+    {"index": 6,  "name": "The Lovers",         "accent": "yellow", "drawing": "major_06", "of": "the sun over the join"},
+    {"index": 7,  "name": "The Chariot",        "accent": "yellow", "drawing": "major_07", "of": "the canopy"},
+    {"index": 8,  "name": "Strength",           "accent": "yellow", "drawing": "major_08", "of": "the lemniscate again"},
+    {"index": 9,  "name": "The Hermit",         "accent": "yellow", "drawing": "major_09", "of": "the light in the hood"},
+    {"index": 10, "name": "Wheel of Fortune",   "accent": "red",    "drawing": "major_10", "of": "the four corners"},
+    {"index": 11, "name": "Justice",            "accent": "red",    "drawing": "major_11", "of": "the sword"},
+    {"index": 12, "name": "The Hanged Man",     "accent": "yellow", "drawing": "major_12", "of": "the halo"},
+    {"index": 13, "name": "Death",              "accent": "red",    "drawing": "major_13", "of": "the sun going down"},
+    {"index": 14, "name": "Temperance",         "accent": "yellow", "drawing": "major_14", "of": "what passes between"},
+    {"index": 15, "name": "The Devil",          "accent": "red",    "drawing": "major_15", "of": "the star turned over"},
+    {"index": 16, "name": "The Tower",          "accent": "red",    "drawing": "major_16", "of": "the lightning"},
+    {"index": 17, "name": "The Star",           "accent": "yellow", "drawing": "major_17", "of": "the star"},
+    {"index": 18, "name": "The Moon",           "accent": "yellow", "drawing": "major_18", "of": "the moon"},
+    {"index": 19, "name": "The Sun",            "accent": "yellow", "drawing": "major_19", "of": "the sun"},
+    {"index": 20, "name": "Judgement",          "accent": "yellow", "drawing": "major_20", "of": "the horn"},
+    {"index": 21, "name": "The World",          "accent": "red",    "drawing": "major_21", "of": "the dancer"}
+  ],
+
+  "numbering": {
+    "_note": "Two independent 0..77 numberings, which is the trap. Neither is wrong; they must not be swapped. graphics/cards/cards.py card_id() seeds the renderer's scattered stars, so a swap draws the right card's shape with another card's stars.",
+    "art": {"majors_first": false, "used_by": "graphics/cards/cards.py card_id(), the renderer's seed"},
+    "reading": {"majors_first": true, "used_by": "dsp::Card::deck_index()"}
+  },
+
+  "reversed": {
+    "_note": "A reading can come up reversed; the deck has no reversed drawing. Upright and reversed render identically, and only the card's name and its explanation say which it was. Deliberate: a mirrored or inverted card at 128 px reads as a mistake, not a meaning.",
+    "has_art": false
+  }
+}

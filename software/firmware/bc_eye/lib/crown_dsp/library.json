@@ -1,0 +1,10 @@
+{
+  "name": "crown_dsp",
+  "version": "1.0.0",
+  "description": "The Tarot Crown reading pipeline: zero-phase filters, Welch PSD, band powers, contact quality, artefact gating, a robust baseline, suit features, the 78-card deck, and the reference-free double-blink seal. A port of software/crown/processing and software/crown/state, checked against them by software/utilities/check_dsp.py. Depends on nothing but the C standard library.",
+  "keywords": "eeg, dsp, tarot, ads1299",
+  "license": "MIT",
+  "frameworks": "*",
+  "platforms": "*",
+  "headers": "crown_dsp.h"
+}
