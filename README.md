@@ -9,6 +9,29 @@ relative to the wearer's own baseline, and picks a tarot card from them.
 
 ---
 
+## Layout
+
+```
+software/   firmware/    bc_eye (the board), crown_test, swd_flasher
+            crown/       the reading app - the package this repo installs
+            utilities/   calibration: the cue_* recorders and score_* scorers
+            tests/
+hardware/   cad/         the script-driven parts: master, headband, pendant,
+                         beads, ear_cap, ear_dock
+            electronics/ netlists, BOM, KiCad project under pcb/
+            cnc/         milling programs (block1)
+            print/       3D print plates and profiles
+data/       recordings/  EEG sessions
+            capture/     eye-calibration captures and their analysis
+graphics/   cards/       the 78-card deck and its generators (was art/)
+            engravings/  depth maps for the engraved covers
+```
+
+The Carvera Z1's own tool library and machine setup are **not** here: they live
+in the `opencamlib-cam` skill, since they apply to every job on that machine.
+
+---
+
 ## Setup
 
 ```bash

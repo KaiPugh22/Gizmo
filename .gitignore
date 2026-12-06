@@ -55,3 +55,6 @@ ocl_cache/
 # ---------------------------------------------------------------- ML models
 # Third-party model weights, re-downloadable from the vendor.
 *.task
+
+# ---------------------------------------------------------------- build output
+*.egg-info/
