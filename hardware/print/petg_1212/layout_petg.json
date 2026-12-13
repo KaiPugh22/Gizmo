@@ -1,0 +1,141 @@
+{
+ "title": "PETG 2026-12-12: 8 wing follower sleeves (6 + 2 spare) and 6 eye click pins (2 + 4 spare)",
+ "POS": {
+  "click_pin_1": [
+   100.0,
+   100.0
+  ],
+  "click_pin_2": [
+   118.0,
+   100.0
+  ],
+  "click_pin_3": [
+   136.0,
+   100.0
+  ],
+  "click_pin_4": [
+   100.0,
+   118.0
+  ],
+  "click_pin_5": [
+   118.0,
+   118.0
+  ],
+  "click_pin_6": [
+   136.0,
+   118.0
+  ],
+  "follower_sleeve_1": [
+   100.0,
+   145.0
+  ],
+  "follower_sleeve_2": [
+   116.0,
+   145.0
+  ],
+  "follower_sleeve_3": [
+   132.0,
+   145.0
+  ],
+  "follower_sleeve_4": [
+   148.0,
+   145.0
+  ],
+  "follower_sleeve_5": [
+   100.0,
+   161.0
+  ],
+  "follower_sleeve_6": [
+   116.0,
+   161.0
+  ],
+  "follower_sleeve_7": [
+   132.0,
+   161.0
+  ],
+  "follower_sleeve_8": [
+   148.0,
+   161.0
+  ]
+ },
+ "OVR": {
+  "click_pin_1": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "3"
+  },
+  "click_pin_2": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "3"
+  },
+  "click_pin_3": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "3"
+  },
+  "click_pin_4": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "3"
+  },
+  "click_pin_5": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "3"
+  },
+  "click_pin_6": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "3"
+  },
+  "follower_sleeve_1": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "2"
+  },
+  "follower_sleeve_2": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "2"
+  },
+  "follower_sleeve_3": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "2"
+  },
+  "follower_sleeve_4": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "2"
+  },
+  "follower_sleeve_5": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "2"
+  },
+  "follower_sleeve_6": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "2"
+  },
+  "follower_sleeve_7": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "2"
+  },
+  "follower_sleeve_8": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "2"
+  }
+ }
+}

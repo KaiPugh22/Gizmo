@@ -110,6 +110,7 @@ def moves(path, state=None):
 
 TOOLS = {   # T: (diameter, tip diameter, half angle in degrees; 90 = flat)
     1: (3.175, 3.175, 90), 20: (3.175, 3.175, 90), 12: (3.0, 3.0, 90), 9: (2.0, 2.0, 90), 5: (1.0, 1.0, 90),
+    4: (0.8, 0.8, 90),     # the 0.8 corn, 5.5 of flute (2026-12-13, wing_oak blocks' pilot bores; before, T4 fell back to T1's 3.175)
     7: (1.5, 1.5, 90), 3: (3.175, 0.1, 45), 2: (3.175, 0.3, 15),
     14: (3.175, 1.0, 4.147)}   # tapered ball nose: a 1.0 ball, then 4.147 deg per side (kernel())
 

@@ -1,0 +1,254 @@
+{
+ "split_files_match_all_in_one": true,
+ "outline_through_before_2c_pct": 0.0,
+ "outline_through_before_2c_spots": [],
+ "held_before_free_cut": {
+  "plate1_R": "held",
+  "plate1_L": "held",
+  "outline_skin_mm": {
+   "min": 1.66,
+   "p50": 3.469
+  }
+ },
+ "held_after_free_cut": {
+  "plate1_R": "FREE",
+  "plate1_L": "FREE",
+  "outline_skin_mm": {
+   "min": 0.0,
+   "p50": 0.0
+  }
+ },
+ "overcut_from_top": {
+  "cells": 0,
+  "worst": 0.0,
+  "spots": []
+ },
+ "overcut_from_bottom": {
+  "cells": 0,
+  "worst": 0.0,
+  "spots": []
+ },
+ "residual_backs_vs_mesh_mm": {
+  "p50": 0.04,
+  "p95": 0.175,
+  "max": 5.21,
+  "min": -0.021,
+  "mm2_over_0_3": 51.6
+ },
+ "residual_faces_vs_mesh_mm": {
+  "p50": 0.027,
+  "p95": 0.14,
+  "max": 2.425,
+  "min": -0.484,
+  "mm2_over_0_3": 88.7
+ },
+ "left_over_0_3_backs": [
+  {
+   "mm2": 9.5,
+   "worst": 0.437,
+   "x": 35.2,
+   "y": 70.3
+  },
+  {
+   "mm2": 9.49,
+   "worst": 0.436,
+   "x": 75.6,
+   "y": 54.1
+  },
+  {
+   "mm2": 4.4,
+   "worst": 0.467,
+   "x": 26.6,
+   "y": 70.5
+  },
+  {
+   "mm2": 4.4,
+   "worst": 0.467,
+   "x": 67.0,
+   "y": 54.0
+  },
+  {
+   "mm2": 4.0,
+   "worst": 0.366,
+   "x": 76.0,
+   "y": 73.6
+  },
+  {
+   "mm2": 3.71,
+   "worst": 0.365,
+   "x": 35.3,
+   "y": 50.8
+  },
+  {
+   "mm2": 2.2,
+   "worst": 0.407,
+   "x": 26.6,
+   "y": 50.7
+  },
+  {
+   "mm2": 2.2,
+   "worst": 0.407,
+   "x": 67.0,
+   "y": 73.7
+  }
+ ],
+ "left_over_0_3_faces": [
+  {
+   "mm2": 44.11,
+   "worst": 2.425,
+   "x": 79.4,
+   "y": 59.4
+  },
+  {
+   "mm2": 44.1,
+   "worst": 2.425,
+   "x": 39.1,
+   "y": 65.0
+  },
+  {
+   "mm2": 0.19,
+   "worst": 0.337,
+   "x": 77.2,
+   "y": 23.0
+  },
+  {
+   "mm2": 0.17,
+   "worst": 0.329,
+   "x": 36.9,
+   "y": 101.4
+  },
+  {
+   "mm2": 0.04,
+   "worst": 0.31,
+   "x": 34.5,
+   "y": 101.3
+  },
+  {
+   "mm2": 0.04,
+   "worst": 0.312,
+   "x": 74.9,
+   "y": 23.1
+  }
+ ],
+ "star_chart": {
+  "designed_mm2": 164.4,
+  "cut_to_within_0_1_mm2": 164.3,
+  "cut_any_mm2": 265.8,
+  "depth_into_face_p50": 0.51,
+  "depth_into_face_max": 0.938
+ },
+ "outline_band_cut_through_pct": 100.0,
+ "outline_band_bridges": 0,
+ "cut_through_inside_part_cells": 0,
+ "bolt_holes_open": [
+  {
+   "part": "plate1_R",
+   "d": 3.6,
+   "x": 32.9,
+   "y": 37.2,
+   "through_pct": 100.0
+  },
+  {
+   "part": "plate1_R",
+   "d": 3.4,
+   "x": 32.9,
+   "y": 61.9,
+   "through_pct": 100.0
+  },
+  {
+   "part": "plate1_R",
+   "d": 3.6,
+   "x": 32.9,
+   "y": 83.7,
+   "through_pct": 100.0
+  },
+  {
+   "part": "plate1_R",
+   "d": 1.0,
+   "x": 39.1,
+   "y": 28.4,
+   "through_pct": 0.0
+  },
+  {
+   "part": "plate1_L",
+   "d": 3.6,
+   "x": 73.3,
+   "y": 40.8,
+   "through_pct": 100.0
+  },
+  {
+   "part": "plate1_L",
+   "d": 3.4,
+   "x": 73.3,
+   "y": 62.6,
+   "through_pct": 100.0
+  },
+  {
+   "part": "plate1_L",
+   "d": 3.6,
+   "x": 73.3,
+   "y": 87.3,
+   "through_pct": 100.0
+  },
+  {
+   "part": "plate1_L",
+   "d": 1.0,
+   "x": 79.5,
+   "y": 96.1,
+   "through_pct": 0.0
+  }
+ ],
+ "rapids_into_wood": [
+  0,
+  0
+ ],
+ "t3_shank_rubs": [
+  0,
+  0
+ ],
+ "collet_nut_least_clearance": [
+  99.0,
+  99.0
+ ],
+ "zero_off_audit": {
+  "X+0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0
+  },
+  "X-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0
+  },
+  "Y+0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0
+  },
+  "Y-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0
+  },
+  "Z-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0
+  }
+ },
+ "comments_with_a_bracket_inside": [],
+ "times": {
+  "1_TOP.cnc": "1_TOP.cnc: 58.4 min",
+  "2a_BOTTOM_faces.cnc": "2a_BOTTOM_faces.cnc: 35.3 min",
+  "2b_BOTTOM_star_chart_T2.cnc": "2b_BOTTOM_star_chart_T2.cnc: 14.3 min",
+  "2c_BOTTOM_outline_free.cnc": "2c_BOTTOM_outline_free.cnc: 16.5 min"
+ },
+ "tool_changes": {
+  "1_TOP.cnc": 1,
+  "2a_BOTTOM_faces.cnc": 3,
+  "2b_BOTTOM_star_chart_T2.cnc": 1,
+  "2c_BOTTOM_outline_free.cnc": 1
+ },
+ "problems": []
+}

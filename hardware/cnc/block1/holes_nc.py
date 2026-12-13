@@ -111,6 +111,74 @@ def drill_section(side, items, tn):
     return out + end_block()
 
 
+# (smallest hole, T, bit dia, deepest below the mouth, rpm, feed, mm down per turn): the library's hardwood slot
+# presets for the 2.0 and 1.0 corn bits, the turn no deeper than about 70% of the preset's step-down
+BORE = [(2.6, 9, 2.0, 9.5, 6700, 800, 0.5), (1.5, 5, 1.0, 6.0, 12000, 400, 0.25)]
+CORN = 9                    # one corn bit for every hole it reaches; the others only past its reach (Kai, 2026-12-06:
+                            # "You could make do with a 1 mil one and then bore the rest"). It was 5, the 1.0, until
+                            # that bit snapped the same evening, drilling the caps' faces. README, "Holes are bored"
+
+
+def bore_pick(d):
+    """The corn bit that bores a hole of diameter d (a smaller bit on a helix), or None: drill it as before."""
+    return next((b for b in BORE if d >= b[0] - 1e-6), None)
+
+
+def bore_section(side, items, tn, bit, cap, rpm, feed, pitch):
+    """Holes bored with a corn bit smaller than the hole, never plunged with one its own size (Kai,
+    2026-12-06: "use a smaller corn bit and bore holes rather than trying to drill with it, because it's
+    burning the wood"). Each hole: down to 0.2 over the mouth beside the centre, a climb helix (G3) of
+    pitch a turn to the stop, one full turn there, back to the centre, straight up. The stop is the
+    plan's, but no deeper than cap below the mouth (the bit's flutes): hole_sections only sends a hole
+    deeper than cap when it is open at both ends, and the build checks the two sides still meet.
+    README, "Holes are bored"."""
+    out = tool_block(tn, rpm, "Holes bored - T%d, the %.1f corn bit, helix %g a turn at F%d" % (tn, bit, pitch, feed))
+    out.append("G0 Z%.1f" % SAFE)
+    for h in sorted(items, key=lambda h: (round(h["y"] / 20), h["x"])):
+        r = (h["d"] - bit) / 2
+        sgn = 1 if h["stop"] > h["start"] else -1                      # bottom side counts up from the bottom face
+        stop_m = h["start"] + sgn * min(abs(h["stop"] - h["start"]), cap)
+        x, y, z0 = to_m(side, h["x"], h["y"], h["start"])
+        _, _, z1 = to_m(side, h["x"], h["y"], stop_m)
+        out += ["(%s, hole %.1f bored, %.2f deep)" % (h["part"], h["d"], z0 - z1), "G0 X%.3f Y%.3f" % (x + r, y),
+                "G0 Z%.3f" % (z0 + NEAR), "G1 Z%.3f F%d" % (z0 + 0.2, F_DRILL)]
+        z = z0 + 0.2; first = True
+        while z > z1 + 1e-6:
+            z = max(z1, z - pitch)
+            out.append("G3 X%.3f Y%.3f Z%.3f I%.3f J0%s" % (x + r, y, z, -r, " F%d" % feed if first else "")); first = False
+        out += ["G3 X%.3f Y%.3f Z%.3f I%.3f J0" % (x + r, y, z1, -r), "G1 X%.3f Y%.3f" % (x, y), "G0 Z%.1f" % SAFE]
+        h["bored_to"] = stop_m
+    return out + end_block()
+
+
+def hole_sections(side, drills):
+    """Every hole on one side: bored with BORE's bits where the hole is bigger than one, drilled as
+    before where the bit is the hole's own size; one tool block per bit, biggest first."""
+    out = []; jobs = {}
+    corn = next((q for q in BORE if q[1] == CORN), None)
+    for h in drills[side]:
+        b = bore_pick(h["d"])
+        if corn and h["d"] - corn[2] >= 0.3 and (abs(h["stop"] - h["start"]) <= corn[3] + 1e-6 or (h.get("open_top") and h.get("open_bottom"))):
+            b = corn                                   # the one corn bit, wherever it reaches (CORN)
+        elif corn and b and b is not corn:
+            print("hole %.1f at %.2f %.2f: past T%d's %.1f reach, T%d bores it (one more bit)" % (h["d"], h["x"], h["y"], CORN, corn[3], b[1]))
+        deep = abs(h["stop"] - h["start"])
+        both = h.get("open_top") and h.get("open_bottom")
+        if b and h["d"] - b[2] >= 0.3 and (deep <= b[3] + 1e-6 or both):
+            jobs.setdefault(b[1], (b, [], []))[1].append(h)
+        else:
+            if b and h["d"] - b[2] >= 0.3:
+                print("hole %.1f at %.2f %.2f: %.2f deep from one side is past T%d's %.1f reach, drilled as before" % (h["d"], h["x"], h["y"], deep, b[1], b[3]))
+            jobs.setdefault(h["T"], (None, [], []))[2].append(h)
+    for tn in sorted(jobs, key=lambda t: -N.TOOLS.get(t, (0,))[0]):
+        b, bore, drill = jobs[tn]
+        if bore:
+            out += bore_section(side, bore, tn, b[2], b[3], b[4], b[5], b[6])
+        if drill:
+            out += drill_section(side, drill, tn)
+    return out
+
+
 def csk_section(items):
     out = tool_block(3, S_CSK, "Countersinks - T3 90 deg - circles stepped down")
     out.append("G0 Z%.1f" % SAFE)
@@ -129,6 +197,14 @@ def csk_section(items):
 F_PLUNGE = 360              # no straight move down into wood faster than this (the adaptive preset's plunge)
 PECK_T20 = 1.5              # and no more than this at a time, then back up to clear the chips
 LIFT_OVER = 0.5             # rapids stop this far over the highest wood under the bit
+CORE = 0.15                 # entries are judged by the wood under the bit's core, this far inside its edge: a wall the
+                            # bit only grazes (the 0.1 grid puts a just-cut wall up to 0.1 inside it) isn't pecked through.
+                            # README, "Ordering and linking the 3D finish"
+F_REACH = 1200              # the move down to the first peck, when it passes a grazed wall: a feed, not a rapid
+RAMP_DEG = 15.0             # an entry onto a flat pass ramps down along it, out and back, at this angle; at 1200 that is
+                            # about F_PLUNGE straight down. Pecking with full retracts cost the eye's finish 6 min.
+RAMP_MIN = 0.6              # a pass shorter than this to ramp along is pecked as before
+RAMP_FROM = 0.5             # entries shallower than this need no ramp
 
 
 def analyse(lines, to_model, surf=None):
@@ -139,7 +215,7 @@ def analyse(lines, to_model, surf=None):
     straight moves down that go more than 0.5 into wood (or a rapid that stops
     within LIFT_OVER of it), and the set of other rapids that meet wood."""
     nx, ny = int(round(W / N.PX)), int(round(L / N.PX))
-    surf = np.zeros((nx, ny)) if surf is None else surf.copy(); kern = {}     # surf: the block as already cut, if not plain
+    surf = np.zeros((nx, ny)) if surf is None else surf.copy(); kern = {}; cores = {}     # surf: the block as already cut, if not plain
     mode, tool, feed = 0, 20, 1000.0; x = y = z = None
     plunges, other, slow = {}, set(), {}
     for i, raw in enumerate(lines):
@@ -163,6 +239,11 @@ def analyse(lines, to_model, surf=None):
         if tool not in kern:
             kern[tool] = N.kernel(tool if tool in N.TOOLS else 20)
         r, kk = kern[tool]
+        if tool not in cores:
+            dia = N.TOOLS.get(tool if tool in N.TOOLS else 20)[0]
+            yy, xx = np.mgrid[-r:r + 1, -r:r + 1]
+            cores[tool] = np.hypot(xx * N.PX, yy * N.PX) <= dia / 2 - CORE
+        core_full = cores[tool]
 
         def window(sx, sy):
             mx, my = to_model(sx, sy)
@@ -170,27 +251,32 @@ def analyse(lines, to_model, surf=None):
             i0, i1, j0, j1 = ci - r, ci + r + 1, cj - r, cj + r + 1
             a0_, b0_, a1_, b1_ = max(i0, 0), max(j0, 0), min(i1, nx), min(j1, ny)
             if a1_ <= a0_ or b1_ <= b0_:
-                return None, None
-            return surf[a0_:a1_, b0_:b1_], kk[a0_ - i0:a1_ - i0, b0_ - j0:b1_ - j0]
+                return None, None, None
+            return surf[a0_:a1_, b0_:b1_], kk[a0_ - i0:a1_ - i0, b0_ - j0:b1_ - j0], core_full[a0_ - i0:a1_ - i0, b0_ - j0:b1_ - j0]
 
         straight_down = abs(nx_ - x) < 1e-6 and abs(ny_ - y) < 1e-6 and nz_ < z - 1e-6
         if straight_down and min(z, nz_) < 0.5:
-            sub, dk = window(x, y)
+            sub, dk, core = window(x, y)
             if sub is not None:
-                inside = np.isfinite(dk)
-                over = (sub - (nz_ + dk))[inside]          # wood above the bit's own profile at the target
+                if not core.any():
+                    core = np.isfinite(dk)                 # bit mostly off the map: judge by its whole footprint
+                inside = np.isfinite(dk) & core
+                over = (sub - (nz_ + dk))[inside]          # wood above the bit's own profile at the target, under its core
                 wood_top = float((sub - dk)[inside].max())  # where the bit's tip first touches wood
+                full_top = float((sub - dk)[np.isfinite(dk)].max())   # the same with the grazed edge counted
                 deep = float(over.max()) if over.size else 0.0
                 if (mode == 1 and deep > 0.5 and (feed > F_PLUNGE or deep > PECK_T20 + 1e-6)) or \
                         (mode == 0 and nz_ < wood_top + LIFT_OVER - 0.01):
-                    plunges[i] = (z, nz_, wood_top, mode, feed, tool)
+                    plunges[i] = (z, nz_, wood_top, mode, feed, tool, full_top, x, y)
+                elif mode == 0 and float((sub - (nz_ + dk))[np.isfinite(dk)].max()) > 0.05:
+                    plunges.setdefault("_graze", {})[i] = feed     # only the bit's edge meets wood: a feed at F_REACH, not a rapid
         if mode == 1 and not straight_down and nz_ < z - 1e-6 and min(z, nz_) < 0.5 and feed > F_PLUNGE:
             dxy = math.hypot(nx_ - x, ny_ - y)
             steep = dxy < N.TOOLS.get(tool, (3.175,))[0] / 2 or math.degrees(math.atan2(z - nz_, dxy)) > 20.0
             if steep:
-                sub, dk = window(x, y)
+                sub, dk, core = window(x, y)
                 if sub is not None:
-                    over = (sub - (nz_ + dk))[np.isfinite(dk)]
+                    over = (sub - (nz_ + dk))[np.isfinite(dk) & core]
                     if over.size and float(over.max()) > 0.5:
                         slow[i] = feed
         if min(z, nz_) < 0.5:
@@ -209,7 +295,7 @@ def analyse(lines, to_model, surf=None):
                 n = max(1, int(max(d, abs(nz_ - z)) / (N.PX * 0.7)))
                 pts = [(x + (nx_ - x) * k / n, y + (ny_ - y) * k / n, z + (nz_ - z) * k / n) for k in range(1, n + 1)]
             for sx, sy, sz in pts:
-                sub, dk = window(sx, sy)
+                sub, dk, _ = window(sx, sy)
                 if sub is None:
                     continue
                 if mode == 0 and not straight_down and np.any(sub > sz + dk + 0.05):
@@ -232,25 +318,88 @@ def restore(line, mode, feed):
     return line
 
 
+def ramp_entry(lines, i, x0, y0, start, z1):
+    """Moves that take the bit from start down to z1 at (x0, y0) by ramping out
+    along the pass that follows and back, never steeper than RAMP_DEG. Only along
+    straight G1 moves, at the pass's own feed or F_REACH if slower; where the pass is higher than the ramp (a row over
+    a rise, a move held over a tab) the ramp stays on the pass, so every point is
+    at or above a point the pass already visits. None when there is too little
+    path to ramp on, or when following a rising pass back down would come
+    down steeper than RAMP_DEG."""
+    pts = [(x0, y0, z1)]; L = 0.0; need = (start - z1) / math.tan(math.radians(RAMP_DEG)) / 2; fr = F_REACH
+    for raw in lines[i + 1:]:
+        c = re.sub(r"\(.*?\)", "", raw).strip().upper()
+        if not c:
+            continue
+        g = re.findall(r"\bG(\d+)", c)
+        if (g and g[-1] not in ("1", "01")) or (not g and len(pts) == 1) or re.search(r"[IJMST]", c):
+            break
+        w = dict((k, float(v)) for k, v in re.findall(r"([XYZ])([-+]?\d*\.?\d+)", c))
+        if not w:
+            break
+        fm = re.search(r"F([-+]?\d*\.?\d+)", c)
+        if fm and len(pts) == 1:
+            fr = min(F_REACH, float(fm.group(1)))              # no faster than the pass itself
+        a = pts[-1]
+        q = (w.get("X", a[0]), w.get("Y", a[1]), w.get("Z", a[2]))
+        d = math.hypot(q[0] - a[0], q[1] - a[1])
+        if d < 1e-9:
+            break                                                 # a move straight up or down ends the ramp's path
+        if L + d >= need:
+            f = (need - L) / d
+            pts.append(tuple(a[k] + (q[k] - a[k]) * f for k in range(3))); L = need; break
+        pts.append(q); L += d
+    if L < RAMP_MIN:
+        return None
+    trips = max(1, int(math.ceil(need / L - 1e-9)))          # out and back over the same stretch until deep enough
+    drop = (start - z1) / (2 * trips * L)                    # mm down per mm along
+    seq = []; zz = start; at = (x0, y0, start); steep = math.tan(math.radians(RAMP_DEG)) + 1e-3
+    for _ in range(trips):
+        for leg, prev in ((pts[1:], pts[0]), (pts[-2::-1], pts[-1])):
+            for q in leg:
+                zz = max(z1, zz - drop * math.hypot(q[0] - prev[0], q[1] - prev[1]))
+                zq = max(zz, q[2]); dxy = math.hypot(q[0] - at[0], q[1] - at[1])
+                if at[2] - zq > steep * dxy + 1e-6:
+                    return None                              # following a rising pass back down would be steeper: peck instead
+                seq.append("G1 X%.3f Y%.3f Z%.3f F%d" % (q[0], q[1], zq, fr)); prev = q; at = (q[0], q[1], zq)
+    seq[-1] = "G1 X%.3f Y%.3f Z%.3f F%d" % (x0, y0, z1, fr)
+    return seq
+
+
 def make_safe(lines, plunges, other, slow=None):
     """Each flagged move down becomes: a rapid to LIFT_OVER over the wood, then
     pecks of PECK_T20 at F_PLUNGE, each followed by a lift back to the start.
     Other rapids into wood become feeds. The line after keeps its own mode and feed."""
     out = []
+    graze = plunges.get("_graze", {})
     for i, line in enumerate(lines):
+        if i in graze:
+            out.append("G1 " + re.sub(r"G0\s*", "", re.sub(r"\(.*?\)", "", line)).strip() + " F%d" % F_REACH)
+            j = i + 1
+            while j < len(lines) and not re.search(r"[XYZ]", re.sub(r"\(.*?\)", "", lines[j])):
+                j += 1
+            if j < len(lines) and j not in plunges:
+                plunges.setdefault("_patch", {})[j] = restore(plunges.get("_patch", {}).get(j, lines[j]), 0, graze[i])
+            continue
         if i in plunges:
-            z0, z1, top, mode, feed, tool = plunges[i]
+            z0, z1, top, mode, feed, tool = plunges[i][:6]
+            full = plunges[i][6] if len(plunges[i]) > 6 else top
             start = min(z0, top + LIFT_OVER)
             seq = ["(safe entry, %s: %.2f into wood)" % ("rapid" if mode == 0 else "plunge", max(0.0, top - z1))]
             if start < z0 - 1e-6:
-                seq.append("G0 Z%.3f" % start)
-            zz = start
-            while zz > z1 + 1e-6:
-                zz = max(z1, zz - PECK_T20)
-                seq.append("G1 Z%.3f F%d" % (zz, F_PLUNGE))
-                if zz > z1 + 1e-6:
-                    seq.append("G0 Z%.3f" % start)
-                    seq.append("G1 Z%.3f F%d" % (zz + 0.1, F_PLUNGE))
+                seq.append("G0 Z%.3f" % start if full + 0.05 < start else "G1 Z%.3f F%d" % (start, F_REACH))
+            ramp = ramp_entry(lines, i, plunges[i][7], plunges[i][8], start, z1) if len(plunges[i]) > 8 and start - z1 > RAMP_FROM else None
+            if ramp:
+                seq[0] = seq[0][:-1] + ", ramped)"
+                seq += ramp
+            else:
+                zz = start
+                while zz > z1 + 1e-6:
+                    zz = max(z1, zz - PECK_T20)
+                    seq.append("G1 Z%.3f F%d" % (zz, F_PLUNGE))
+                    if zz > z1 + 1e-6:
+                        seq.append("G0 Z%.3f" % start)
+                        seq.append("G1 Z%.3f F%d" % (zz + 0.1, F_PLUNGE))
             out += seq
             # restore the mode and feed the program had for the line that follows
             j = i + 1
@@ -434,12 +583,12 @@ def main():
     print("Fusion pieces touching more than one part:", len(spans), spans[:10])
     plA, otA, slA = analyse(A, lambda x, y: (x, y))
     plB, otB, slB = analyse(B, lambda x, y: (W - x, y))
-    deepA = sorted(((v[2] - v[1], k) for k, v in plA.items() if k != "_patch"), reverse=True)[:5]
-    deepB = sorted(((v[2] - v[1], k) for k, v in plB.items() if k != "_patch"), reverse=True)[:5]
+    deepA = sorted(((v[2] - v[1], k) for k, v in plA.items() if isinstance(k, int)), reverse=True)[:5]
+    deepB = sorted(((v[2] - v[1], k) for k, v in plB.items() if isinstance(k, int)), reverse=True)[:5]
     A, B = make_safe(A, plA, otA, slA), make_safe(B, plB, otB, slB)
     print("steep moves down into wood slowed to F%d: top %d, bottom %d" % (F_PLUNGE, len(slA), len(slB)))
     print("moves down onto wood made safe (rapid over, pecks at F%d): top %d, bottom %d; other rapids into wood: %d, %d"
-          % (F_PLUNGE, len([k for k in plA if k != "_patch"]), len([k for k in plB if k != "_patch"]), len(otA), len(otB)))
+          % (F_PLUNGE, len([k for k in plA if isinstance(k, int)]), len([k for k in plB if isinstance(k, int)]), len(otA), len(otB)))
     print("   deepest top", [(round(d, 2), k + 1) for d, k in deepA], "bottom", [(round(d, 2), k + 1) for d, k in deepB])
     write_program(os.path.join(nc, "block1_TOP.cnc"), A)
     write_program(os.path.join(nc, "block1_BOTTOM.cnc"), B)
@@ -562,7 +711,10 @@ def relink(lines, to_model, surf, margin=LINK_MARGIN):
         while j < n and _plain_rapid(lines[j]):
             j += 1
         seq = lines[i:j]
+        changed = any(re.search(r"M0?6\b", re.sub(r"\(.*?\)", "", l).upper()) for l in pending)
         cut(pending); out += pending; pending = []
+        if changed:                                              # after a tool change keep the program's own retract and approach
+            out += seq; N.moves(seq, state); i = j; continue
         x0, y0, z0 = state.get("x"), state.get("y"), state.get("z")
         st = dict(state); N.moves(seq, st)
         x1, y1, z1 = st.get("x"), st.get("y"), st.get("z")

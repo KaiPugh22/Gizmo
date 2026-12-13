@@ -1,0 +1,1277 @@
+[
+ {
+  "case": "nominal",
+  "W": 60,
+  "dx": 0,
+  "dy": 0,
+  "dz": 0,
+  "T": 2.0,
+  "rapids_in_metal": 0,
+  "overhang_left": 0.575,
+  "overhang_right": 0.575,
+  "y_out": [
+   18.66,
+   29.14
+  ],
+  "overcut": -0.0,
+  "csk_rim": [
+   6.527,
+   6.527
+  ],
+  "csk_err": 0.033,
+  "through": true,
+  "ring_min": 2.15,
+  "part_free": true,
+  "clamp_gap": {
+   "back-left": 2.25,
+   "back-right": 2.25,
+   "front": 2.25
+  },
+  "pieces": [
+   [
+    2176.71,
+    [
+     30.0,
+     44.5
+    ],
+    true,
+    []
+   ],
+   [
+    1024.48,
+    [
+     30.0,
+     65.8
+    ],
+    false,
+    [
+     "back-left",
+     "back-right"
+    ]
+   ],
+   [
+    868.24,
+    [
+     30.0,
+     7.3
+    ],
+    false,
+    [
+     "front"
+    ]
+   ]
+  ],
+  "loose": 0,
+  "weak_pieces": 3,
+  "thin_walls": {
+   "left": [
+    64,
+    0.05,
+    [
+     16.98,
+     30.83
+    ]
+   ],
+   "right": [
+    64,
+    0.05,
+    [
+     16.98,
+     30.83
+    ]
+   ]
+  }
+ },
+ {
+  "case": "59.5 zero left edge",
+  "W": 59.5,
+  "dx": 0,
+  "dy": 0,
+  "dz": 0,
+  "T": 2.0,
+  "rapids_in_metal": 0,
+  "overhang_left": 0.575,
+  "overhang_right": 1.075,
+  "y_out": [
+   17.68,
+   30.11
+  ],
+  "overcut": -0.0,
+  "csk_rim": [
+   6.527,
+   6.527
+  ],
+  "csk_err": 0.033,
+  "through": true,
+  "ring_min": 2.15,
+  "part_free": true,
+  "clamp_gap": {
+   "back-left": 2.25,
+   "back-right": 1.75,
+   "front": 2.25
+  },
+  "pieces": [
+   [
+    2176.71,
+    [
+     30.0,
+     44.5
+    ],
+    true,
+    []
+   ],
+   [
+    995.83,
+    [
+     29.1,
+     66.0
+    ],
+    false,
+    [
+     "back-left",
+     "back-right"
+    ]
+   ],
+   [
+    859.18,
+    [
+     29.7,
+     7.2
+    ],
+    false,
+    [
+     "front"
+    ]
+   ]
+  ],
+  "loose": 0,
+  "weak_pieces": 3,
+  "thin_walls": {
+   "left": [
+    64,
+    0.05,
+    [
+     16.98,
+     30.83
+    ]
+   ],
+   "right": [
+    48,
+    0.05,
+    [
+     16.43,
+     31.38
+    ]
+   ]
+  }
+ },
+ {
+  "case": "60.5 zero left edge",
+  "W": 60.5,
+  "dx": 0,
+  "dy": 0,
+  "dz": 0,
+  "T": 2.0,
+  "rapids_in_metal": 0,
+  "overhang_left": 0.575,
+  "overhang_right": 0.075,
+  "y_out": [
+   18.66,
+   29.14
+  ],
+  "overcut": -0.0,
+  "csk_rim": [
+   6.527,
+   6.527
+  ],
+  "csk_err": 0.033,
+  "through": true,
+  "ring_min": 2.15,
+  "part_free": true,
+  "clamp_gap": {
+   "back-left": 2.25,
+   "back-right": 2.75,
+   "front": 2.25
+  },
+  "pieces": [
+   [
+    2176.71,
+    [
+     30.0,
+     44.5
+    ],
+    true,
+    []
+   ],
+   [
+    1053.75,
+    [
+     30.8,
+     65.6
+    ],
+    false,
+    [
+     "back-left",
+     "back-right"
+    ]
+   ],
+   [
+    877.91,
+    [
+     30.3,
+     7.3
+    ],
+    false,
+    [
+     "front"
+    ]
+   ]
+  ],
+  "loose": 0,
+  "weak_pieces": 3,
+  "thin_walls": {
+   "left": [
+    64,
+    0.05,
+    [
+     16.98,
+     30.83
+    ]
+   ],
+   "right": [
+    100,
+    0.05,
+    [
+     17.73,
+     30.08
+    ]
+   ]
+  }
+ },
+ {
+  "case": "59.0",
+  "W": 59.0,
+  "dx": 0,
+  "dy": 0,
+  "dz": 0,
+  "T": 2.0,
+  "rapids_in_metal": 0,
+  "overhang_left": 0.575,
+  "overhang_right": 1.575,
+  "y_out": [
+   16.96,
+   30.83
+  ],
+  "overcut": -0.0,
+  "csk_rim": [
+   6.527,
+   6.527
+  ],
+  "csk_err": 0.033,
+  "through": true,
+  "ring_min": 2.15,
+  "part_free": true,
+  "clamp_gap": {
+   "back-left": 2.25,
+   "back-right": 1.25,
+   "front": 2.25
+  },
+  "pieces": [
+   [
+    2176.71,
+    [
+     30.0,
+     44.5
+    ],
+    true,
+    []
+   ],
+   [
+    967.6,
+    [
+     28.3,
+     66.2
+    ],
+    false,
+    [
+     "back-left",
+     "back-right"
+    ]
+   ],
+   [
+    850.55,
+    [
+     29.4,
+     7.2
+    ],
+    false,
+    [
+     "front"
+    ]
+   ]
+  ],
+  "loose": 0,
+  "weak_pieces": 3,
+  "thin_walls": {
+   "left": [
+    64,
+    0.05,
+    [
+     16.98,
+     30.83
+    ]
+   ],
+   "right": [
+    38,
+    0.05,
+    [
+     15.98,
+     31.83
+    ]
+   ]
+  }
+ },
+ {
+  "case": "61.0",
+  "W": 61.0,
+  "dx": 0,
+  "dy": 0,
+  "dz": 0,
+  "T": 2.0,
+  "rapids_in_metal": 0,
+  "overhang_left": 0.575,
+  "overhang_right": -0.425,
+  "y_out": [
+   18.66,
+   29.14
+  ],
+  "overcut": -0.0,
+  "csk_rim": [
+   6.527,
+   6.527
+  ],
+  "csk_err": 0.033,
+  "through": true,
+  "ring_min": 2.15,
+  "part_free": true,
+  "clamp_gap": {
+   "back-left": 2.25,
+   "back-right": 3.25,
+   "front": 2.25
+  },
+  "pieces": [
+   [
+    2176.71,
+    [
+     30.0,
+     44.5
+    ],
+    true,
+    []
+   ],
+   [
+    1974.82,
+    [
+     31.3,
+     39.2
+    ],
+    false,
+    [
+     "back-left",
+     "back-right",
+     "front"
+    ]
+   ]
+  ],
+  "loose": 0,
+  "weak_pieces": 2,
+  "thin_walls": {
+   "left": [
+    64,
+    0.05,
+    [
+     16.98,
+     30.83
+    ]
+   ],
+   "right": [
+    209,
+    0.45,
+    [
+     18.68,
+     29.08
+    ]
+   ]
+  }
+ },
+ {
+  "case": "60.7 (foil)",
+  "W": 60.7,
+  "dx": 0,
+  "dy": 0,
+  "dz": 0,
+  "T": 2.0,
+  "rapids_in_metal": 0,
+  "overhang_left": 0.575,
+  "overhang_right": -0.125,
+  "y_out": [
+   18.66,
+   29.14
+  ],
+  "overcut": -0.0,
+  "csk_rim": [
+   6.527,
+   6.527
+  ],
+  "csk_err": 0.033,
+  "through": true,
+  "ring_min": 2.15,
+  "part_free": true,
+  "clamp_gap": {
+   "back-left": 2.25,
+   "back-right": 2.95,
+   "front": 2.25
+  },
+  "pieces": [
+   [
+    2176.71,
+    [
+     30.0,
+     44.5
+    ],
+    true,
+    []
+   ],
+   [
+    1948.72,
+    [
+     30.9,
+     39.1
+    ],
+    false,
+    [
+     "back-left",
+     "back-right",
+     "front"
+    ]
+   ]
+  ],
+  "loose": 0,
+  "weak_pieces": 3,
+  "thin_walls": {
+   "left": [
+    64,
+    0.05,
+    [
+     16.98,
+     30.83
+    ]
+   ],
+   "right": [
+    234,
+    0.15,
+    [
+     18.07,
+     29.73
+    ]
+   ]
+  }
+ },
+ {
+  "case": "X+0.5",
+  "W": 60,
+  "dx": 0.5,
+  "dy": 0,
+  "dz": 0,
+  "T": 2.0,
+  "rapids_in_metal": 0,
+  "overhang_left": 0.075,
+  "overhang_right": 1.075,
+  "y_out": [
+   17.68,
+   30.11
+  ],
+  "overcut": -0.0,
+  "csk_rim": [
+   6.527,
+   6.527
+  ],
+  "csk_err": 0.033,
+  "through": true,
+  "ring_min": 2.15,
+  "part_free": true,
+  "clamp_gap": {
+   "back-left": 2.75,
+   "back-right": 1.75,
+   "front": 2.25
+  },
+  "pieces": [
+   [
+    2176.71,
+    [
+     30.5,
+     44.5
+    ],
+    true,
+    []
+   ],
+   [
+    1025.1,
+    [
+     28.8,
+     65.8
+    ],
+    false,
+    [
+     "back-left",
+     "back-right"
+    ]
+   ],
+   [
+    868.85,
+    [
+     29.9,
+     7.3
+    ],
+    false,
+    [
+     "front"
+    ]
+   ]
+  ],
+  "loose": 0,
+  "weak_pieces": 3,
+  "thin_walls": {
+   "left": [
+    100,
+    0.05,
+    [
+     17.73,
+     30.08
+    ]
+   ],
+   "right": [
+    48,
+    0.05,
+    [
+     16.43,
+     31.38
+    ]
+   ]
+  }
+ },
+ {
+  "case": "X-0.5",
+  "W": 60,
+  "dx": -0.5,
+  "dy": 0,
+  "dz": 0,
+  "T": 2.0,
+  "rapids_in_metal": 0,
+  "overhang_left": 1.075,
+  "overhang_right": 0.075,
+  "y_out": [
+   17.68,
+   30.11
+  ],
+  "overcut": -0.0,
+  "csk_rim": [
+   6.527,
+   6.527
+  ],
+  "csk_err": 0.033,
+  "through": true,
+  "ring_min": 2.15,
+  "part_free": true,
+  "clamp_gap": {
+   "back-left": 1.75,
+   "back-right": 2.75,
+   "front": 2.25
+  },
+  "pieces": [
+   [
+    2176.71,
+    [
+     29.5,
+     44.5
+    ],
+    true,
+    []
+   ],
+   [
+    1025.1,
+    [
+     31.2,
+     65.8
+    ],
+    false,
+    [
+     "back-left",
+     "back-right"
+    ]
+   ],
+   [
+    868.85,
+    [
+     30.1,
+     7.3
+    ],
+    false,
+    [
+     "front"
+    ]
+   ]
+  ],
+  "loose": 0,
+  "weak_pieces": 3,
+  "thin_walls": {
+   "left": [
+    48,
+    0.05,
+    [
+     16.43,
+     31.38
+    ]
+   ],
+   "right": [
+    100,
+    0.05,
+    [
+     17.73,
+     30.08
+    ]
+   ]
+  }
+ },
+ {
+  "case": "X+0.7 (foil)",
+  "W": 60,
+  "dx": 0.7,
+  "dy": 0,
+  "dz": 0,
+  "T": 2.0,
+  "rapids_in_metal": 0,
+  "overhang_left": -0.125,
+  "overhang_right": 1.275,
+  "y_out": [
+   17.37,
+   30.42
+  ],
+  "overcut": -0.0,
+  "csk_rim": [
+   6.527,
+   6.527
+  ],
+  "csk_err": 0.033,
+  "through": true,
+  "ring_min": 2.15,
+  "part_free": true,
+  "clamp_gap": {
+   "back-left": 2.95,
+   "back-right": 1.55,
+   "front": 2.25
+  },
+  "pieces": [
+   [
+    2176.71,
+    [
+     30.7,
+     44.5
+    ],
+    true,
+    []
+   ],
+   [
+    1896.18,
+    [
+     29.0,
+     38.9
+    ],
+    false,
+    [
+     "back-left",
+     "back-right",
+     "front"
+    ]
+   ]
+  ],
+  "loose": 0,
+  "weak_pieces": 3,
+  "thin_walls": {
+   "left": [
+    234,
+    0.15,
+    [
+     18.07,
+     29.73
+    ]
+   ],
+   "right": [
+    44,
+    0.05,
+    [
+     16.23,
+     31.58
+    ]
+   ]
+  }
+ },
+ {
+  "case": "X+1.0",
+  "W": 60,
+  "dx": 1.0,
+  "dy": 0,
+  "dz": 0,
+  "T": 2.0,
+  "rapids_in_metal": 0,
+  "overhang_left": -0.425,
+  "overhang_right": 1.575,
+  "y_out": [
+   16.96,
+   30.83
+  ],
+  "overcut": -0.0,
+  "csk_rim": [
+   6.527,
+   6.527
+  ],
+  "csk_err": 0.033,
+  "through": true,
+  "ring_min": 2.15,
+  "part_free": true,
+  "clamp_gap": {
+   "back-left": 3.25,
+   "back-right": 1.25,
+   "front": 2.25
+  },
+  "pieces": [
+   [
+    2176.71,
+    [
+     31.0,
+     44.5
+    ],
+    true,
+    []
+   ],
+   [
+    1900.25,
+    [
+     28.5,
+     38.9
+    ],
+    false,
+    [
+     "back-left",
+     "back-right",
+     "front"
+    ]
+   ]
+  ],
+  "loose": 0,
+  "weak_pieces": 2,
+  "thin_walls": {
+   "left": [
+    209,
+    0.45,
+    [
+     18.68,
+     29.08
+    ]
+   ],
+   "right": [
+    38,
+    0.05,
+    [
+     15.98,
+     31.83
+    ]
+   ]
+  }
+ },
+ {
+  "case": "Y+0.5",
+  "W": 60,
+  "dx": 0,
+  "dy": 0.5,
+  "dz": 0,
+  "T": 2.0,
+  "rapids_in_metal": 0,
+  "overhang_left": 0.575,
+  "overhang_right": 0.575,
+  "y_out": [
+   19.16,
+   29.64
+  ],
+  "overcut": -0.0,
+  "csk_rim": [
+   6.527,
+   6.527
+  ],
+  "csk_err": 0.033,
+  "through": true,
+  "ring_min": 2.15,
+  "part_free": true,
+  "clamp_gap": {
+   "back-left": 2.25,
+   "back-right": 2.25,
+   "front": 2.75
+  },
+  "pieces": [
+   [
+    2176.71,
+    [
+     30.0,
+     45.0
+    ],
+    true,
+    []
+   ],
+   [
+    994.48,
+    [
+     30.0,
+     65.6
+    ],
+    false,
+    [
+     "back-left",
+     "back-right"
+    ]
+   ],
+   [
+    898.24,
+    [
+     30.0,
+     7.5
+    ],
+    false,
+    [
+     "front"
+    ]
+   ]
+  ],
+  "loose": 0,
+  "weak_pieces": 3,
+  "thin_walls": {
+   "left": [
+    64,
+    0.05,
+    [
+     17.48,
+     31.33
+    ]
+   ],
+   "right": [
+    64,
+    0.05,
+    [
+     17.48,
+     31.33
+    ]
+   ]
+  }
+ },
+ {
+  "case": "Y-0.5",
+  "W": 60,
+  "dx": 0,
+  "dy": -0.5,
+  "dz": 0,
+  "T": 2.0,
+  "rapids_in_metal": 0,
+  "overhang_left": 0.575,
+  "overhang_right": 0.575,
+  "y_out": [
+   18.16,
+   28.64
+  ],
+  "overcut": -0.0,
+  "csk_rim": [
+   6.527,
+   6.527
+  ],
+  "csk_err": 0.033,
+  "through": true,
+  "ring_min": 2.15,
+  "part_free": true,
+  "clamp_gap": {
+   "back-left": 2.25,
+   "back-right": 2.25,
+   "front": 1.75
+  },
+  "pieces": [
+   [
+    2176.71,
+    [
+     30.0,
+     44.0
+    ],
+    true,
+    []
+   ],
+   [
+    1054.48,
+    [
+     30.0,
+     65.9
+    ],
+    false,
+    [
+     "back-left",
+     "back-right"
+    ]
+   ],
+   [
+    838.24,
+    [
+     30.0,
+     7.0
+    ],
+    false,
+    [
+     "front"
+    ]
+   ]
+  ],
+  "loose": 0,
+  "weak_pieces": 3,
+  "thin_walls": {
+   "left": [
+    64,
+    0.05,
+    [
+     16.48,
+     30.33
+    ]
+   ],
+   "right": [
+    64,
+    0.05,
+    [
+     16.48,
+     30.33
+    ]
+   ]
+  }
+ },
+ {
+  "case": "Z0 0.5 low",
+  "W": 60,
+  "dx": 0,
+  "dy": 0,
+  "dz": 0.5,
+  "T": 2.0,
+  "rapids_in_metal": 0,
+  "overhang_left": 0.575,
+  "overhang_right": 0.575,
+  "y_out": [
+   18.66,
+   29.14
+  ],
+  "overcut": 0.378,
+  "csk_rim": [
+   7.538,
+   7.538
+  ],
+  "csk_err": 0.533,
+  "through": false,
+  "ring_min": 2.65,
+  "part_free": true,
+  "clamp_gap": {
+   "back-left": 2.25,
+   "back-right": 2.25,
+   "front": 2.25
+  },
+  "pieces": [
+   [
+    2174.99,
+    [
+     30.0,
+     44.6
+    ],
+    true,
+    []
+   ],
+   [
+    1024.48,
+    [
+     30.0,
+     65.8
+    ],
+    false,
+    [
+     "back-left",
+     "back-right"
+    ]
+   ],
+   [
+    868.24,
+    [
+     30.0,
+     7.3
+    ],
+    false,
+    [
+     "front"
+    ]
+   ]
+  ],
+  "loose": 0,
+  "weak_pieces": 3,
+  "thin_walls": {
+   "left": [
+    64,
+    0.05,
+    [
+     16.98,
+     30.83
+    ]
+   ],
+   "right": [
+    64,
+    0.05,
+    [
+     16.98,
+     30.83
+    ]
+   ]
+  }
+ },
+ {
+  "case": "plate 2.05",
+  "W": 60,
+  "dx": 0,
+  "dy": 0,
+  "dz": 0,
+  "T": 2.05,
+  "rapids_in_metal": 0,
+  "overhang_left": 0.575,
+  "overhang_right": 0.575,
+  "y_out": [
+   18.66,
+   29.14
+  ],
+  "overcut": -0.0,
+  "csk_rim": [
+   6.527,
+   6.527
+  ],
+  "csk_err": 0.033,
+  "through": true,
+  "ring_min": 2.15,
+  "part_free": true,
+  "clamp_gap": {
+   "back-left": 2.25,
+   "back-right": 2.25,
+   "front": 2.25
+  },
+  "pieces": [
+   [
+    2176.71,
+    [
+     30.0,
+     44.5
+    ],
+    true,
+    []
+   ],
+   [
+    1024.48,
+    [
+     30.0,
+     65.8
+    ],
+    false,
+    [
+     "back-left",
+     "back-right"
+    ]
+   ],
+   [
+    868.24,
+    [
+     30.0,
+     7.3
+    ],
+    false,
+    [
+     "front"
+    ]
+   ]
+  ],
+  "loose": 0,
+  "weak_pieces": 3,
+  "thin_walls": {
+   "left": [
+    64,
+    0.05,
+    [
+     16.98,
+     30.83
+    ]
+   ],
+   "right": [
+    64,
+    0.05,
+    [
+     16.98,
+     30.83
+    ]
+   ]
+  }
+ },
+ {
+  "case": "59.5 + X+0.5",
+  "W": 59.5,
+  "dx": 0.5,
+  "dy": 0,
+  "dz": 0,
+  "T": 2.0,
+  "rapids_in_metal": 0,
+  "overhang_left": 0.075,
+  "overhang_right": 1.575,
+  "y_out": [
+   16.96,
+   30.83
+  ],
+  "overcut": -0.0,
+  "csk_rim": [
+   6.527,
+   6.527
+  ],
+  "csk_err": 0.033,
+  "through": true,
+  "ring_min": 2.15,
+  "part_free": true,
+  "clamp_gap": {
+   "back-left": 2.75,
+   "back-right": 1.25,
+   "front": 2.25
+  },
+  "pieces": [
+   [
+    2176.71,
+    [
+     30.5,
+     44.5
+    ],
+    true,
+    []
+   ],
+   [
+    996.87,
+    [
+     27.9,
+     66.0
+    ],
+    false,
+    [
+     "back-left",
+     "back-right"
+    ]
+   ],
+   [
+    860.22,
+    [
+     29.6,
+     7.2
+    ],
+    false,
+    [
+     "front"
+    ]
+   ]
+  ],
+  "loose": 0,
+  "weak_pieces": 3,
+  "thin_walls": {
+   "left": [
+    100,
+    0.05,
+    [
+     17.73,
+     30.08
+    ]
+   ],
+   "right": [
+    38,
+    0.05,
+    [
+     15.98,
+     31.83
+    ]
+   ]
+  }
+ },
+ {
+  "case": "X+2.0",
+  "W": 60,
+  "dx": 2.0,
+  "dy": 0,
+  "dz": 0,
+  "T": 2.0,
+  "rapids_in_metal": 0,
+  "overhang_left": -1.425,
+  "overhang_right": 2.575,
+  "y_out": [
+   15.92,
+   31.87
+  ],
+  "overcut": -0.0,
+  "csk_rim": [
+   6.527,
+   6.527
+  ],
+  "csk_err": 0.033,
+  "through": true,
+  "ring_min": 2.15,
+  "part_free": true,
+  "clamp_gap": {
+   "back-left": 4.01,
+   "back-right": 0.25,
+   "front": 2.25
+  },
+  "pieces": [
+   [
+    2176.71,
+    [
+     32.0,
+     44.5
+    ],
+    true,
+    []
+   ],
+   [
+    1915.26,
+    [
+     27.0,
+     38.8
+    ],
+    false,
+    [
+     "back-left",
+     "back-right",
+     "front"
+    ]
+   ]
+  ],
+  "loose": 0,
+  "weak_pieces": 2,
+  "thin_walls": {
+   "left": [
+    0,
+    null,
+    null
+   ],
+   "right": [
+    28,
+    0.05,
+    [
+     15.23,
+     32.58
+    ]
+   ]
+  }
+ }
+]

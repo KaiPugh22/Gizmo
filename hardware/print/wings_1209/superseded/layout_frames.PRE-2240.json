@@ -1,0 +1,161 @@
+{
+ "POS": {
+  "base_frame": [
+   5.0,
+   5.0
+  ],
+  "base_frame_L": [
+   71.0,
+   5.0
+  ],
+  "leaf": [
+   132.0,
+   0.0
+  ],
+  "leaf_L": [
+   132.0,
+   30.0
+  ],
+  "pad_plate": [
+   132.0,
+   60.0
+  ],
+  "pad_plate_L": [
+   167.0,
+   60.0
+  ],
+  "assembly_shim_1": [
+   0.0,
+   53.0
+  ],
+  "assembly_shim_2": [
+   30.0,
+   53.0
+  ],
+  "assembly_shim_3": [
+   0.0,
+   77.0
+  ],
+  "assembly_shim_4": [
+   30.0,
+   77.0
+  ]
+ },
+ "OVR": {
+  "base_frame": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "tree_support_auto_brim": "0",
+   "tree_support_brim_width": "0",
+   "support_object_first_layer_gap": "1.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "base_frame_L": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "tree_support_auto_brim": "0",
+   "tree_support_brim_width": "0",
+   "support_object_first_layer_gap": "1.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "leaf": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "leaf_L": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "pad_plate": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "pad_plate_L": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "assembly_shim_1": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "assembly_shim_2": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "assembly_shim_3": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "assembly_shim_4": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  }
+ },
+ "title": "Wings 2026-12-09, frames, both wings: 2 base frames, 2 pad plates, 2 leaves, 4 assembly shims (0.20 mm)",
+ "BLOCKERS": {
+  "base_frame": [
+   [
+    10.6,
+    27.2,
+    7.1,
+    32.8,
+    0.0,
+    7.2
+   ],
+   [
+    18.3,
+    23.1,
+    3.7,
+    8.5,
+    0.0,
+    7.2
+   ],
+   [
+    10.6,
+    27.2,
+    18.8,
+    32.8,
+    7.2,
+    33.0
+   ]
+  ],
+  "base_frame_L": [
+   [
+    24.6,
+    41.2,
+    26.1,
+    51.8,
+    0.0,
+    7.2
+   ],
+   [
+    28.7,
+    33.5,
+    22.7,
+    27.5,
+    0.0,
+    7.2
+   ]
+  ]
+ }
+}

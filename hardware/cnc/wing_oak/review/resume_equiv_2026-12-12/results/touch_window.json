@@ -1,0 +1,2246 @@
+[
+ {
+  "job": "blocks",
+  "prog": "TOP",
+  "file": "blocks_TOP_from_72_bores.cnc",
+  "N": 72,
+  "own_end": 313,
+  "next_end": 898,
+  "touch": [
+   22.4,
+   22.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": 379,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "IN NEXT ROW"
+ },
+ {
+  "job": "blocks",
+  "prog": "TOP",
+  "file": "blocks_TOP_from_314_inside_R.cnc",
+  "N": 314,
+  "own_end": 898,
+  "next_end": 1479,
+  "touch": [
+   16.9,
+   16.9
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": 324,
+  "first_line_centre_cut": 324,
+  "depth_centre_end_own": null,
+  "risk": "IN OWN ROW"
+ },
+ {
+  "job": "blocks",
+  "prog": "TOP",
+  "file": "blocks_TOP_from_899_inside_L.cnc",
+  "N": 899,
+  "own_end": 1479,
+  "next_end": 1837,
+  "touch": [
+   16.9,
+   121.0
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": 911,
+  "first_line_centre_cut": 941,
+  "depth_centre_end_own": null,
+  "risk": "IN OWN ROW"
+ },
+ {
+  "job": "blocks",
+  "prog": "TOP",
+  "file": "blocks_TOP_from_1480_slot_R.cnc",
+  "N": 1480,
+  "own_end": 1837,
+  "next_end": 2204,
+  "touch": [
+   15.6,
+   68.9
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "TOP",
+  "file": "blocks_TOP_from_1838_slot_L.cnc",
+  "N": 1838,
+  "own_end": 2204,
+  "next_end": 2701,
+  "touch": [
+   15.6,
+   68.9
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "TOP",
+  "file": "blocks_TOP_from_2205_floor2_R.cnc",
+  "N": 2205,
+  "own_end": 2701,
+  "next_end": 3093,
+  "touch": [
+   15.6,
+   68.9
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "TOP",
+  "file": "blocks_TOP_from_2702_floor2_L.cnc",
+  "N": 2702,
+  "own_end": 3093,
+  "next_end": 3168,
+  "touch": [
+   13.5,
+   87.1
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": 2798,
+  "first_line_centre_cut": 2800,
+  "depth_centre_end_own": null,
+  "risk": "IN OWN ROW"
+ },
+ {
+  "job": "blocks",
+  "prog": "TOP",
+  "file": "blocks_TOP_from_3094_walls_R.cnc",
+  "N": 3094,
+  "own_end": 3168,
+  "next_end": 3655,
+  "touch": [
+   10.2,
+   68.9
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "TOP",
+  "file": "blocks_TOP_from_3169_slopes_R.cnc",
+  "N": 3169,
+  "own_end": 3655,
+  "next_end": 3820,
+  "touch": [
+   10.2,
+   68.9
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "TOP",
+  "file": "blocks_TOP_from_3656_walls_L.cnc",
+  "N": 3656,
+  "own_end": 3820,
+  "next_end": 4300,
+  "touch": [
+   10.2,
+   68.9
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "TOP",
+  "file": "blocks_TOP_from_3821_slopes_L.cnc",
+  "N": 3821,
+  "own_end": 4300,
+  "next_end": 4383,
+  "touch": [
+   10.2,
+   68.9
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "TOP",
+  "file": "blocks_TOP_from_4301_T3_countersinks.cnc",
+  "N": 4301,
+  "own_end": 4383,
+  "next_end": 4422,
+  "touch": [
+   10.2,
+   68.9
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "TOP",
+  "file": "blocks_TOP_from_4384_T2_marks.cnc",
+  "N": 4384,
+  "own_end": 4422,
+  "next_end": 4737,
+  "touch": [
+   10.2,
+   68.9
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "TOP",
+  "file": "blocks_TOP_from_4423_outline_R.cnc",
+  "N": 4423,
+  "own_end": 4737,
+  "next_end": 5337,
+  "touch": [
+   10.2,
+   68.9
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "TOP",
+  "file": "blocks_TOP_from_4738_outline_R_level2.cnc",
+  "N": 4738,
+  "own_end": 5337,
+  "next_end": 5638,
+  "touch": [
+   10.1,
+   69.0
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "TOP",
+  "file": "blocks_TOP_from_5338_outline_L.cnc",
+  "N": 5338,
+  "own_end": 5638,
+  "next_end": 6245,
+  "touch": [
+   10.1,
+   69.0
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "TOP",
+  "file": "blocks_TOP_from_5639_outline_L_level2.cnc",
+  "N": 5639,
+  "own_end": 6245,
+  "next_end": 6245,
+  "touch": [
+   10.1,
+   68.9
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_page",
+  "file": "blocks_BOTTOM_page_from_71_inside_R.cnc",
+  "N": 71,
+  "own_end": 7736,
+  "next_end": 14340,
+  "touch": [
+   22.6,
+   22.4
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": 1621,
+  "first_line_centre_cut": 14551,
+  "depth_centre_end_own": null,
+  "risk": "IN OWN ROW"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_page",
+  "file": "blocks_BOTTOM_page_from_7737_inside_L.cnc",
+  "N": 7737,
+  "own_end": 14340,
+  "next_end": 14931,
+  "touch": [
+   22.6,
+   88.1
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": 7822,
+  "first_line_centre_cut": 7883,
+  "depth_centre_end_own": null,
+  "risk": "IN OWN ROW"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_page",
+  "file": "blocks_BOTTOM_page_from_14341_slot_R.cnc",
+  "N": 14341,
+  "own_end": 14931,
+  "next_end": 15445,
+  "touch": [
+   21.6,
+   11.8
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_page",
+  "file": "blocks_BOTTOM_page_from_14932_slot_L.cnc",
+  "N": 14932,
+  "own_end": 15445,
+  "next_end": 20189,
+  "touch": [
+   21.6,
+   126.1
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_page",
+  "file": "blocks_BOTTOM_page_from_15446_floor15_R.cnc",
+  "N": 15446,
+  "own_end": 20189,
+  "next_end": 24753,
+  "touch": [
+   34.4,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_page",
+  "file": "blocks_BOTTOM_page_from_20190_floor15_L.cnc",
+  "N": 20190,
+  "own_end": 24753,
+  "next_end": 28620,
+  "touch": [
+   34.4,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_page",
+  "file": "blocks_BOTTOM_page_from_24754_walls_R.cnc",
+  "N": 24754,
+  "own_end": 28620,
+  "next_end": 33833,
+  "touch": [
+   34.4,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_page",
+  "file": "blocks_BOTTOM_page_from_28621_slopes_R.cnc",
+  "N": 28621,
+  "own_end": 33833,
+  "next_end": 39094,
+  "touch": [
+   34.4,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_page",
+  "file": "blocks_BOTTOM_page_from_33834_slopes_R_at53pct.cnc",
+  "N": 33834,
+  "own_end": 39094,
+  "next_end": 44360,
+  "touch": [
+   34.4,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_page",
+  "file": "blocks_BOTTOM_page_from_39095_slopes_R_at61pct.cnc",
+  "N": 39095,
+  "own_end": 44360,
+  "next_end": 48144,
+  "touch": [
+   34.5,
+   69.4
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_page",
+  "file": "blocks_BOTTOM_page_from_44361_walls_L.cnc",
+  "N": 44361,
+  "own_end": 48144,
+  "next_end": 53255,
+  "touch": [
+   34.5,
+   69.4
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_page",
+  "file": "blocks_BOTTOM_page_from_48145_slopes_L.cnc",
+  "N": 48145,
+  "own_end": 53255,
+  "next_end": 58820,
+  "touch": [
+   34.5,
+   69.4
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_page",
+  "file": "blocks_BOTTOM_page_from_53256_slopes_L_at83pct.cnc",
+  "N": 53256,
+  "own_end": 58820,
+  "next_end": 64245,
+  "touch": [
+   34.7,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_page",
+  "file": "blocks_BOTTOM_page_from_58821_slopes_L_at91pct.cnc",
+  "N": 58821,
+  "own_end": 64245,
+  "next_end": 64318,
+  "touch": [
+   34.7,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_page",
+  "file": "blocks_BOTTOM_page_from_64246_T3_countersinks.cnc",
+  "N": 64246,
+  "own_end": 64318,
+  "next_end": 64318,
+  "touch": [
+   34.7,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_engrave",
+  "file": "blocks_BOTTOM_engrave_from_22_engrave_R.cnc",
+  "N": 22,
+  "own_end": 95,
+  "next_end": 173,
+  "touch": [
+   34.7,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_engrave",
+  "file": "blocks_BOTTOM_engrave_from_96_engrave_R_at12pct.cnc",
+  "N": 96,
+  "own_end": 173,
+  "next_end": 252,
+  "touch": [
+   34.7,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_engrave",
+  "file": "blocks_BOTTOM_engrave_from_174_engrave_R_at22pct.cnc",
+  "N": 174,
+  "own_end": 252,
+  "next_end": 325,
+  "touch": [
+   34.7,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_engrave",
+  "file": "blocks_BOTTOM_engrave_from_253_engrave_R_at32pct.cnc",
+  "N": 253,
+  "own_end": 325,
+  "next_end": 405,
+  "touch": [
+   34.7,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_engrave",
+  "file": "blocks_BOTTOM_engrave_from_326_engrave_R_at41pct.cnc",
+  "N": 326,
+  "own_end": 405,
+  "next_end": 479,
+  "touch": [
+   34.7,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_engrave",
+  "file": "blocks_BOTTOM_engrave_from_406_engrave_L.cnc",
+  "N": 406,
+  "own_end": 479,
+  "next_end": 563,
+  "touch": [
+   34.7,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_engrave",
+  "file": "blocks_BOTTOM_engrave_from_480_engrave_L_at60pct.cnc",
+  "N": 480,
+  "own_end": 563,
+  "next_end": 636,
+  "touch": [
+   34.7,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_engrave",
+  "file": "blocks_BOTTOM_engrave_from_564_engrave_L_at71pct.cnc",
+  "N": 564,
+  "own_end": 636,
+  "next_end": 715,
+  "touch": [
+   34.7,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_engrave",
+  "file": "blocks_BOTTOM_engrave_from_637_engrave_L_at80pct.cnc",
+  "N": 637,
+  "own_end": 715,
+  "next_end": 798,
+  "touch": [
+   34.7,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_engrave",
+  "file": "blocks_BOTTOM_engrave_from_716_engrave_L_at90pct.cnc",
+  "N": 716,
+  "own_end": 798,
+  "next_end": 798,
+  "touch": [
+   34.7,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_outline",
+  "file": "blocks_BOTTOM_outline_from_24_outline_R.cnc",
+  "N": 24,
+  "own_end": 356,
+  "next_end": 752,
+  "touch": [
+   34.7,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_outline",
+  "file": "blocks_BOTTOM_outline_from_357_outline_R_level2.cnc",
+  "N": 357,
+  "own_end": 752,
+  "next_end": 1318,
+  "touch": [
+   34.8,
+   69.2
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_outline",
+  "file": "blocks_BOTTOM_outline_from_753_outline_R_level3.cnc",
+  "N": 753,
+  "own_end": 1318,
+  "next_end": 1697,
+  "touch": [
+   34.8,
+   69.2
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_outline",
+  "file": "blocks_BOTTOM_outline_from_1319_outline_L.cnc",
+  "N": 1319,
+  "own_end": 1697,
+  "next_end": 2006,
+  "touch": [
+   34.8,
+   69.2
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_outline",
+  "file": "blocks_BOTTOM_outline_from_1698_outline_L_level2.cnc",
+  "N": 1698,
+  "own_end": 2006,
+  "next_end": 2599,
+  "touch": [
+   34.9,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_outline",
+  "file": "blocks_BOTTOM_outline_from_2007_outline_L_level3.cnc",
+  "N": 2007,
+  "own_end": 2599,
+  "next_end": 4499,
+  "touch": [
+   34.9,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_outline",
+  "file": "blocks_BOTTOM_outline_from_2600_heldback.cnc",
+  "N": 2600,
+  "own_end": 4499,
+  "next_end": 6384,
+  "touch": [
+   34.9,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_outline",
+  "file": "blocks_BOTTOM_outline_from_4500_heldback_at23pct.cnc",
+  "N": 4500,
+  "own_end": 6384,
+  "next_end": 8275,
+  "touch": [
+   34.9,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_outline",
+  "file": "blocks_BOTTOM_outline_from_6385_heldback_at33pct.cnc",
+  "N": 6385,
+  "own_end": 8275,
+  "next_end": 10190,
+  "touch": [
+   34.9,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_outline",
+  "file": "blocks_BOTTOM_outline_from_8276_heldback_at42pct.cnc",
+  "N": 8276,
+  "own_end": 10190,
+  "next_end": 12095,
+  "touch": [
+   34.9,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_outline",
+  "file": "blocks_BOTTOM_outline_from_10191_heldback_at52pct.cnc",
+  "N": 10191,
+  "own_end": 12095,
+  "next_end": 13997,
+  "touch": [
+   34.9,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_outline",
+  "file": "blocks_BOTTOM_outline_from_12096_heldback_at62pct.cnc",
+  "N": 12096,
+  "own_end": 13997,
+  "next_end": 14992,
+  "touch": [
+   34.9,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_outline",
+  "file": "blocks_BOTTOM_outline_from_13998_heldback_at72pct.cnc",
+  "N": 13998,
+  "own_end": 14992,
+  "next_end": 16321,
+  "touch": [
+   34.9,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_outline",
+  "file": "blocks_BOTTOM_outline_from_14993_heldback_at77pct.cnc",
+  "N": 14993,
+  "own_end": 16321,
+  "next_end": 17810,
+  "touch": [
+   34.9,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_outline",
+  "file": "blocks_BOTTOM_outline_from_16322_heldback_at84pct.cnc",
+  "N": 16322,
+  "own_end": 17810,
+  "next_end": 18022,
+  "touch": [
+   34.9,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_outline",
+  "file": "blocks_BOTTOM_outline_from_17811_free.cnc",
+  "N": 17811,
+  "own_end": 18022,
+  "next_end": 18379,
+  "touch": [
+   34.9,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_outline",
+  "file": "blocks_BOTTOM_outline_from_18023_free_level2.cnc",
+  "N": 18023,
+  "own_end": 18379,
+  "next_end": 18728,
+  "touch": [
+   34.9,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_outline",
+  "file": "blocks_BOTTOM_outline_from_18380_free_level3.cnc",
+  "N": 18380,
+  "own_end": 18728,
+  "next_end": 19515,
+  "touch": [
+   34.9,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "blocks",
+  "prog": "BOTTOM_outline",
+  "file": "blocks_BOTTOM_outline_from_18729_free_level4.cnc",
+  "N": 18729,
+  "own_end": 19515,
+  "next_end": 19515,
+  "touch": [
+   34.9,
+   68.9
+  ],
+  "dz": 1.0,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_75_bore8p5_R.cnc",
+  "N": 75,
+  "own_end": 141,
+  "next_end": 208,
+  "touch": [
+   23.4,
+   23.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_142_bore8p5_L.cnc",
+  "N": 142,
+  "own_end": 208,
+  "next_end": 1393,
+  "touch": [
+   23.4,
+   66.1
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_209_inside_R.cnc",
+  "N": 209,
+  "own_end": 1393,
+  "next_end": 2565,
+  "touch": [
+   28.3,
+   18.6
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": 227,
+  "first_line_centre_cut": 282,
+  "depth_centre_end_own": null,
+  "risk": "IN OWN ROW"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_1394_inside_L.cnc",
+  "N": 1394,
+  "own_end": 2565,
+  "next_end": 3998,
+  "touch": [
+   28.3,
+   76.3
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": 1409,
+  "first_line_centre_cut": 1440,
+  "depth_centre_end_own": null,
+  "risk": "IN OWN ROW"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_2566_opening_R.cnc",
+  "N": 2566,
+  "own_end": 3998,
+  "next_end": 5449,
+  "touch": [
+   33.5,
+   47.3
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_3999_opening_R_at20pct.cnc",
+  "N": 3999,
+  "own_end": 5449,
+  "next_end": 6881,
+  "touch": [
+   33.5,
+   47.3
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_5450_opening_L.cnc",
+  "N": 5450,
+  "own_end": 6881,
+  "next_end": 8331,
+  "touch": [
+   33.5,
+   47.3
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_6882_opening_L_at35pct.cnc",
+  "N": 6882,
+  "own_end": 8331,
+  "next_end": 8526,
+  "touch": [
+   33.5,
+   47.3
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_8332_slot_R.cnc",
+  "N": 8332,
+  "own_end": 8526,
+  "next_end": 8721,
+  "touch": [
+   33.5,
+   47.3
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_8527_slot_L.cnc",
+  "N": 8527,
+  "own_end": 8721,
+  "next_end": 9219,
+  "touch": [
+   33.5,
+   47.3
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_8722_floor3_R.cnc",
+  "N": 8722,
+  "own_end": 9219,
+  "next_end": 9938,
+  "touch": [
+   33.5,
+   47.3
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_9220_floor19_R.cnc",
+  "N": 9220,
+  "own_end": 9938,
+  "next_end": 11556,
+  "touch": [
+   34.2,
+   60.7
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": 11606,
+  "first_line_centre_cut": 11607,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_9939_edges_R.cnc",
+  "N": 9939,
+  "own_end": 11556,
+  "next_end": 12088,
+  "touch": [
+   34.2,
+   60.7
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": 11606,
+  "first_line_centre_cut": 11607,
+  "depth_centre_end_own": null,
+  "risk": "IN NEXT ROW"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_11557_floor3_L.cnc",
+  "N": 11557,
+  "own_end": 12088,
+  "next_end": 12822,
+  "touch": [
+   34.2,
+   60.7
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": 11606,
+  "first_line_centre_cut": 11607,
+  "depth_centre_end_own": null,
+  "risk": "IN OWN ROW"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_12089_floor19_L.cnc",
+  "N": 12089,
+  "own_end": 12822,
+  "next_end": 14526,
+  "touch": [
+   38.1,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_12823_edges_L.cnc",
+  "N": 12823,
+  "own_end": 14526,
+  "next_end": 14776,
+  "touch": [
+   38.1,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_14527_walls_R.cnc",
+  "N": 14527,
+  "own_end": 14776,
+  "next_end": 16320,
+  "touch": [
+   38.1,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_14777_slopes_R.cnc",
+  "N": 14777,
+  "own_end": 16320,
+  "next_end": 16576,
+  "touch": [
+   38.1,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_16321_walls_L.cnc",
+  "N": 16321,
+  "own_end": 16576,
+  "next_end": 17447,
+  "touch": [
+   38.1,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_16577_slopes_L.cnc",
+  "N": 16577,
+  "own_end": 17447,
+  "next_end": 17516,
+  "touch": [
+   38.1,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_17448_T2_marks.cnc",
+  "N": 17448,
+  "own_end": 17516,
+  "next_end": 17893,
+  "touch": [
+   38.1,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_17517_outline_R.cnc",
+  "N": 17517,
+  "own_end": 17893,
+  "next_end": 18585,
+  "touch": [
+   38.1,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_17894_outline_R_level2.cnc",
+  "N": 17894,
+  "own_end": 18585,
+  "next_end": 18955,
+  "touch": [
+   38.1,
+   47.6
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_18586_outline_L.cnc",
+  "N": 18586,
+  "own_end": 18955,
+  "next_end": 19691,
+  "touch": [
+   38.1,
+   47.6
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "TOP",
+  "file": "servo_caps_TOP_from_18956_outline_L_level2.cnc",
+  "N": 18956,
+  "own_end": 19691,
+  "next_end": 19691,
+  "touch": [
+   38.2,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_page",
+  "file": "servo_caps_BOTTOM_page_from_73_inside_R.cnc",
+  "N": 73,
+  "own_end": 4845,
+  "next_end": 9738,
+  "touch": [
+   23.6,
+   23.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": 35392,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_page",
+  "file": "servo_caps_BOTTOM_page_from_4846_inside_L.cnc",
+  "N": 4846,
+  "own_end": 9738,
+  "next_end": 12620,
+  "touch": [
+   23.6,
+   67.9
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": 5582,
+  "first_line_centre_cut": 16012,
+  "depth_centre_end_own": null,
+  "risk": "IN OWN ROW"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_page",
+  "file": "servo_caps_BOTTOM_page_from_9739_opening_R.cnc",
+  "N": 9739,
+  "own_end": 12620,
+  "next_end": 15495,
+  "touch": [
+   32.8,
+   14.2
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_page",
+  "file": "servo_caps_BOTTOM_page_from_12621_opening_L.cnc",
+  "N": 12621,
+  "own_end": 15495,
+  "next_end": 15885,
+  "touch": [
+   32.8,
+   14.2
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_page",
+  "file": "servo_caps_BOTTOM_page_from_15496_slot_R.cnc",
+  "N": 15496,
+  "own_end": 15885,
+  "next_end": 16271,
+  "touch": [
+   32.8,
+   14.2
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_page",
+  "file": "servo_caps_BOTTOM_page_from_15886_slot_L.cnc",
+  "N": 15886,
+  "own_end": 16271,
+  "next_end": 18079,
+  "touch": [
+   32.8,
+   80.7
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_page",
+  "file": "servo_caps_BOTTOM_page_from_16272_slot_R.cnc",
+  "N": 16272,
+  "own_end": 18079,
+  "next_end": 19897,
+  "touch": [
+   34.4,
+   12.6
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_page",
+  "file": "servo_caps_BOTTOM_page_from_18080_slot_L.cnc",
+  "N": 18080,
+  "own_end": 19897,
+  "next_end": 22490,
+  "touch": [
+   34.4,
+   12.6
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_page",
+  "file": "servo_caps_BOTTOM_page_from_19898_floor9_R.cnc",
+  "N": 19898,
+  "own_end": 22490,
+  "next_end": 25112,
+  "touch": [
+   34.4,
+   12.6
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_page",
+  "file": "servo_caps_BOTTOM_page_from_22491_floor9_L.cnc",
+  "N": 22491,
+  "own_end": 25112,
+  "next_end": 25644,
+  "touch": [
+   34.4,
+   12.6
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_page",
+  "file": "servo_caps_BOTTOM_page_from_25113_bore8p5_R.cnc",
+  "N": 25113,
+  "own_end": 25644,
+  "next_end": 26176,
+  "touch": [
+   34.4,
+   12.6
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_page",
+  "file": "servo_caps_BOTTOM_page_from_25645_bore8p5_L.cnc",
+  "N": 25645,
+  "own_end": 26176,
+  "next_end": 28500,
+  "touch": [
+   34.4,
+   12.6
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_page",
+  "file": "servo_caps_BOTTOM_page_from_26177_edges_R.cnc",
+  "N": 26177,
+  "own_end": 28500,
+  "next_end": 30268,
+  "touch": [
+   34.4,
+   12.6
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_page",
+  "file": "servo_caps_BOTTOM_page_from_28501_edges_L.cnc",
+  "N": 28501,
+  "own_end": 30268,
+  "next_end": 32231,
+  "touch": [
+   34.4,
+   12.6
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_page",
+  "file": "servo_caps_BOTTOM_page_from_30269_walls_R.cnc",
+  "N": 30269,
+  "own_end": 32231,
+  "next_end": 37571,
+  "touch": [
+   34.4,
+   12.6
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_page",
+  "file": "servo_caps_BOTTOM_page_from_32232_slopes_R.cnc",
+  "N": 32232,
+  "own_end": 37571,
+  "next_end": 39596,
+  "touch": [
+   34.4,
+   82.2
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_page",
+  "file": "servo_caps_BOTTOM_page_from_37572_walls_L.cnc",
+  "N": 37572,
+  "own_end": 39596,
+  "next_end": 42248,
+  "touch": [
+   34.4,
+   82.2
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_page",
+  "file": "servo_caps_BOTTOM_page_from_39597_slopes_L.cnc",
+  "N": 39597,
+  "own_end": 42248,
+  "next_end": 45053,
+  "touch": [
+   31.2,
+   79.5
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_page",
+  "file": "servo_caps_BOTTOM_page_from_42249_slopes_L_at94pct.cnc",
+  "N": 42249,
+  "own_end": 45053,
+  "next_end": 45053,
+  "touch": [
+   31.3,
+   15.3
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_engrave",
+  "file": "servo_caps_BOTTOM_engrave_from_22_engrave_R.cnc",
+  "N": 22,
+  "own_end": 197,
+  "next_end": 377,
+  "touch": [
+   31.3,
+   15.3
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_engrave",
+  "file": "servo_caps_BOTTOM_engrave_from_198_engrave_R_at11pct.cnc",
+  "N": 198,
+  "own_end": 377,
+  "next_end": 491,
+  "touch": [
+   31.4,
+   79.7
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_engrave",
+  "file": "servo_caps_BOTTOM_engrave_from_378_engrave_R_at21pct.cnc",
+  "N": 378,
+  "own_end": 491,
+  "next_end": 772,
+  "touch": [
+   31.4,
+   79.7
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_engrave",
+  "file": "servo_caps_BOTTOM_engrave_from_492_engrave_R_at27pct.cnc",
+  "N": 492,
+  "own_end": 772,
+  "next_end": 912,
+  "touch": [
+   31.4,
+   79.7
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_engrave",
+  "file": "servo_caps_BOTTOM_engrave_from_773_engrave_R_at43pct.cnc",
+  "N": 773,
+  "own_end": 912,
+  "next_end": 1088,
+  "touch": [
+   31.4,
+   79.7
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_engrave",
+  "file": "servo_caps_BOTTOM_engrave_from_913_engrave_L.cnc",
+  "N": 913,
+  "own_end": 1088,
+  "next_end": 1268,
+  "touch": [
+   31.4,
+   79.7
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_engrave",
+  "file": "servo_caps_BOTTOM_engrave_from_1089_engrave_L_at60pct.cnc",
+  "N": 1089,
+  "own_end": 1268,
+  "next_end": 1382,
+  "touch": [
+   25.8,
+   79.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": 1710,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_engrave",
+  "file": "servo_caps_BOTTOM_engrave_from_1269_engrave_L_at70pct.cnc",
+  "N": 1269,
+  "own_end": 1382,
+  "next_end": 1633,
+  "touch": [
+   9.0,
+   47.5
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_engrave",
+  "file": "servo_caps_BOTTOM_engrave_from_1383_engrave_L_at76pct.cnc",
+  "N": 1383,
+  "own_end": 1633,
+  "next_end": 1812,
+  "touch": [
+   9.0,
+   47.5
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_engrave",
+  "file": "servo_caps_BOTTOM_engrave_from_1634_engrave_L_at90pct.cnc",
+  "N": 1634,
+  "own_end": 1812,
+  "next_end": 1812,
+  "touch": [
+   9.0,
+   47.5
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_outline",
+  "file": "servo_caps_BOTTOM_outline_from_24_outline_R.cnc",
+  "N": 24,
+  "own_end": 296,
+  "next_end": 1057,
+  "touch": [
+   9.0,
+   47.5
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_outline",
+  "file": "servo_caps_BOTTOM_outline_from_297_outline_R_level2.cnc",
+  "N": 297,
+  "own_end": 1057,
+  "next_end": 1388,
+  "touch": [
+   8.9,
+   47.7
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_outline",
+  "file": "servo_caps_BOTTOM_outline_from_1058_outline_L.cnc",
+  "N": 1058,
+  "own_end": 1388,
+  "next_end": 2102,
+  "touch": [
+   8.9,
+   47.7
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_outline",
+  "file": "servo_caps_BOTTOM_outline_from_1389_outline_L_level2.cnc",
+  "N": 1389,
+  "own_end": 2102,
+  "next_end": 4077,
+  "touch": [
+   8.8,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_outline",
+  "file": "servo_caps_BOTTOM_outline_from_2103_heldback.cnc",
+  "N": 2103,
+  "own_end": 4077,
+  "next_end": 6927,
+  "touch": [
+   8.8,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_outline",
+  "file": "servo_caps_BOTTOM_outline_from_4078_heldback_at15pct.cnc",
+  "N": 4078,
+  "own_end": 6927,
+  "next_end": 9430,
+  "touch": [
+   8.8,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_outline",
+  "file": "servo_caps_BOTTOM_outline_from_6928_heldback_at26pct.cnc",
+  "N": 6928,
+  "own_end": 9430,
+  "next_end": 11856,
+  "touch": [
+   8.8,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_outline",
+  "file": "servo_caps_BOTTOM_outline_from_9431_heldback_at36pct.cnc",
+  "N": 9431,
+  "own_end": 11856,
+  "next_end": 14776,
+  "touch": [
+   8.8,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_outline",
+  "file": "servo_caps_BOTTOM_outline_from_11857_heldback_at45pct.cnc",
+  "N": 11857,
+  "own_end": 14776,
+  "next_end": 17308,
+  "touch": [
+   8.8,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_outline",
+  "file": "servo_caps_BOTTOM_outline_from_14777_heldback_at56pct.cnc",
+  "N": 14777,
+  "own_end": 17308,
+  "next_end": 19777,
+  "touch": [
+   8.8,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_outline",
+  "file": "servo_caps_BOTTOM_outline_from_17309_heldback_at65pct.cnc",
+  "N": 17309,
+  "own_end": 19777,
+  "next_end": 21936,
+  "touch": [
+   8.8,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_outline",
+  "file": "servo_caps_BOTTOM_outline_from_19778_heldback_at75pct.cnc",
+  "N": 19778,
+  "own_end": 21936,
+  "next_end": 25075,
+  "touch": [
+   8.8,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_outline",
+  "file": "servo_caps_BOTTOM_outline_from_21937_heldback_at83pct.cnc",
+  "N": 21937,
+  "own_end": 25075,
+  "next_end": 25362,
+  "touch": [
+   8.8,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_outline",
+  "file": "servo_caps_BOTTOM_outline_from_25076_free.cnc",
+  "N": 25076,
+  "own_end": 25362,
+  "next_end": 25577,
+  "touch": [
+   8.8,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_outline",
+  "file": "servo_caps_BOTTOM_outline_from_25363_free_level2.cnc",
+  "N": 25363,
+  "own_end": 25577,
+  "next_end": 25846,
+  "touch": [
+   8.8,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_outline",
+  "file": "servo_caps_BOTTOM_outline_from_25578_free_level3.cnc",
+  "N": 25578,
+  "own_end": 25846,
+  "next_end": 26429,
+  "touch": [
+   8.8,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ },
+ {
+  "job": "servo_caps",
+  "prog": "BOTTOM_outline",
+  "file": "servo_caps_BOTTOM_outline_from_25847_free_level4.cnc",
+  "N": 25847,
+  "own_end": 26429,
+  "next_end": 26429,
+  "touch": [
+   8.8,
+   47.4
+  ],
+  "dz": 0.5,
+  "first_line_disc_cut": null,
+  "first_line_centre_cut": null,
+  "depth_centre_end_own": null,
+  "risk": "later or never"
+ }
+]

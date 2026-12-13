@@ -1,0 +1,432 @@
+{
+ "upper link, aluminium 2.0": {
+  "plate x other lid": [
+   0.185,
+   50.0
+  ],
+  "plate x own lid (crank)": [
+   0.25,
+   50.0
+  ],
+  "plate x oak front (as built)": [
+   0.35,
+   0.0
+  ],
+  "plate x Front frame (6082)": [
+   0.35,
+   0.0
+  ],
+  "M2 head x Servo - yaw": [
+   0.775,
+   50.0
+  ],
+  "M2 head x Front frame (6082)": [
+   1.071,
+   5.0
+  ],
+  "M2 head x oak front (as built)": [
+   1.088,
+   2.5
+  ],
+  "plate x Servo - yaw": [
+   1.956,
+   50.0
+  ],
+  "plate x Gimbal ring (pitch)": [
+   1.99,
+   50.0
+  ],
+  "plate x own horn (cut back)": [
+   2.1,
+   50.0
+  ],
+  "M2 head x own lid (crank)": [
+   2.25,
+   -5.0
+  ],
+  "plate x Back cover (PC)": [
+   2.385,
+   50.0
+  ],
+  "plate x milled back: eye_back_wood": [
+   2.386,
+   50.0
+  ],
+  "M2 head x other lid": [
+   3.0,
+   37.5
+  ],
+  "M2 head x Back cover (PC)": [
+   4.44,
+   50.0
+  ],
+  "M2 head x milled back: eye_back_wood": [
+   4.571,
+   50.0
+  ],
+  "M2 head x Gimbal ring (pitch)": [
+   4.95,
+   25.0
+  ],
+  "M2 head x own horn (cut back)": [
+   11.242,
+   -5.0
+  ],
+  "M2 head x Servo - upper lid": [
+   13.082,
+   -5.0
+  ]
+ },
+ "upper link, printed 1.6 (v63)": {
+  "plate x other lid": [
+   0.185,
+   50.0
+  ],
+  "plate x own lid (crank)": [
+   0.45,
+   50.0
+  ],
+  "plate x oak front (as built)": [
+   0.5,
+   0.0
+  ],
+  "plate x Front frame (6082)": [
+   0.5,
+   0.0
+  ],
+  "M2 head x Servo - yaw": [
+   0.975,
+   50.0
+  ],
+  "M2 head x Front frame (6082)": [
+   1.07,
+   -5.0
+  ],
+  "M2 head x oak front (as built)": [
+   1.088,
+   2.5
+  ],
+  "plate x Servo - yaw": [
+   1.956,
+   50.0
+  ],
+  "plate x Gimbal ring (pitch)": [
+   1.99,
+   50.0
+  ],
+  "M2 head x own lid (crank)": [
+   2.05,
+   -5.0
+  ],
+  "plate x own horn (cut back)": [
+   2.3,
+   50.0
+  ],
+  "plate x Back cover (PC)": [
+   2.385,
+   50.0
+  ],
+  "plate x milled back: eye_back_wood": [
+   2.386,
+   50.0
+  ],
+  "M2 head x other lid": [
+   3.151,
+   12.5
+  ],
+  "M2 head x Back cover (PC)": [
+   4.363,
+   50.0
+  ],
+  "M2 head x milled back: eye_back_wood": [
+   4.49,
+   50.0
+  ],
+  "M2 head x Gimbal ring (pitch)": [
+   4.95,
+   25.0
+  ],
+  "M2 head x own horn (cut back)": [
+   11.249,
+   -5.0
+  ],
+  "M2 head x Servo - upper lid": [
+   13.104,
+   -5.0
+  ]
+ },
+ "upper socket (2 mm plate)": {
+  "plate x own horn (cut back)": [
+   0.096,
+   -5.0
+  ],
+  "plate x oak front (as built)": [
+   0.517,
+   -5.0
+  ],
+  "plate x Front frame (6082)": [
+   0.517,
+   -5.0
+  ],
+  "plate x Back cover (PC)": [
+   0.752,
+   50.0
+  ],
+  "plate x Servo - upper lid": [
+   1.015,
+   32.5
+  ],
+  "plate x milled back: eye_back_wood": [
+   1.029,
+   50.0
+  ],
+  "plate x other lid": [
+   1.3,
+   50.0
+  ]
+ },
+ "lower link, aluminium 2.0": {
+  "plate x Servo - upper lid": [
+   0.04,
+   -50.0
+  ],
+  "plate x own lid (crank)": [
+   0.25,
+   -50.0
+  ],
+  "plate x oak front (as built)": [
+   0.35,
+   0.0
+  ],
+  "plate x Front frame (6082)": [
+   0.35,
+   0.0
+  ],
+  "M2 head x oak front (as built)": [
+   0.4,
+   -50.0
+  ],
+  "M2 head x Front frame (6082)": [
+   0.4,
+   -50.0
+  ],
+  "plate x Pitch drive": [
+   0.683,
+   -12.5
+  ],
+  "M2 head x Pitch drive": [
+   0.968,
+   -40.0
+  ],
+  "M2 head x Servo - upper lid": [
+   1.98,
+   -50.0
+  ],
+  "plate x own horn (cut back)": [
+   2.1,
+   -50.0
+  ],
+  "M2 head x own lid (crank)": [
+   2.25,
+   -50.0
+  ],
+  "plate x Gimbal ring (pitch)": [
+   2.296,
+   2.5
+  ],
+  "plate x Back cover (PC)": [
+   2.636,
+   -50.0
+  ],
+  "M2 head x Gimbal ring (pitch)": [
+   2.65,
+   -17.5
+  ],
+  "plate x milled back: eye_back_wood": [
+   2.669,
+   -50.0
+  ],
+  "M2 head x Servo - pitch": [
+   3.748,
+   5.0
+  ],
+  "M2 head x Back cover (PC)": [
+   3.935,
+   -50.0
+  ],
+  "M2 head x milled back: eye_back_wood": [
+   3.935,
+   -50.0
+  ],
+  "M2 head x Servo - yaw": [
+   5.221,
+   5.0
+  ],
+  "plate x Servo - pitch": [
+   5.472,
+   -37.5
+  ],
+  "M2 head x other lid": [
+   11.5,
+   5.0
+  ],
+  "M2 head x own horn (cut back)": [
+   12.828,
+   -50.0
+  ],
+  "M2 head x Servo - lower lid": [
+   13.811,
+   -50.0
+  ]
+ },
+ "lower link, printed 1.6 (v63)": {
+  "plate x Servo - upper lid": [
+   0.04,
+   -50.0
+  ],
+  "plate x own lid (crank)": [
+   0.45,
+   -50.0
+  ],
+  "plate x oak front (as built)": [
+   0.5,
+   0.0
+  ],
+  "plate x Front frame (6082)": [
+   0.5,
+   0.0
+  ],
+  "M2 head x oak front (as built)": [
+   0.6,
+   -50.0
+  ],
+  "M2 head x Front frame (6082)": [
+   0.6,
+   -50.0
+  ],
+  "plate x Pitch drive": [
+   0.775,
+   -12.5
+  ],
+  "M2 head x Pitch drive": [
+   0.968,
+   -40.0
+  ],
+  "M2 head x Servo - upper lid": [
+   1.98,
+   -50.0
+  ],
+  "M2 head x own lid (crank)": [
+   2.05,
+   5.0
+  ],
+  "plate x Gimbal ring (pitch)": [
+   2.296,
+   2.5
+  ],
+  "plate x own horn (cut back)": [
+   2.3,
+   -7.5
+  ],
+  "plate x Back cover (PC)": [
+   2.636,
+   -50.0
+  ],
+  "M2 head x Gimbal ring (pitch)": [
+   2.65,
+   -47.5
+  ],
+  "plate x milled back: eye_back_wood": [
+   2.677,
+   -50.0
+  ],
+  "M2 head x Servo - pitch": [
+   3.866,
+   -5.0
+  ],
+  "M2 head x Back cover (PC)": [
+   3.935,
+   -50.0
+  ],
+  "M2 head x milled back: eye_back_wood": [
+   3.935,
+   -50.0
+  ],
+  "M2 head x Servo - yaw": [
+   5.221,
+   5.0
+  ],
+  "plate x Servo - pitch": [
+   5.528,
+   -37.5
+  ],
+  "M2 head x other lid": [
+   11.3,
+   5.0
+  ],
+  "M2 head x own horn (cut back)": [
+   12.828,
+   -50.0
+  ],
+  "M2 head x Servo - lower lid": [
+   13.832,
+   -50.0
+  ]
+ },
+ "lower socket (2 mm plate)": {
+  "plate x own horn (cut back)": [
+   0.096,
+   -50.0
+  ],
+  "plate x oak front (as built)": [
+   0.517,
+   5.0
+  ],
+  "plate x Front frame (6082)": [
+   0.517,
+   5.0
+  ],
+  "plate x Servo - upper lid": [
+   0.751,
+   2.5
+  ],
+  "plate x Back cover (PC)": [
+   0.752,
+   -50.0
+  ],
+  "plate x Servo - lower lid": [
+   1.015,
+   0.0
+  ],
+  "plate x milled back: eye_back_wood": [
+   1.029,
+   -50.0
+  ]
+ },
+ "upper socket x lower socket (36 pose pairs)": [
+  Infinity,
+  null
+ ],
+ "yaw crank (2 mm plate)": {
+  "plate x own horn": [
+   0.096,
+   36.0
+  ],
+  "plate x Back cover (PC)": [
+   0.433,
+   -36.0
+  ],
+  "plate x milled back: eye_back_wood": [
+   0.544,
+   -36.0
+  ],
+  "plate x Servo - yaw": [
+   1.015,
+   36.0
+  ],
+  "plate x Servo - pitch": [
+   1.691,
+   -36.0
+  ]
+ }
+}

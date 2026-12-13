@@ -18,7 +18,7 @@ import adsk.core
 import adsk.fusion
 
 HB = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(PATH)) if 'PATH' in globals()
-                                   else '/Users/kai/Documents/SideProjects/Gizmo/mechanical/headband/docs/next-pass',
+                                   else '/Users/kai/Documents/SideProjects/Gizmo/hardware/cad/headband/docs/next-pass',
                                    '..', '..'))
 STL = os.path.join(HB, 'stl')
 PLACED = os.path.join(STL, 'placed_for_fusion')
@@ -35,6 +35,9 @@ FILES = {
     'wood_plate1_short_L': (os.path.join(ENGRAVED, 'wood_plate1_short_L.stl'), 'wood_plate1_L'),
     'pad_cap_v4': (os.path.join(STL, 'pad_cap.stl'), None),
     'band_v4_short': (os.path.join(STL, 'band_v3_short.stl'), None),
+    # the long band AS PRINTED, re-tessellated coarse by placed_for_fusion.py, shown in place of the native solid
+    # band_v4_long_solid (hidden: its elastic anchors are still centred, ../handoff.md). The component keeps both.
+    'band_v4_long': (os.path.join(PLACED, 'band_v4_long_display.stl'), None),
     'pod_forehead_R': (os.path.join(PLACED, 'pod_forehead_R.stl'), None),
     'pod_forehead_L': (os.path.join(PLACED, 'pod_forehead_L.stl'), None),
     'arm_rim_R': (os.path.join(PLACED, 'arm_rim_R.stl'), None),
@@ -42,9 +45,15 @@ FILES = {
     'arm_mastoid_R': (os.path.join(PLACED, 'arm_mastoid_R.stl'), None),
     'arm_mastoid_L': (os.path.join(PLACED, 'arm_mastoid_L.stl'), None),
     'pod_bias': (os.path.join(PLACED, 'pod_bias.stl'), None),
+    # The under-eye arms (arm_infraorbital_R/L and their _formed copies) were here from 2026-12-09 to 2026-12-12.
+    # Retired with their band station (../under-eye-arms.md, "Retired, 2026-12-12"): nothing re-imports them,
+    # and in the document their components are to be hidden, not deleted. Their last files are in
+    # stl/placed_for_fusion/superseded/third_set_2026-12-12/. wood_plate1_* above are the shorter covers again.
     'assembly_v4': (os.path.join(PLACED, 'assembly_v4.stl'), None),
 }
 TOL = 0.02   # mm, bounding box against the file
+# the mesh body's name where it is not the component's (band_v4_long also holds the native solid)
+MESH_NAME = {'band_v4_long': 'band_v4_long (as printed, display mesh)'}
 
 
 def _stl_box(path):
@@ -128,7 +137,7 @@ def reimport(names):
             e.deleteMe()
         if comp.meshBodies.count != 1:
             raise RuntimeError('%s ended with %d mesh bodies' % (name, comp.meshBodies.count))
-        body.name = name
+        body.name = MESH_NAME.get(name, name)
         if look is not None:
             body.appearance = look
         if created:

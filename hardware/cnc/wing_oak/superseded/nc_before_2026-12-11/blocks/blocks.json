@@ -1,0 +1,141 @@
+{
+ "job": "blocks",
+ "blank": [
+  46,
+  140,
+  21.5
+ ],
+ "parts": [
+  "wing_block_R",
+  "wing_block_L"
+ ],
+ "thick": 20.0,
+ "top_inside": [
+  3.7,
+  6.9,
+  10.1,
+  13.3,
+  16.5
+ ],
+ "top_outline": [
+  6.0,
+  11.5
+ ],
+ "top_floors": [
+  6.495,
+  16.395,
+  6.495,
+  16.395
+ ],
+ "open_slots_top": [
+  {
+   "x": 23.0,
+   "y": 7.1,
+   "depth": 6.495,
+   "mm2": 70.7
+  },
+  {
+   "x": 23.0,
+   "y": 132.8,
+   "depth": 6.495,
+   "mm2": 70.7
+  },
+  {
+   "x": 23.3,
+   "y": 15.4,
+   "depth": 16.395,
+   "mm2": 301.5
+  },
+  {
+   "x": 23.3,
+   "y": 124.5,
+   "depth": 16.395,
+   "mm2": 301.5
+  }
+ ],
+ "rest_islands_top": [],
+ "rest_islands_skipped_top": [],
+ "tool_loads_top": 4,
+ "rapids_into_wood_top": 0,
+ "air_dropped_top": [
+  42,
+  112
+ ],
+ "faced_bottom": 0.5,
+ "open_slots_bottom": [
+  {
+   "x": 25.1,
+   "y": 40.1,
+   "depth": 14.995,
+   "mm2": 1007.0
+  },
+  {
+   "x": 25.1,
+   "y": 99.8,
+   "depth": 14.995,
+   "mm2": 1007.0
+  }
+ ],
+ "rest_islands_bottom": [],
+ "rest_islands_skipped_bottom": [],
+ "bottom_inside": [
+  3.43,
+  6.36,
+  9.29,
+  12.22,
+  15.15
+ ],
+ "bottom_outline": [
+  5.25,
+  10.0
+ ],
+ "free": [
+  11.0,
+  12.0
+ ],
+ "meet_model_z": 12.0,
+ "bottom_floors": [
+  0.995,
+  14.995,
+  0.995,
+  14.995
+ ],
+ "tool_loads_bottom": 3,
+ "rapids_into_wood_bottom": 0,
+ "air_dropped_bottom": [
+  113,
+  292
+ ],
+ "feed_by_load_top": "blocks_TOP.cnc: 947 moves slowed; worst bite was 1.31 mm3 a turn at line 2505; 18.7 min -> 18.8 min",
+ "feed_by_load_bottom": "blocks_BOTTOM_page.cnc: 2127 moves slowed; worst bite was 1.60 mm3 a turn at line 9984; 36.5 min -> 36.7 min",
+ "drill_by_hand": [
+  {
+   "what": "wing_block_R M2 pilot",
+   "d": 1.6,
+   "depth": 6.0,
+   "side": "top"
+  },
+  {
+   "what": "wing_block_R M2 pilot",
+   "d": 1.6,
+   "depth": 6.0,
+   "side": "top"
+  },
+  {
+   "what": "wing_block_L M2 pilot",
+   "d": 1.6,
+   "depth": 6.0,
+   "side": "top"
+  },
+  {
+   "what": "wing_block_L M2 pilot",
+   "d": 1.6,
+   "depth": 6.0,
+   "side": "top"
+  }
+ ],
+ "files": [
+  "nc/blocks/blocks_TOP.cnc",
+  "nc/blocks/blocks_BOTTOM_page.cnc"
+ ]
+}

@@ -1,0 +1,1220 @@
+{
+ "program": "hardware/cnc/straps/nc/strap_cross_v2_strip60_T3_T1.cnc",
+ "stock_mm": [
+  60.0,
+  87.0,
+  2.0
+ ],
+ "part_origin_on_strip": [
+  30.0,
+  42.0
+ ],
+ "holes_on_strip": [
+  [
+   8.75,
+   23.5
+  ],
+  [
+   51.25,
+   23.5
+  ]
+ ],
+ "clamp_zones": [
+  {
+   "where": "back-left corner",
+   "x": [
+    0.0,
+    8.0
+   ],
+   "y": [
+    62.75,
+    87.0
+   ]
+  },
+  {
+   "where": "back-right corner",
+   "x": [
+    52.0,
+    60.0
+   ],
+   "y": [
+    62.75,
+    87.0
+   ]
+  },
+  {
+   "where": "front end, across",
+   "x": [
+    0.0,
+    60.0
+   ],
+   "y": [
+    0.0,
+    11.0
+   ]
+  }
+ ],
+ "time": "strap_cross_v2_strip60_T3_T1.cnc: 7.4 min",
+ "time_detail": "strap_cross_v2_strip60_T3_T1.cnc: 7.4 min\n  cut          6.9 min    93%      3708 mm     456 moves\n  plunge       0.0 min     1%         8 mm      17 moves\n  lift         0.1 min     2%        80 mm      13 moves\n  traverse     0.3 min     4%       316 mm      10 moves\n  descend      0.1 min     1%        47 mm      12 moves\n  not cutting: 0.5 min (7%)\n  per section (min: cut / everything else, lifts):\n      0.3    0.2 /   0.0      1  Countersink at X8.75 Y23.50 - in on a helix, then 8 circles, tip down 0.2 a circle to -1.5\n      0.3    0.2 /   0.1      2  Countersink at X51.25 Y23.50 - in on a helix, then 8 circles, tip down 0.2 a circle to -1.\n      0.3    0.1 /   0.1      2  Holes - 2 x 3.4 bored through: helix r 0.1125, 0.10 a turn at F300, one full turn at the b\n      0.6    0.6 /   0.0      1  elastic slot, right, 24.6 x 4.0: ramps round it, 5 laps at F500, 0.15 left, then one climb\n      0.6    0.6 /   0.0      1  elastic slot, left, 24.6 x 4.0: ramps round it, 5 laps at F500, 0.15 left, then one climb \n      0.6    0.6 /   0.0      1  overhead slot, lower, 24.6 x 4.0: ramps round it, 5 laps at F500, 0.15 left, then one clim\n      0.6    0.6 /   0.0      1  overhead slot, upper, 24.6 x 4.0: ramps round it, 5 laps at F500, 0.15 left, then one clim\n      0.8    0.7 /   0.1      2  Long edges beside the lobe - the cutter centred on each edge, Y16.5 to Y31.0, ramp down 6 \n      1.4    1.4 /   0.0      0  Outline - roughing to -1.5, 0.5 a lap, F500\n      0.5    0.5 /   0.0      0  Outline - freeing, lap down to -1.75\n      0.5    0.5 /   0.0      0  Outline - freeing, lap down to -2.00\n      0.9    0.9 /   0.0      0  Outline - freeing, lap down to -2.15\n      0.2    0.2 /   0.0      2  Outline - finishing lap, full depth, F1200, 10000 rpm\n",
+ "checks": {
+  "overcut_on_the_flat_plate_max_mm": 0.0,
+  "through_in_every_slot_hole_and_round_the_outline": true,
+  "metal_left_where_it_should_be_cut_max_mm": -0.15,
+  "edge_geometry": {
+   "edge_pass_centre_y": [
+    16.5,
+    31.0
+   ],
+   "overhang": 1.5875,
+   "outside_y": [
+    14.91,
+    32.59
+   ],
+   "channel_overhang_rough": 0.575,
+   "channel_overhang_finish": 0.425,
+   "channel_outside_y": [
+    18.7,
+    29.1
+   ],
+   "part_to_long_edges": 2.75,
+   "keep_clear_y": [
+    12,
+    35
+   ],
+   "part_to_edge_pass": 1.16
+  },
+  "as_drawn": {
+   "case": "as drawn: 60 strip, zero right",
+   "strip_width": 60.0,
+   "zero_error_xy": [
+    0.0,
+    0.0
+   ],
+   "part_edge_to_strip_edge_min": 2.75,
+   "overcut_max": -0.0,
+   "through_all_round": true,
+   "pieces": 3,
+   "waste_pieces": [
+    {
+     "area_mm2": 1017.99,
+     "centre": [
+      30.0,
+      66.0
+     ],
+     "clamped_by": [
+      "back-left corner",
+      "back-right corner"
+     ]
+    },
+    {
+     "area_mm2": 861.75,
+     "centre": [
+      30.0,
+      7.2
+     ],
+     "clamped_by": [
+      "front end, across"
+     ]
+    }
+   ],
+   "loose_pieces": [],
+   "clamp_gap_min": {
+    "back-left corner": 3.3,
+    "back-right corner": 3.3,
+    "front end, across": 3.3
+   },
+   "cutter_outside_left_edge": 1.587,
+   "cutter_outside_right_edge": 1.587,
+   "cutter_outside_y": [
+    14.91,
+    32.59
+   ],
+   "rapids_that_cut": 0,
+   "thin_waste_longest": {
+    "length": 0.36,
+    "x": 1.6,
+    "y": 16.1,
+    "to_the_part": 3.25
+   },
+   "thin_waste_bits": 10,
+   "verdict": "good",
+   "promised_good": true
+  },
+  "stated_vs_simulated_overhang": {
+   "stated": 1.5875,
+   "simulated": 1.587,
+   "stated_y": [
+    14.91,
+    32.59
+   ],
+   "simulated_y": [
+    14.91,
+    32.59
+   ]
+  },
+  "zero_and_width_cases": [
+   {
+    "case": "59.5 strip, zeroed on its left edge",
+    "strip_width": 59.5,
+    "zero_error_xy": [
+     0.0,
+     0.0
+    ],
+    "part_edge_to_strip_edge_min": 2.25,
+    "overcut_max": -0.0,
+    "through_all_round": true,
+    "pieces": 3,
+    "waste_pieces": [
+     {
+      "area_mm2": 990.79,
+      "centre": [
+       29.2,
+       66.1
+      ],
+      "clamped_by": [
+       "back-left corner",
+       "back-right corner"
+      ]
+     },
+     {
+      "area_mm2": 854.25,
+      "centre": [
+       29.7,
+       7.2
+      ],
+      "clamped_by": [
+       "front end, across"
+      ]
+     }
+    ],
+    "loose_pieces": [],
+    "clamp_gap_min": {
+     "back-left corner": 3.3,
+     "back-right corner": 2.8,
+     "front end, across": 3.3
+    },
+    "cutter_outside_left_edge": 1.587,
+    "cutter_outside_right_edge": 2.087,
+    "cutter_outside_y": [
+     14.91,
+     32.59
+    ],
+    "rapids_that_cut": 0,
+    "thin_waste_longest": {
+     "length": 0.36,
+     "x": 1.6,
+     "y": 16.1,
+     "to_the_part": 3.25
+    },
+    "thin_waste_bits": 10,
+    "verdict": "good",
+    "promised_good": true
+   },
+   {
+    "case": "59.0 strip, zeroed on its left edge",
+    "strip_width": 59.0,
+    "zero_error_xy": [
+     0.0,
+     0.0
+    ],
+    "part_edge_to_strip_edge_min": 1.75,
+    "overcut_max": -0.0,
+    "through_all_round": true,
+    "pieces": 3,
+    "waste_pieces": [
+     {
+      "area_mm2": 963.5,
+      "centre": [
+       28.3,
+       66.3
+      ],
+      "clamped_by": [
+       "back-left corner",
+       "back-right corner"
+      ]
+     },
+     {
+      "area_mm2": 846.66,
+      "centre": [
+       29.5,
+       7.2
+      ],
+      "clamped_by": [
+       "front end, across"
+      ]
+     }
+    ],
+    "loose_pieces": [],
+    "clamp_gap_min": {
+     "back-left corner": 3.3,
+     "back-right corner": 2.3,
+     "front end, across": 3.3
+    },
+    "cutter_outside_left_edge": 1.587,
+    "cutter_outside_right_edge": 2.587,
+    "cutter_outside_y": [
+     14.91,
+     32.59
+    ],
+    "rapids_that_cut": 0,
+    "thin_waste_longest": {
+     "length": 0.36,
+     "x": 1.6,
+     "y": 16.1,
+     "to_the_part": 3.25
+    },
+    "thin_waste_bits": 8,
+    "verdict": "good",
+    "promised_good": true
+   },
+   {
+    "case": "60.5 strip, zeroed on its left edge",
+    "strip_width": 60.5,
+    "zero_error_xy": [
+     0.0,
+     0.0
+    ],
+    "part_edge_to_strip_edge_min": 2.75,
+    "overcut_max": -0.0,
+    "through_all_round": true,
+    "pieces": 3,
+    "waste_pieces": [
+     {
+      "area_mm2": 1045.19,
+      "centre": [
+       30.8,
+       65.8
+      ],
+      "clamped_by": [
+       "back-left corner",
+       "back-right corner"
+      ]
+     },
+     {
+      "area_mm2": 869.25,
+      "centre": [
+       30.3,
+       7.2
+      ],
+      "clamped_by": [
+       "front end, across"
+      ]
+     }
+    ],
+    "loose_pieces": [],
+    "clamp_gap_min": {
+     "back-left corner": 3.3,
+     "back-right corner": 3.76,
+     "front end, across": 3.3
+    },
+    "cutter_outside_left_edge": 1.587,
+    "cutter_outside_right_edge": 1.087,
+    "cutter_outside_y": [
+     14.91,
+     32.59
+    ],
+    "rapids_that_cut": 0,
+    "thin_waste_longest": {
+     "length": 0.36,
+     "x": 1.6,
+     "y": 16.1,
+     "to_the_part": 3.25
+    },
+    "thin_waste_bits": 10,
+    "verdict": "good",
+    "promised_good": true
+   },
+   {
+    "case": "60.7 strip, zeroed on its left edge",
+    "strip_width": 60.7,
+    "zero_error_xy": [
+     0.0,
+     0.0
+    ],
+    "part_edge_to_strip_edge_min": 2.75,
+    "overcut_max": -0.0,
+    "through_all_round": true,
+    "pieces": 3,
+    "waste_pieces": [
+     {
+      "area_mm2": 1056.08,
+      "centre": [
+       31.1,
+       65.8
+      ],
+      "clamped_by": [
+       "back-left corner",
+       "back-right corner"
+      ]
+     },
+     {
+      "area_mm2": 872.26,
+      "centre": [
+       30.4,
+       7.2
+      ],
+      "clamped_by": [
+       "front end, across"
+      ]
+     }
+    ],
+    "loose_pieces": [],
+    "clamp_gap_min": {
+     "back-left corner": 3.3,
+     "back-right corner": 3.85,
+     "front end, across": 3.3
+    },
+    "cutter_outside_left_edge": 1.587,
+    "cutter_outside_right_edge": 0.887,
+    "cutter_outside_y": [
+     14.91,
+     32.59
+    ],
+    "rapids_that_cut": 0,
+    "thin_waste_longest": {
+     "length": 0.36,
+     "x": 1.6,
+     "y": 16.1,
+     "to_the_part": 3.25
+    },
+    "thin_waste_bits": 10,
+    "verdict": "good",
+    "promised_good": true
+   },
+   {
+    "case": "61.0 strip, zeroed on its left edge",
+    "strip_width": 61.0,
+    "zero_error_xy": [
+     0.0,
+     0.0
+    ],
+    "part_edge_to_strip_edge_min": 2.75,
+    "overcut_max": -0.0,
+    "through_all_round": true,
+    "pieces": 3,
+    "waste_pieces": [
+     {
+      "area_mm2": 1072.45,
+      "centre": [
+       31.6,
+       65.7
+      ],
+      "clamped_by": [
+       "back-left corner",
+       "back-right corner"
+      ]
+     },
+     {
+      "area_mm2": 876.81,
+      "centre": [
+       30.5,
+       7.2
+      ],
+      "clamped_by": [
+       "front end, across"
+      ]
+     }
+    ],
+    "loose_pieces": [],
+    "clamp_gap_min": {
+     "back-left corner": 3.3,
+     "back-right corner": 4.0,
+     "front end, across": 3.3
+    },
+    "cutter_outside_left_edge": 1.587,
+    "cutter_outside_right_edge": 0.587,
+    "cutter_outside_y": [
+     14.91,
+     32.59
+    ],
+    "rapids_that_cut": 0,
+    "thin_waste_longest": {
+     "length": 0.36,
+     "x": 1.6,
+     "y": 16.1,
+     "to_the_part": 3.25
+    },
+    "thin_waste_bits": 10,
+    "verdict": "good",
+    "promised_good": true
+   },
+   {
+    "case": "X zero 0.5 left of the edge",
+    "strip_width": 60.0,
+    "zero_error_xy": [
+     -0.5,
+     0.0
+    ],
+    "part_edge_to_strip_edge_min": 2.25,
+    "overcut_max": -0.0,
+    "through_all_round": true,
+    "pieces": 3,
+    "waste_pieces": [
+     {
+      "area_mm2": 1017.99,
+      "centre": [
+       31.1,
+       66.0
+      ],
+      "clamped_by": [
+       "back-left corner",
+       "back-right corner"
+      ]
+     },
+     {
+      "area_mm2": 861.75,
+      "centre": [
+       30.0,
+       7.2
+      ],
+      "clamped_by": [
+       "front end, across"
+      ]
+     }
+    ],
+    "loose_pieces": [],
+    "clamp_gap_min": {
+     "back-left corner": 2.8,
+     "back-right corner": 3.76,
+     "front end, across": 3.3
+    },
+    "cutter_outside_left_edge": 2.087,
+    "cutter_outside_right_edge": 1.087,
+    "cutter_outside_y": [
+     14.99,
+     32.51
+    ],
+    "rapids_that_cut": 0,
+    "thin_waste_longest": {
+     "length": 0.36,
+     "x": 1.1,
+     "y": 16.1,
+     "to_the_part": 3.25
+    },
+    "thin_waste_bits": 10,
+    "verdict": "good",
+    "promised_good": true
+   },
+   {
+    "case": "X zero 0.5 right of the edge",
+    "strip_width": 60.0,
+    "zero_error_xy": [
+     0.5,
+     0.0
+    ],
+    "part_edge_to_strip_edge_min": 2.25,
+    "overcut_max": -0.0,
+    "through_all_round": true,
+    "pieces": 3,
+    "waste_pieces": [
+     {
+      "area_mm2": 1017.99,
+      "centre": [
+       28.9,
+       66.0
+      ],
+      "clamped_by": [
+       "back-left corner",
+       "back-right corner"
+      ]
+     },
+     {
+      "area_mm2": 861.75,
+      "centre": [
+       30.0,
+       7.2
+      ],
+      "clamped_by": [
+       "front end, across"
+      ]
+     }
+    ],
+    "loose_pieces": [],
+    "clamp_gap_min": {
+     "back-left corner": 3.76,
+     "back-right corner": 2.8,
+     "front end, across": 3.3
+    },
+    "cutter_outside_left_edge": 1.087,
+    "cutter_outside_right_edge": 2.087,
+    "cutter_outside_y": [
+     14.99,
+     32.51
+    ],
+    "rapids_that_cut": 0,
+    "thin_waste_longest": {
+     "length": 0.36,
+     "x": 2.1,
+     "y": 16.1,
+     "to_the_part": 3.25
+    },
+    "thin_waste_bits": 10,
+    "verdict": "good",
+    "promised_good": true
+   },
+   {
+    "case": "X zero 0.7 left of the edge",
+    "strip_width": 60.0,
+    "zero_error_xy": [
+     -0.7,
+     0.0
+    ],
+    "part_edge_to_strip_edge_min": 2.05,
+    "overcut_max": -0.0,
+    "through_all_round": true,
+    "pieces": 3,
+    "waste_pieces": [
+     {
+      "area_mm2": 1017.8,
+      "centre": [
+       31.5,
+       66.0
+      ],
+      "clamped_by": [
+       "back-left corner",
+       "back-right corner"
+      ]
+     },
+     {
+      "area_mm2": 861.52,
+      "centre": [
+       30.0,
+       7.2
+      ],
+      "clamped_by": [
+       "front end, across"
+      ]
+     }
+    ],
+    "loose_pieces": [],
+    "clamp_gap_min": {
+     "back-left corner": 2.6,
+     "back-right corner": 3.85,
+     "front end, across": 3.3
+    },
+    "cutter_outside_left_edge": 2.287,
+    "cutter_outside_right_edge": 0.887,
+    "cutter_outside_y": [
+     15.08,
+     32.42
+    ],
+    "rapids_that_cut": 0,
+    "thin_waste_longest": {
+     "length": 0.36,
+     "x": 0.9,
+     "y": 31.8,
+     "to_the_part": 3.32
+    },
+    "thin_waste_bits": 10,
+    "verdict": "good",
+    "promised_good": true
+   },
+   {
+    "case": "X zero 0.7 right of the edge",
+    "strip_width": 60.0,
+    "zero_error_xy": [
+     0.7,
+     0.0
+    ],
+    "part_edge_to_strip_edge_min": 2.05,
+    "overcut_max": -0.0,
+    "through_all_round": true,
+    "pieces": 3,
+    "waste_pieces": [
+     {
+      "area_mm2": 1018.09,
+      "centre": [
+       28.5,
+       66.0
+      ],
+      "clamped_by": [
+       "back-left corner",
+       "back-right corner"
+      ]
+     },
+     {
+      "area_mm2": 861.87,
+      "centre": [
+       30.0,
+       7.2
+      ],
+      "clamped_by": [
+       "front end, across"
+      ]
+     }
+    ],
+    "loose_pieces": [],
+    "clamp_gap_min": {
+     "back-left corner": 3.85,
+     "back-right corner": 2.6,
+     "front end, across": 3.3
+    },
+    "cutter_outside_left_edge": 0.887,
+    "cutter_outside_right_edge": 2.288,
+    "cutter_outside_y": [
+     15.08,
+     32.42
+    ],
+    "rapids_that_cut": 0,
+    "thin_waste_longest": {
+     "length": 0.36,
+     "x": 0.1,
+     "y": 15.0,
+     "to_the_part": 5.66
+    },
+    "thin_waste_bits": 10,
+    "verdict": "good",
+    "promised_good": true
+   },
+   {
+    "case": "X zero 1.0 left of the edge",
+    "strip_width": 60.0,
+    "zero_error_xy": [
+     -1.0,
+     0.0
+    ],
+    "part_edge_to_strip_edge_min": 1.75,
+    "overcut_max": -0.0,
+    "through_all_round": true,
+    "pieces": 3,
+    "waste_pieces": [
+     {
+      "area_mm2": 1017.99,
+      "centre": [
+       32.2,
+       66.0
+      ],
+      "clamped_by": [
+       "back-left corner",
+       "back-right corner"
+      ]
+     },
+     {
+      "area_mm2": 861.75,
+      "centre": [
+       30.1,
+       7.2
+      ],
+      "clamped_by": [
+       "front end, across"
+      ]
+     }
+    ],
+    "loose_pieces": [],
+    "clamp_gap_min": {
+     "back-left corner": 2.3,
+     "back-right corner": 4.0,
+     "front end, across": 3.3
+    },
+    "cutter_outside_left_edge": 2.587,
+    "cutter_outside_right_edge": 0.587,
+    "cutter_outside_y": [
+     15.27,
+     32.23
+    ],
+    "rapids_that_cut": 0,
+    "thin_waste_longest": {
+     "length": 0.36,
+     "x": 0.6,
+     "y": 16.1,
+     "to_the_part": 3.25
+    },
+    "thin_waste_bits": 8,
+    "verdict": "good",
+    "promised_good": true
+   },
+   {
+    "case": "X zero 1.0 right of the edge",
+    "strip_width": 60.0,
+    "zero_error_xy": [
+     1.0,
+     0.0
+    ],
+    "part_edge_to_strip_edge_min": 1.75,
+    "overcut_max": -0.0,
+    "through_all_round": true,
+    "pieces": 3,
+    "waste_pieces": [
+     {
+      "area_mm2": 1017.99,
+      "centre": [
+       27.8,
+       66.0
+      ],
+      "clamped_by": [
+       "back-left corner",
+       "back-right corner"
+      ]
+     },
+     {
+      "area_mm2": 861.75,
+      "centre": [
+       30.0,
+       7.2
+      ],
+      "clamped_by": [
+       "front end, across"
+      ]
+     }
+    ],
+    "loose_pieces": [],
+    "clamp_gap_min": {
+     "back-left corner": 4.0,
+     "back-right corner": 2.3,
+     "front end, across": 3.3
+    },
+    "cutter_outside_left_edge": 0.587,
+    "cutter_outside_right_edge": 2.587,
+    "cutter_outside_y": [
+     15.27,
+     32.23
+    ],
+    "rapids_that_cut": 0,
+    "thin_waste_longest": {
+     "length": 0.36,
+     "x": 0.1,
+     "y": 15.2,
+     "to_the_part": 5.76
+    },
+    "thin_waste_bits": 8,
+    "verdict": "good",
+    "promised_good": true
+   },
+   {
+    "case": "Y zero 0.5 short of the end",
+    "strip_width": 60.0,
+    "zero_error_xy": [
+     0.0,
+     0.5
+    ],
+    "part_edge_to_strip_edge_min": 2.75,
+    "overcut_max": -0.0,
+    "through_all_round": true,
+    "pieces": 3,
+    "waste_pieces": [
+     {
+      "area_mm2": 987.99,
+      "centre": [
+       30.0,
+       65.8
+      ],
+      "clamped_by": [
+       "back-left corner",
+       "back-right corner"
+      ]
+     },
+     {
+      "area_mm2": 891.75,
+      "centre": [
+       30.0,
+       7.4
+      ],
+      "clamped_by": [
+       "front end, across"
+      ]
+     }
+    ],
+    "loose_pieces": [],
+    "clamp_gap_min": {
+     "back-left corner": 3.09,
+     "back-right corner": 3.09,
+     "front end, across": 3.8
+    },
+    "cutter_outside_left_edge": 1.587,
+    "cutter_outside_right_edge": 1.587,
+    "cutter_outside_y": [
+     15.41,
+     33.09
+    ],
+    "rapids_that_cut": 0,
+    "thin_waste_longest": {
+     "length": 0.36,
+     "x": 1.6,
+     "y": 16.6,
+     "to_the_part": 3.25
+    },
+    "thin_waste_bits": 10,
+    "verdict": "good",
+    "promised_good": true
+   },
+   {
+    "case": "Y zero 0.5 past the end",
+    "strip_width": 60.0,
+    "zero_error_xy": [
+     0.0,
+     -0.5
+    ],
+    "part_edge_to_strip_edge_min": 2.75,
+    "overcut_max": -0.0,
+    "through_all_round": true,
+    "pieces": 3,
+    "waste_pieces": [
+     {
+      "area_mm2": 1047.99,
+      "centre": [
+       30.0,
+       66.1
+      ],
+      "clamped_by": [
+       "back-left corner",
+       "back-right corner"
+      ]
+     },
+     {
+      "area_mm2": 831.75,
+      "centre": [
+       30.0,
+       6.9
+      ],
+      "clamped_by": [
+       "front end, across"
+      ]
+     }
+    ],
+    "loose_pieces": [],
+    "clamp_gap_min": {
+     "back-left corner": 3.3,
+     "back-right corner": 3.3,
+     "front end, across": 2.8
+    },
+    "cutter_outside_left_edge": 1.587,
+    "cutter_outside_right_edge": 1.587,
+    "cutter_outside_y": [
+     14.41,
+     32.09
+    ],
+    "rapids_that_cut": 0,
+    "thin_waste_longest": {
+     "length": 0.36,
+     "x": 1.6,
+     "y": 15.5,
+     "to_the_part": 3.25
+    },
+    "thin_waste_bits": 10,
+    "verdict": "good",
+    "promised_good": true
+   },
+   {
+    "case": "59.5 strip and X zero 0.5 right: both toward the narrow side",
+    "strip_width": 59.5,
+    "zero_error_xy": [
+     0.5,
+     0.0
+    ],
+    "part_edge_to_strip_edge_min": 1.75,
+    "overcut_max": -0.0,
+    "through_all_round": true,
+    "pieces": 3,
+    "waste_pieces": [
+     {
+      "area_mm2": 990.7,
+      "centre": [
+       28.1,
+       66.1
+      ],
+      "clamped_by": [
+       "back-left corner",
+       "back-right corner"
+      ]
+     },
+     {
+      "area_mm2": 854.16,
+      "centre": [
+       29.7,
+       7.2
+      ],
+      "clamped_by": [
+       "front end, across"
+      ]
+     }
+    ],
+    "loose_pieces": [],
+    "clamp_gap_min": {
+     "back-left corner": 3.76,
+     "back-right corner": 2.3,
+     "front end, across": 3.3
+    },
+    "cutter_outside_left_edge": 1.087,
+    "cutter_outside_right_edge": 2.587,
+    "cutter_outside_y": [
+     14.99,
+     32.51
+    ],
+    "rapids_that_cut": 0,
+    "thin_waste_longest": {
+     "length": 0.36,
+     "x": 2.1,
+     "y": 16.1,
+     "to_the_part": 3.25
+    },
+    "thin_waste_bits": 8,
+    "verdict": "good",
+    "promised_good": true
+   },
+   {
+    "case": "60.5 strip and X zero 0.5 left: both toward the wide side",
+    "strip_width": 60.5,
+    "zero_error_xy": [
+     -0.5,
+     0.0
+    ],
+    "part_edge_to_strip_edge_min": 2.25,
+    "overcut_max": -0.0,
+    "through_all_round": true,
+    "pieces": 3,
+    "waste_pieces": [
+     {
+      "area_mm2": 1045.25,
+      "centre": [
+       31.9,
+       65.8
+      ],
+      "clamped_by": [
+       "back-left corner",
+       "back-right corner"
+      ]
+     },
+     {
+      "area_mm2": 869.31,
+      "centre": [
+       30.3,
+       7.2
+      ],
+      "clamped_by": [
+       "front end, across"
+      ]
+     }
+    ],
+    "loose_pieces": [],
+    "clamp_gap_min": {
+     "back-left corner": 2.8,
+     "back-right corner": 4.0,
+     "front end, across": 3.3
+    },
+    "cutter_outside_left_edge": 2.087,
+    "cutter_outside_right_edge": 0.587,
+    "cutter_outside_y": [
+     14.99,
+     32.51
+    ],
+    "rapids_that_cut": 0,
+    "thin_waste_longest": {
+     "length": 0.36,
+     "x": 1.1,
+     "y": 16.1,
+     "to_the_part": 3.25
+    },
+    "thin_waste_bits": 10,
+    "verdict": "good",
+    "promised_good": true
+   },
+   {
+    "case": "62.0 strip: too wide, a thin wall stands along the edge",
+    "strip_width": 62.0,
+    "zero_error_xy": [
+     0.0,
+     0.0
+    ],
+    "part_edge_to_strip_edge_min": 2.75,
+    "overcut_max": -0.0,
+    "through_all_round": true,
+    "pieces": 2,
+    "waste_pieces": [
+     {
+      "area_mm2": 2026.42,
+      "centre": [
+       32.3,
+       39.6
+      ],
+      "clamped_by": [
+       "back-left corner",
+       "back-right corner",
+       "front end, across"
+      ]
+     }
+    ],
+    "loose_pieces": [],
+    "clamp_gap_min": {
+     "back-left corner": 3.3,
+     "back-right corner": 4.55,
+     "front end, across": 3.3
+    },
+    "cutter_outside_left_edge": 1.587,
+    "cutter_outside_right_edge": -0.413,
+    "cutter_outside_y": [
+     14.91,
+     32.59
+    ],
+    "rapids_that_cut": 0,
+    "thin_waste_longest": {
+     "length": 15.61,
+     "x": 61.8,
+     "y": 23.8,
+     "to_the_part": 4.3
+    },
+    "thin_waste_bits": 9,
+    "verdict": "spoiled: waste under 0.5 thick runs 15.6 along the edge at Y23.8",
+    "promised_good": false
+   },
+   {
+    "case": "X zero 2.5 right: too far",
+    "strip_width": 60.0,
+    "zero_error_xy": [
+     2.5,
+     0.0
+    ],
+    "part_edge_to_strip_edge_min": 0.25,
+    "overcut_max": -0.0,
+    "through_all_round": true,
+    "pieces": 2,
+    "waste_pieces": [
+     {
+      "area_mm2": 1895.76,
+      "centre": [
+       26.7,
+       38.9
+      ],
+      "clamped_by": [
+       "back-left corner",
+       "back-right corner",
+       "front end, across"
+      ]
+     }
+    ],
+    "loose_pieces": [],
+    "clamp_gap_min": {
+     "back-left corner": 4.84,
+     "back-right corner": 0.8,
+     "front end, across": 3.3
+    },
+    "cutter_outside_left_edge": -0.913,
+    "cutter_outside_right_edge": 4.088,
+    "cutter_outside_y": [
+     15.54,
+     32.26
+    ],
+    "rapids_that_cut": 0,
+    "thin_waste_longest": {
+     "length": 0.45,
+     "x": 59.9,
+     "y": 15.3,
+     "to_the_part": 3.22
+    },
+    "thin_waste_bits": 6,
+    "verdict": "spoiled: the cutter comes 0.80 from the back-right corner clamp zone, 2.0 is the rule",
+    "promised_good": false
+   },
+   {
+    "case": "56 strip: too narrow",
+    "strip_width": 56.0,
+    "zero_error_xy": [
+     0.0,
+     0.0
+    ],
+    "part_edge_to_strip_edge_min": -1.25,
+    "overcut_max": -0.0,
+    "through_all_round": true,
+    "pieces": 3,
+    "waste_pieces": [
+     {
+      "area_mm2": 800.37,
+      "centre": [
+       27.9,
+       7.1
+      ],
+      "clamped_by": [
+       "front end, across"
+      ]
+     },
+     {
+      "area_mm2": 799.51,
+      "centre": [
+       22.4,
+       67.7
+      ],
+      "clamped_by": [
+       "back-left corner",
+       "back-right corner"
+      ]
+     }
+    ],
+    "loose_pieces": [],
+    "clamp_gap_min": {
+     "back-left corner": 3.3,
+     "back-right corner": 0.0,
+     "front end, across": 3.3
+    },
+    "cutter_outside_left_edge": 1.587,
+    "cutter_outside_right_edge": 5.587,
+    "cutter_outside_y": [
+     14.71,
+     33.08
+    ],
+    "rapids_that_cut": 0,
+    "thin_waste_longest": {
+     "length": 0.36,
+     "x": 1.6,
+     "y": 16.1,
+     "to_the_part": 3.25
+    },
+    "thin_waste_bits": 8,
+    "verdict": "spoiled: the part runs 1.25 off the strip; the cutter reaches the back-right corner clamp",
+    "promised_good": false
+   }
+  ],
+  "after_the_cut_through": {
+   "cut_through_into_its_final_pieces_in": "Outline - freeing, lap down to -2.15",
+   "pieces_from_then_on": 3,
+   "later_moves_take_from_the_waste": {
+    "cells": 0,
+    "deepest": 0.0,
+    "furthest_in_from_the_cut": 0.0
+   },
+   "pieces_before_that": [
+    [
+     "Outline - roughing to -1.5, 0.5 a lap, F",
+     1
+    ],
+    [
+     "Outline - freeing, lap down to -1.75",
+     1
+    ],
+    [
+     "Outline - freeing, lap down to -2.00",
+     1
+    ]
+   ]
+  },
+  "countersink_vs_design": {
+   "max_metal_left": 0.041,
+   "max_overcut": 0.055,
+   "note": "on a 0.1 grid a 45 deg cone reads up to about 0.07 either way"
+  },
+  "countersink_rim_dia_as_cut": [
+   6.48,
+   6.48
+  ],
+  "rapids_that_cut": 0,
+  "t3_shank_meets_metal": 0,
+  "deepest_cut": -2.15,
+  "zero_0_5_low_rapids_that_cut": 0,
+  "cutting_moves_span_x": [
+   0.0,
+   60.0
+  ],
+  "cutting_moves_span_y": [
+   15.76,
+   83.74
+  ],
+  "cutter_edge_span_x": [
+   -1.59,
+   61.59
+  ],
+  "cutter_edge_span_y": [
+   14.17,
+   85.33
+  ]
+ },
+ "problems": [],
+ "picture": "hardware/cnc/straps/sim_strap_cross_v2_strip60.png"
+}

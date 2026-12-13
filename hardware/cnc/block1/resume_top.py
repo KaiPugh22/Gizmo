@@ -66,7 +66,7 @@ def main():
     pl, ot, sl = H.analyse(A, lambda x, y: (x, y), surf=cut_so_far())
     A = H.make_safe(A, pl, ot, sl)
     print("resume: moves down onto wood made safe %d, steep moves slowed %d, other rapids into wood %d"
-          % (len([k for k in pl if k != "_patch"]), len(sl), len(ot)))
+          % (len([k for k in pl if isinstance(k, int)]), len(sl), len(ot)))
     H.write_program(os.path.join(HERE, "nc", "block1_TOP_resume.cnc"), A)
 
 

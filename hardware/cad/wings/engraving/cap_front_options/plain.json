@@ -1,0 +1,23 @@
+{
+ "design": "plain: no engraving, the chamfer only",
+ "part": "plain",
+ "face": "front cap top, the frame of engraving_caps.front_cap()",
+ "mm_per_pixel": 0.05,
+ "pixels": [
+  1212,
+  710
+ ],
+ "origin_in_part_frame": [
+  -51.6,
+  -12.6
+ ],
+ "black_means_depth_mm": 1.0,
+ "tool": "T2 30 degree V-bit, 0.3 tip, in 6061 (aluminium feeds, lubricant)",
+ "checks": {
+  "nearest_cut_to_edge_mm": null,
+  "required_mm": 2.2,
+  "least_land_mm": null,
+  "deepest_mm": 0.0,
+  "cut_area_mm2": 0.0
+ }
+}

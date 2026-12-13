@@ -1,0 +1,25 @@
+simL.npz pieces at the bed 2 areas [1775.36, 701.58]
+{
+ "L": {
+  "orientation": "id",
+  "iou": 0.9999,
+  "offset_step_to_blank": [
+   5.475,
+   10.475
+  ],
+  "misfit_cells": 108,
+  "overcut_block_max": 0.0,
+  "overcut_web_max": 0.0,
+  "web_left_max": 0.0,
+  "web_left_cells_over_0.02": 0,
+  "metal_left_outside_within_1mm_cells": 0,
+  "metal_left_outside_max_height_over_bed": -0.2156,
+  "step_bbox_in_blank": [
+   5.475,
+   10.475,
+   37.02,
+   62.003
+  ],
+  "block_wall_cells_below_top_by_0.5": 0
+ }
+}

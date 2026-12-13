@@ -1,0 +1,62 @@
+{
+ "upper lid: leading arm root (psi +146)": {
+  "dome up (lids_1210)": 40.0,
+  "on its side (plate_1212, lid_lower_1213)": 34.0,
+  "pivot axis vertical": 0.0,
+  "pivot axis 30 deg off vertical": 21.0
+ },
+ "upper lid: mid leading arm (psi +100)": {
+  "dome up (lids_1210)": 86.0,
+  "on its side (plate_1212, lid_lower_1213)": 12.0,
+  "pivot axis vertical": 0.0,
+  "pivot axis 30 deg off vertical": 30.0
+ },
+ "upper lid: trailing arm root (psi -146, the teardrop-thinned spot)": {
+  "dome up (lids_1210)": 28.0,
+  "on its side (plate_1212, lid_lower_1213)": 78.0,
+  "pivot axis vertical": 0.0,
+  "pivot axis 30 deg off vertical": 10.0
+ },
+ "upper lid: mid trailing arm (psi -100)": {
+  "dome up (lids_1210)": 74.0,
+  "on its side (plate_1212, lid_lower_1213)": 32.0,
+  "pivot axis vertical": 0.0,
+  "pivot axis 30 deg off vertical": 27.0
+ },
+ "upper lid: back (psi 180)": {
+  "dome up (lids_1210)": 6.0,
+  "on its side (plate_1212, lid_lower_1213)": 68.0,
+  "pivot axis vertical": 0.0,
+  "pivot axis 30 deg off vertical": 6.0
+ },
+ "lower lid: arm root, band side A (psi +154)": {
+  "dome up (lids_1210)": 14.0,
+  "on its side (plate_1212, lid_lower_1213)": 79.0,
+  "pivot axis vertical": 0.0,
+  "pivot axis 30 deg off vertical": 2.0
+ },
+ "lower lid: mid arm A (psi +100)": {
+  "dome up (lids_1210)": 68.0,
+  "on its side (plate_1212, lid_lower_1213)": 25.0,
+  "pivot axis vertical": 0.0,
+  "pivot axis 30 deg off vertical": 25.0
+ },
+ "lower lid: arm root, band side B (psi -154)": {
+  "dome up (lids_1210)": 38.0,
+  "on its side (plate_1212, lid_lower_1213)": 49.0,
+  "pivot axis vertical": 0.0,
+  "pivot axis 30 deg off vertical": 21.0
+ },
+ "lower lid: mid arm B (psi -100)": {
+  "dome up (lids_1210)": 88.0,
+  "on its side (plate_1212, lid_lower_1213)": 5.0,
+  "pivot axis vertical": 0.0,
+  "pivot axis 30 deg off vertical": 29.0
+ },
+ "lower lid: back (psi 180)": {
+  "dome up (lids_1210)": 12.0,
+  "on its side (plate_1212, lid_lower_1213)": 75.0,
+  "pivot axis vertical": 0.0,
+  "pivot axis 30 deg off vertical": 10.0
+ }
+}

@@ -1,0 +1,563 @@
+[
+ {
+  "name": "sector_R",
+  "file": "sector_R.stl",
+  "src": "hardware/print/wings_parallel_1211/build/c2/print/parts/sector.stl",
+  "design_src": "hardware/cad/wings/stl/sector.stl",
+  "md5": "a80cbe52cffdcaf066422e3d8c4161a5",
+  "qty": 1,
+  "tier": 1,
+  "footprint_xy": [
+   44.41,
+   49.42
+  ],
+  "footprint_with_orca_brim_xy": [
+   44.41,
+   49.42
+  ],
+  "height": 12.5,
+  "tris": 10816,
+  "health": {
+   "finite": true,
+   "closed": true,
+   "bad_edges": 0,
+   "degenerate": 0,
+   "zmin": 0.0,
+   "volume_mm3": 7761.5,
+   "bed_face_mm2": 1384.9
+  },
+  "ovr": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "layout_from": "wings_parallel_1211/sector",
+  "note": "23T half gear + arm, parallel redesign. Flat on its underside, teeth and arm on the bed, 12.5 tall; two horizontal insert holes bridge. modelled 5 mm one-layer ring 0.1 off the first-layer convex hull is part of the STL (spans tooth spaces, never enters one); keep Orca brim off",
+  "design_src_md5": "1a9def53575db3eddaa2d4382f06c685",
+  "src_verified": "re-posed today from design_src with the plate's own place_parts.py: byte-identical triangles"
+ },
+ {
+  "name": "sector_L",
+  "file": "sector_L.stl",
+  "src": "hardware/print/wings_parallel_1211/build/c2/print/parts/sector_L.stl",
+  "design_src": "hardware/cad/wings/stl/left/sector_L.stl",
+  "md5": "e9a7f0b7beb2cd0aec915dbe1cddaa85",
+  "qty": 1,
+  "tier": 1,
+  "footprint_xy": [
+   44.41,
+   49.42
+  ],
+  "footprint_with_orca_brim_xy": [
+   44.41,
+   49.42
+  ],
+  "height": 12.5,
+  "tris": 10816,
+  "health": {
+   "finite": true,
+   "closed": true,
+   "bad_edges": 0,
+   "degenerate": 0,
+   "zmin": 0.0,
+   "volume_mm3": 7761.5,
+   "bed_face_mm2": 1384.9
+  },
+  "ovr": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "layout_from": "wings_parallel_1211/sector_L",
+  "note": "as sector_R, mirror. modelled 5 mm one-layer ring 0.1 off the first-layer convex hull is part of the STL (spans tooth spaces, never enters one); keep Orca brim off",
+  "design_src_md5": "cad77ace2d8ab067faa86c53d1323a86",
+  "src_verified": "re-posed today from design_src with the plate's own place_parts.py: byte-identical triangles"
+ },
+ {
+  "name": "pinion24_R",
+  "file": "pinion24_R.stl",
+  "src": "hardware/print/wings_parallel_1211/build/c2/print/parts/pinion24.stl",
+  "design_src": "hardware/cad/wings/stl/pinion24.stl",
+  "md5": "73c6e12d4ad3205a7bbc093a68cc0ed5",
+  "qty": 1,
+  "tier": 1,
+  "footprint_xy": [
+   36.83,
+   36.88
+  ],
+  "footprint_with_orca_brim_xy": [
+   36.83,
+   36.88
+  ],
+  "height": 7.8,
+  "tris": 12076,
+  "health": {
+   "finite": true,
+   "closed": true,
+   "bad_edges": 0,
+   "degenerate": 0,
+   "zmin": 0.0,
+   "volume_mm3": 2043.1,
+   "bed_face_mm2": 964.6
+  },
+  "ovr": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "layout_from": "wings_parallel_1211/pinion24",
+  "note": "25T swing pinion (name kept). Gear face down, hub up; profile default walls/infill (3 walls, 15 %). modelled 5 mm one-layer ring 0.1 off the first-layer convex hull is part of the STL (spans tooth spaces, never enters one); keep Orca brim off",
+  "design_src_md5": "586f469b59fe8a67212124ee77865bc1",
+  "src_verified": "re-posed today from design_src with the plate's own place_parts.py: byte-identical triangles"
+ },
+ {
+  "name": "pinion24_L",
+  "file": "pinion24_L.stl",
+  "src": "hardware/print/wings_parallel_1211/build/c2/print/parts/pinion24_L.stl",
+  "design_src": "hardware/cad/wings/stl/left/pinion24_L.stl",
+  "md5": "b5b092fe8d30f4489cc7b74687e56fe1",
+  "qty": 1,
+  "tier": 1,
+  "footprint_xy": [
+   36.83,
+   36.88
+  ],
+  "footprint_with_orca_brim_xy": [
+   36.83,
+   36.88
+  ],
+  "height": 7.8,
+  "tris": 12076,
+  "health": {
+   "finite": true,
+   "closed": true,
+   "bad_edges": 0,
+   "degenerate": 0,
+   "zmin": 0.0,
+   "volume_mm3": 2043.1,
+   "bed_face_mm2": 964.6
+  },
+  "ovr": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "layout_from": "wings_parallel_1211/pinion24_L",
+  "note": "as pinion24_R. modelled 5 mm one-layer ring 0.1 off the first-layer convex hull is part of the STL (spans tooth spaces, never enters one); keep Orca brim off",
+  "design_src_md5": "528bdc86c008d98a7a4d22c986e624e2",
+  "src_verified": "re-posed today from design_src with the plate's own place_parts.py: byte-identical triangles"
+ },
+ {
+  "name": "base_lower_print_R",
+  "file": "base_lower_print_R.stl",
+  "src": "hardware/print/wings_parallel_1211/build/c2/print/parts/base_lower_print.stl",
+  "design_src": "hardware/cad/wings/stl/base_lower_print.stl",
+  "md5": "7b209376b0e35802b881a445d654184c",
+  "qty": 1,
+  "tier": 1,
+  "footprint_xy": [
+   59.23,
+   38.66
+  ],
+  "footprint_with_orca_brim_xy": [
+   69.23,
+   48.66
+  ],
+  "height": 3.95,
+  "tris": 4864,
+  "health": {
+   "finite": true,
+   "closed": true,
+   "bad_edges": 0,
+   "degenerate": 0,
+   "zmin": 0.0,
+   "volume_mm3": 5114.0,
+   "bed_face_mm2": 1294.7
+  },
+  "ovr": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "layout_from": "wings_parallel_1211/base_lower_print",
+  "note": "printed lower base layer under the 3.0 alu top, flat underside down, 3.95 tall (3.92 as sliced at 0.12). Orca outer_only 5 mm brim: stays out of the five 3.6 holes and the servo window.",
+  "design_src_md5": "bfd072661ca38b3da8c273982f31cca8",
+  "src_verified": "re-posed today from design_src with the plate's own place_parts.py: byte-identical triangles"
+ },
+ {
+  "name": "base_lower_print_L",
+  "file": "base_lower_print_L.stl",
+  "src": "hardware/print/wings_parallel_1211/build/c2/print/parts/base_lower_print_L.stl",
+  "design_src": "hardware/cad/wings/stl/left/base_lower_print_L.stl",
+  "md5": "55f501112efd9e836b535e7e0c2ab305",
+  "qty": 1,
+  "tier": 1,
+  "footprint_xy": [
+   59.78,
+   59.65
+  ],
+  "footprint_with_orca_brim_xy": [
+   69.78,
+   69.65
+  ],
+  "height": 3.95,
+  "tris": 5172,
+  "health": {
+   "finite": true,
+   "closed": true,
+   "bad_edges": 0,
+   "degenerate": 0,
+   "zmin": 0.0,
+   "volume_mm3": 6381.6,
+   "bed_face_mm2": 1615.6
+  },
+  "ovr": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "layout_from": "wings_parallel_1211/base_lower_print_L",
+  "note": "as _R, the left plan (bigger).",
+  "design_src_md5": "56858aefcc63d1c57766f7851ed05eb7",
+  "src_verified": "re-posed today from design_src with the plate's own place_parts.py: byte-identical triangles"
+ },
+ {
+  "name": "rack_print",
+  "file": "rack_print.stl",
+  "src": "hardware/print/rack_1211/build/c2/print/parts/rack_print.stl",
+  "design_src": "hardware/cad/wings/stl/rack_print.stl",
+  "md5": "139e0f186b5274123d8d1d929c06e240",
+  "qty": 2,
+  "tier": 1,
+  "footprint_xy": [
+   21.9,
+   33.9
+  ],
+  "footprint_with_orca_brim_xy": [
+   21.9,
+   33.9
+  ],
+  "height": 5.0,
+  "tris": 7792,
+  "health": {
+   "finite": true,
+   "closed": true,
+   "bad_edges": 0,
+   "degenerate": 0,
+   "zmin": 0.0,
+   "volume_mm3": 1251.7,
+   "bed_face_mm2": 657.3
+  },
+  "ovr": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "layout_from": "rack_1211/rack_print",
+  "note": "printed stand-in rack, one per wing (the left is the same prism turned over). Flat, 5.0 tall, either face down. modelled 5 mm one-layer ring 0.1 off the first-layer convex hull is part of the STL (spans tooth spaces, never enters one); keep Orca brim off (also spans the two \u00d83.4 slots).",
+  "design_src_md5": "387e4183b95c92009a408f765f1e6c2a",
+  "src_verified": "re-posed today from design_src with the plate's own place_parts.py: byte-identical triangles"
+ },
+ {
+  "name": "pinion16_R",
+  "file": "pinion16_R.stl",
+  "src": "hardware/print/wings_1209/build/c2/print/parts/pinion16.stl",
+  "design_src": "hardware/cad/wings/stl/pinion16.stl",
+  "md5": "da0db8d9766e6b625553d9f09de0cd73",
+  "qty": 1,
+  "tier": 2,
+  "footprint_xy": [
+   27.99,
+   27.99
+  ],
+  "footprint_with_orca_brim_xy": [
+   27.99,
+   27.99
+  ],
+  "height": 7.0,
+  "tris": 9704,
+  "health": {
+   "finite": true,
+   "closed": true,
+   "bad_edges": 0,
+   "degenerate": 0,
+   "zmin": 0.0,
+   "volume_mm3": 1299.8,
+   "bed_face_mm2": 529.1
+  },
+  "ovr": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "layout_from": "wings_1209/pinion16",
+  "note": "fan 16T, 7 thick, straight; flipped so the spline socket opens upward. modelled 5 mm one-layer ring 0.1 off the first-layer convex hull is part of the STL (spans tooth spaces, never enters one); keep Orca brim off",
+  "design_src_md5": "a33873ce8413a9259010c91d6d89736e",
+  "src_verified": "re-posed today from design_src with the plate's own place_parts.py: byte-identical triangles"
+ },
+ {
+  "name": "pinion16_L",
+  "file": "pinion16_L.stl",
+  "src": "hardware/print/wings_1209/build/c2/print/parts/pinion16_L.stl",
+  "design_src": "hardware/cad/wings/stl/left/pinion16_L.stl",
+  "md5": "5ee2c31dda9807fadf80a961b6472d23",
+  "qty": 1,
+  "tier": 2,
+  "footprint_xy": [
+   27.99,
+   27.99
+  ],
+  "footprint_with_orca_brim_xy": [
+   27.99,
+   27.99
+  ],
+  "height": 7.0,
+  "tris": 9704,
+  "health": {
+   "finite": true,
+   "closed": true,
+   "bad_edges": 0,
+   "degenerate": 0,
+   "zmin": 0.0,
+   "volume_mm3": 1299.8,
+   "bed_face_mm2": 529.1
+  },
+  "ovr": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "layout_from": "wings_1209/pinion16_L",
+  "note": "as pinion16_R. modelled 5 mm one-layer ring 0.1 off the first-layer convex hull is part of the STL (spans tooth spaces, never enters one); keep Orca brim off",
+  "design_src_md5": "0a8e28104f674eeb6525bb0e4126d900",
+  "src_verified": "re-posed today from design_src with the plate's own place_parts.py: byte-identical triangles"
+ },
+ {
+  "name": "cassette_spacer_R",
+  "file": "cassette_spacer_R.stl",
+  "src": "hardware/print/wings_1209/build/c2/print/parts/cassette_spacer.stl",
+  "design_src": "hardware/cad/wings/stl/cassette_spacer.stl",
+  "md5": "077253cec7fa16226db8c7091c8442bb",
+  "qty": 1,
+  "tier": 2,
+  "footprint_xy": [
+   19.25,
+   34.0
+  ],
+  "footprint_with_orca_brim_xy": [
+   19.25,
+   34.0
+  ],
+  "height": 5.0,
+  "tris": 11188,
+  "health": {
+   "finite": true,
+   "closed": true,
+   "bad_edges": 0,
+   "degenerate": 0,
+   "zmin": 0.0,
+   "volume_mm3": 1066.2,
+   "bed_face_mm2": 598.7
+  },
+  "ovr": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "layout_from": "wings_1209/cassette_spacer",
+  "note": "flat, 5.0 tall, the two \u00d84.0 insert holes up. Modelled 5 mm hull ring in the STL; keep Orca brim off.",
+  "design_src_md5": "4570621c4ca5b9c9224e09e5b35b616e",
+  "src_verified": "re-posed today from design_src with the plate's own place_parts.py: byte-identical triangles"
+ },
+ {
+  "name": "cassette_spacer_L",
+  "file": "cassette_spacer_L.stl",
+  "src": "hardware/print/wings_1209/build/c2/print/parts/cassette_spacer_L.stl",
+  "design_src": "hardware/cad/wings/stl/left/cassette_spacer_L.stl",
+  "md5": "fb210311c8fabdcc8b10572aeac84b74",
+  "qty": 1,
+  "tier": 2,
+  "footprint_xy": [
+   19.25,
+   34.0
+  ],
+  "footprint_with_orca_brim_xy": [
+   19.25,
+   34.0
+  ],
+  "height": 5.0,
+  "tris": 11188,
+  "health": {
+   "finite": true,
+   "closed": true,
+   "bad_edges": 0,
+   "degenerate": 0,
+   "zmin": 0.0,
+   "volume_mm3": 1066.2,
+   "bed_face_mm2": 598.7
+  },
+  "ovr": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "layout_from": "wings_1209/cassette_spacer_L",
+  "note": "as _R. Modelled ring in the STL.",
+  "design_src_md5": "c397f59bada25d7595f261d13d74abe7",
+  "src_verified": "re-posed today from design_src with the plate's own place_parts.py: byte-identical triangles"
+ },
+ {
+  "name": "cassette_clamp_L",
+  "file": "cassette_clamp_L.stl",
+  "src": "hardware/print/wings_1209/build/c2/print/parts/cassette_clamp_L.stl",
+  "design_src": "hardware/cad/wings/stl/left/cassette_clamp_L.stl",
+  "md5": "48a2999853fb1c6fe4fba98bfd5ebd85",
+  "qty": 1,
+  "tier": 2,
+  "footprint_xy": [
+   19.25,
+   34.0
+  ],
+  "footprint_with_orca_brim_xy": [
+   19.25,
+   34.0
+  ],
+  "height": 3.0,
+  "tris": 11460,
+  "health": {
+   "finite": true,
+   "closed": true,
+   "bad_edges": 0,
+   "degenerate": 0,
+   "zmin": 0.0,
+   "volume_mm3": 659.4,
+   "bed_face_mm2": 598.7
+  },
+  "ovr": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "layout_from": "wings_1209/cassette_clamp_L",
+  "note": "LEFT only: the right clamp was cut in 6061 on 2026-12-11. Flat, countersinks up, 3.0 tall. Modelled ring in the STL.",
+  "design_src_md5": "e4a05f588c114445908790b1bb5b4039",
+  "src_verified": "re-posed today from design_src with the plate's own place_parts.py: byte-identical triangles"
+ },
+ {
+  "name": "leaf_L",
+  "file": "leaf_L.stl",
+  "src": "fresh re-pose of cad/wings/stl/left/leaf_L.stl (scratch)",
+  "design_src": "hardware/cad/wings/stl/left/leaf_L.stl",
+  "md5": "3173d8c02c9ef74416efe2fce1296b26",
+  "qty": 1,
+  "tier": 2,
+  "footprint_xy": [
+   51.0,
+   26.0
+  ],
+  "footprint_with_orca_brim_xy": [
+   51.0,
+   26.0
+  ],
+  "height": 3.6,
+  "tris": 11106,
+  "health": {
+   "finite": true,
+   "closed": true,
+   "bad_edges": 0,
+   "degenerate": 0,
+   "zmin": 0.0,
+   "volume_mm3": 1847.5,
+   "bed_face_mm2": 1131.6
+  },
+  "ovr": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "layout_from": "wings_1209/leaf_L",
+  "note": "LEFT only: the right leaf was cut in 6061 on 2026-12-11. Flat, countersinks up, 3.6 tall, 4 walls 40 % gyroid. Re-posed from the CURRENT source with wings_1209/place_parts.py and turned -6.000 deg about z to its min-area box (pose only): the posed leaf_L on wings_1209/short/overnight is the pre-parallel export (11042 tris; same volume 1847.5 and bed face, vertices within 0.21). Modelled ring in the STL.",
+  "design_src_md5": "9d23a1939f6879d9e4d823775034630b",
+  "src_verified": "stale on every earlier plate; this file is the current source re-posed today"
+ },
+ {
+  "name": "spacers",
+  "file": "spacers.stl",
+  "src": "hardware/print/wings_1209/build/c2/print/parts/spacers.stl",
+  "design_src": "hardware/cad/wings/stl/spacers.stl",
+  "md5": "1a9ce89656e712e254a6d694904b853c",
+  "qty": 2,
+  "tier": 2,
+  "footprint_xy": [
+   57.0,
+   9.0
+  ],
+  "footprint_with_orca_brim_xy": [
+   67.0,
+   19.0
+  ],
+  "height": 21.55,
+  "tris": 6048,
+  "health": {
+   "finite": true,
+   "closed": true,
+   "bad_edges": 0,
+   "degenerate": 0,
+   "zmin": 0.0,
+   "volume_mm3": 782.5,
+   "bed_face_mm2": 173.5
+  },
+  "ovr": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0"
+  },
+  "layout_from": "wings_1209/spacers",
+  "note": "one set per wing (symmetric): five \u00d86.15/\u00d83.3 tubes upright, \u00d89 feet down (3.45, 3.9, 3.9, 1.0, 21.55). Orca outer_only 5 mm brim (round tubes, no gap to fill).",
+  "design_src_md5": "dda9be158bf38fe91e9e78ccbbd44b45",
+  "src_verified": "re-posed today from design_src with the plate's own place_parts.py: byte-identical triangles"
+ },
+ {
+  "name": "assembly_shim",
+  "file": "assembly_shim.stl",
+  "src": "hardware/print/wings_1209/build/c2/print/parts/assembly_shim_1.stl",
+  "design_src": "hardware/cad/wings/stl/assembly_shim.stl",
+  "md5": "f39ff2c80c87eb868bc4d2195cfc0241",
+  "qty": 4,
+  "tier": 2,
+  "footprint_xy": [
+   26.0,
+   20.0
+  ],
+  "footprint_with_orca_brim_xy": [
+   26.0,
+   20.0
+  ],
+  "height": 2.4,
+  "tris": 6836,
+  "health": {
+   "finite": true,
+   "closed": true,
+   "bad_edges": 0,
+   "degenerate": 0,
+   "zmin": 0.0,
+   "volume_mm3": 517.6,
+   "bed_face_mm2": 422.3
+  },
+  "ovr": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "layout_from": "wings_1209/assembly_shim_1",
+  "note": "two per wing (symmetric), an assembly tool, 2.36 as sliced. Modelled 3 mm hull ring spans the fork slot; keep Orca brim off.",
+  "design_src_md5": "019d9911c1ad133bac05de8cb0f6b60c",
+  "src_verified": "re-posed today from design_src with the plate's own place_parts.py: byte-identical triangles"
+ }
+]

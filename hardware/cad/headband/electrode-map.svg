@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="660" viewBox="0 0 1000 660" font-family="ui-sans-serif,-apple-system,Helvetica,sans-serif">
 <rect width="1000" height="660" fill="#fbfaf8"/>
 <text x="26" y="34" font-size="17" font-weight="600" fill="#1c1c1a">What each electrode actually does</text>
-<text x="26" y="54" font-size="11.5" fill="#6b6b66">front view &#183; six measure, two do not</text>
+<text x="26" y="54" font-size="11.5" fill="#6b6b66">front view &#183; five measure, two do not</text>
 <ellipse cx="330" cy="320" rx="159.89999999999998" ry="213.2" fill="#f0e6dd" stroke="#ddd0c4"/>
 <ellipse cx="166.0" cy="358.7" rx="18.45" ry="30.749999999999996" fill="#e6d8cc" stroke="#ddd0c4"/>
 <ellipse cx="494.0" cy="358.7" rx="18.45" ry="30.749999999999996" fill="#e6d8cc" stroke="#ddd0c4"/>
@@ -28,31 +28,29 @@
 <line x1="432.5" y1="330.0" x2="477.6" y2="338.2" stroke="#2f6f9f" stroke-width="1.1" stroke-dasharray="2 2"/>
 <text x="477.6" y="335.2" font-size="12" font-weight="600" fill="#2f6f9f" text-anchor="start">E_LOR_R</text>
 <text x="477.6" y="350.2" font-size="10.5" fill="#6b6b66" text-anchor="start">CH6 solo + CH7 + leg</text>
-<circle cx="182.4" cy="381.25" r="18.45" fill="none" stroke="#2f6f9f" stroke-width="2.4" stroke-dasharray="4 3"/>
-<line x1="182.4" y1="381.25" x2="-14.399999999999977" y2="436.6" stroke="#2f6f9f" stroke-width="1.1" stroke-dasharray="2 2"/>
-<text x="-14.399999999999977" y="433.6" font-size="12" font-weight="600" fill="#2f6f9f" text-anchor="start">E_TP9</text>
-<text x="-14.399999999999977" y="448.6" font-size="10.5" fill="#6b6b66" text-anchor="start">CH3 &#183; alpha (behind ear)</text>
+<circle cx="182.4" cy="381.25" r="18.45" fill="#8e44ad" fill-opacity="0.45" stroke="#8e44ad" stroke-width="2.4" stroke-dasharray="4 3"/>
+<line x1="182.4" y1="381.25" x2="82" y2="428" stroke="#8e44ad" stroke-width="1.1" stroke-dasharray="2 2"/>
+<text x="8" y="433.6" font-size="12" font-weight="600" fill="#8e44ad" text-anchor="start">REF_BUS</text>
+<text x="8" y="448.6" font-size="10.5" fill="#6b6b66" text-anchor="start">left mastoid &#183; zero for all but CH7</text>
 <circle cx="477.6" cy="381.25" r="18.45" fill="none" stroke="#2f6f9f" stroke-width="2.4" stroke-dasharray="4 3"/>
 <line x1="477.6" y1="381.25" x2="465.29999999999995" y2="436.6" stroke="#2f6f9f" stroke-width="1.1" stroke-dasharray="2 2"/>
 <text x="465.29999999999995" y="433.6" font-size="12" font-weight="600" fill="#2f6f9f" text-anchor="start">E_TP10</text>
-<text x="465.29999999999995" y="448.6" font-size="10.5" fill="#6b6b66" text-anchor="start">CH4 &#183; alpha (behind ear)</text>
+<text x="465.29999999999995" y="448.6" font-size="10.5" fill="#6b6b66" text-anchor="start">CH4 &#183; alpha (right mastoid)</text>
 <circle cx="330.0" cy="276.7" r="18.45" fill="#c77d10" fill-opacity="0.82" stroke="#c77d10"/>
 <line x1="330.0" y1="276.7" x2="293.1" y2="174.20000000000002" stroke="#c77d10" stroke-width="1.1" stroke-dasharray="2 2"/>
 <text x="293.1" y="171.20000000000002" font-size="12" font-weight="600" fill="#c77d10" text-anchor="middle">BIAS</text>
 <text x="293.1" y="186.20000000000002" font-size="10.5" fill="#6b6b66" text-anchor="middle">drives, never reads</text>
-<circle cx="161.9" cy="424.3" r="18.45" fill="#8e44ad" fill-opacity="0.82" stroke="#8e44ad"/>
-<line x1="161.9" y1="424.3" x2="-14.399999999999977" y2="506.29999999999995" stroke="#8e44ad" stroke-width="1.1" stroke-dasharray="2 2"/>
-<text x="-14.399999999999977" y="503.29999999999995" font-size="12" font-weight="600" fill="#8e44ad" text-anchor="start">REF_BUS</text>
-<text x="-14.399999999999977" y="518.3" font-size="10.5" fill="#6b6b66" text-anchor="start">the zero for CH1&#8211;CH6</text>
+<text x="8" y="503.3" font-size="10.5" fill="#6b6b66" text-anchor="start">no ear clip since 2026-12-11</text>
+<text x="8" y="517.3" font-size="10.5" fill="#6b6b66" text-anchor="start">E_TP9 (CH3) has no electrode</text>
 <text x="640" y="84" font-size="13" font-weight="600" fill="#1c1c1a">Three jobs, not one</text>
 <rect x="640" y="100" width="13" height="13" fill="#2f6f9f" fill-opacity="0.82"/>
-<text x="660" y="111" font-size="12" font-weight="600" fill="#1c1c1a">Six measure</text>
+<text x="660" y="111" font-size="12" font-weight="600" fill="#1c1c1a">Five measure</text>
 <text x="660" y="127" font-size="11" fill="#4a4a46">Each is one amplifier input. The signal is this</text>
 <text x="660" y="141" font-size="11" fill="#4a4a46">site minus REF &#8212; except CH7, see below.</text>
 <rect x="640" y="166" width="13" height="13" fill="#8e44ad" fill-opacity="0.82"/>
 <text x="660" y="177" font-size="12" font-weight="600" fill="#1c1c1a">REF reads nothing</text>
 <text x="660" y="193" font-size="11" fill="#4a4a46">It is the other leg of every referential</text>
-<text x="660" y="207" font-size="11" fill="#4a4a46">channel. Noise here lands on all six.</text>
+<text x="660" y="207" font-size="11" fill="#4a4a46">channel. Noise here lands on all five.</text>
 <rect x="640" y="232" width="13" height="13" fill="#c77d10" fill-opacity="0.82"/>
 <text x="660" y="243" font-size="12" font-weight="600" fill="#1c1c1a">BIAS reads nothing</text>
 <text x="660" y="259" font-size="11" fill="#4a4a46">Driven-right-leg: the amp pushes the inverse</text>
@@ -61,11 +59,11 @@
 <text x="640" y="334" font-size="11" fill="#4a4a46">The rim pair feeds CH5 and CH6 singly, and also</text>
 <text x="640" y="349" font-size="11" fill="#4a4a46">CH7 as a true bipolar pair: right rim minus left</text>
 <text x="640" y="364" font-size="11" fill="#4a4a46">rim, no reference involved. That is the gaze</text>
-<text x="640" y="379" font-size="11" fill="#4a4a46">channel, and it survives the ear clip lifting.</text>
+<text x="640" y="379" font-size="11" fill="#4a4a46">channel, and it survives the reference lifting.</text>
 <text x="640" y="394" font-size="11" fill="#4a4a46">It is also the only channel never confirmed.</text>
 <text x="640" y="436" font-size="13" font-weight="600" fill="#1c1c1a">Why Fpz is BIAS and not a channel</text>
-<text x="640" y="456" font-size="11" fill="#4a4a46">J6 is a 2x08 socket: exactly 8 electrode pairs,</text>
-<text x="640" y="471" font-size="11" fill="#4a4a46">all allocated. CH8's parts (R24, R47, C96) and</text>
-<text x="640" y="486" font-size="11" fill="#4a4a46">J12 were deleted on 2026-10-31, so there is no</text>
-<text x="640" y="501" font-size="11" fill="#4a4a46">ninth input to connect a Fpz sensor to.</text>
+<text x="640" y="456" font-size="11" fill="#4a4a46">J6 is a 2x08 socket: exactly 8 electrode pairs.</text>
+<text x="640" y="471" font-size="11" fill="#4a4a46">CH8's parts (R24, R47, C96) and J12 were</text>
+<text x="640" y="486" font-size="11" fill="#4a4a46">deleted on 2026-10-31, so there is no ninth</text>
+<text x="640" y="501" font-size="11" fill="#4a4a46">input. E_TP9's pair is the one spare now.</text>
 </svg>

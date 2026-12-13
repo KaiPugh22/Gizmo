@@ -1,0 +1,374 @@
+{
+ "assumptions": {
+  "E_MPa": {
+   "alu": 69000.0,
+   "pla": 3200.0
+  },
+  "G_MPa": {
+   "alu": 26000.0,
+   "pla": 1200.0
+  },
+  "yield_MPa": {
+   "alu": 240.0,
+   "pla": 45.0
+  },
+  "jolt_g": 3.0,
+  "stall_on_turntable_Nmm": 184.0,
+  "beam": "clamped at the hub edge (r 5.8 from the axis), load at the square nuts (27.0 along the arm); sections cut square to the axis from the turntable axis to the block screws' mid point; the worse of L1/L2 at each station; PLA of the gear round the new arm's foot ignored (it only adds)"
+ },
+ "wing": {
+  "s0": {
+   "mass_g": 87.7,
+   "com_W": [
+    -17.61,
+    4.45,
+    4.48
+   ],
+   "parts": {
+    "block": 14.38,
+    "cap": 15.2,
+    "spread_servo": 13.4,
+    "rack_plate": 2.61,
+    "cassette_spacer": 1.22,
+    "cassette_clamp": 0.72,
+    "carriage_bolts": 2.33,
+    "pinion16": 1.52,
+    "cam_leading": 4.93,
+    "blade_leading": 4.34,
+    "follower_leading": 0.32,
+    "cam_middle": 4.24,
+    "blade_middle": 4.24,
+    "follower_middle": 0.32,
+    "cam_lower": 4.14,
+    "blade_lower": 3.74,
+    "follower_lower": 0.32,
+    "column_screws": 3.55,
+    "column_nuts": 0.65,
+    "pivot_spacers": 0.34,
+    "rear_spacer": 0.61,
+    "pivot_bearings": 0.27,
+    "pivot_top_spacer": 0.03,
+    "pivot_washers": 0.48,
+    "turntable_screw": 1.45,
+    "turntable_sleeve": 0.17,
+    "turntable_washer": 0.12,
+    "head_screws": 2.08
+   }
+  },
+  "s12": {
+   "mass_g": 87.7,
+   "com_W": [
+    -17.21,
+    0.04,
+    4.48
+   ],
+   "parts": {
+    "block": 14.38,
+    "cap": 15.2,
+    "spread_servo": 13.4,
+    "rack_plate": 2.61,
+    "cassette_spacer": 1.22,
+    "cassette_clamp": 0.72,
+    "carriage_bolts": 2.33,
+    "pinion16": 1.52,
+    "cam_leading": 4.93,
+    "blade_leading": 4.34,
+    "follower_leading": 0.32,
+    "cam_middle": 4.24,
+    "blade_middle": 4.24,
+    "follower_middle": 0.32,
+    "cam_lower": 4.14,
+    "blade_lower": 3.74,
+    "follower_lower": 0.32,
+    "column_screws": 3.55,
+    "column_nuts": 0.65,
+    "pivot_spacers": 0.34,
+    "rear_spacer": 0.61,
+    "pivot_bearings": 0.27,
+    "pivot_top_spacer": 0.03,
+    "pivot_washers": 0.48,
+    "turntable_screw": 1.45,
+    "turntable_sleeve": 0.17,
+    "turntable_washer": 0.12,
+    "head_screws": 2.08
+   }
+  }
+ },
+ "arm_axis": {
+  "dir": [
+   0.4061,
+   0.9138
+  ],
+  "length_to_top": 29.55,
+  "load_at": 26.99
+ },
+ "stiffness": {
+  "old": {
+   "k_in_N_per_mm": 4413.864700621557,
+   "k_out_N_per_mm": 2640.1799268878995,
+   "k_torsion_Nmm_per_rad": 339321.6225369312,
+   "k_out_moment_Nmm_per_rad": 416168.4649723623
+  },
+  "bonded": {
+   "k_in_N_per_mm": 35007.337774216976,
+   "k_out_N_per_mm": 3562.18092258373,
+   "k_torsion_Nmm_per_rad": 201602.38039199298,
+   "k_out_moment_Nmm_per_rad": 561270.7013224502
+  },
+  "unbonded": {
+   "k_in_N_per_mm": 35007.337774216976,
+   "k_out_N_per_mm": 890.5452306459325,
+   "k_torsion_Nmm_per_rad": 106182.77804951851,
+   "k_out_moment_Nmm_per_rad": 140317.67533061255
+  },
+  "one3": {
+   "k_in_N_per_mm": 17503.668887108488,
+   "k_out_N_per_mm": 445.27261532296626,
+   "k_torsion_Nmm_per_rad": 53091.38902475926,
+   "k_out_moment_Nmm_per_rad": 70158.83766530627
+  },
+  "five": {
+   "k_in_N_per_mm": 29172.781478514138,
+   "k_out_N_per_mm": 2061.4472931618825,
+   "k_torsion_Nmm_per_rad": 147430.24894570757,
+   "k_out_moment_Nmm_per_rad": 324809.4336356775
+  }
+ },
+ "ratio_to_today": {
+  "bonded": {
+   "k_in_N_per_mm": 7.93,
+   "k_out_N_per_mm": 1.35,
+   "k_torsion_Nmm_per_rad": 0.59,
+   "k_out_moment_Nmm_per_rad": 1.35
+  },
+  "unbonded": {
+   "k_in_N_per_mm": 7.93,
+   "k_out_N_per_mm": 0.34,
+   "k_torsion_Nmm_per_rad": 0.31,
+   "k_out_moment_Nmm_per_rad": 0.34
+  },
+  "one3": {
+   "k_in_N_per_mm": 3.97,
+   "k_out_N_per_mm": 0.17,
+   "k_torsion_Nmm_per_rad": 0.16,
+   "k_out_moment_Nmm_per_rad": 0.17
+  },
+  "five": {
+   "k_in_N_per_mm": 6.61,
+   "k_out_N_per_mm": 0.78,
+   "k_torsion_Nmm_per_rad": 0.43,
+   "k_out_moment_Nmm_per_rad": 0.78
+  }
+ },
+ "free_span_s": [
+  13.13,
+  24.73
+ ],
+ "least_section_free_span_mm2": {
+  "old": [
+   194.3,
+   16.0
+  ],
+  "new_stack": [
+   37.6,
+   19.4
+  ]
+ },
+ "stress_3g_plus_stall": {
+  "s0": {
+   "peak": {
+    "s": 19.3,
+    "sigma_bonded": 2.48,
+    "sigma_unbonded": 4.06,
+    "sigma_old": 0.45,
+    "tau_bonded": 0.52,
+    "tau_unbonded": 0.83,
+    "tau_old": 0.03
+   },
+   "peak_old": {
+    "s": 15.8,
+    "sigma_bonded": 1.79,
+    "sigma_unbonded": 2.67,
+    "sigma_old": 0.55,
+    "tau_bonded": 0.17,
+    "tau_unbonded": 0.24,
+    "tau_old": 0.03
+   }
+  },
+  "s12": {
+   "peak": {
+    "s": 19.3,
+    "sigma_bonded": 2.49,
+    "sigma_unbonded": 4.08,
+    "sigma_old": 0.45,
+    "tau_bonded": 0.16,
+    "tau_unbonded": 0.25,
+    "tau_old": 0.01
+   },
+   "peak_old": {
+    "s": 15.8,
+    "sigma_bonded": 1.8,
+    "sigma_unbonded": 2.68,
+    "sigma_old": 0.55,
+    "tau_bonded": 0.05,
+    "tau_unbonded": 0.07,
+    "tau_old": 0.01
+   }
+  }
+ },
+ "fan_tip_under_3g": {
+  "lever_mm": 122.2,
+  "moment_out_Nmm": 109.4,
+  "torsion_Nmm": 13.8,
+  "note": "rigid wing, only the arm flexing, between the hub edge and the nuts; both moments applied at once (an upper bound: no one 3 g direction gives both)",
+  "old": {
+   "bending_deg": 0.0151,
+   "torsion_deg": 0.0023,
+   "tip_mm": 0.032
+  },
+  "bonded": {
+   "bending_deg": 0.0112,
+   "torsion_deg": 0.0039,
+   "tip_mm": 0.025
+  },
+  "unbonded": {
+   "bending_deg": 0.0447,
+   "torsion_deg": 0.0074,
+   "tip_mm": 0.097
+  },
+  "one3": {
+   "bending_deg": 0.0893,
+   "torsion_deg": 0.0149,
+   "tip_mm": 0.193
+  },
+  "five": {
+   "bending_deg": 0.0193,
+   "torsion_deg": 0.0054,
+   "tip_mm": 0.043
+  }
+ },
+ "turntable_nut_on_L1_MPa_at_1000N": 58.4,
+ "square_nut_on_bridges_MPa_at_clamp": 45.7,
+ "profile": [
+  {
+   "s": 5.8,
+   "w_old": 15.51,
+   "w_new": 11.12
+  },
+  {
+   "s": 6.8,
+   "w_old": 15.76,
+   "w_new": 10.39
+  },
+  {
+   "s": 7.8,
+   "w_old": 16.0,
+   "w_new": 8.4
+  },
+  {
+   "s": 8.8,
+   "w_old": 16.24,
+   "w_new": 6.15
+  },
+  {
+   "s": 9.8,
+   "w_old": 16.48,
+   "w_new": 6.57
+  },
+  {
+   "s": 10.8,
+   "w_old": 16.7,
+   "w_new": 10.67
+  },
+  {
+   "s": 11.8,
+   "w_old": 16.48,
+   "w_new": 10.77
+  },
+  {
+   "s": 12.8,
+   "w_old": 16.25,
+   "w_new": 11.65
+  },
+  {
+   "s": 13.8,
+   "w_old": 16.03,
+   "w_new": 14.44
+  },
+  {
+   "s": 14.8,
+   "w_old": 15.8,
+   "w_new": 15.99
+  },
+  {
+   "s": 15.8,
+   "w_old": 15.58,
+   "w_new": 13.09
+  },
+  {
+   "s": 16.8,
+   "w_old": 15.92,
+   "w_new": 10.66
+  },
+  {
+   "s": 17.8,
+   "w_old": 16.39,
+   "w_new": 8.59
+  },
+  {
+   "s": 18.8,
+   "w_old": 16.85,
+   "w_new": 6.62
+  },
+  {
+   "s": 19.8,
+   "w_old": 17.32,
+   "w_new": 6.34
+  },
+  {
+   "s": 20.8,
+   "w_old": 17.79,
+   "w_new": 7.18
+  },
+  {
+   "s": 21.8,
+   "w_old": 18.26,
+   "w_new": 9.54
+  },
+  {
+   "s": 22.8,
+   "w_old": 18.72,
+   "w_new": 9.71
+  },
+  {
+   "s": 23.8,
+   "w_old": 19.19,
+   "w_new": 9.76
+  },
+  {
+   "s": 24.8,
+   "w_old": 19.66,
+   "w_new": 12.76
+  },
+  {
+   "s": 25.8,
+   "w_old": 19.63,
+   "w_new": 15.85
+  },
+  {
+   "s": 26.8,
+   "w_old": 17.54,
+   "w_new": 16.75
+  },
+  {
+   "s": 27.8,
+   "w_old": 15.45,
+   "w_new": 12.64
+  },
+  {
+   "s": 28.8,
+   "w_old": 12.95,
+   "w_new": 7.44
+  }
+ ]
+}

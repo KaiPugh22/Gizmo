@@ -1,0 +1,75 @@
+{
+ "footprint_mm": [
+  98.8,
+  132.4,
+  2.0
+ ],
+ "centres": [
+  [
+   80.62,
+   16.37
+  ],
+  [
+   79.57,
+   49.61
+  ],
+  [
+   16.37,
+   62.13
+  ],
+  [
+   49.17,
+   67.63
+  ]
+ ],
+ "rings": [
+  [
+   82.37,
+   82.74
+  ],
+  [
+   16.37,
+   95.38
+  ],
+  [
+   49.54,
+   100.87
+  ],
+  [
+   79.18,
+   115.94
+  ]
+ ],
+ "program": "hardware/cnc/led_backs/nc/led_backs_x4_rings_x4_strap_cross_x1_ONE_FILE_T2_T1.cnc",
+ "time": "led_backs_x4_rings_x4_strap_cross_x1_ONE_FILE_T2_T1.cnc: 36.4 min",
+ "checks": {
+  "rapid_xy_below_2": 0,
+  "rapid_end_below_1": 0,
+  "engraving_least_clearance": 0.629,
+  "engraving_deepest": -0.45,
+  "T2_off_a_mark": 0,
+  "T2_deepest": -0.8,
+  "T2_marks": 8,
+  "outside_edge": 0,
+  "T1_into_a_disc": 0,
+  "T1_least_wall_clearance": -0.0001,
+  "T1_deepest": -2.15,
+  "through_all_round_worst_mm": {
+   "outline": 0.0002,
+   "slot": 0.0005,
+   "ring outline": 0.0002,
+   "ring bore": 0.0003,
+   "cross outline": 0.0003,
+   "cross slot": 0.001
+  },
+  "m2_hole_span_from_centre": [
+   5.6,
+   8.0
+  ],
+  "m2_hole_clear_of_ring_wall": 2.0,
+  "offset_audit": "the plate is flat and every rapid is at Z1 or higher over it: a zero off by +-0.5 keeps every rapid clear"
+ },
+ "problems": [],
+ "part_step": "hardware/cnc/led_backs/led_back_2mm.step",
+ "picture": "hardware/cnc/led_backs/sheet_led_backs.png"
+}

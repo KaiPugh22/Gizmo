@@ -1,5 +1,9 @@
 # Ear-clip electrode caps — test set
 
+> **Not needed since 2026-12-11.** Kai: "stop using the ear clip and just use the mastoid". `REF_BUS` is the
+> left mastoid electrode on the band now, so the clip and its caps are retired. Kept as a record.
+> `software/firmware/bc_eye/README.md`, "The reference is the left mastoid".
+
 Caps for the ear-clip electrode that carries `REF_BUS` on the left earlobe
 (netlist §6). The headband's electrode map has this site down as "ear clip, no
 part" — this is the first printed part for it.

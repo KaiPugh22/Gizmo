@@ -1,0 +1,277 @@
+{
+ "job": "set",
+ "stock": [
+  28.0,
+  151.0,
+  20.5
+ ],
+ "faced_after_top": 20.0,
+ "least_blank": [
+  27.35,
+  150.85
+ ],
+ "caps": [
+  {
+   "n": 1,
+   "x": 14.0,
+   "y": 13.75,
+   "t": 4.3,
+   "name": "cap 4.3"
+  },
+  {
+   "n": 2,
+   "x": 14.0,
+   "y": 33.75,
+   "t": 4.3,
+   "name": "cap 4.3"
+  },
+  {
+   "n": 3,
+   "x": 14.0,
+   "y": 53.75,
+   "t": 4.3,
+   "name": "cap 4.3"
+  },
+  {
+   "n": 4,
+   "x": 14.0,
+   "y": 73.75,
+   "t": 4.3,
+   "name": "cap 4.3"
+  },
+  {
+   "n": 5,
+   "x": 14.0,
+   "y": 93.75,
+   "t": 4.3,
+   "name": "cap 4.3"
+  },
+  {
+   "n": 6,
+   "x": 14.0,
+   "y": 113.75,
+   "t": 4.3,
+   "name": "cap 4.3"
+  },
+  {
+   "n": 7,
+   "x": 14.0,
+   "y": 137.25,
+   "t": 5.3,
+   "name": "centre cap 5.3"
+  }
+ ],
+ "top": {
+  "bores": [
+   {
+    "cap": 1,
+    "deep": 5.0,
+    "past": 0.7
+   },
+   {
+    "cap": 2,
+    "deep": 5.0,
+    "past": 0.7
+   },
+   {
+    "cap": 3,
+    "deep": 5.0,
+    "past": 0.7
+   },
+   {
+    "cap": 4,
+    "deep": 5.0,
+    "past": 0.7
+   },
+   {
+    "cap": 5,
+    "deep": 5.0,
+    "past": 0.7
+   },
+   {
+    "cap": 6,
+    "deep": 5.0,
+    "past": 0.7
+   },
+   {
+    "cap": 7,
+    "deep": 6.0,
+    "past": 0.7
+   }
+  ],
+  "rings": [
+   {
+    "cap": 1,
+    "deep": 2.3
+   },
+   {
+    "cap": 2,
+    "deep": 2.3
+   },
+   {
+    "cap": 3,
+    "deep": 2.3
+   },
+   {
+    "cap": 4,
+    "deep": 2.3
+   },
+   {
+    "cap": 5,
+    "deep": 2.3
+   },
+   {
+    "cap": 6,
+    "deep": 2.3
+   },
+   {
+    "cap": 7,
+    "deep": 3.3
+   }
+  ],
+  "face": 0.5
+ },
+ "bottom": {
+  "face": 14.7,
+  "face_levels": [
+   -0.98,
+   -1.96,
+   -2.94,
+   -3.92,
+   -4.9,
+   -5.88,
+   -6.86,
+   -7.84,
+   -8.82,
+   -9.8,
+   -10.78,
+   -11.76,
+   -12.74,
+   -13.72,
+   -14.7
+  ],
+  "face_step": 1.2,
+  "pocket": {
+   "y_edge": 125.325,
+   "depth": 15.7
+  },
+  "free_levels": [
+   0.6,
+   1.2,
+   2.7
+  ],
+  "safe": -12.7
+ },
+ "programs": [
+  "nc/set_T20.5/pad_caps_set_1_TOP.cnc",
+  "nc/set_T20.5/pad_caps_set_2_BOTTOM.cnc"
+ ],
+ "minutes": {
+  "top": 18.89,
+  "bottom": 67.56,
+  "top_cutting": 17.78,
+  "bottom_cutting": 66.79,
+  "with_tool_loads": 90.5
+ },
+ "tool_loads": {
+  "top": [
+   20,
+   3,
+   20
+  ],
+  "bottom": [
+   20
+  ]
+ },
+ "geometry": {
+  "pad_cap": {
+   "t": 4.3,
+   "d": 16.0,
+   "volume": 806.157
+  },
+  "pad_cap_centre": {
+   "t": 5.3,
+   "d": 16.0,
+   "volume": 998.139
+  },
+  "fillet": 0.6,
+  "hole_d": 3.4,
+  "csk_d": 6.4
+ },
+ "spacers": {
+  "height": 2.5,
+  "rects": [
+   [
+    -7.0,
+    28.0,
+    -7.0,
+    0.0
+   ],
+   [
+    -7.0,
+    0.0,
+    0.0,
+    78.0
+   ]
+  ],
+  "zones": [
+   {
+    "side": "1_TOP",
+    "id": "S",
+    "name": "spacer bar along the front arm",
+    "rect": [
+     -7.0,
+     28.0,
+     -7.0,
+     0.0
+    ],
+    "top": -18.0
+   },
+   {
+    "side": "1_TOP",
+    "id": "S",
+    "name": "spacer bar along the left arm",
+    "rect": [
+     -7.0,
+     0.0,
+     0.0,
+     78.0
+    ],
+    "top": -18.0
+   },
+   {
+    "side": "2_BOTTOM",
+    "id": "S",
+    "name": "spacer bar along the front arm",
+    "rect": [
+     -7.0,
+     28.0,
+     -7.0,
+     0.0
+    ],
+    "top": -17.5
+   },
+   {
+    "side": "2_BOTTOM",
+    "id": "S",
+    "name": "spacer bar along the left arm",
+    "rect": [
+     -7.0,
+     0.0,
+     0.0,
+     78.0
+    ],
+    "top": -17.5
+   }
+  ],
+  "low": [
+   20.0,
+   4.3
+  ]
+ },
+ "facing_load_worked_out": {
+  "side1": 0.143,
+  "side2": 0.118,
+  "side2_pocket": 0.286
+ }
+}

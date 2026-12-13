@@ -1,0 +1,105 @@
+{
+ "this_run": {
+  "blocks_TOP": {
+   "lines": 7000,
+   "md5_before": "0bb7ca288d7ea4cde2dc0dc778788684",
+   "converted": 58,
+   "setter_lines": [],
+   "lines_changed": 116,
+   "note": "the backup there is an older file; this run patched the current one",
+   "status": "patched",
+   "backup": "nc/blocks/superseded/blocks_TOP_before_patch_2026-12-12.cnc",
+   "md5_after": "a59fd6c24934e13d41600e8babf74cf2",
+   "minutes_before": 30.0,
+   "minutes_after": 30.4
+  },
+  "blocks_BOTTOM_page": {
+   "lines": 35852,
+   "md5_before": "966bb0e4742f4f8759d99b4dbaaee688",
+   "converted": 976,
+   "setter_lines": [],
+   "lines_changed": 1414,
+   "note": "the backup there is an older file; this run patched the current one",
+   "status": "patched",
+   "backup": "nc/blocks/superseded/blocks_BOTTOM_page_before_patch_2026-12-12.cnc",
+   "md5_after": "c1239d587a52bfc70acadc6fbaecda3e",
+   "minutes_before": 59.5,
+   "minutes_after": 61.3
+  },
+  "blocks_BOTTOM_engrave": {
+   "lines": 1871,
+   "md5_before": "b5488dcb80ea94d1aeee4b46e05cc26d",
+   "converted": 289,
+   "setter_lines": [],
+   "lines_changed": 290,
+   "status": "patched",
+   "backup": "nc/blocks/superseded/blocks_BOTTOM_engrave_before_patch_2026-12-12.cnc",
+   "md5_after": "86d9ffe82d8d8d02f8f483c01e49b355",
+   "minutes_before": 4.8,
+   "minutes_after": 4.9
+  },
+  "blocks_BOTTOM_outline": {
+   "lines": 7818,
+   "md5_before": "955d8f0b6e7bd81d035d09c259dedf84",
+   "converted": 271,
+   "setter_lines": [],
+   "lines_changed": 372,
+   "note": "the backup there is an older file; this run patched the current one",
+   "status": "patched",
+   "backup": "nc/blocks/superseded/blocks_BOTTOM_outline_before_patch_2026-12-12.cnc",
+   "md5_after": "2593a076b1d0fc2a554148edb81a14ec",
+   "minutes_before": 14.6,
+   "minutes_after": 16.2
+  }
+ },
+ "against_the_backups": {
+  "blocks_TOP": {
+   "lines": 7000,
+   "same_line_count": false,
+   "backup": "nc/blocks/superseded/blocks_TOP_before_patch_2026-12-12.cnc",
+   "md5_before": "14f5e1abced35721fbefe672d20977fc",
+   "md5_now": "a59fd6c24934e13d41600e8babf74cf2",
+   "rapids_made_feeds": 58,
+   "setter_lines": [],
+   "lines_changed": 6615,
+   "minutes_before": 24.5,
+   "minutes_now": 30.4
+  },
+  "blocks_BOTTOM_page": {
+   "lines": 35852,
+   "same_line_count": false,
+   "backup": "nc/blocks/superseded/blocks_BOTTOM_page_before_patch_2026-12-12.cnc",
+   "md5_before": "8269fee3eee3744f0ca2d70c9d45e7ab",
+   "md5_now": "c1239d587a52bfc70acadc6fbaecda3e",
+   "rapids_made_feeds": 976,
+   "setter_lines": [],
+   "lines_changed": 33028,
+   "minutes_before": 54.3,
+   "minutes_now": 61.3
+  },
+  "blocks_BOTTOM_engrave": {
+   "lines": 1871,
+   "same_line_count": true,
+   "backup": "nc/blocks/superseded/blocks_BOTTOM_engrave_before_patch_2026-12-12.cnc",
+   "md5_before": "b5488dcb80ea94d1aeee4b46e05cc26d",
+   "md5_now": "86d9ffe82d8d8d02f8f483c01e49b355",
+   "rapids_made_feeds": 289,
+   "setter_lines": [],
+   "lines_changed": 290,
+   "minutes_before": 4.8,
+   "minutes_now": 4.9
+  },
+  "blocks_BOTTOM_outline": {
+   "lines": 7818,
+   "same_line_count": false,
+   "backup": "nc/blocks/superseded/blocks_BOTTOM_outline_before_patch_2026-12-12.cnc",
+   "md5_before": "973f8ff708681ee0b9c388bcae07e2ae",
+   "md5_now": "2593a076b1d0fc2a554148edb81a14ec",
+   "rapids_made_feeds": 271,
+   "setter_lines": [],
+   "lines_changed": 7657,
+   "minutes_before": 14.6,
+   "minutes_now": 16.2
+  }
+ }
+}

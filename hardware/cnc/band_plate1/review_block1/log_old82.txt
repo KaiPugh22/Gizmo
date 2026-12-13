@@ -1,0 +1,8 @@
+nominal top done 61s
+nominal 2a_BOTTOM_faces.cnc done 113s
+nominal 2b_BOTTOM_star_chart_T2.cnc done 126s
+nominal 2c_BOTTOM_outline_free.cnc done 130s
+nominal 1_TOP.cnc rapids_into_wood 9 [(26909, 1.892, [67.65, 55.22, -2.392], [68.65, 36.586, -2.392]), (28488, 1.892, [68.35, 26.175, -2.392], [67.85, 68.291, -2.392]), (28866, 1.892, [69.709, 46.35, -2.392], [59.85, 32.015, -2.392]), (29364, 1.892, [66.017, 24.85, -2.392], [67.45, 68.717, -2.392]), (29947, 1.892, [69.083, 46.75, -2.392], [57.663, 49.75, -2.392]), (30786, 1.892, [65.79, 22.75, -2.392], [67.35, 68.291, -2.392])] rubs 0 nut 0 zover 0 xyover 0 nofeed 0 maxdepth 16.859@45082 travel [-2.087, 84.088, -4.0, 95.0, -16.859, 20.0] tools [20] time 38.9+18.8
+nominal 2a_BOTTOM_faces.cnc rapids_into_wood 2 [(21144, 0.699, [14.35, 25.883, -1.199], [14.25, 68.717, -1.199]), (24696, 0.699, [14.567, 23.657, -1.199], [14.424, 44.494, -1.199])] rubs 0 nut 0 zover 0 xyover 0 nofeed 0 maxdepth 9.307@12045 travel [-2.087, 84.088, -4.0, 95.0, -9.307, 20.0] tools [20, 3, 2] time 23.0+10.3
+nominal 2b_BOTTOM_star_chart_T2.cnc rapids_into_wood 0 [] rubs 0 nut 0 zover 0 xyover 0 nofeed 0 maxdepth 9.241@8209 travel [9.941, 71.219, 8.867, 82.113, -9.241, 20.0] tools [2] time 7.4+6.9
+nominal 2c_BOTTOM_outline_free.cnc rapids_into_wood 0 [] rubs 0 nut 0 zover 0 xyover 0 nofeed 0 maxdepth 11.992@12666 travel [3.912, 78.088, 3.812, 87.188, -11.992, 20.0] tools [20] time 10.8+5.9

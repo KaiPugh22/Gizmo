@@ -1,0 +1,77 @@
+{
+ "POS": {
+  "yaw_rod_bolted_1": [
+   105,
+   112
+  ],
+  "yaw_rod_bolted_2": [
+   105,
+   134
+  ]
+ },
+ "OVR": {
+  "yaw_rod_bolted_1": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "brim_object_gap": "0.1",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "support_on_build_plate_only": "1",
+   "support_threshold_angle": "30",
+   "wall_loops": "3",
+   "sparse_infill_density": "100%",
+   "ironing_type": "no ironing"
+  },
+  "yaw_rod_bolted_2": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "brim_object_gap": "0.1",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "support_on_build_plate_only": "1",
+   "support_threshold_angle": "30",
+   "wall_loops": "3",
+   "sparse_infill_density": "100%",
+   "ironing_type": "no ironing"
+  }
+ },
+ "BLOCKERS": {
+  "yaw_rod_bolted_1": [
+   [
+    37.2,
+    42.1,
+    2.0,
+    6.8,
+    0.0,
+    2.3
+   ],
+   [
+    0.8,
+    5.8,
+    4.5,
+    6.6,
+    0.0,
+    5.0
+   ]
+  ],
+  "yaw_rod_bolted_2": [
+   [
+    37.2,
+    42.1,
+    2.0,
+    6.8,
+    0.0,
+    2.3
+   ],
+   [
+    0.8,
+    5.8,
+    4.5,
+    6.6,
+    0.0,
+    5.0
+   ]
+  ]
+ },
+ "title": "Eye yaw rod, bolted, 2026-12-12: 2 (1 spare), PLA, top face down"
+}

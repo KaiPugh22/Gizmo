@@ -78,6 +78,27 @@ ENVIRONMENTS = [
             "       mechanism clear before plugging in."
         ),
     },
+    {
+        "name": "bc_eye_servo_all",
+        "title": "Every servo sweep",
+        "usb": True,
+        "note": "Bench rig: every servo channel end to end for ever, from boot. Servos off the mechanism.",
+        "danger": (
+            "This moves every servo channel to its limits continuously from the moment\n"
+            "       it powers on. Only with servos off the mechanism. `bc_eye` puts the\n"
+            "       console build back."
+        ),
+    },
+    {
+        "name": "bc_eye_eye_assembly",
+        "title": "Eye assembly",
+        "usb": True,
+        "note": "Bench rig: at boot the eye sweeps once inside its limits, then is held stiff at 90 for fitting.",
+        "danger": (
+            "This moves the eye servos from the moment it powers on and keeps them\n"
+            "       powered. For fitting the eye only; flash `bc_eye` back once it is assembled."
+        ),
+    },
 ]
 
 

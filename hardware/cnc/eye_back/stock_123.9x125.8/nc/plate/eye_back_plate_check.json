@@ -1,0 +1,183 @@
+{
+ "program": [
+  "eye_back_plate_TOP.cnc",
+  "eye_back_plate_BOTTOM_page.cnc"
+ ],
+ "overcut_from_top": {
+  "cells": 0,
+  "worst": 0.0,
+  "spots": []
+ },
+ "planned_past_model_from_top": 0.0,
+ "overcut_from_bottom": {
+  "cells": 0,
+  "worst": 0.0,
+  "spots": []
+ },
+ "planned_past_model_from_bottom": 0.0,
+ "left_on_top_p95": 0.005,
+ "left_below_p95": 0.015,
+ "left_over_0.5_top": [
+  {
+   "mm2": 15.45,
+   "worst": 6.505,
+   "x": 85.9,
+   "y": 85.9
+  },
+  {
+   "mm2": 15.24,
+   "worst": 6.505,
+   "x": 76.6,
+   "y": 77.4
+  },
+  {
+   "mm2": 5.28,
+   "worst": 1.0,
+   "x": 108.9,
+   "y": 62.9
+  },
+  {
+   "mm2": 3.5,
+   "worst": 5.9,
+   "x": 24.2,
+   "y": 39.9
+  },
+  {
+   "mm2": 3.5,
+   "worst": 5.9,
+   "x": 24.2,
+   "y": 85.9
+  },
+  {
+   "mm2": 3.5,
+   "worst": 6.81,
+   "x": 63.0,
+   "y": 34.4
+  },
+  {
+   "mm2": 3.5,
+   "worst": 6.81,
+   "x": 63.0,
+   "y": 91.4
+  },
+  {
+   "mm2": 3.5,
+   "worst": 5.7,
+   "x": 105.5,
+   "y": 30.9
+  }
+ ],
+ "left_over_0.5_below": [
+  {
+   "mm2": 3.48,
+   "worst": 6.815,
+   "x": 18.7,
+   "y": 45.5
+  },
+  {
+   "mm2": 3.48,
+   "worst": 6.8,
+   "x": 30.7,
+   "y": 35.4
+  },
+  {
+   "mm2": 3.48,
+   "worst": 6.8,
+   "x": 30.7,
+   "y": 90.3
+  },
+  {
+   "mm2": 3.47,
+   "worst": 6.815,
+   "x": 18.7,
+   "y": 80.2
+  },
+  {
+   "mm2": 0.32,
+   "worst": 0.581,
+   "x": 53.6,
+   "y": 30.2
+  },
+  {
+   "mm2": 0.32,
+   "worst": 0.581,
+   "x": 53.6,
+   "y": 95.5
+  },
+  {
+   "mm2": 0.29,
+   "worst": 1.18,
+   "x": 45.9,
+   "y": 91.7
+  },
+  {
+   "mm2": 0.08,
+   "worst": 1.261,
+   "x": 46.0,
+   "y": 94.0
+  }
+ ],
+ "outline_band_cut_through_pct": 96.7,
+ "outline_band_bridges": 6,
+ "cut_through_inside_part_cells": 65,
+ "openings_not_through_mm2": 0.0,
+ "openings_not_through": [],
+ "rapids_into_wood": [
+  0,
+  0
+ ],
+ "t3_shank_rubs": [
+  0,
+  0
+ ],
+ "collet_nut_least_clearance": [
+  99.0,
+  3.41
+ ],
+ "collet_nut_moves_under_1mm": [
+  0,
+  0
+ ],
+ "zero_off_audit": {
+  "X+0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "X-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "Y+0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "Y-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "Z-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  }
+ },
+ "time_eye_back_plate_TOP.cnc": [
+  "  traverse     6.2 min     9%      7475 mm     405 moves",
+  "  descend      1.9 min     3%      1147 mm     320 moves",
+  "  not cutting: 14.3 min (21%)"
+ ],
+ "time_eye_back_plate_BOTTOM_page.cnc": [
+  "  traverse     6.0 min     9%      7168 mm     383 moves",
+  "  descend      1.2 min     2%       705 mm     297 moves",
+  "  not cutting: 11.3 min (18%)"
+ ]
+}

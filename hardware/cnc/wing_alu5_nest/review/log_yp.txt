@@ -1,0 +1,56 @@
+clamp spots fully on metal: True
+done 1_SETUP1_UNDERSIDE_UP_cap_pockets_T1.cnc
+done 2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc
+done 2a2_SETUP2_OPTIONAL_open_leaf_bores_to_4.14_T1.cnc
+done 2b_SETUP2_rack_teeth_T4.cnc
+done 2c_SETUP2_chamfer_countersinks_T3.cnc
+done 2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc
+done 2e_SETUP2_outlines_then_freeing_LAST_T1.cnc
+yp rapids into metal: 0 []
+yp feed plunges into metal: 125
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1244, 1, 'G1 Z-0.5 F100', 0.02, '(right rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F6')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1247, 1, 'G1 Z-1 F100', 0.019, '(right rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F6')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1250, 1, 'G1 Z-1.5 F100', 0.019, '(right rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F6')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1253, 1, 'G1 Z-2 F100', 0.019, '(right rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F6')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1256, 1, 'G1 Z-2.5 F100', 0.019, '(right rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F6')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1259, 1, 'G1 Z-3 F100', 0.019, '(right rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F6')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1262, 1, 'G1 Z-3.5 F100', 0.019, '(right rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F6')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1265, 1, 'G1 Z-4 F100', 0.019, '(right rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F6')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1268, 1, 'G1 Z-4.5 F100', 0.019, '(right rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F6')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1281, 1, 'G1 Z-0.5 F100', 0.02, '(right rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F6')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1284, 1, 'G1 Z-1 F100', 0.019, '(right rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F6')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1287, 1, 'G1 Z-1.5 F100', 0.019, '(right rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F6')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1290, 1, 'G1 Z-2 F100', 0.019, '(right rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F6')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1293, 1, 'G1 Z-2.5 F100', 0.019, '(right rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F6')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1296, 1, 'G1 Z-3 F100', 0.019, '(right rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F6')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1299, 1, 'G1 Z-3.5 F100', 0.019, '(right rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F6')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1302, 1, 'G1 Z-4 F100', 0.019, '(right rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F6')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1305, 1, 'G1 Z-4.5 F100', 0.019, '(right rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F6')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1318, 1, 'G1 Z-0.5 F100', 0.02, '(left rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F60')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1321, 1, 'G1 Z-1 F100', 0.019, '(left rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F60')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1324, 1, 'G1 Z-1.5 F100', 0.019, '(left rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F60')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1327, 1, 'G1 Z-2 F100', 0.019, '(left rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F60')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1330, 1, 'G1 Z-2.5 F100', 0.019, '(left rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F60')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1333, 1, 'G1 Z-3 F100', 0.019, '(left rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F60')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1336, 1, 'G1 Z-3.5 F100', 0.019, '(left rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F60')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1339, 1, 'G1 Z-4 F100', 0.019, '(left rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F60')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1342, 1, 'G1 Z-4.5 F100', 0.019, '(left rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F60')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1355, 1, 'G1 Z-0.5 F100', 0.02, '(left rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F60')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1358, 1, 'G1 Z-1 F100', 0.019, '(left rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F60')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1361, 1, 'G1 Z-1.5 F100', 0.019, '(left rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F60')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1364, 1, 'G1 Z-2 F100', 0.019, '(left rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F60')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1367, 1, 'G1 Z-2.5 F100', 0.019, '(left rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F60')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1370, 1, 'G1 Z-3 F100', 0.019, '(left rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F60')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1373, 1, 'G1 Z-3.5 F100', 0.019, '(left rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F60')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1376, 1, 'G1 Z-4 F100', 0.019, '(left rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F60')
+    ('2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc', 1379, 1, 'G1 Z-4.5 F100', 0.019, '(left rack - hole 3.2, T1 plunged, 0.5 pecks at F100, back down at F60')
+    ('2b_SETUP2_rack_teeth_T4.cnc', 4374, 4, 'G1 X-31.392 Y19.4 Z-5.3 F100', 0.019, '(right rack - gap 1 of 7 at Y2.8584: T4 climb loops held to 0.08 wide,')
+    ('2b_SETUP2_rack_teeth_T4.cnc', 9118, 4, 'G1 X-28.25 Y19.4 Z-5.3 F100', 0.019, '(right rack - gap 2 of 7 at Y6: T4 climb loops held to 0.08 wide, 12 l')
+    ('2b_SETUP2_rack_teeth_T4.cnc', 13862, 4, 'G1 X-25.108 Y19.4 Z-5.3 F100', 0.019, '(right rack - gap 3 of 7 at Y9.1416: T4 climb loops held to 0.08 wide,')
+    ('2b_SETUP2_rack_teeth_T4.cnc', 18606, 4, 'G1 X-21.967 Y19.4 Z-5.3 F100', 0.019, '(right rack - gap 4 of 7 at Y12.2832: T4 climb loops held to 0.08 wide')
+yp Z speed > 600: 0 []
+yp clamp spot min cutter distance: [np.float64(3.112), np.float64(2.0), np.float64(2.967)]
+yp arc radius mismatch max 0.001038180673653688
+yp deepest {"('1_S', 1)": np.float64(-3.49), "('2a_', 1)": np.float64(-5.8), "('2a2', 1)": np.float64(-5.65), "('2b_', 4)": np.float64(-5.8), "('2c_', 3)": np.float64(-3.95), "('2d_', 2)": np.float64(-1.05), "('2e_', 1)": np.float64(-5.8)}
+yp feeds {"('1_S', 1)": [200.0, 300.0, 500.0, 600.0, 1200.0], "('2a_', 1)": [100.0, 200.0, 300.0, 500.0, 600.0, 690.0, 1200.0], "('2a2', 1)": [200.0, 300.0, 600.0], "('2b_', 4)": [52.0, 54.0, 56.0, 57.0, 61.0, 64.0, 94.0, 95.0, 100.0, 132.0, 134.0, 230.0, 234.0, 237.0, 244.0, 247.0, 248.0, 249.0, 250.0, 251.0, 252.0, 253.0, 257.0, 258.0, 260.0, 430.0, 600.0], "('2c_', 3)": [200.0, 600.0], "('2d_', 2)": [200.0, 500.0, 1000.0], "('2e_', 1)": [200.0, 500.0, 1200.0]}
+yp T4 width per mm (area removed / length): max 1.100, p99 0.100; vol/len max 0.3766

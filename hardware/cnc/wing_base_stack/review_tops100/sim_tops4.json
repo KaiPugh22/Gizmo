@@ -1,0 +1,546 @@
+{
+ "issues": [],
+ "rapid_min_clear": 1.0,
+ "rapid_min_clear_uncut": 1.0,
+ "rapid_worst": [
+  30,
+  1.0
+ ],
+ "t1_straight_plunges": [],
+ "t2_pecks_over": [],
+ "clamp_hits": [],
+ "below_board": null,
+ "min_x": 0.0,
+ "min_y": 0.0,
+ "max_x": 95.8669,
+ "max_y": 95.9011,
+ "cut_near_spot": [],
+ "snaps": {
+  "26": {
+   "sec": "T2 - 30 deg V-bit, 0.3 tip: marks for the 2.2 holes",
+   "n": 1,
+   "sizes": [
+    10000.0
+   ]
+  },
+  "29": {
+   "sec": "left top mark for the 2.2 at Z-2.700, hand-drilled through the glued stack later",
+   "n": 1,
+   "sizes": [
+    10000.0
+   ]
+  },
+  "92": {
+   "sec": "right top mark for the 2.2 at Z-2.700, hand-drilled through the glued stack later",
+   "n": 1,
+   "sizes": [
+    10000.0
+   ]
+  },
+  "170": {
+   "sec": "T1 - Makera single-flute O-flute 3.175 x 12, aluminium: every cut, part by part, freeing laps LAST",
+   "n": 1,
+   "sizes": [
+    10000.0
+   ]
+  },
+  "173": {
+   "sec": "left top counterbore 1 of 2 for an M2 head, 2.2 deep - 4.2, helix r 0.5125, 0.10 a turn at F300, Z0.000 to Z-2.200",
+   "n": 1,
+   "sizes": [
+    10000.0
+   ]
+  },
+  "207": {
+   "sec": "left top counterbore 2 of 2 for an M2 head, 2.2 deep - 4.2, helix r 0.5125, 0.10 a turn at F300, Z0.000 to Z-2.200",
+   "n": 1,
+   "sizes": [
+    10000.0
+   ]
+  },
+  "241": {
+   "sec": "left top 3.4 hole 1 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-3.300, out every 1.0",
+   "n": 1,
+   "sizes": [
+    10000.0
+   ]
+  },
+  "298": {
+   "sec": "left top 3.4 hole 2 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-3.300, out every 1.0",
+   "n": 1,
+   "sizes": [
+    9990.94
+   ]
+  },
+  "355": {
+   "sec": "left top 3.4 hole 3 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-3.300, out every 1.0",
+   "n": 1,
+   "sizes": [
+    9981.88
+   ]
+  },
+  "412": {
+   "sec": "left top 3.4 hole 4 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-3.300, out every 1.0",
+   "n": 1,
+   "sizes": [
+    9972.81
+   ]
+  },
+  "469": {
+   "sec": "left top 3.4 hole 5 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-3.300, out every 1.0",
+   "n": 1,
+   "sizes": [
+    9963.75
+   ]
+  },
+  "527": {
+   "sec": "8.5 bore, pocketed - 7 levels of 0.50, a 0.6 helix then circles at r 1.80/2.51, F500; 0.15 left, then one lap at r 2.6625, F500, 12000 rpm",
+   "n": 1,
+   "sizes": [
+    9954.67
+   ]
+  },
+  "607": {
+   "sec": "left top register pocket, 10.10 wide = mount 10.00 + 0.10, 0.90 deep, open through the plate edge - 2 levels of 0.50 to Z-0.900, 7 rows 1.10 apart along it, F500, 0.15 left on the walls",
+   "n": 1,
+   "sizes": [
+    9897.95
+   ]
+  },
+  "642": {
+   "sec": "left top register pocket, 10.10 wide = mount 10.00 + 0.10, 0.90 deep, open through the plate edge - one finishing lap on its walls at Z-0.900, climb, F1200, 12000 rpm, F300 round the corners",
+   "n": 1,
+   "sizes": [
+    9897.95
+   ]
+  },
+  "974": {
+   "sec": "left top servo window 24.3 x 13.7, R 1.65 corners, pocketed through - 7 levels of 0.50 to Z-3.300, 10 rows 1.14 apart along it, F500, 0.15 left on the walls",
+   "n": 1,
+   "sizes": [
+    9897.95
+   ]
+  },
+  "1133": {
+   "sec": "left top servo window 24.3 x 13.7, R 1.65 corners, pocketed through - one finishing lap on its walls at Z-3.300, climb, F500, 12000 rpm, F40 round the corners",
+   "n": 1,
+   "sizes": [
+    9578.65
+   ]
+  },
+  "1789": {
+   "sec": "left top outline channel, 4.4 wide, 4 levels of 0.50 to Z-2.000, 1.0 over the bed, F500, 0.15 left",
+   "n": 1,
+   "sizes": [
+    9567.38
+   ]
+  },
+  "4702": {
+   "sec": "left top outline finishing lap at Z-2.000, climb, F1200, 12000 rpm, while the skin still holds it; in and out on an arc from the channel",
+   "n": 1,
+   "sizes": [
+    9567.38
+   ]
+  },
+  "5337": {
+   "sec": "right top counterbore 1 of 2 for an M2 head, 2.2 deep - 4.2, helix r 0.5125, 0.10 a turn at F300, Z0.000 to Z-2.200",
+   "n": 1,
+   "sizes": [
+    9567.38
+   ]
+  },
+  "5371": {
+   "sec": "right top counterbore 2 of 2 for an M2 head, 2.2 deep - 4.2, helix r 0.5125, 0.10 a turn at F300, Z0.000 to Z-2.200",
+   "n": 1,
+   "sizes": [
+    9567.38
+   ]
+  },
+  "5405": {
+   "sec": "right top 3.4 hole 1 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-3.300, out every 1.0",
+   "n": 1,
+   "sizes": [
+    9567.38
+   ]
+  },
+  "5462": {
+   "sec": "right top 3.4 hole 2 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-3.300, out every 1.0",
+   "n": 1,
+   "sizes": [
+    9558.31
+   ]
+  },
+  "5519": {
+   "sec": "right top 3.4 hole 3 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-3.300, out every 1.0",
+   "n": 1,
+   "sizes": [
+    9549.24
+   ]
+  },
+  "5576": {
+   "sec": "right top 3.4 hole 4 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-3.300, out every 1.0",
+   "n": 1,
+   "sizes": [
+    9540.16
+   ]
+  },
+  "5633": {
+   "sec": "right top 3.4 hole 5 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-3.300, out every 1.0",
+   "n": 1,
+   "sizes": [
+    9531.09
+   ]
+  },
+  "5691": {
+   "sec": "8.5 bore, pocketed - 7 levels of 0.50, a 0.6 helix then circles at r 1.80/2.51, F500; 0.15 left, then one lap at r 2.6625, F500, 12000 rpm",
+   "n": 1,
+   "sizes": [
+    9522.01
+   ]
+  },
+  "5771": {
+   "sec": "right top register pocket, 10.10 wide = mount 10.00 + 0.10, 0.90 deep, open through the plate edge - 2 levels of 0.50 to Z-0.900, 7 rows 1.10 apart along it, F500, 0.15 left on the walls",
+   "n": 1,
+   "sizes": [
+    9465.25
+   ]
+  },
+  "5806": {
+   "sec": "right top register pocket, 10.10 wide = mount 10.00 + 0.10, 0.90 deep, open through the plate edge - one finishing lap on its walls at Z-0.900, climb, F1200, 12000 rpm, F300 round the corners",
+   "n": 1,
+   "sizes": [
+    9465.25
+   ]
+  },
+  "6138": {
+   "sec": "right top servo window 24.3 x 13.7, R 1.65 corners, pocketed through - 7 levels of 0.50 to Z-3.300, 10 rows 1.14 apart along it, F500, 0.15 left on the walls",
+   "n": 1,
+   "sizes": [
+    9465.25
+   ]
+  },
+  "6297": {
+   "sec": "right top servo window 24.3 x 13.7, R 1.65 corners, pocketed through - one finishing lap on its walls at Z-3.300, climb, F500, 12000 rpm, F40 round the corners",
+   "n": 1,
+   "sizes": [
+    9146.01
+   ]
+  },
+  "6953": {
+   "sec": "right top outline channel, 4.4 wide, 4 levels of 0.50 to Z-2.000, 1.0 over the bed, F500, 0.15 left",
+   "n": 1,
+   "sizes": [
+    9134.68
+   ]
+  },
+  "8854": {
+   "sec": "right top outline finishing lap at Z-2.000, climb, F1200, 12000 rpm, while the skin still holds it; in and out on an arc from the channel",
+   "n": 1,
+   "sizes": [
+    9134.68
+   ]
+  },
+  "9337": {
+   "sec": "left top freeing lap, Z-2.000 to Z-2.225, F500",
+   "n": 1,
+   "sizes": [
+    9134.68
+   ]
+  },
+  "9963": {
+   "sec": "right top freeing lap, Z-2.000 to Z-2.225, F500",
+   "n": 1,
+   "sizes": [
+    9134.68
+   ]
+  },
+  "10437": {
+   "sec": "left top freeing lap, Z-2.225 to Z-2.450, F500",
+   "n": 1,
+   "sizes": [
+    9134.68
+   ]
+  },
+  "11064": {
+   "sec": "right top freeing lap, Z-2.225 to Z-2.450, F500",
+   "n": 1,
+   "sizes": [
+    9134.68
+   ]
+  },
+  "11539": {
+   "sec": "left top freeing lap, Z-2.450 to Z-2.675, F500",
+   "n": 1,
+   "sizes": [
+    9134.68
+   ]
+  },
+  "12166": {
+   "sec": "right top freeing lap, Z-2.450 to Z-2.675, F500",
+   "n": 1,
+   "sizes": [
+    9134.68
+   ]
+  },
+  "12641": {
+   "sec": "left top freeing lap, Z-2.675 to Z-2.900, F500",
+   "n": 1,
+   "sizes": [
+    9134.68
+   ]
+  },
+  "13268": {
+   "sec": "right top freeing lap, Z-2.675 to Z-2.900, F500",
+   "n": 1,
+   "sizes": [
+    9134.68
+   ]
+  },
+  "13743": {
+   "sec": "left top freeing LAST LAP - through into the tape, the part comes free on this lap, Z-2.900 to Z-3.300, F500",
+   "n": 1,
+   "sizes": [
+    9134.68
+   ]
+  },
+  "14982": {
+   "sec": "right top freeing LAST LAP - through into the tape, the part comes free on this lap, Z-2.900 to Z-3.300, F500",
+   "n": 2,
+   "sizes": [
+    6764.06,
+    1661.87
+   ]
+  }
+ },
+ "max_rapid_xyoff": null,
+ "lowest": -50.0,
+ "order_sec": [
+  [
+   26,
+   "T2 - 30 deg V-bit, 0.3 tip: marks for the 2.2 holes"
+  ],
+  [
+   29,
+   "left top mark for the 2.2 at Z-2.700, hand-drilled through the glued stack later"
+  ],
+  [
+   92,
+   "right top mark for the 2.2 at Z-2.700, hand-drilled through the glued stack later"
+  ],
+  [
+   170,
+   "T1 - Makera single-flute O-flute 3.175 x 12, aluminium: every cut, part by part, freeing laps LAST"
+  ],
+  [
+   173,
+   "left top counterbore 1 of 2 for an M2 head, 2.2 deep - 4.2, helix r 0.5125, 0.10 a turn at F300, Z0.000 to Z-2.200"
+  ],
+  [
+   207,
+   "left top counterbore 2 of 2 for an M2 head, 2.2 deep - 4.2, helix r 0.5125, 0.10 a turn at F300, Z0.000 to Z-2.200"
+  ],
+  [
+   241,
+   "left top 3.4 hole 1 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-3.300, out every 1.0"
+  ],
+  [
+   298,
+   "left top 3.4 hole 2 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-3.300, out every 1.0"
+  ],
+  [
+   355,
+   "left top 3.4 hole 3 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-3.300, out every 1.0"
+  ],
+  [
+   412,
+   "left top 3.4 hole 4 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-3.300, out every 1.0"
+  ],
+  [
+   469,
+   "left top 3.4 hole 5 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-3.300, out every 1.0"
+  ],
+  [
+   527,
+   "8.5 bore, pocketed - 7 levels of 0.50, a 0.6 helix then circles at r 1.80/2.51, F500; 0.15 left, then one lap at r 2.6625, F500, 12000 rpm"
+  ],
+  [
+   607,
+   "left top register pocket, 10.10 wide = mount 10.00 + 0.10, 0.90 deep, open through the plate edge - 2 levels of 0.50 to Z-0.900, 7 rows 1.10 apart along it, F500, 0.15 left on the walls"
+  ],
+  [
+   642,
+   "left top register pocket, 10.10 wide = mount 10.00 + 0.10, 0.90 deep, open through the plate edge - one finishing lap on its walls at Z-0.900, climb, F1200, 12000 rpm, F300 round the corners"
+  ],
+  [
+   974,
+   "left top servo window 24.3 x 13.7, R 1.65 corners, pocketed through - 7 levels of 0.50 to Z-3.300, 10 rows 1.14 apart along it, F500, 0.15 left on the walls"
+  ],
+  [
+   1133,
+   "left top servo window 24.3 x 13.7, R 1.65 corners, pocketed through - one finishing lap on its walls at Z-3.300, climb, F500, 12000 rpm, F40 round the corners"
+  ],
+  [
+   1789,
+   "left top outline channel, 4.4 wide, 4 levels of 0.50 to Z-2.000, 1.0 over the bed, F500, 0.15 left"
+  ],
+  [
+   4702,
+   "left top outline finishing lap at Z-2.000, climb, F1200, 12000 rpm, while the skin still holds it; in and out on an arc from the channel"
+  ],
+  [
+   5337,
+   "right top counterbore 1 of 2 for an M2 head, 2.2 deep - 4.2, helix r 0.5125, 0.10 a turn at F300, Z0.000 to Z-2.200"
+  ],
+  [
+   5371,
+   "right top counterbore 2 of 2 for an M2 head, 2.2 deep - 4.2, helix r 0.5125, 0.10 a turn at F300, Z0.000 to Z-2.200"
+  ],
+  [
+   5405,
+   "right top 3.4 hole 1 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-3.300, out every 1.0"
+  ],
+  [
+   5462,
+   "right top 3.4 hole 2 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-3.300, out every 1.0"
+  ],
+  [
+   5519,
+   "right top 3.4 hole 3 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-3.300, out every 1.0"
+  ],
+  [
+   5576,
+   "right top 3.4 hole 4 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-3.300, out every 1.0"
+  ],
+  [
+   5633,
+   "right top 3.4 hole 5 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-3.300, out every 1.0"
+  ],
+  [
+   5691,
+   "8.5 bore, pocketed - 7 levels of 0.50, a 0.6 helix then circles at r 1.80/2.51, F500; 0.15 left, then one lap at r 2.6625, F500, 12000 rpm"
+  ],
+  [
+   5771,
+   "right top register pocket, 10.10 wide = mount 10.00 + 0.10, 0.90 deep, open through the plate edge - 2 levels of 0.50 to Z-0.900, 7 rows 1.10 apart along it, F500, 0.15 left on the walls"
+  ],
+  [
+   5806,
+   "right top register pocket, 10.10 wide = mount 10.00 + 0.10, 0.90 deep, open through the plate edge - one finishing lap on its walls at Z-0.900, climb, F1200, 12000 rpm, F300 round the corners"
+  ],
+  [
+   6138,
+   "right top servo window 24.3 x 13.7, R 1.65 corners, pocketed through - 7 levels of 0.50 to Z-3.300, 10 rows 1.14 apart along it, F500, 0.15 left on the walls"
+  ],
+  [
+   6297,
+   "right top servo window 24.3 x 13.7, R 1.65 corners, pocketed through - one finishing lap on its walls at Z-3.300, climb, F500, 12000 rpm, F40 round the corners"
+  ],
+  [
+   6953,
+   "right top outline channel, 4.4 wide, 4 levels of 0.50 to Z-2.000, 1.0 over the bed, F500, 0.15 left"
+  ],
+  [
+   8854,
+   "right top outline finishing lap at Z-2.000, climb, F1200, 12000 rpm, while the skin still holds it; in and out on an arc from the channel"
+  ],
+  [
+   9337,
+   "left top freeing lap, Z-2.000 to Z-2.225, F500"
+  ],
+  [
+   9963,
+   "right top freeing lap, Z-2.000 to Z-2.225, F500"
+  ],
+  [
+   10437,
+   "left top freeing lap, Z-2.225 to Z-2.450, F500"
+  ],
+  [
+   11064,
+   "right top freeing lap, Z-2.225 to Z-2.450, F500"
+  ],
+  [
+   11539,
+   "left top freeing lap, Z-2.450 to Z-2.675, F500"
+  ],
+  [
+   12166,
+   "right top freeing lap, Z-2.450 to Z-2.675, F500"
+  ],
+  [
+   12641,
+   "left top freeing lap, Z-2.675 to Z-2.900, F500"
+  ],
+  [
+   13268,
+   "right top freeing lap, Z-2.675 to Z-2.900, F500"
+  ],
+  [
+   13743,
+   "left top freeing LAST LAP - through into the tape, the part comes free on this lap, Z-2.900 to Z-3.300, F500"
+  ],
+  [
+   14982,
+   "right top freeing LAST LAP - through into the tape, the part comes free on this lap, Z-2.900 to Z-3.300, F500"
+  ]
+ ],
+ "feed_load_top": [
+  [
+   5767,
+   0.07572112886826945,
+   500.0,
+   0.04993652440890264,
+   "8.5 bore, pocketed - 7 levels of 0.50, a"
+  ],
+  [
+   603,
+   0.07572112886826186,
+   500.0,
+   0.049936524408907654,
+   "8.5 bore, pocketed - 7 levels of 0.50, a"
+  ],
+  [
+   5767,
+   0.06883738988025156,
+   500.0,
+   0.04993652440889786,
+   "8.5 bore, pocketed - 7 levels of 0.50, a"
+  ],
+  [
+   603,
+   0.06883738988023642,
+   500.0,
+   0.04993652440890884,
+   "8.5 bore, pocketed - 7 levels of 0.50, a"
+  ],
+  [
+   2087,
+   0.06598189045626225,
+   480.0,
+   0.0909340420304758,
+   "left top outline channel, 4.4 wide, 4 le"
+  ],
+  [
+   7111,
+   0.06587229186280237,
+   470.0,
+   0.10107942421680412,
+   "right top outline channel, 4.4 wide, 4 l"
+  ],
+  [
+   7143,
+   0.06580208637844706,
+   480.0,
+   0.10106062536913957,
+   "right top outline channel, 4.4 wide, 4 l"
+  ],
+  [
+   4712,
+   0.06576935839549067,
+   1190.0,
+   0.19601326485724935,
+   "left top outline finishing lap at Z-2.00"
+  ]
+ ],
+ "n_cut_moves": 37665
+}

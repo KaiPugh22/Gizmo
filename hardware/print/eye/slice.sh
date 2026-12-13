@@ -3,7 +3,7 @@
 # profiles/ are the fully flattened files the eye project's v69 plates were sliced with
 # (see README.md). Per-part brim/support/infill settings live inside the project 3MF.
 set -e
-D="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; P="$D/profiles"; name=$1; proc=${2:-process_thirdeye_smooth_0.12}
+D="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; P="$D/profiles"; name=$1; proc=${2:-process_thirdeye_smooth_0.12_noiron}
 work=$(mktemp -d "${TMPDIR:-/tmp}/eyeslice.XXXXXX"); mkdir -p "$work/out" "$work/data"
 for attempt in 1 2 3; do
   if ( cd "$work" && /Applications/OrcaSlicer.app/Contents/MacOS/OrcaSlicer \

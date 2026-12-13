@@ -1,0 +1,218 @@
+[
+ {
+  "beta": -7.5,
+  "fan": "folded",
+  "side": "R",
+  "least": [
+   [
+    1.03,
+    "block",
+    "master/stone_green :: cradle (PLA, traced seat)"
+   ],
+   [
+    1.7,
+    "spread_servo",
+    "master/stone_green :: cradle (PLA, traced seat)"
+   ],
+   [
+    2.74,
+    "spread_servo",
+    "master/arm_straight_R (2.0, as cut)"
+   ],
+   [
+    2.77,
+    "block",
+    "master/arm_straight_R (2.0, as cut)"
+   ]
+  ]
+ },
+ {
+  "beta": -7.5,
+  "fan": "folded",
+  "side": "L",
+  "least": [
+   [
+    2.78,
+    "cap",
+    "master/arm_straight_L (2.0, as cut)"
+   ],
+   [
+    3.37,
+    "cap",
+    "master/stone_yellow :: led_cover (wood, provisiona"
+   ],
+   [
+    3.39,
+    "cap",
+    "master/stone_yellow :: cradle (PLA, traced seat)"
+   ],
+   [
+    3.77,
+    "cap",
+    "master/stone_yellow :: led_cap (PLA, provisional)"
+   ]
+  ]
+ },
+ {
+  "beta": -7.5,
+  "fan": "spread",
+  "side": "R",
+  "least": [
+   [
+    0.06,
+    "cam_middle",
+    "master/stone_green :: led_cover (wood, provisional"
+   ],
+   [
+    0.09,
+    "cam_lower",
+    "master/stone_green :: led_cover (wood, provisional"
+   ],
+   [
+    0.12,
+    "cam_leading",
+    "master/stone_green :: led_cap (PLA, provisional)"
+   ],
+   [
+    0.19,
+    "cam_leading",
+    "master/arm_straight_R (2.0, as cut)"
+   ]
+  ]
+ },
+ {
+  "beta": -7.5,
+  "fan": "spread",
+  "side": "L",
+  "least": [
+   [
+    0.23,
+    "cam_lower",
+    "master/stone_yellow :: cradle (PLA, traced seat)"
+   ],
+   [
+    0.42,
+    "cam_lower",
+    "master/stone_yellow :: stone yellow (reference)"
+   ],
+   [
+    1.27,
+    "cam_middle",
+    "master/stone_yellow :: stone yellow (reference)"
+   ],
+   [
+    2.78,
+    "cap",
+    "master/arm_straight_L (2.0, as cut)"
+   ]
+  ]
+ },
+ {
+  "beta": -10.0,
+  "fan": "folded",
+  "side": "R",
+  "least": [
+   [
+    1.35,
+    "block",
+    "master/stone_green :: cradle (PLA, traced seat)"
+   ],
+   [
+    2.44,
+    "spread_servo",
+    "master/stone_green :: cradle (PLA, traced seat)"
+   ],
+   [
+    3.14,
+    "block",
+    "master/arm_straight_R (2.0, as cut)"
+   ],
+   [
+    3.27,
+    "spread_servo",
+    "master/arm_straight_R (2.0, as cut)"
+   ]
+  ]
+ },
+ {
+  "beta": -10.0,
+  "fan": "folded",
+  "side": "L",
+  "least": [
+   [
+    3.4,
+    "cap",
+    "master/arm_straight_L (2.0, as cut)"
+   ],
+   [
+    3.94,
+    "cap",
+    "master/stone_yellow :: cradle (PLA, traced seat)"
+   ],
+   [
+    4.14,
+    "cap",
+    "master/stone_yellow :: led_cover (wood, provisiona"
+   ],
+   [
+    4.42,
+    "cap",
+    "master/stone_yellow :: led_cap (PLA, provisional)"
+   ]
+  ]
+ },
+ {
+  "beta": -10.0,
+  "fan": "spread",
+  "side": "R",
+  "least": [
+   [
+    0.04,
+    "cam_middle",
+    "master/stone_green :: led_cover (wood, provisional"
+   ],
+   [
+    0.05,
+    "cam_lower",
+    "master/stone_green :: led_cover (wood, provisional"
+   ],
+   [
+    0.12,
+    "cam_leading",
+    "master/arm_straight_R (2.0, as cut)"
+   ],
+   [
+    0.17,
+    "cam_leading",
+    "master/stone_green :: led_cap (PLA, provisional)"
+   ]
+  ]
+ },
+ {
+  "beta": -10.0,
+  "fan": "spread",
+  "side": "L",
+  "least": [
+   [
+    0.08,
+    "cam_lower",
+    "master/stone_yellow :: stone yellow (reference)"
+   ],
+   [
+    0.09,
+    "cam_lower",
+    "master/stone_yellow :: cradle (PLA, traced seat)"
+   ],
+   [
+    0.38,
+    "cam_middle",
+    "master/stone_yellow :: stone yellow (reference)"
+   ],
+   [
+    2.62,
+    "cam_lower",
+    "master/arm_straight_L (2.0, as cut)"
+   ]
+  ]
+ }
+]

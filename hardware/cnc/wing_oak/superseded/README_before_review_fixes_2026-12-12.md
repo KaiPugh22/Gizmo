@@ -1,0 +1,424 @@
+# Wing oak parts on the Z1 (rebuilt 2026-12-11)
+
+The oak parts for both wings, from tonight's STEPs (`hardware/cad/wings/step/`, the left copies in `step/left/*_L.step`),
+read fresh on every build. The spec is the wing session's CAM brief, `hardware/cad/wings/docs/cam-brief-2026-12-11.md`,
+sections 7 and 8 and "Not oak any more". Built on block1's pipeline, the way `../eye_back/` builds the eye back.
+
+The 2026-12-09 version of this folder is in `superseded/`: the scripts and README as they were, its stale programs in
+`superseded/nc_before_2026-12-11/`, and its job folders and sheets (fins included) in `superseded/jobs_before_2026-12-11/`.
+
+**Nothing here has been run on the machine.** Every program is proven only in the simulation below.
+
+**Reworked after review (2026-12-11).** The tonight's first build cut the outline ring through (or to under 0.5) round
+every part in the page files, before the countersinks, the engraving and the outline file. It now keeps a 2 mm skin
+("The skin"). Also new: every face faced 0.5 at least (so the servo cap needs 20.5 stock), the blank's width must match
+the build, Z feeds capped at the Z1's 600, rapids that a 0.5 zero error would put into wood made feeds. The first build
+is in `superseded/before_review_2026-12-11/` (scripts, README, job folders, sheets) and
+`superseded/nc_before_review_2026-12-11/` (programs); the attempts made while fixing it are in
+`superseded/nc_review_attempts/`. `review/` is the reviewer's own tools and results, not part of the pipeline.
+
+## The jobs
+
+Each job is one blank holding both wings' copies of one part, one behind the other along Y with the right wing's in
+front. Each part's long side runs along Y.
+
+| Job | Part | Blank (X × Y × T), the default | Faced top / bottom | Files and times |
+|---|---|---|---|---|
+| `blocks` | the block, `block.step` / `block_L.step`, 58.6 × 33.5 × 20 | 45 × 138 × 21.5 | 0.5 / 1.0 | see below |
+| `servo_caps` | the servo cap, `cap_servo.step` / `cap_servo_L.step`, 37.3 × 35 × 19.5 | 47 × 95 × 20.5 | 0.5 / 0.5 | see below |
+| `caps` | **FALLBACK, NOT NEEDED.** The old 7 mm oak front cap, `cap_oak.step`. The 5 mm 6061 cap replaces it | 45 × 138 × 8 | 0.5 / 0.5 | see below |
+
+The fin panel job is retired (the hanger is aluminium since Kai's list of 2026-12-10). Its old files are in `superseded/`.
+
+Each job writes four files in `nc/<job>/` (three for the fallback cap, which has no engraving). Run them in this order:
+
+1. `<job>_TOP.cnc`: the first side, whole.
+2. Turn the blank over like a page, then `<job>_BOTTOM_page.cnc`: everything on the second side except the outline.
+   Every cut stays 2 mm clear of the top's cuts round the parts ("The skin").
+3. `<job>_BOTTOM_engrave.cnc`: T2, the engraving. **Optional:** skip it and nothing else changes.
+4. `<job>_BOTTOM_outline.cnc`: T20, the outline down to the skin, what the page held back, then the cut that frees
+   the parts in 1 mm steps. Always last.
+
+Times (nc_time.py; each header has its own; the Carvera's own figure runs longer):
+
+| Job | TOP | BOTTOM_page | BOTTOM_engrave (optional) | BOTTOM_outline | Tool loads |
+|---|---|---|---|---|---|
+| `blocks` | 17.7 min | 70.4 min | 2.1 min | 24.8 min | 4; 2; 1; 1 |
+| `servo_caps` | 27.0 min | 39.0 min | 3.8 min | 27.9 min | 3; 1; 1; 1 |
+| `caps` | 3.7 min | 5.2 min | - | 2.0 min | 2; 3; -; 1 |
+
+The skin costs time: the first build's second sides were 51.8 min (blocks) and 30.9 min (servo caps) before the
+engraving; now 95.2 and 66.9. Where it goes: "The skin".
+
+Other files:
+- `<job>_sheet.png` beside this README: the blank, both sides, the zero, where clamps may sit, and the engraving.
+- `nc/<job>/<job>_check.json`: the check. `nc/blocks/blocks_check_stock_21.0_thick.json`: the block built and
+  checked on the thinnest blank the rule allows (no problems; built just before the last Z-feed fix, which changes
+  F words only, so its geometry and skin numbers stand; its programs are in `superseded/nc_review_attempts/`).
+- `nc/<job>/<job>_sim.png`: the simulated result, top and bottom.
+- `nc/<job>/<job>.json`: what the build did. `nc/<job>/build_log.txt`: its output.
+
+## What Kai must measure first
+
+- **The blank's width across X, to 0.1.** The turn for the second side mirrors X about the width the programs were
+  built for (45 for the blocks and the fallback caps, 47 for the servo caps), and the bottom's X0 is the edge that is
+  on the left after the turn. On a wider blank the second side lands off by the difference and cuts into the parts.
+  Any other width: rebuild with `--stock W L T` before cutting either side (Rebuild, below). The first line of every
+  program says so. The length along Y only has to be at least the built one.
+- **The oak's thickness.** Both faces of each part are faced 0.5 at least (skill, 2026-12-09: "0.5 at least"), so:
+  - the block (20) needs **21.0 or more**. His 21.5 stock is the default; 21.0 was also built and checked;
+  - the servo cap (19.5) needs **20.5 or more**. The default is 20.5.
+  The prep refuses a thinner blank. Rebuild with the measured size.
+- **The servo cap's offcut.** Kai said "about 20". That can't make the servo cap to the 0.5 rule. Reading: build for
+  20.5 by default, and use the 21.5 stock if the offcut is under 20.5. If he wants the offcut anyway,
+  `oak_prep.py servo_caps --stock W L T --face-min 0.25` builds it at 0.25 a face, an exception the TOP file's header
+  names on its own line. Not built or checked tonight.
+- **After the first side:** the blank's thickness again. The bottom files are built for T − (top facing) and say so
+  on their third line. Say if it is off by more than 0.2.
+
+## Holding and zero
+
+- **Zero:** XY0 is the blank's front-left corner and Z0 its raw top. For the bottom side, XY0 is the front-left corner
+  as the blank now sits, and Z0 is on the raw face that is now on top. The engraving and outline files use the same
+  zero as the page file: don't move or re-zero anything between the three.
+- **Holding:** X-Fasten tape under the whole blank on a flat sacrificial board, plus clamps beside it. There are no
+  tabs. The facing runs over the whole top, 3.7 past the sides and 5.6 past the ends. So nothing may sit on top of
+  the blank, and anything within 6 mm of it must stand lower than the faced top less 0.5. **The servo caps' top:
+  within 12 mm**, because the collet nut comes down to Z+1.2 in the servo pocket ("Reach"). Each header gives the
+  numbers, and the sheet shows where.
+- **Turning over:** like a page. X goes to W − X, and the front stays at the front. That is why the width must match.
+
+## How each part is cut
+
+**Order, each side** (the skill's rules: one feature at a time, inner contours early, the outer one last):
+1. Face.
+2. T20 bores (and the servo cap's 8.5 pocket bore).
+3. Inside every part.
+4. Openings, and hollows that open through the outline.
+5. Floors at their exact height, then inner edges.
+6. A rest pass for any island still standing on a floor.
+7. The 3D finish: contours on the walls, then rows on the slopes.
+8. The small tools: T3 countersinks, T2 marks.
+9. The outline last.
+
+Tool loads are T20, the small bits, then T20 again.
+
+### The block (`blocks`)
+
+- **Front (top) side, T20, T3, T2, T20:**
+  - the face;
+  - the four M3 holes, bored whole from the front, 0.5 into the waste under the 6 mm plate;
+  - the servo pocket, 15.9 deep from the faced front;
+  - the follower head's groove (`head_relief`, 1.0 deep);
+  - whatever of the lead slot the front sees (the pipeline sorts each surface by the side that sees it);
+  - T3: the arm's two countersinks;
+  - T2: marks for the two Ø1.6 tab pilots (drill by hand, 6.0, through the plate);
+  - the outline, 6.5 deep.
+- **Back (bottom) side, T20, T3:**
+  - faced down to the boss floor;
+  - the thin region under the plate (exact floor at 14 from the part's back);
+  - the boss walls (contours);
+  - the 45° bevel round the boss floor and the 1.2 tab-end chamfer (rows, "What is new");
+  - T3: the columns' two countersinks;
+  - all of it held 2 mm clear of the top's outline round the parts ("The skin").
+- **Engraving (back cap):** `engraving/cap_back.json`, three stars, T2 filled 0.45 deep on the boss floor.
+- **Outline:**
+  - the outline, part by part, down to the skin (13 from the raw back, the top's outline stopped at 15);
+  - then what the page held back, each stretch taken down in 1 mm levels to the depth it was planned for: the floor
+    under the plate's edge, the tops of the boss walls, the chamfer rows' ends;
+  - then 1 mm steps over both parts, 14 to 17.
+
+### The servo cap (`servo_caps`)
+
+- **Top side, T20, T2, T20:**
+  - the face;
+  - the Ø8.5 at the axis, bored right through from the top ("What is new");
+  - the servo pocket, 18.3 deep from the faced top ("Reach");
+  - the tab recesses, open through the end walls (cleared as open slots);
+  - T2: marks for the three Ø2.5 leaf pilots (9.0 deep) and the two Ø1.6 tab pilots (8.85 and 9.5 deep), on the
+    recess floors;
+  - the outline.
+- **Underside (bottom), T20:**
+  - faced;
+  - the flat underside and the lead slot through the end wall;
+  - the waste under the 8.5 bored out up to the top's bore;
+  - the 42° ramp in rows along its slope.
+- **Engraving:** `engraving/cap_servo.json`, the crescent and star, T2 filled 0.35 deep on the flat underside. The
+  json's x is mirrored (it is drawn seen from below). The prep undoes that and places it in the part's own frame.
+- **Outline:** as the block's: down to the skin (7.25), the held-back cuts (here mostly the waste under the ramp's
+  thin end, 9.9 deep at most), then 1 mm steps 8.25 to 11.25.
+
+### The fallback oak cap (`caps`)
+
+The 2026-12-09 job, unchanged in shape (`cap_oak.step`):
+- top: T20, then T3 for the 1.0 chamfer;
+- bottom: the bolt holes, the T9 hex nut pockets, then the outline right through.
+
+It is kept buildable only in case the 6061 cap fails. **Not needed.** The T9 note from 2026-12-09 still holds: T20
+can't make the pockets' R 1.0 corners.
+
+## Readings (Kai said "stop asking me things"; each is the most sensible reading, built)
+
+- **The pilots are T2 marks and a hand drill: the Ø1.6 and the Ø2.5.** The brief names T2 spots for the 1.6s. For
+  the servo cap's 2.5 leaf pilots it gives no method. A T2 mark saves a bit change, since T2 is already in for the
+  1.6s, and it keeps the fragile corn bits out (skill, 2026-12-09: "minimizing the amount of the smaller end mills").
+  The marks are 1.5 deep and 1.1 wide. The M3 screws cut their own thread in the oak pilot.
+- **The engraving is its own file, run before the outline, not after it.** The task says "a separate last pass in its
+  own file that can be skipped". The skill says engraving must come before any outline cut, "with no exceptions"
+  (2026-12-04: once the outline was cut first, the parts moved and the star chart didn't cut). So the second side is
+  three files: the page, the engraving (skip it if you like), then the outline. It is the last *carving* pass, and
+  it is still its own file. Skipped or not, the tool loads are the same, and the outline file is checked both ways.
+- **The left part carries the mirror image of the right's engraving.** The jsons are drawn on the right part, and the
+  left part is the right's mirror. A mirrored crescent faces the other way, which keeps the pair symmetric across the
+  crown.
+- **The block's face order follows the brief.** The groove and the arm's countersinks are on the front, and the boss
+  and the columns' countersinks are on the back. The pipeline finds which side sees each surface from the geometry,
+  and it agreed with the brief.
+- **The skin, and how it is kept** ("The skin"): the reviewer offered two ways, a seam that follows the part, or
+  holding every bottom cut 2 mm short of the top's. Built: the second. The first can't meet both of Kai's rules on the
+  block's 6 mm plate: 2 mm of skin under a top cut that stops 2 above the plate's underside leaves the top cutting only
+  4 into the part, under the 5 mm the compression bit wants (skill, 2026-12-06).
+- **Faces under 0.5 are an exception, not a default** ("What Kai must measure first").
+
+
+## Thickness
+
+The block is 20 and the servo cap 19.5. Both faces of each part are mating or show faces, so each is faced (skill,
+2026-12-09: "Face both sides of any two-sided part, 0.5 at least"). The spare thickness is split: the top takes 0.5,
+and the bottom takes the rest, down to the part's lowest face. No face is faced less than 0.5 (`FACE_MIN` in
+`oak_prep.py`; `--face-min` lowers it as a named exception).
+
+| Blank | Block: top / bottom facing | Servo cap: top / bottom facing |
+|---|---|---|
+| 21.5 | 0.5 / 1.0 (default, built and checked) | 0.5 / 1.5 |
+| 21.0 | 0.5 / 0.5 (built and checked) | 0.5 / 1.0 |
+| 20.5 | refused | 0.5 / 0.5 (default, built and checked) |
+| 20.0 | refused | refused (or `--face-min 0.25`, an exception) |
+
+## Reach
+
+T20's flutes are 17, and it sticks out 20.
+- **Block:** the deepest cut is 16.4 from the front's Z0. From the back it is 15.0 for the floors and 17.0 for the
+  outline, which is 16.0 below the faced back.
+- **Servo cap: its pocket is 18.3 deep from the faced top** (19.5 tall with a 1.2 floor), so 18.8 below Z0 with the
+  top faced 0.5. That is 1.8 past the flutes. The plain shank is the same 3.175, and it runs in the slot the flutes
+  have already cut, level by level. The collet nut passes 1.2 over Z0, and the check finds the wood at least 1.6
+  under it. HOLDING in that header says so: within 12 mm of the blank, lower than the faced top less 0.5. This can't
+  be done from the other side: the pocket's floor closes it. The cure would be a design change, a thicker floor or a
+  shorter cap, which is not mine to make. The limit is `REACH_SHANK` (18.9) in `oak_nc.py`, and nothing else uses it.
+  The top is faced at most 0.5, so this is the same on any blank.
+
+## The seam
+
+The two sides' outlines overlap by 2 (each runs 1 past the seam, past the compression bit's ~3 mm up-cut zone).
+- **Most parts:** the seam is in the middle.
+- **The block:** the seam sits 15 from its back, over the boss walls, which lean out to the plate's edge.
+  - The top's outline is 6.5 deep (to 15 from the raw back). The back's outline goes to 17, 16.0 below its faced face.
+
+## The skin
+
+Skill, 2026-12-06: "leave about 2 mm of skin round the outline for every bottom-side operation", and the free cut in
+1 mm steps, last. The first build didn't: the block's plate is 6 thick and the top's outline stops exactly at its
+underside, so the page's floor under the plate, which runs out over the edge, cut the ring through; the boss walls'
+finish left 0.2-0.4; on the servo cap the ramp's thin end is thinner than the seam, and the inside roughing and the
+underside cuts went through there. The parts were loose before the countersinks and the engraving (review, 2026-12-11).
+
+Now (`skin.py`):
+- **The zone** is the waste round the parts: outside every outline, with holes and the 8.5 bore's narrow mouth left
+  out (they are inside the part).
+- **The limit:** the top's cuts are simulated first. In the zone, the bottom may cut no closer than 2.0 to them, under
+  the whole bit. Away from the zone the limit climbs 1 mm per mm, so no held move dives.
+- **The page file** is built as before, then every T20 move (rapids down included) is held to the limit. The small
+  bits are checked against it and never reach it. A held move runs beside the uncut ring, a deep side cut, so it runs
+  at F300 at most (`F_HELD`): at F500 the reviewer's load sim still found 36 moves over 1.2 mm³ a turn.
+- **What that holds back** is kept as stretches and cut at the start of the outline file, after the outline loops have
+  opened the ring down to the skin: each stretch all the way down before the next (depth first), 1 mm a level
+  through the skin and 2.5 below it, each point never deeper than it was planned, back and forth with no lift, the
+  last level the planned way round (climb), nearest stretch next. A move cut shallower than planned can't overcut.
+- These open the outline only where the part's edge is thinner than the skin (the block's plate, the servo cap's
+  ramp end). The rest of the outline holds until the 1 mm free steps, the very last section.
+- **Cost:** the page's held moves at F300, the chamfer rows now all in the page, and the held-back cuts again in the
+  outline file: blocks +43 min, servo caps +36 min over the first build.
+- **Checked:** wood left in the zone within 1 mm of each part after the page and after the engraving: at least 2.0 on
+  the blocks, 1.96 on the servo caps (a 0.005 line simplification and the grid), nowhere through; 1.8 and 1.76 if the
+  blank is 0.2 thinner than built. The check fails under 1.9, or under 1.0 on the thinner blank.
+
+## What is new (`oak_extra.py`, `skin.py`), and three things block1's passes miss (kept from 2026-12-09)
+
+- **The bore through an end** (`open_bore`): the servo cap's Ø8.5 breaks out of its end through a 2.9 mouth,
+  narrower than T20. So the outline can't reach it, and it is bored as a pocket, with no slug (skill, 2026-12-11):
+  1. a helix at r 1.0, 0.3 a turn at F300;
+  2. climb circles at r 2.66, 3 mm a level;
+  3. one finishing lap at full depth.
+
+  From the top it goes through to 0.5 under the hole's lowest end. From the bottom, the waste under the hole is
+  bored up to meet it. **The hole leaves two horns of oak at the end, 1.0 thick and tapering to nothing.** That is
+  the design. Expect them to be fragile.
+- **Slope rows** (`slope_rows`): a contour finish leaves 0.4 terraces on a 45° face. Drop-cutter rows that run along
+  the face's own slope leave about 0.05 with a flat bit. Each region gets rows along X or Y, whichever its slope
+  runs along, grown 1 mm into the other so the seam is cut both ways. Rows next to each other are joined at depth,
+  0.3 over the higher end, instead of lifting. The walls (steeper than 65°) keep ocl_finish's contours at 0.4,
+  every level cut. The skill's "contour both ways" rule is for sculpted surfaces; these are planes, and the rows
+  along the slope are the pass that matters.
+- **The engraving** (`engrave`): a T2 fill of each polygon. Hatch lines 0.25 apart (inside the 0.3 tip, so the floor
+  is flat), then once round the polygon. The tool centre covers the polygon, exactly as the depth maps assume
+  (`graphics/engravings/depthmaps.py`, `fill`).
+- **From 2026-12-09, still true:**
+  - **Hollows that open through the outline** (`open_slots`: the lead slots, the tab recesses). block1's inside pass
+    drops them, so they are cleared by offsets from their walls, their mouth carried 3.2 into the waste.
+  - **Hole plugs** in the carving model sit 0.005 inside the part's faces, so the floor passes don't steer round them.
+  - **`AIR_MIN` 0.05 mm³**, so real small passes aren't dropped as air.
+- **After feed_by_load** (`oak_nc.py`, review 2026-12-11):
+  - **Z feeds:** no G1 asks Z for more than 600 mm/min (the Z1's limit, machine-setup.md); a straight move down
+    runs at F360 at most. The controller capped it anyway, but the program now says what happens.
+  - **Zero off by 0.5:** the build simulates every file with the zero 0.5 off in X, Y and Z (the skill's audit). Any
+    rapid that would then meet wood becomes a feed (`deslam`): one on the blocks, none on the servo caps.
+  - **Links** clear the wood within 0.5 of the bit's path too, not just under it.
+  - **Entry notes** say "rapid to just over the wood, then down N at a feed" instead of block1's "N into wood",
+    which read like a crash warning.
+
+
+## Checks (`oak_check.py`; run on every build)
+
+The posted files are cut in order into block1's 0.1 mm height map:
+- top;
+- then, turned, the page, the engraving and the outline;
+- compared with the parts as designed, holes and all.
+
+What is checked:
+- **Overcut:** from either side, beyond 0.1.
+- **Wood left:** on flat faces, over 0.3 on more than 0.5 mm². On the slopes, the same, reported separately.
+- **The skin:** after the page and after the engraving, the wood round each part (within 1 mm, in the zone) at least
+  1.9, and 1.0 with the blank 0.2 thinner than built ("The skin").
+- **The outline:** cut through all round, with no bridges.
+- **Through features:** openings and the 8.5 bore through; no hole through a part where none is designed; every T2
+  mark at least 1.0 deep.
+- **The engraving** against its own depth map, computed from the json the way the maps are. Allowed: one cell either
+  way on the V's flank, where 0.1 of grid is 0.37 of depth.
+- **Rapids into wood:** in each file, and in the outline file with the engraving skipped.
+- **The bits:** T3's shank; the collet nut's clearance; the deepest each bit goes against its flutes.
+- **Travel:** each file inside the blank plus the facing's margin, and the blank inside the Z1.
+- **The same run with the zero off** by ±0.5 in X and Y and −0.5 in Z.
+- **Load:** every file goes through block1's `feed_by_load.py`, the bottom ones with the files before them.
+
+Results (2026-12-11, after the review fixes, the default blanks): **problems: none** on all three jobs.
+
+- **`blocks`** (45 × 138 × 21.5, faced 0.5 / 1.0):
+  - Overcut: none over 0.05 from either side.
+  - Wood left: 95% of the top within 0.005 and of the bottom within 0.138; nothing over 0.3 on more than 0.5 mm². Slopes: 95% within 0.138, worst 0.26.
+  - Skin after the page and the engraving: 2.0 at least, nowhere through (1.8 on a blank 0.2 thinner).
+  - Outline through 100.0%, 0 bridges. No hole through a part.
+  - Rapids into wood: none in any file, nor with the engraving skipped; the zero off by 0.5 (5 ways): none, no T3 rub.
+  - Engraving: every full-depth cell reached, nothing deeper than its map, nothing cut outside it. T2 marks 1.5 deep.
+  - Deepest T20 below each faced surface: top 15.9, page 14.0, outline 16.0. Travel inside the blank plus the facing.
+  - On a 21.0 blank (faced 0.5 / 0.5): no problems either (`nc/blocks/blocks_check_stock_21.0_thick.json`).
+- **`servo_caps`** (47 × 95 × 20.5, faced 0.5 / 0.5):
+  - Overcut: none over 0.05. Wood left: 95% of the top within 0.005, the bottom within 0.126. Slopes: 95% within 0.126, worst 0.20.
+  - Skin: 1.96 at least, nowhere through (1.76 on a blank 0.2 thinner).
+  - Outline through 100.0%, 0 bridges; both 8.5 bores 100% through.
+  - Rapids: none, nor with the engraving skipped or the zero off. Collet nut at least 1.6 over the wood (the pocket).
+  - Engraving as the block's. Deepest T20: top 18.4 below the faced top (the pocket, "Reach"), page 14.25, outline 16.59.
+- **`caps`** (fallback, 45 × 138 × 8): no problems; nothing held (the page never comes within 2 of the top's cuts).
+- **Load, by the reviewer's own simulator (`review/loads.py`), after feed_by_load:** one move over 1.2 mm³ a turn in
+  the blocks' page (1.65) and one in the servo caps' top (1.50, as in the first build); the outline files at most
+  0.56 and 0.70 (the first build's blocks outline had 21 moves at 1.2-1.6). block1's feed_by_load, which sets the
+  feeds, reads its own simulation and finds none over 0.8 after slowing.
+
+## Rebuild
+
+```bash
+cd hardware/cnc/wing_oak
+~/.local/share/crown-cad/bin/python -I oak_prep.py blocks --stock 45 138 21.5    # X across, Y long, thickness as measured
+~/.local/share/crown-cad/bin/python -I oak_nc.py blocks                           # about 3 min (OpenCAMLib)
+~/.local/share/crown-cad/bin/python -I oak_check.py blocks                        # exits 1 on any problem
+~/.local/share/crown-cad/bin/python -I oak_sheet.py blocks
+```
+
+The same for `servo_caps`, and for `caps` (the fallback). The prep stops if a part's holes, countersinks, pilots or
+bores don't match what it expects (`EXPECT`), so a changed design can't be half cut. The OpenCAMLib results are
+cached in `ocl_cache/`.
+
+## Restarting after a stop (2026-12-12)
+
+Kai, 2026-12-12: "the large side caps have started off being milled but havent finished". The Makera app on the Mac
+never connected that day, so which file and which line it stopped at is not known here. Read as the blocks job (the
+45 x 138 x 21.5 blank); it could be the servo caps, so both jobs have a menu of restart files, built and proven by
+`resume_menu.py`:
+
+- **Pick the file** in `nc/blocks/resume/INDEX.md` or `nc/servo_caps/resume/INDEX.md`: per program, one row per
+  restart file, by the line or the percent the Carvera showed, or by the stage it was cutting. Take the row whose
+  range holds where it stopped. If unsure, or within 50 lines of a row's start (the Carvera reads ahead of the bit),
+  take the row before: it only cuts again, in air, what was already cut.
+- **Zero:** every restart zeroes Z on a surface that is still there at the restart, named on its line 2 with an X Y to
+  touch off at. After the facing that is the faced face: 0.50 under the raw top on the first side; on the second side
+  1.00 (blocks) or 0.50 (servo caps) under the raw face. After an alarm, a crash, a power cut or a reset, or if the
+  blank moved, re-zero XY at the front-left corner as the blank lies and Z on that surface. After a clean stop with
+  nothing moved, XY0 holds, but Z still goes on that surface: the raw face the original zeroed on is cut away.
+- **After restarting the page or the engraving file,** finish that side with the engraving and outline restarts marked
+  FROM THE START in the index (each restart's NEXT line names them), not the originals. The originals zero on the raw
+  face; with Z0 on the faced face they would cut 1.00 (blocks) or 0.50 (servo caps) too deep. After a restart of a TOP
+  file, the bottom files are run as built (their zero is the raw bottom face, untouched by the top).
+- **An exact line** (or percent) instead of a row:
+
+  ```bash
+  ~/.local/share/crown-cad/bin/python -I hardware/cnc/wing_oak/resume_menu.py hardware/cnc/wing_oak/nc/blocks/blocks_TOP.cnc --line 3120
+  ~/.local/share/crown-cad/bin/python -I hardware/cnc/wing_oak/resume_menu.py hardware/cnc/wing_oak/nc/servo_caps/servo_caps_BOTTOM_page.cnc --percent 41
+  ```
+
+  It backs up 50 lines, then to the last link (a rapid lift between two passes), writes
+  `nc/<job>/resume/<program>_from_<line>_<stage>.cnc`, runs every check below on it, and writes nothing if one fails.
+- **These restarts match only today's programs** (their md5s are at the top of each index: the default 21.5-thick
+  blocks build, not the 21.0 variant kept in `superseded/nc_review_attempts/`). After any rebuild of a program, rebuild
+  the menu: `~/.local/share/crown-cad/bin/python -I resume_menu.py` (both jobs, about 8 min on this Mac).
+
+How it is built: block1's `resume_at.py`, unchanged, run on a scratch copy of each program (it writes beside the file
+it is given, so nothing lands in `nc/<job>/` but `resume/`). Round it, `resume_menu.py`:
+- restarts at every link, not only after a lift to 1 mm over the top: a scratch lift goes after the link in the copy
+  and resume_at backs up to it. The second sides' long stages have no lift over the top for thousands of lines (the
+  blocks page's slope rows: 16 000), so resume_at alone would re-run up to a quarter of a file. Points: every stage in
+  each ORDER line, every tool load, every outline level, and about every 10% inside any stage over 12% of its file;
+  empty stages (passes all dropped as air) get none. 132 files: blocks 17 + 15 + 10 + 19, servo caps 25 + 19 + 10 + 17
+  (TOP, page, engraving, outline). No restart re-runs more than 12% of its file but one: 15.5% of the 3.8 min servo
+  engraving, whose links are 245 lines apart;
+- names the stage the file starts with (resume_at's "was in" named the section before the restart);
+- carries the original header's PARTS, HOLDING, ORDER, HAND WORK AFTER, WHAT and REACH lines, their heights moved to
+  the new Z0, and adds what comes next and with which zero (the originals' own NEXT is dropped: it names the originals);
+- holds what resume_at adds to the oak rules: `oak_nc.zfeed` (no Z feed over 600), `oak_nc.deslam` run against what is
+  cut at the restart (a rapid that would meet wood with the zero 0.5 off becomes a feed), every rapid at least 0.3
+  over the wood left at that moment (else a feed, by deslam's own converter: the old "safe entry" rapids to Z-0.195
+  that graze a wall's edge), and the first move back down a rapid to 0.5 over Z0, then a feed at F300 or slower (a
+  ramp entry runs at F300 until it stops going down);
+- takes the side's earlier files as cut: the page before the engraving and the outline. The outline's restarts are
+  built with the engraving cut (so the touch-off spot misses it) and their rapids checked without it (more wood).
+
+Proven for every file it writes (the numbers are in each `INDEX.md` and `menu.json`):
+- the original up to the restart plus the restart, its Z put back, leaves the same wood as the whole original in
+  block1's height map (within 0.05; worst 0.0000 mm), the outline's with and without the engraving before it;
+- no rapid within 0.3 of the wood left; with the zero off by 0.5 in X, Y or Z, no rapid into wood;
+- no Z feed over 600, no feed over 1200; feed_by_load.py, rerun with what was cut before, slows nothing;
+- every move of the original from the restart line on is in the restart, in order, same end point and arc centre
+  (rapids made feeds count as the same move; the four servo cap 8.5-bore restarts have one rapid that ends 0.5 over
+  the new Z0 instead of 1.0);
+- the tool block (the bit, spindle speed and M6 that were in force) before any cut; line 1 names the program, the
+  restart line and the tool loads; line 2 names the Z0 surface and an X Y that the simulation has flat under the
+  whole bit; every comment one plain (...) at the end of its line; block1's travel check.
+
+What a restart can't do. Every depth in it is from the Z0 Kai touches off, and the facing that would have taken up a
+zero error in the original is already done. That matters most for **T3's countersinks** (blocks top and back): they
+come out as deep as the zero is low, and with Z0 more than 0.24 too low (0.31 into them at 0.5 low) T3's plain shank
+rubs their rims. Those 19 files say so in their header ("touch off to 0.1"). It is the one audit item they do not
+pass. The outline restarts are a little slower than the originals: a re-zero can put the page's walls and the
+restart's moves 0.5 apart, which the original (one zero for the page, the engraving and the outline) never meets, so
+deslam turns more of their rapids into feeds.
+
+## Open
+
+- Kai's measured stock sizes for each job, the width above all.
+- **The servo cap's pocket depth versus T20's flutes** ("Reach"). It is built and checked. A design change (floor or
+  height) would remove it.
+- **The second sides are long** (blocks 95 min, servo caps 67 min before the engraving). The skin's held moves and
+  their replay are most of the growth. A faster way would cut the ring to the skin depth before the edge passes, so
+  they don't side-cut fresh ring; that goes against "outline last" (2026-12-04), so it is not built.
+- The fallback cap's nut pockets still need T9, or pockets widened to about AF 6.1 for T20. Not needed while the
+  6061 cap is used.
+

@@ -1,0 +1,1056 @@
+{
+ "job": "left front cap on the 100 x 100 plate, files 2 and 3",
+ "plate": [
+  101.8,
+  100.0,
+  10.3
+ ],
+ "files": [
+  "plate10_1_FRONT_UP_file1_both_mounts_T1_plate10.30.cnc (not changed, simulated as side 1 starts)",
+  "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+  "plate10_2_FRONT_UP_file2_cap_front_no_engraving_T3_T1.cnc",
+  "plate10_3_REAR_UP_cap_facing_underside_freeing_T1.cnc"
+ ],
+ "problems": [],
+ "checks": {
+  "side1": {
+   "how": "file 1 and file 2 simulated on a 0.05 height map of the whole plate, front up, from the posted files",
+   "least_gap_cap_cut_to_mount_cut_mm": 1.844,
+   "rapids": {
+    "file1": {
+     "rapid_xy_below_2": 0,
+     "rapid_end_below_1": 0
+    },
+    "file2": {
+     "rapid_xy_below_2": 0,
+     "rapid_end_below_1": 0
+    },
+    "file2_no_engraving": {
+     "rapid_xy_below_2": 0,
+     "rapid_end_below_1": 0
+    }
+   },
+   "T3_shank_least_clearance_mm": 0.6
+  },
+  "extents": {
+   "plate10_1_FRONT_UP_file1_both_mounts_T1_plate10.30.cnc": {
+    "cut_x": [
+     2.5,
+     97.5
+    ],
+    "cut_y": [
+     8.0,
+     68.5
+    ],
+    "deepest_z": -10.6,
+    "least_X_word": 4.088,
+    "least_Y_word": 9.592,
+    "clear_of_front_band_mm": 2.0,
+    "clear_of_back_band_mm": 17.5,
+    "clear_of_left_edge_mm": 2.5,
+    "clear_of_right_edge_mm": 4.3
+   },
+   "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc": {
+    "cut_x": [
+     2.32,
+     69.97
+    ],
+    "cut_y": [
+     40.32,
+     82.87
+    ],
+    "deepest_z": -4.4,
+    "least_X_word": 3.913,
+    "least_Y_word": 41.912,
+    "clear_of_front_band_mm": 34.32,
+    "clear_of_back_band_mm": 3.13,
+    "clear_of_left_edge_mm": 2.32,
+    "clear_of_right_edge_mm": 31.83
+   },
+   "plate10_2_FRONT_UP_file2_cap_front_no_engraving_T3_T1.cnc": {
+    "cut_x": [
+     2.32,
+     69.97
+    ],
+    "cut_y": [
+     40.32,
+     82.87
+    ],
+    "deepest_z": -4.4,
+    "least_X_word": 3.913,
+    "least_Y_word": 41.912,
+    "clear_of_front_band_mm": 34.32,
+    "clear_of_back_band_mm": 3.13,
+    "clear_of_left_edge_mm": 2.32,
+    "clear_of_right_edge_mm": 31.83
+   },
+   "plate10_3_REAR_UP_cap_facing_underside_freeing_T1.cnc": {
+    "cut_x": [
+     31.83,
+     99.48
+    ],
+    "cut_y": [
+     40.32,
+     82.88
+    ],
+    "deepest_z": -8.29,
+    "least_X_word": 33.419,
+    "least_Y_word": 41.913,
+    "clear_of_front_band_mm": 34.32,
+    "clear_of_back_band_mm": 3.12,
+    "clear_of_left_edge_mm": 31.83,
+    "clear_of_right_edge_mm": 2.32
+   }
+  },
+  "clamps": {
+   "front_band": "Y 0 to 6, both sides; toes no more than 6 in",
+   "back_band": "Y 86 to 100, both sides; toes no more than 14 in",
+   "nearest_cut_to_front_band_mm": 2.0,
+   "nearest_cut_to_back_band_mm": 3.12,
+   "side2_note": "the plate is turned about Y, so the bands stay the front and back edges; on side 2 the mounts are gone and the front band holds the frame strip in front of their holes"
+  },
+  "side2_joined": [
+   {
+    "stage": "after side 1",
+    "cap_joined_to_frame": true
+   },
+   {
+    "stage": "after a, the facing pocket",
+    "cap_joined_to_frame": true
+   },
+   {
+    "stage": "after b, the underside features",
+    "cap_joined_to_frame": true
+   },
+   {
+    "stage": "after freeing lap 1 of 5",
+    "cap_joined_to_frame": true
+   },
+   {
+    "stage": "after freeing lap 2 of 5",
+    "cap_joined_to_frame": true
+   },
+   {
+    "stage": "after freeing lap 3 of 5",
+    "cap_joined_to_frame": true
+   },
+   {
+    "stage": "after freeing lap 4 of 5",
+    "cap_joined_to_frame": true
+   },
+   {
+    "stage": "after freeing lap 5 of 5",
+    "cap_joined_to_frame": false
+   }
+  ],
+  "finished_cap": {
+   "how": "the posted files simulated, the cap read from cap_L.step and laid on the rear-up plate through the same frames; one cell of give at walls",
+   "overcut_from_underside_cells": 0,
+   "overcut_from_underside_worst_mm": 0.0,
+   "overcut_from_front_cells": 0,
+   "underside_left_T1_could_reach_cells": 0,
+   "underside_left_in_corners_tighter_than_T1_mm3": 30.2,
+   "faced_floor_depth_from_design_mm": [
+    -0.0,
+    -0.0
+   ],
+   "cap_thickness_at_the_faced_floor_mm": [
+    5.0,
+    5.0
+   ],
+   "faced_floor_rear_Z": -5.3,
+   "metal_on_the_cap_outside_the_STEP": {
+    "widest_mm": 0.2,
+    "tallest_mm": 0.8,
+    "lowest_over_front_face_mm": 4.2,
+    "highest_over_front_face_mm": 5.0,
+    "reading": "a lip round the underside edge, between the front channel floor, 4.20 to 4.40 over the front face, and the underside at 5.00, as wide as the freeing laps stand off; a 0.05 grid reads it up to one cell wider"
+   },
+   "nut_pockets_and_holes": [
+    {
+     "hole_at_rear": [
+      44.35,
+      66.75
+     ],
+     "hole_found_at": [
+      44.35,
+      66.75
+     ],
+     "hole_centre_error_mm": 0.0,
+     "hole_depth_from_underside": [
+      2.99,
+      2.99
+     ],
+     "hole_designed": 2.99,
+     "nut_pocket_floor_depth": [
+      1.9,
+      1.9
+     ],
+     "nut_pocket_designed": 1.9
+    },
+    {
+     "hole_at_rear": [
+      63.85,
+      58.75
+     ],
+     "hole_found_at": [
+      63.85,
+      58.75
+     ],
+     "hole_centre_error_mm": 0.0,
+     "hole_depth_from_underside": [
+      2.99,
+      2.99
+     ],
+     "hole_designed": 2.99,
+     "nut_pocket_floor_depth": [
+      1.9,
+      1.9
+     ],
+     "nut_pocket_designed": 1.9
+    }
+   ],
+   "lightening_pocket_floor_depth": [
+    2.0,
+    2.0
+   ],
+   "engraving": {
+    "cells": 49460,
+    "outside_the_top_face_cells": 0,
+    "deepest_mm": 0.55,
+    "least_skin_over_lightening_pocket_mm": 2.45,
+    "reviewed_cap_job_says": 2.45,
+    "reading": "the engraving is on the front face and the lightening pocket on the underside: the same least skin as the reviewed cap means the two sides are the right way round to each other"
+   }
+  },
+  "against_the_reviewed_cap_job": {
+   "how": "the reviewed cap_L_1, 2a and 2c simulated in their own blank on the same 0.05 grid; the plate result laid back on it by whole cells, X rear = Y blank + 23.75, Y rear = X blank + 38.25; compared 0.4 and more inside the outline, one cell of give, 0.01 in depth",
+   "cells_compared": 598883,
+   "cells_off": 0,
+   "underside_depth_largest_difference_mm": 0.0,
+   "front_depth_largest_difference_mm": 0.0
+  },
+  "side2_rapids": {
+   "rapid_xy_below_2": 0,
+   "rapid_end_below_1": 0
+  },
+  "touch_off": {
+   "at": [
+    16,
+    77
+   ],
+   "how": "the tool tip touches the rear face with the clamps on; the spot must be uncut on both faces and on the frame within 3 of it",
+   "uncut_within_3_mm": true,
+   "nearest_cut_mm": 8.55,
+   "off_back_band_mm": 9.0,
+   "off_front_band_mm": 71.0,
+   "off_left_edge_mm": 16
+  },
+  "facing_ring_cut_per_lap": [
+   {
+    "level": 1,
+    "laps": 13,
+    "ring_length_mm": 177.0,
+    "most_cut_in_one_lap_mm": 0.1889
+   },
+   {
+    "level": 2,
+    "laps": 10,
+    "ring_length_mm": 177.0,
+    "most_cut_in_one_lap_mm": 0.1963
+   },
+   {
+    "level": 3,
+    "laps": 10,
+    "ring_length_mm": 177.0,
+    "most_cut_in_one_lap_mm": 0.1963
+   }
+  ],
+  "side2_deepest": {
+   "facing_pocket": -5.3,
+   "underside_features": -8.29,
+   "freeing": -6.2
+  },
+  "feed_load": {
+   "T1_facing_ring": {
+    "width_mm": 3.175,
+    "most_cut_in_one_lap_mm": 0.1963,
+    "feed": 500,
+    "reviewed": "slot 3.175 wide, 0.2 a lap, F500 (cap_L_2c channel, mount web ring)"
+   },
+   "T1_facing_loops": {
+    "level_depth_mm": 1.7667,
+    "step_mm": 0.25,
+    "feed": 690,
+    "depth_x_step_mm2": 0.4417,
+    "reviewed": "the mount web step: 1.66 x 0.32 = 0.531 mm2 at F690; the preset caps the depth at 1.9",
+    "measured_on_level_1": {
+     "rows_max_width_mm_over_1mm": 0.291,
+     "rows_mean_width_mm": 0.231,
+     "rows_p99_width_mm": 0.271,
+     "metal_left_after_level_mm2": 0.0,
+     "widest_places": [
+      {
+       "width": 0.291,
+       "at": [
+        52.64,
+        71.37
+       ],
+       "line": 3441
+      },
+      {
+       "width": 0.288,
+       "at": [
+        52.54,
+        71.35
+       ],
+       "line": 3441
+      },
+      {
+       "width": 0.288,
+       "at": [
+        51.21,
+        67.4
+       ],
+       "line": 3959
+      },
+      {
+       "width": 0.288,
+       "at": [
+        72.07,
+        57.86
+       ],
+       "line": 4032
+      },
+      {
+       "width": 0.288,
+       "at": [
+        53.64,
+        69.05
+       ],
+       "line": 3859
+      },
+      {
+       "width": 0.287,
+       "at": [
+        70.28,
+        61.74
+       ],
+       "line": 4337
+      },
+      {
+       "width": 0.287,
+       "at": [
+        64.96,
+        47.15
+       ],
+       "line": 1225
+      },
+      {
+       "width": 0.286,
+       "at": [
+        53.54,
+        69.02
+       ],
+       "line": 3859
+      }
+     ]
+    },
+    "depth_x_measured_max_width_mm2": 0.5141
+   },
+   "T1_freeing_laps": {
+    "per_lap_mm": 0.18,
+    "feed": 500,
+    "reviewed": "0.2 a lap, F500, full width"
+   },
+   "T1_T2_T3_turned_moves": "identical to the reviewed cap_L_1, 2a, 2b, 2c moves, proved by reading back: same feeds, same depths of cut"
+  },
+  "zero_offset_audit": {
+   "how": "alu5_lib.audit: each file replayed on an uncut 102 x 100 x 10.30 plate with the zero off by each offset, 0.1 grid; an uncut plate is the most metal either side can have, so a rapid or a plunge that is safe there is safe on the real plate",
+   "file2": [
+    {
+     "offset": [
+      0.5,
+      0,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 72,
+     "T3_shank_least_mm": 0.6,
+     "worst": [
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        52.48,
+        63.06,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        51.99,
+        63.91,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        51.64,
+        64.82,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      }
+     ]
+    },
+    {
+     "offset": [
+      -0.5,
+      0,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 72,
+     "T3_shank_least_mm": 0.6,
+     "worst": [
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        51.48,
+        63.06,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        50.99,
+        63.91,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        50.64,
+        64.82,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      }
+     ]
+    },
+    {
+     "offset": [
+      0,
+      0.5,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 72,
+     "T3_shank_least_mm": 0.6,
+     "worst": [
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        51.98,
+        63.56,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        51.49,
+        64.41,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        51.14,
+        65.32,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      }
+     ]
+    },
+    {
+     "offset": [
+      0,
+      -0.5,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 72,
+     "T3_shank_least_mm": 0.6,
+     "worst": [
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        51.98,
+        62.56,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        51.49,
+        63.41,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        51.14,
+        64.32,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      }
+     ]
+    },
+    {
+     "offset": [
+      0,
+      0,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 72,
+     "T3_shank_least_mm": 0.6,
+     "worst": [
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        51.98,
+        63.06,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        51.49,
+        63.91,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        51.14,
+        64.82,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      }
+     ]
+    },
+    {
+     "offset": [
+      0.5,
+      0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 72,
+     "T3_shank_least_mm": 0.6,
+     "worst": [
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        52.48,
+        63.56,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        51.99,
+        64.41,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        51.64,
+        65.32,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      }
+     ]
+    },
+    {
+     "offset": [
+      -0.5,
+      -0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 72,
+     "T3_shank_least_mm": 0.6,
+     "worst": [
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        51.48,
+        62.56,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        50.99,
+        63.41,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        50.64,
+        64.32,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      }
+     ]
+    },
+    {
+     "offset": [
+      0.5,
+      -0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 72,
+     "T3_shank_least_mm": 0.6,
+     "worst": [
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        52.48,
+        62.56,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        51.99,
+        63.41,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        51.64,
+        64.32,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      }
+     ]
+    },
+    {
+     "offset": [
+      -0.5,
+      0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 72,
+     "T3_shank_least_mm": 0.6,
+     "worst": [
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        51.48,
+        63.56,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        50.99,
+        64.41,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc",
+       "tool": 2,
+       "at": [
+        50.64,
+        65.32,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      }
+     ]
+    }
+   ],
+   "file2_no_engraving": [
+    {
+     "offset": [
+      0.5,
+      0,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": 0.6,
+     "worst": []
+    },
+    {
+     "offset": [
+      -0.5,
+      0,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": 0.6,
+     "worst": []
+    },
+    {
+     "offset": [
+      0,
+      0.5,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": 0.6,
+     "worst": []
+    },
+    {
+     "offset": [
+      0,
+      -0.5,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": 0.6,
+     "worst": []
+    },
+    {
+     "offset": [
+      0,
+      0,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": 0.6,
+     "worst": []
+    },
+    {
+     "offset": [
+      0.5,
+      0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": 0.6,
+     "worst": []
+    },
+    {
+     "offset": [
+      -0.5,
+      -0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": 0.6,
+     "worst": []
+    },
+    {
+     "offset": [
+      0.5,
+      -0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": 0.6,
+     "worst": []
+    },
+    {
+     "offset": [
+      -0.5,
+      0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": 0.6,
+     "worst": []
+    }
+   ],
+   "file3": [
+    {
+     "offset": [
+      0.5,
+      0,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": null,
+     "worst": []
+    },
+    {
+     "offset": [
+      -0.5,
+      0,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": null,
+     "worst": []
+    },
+    {
+     "offset": [
+      0,
+      0.5,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": null,
+     "worst": []
+    },
+    {
+     "offset": [
+      0,
+      -0.5,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": null,
+     "worst": []
+    },
+    {
+     "offset": [
+      0,
+      0,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": null,
+     "worst": []
+    },
+    {
+     "offset": [
+      0.5,
+      0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": null,
+     "worst": []
+    },
+    {
+     "offset": [
+      -0.5,
+      -0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": null,
+     "worst": []
+    },
+    {
+     "offset": [
+      0.5,
+      -0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": null,
+     "worst": []
+    },
+    {
+     "offset": [
+      -0.5,
+      0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": null,
+     "worst": []
+    }
+   ],
+   "problems": []
+  },
+  "page_turn_off_by_0_3": {
+   "program X off by +0.3": {
+    "cap_freed": true,
+    "edge_step_widest_into_the_cap_mm": 0.18,
+    "edge_step_tallest_mm": 0.9,
+    "lip_on_the_other_side_widest_mm": 0.45,
+    "underside_features": "the nut pockets, holes and lightening pocket all land 0.3 off in X against the outline and the engraving; the reviewed cap leaves 2.5 or more between them and the outline"
+   },
+   "program X off by -0.3": {
+    "cap_freed": true,
+    "edge_step_widest_into_the_cap_mm": 0.18,
+    "edge_step_tallest_mm": 0.9,
+    "lip_on_the_other_side_widest_mm": 0.45,
+    "underside_features": "the nut pockets, holes and lightening pocket all land 0.3 off in X against the outline and the engraving; the reviewed cap leaves 2.5 or more between them and the outline"
+   },
+   "how": "file 3 simulated with every X moved 0.3, on the same side-1 result"
+  },
+  "proofs": {
+   "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc": {
+    "moves": 7140,
+    "worst_difference": 1.4210854715202004e-14
+   },
+   "plate10_2_FRONT_UP_file2_cap_front_no_engraving_T3_T1.cnc": {
+    "moves": 5791,
+    "worst_difference": 1.4210854715202004e-14
+   },
+   "plate10_3_REAR_UP_cap_facing_underside_freeing_T1.cnc": {
+    "moves": 2110,
+    "worst_difference": 1.4210854715202004e-14,
+    "cutting_Z_lowered": 1585
+   }
+  },
+  "times": {
+   "plate10_2_FRONT_UP_file2_cap_front_T3_T2_T1.cnc": {
+    "cutting_min": 25.7,
+    "tool_loads": 3
+   },
+   "plate10_2_FRONT_UP_file2_cap_front_no_engraving_T3_T1.cnc": {
+    "cutting_min": 23.4,
+    "tool_loads": 2
+   },
+   "plate10_3_REAR_UP_cap_facing_underside_freeing_T1.cnc": {
+    "cutting_min": 80.6,
+    "tool_loads": 1
+   }
+  },
+  "comments": "every line with a bracket is one plain comment at its end with no bracket inside: asserted when written"
+ }
+}

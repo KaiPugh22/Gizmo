@@ -1,0 +1,192 @@
+{
+ "job": "set",
+ "stock": [
+  28.0,
+  151.0,
+  8.0
+ ],
+ "faced_after_top": 7.5,
+ "least_blank": [
+  27.35,
+  150.85
+ ],
+ "caps": [
+  {
+   "n": 1,
+   "x": 14.0,
+   "y": 13.75,
+   "t": 4.3,
+   "name": "cap 4.3"
+  },
+  {
+   "n": 2,
+   "x": 14.0,
+   "y": 33.75,
+   "t": 4.3,
+   "name": "cap 4.3"
+  },
+  {
+   "n": 3,
+   "x": 14.0,
+   "y": 53.75,
+   "t": 4.3,
+   "name": "cap 4.3"
+  },
+  {
+   "n": 4,
+   "x": 14.0,
+   "y": 73.75,
+   "t": 4.3,
+   "name": "cap 4.3"
+  },
+  {
+   "n": 5,
+   "x": 14.0,
+   "y": 93.75,
+   "t": 4.3,
+   "name": "cap 4.3"
+  },
+  {
+   "n": 6,
+   "x": 14.0,
+   "y": 113.75,
+   "t": 4.3,
+   "name": "cap 4.3"
+  },
+  {
+   "n": 7,
+   "x": 14.0,
+   "y": 137.25,
+   "t": 5.3,
+   "name": "centre cap 5.3"
+  }
+ ],
+ "top": {
+  "bores": [
+   {
+    "cap": 1,
+    "deep": 4.8,
+    "past": 0.5
+   },
+   {
+    "cap": 2,
+    "deep": 4.8,
+    "past": 0.5
+   },
+   {
+    "cap": 3,
+    "deep": 4.8,
+    "past": 0.5
+   },
+   {
+    "cap": 4,
+    "deep": 4.8,
+    "past": 0.5
+   },
+   {
+    "cap": 5,
+    "deep": 4.8,
+    "past": 0.5
+   },
+   {
+    "cap": 6,
+    "deep": 4.8,
+    "past": 0.5
+   },
+   {
+    "cap": 7,
+    "deep": 5.8,
+    "past": 0.5
+   }
+  ],
+  "rings": [
+   {
+    "cap": 1,
+    "deep": 2.3
+   },
+   {
+    "cap": 2,
+    "deep": 2.3
+   },
+   {
+    "cap": 3,
+    "deep": 2.3
+   },
+   {
+    "cap": 4,
+    "deep": 2.3
+   },
+   {
+    "cap": 5,
+    "deep": 2.3
+   },
+   {
+    "cap": 6,
+    "deep": 2.3
+   },
+   {
+    "cap": 7,
+    "deep": 3.3
+   }
+  ],
+  "face": 0.5
+ },
+ "bottom": {
+  "face": 2.2,
+  "face_levels": [
+   -2.2
+  ],
+  "face_step": 2.3812499999999996,
+  "pocket": {
+   "y_edge": 125.325,
+   "depth": 3.2
+  },
+  "free_levels": [
+   0.6,
+   1.2,
+   2.5
+  ],
+  "safe": -0.2
+ },
+ "programs": [
+  "nc/set_T8/pad_caps_set_1_TOP.cnc",
+  "nc/set_T8/pad_caps_set_2_BOTTOM.cnc"
+ ],
+ "minutes": {
+  "top": 13.55,
+  "bottom": 7.32,
+  "top_cutting": 12.44,
+  "bottom_cutting": 6.45,
+  "with_tool_loads": 24.9
+ },
+ "tool_loads": {
+  "top": [
+   20,
+   3,
+   20
+  ],
+  "bottom": [
+   20
+  ]
+ },
+ "geometry": {
+  "pad_cap": {
+   "t": 4.3,
+   "d": 16.0,
+   "volume": 806.157
+  },
+  "pad_cap_centre": {
+   "t": 5.3,
+   "d": 16.0,
+   "volume": 998.139
+  },
+  "fillet": 0.6,
+  "hole_d": 3.4,
+  "csk_d": 6.4
+ },
+ "facing_load_worked_out": {
+  "side1": 0.143,
+  "side2": 0.629,
+  "side2_pocket": 0.286
+ }
+}

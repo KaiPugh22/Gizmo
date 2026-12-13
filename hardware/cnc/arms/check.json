@@ -1,0 +1,149 @@
+{
+ "arm_diagonal_L.cnc": {
+  "rapids_low_xy": 0,
+  "rapids_down_below_1": 0,
+  "t1_points_in_metal": 0,
+  "t1_nearest_centre_to_a_wall": 1.5868,
+  "t1_through_min_z": -2.15,
+  "cut_y_range": [
+   45.0,
+   79.65
+  ],
+  "cut_x_range": [
+   4.91,
+   114.46
+  ],
+  "front_band_clear": 40.0,
+  "rough_time_min_at_F500_cut": 10.9
+ },
+ "arm_diagonal_R.cnc": {
+  "rapids_low_xy": 0,
+  "rapids_down_below_1": 0,
+  "t1_points_in_metal": 0,
+  "t1_nearest_centre_to_a_wall": 1.5868,
+  "t1_through_min_z": -2.15,
+  "cut_y_range": [
+   9.0,
+   43.65
+  ],
+  "cut_x_range": [
+   4.91,
+   114.46
+  ],
+  "front_band_clear": 4.0,
+  "rough_time_min_at_F500_cut": 10.6
+ },
+ "arm_straight_L.cnc": {
+  "rapids_low_xy": 0,
+  "rapids_down_below_1": 0,
+  "t1_points_in_metal": 0,
+  "t1_nearest_centre_to_a_wall": 1.5868,
+  "t1_through_min_z": -2.15,
+  "cut_y_range": [
+   117.0,
+   151.65
+  ],
+  "cut_x_range": [
+   4.91,
+   94.56
+  ],
+  "front_band_clear": 112.0,
+  "rough_time_min_at_F500_cut": 8.9
+ },
+ "arm_straight_R.cnc": {
+  "rapids_low_xy": 0,
+  "rapids_down_below_1": 0,
+  "t1_points_in_metal": 0,
+  "t1_nearest_centre_to_a_wall": 1.5868,
+  "t1_through_min_z": -2.15,
+  "cut_y_range": [
+   81.0,
+   115.65
+  ],
+  "cut_x_range": [
+   4.91,
+   94.56
+  ],
+  "front_band_clear": 76.0,
+  "rough_time_min_at_F500_cut": 9.1
+ },
+ "pair_diagonals.cnc": {
+  "rapids_low_xy": 0,
+  "rapids_down_below_1": 0,
+  "t1_points_in_metal": 0,
+  "t1_nearest_centre_to_a_wall": 1.5868,
+  "t1_through_min_z": -2.15,
+  "cut_y_range": [
+   9.0,
+   79.65
+  ],
+  "cut_x_range": [
+   4.91,
+   114.46
+  ],
+  "front_band_clear": 4.0,
+  "rough_time_min_at_F500_cut": 21.5
+ },
+ "pair_straights.cnc": {
+  "rapids_low_xy": 0,
+  "rapids_down_below_1": 0,
+  "t1_points_in_metal": 0,
+  "t1_nearest_centre_to_a_wall": 1.5868,
+  "t1_through_min_z": -2.15,
+  "cut_y_range": [
+   81.0,
+   151.65
+  ],
+  "cut_x_range": [
+   4.91,
+   94.56
+  ],
+  "front_band_clear": 76.0,
+  "rough_time_min_at_F500_cut": 18.0
+ },
+ "three_after_diagonal_R.cnc": {
+  "rapids_low_xy": 0,
+  "rapids_down_below_1": 0,
+  "t1_points_in_metal": 0,
+  "t1_nearest_centre_to_a_wall": 1.5868,
+  "t1_through_min_z": -2.15,
+  "cut_y_range": [
+   45.0,
+   151.65
+  ],
+  "cut_x_range": [
+   4.91,
+   114.46
+  ],
+  "front_band_clear": 40.0,
+  "rough_time_min_at_F500_cut": 28.9
+ },
+ "engraving_arm_diagonal_R": {
+  "cad_mm2": 57.11,
+  "cut_mm2": 58.12,
+  "overcut_mm2_past_0_04": 0.0,
+  "overcut_worst": 0.0,
+  "missed_mm2": 0.052
+ },
+ "engraving_arm_diagonal_L": {
+  "cad_mm2": 92.02,
+  "cut_mm2": 94.25,
+  "overcut_mm2_past_0_04": 0.0,
+  "overcut_worst": 0.0,
+  "missed_mm2": 0.004
+ },
+ "engraving_arm_straight_R": {
+  "cad_mm2": 30.32,
+  "cut_mm2": 30.83,
+  "overcut_mm2_past_0_04": 0.0,
+  "overcut_worst": 0.0,
+  "missed_mm2": 0.024
+ },
+ "engraving_arm_straight_L": {
+  "cad_mm2": 37.79,
+  "cut_mm2": 38.51,
+  "overcut_mm2_past_0_04": 0.0,
+  "overcut_worst": 0.0,
+  "missed_mm2": 0.001
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "POS": {
+  "follower_sleeve_1": [
+   100,
+   110
+  ],
+  "follower_sleeve_2": [
+   114,
+   110
+  ],
+  "follower_sleeve_3": [
+   128,
+   110
+  ],
+  "follower_sleeve_4": [
+   142,
+   110
+  ],
+  "follower_sleeve_5": [
+   100,
+   124
+  ],
+  "follower_sleeve_6": [
+   114,
+   124
+  ],
+  "follower_sleeve_7": [
+   128,
+   124
+  ],
+  "follower_sleeve_8": [
+   142,
+   124
+  ]
+ },
+ "OVR": {
+  "follower_sleeve_1": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "2"
+  },
+  "follower_sleeve_2": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "2"
+  },
+  "follower_sleeve_3": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "2"
+  },
+  "follower_sleeve_4": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "2"
+  },
+  "follower_sleeve_5": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "2"
+  },
+  "follower_sleeve_6": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "2"
+  },
+  "follower_sleeve_7": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "2"
+  },
+  "follower_sleeve_8": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "2"
+  }
+ },
+ "title": "Wings 2026-12-10: 8 follower sleeves (6 + 2 spare), PETG, 3.0 OD x 2.1 bore x 2.95"
+}

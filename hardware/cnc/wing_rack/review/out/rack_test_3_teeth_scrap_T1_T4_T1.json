@@ -1,0 +1,914 @@
+{
+ "prog": "nc/test/rack_test_3_teeth_scrap_T1_T4_T1.cnc",
+ "grid": {
+  "X0": -4.0,
+  "Y0": -2.0,
+  "px": 0.01,
+  "nx": 2441,
+  "ny": 4771
+ },
+ "blank": [
+  16.4,
+  43.7
+ ],
+ "thick": 5.0,
+ "bottom": -5.0,
+ "stats": {
+  "T1": {
+   "zmin": -5.3,
+   "xmin": 2.6375,
+   "xmax": 13.7624,
+   "ymin": 14.6155,
+   "ymax": 29.0845,
+   "max_wall_contact": 5.3,
+   "max_axial_new": 0.0,
+   "shank_hits": 0,
+   "min_collet_z": 1000000000.0,
+   "full_slot_depth_max": 0.7272144830088343,
+   "full_slot_moves": 145,
+   "feeds": {
+    "500": 2705,
+    "1200": 79
+   },
+   "cut_len": 0.0,
+   "slot_depths": {
+    "0.50": [
+     28,
+     29,
+     30,
+     31,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     9707,
+     9746,
+     9753,
+     9772,
+     10023,
+     10028,
+     10344,
+     10349,
+     10665,
+     10670,
+     10986,
+     10991,
+     11307,
+     11312,
+     11628,
+     11633,
+     11949,
+     11954
+    ],
+    "0.70": [
+     32
+    ],
+    "0.30": [
+     9675,
+     10067,
+     10074,
+     10388,
+     10395,
+     10709,
+     10716,
+     11030,
+     11037,
+     11351,
+     11358,
+     11672,
+     11679,
+     11993,
+     12000,
+     12431,
+     12437,
+     12456,
+     12483,
+     12488,
+     12534,
+     12540,
+     12559,
+     12586,
+     12591,
+     12637,
+     12643,
+     12662,
+     12689,
+     12694,
+     12740,
+     12746,
+     12765,
+     12792,
+     12797
+    ],
+    "0.40": [
+     9702,
+     9996,
+     10317,
+     10638,
+     10959,
+     11280,
+     11601,
+     11922
+    ],
+    "0.20": [
+     9799,
+     9970,
+     9977,
+     10093,
+     10291,
+     10298,
+     10414,
+     10612,
+     10619,
+     10735,
+     10933,
+     10940,
+     11056,
+     11254,
+     11261,
+     11377,
+     11575,
+     11582,
+     11698,
+     11896,
+     11903,
+     12019,
+     12353,
+     12380,
+     12385,
+     12843,
+     12849
+    ],
+    "0.10": [
+     9804,
+     10120,
+     10441,
+     10762,
+     11083,
+     11404,
+     11725,
+     12046,
+     12328,
+     12334,
+     12868,
+     12895,
+     12900
+    ]
+   }
+  },
+  "T4": {
+   "zmin": -5.3,
+   "xmin": 4.215,
+   "xmax": 7.425,
+   "ymin": 19.2157,
+   "ymax": 24.4843,
+   "max_wall_contact": 0.44170009536743127,
+   "max_axial_new": 0.0,
+   "shank_hits": 0,
+   "min_collet_z": 1000000000.0,
+   "full_slot_depth_max": 0.0,
+   "full_slot_moves": 0,
+   "feeds": {
+    "260": 36024,
+    "98": 24,
+    "52": 24,
+    "259": 24,
+    "97": 24,
+    "54": 24,
+    "56": 24,
+    "57": 24,
+    "61": 24,
+    "600": 120,
+    "64": 24
+   },
+   "cut_len": 0.0
+  }
+ },
+ "sides_left_right": {
+  "T1 F500": [
+   834,
+   568,
+   [
+    9800,
+    9801,
+    9802,
+    9803,
+    9805,
+    9806,
+    9807,
+    9808
+   ]
+  ],
+  "T1 F1200": [
+   3,
+   76,
+   [
+    78,
+    79,
+    80
+   ]
+  ],
+  "T4 F260": [
+   34368,
+   1656,
+   [
+    107,
+    107,
+    107,
+    107,
+    108,
+    109,
+    109,
+    109
+   ]
+  ],
+  "T4 F98": [
+   0,
+   24,
+   []
+  ],
+  "T4 F52": [
+   0,
+   24,
+   []
+  ],
+  "T4 F259": [
+   0,
+   24,
+   []
+  ],
+  "T4 F97": [
+   0,
+   24,
+   []
+  ],
+  "T4 F54": [
+   0,
+   24,
+   []
+  ],
+  "T4 F56": [
+   0,
+   24,
+   []
+  ],
+  "T4 F57": [
+   0,
+   24,
+   []
+  ],
+  "T4 F61": [
+   0,
+   24,
+   []
+  ],
+  "T4 F600": [
+   0,
+   120,
+   []
+  ],
+  "T4 F64": [
+   0,
+   24,
+   []
+  ]
+ },
+ "issues": [
+  {
+   "line": 481,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 482,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 483,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 484,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 485,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 876,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 877,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 878,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 879,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 880,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 1271,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 1272,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 1273,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 1274,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 1275,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 1666,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 1667,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 1668,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 1669,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 1670,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 2061,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 2062,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 2063,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 2064,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 2065,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 2456,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 2457,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 2458,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 2459,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 2460,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 2851,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 2852,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 2853,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 2854,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 2855,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 3246,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 3247,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 3248,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 3249,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 3250,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 3641,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 3642,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 3643,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 3644,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 3645,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 4036,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 4037,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 4038,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 4039,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 4040,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 4431,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 4432,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 4433,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 4434,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 4435,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 4826,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 4827,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 4828,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 4829,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 4830,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 5225,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 5226,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 5227,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 5228,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 5229,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 5620,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 5621,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 5622,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 5623,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 5624,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 6015,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 6016,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 6017,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 6018,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 6019,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 6410,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 6411,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 6412,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 6413,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 6414,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 6805,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 6806,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 6807,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 6808,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 6809,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 7200,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 7201,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 7202,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 7203,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 7204,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 7595,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 7596,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 7597,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 7598,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 7599,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 7990,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 7991,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 7992,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 7993,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 7994,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 8385,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 8386,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 8387,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 8388,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 8389,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 8780,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 8781,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 8782,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 8783,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 8784,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 9175,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 9176,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 9177,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 9178,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 9179,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 9570,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 9571,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 9572,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 9573,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  },
+  {
+   "line": 9574,
+   "what": "T4 cuts metal at the air feed F600",
+   "depth": 0.442
+  }
+ ],
+ "n_issues": 120
+}

@@ -1,0 +1,106 @@
+{
+ "job": "caps",
+ "blank": [
+  45,
+  138,
+  8.0
+ ],
+ "faced": [
+  0.5,
+  0.5
+ ],
+ "parts": [
+  "wing_cap_R",
+  "wing_cap_L"
+ ],
+ "thick": 7.000000000004116,
+ "top_deepest": 0.5,
+ "top_reach_note": null,
+ "top_inside": [],
+ "top_outline": [],
+ "top_floors": [],
+ "open_slots_top": [],
+ "open_bores": [],
+ "rest_islands_top": [],
+ "rest_islands_skipped_top": [],
+ "slope_rows_top": [
+  {
+   "part": "wing_cap_R",
+   "side": "top",
+   "mm2": 30.9,
+   "rows": 336,
+   "points": 2815
+  },
+  {
+   "part": "wing_cap_L",
+   "side": "top",
+   "mm2": 30.9,
+   "rows": 333,
+   "points": 2744
+  }
+ ],
+ "tool_loads_top": 2,
+ "rapids_into_wood_top": 0,
+ "air_dropped_top": [
+  334,
+  334
+ ],
+ "faced_bottom": 0.5,
+ "bottom_deepest_from_raw": 0.5,
+ "open_slots_bottom": [],
+ "rest_islands_bottom": [],
+ "rest_islands_skipped_bottom": [],
+ "bottom_inside": [],
+ "bottom_outline": [
+  6.5,
+  7.65
+ ],
+ "free": [],
+ "meet_model_z": 7.65,
+ "bottom_floors": [],
+ "slope_rows_bottom": [
+  {
+   "part": "wing_cap_R",
+   "side": "bottom",
+   "mm2": 30.9,
+   "rows": 311,
+   "points": 2396
+  },
+  {
+   "part": "wing_cap_L",
+   "side": "bottom",
+   "mm2": 30.9,
+   "rows": 314,
+   "points": 2323
+  }
+ ],
+ "skin": {
+  "skin_mm": 2.0,
+  "moves_held": 0,
+  "stretches": 0,
+  "held_mm": 0,
+  "deepest_held": 0.0
+ },
+ "skin_replay_levels": [],
+ "tool_loads_bottom": 2,
+ "rapids_into_wood_bottom": 0,
+ "rapids_into_wood_outline": 0,
+ "air_dropped_bottom": [
+  311,
+  311
+ ],
+ "engraving": [],
+ "z_feed_capped_caps_TOP.cnc": 0,
+ "z_feed_capped_caps_BOTTOM_page.cnc": 0,
+ "z_feed_capped_caps_BOTTOM_outline.cnc": 4,
+ "rapids_made_feeds_for_the_zero_off_audit": 0,
+ "time_caps_TOP.cnc": "3.7 min",
+ "time_caps_BOTTOM_page.cnc": "5.2 min",
+ "time_caps_BOTTOM_outline.cnc": "2.0 min",
+ "drill_by_hand": [],
+ "files": [
+  "nc/caps/caps_TOP.cnc",
+  "nc/caps/caps_BOTTOM_page.cnc",
+  "nc/caps/caps_BOTTOM_outline.cnc"
+ ]
+}

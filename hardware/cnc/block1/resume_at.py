@@ -24,6 +24,27 @@ the travel check runs. README.md, "Resuming at any point".
 import argparse, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+F_REENTER = 300             # the first move back down into the cut, after the restart's rapid over it
+
+
+def zero_surface(N, surf, to_model, r_min=3.0):
+    """The highest flat level of what is left that has a patch at least r_min in radius, well inside the block:
+    the stock's own top if any of it is uncut, else the faced level. Returns (shift for every Z word, machine X,
+    machine Y of the patch's middle, what to tell Kai)."""
+    from scipy.ndimage import distance_transform_edt
+    np = N.np
+    levels = sorted(set(np.round(surf[surf > -N.T + 0.5], 2).ravel().tolist()), reverse=True)
+    for lv in levels[:200]:
+        m = np.abs(surf - lv) <= 0.02
+        m[:1, :] = m[-1:, :] = m[:, :1] = m[:, -1:] = False
+        d = distance_transform_edt(m) * N.PX
+        if d.max() >= r_min:
+            i, j = np.unravel_index(int(np.argmax(d)), d.shape)
+            x, y = to_model(i * N.PX, j * N.PX)                 # the model <-> setup maps are their own inverse
+            if lv > -0.02:
+                return 0.0, x, y, "the stock top, where it is still uncut - the same zero as before"
+            return -lv, x, y, "the faced top, %.2f below the old zero, which is cut away" % -lv
+    return 0.0, 0.0, 0.0, "the stock top as before - no flat patch found, check the zero by eye"
 
 
 def main():
@@ -93,7 +114,7 @@ def main():
         sys.exit("no tool change before line %d" % restart)
     x, y = state.get("x"), state.get("y")
     name = os.path.splitext(os.path.basename(a.program))[0]
-    out = ["(%s CONTINUED from line %d - stopped at line %d - same zero as before)" % (name, restart + 1, stop),
+    out = ["(%s CONTINUED from line %d - stopped at line %d - Z0: see the next line)" % (name, restart + 1, stop),
            "(was in: %s)" % section.strip("()")[:120],
            "G90 G94", "G17", "G21"]
     out += H.tool_block(tool, spin or 12000, "T%d as it was" % tool)[1:]
@@ -109,18 +130,41 @@ def main():
         if re.match(r"\s*G[123]\b", c) and feed:
             rest[k] = s.rstrip() + " F%g" % feed
             break
+    # Back into the cut at a feed, never a rapid (Kai, 2026-12-06: a continuation after a crash and a
+    # reset rapided straight down into the part, the zero being off). Every rapid down below the
+    # block's top before the first cutting move becomes: rapid to 0.5 over the top, then F_REENTER.
+    for k, s in enumerate(rest):
+        c = re.sub(r"\(.*?\)", "", s).strip().upper()
+        if re.match(r"G[123]\b", c) and re.search(r"[XY]", c):
+            break
+        m = re.fullmatch(r"(?:G0\s*)?Z([-+]?\d*\.?\d+)", c)
+        if m and float(m.group(1)) < 0.5 and (c.startswith("G0") or not c.startswith("G")):
+            rest[k] = "G0 Z0.500\nG1 Z%s F%d" % (m.group(1), F_REENTER)
+            for q in range(k + 1, len(rest)):                    # the next move keeps its own mode
+                cq = re.sub(r"\(.*?\)", "", rest[q]).strip().upper()
+                if re.search(r"[XYZ]", cq):
+                    if not re.match(r"G\d", cq):
+                        rest[q] = "G0 " + rest[q]
+                    break
+    rest = "\n".join(rest).split("\n")
     out += rest
     dropped = (0, 0)
     if not a.keep_air:
         out, dropped = H.drop_air(out, to_model, surf.copy())
     pl, ot, sl = H.analyse(out, to_model, surf=surf)
     out = H.make_safe(out, pl, ot, sl)
+    # Z0 on a surface that is still there (Kai, 2026-12-06: "have it so that I can set it as 0 and that will
+    # be the correct height ... the stock that's not there anymore isn't the 0"). README, "Resuming at any point".
+    dz, zx, zy, what = zero_surface(N, surf, to_model)
+    if abs(dz) > 1e-6:
+        out = [s if s.lstrip().startswith("(") else re.sub(r"Z([-+]?\d*\.?\d+)", lambda m: "Z%.3f" % min(float(m.group(1)) + dz, H.SAFE), s) for s in out]
+    out.insert(1, "(Z0 HERE: %s, e.g. X%.1f Y%.1f. Touch off there, set Z0, run: every height in this file is from that surface)" % (what, zx, zy))
     path = os.path.join(os.path.dirname(os.path.abspath(a.program)), "%s_from_%d.cnc" % (name, restart + 1))
     H.write_program(path, out)
     if a.save_state:
         np.save(a.save_state, surf)
     print("restart at line %d (%s), T%d at S%s; air passes dropped %d of %d; moves into wood made safe %d"
-          % (restart + 1, section.strip("()")[:60], tool, spin, dropped[0], dropped[1], len([q for q in pl if q != "_patch"])))
+          % (restart + 1, section.strip("()")[:60], tool, spin, dropped[0], dropped[1], len([q for q in pl if isinstance(q, int)])))
     print("wrote", path)
 
 

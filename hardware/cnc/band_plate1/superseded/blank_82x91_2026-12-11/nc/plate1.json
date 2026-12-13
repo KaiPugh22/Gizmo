@@ -1,0 +1,253 @@
+{
+ "blank": [
+  82,
+  91,
+  21.5
+ ],
+ "parts": [
+  "plate1_R",
+  "plate1_L"
+ ],
+ "order": [
+  "plate1_R",
+  "plate1_L"
+ ],
+ "covers_z": [
+  2.983,
+  21.0
+ ],
+ "middle": 11.9915,
+ "top_floor": 10.992,
+ "lowest_back_beside_outline": 6.79,
+ "skin": 2.0,
+ "top_inside": [
+  3.192,
+  5.883,
+  8.575,
+  11.267,
+  13.958,
+  16.65
+ ],
+ "top_outline": [
+  5.504,
+  10.508
+ ],
+ "bottom_inside": [
+  1.999,
+  3.498,
+  4.996,
+  6.495,
+  7.994,
+  9.493,
+  10.992
+ ],
+ "bottom_outline": [
+  2.645,
+  4.79
+ ],
+ "free": [
+  5.69,
+  6.59,
+  7.491,
+  8.391,
+  9.291,
+  10.191,
+  11.091,
+  11.992
+ ],
+ "faced_bottom": 0.5,
+ "built_for_thickness_after_facing": 21.0,
+ "bores": [
+  {
+   "part": "plate1_R",
+   "x": 27.262,
+   "y": 20.459,
+   "d": 3.6
+  },
+  {
+   "part": "plate1_R",
+   "x": 27.262,
+   "y": 45.142,
+   "d": 3.4
+  },
+  {
+   "part": "plate1_R",
+   "x": 27.262,
+   "y": 66.948,
+   "d": 3.6
+  },
+  {
+   "part": "plate1_L",
+   "x": 67.61,
+   "y": 24.052,
+   "d": 3.6
+  },
+  {
+   "part": "plate1_L",
+   "x": 67.61,
+   "y": 45.858,
+   "d": 3.4
+  },
+  {
+   "part": "plate1_L",
+   "x": 67.61,
+   "y": 70.541,
+   "d": 3.6
+  }
+ ],
+ "spots": [
+  {
+   "what": "plate1_R",
+   "x": 33.462,
+   "y": 11.677,
+   "d": 1.0,
+   "kind": "spot",
+   "side": "bottom",
+   "depth": 2.25,
+   "z_top_mouth": 9.913,
+   "z_bot_mouth": 7.664
+  },
+  {
+   "what": "plate1_L",
+   "x": 73.81,
+   "y": 79.323,
+   "d": 1.0,
+   "kind": "spot",
+   "side": "bottom",
+   "depth": 2.25,
+   "z_top_mouth": 9.913,
+   "z_bot_mouth": 7.664
+  }
+ ],
+ "countersinks": [
+  {
+   "part": "plate1_R",
+   "x": 27.262,
+   "y": 20.459,
+   "tips_model_z": [
+    5.361,
+    4.861,
+    4.652
+   ],
+   "dropped": [
+    6.861,
+    6.361,
+    5.861
+   ]
+  },
+  {
+   "part": "plate1_R",
+   "x": 27.262,
+   "y": 45.142,
+   "tips_model_z": [
+    4.036,
+    3.536,
+    3.036,
+    2.983
+   ],
+   "dropped": [
+    4.536
+   ]
+  },
+  {
+   "part": "plate1_R",
+   "x": 27.262,
+   "y": 66.948,
+   "tips_model_z": [
+    5.504,
+    5.004,
+    4.504,
+    4.418
+   ],
+   "dropped": [
+    6.504,
+    6.004
+   ]
+  },
+  {
+   "part": "plate1_L",
+   "x": 67.61,
+   "y": 24.052,
+   "tips_model_z": [
+    5.504,
+    5.004,
+    4.504,
+    4.418
+   ],
+   "dropped": [
+    6.504,
+    6.004
+   ]
+  },
+  {
+   "part": "plate1_L",
+   "x": 67.61,
+   "y": 45.858,
+   "tips_model_z": [
+    4.036,
+    3.536,
+    3.036,
+    2.983
+   ],
+   "dropped": [
+    4.536
+   ]
+  },
+  {
+   "part": "plate1_L",
+   "x": 67.61,
+   "y": 70.541,
+   "tips_model_z": [
+    5.361,
+    4.861,
+    4.652
+   ],
+   "dropped": [
+    6.861,
+    6.361,
+    5.861
+   ]
+  }
+ ],
+ "rapids_into_wood": [
+  0,
+  1
+ ],
+ "air_dropped": [
+  [
+   1,
+   1075
+  ],
+  [
+   30,
+   818
+  ]
+ ],
+ "links_lowered": [
+  1078,
+  1497
+ ],
+ "tool_loads_top": [
+  "T20"
+ ],
+ "tool_loads_bottom": [
+  "T20",
+  "T3",
+  "T2",
+  "T2 (2b, already in after 2a)",
+  "T20 (2c)"
+ ],
+ "holes_neither_side_reaches": [],
+ "feed_by_load_top": "1_TOP.cnc: 1113 moves slowed; worst bite was 1.73 mm3 a turn at line 45555; 49.2 min -> 49.5 min",
+ "feed_by_load_bottom": "BOTTOM_all_in_one.cnc: 40 moves slowed; worst bite was 1.01 mm3 a turn at line 9330; 59.0 min -> 59.0 min",
+ "z_feed_capped_moves_1_TOP.cnc": 827,
+ "z_feed_capped_moves_BOTTOM_all_in_one.cnc": 469,
+ "all_in_one_same_tool_loads_dropped": 1,
+ "files": [
+  "1_TOP.cnc",
+  "2a_BOTTOM_faces.cnc",
+  "2b_BOTTOM_star_chart_T2.cnc",
+  "2c_BOTTOM_outline_free.cnc",
+  "BOTTOM_all_in_one.cnc"
+ ]
+}

@@ -1,0 +1,13 @@
+built /Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/wing_rack/nc/plate5/rack_x2_T1_T4_T1.cnc 169 min of moves + 3 tool loads, about 1 min each; the Carvera's own estimate runs longer
+built /Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/wing_rack/nc/plate5/rack_R_only_T1_T4_T1.cnc 85 min of moves + 3 tool loads, about 1 min each; the Carvera's own estimate runs longer
+built /Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/wing_rack/nc/plate5/rack_L_only_T1_T4_T1.cnc 85 min of moves + 3 tool loads, about 1 min each; the Carvera's own estimate runs longer
+built /Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/wing_rack/nc/plate10/rack_x2_C_T1_T4_T1.cnc
+built /Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/wing_rack/nc/test/rack_test_3_teeth_scrap_T1_T4_T1.cnc
+hardware/cnc/wing_rack/nc/plate5/rack_x2_T1_T4_T1.cnc ok []
+hardware/cnc/wing_rack/nc/plate5/rack_R_only_T1_T4_T1.cnc ok []
+hardware/cnc/wing_rack/nc/plate5/rack_L_only_T1_T4_T1.cnc ok []
+hardware/cnc/wing_rack/nc/plate10/rack_x2_A_face_10_to_5.1_T1.cnc ok []
+hardware/cnc/wing_rack/nc/plate10/rack_x2_B_skim_5.1_to_5.00_T1.cnc ok []
+hardware/cnc/wing_rack/nc/plate10/rack_x2_C_T1_T4_T1.cnc ok []
+hardware/cnc/wing_rack/nc/test/rack_test_3_teeth_scrap_T1_T4_T1.cnc ok []
+~/.local/share/crown-cad/bin/python -I -u rack_nc.py  674.66s user 14.09s system 309% cpu 3:42.74 total

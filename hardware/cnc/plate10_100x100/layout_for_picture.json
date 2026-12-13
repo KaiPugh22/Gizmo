@@ -1,0 +1,70 @@
+{
+ "plate": [
+  100.0,
+  100.0
+ ],
+ "web": 1.5,
+ "side": 2.0,
+ "band": 8.0,
+ "cuts_reach": {
+  "y": 82.75,
+  "x": 97.0
+ },
+ "parts": {
+  "mount_L": {
+   "turn": 3,
+   "ox": -5.5,
+   "oy": 7.0,
+   "cut_x": [
+    2.0,
+    62.5
+   ],
+   "cut_y": [
+    8.0,
+    48.5
+   ]
+  },
+  "mount_R": {
+   "turn": 2,
+   "ox": 56.0,
+   "oy": 0.0,
+   "cut_x": [
+    56.5,
+    97.0
+   ],
+   "cut_y": [
+    8.0,
+    68.5
+   ]
+  },
+  "cap_L": {
+   "turn": 1,
+   "ox": -5.75,
+   "oy": 38.25,
+   "cut_x": [
+    2.0,
+    69.5
+   ],
+   "cut_y": [
+    40.5,
+    82.75
+   ]
+  }
+ },
+ "blanks": {
+  "mount_R": [
+   42.5,
+   76.5
+  ],
+  "mount_L": [
+   42.5,
+   76.5
+  ],
+  "cap_L": [
+   46.7,
+   83.8
+  ]
+ },
+ "back_toes": 14,
+ "title": "The 100 x 100 x 10.3 plate, FRONT UP. File 1 cuts the two mounts (dark = cut).\\nThe left cap (orange) is cut afterwards; keep its area whole."
+}

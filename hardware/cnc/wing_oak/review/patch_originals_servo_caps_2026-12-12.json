@@ -1,0 +1,86 @@
+{
+ "this_run": {
+  "servo_caps_TOP": {
+   "lines": 20459,
+   "md5_before": "6045ed5b04d8e37c4a0a96fdb180a90c",
+   "converted": 116,
+   "setter_lines": [],
+   "lines_changed": 225,
+   "status": "patched",
+   "backup": "nc/servo_caps/superseded/servo_caps_TOP_before_patch_2026-12-12.cnc",
+   "md5_after": "1085e59bebd8761ef36e54165451c5c7",
+   "minutes_before": 29.5,
+   "minutes_after": 30.2
+  },
+  "servo_caps_BOTTOM_page": {
+   "lines": 45770,
+   "md5_before": "b47df033c77d7808ce53ee34980e019d",
+   "converted": 231,
+   "setter_lines": [],
+   "lines_changed": 586,
+   "status": "patched",
+   "backup": "nc/servo_caps/superseded/servo_caps_BOTTOM_page_before_patch_2026-12-12.cnc",
+   "md5_after": "0696e73acbeab56545ac78856581f51a",
+   "minutes_before": 38.7,
+   "minutes_after": 39.8
+  },
+  "servo_caps_BOTTOM_engrave": {
+   "lines": 1810,
+   "md5_before": "6881ed2718b640f1ba68b8dcb2965675",
+   "converted": 0,
+   "setter_lines": [],
+   "lines_changed": 0,
+   "status": "already patched, nothing to change"
+  },
+  "servo_caps_BOTTOM_outline": {
+   "lines": 27087,
+   "md5_before": "38e7e88871bbb05df4554b976e376490",
+   "converted": 446,
+   "setter_lines": [],
+   "lines_changed": 676,
+   "status": "patched",
+   "backup": "nc/servo_caps/superseded/servo_caps_BOTTOM_outline_before_patch_2026-12-12.cnc",
+   "md5_after": "35f80a3f3e98f4ba2725284657512aed",
+   "minutes_before": 28.8,
+   "minutes_after": 30.5
+  }
+ },
+ "against_the_backups": {
+  "servo_caps_TOP": {
+   "lines": 20459,
+   "same_line_count": true,
+   "backup": "nc/servo_caps/superseded/servo_caps_TOP_before_patch_2026-12-12.cnc",
+   "md5_before": "6045ed5b04d8e37c4a0a96fdb180a90c",
+   "md5_now": "1085e59bebd8761ef36e54165451c5c7",
+   "rapids_made_feeds": 116,
+   "setter_lines": [],
+   "lines_changed": 225,
+   "minutes_before": 29.5,
+   "minutes_now": 30.2
+  },
+  "servo_caps_BOTTOM_page": {
+   "lines": 45770,
+   "same_line_count": true,
+   "backup": "nc/servo_caps/superseded/servo_caps_BOTTOM_page_before_patch_2026-12-12.cnc",
+   "md5_before": "b47df033c77d7808ce53ee34980e019d",
+   "md5_now": "0696e73acbeab56545ac78856581f51a",
+   "rapids_made_feeds": 231,
+   "setter_lines": [],
+   "lines_changed": 586,
+   "minutes_before": 38.7,
+   "minutes_now": 39.8
+  },
+  "servo_caps_BOTTOM_outline": {
+   "lines": 27087,
+   "same_line_count": true,
+   "backup": "nc/servo_caps/superseded/servo_caps_BOTTOM_outline_before_patch_2026-12-12.cnc",
+   "md5_before": "38e7e88871bbb05df4554b976e376490",
+   "md5_now": "35f80a3f3e98f4ba2725284657512aed",
+   "rapids_made_feeds": 446,
+   "setter_lines": [],
+   "lines_changed": 676,
+   "minutes_before": 28.8,
+   "minutes_now": 30.5
+  }
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "job": "servo_caps",
+ "blank": [
+  35,
+  91,
+  20.0
+ ],
+ "parts": [
+  "wing_cap_servo_R",
+  "wing_cap_servo_L"
+ ],
+ "thick": 18.400000000000002,
+ "top_inside": [
+  3.7,
+  6.9,
+  10.1,
+  13.3,
+  16.5
+ ],
+ "top_outline": [
+  5.6,
+  10.7
+ ],
+ "top_floors": [
+  16.395,
+  16.395
+ ],
+ "open_slots_top": [
+  {
+   "x": 15.7,
+   "y": 68.2,
+   "depth": 16.395,
+   "mm2": 291.5
+  },
+  {
+   "x": 19.2,
+   "y": 24.2,
+   "depth": 16.395,
+   "mm2": 291.8
+  }
+ ],
+ "rest_islands_top": [],
+ "rest_islands_skipped_top": [],
+ "tool_loads_top": 3,
+ "rapids_into_wood_top": 0,
+ "air_dropped_top": [
+  44,
+  108
+ ],
+ "faced_bottom": 0.5,
+ "open_slots_bottom": [
+  {
+   "x": 15.7,
+   "y": 52.7,
+   "depth": 10.595,
+   "mm2": 27.2
+  },
+  {
+   "x": 19.2,
+   "y": 8.7,
+   "depth": 10.595,
+   "mm2": 27.2
+  }
+ ],
+ "rest_islands_bottom": [],
+ "rest_islands_skipped_bottom": [],
+ "bottom_inside": [
+  3.05,
+  5.6,
+  8.15,
+  10.7
+ ],
+ "bottom_outline": [
+  4.9,
+  9.3
+ ],
+ "free": [
+  10.3,
+  11.3
+ ],
+ "meet_model_z": 11.3,
+ "bottom_floors": [
+  1.095,
+  10.595,
+  1.095,
+  10.595
+ ],
+ "tool_loads_bottom": 1,
+ "rapids_into_wood_bottom": 0,
+ "air_dropped_bottom": [
+  36,
+  106
+ ],
+ "feed_by_load_top": "servo_caps_TOP.cnc: 301 moves slowed; worst bite was 1.34 mm3 a turn at line 7718; 12.2 min -> 12.2 min",
+ "feed_by_load_bottom": "servo_caps_BOTTOM_page.cnc: 165 moves slowed; worst bite was 1.15 mm3 a turn at line 13494; 10.3 min -> 10.3 min",
+ "drill_by_hand": [
+  {
+   "what": "wing_cap_servo_R M2 pilot",
+   "d": 1.6,
+   "depth": 8.9,
+   "side": "top"
+  },
+  {
+   "what": "wing_cap_servo_R M2 pilot",
+   "d": 1.6,
+   "depth": 9.5,
+   "side": "top"
+  },
+  {
+   "what": "wing_cap_servo_L M2 pilot",
+   "d": 1.6,
+   "depth": 8.9,
+   "side": "top"
+  },
+  {
+   "what": "wing_cap_servo_L M2 pilot",
+   "d": 1.6,
+   "depth": 9.5,
+   "side": "top"
+  }
+ ],
+ "files": [
+  "nc/servo_caps/servo_caps_TOP.cnc",
+  "nc/servo_caps/servo_caps_BOTTOM_page.cnc"
+ ]
+}

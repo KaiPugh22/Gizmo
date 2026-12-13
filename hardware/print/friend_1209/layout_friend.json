@@ -1,0 +1,42 @@
+{
+ "POS": {
+  "joystick_base": [
+   5,
+   5
+  ],
+  "mpu_mount": [
+   62,
+   5
+  ],
+  "gyro_mount": [
+   62,
+   32
+  ]
+ },
+ "OVR": {
+  "joystick_base": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0"
+  },
+  "mpu_mount": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "wall_loops": "3",
+   "sparse_infill_density": "20%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "gyro_mount": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "wall_loops": "3",
+   "sparse_infill_density": "20%",
+   "sparse_infill_pattern": "gyroid"
+  }
+ },
+ "title": "Friend's parts 2026-12-09: gyro mount (upright), MPU6050 mount, joystick base, one each, 5 mm brims"
+}

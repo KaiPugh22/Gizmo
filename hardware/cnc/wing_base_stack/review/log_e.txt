@@ -1,0 +1,1 @@
+layers2_1 problems: ["load over 0.0715 mm3/turn: [(0.0752, 606, 200.0, 'left mid servo window 24.3 x 13.7, R 1.65 corners, pocketed '), (0.0737, 715, 200.0, 'left mid servo window 24.3 x 13.7, R 1.65 corners, pocketed '), (0.0706, 8822, 200.0, 'left bot servo window 24.3 x 13.7, R 1.65 corners, pocketed ')]"]

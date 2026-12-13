@@ -1,0 +1,816 @@
+{
+ "when": "2026-12-13",
+ "took_s": 543.7,
+ "betas": [
+  -13.5,
+  -7.5,
+  -5.5,
+  2.5,
+  10.5,
+  15.0,
+  18.5,
+  26.5,
+  34.5,
+  42.5,
+  50.5,
+  58.5,
+  66.5,
+  74.5,
+  82.5,
+  90.5,
+  98.5,
+  106.5,
+  114.5,
+  122.5,
+  130.5,
+  138.5,
+  146.5,
+  154.5,
+  162.5,
+  170.5,
+  172.5,
+  178.5
+ ],
+ "s_values": [
+  0.0,
+  6.0,
+  12.0
+ ],
+ "beta_out": -7.5,
+ "beta_folded": 15.0,
+ "beta_in": 172.5,
+ "unmeant_clashes": [],
+ "swinging_least": {
+  "arm_alu | axis_screw": {
+   "group": "new",
+   "a": "arm_alu",
+   "b": "axis_screw",
+   "dist": 0.1061,
+   "clash": 0.0,
+   "meant": "fixed"
+  },
+  "arm_alu | block": {
+   "s": 0.0,
+   "a": "arm_alu",
+   "b": "block",
+   "dist": 0.0,
+   "clash": 0,
+   "meant": "fixed"
+  },
+  "arm_alu | block_nuts": {
+   "group": "new",
+   "a": "arm_alu",
+   "b": "block_nuts",
+   "dist": 0.0,
+   "clash": 4.5885,
+   "meant": "fixed"
+  },
+  "arm_alu | column_screws": {
+   "s": 0.0,
+   "a": "arm_alu",
+   "b": "column_screws",
+   "dist": 5.0,
+   "clash": 0.0,
+   "meant": ""
+  },
+  "arm_alu | gear_bolts": {
+   "group": "new",
+   "a": "arm_alu",
+   "b": "gear_bolts",
+   "dist": 0.1061,
+   "clash": 0.0,
+   "meant": "fixed"
+  },
+  "arm_alu | gear_pla": {
+   "group": "new",
+   "a": "arm_alu",
+   "b": "gear_pla",
+   "dist": 0.0,
+   "clash": 0,
+   "meant": "fixed"
+  },
+  "arm_alu | head_screws": {
+   "s": 0.0,
+   "a": "arm_alu",
+   "b": "head_screws",
+   "dist": 0.2,
+   "clash": 0.0,
+   "meant": "fixed"
+  },
+  "arm_alu | spread_servo": {
+   "s": 0.0,
+   "a": "arm_alu",
+   "b": "spread_servo",
+   "dist": 3.1113,
+   "clash": 0.0,
+   "meant": ""
+  },
+  "axis_nut | axis_screw": {
+   "group": "new",
+   "a": "axis_nut",
+   "b": "axis_screw",
+   "dist": 0.0,
+   "clash": 0,
+   "meant": "fixed"
+  },
+  "axis_nut | turntable_sleeve": {
+   "s": 0.0,
+   "a": "axis_nut",
+   "b": "turntable_sleeve",
+   "dist": 0.5,
+   "clash": 0.0,
+   "meant": ""
+  },
+  "axis_nut | turntable_washer": {
+   "s": 0.0,
+   "a": "axis_nut",
+   "b": "turntable_washer",
+   "dist": 0.0,
+   "clash": 0,
+   "meant": "fixed"
+  },
+  "axis_screw | gear_pla": {
+   "group": "new",
+   "a": "axis_screw",
+   "b": "gear_pla",
+   "dist": 0.2,
+   "clash": 0.0,
+   "meant": "fixed"
+  },
+  "axis_screw | turntable_sleeve": {
+   "s": 0.0,
+   "a": "axis_screw",
+   "b": "turntable_sleeve",
+   "dist": 0.05,
+   "clash": 0.0,
+   "meant": "fixed"
+  },
+  "axis_screw | turntable_washer": {
+   "s": 0.0,
+   "a": "axis_screw",
+   "b": "turntable_washer",
+   "dist": 0.1,
+   "clash": 0.0,
+   "meant": "fixed"
+  },
+  "block_nuts | block": {
+   "s": 0.0,
+   "a": "block_nuts",
+   "b": "block",
+   "dist": 1.55,
+   "clash": 0.0,
+   "meant": ""
+  },
+  "block_nuts | column_screws": {
+   "s": 0.0,
+   "a": "block_nuts",
+   "b": "column_screws",
+   "dist": 5.79,
+   "clash": 0.0,
+   "meant": ""
+  },
+  "block_nuts | gear_pla": {
+   "group": "new",
+   "a": "block_nuts",
+   "b": "gear_pla",
+   "dist": 2.2,
+   "clash": 0.0,
+   "meant": ""
+  },
+  "block_nuts | head_screws": {
+   "s": 0.0,
+   "a": "block_nuts",
+   "b": "head_screws",
+   "dist": 0.0,
+   "clash": 0,
+   "meant": "fixed"
+  },
+  "gear_bolts | block": {
+   "s": 0.0,
+   "a": "gear_bolts",
+   "b": "block",
+   "dist": 1.8,
+   "clash": 0.0,
+   "meant": ""
+  },
+  "gear_bolts | gear_pla": {
+   "group": "new",
+   "a": "gear_bolts",
+   "b": "gear_pla",
+   "dist": 0.0,
+   "clash": 0,
+   "meant": "fixed"
+  },
+  "gear_pla | block": {
+   "s": 0.0,
+   "a": "gear_pla",
+   "b": "block",
+   "dist": 0.2121,
+   "clash": 0.0,
+   "meant": ""
+  },
+  "gear_pla | head_screws": {
+   "s": 0.0,
+   "a": "gear_pla",
+   "b": "head_screws",
+   "dist": 2.0616,
+   "clash": 0.0,
+   "meant": ""
+  },
+  "gear_pla | spread_servo": {
+   "s": 0.0,
+   "a": "gear_pla",
+   "b": "spread_servo",
+   "dist": 3.1113,
+   "clash": 0.0,
+   "meant": ""
+  },
+  "gear_pla | turntable_sleeve": {
+   "s": 0.0,
+   "a": "gear_pla",
+   "b": "turntable_sleeve",
+   "dist": 0.0,
+   "clash": 0.0,
+   "meant": "fixed"
+  }
+ },
+ "base_least_vs_old": {
+  "arm_alu | pinion24": {
+   "new_least": 2.0,
+   "new_clash": 0.0,
+   "at_beta": 178.5,
+   "meant": "",
+   "old_part": "sector",
+   "old_least": 0.0
+  },
+  "axis_nut | base_frame": {
+   "new_least": 1.0746,
+   "new_clash": 0.0,
+   "at_beta": -13.5,
+   "meant": "turns",
+   "old_part": "turntable_screw",
+   "old_least": 1.5
+  },
+  "axis_nut | leaf": {
+   "new_least": 0.6,
+   "new_clash": 0.0,
+   "at_beta": -13.5,
+   "meant": "turns",
+   "old_part": "turntable_screw",
+   "old_least": 0.55
+  },
+  "axis_nut | leaf_screws": {
+   "new_least": 2.7577,
+   "new_clash": 0.0,
+   "at_beta": 66.5,
+   "meant": "",
+   "old_part": "turntable_screw",
+   "old_least": 2.933
+  },
+  "axis_screw | base_frame": {
+   "new_least": 2.75,
+   "new_clash": 0.0,
+   "at_beta": -13.5,
+   "meant": "turns",
+   "old_part": "turntable_screw",
+   "old_least": 1.5
+  },
+  "axis_screw | leaf": {
+   "new_least": 0.55,
+   "new_clash": 0.0,
+   "at_beta": -13.5,
+   "meant": "turns",
+   "old_part": "turntable_screw",
+   "old_least": 0.55
+  },
+  "axis_screw | leaf_screws": {
+   "new_least": 2.933,
+   "new_clash": 0.0,
+   "at_beta": -13.5,
+   "meant": "",
+   "old_part": "turntable_screw",
+   "old_least": 2.933
+  },
+  "gear_bolts | leaf": {
+   "new_least": 1.4,
+   "new_clash": 0.0,
+   "at_beta": -7.5,
+   "meant": "",
+   "old_part": "sector",
+   "old_least": 0.4
+  },
+  "gear_bolts | leaf_screws": {
+   "new_least": 1.8,
+   "new_clash": 0.0,
+   "at_beta": 178.5,
+   "meant": "",
+   "old_part": "sector",
+   "old_least": 0.8
+  },
+  "gear_bolts | pinion24": {
+   "new_least": 6.2957,
+   "new_clash": 0.0,
+   "at_beta": 178.5,
+   "meant": "",
+   "old_part": "sector",
+   "old_least": 0.0
+  },
+  "gear_pla | leaf": {
+   "new_least": 0.4,
+   "new_clash": 0.0,
+   "at_beta": -13.5,
+   "meant": "turns",
+   "old_part": "sector",
+   "old_least": 0.4
+  },
+  "gear_pla | leaf_screws": {
+   "new_least": 0.8,
+   "new_clash": 0.0,
+   "at_beta": -13.5,
+   "meant": "",
+   "old_part": "sector",
+   "old_least": 0.8
+  },
+  "gear_pla | pinion24": {
+   "new_least": 0.0,
+   "new_clash": 17.118,
+   "at_beta": 178.5,
+   "meant": "turns",
+   "old_part": "sector",
+   "old_least": 0.0
+  },
+  "gear_pla | swing_servo": {
+   "new_least": 6.9809,
+   "new_clash": 0.0,
+   "at_beta": 170.5,
+   "meant": "",
+   "old_part": "sector",
+   "old_least": 6.9809
+  }
+ },
+ "old_base_least": {
+  "sector | leaf": {
+   "beta": -13.5,
+   "a": "sector",
+   "b": "leaf",
+   "dist": 0.4,
+   "clash": 0.0,
+   "meant": ""
+  },
+  "sector | leaf_screws": {
+   "beta": -13.5,
+   "a": "sector",
+   "b": "leaf_screws",
+   "dist": 0.8,
+   "clash": 0.0,
+   "meant": ""
+  },
+  "sector | pinion24": {
+   "beta": 178.5,
+   "a": "sector",
+   "b": "pinion24",
+   "dist": 0.0,
+   "clash": 17.118,
+   "meant": ""
+  },
+  "sector | swing_servo": {
+   "beta": 170.5,
+   "a": "sector",
+   "b": "swing_servo",
+   "dist": 6.9809,
+   "clash": 0.0,
+   "meant": ""
+  },
+  "turntable_screw | base_frame": {
+   "beta": -13.5,
+   "a": "turntable_screw",
+   "b": "base_frame",
+   "dist": 1.5,
+   "clash": 0.0,
+   "meant": ""
+  },
+  "turntable_screw | leaf": {
+   "beta": -13.5,
+   "a": "turntable_screw",
+   "b": "leaf",
+   "dist": 0.55,
+   "clash": 0.0,
+   "meant": ""
+  },
+  "turntable_screw | leaf_screws": {
+   "beta": -13.5,
+   "a": "turntable_screw",
+   "b": "leaf_screws",
+   "dist": 2.933,
+   "clash": 0.0,
+   "meant": ""
+  }
+ },
+ "gear_mesh": [
+  {
+   "beta": -13.5,
+   "new_gear": {
+    "dist": 0.071,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.071,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": -7.5,
+   "new_gear": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": -5.5,
+   "new_gear": {
+    "dist": 0.071,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.071,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 2.5,
+   "new_gear": {
+    "dist": 0.071,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.071,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 10.5,
+   "new_gear": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 15.0,
+   "new_gear": {
+    "dist": 0.073,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.073,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 18.5,
+   "new_gear": {
+    "dist": 0.071,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.071,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 26.5,
+   "new_gear": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 34.5,
+   "new_gear": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 42.5,
+   "new_gear": {
+    "dist": 0.073,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.073,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 50.5,
+   "new_gear": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 54.375,
+   "new_gear": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 58.5,
+   "new_gear": {
+    "dist": 0.073,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.073,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 66.5,
+   "new_gear": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 74.5,
+   "new_gear": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 82.5,
+   "new_gear": {
+    "dist": 0.073,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.073,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 90.5,
+   "new_gear": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 93.75,
+   "new_gear": {
+    "dist": 0.075,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.075,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 98.5,
+   "new_gear": {
+    "dist": 0.073,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.073,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 106.5,
+   "new_gear": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 114.5,
+   "new_gear": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 122.5,
+   "new_gear": {
+    "dist": 0.071,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.071,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 130.5,
+   "new_gear": {
+    "dist": 0.071,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.071,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 133.125,
+   "new_gear": {
+    "dist": 0.073,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.073,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 138.5,
+   "new_gear": {
+    "dist": 0.071,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.071,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 146.5,
+   "new_gear": {
+    "dist": 0.071,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.071,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 154.5,
+   "new_gear": {
+    "dist": 0.071,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.071,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 162.5,
+   "new_gear": {
+    "dist": 0.071,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.071,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 170.5,
+   "new_gear": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.072,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 172.5,
+   "new_gear": {
+    "dist": 0.023,
+    "clash": 0.0,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.023,
+    "clash": 0.0,
+    "in_mesh": true
+   }
+  },
+  {
+   "beta": 178.5,
+   "new_gear": {
+    "dist": 0.0,
+    "clash": 17.118,
+    "in_mesh": true
+   },
+   "old_sector": {
+    "dist": 0.0,
+    "clash": 17.118,
+    "in_mesh": true
+   }
+  }
+ ],
+ "not_in_mesh_new": [],
+ "not_in_mesh_old": []
+}

@@ -1,0 +1,847 @@
+{
+ "programs": {
+  "1": "hardware/cnc/wing_alu5_nest/nc/1_SETUP1_UNDERSIDE_UP_cap_pockets_T1.cnc",
+  "2a": "hardware/cnc/wing_alu5_nest/nc/2a_SETUP2_facing_tip_channels_holes_bores_T1.cnc",
+  "2a2": "hardware/cnc/wing_alu5_nest/nc/2a2_SETUP2_OPTIONAL_open_leaf_bores_to_4.14_T1.cnc",
+  "2b": "hardware/cnc/wing_alu5_nest/nc/2b_SETUP2_rack_teeth_T4.cnc",
+  "2c": "hardware/cnc/wing_alu5_nest/nc/2c_SETUP2_chamfer_countersinks_T3.cnc",
+  "2d": "hardware/cnc/wing_alu5_nest/nc/2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+  "2e": "hardware/cnc/wing_alu5_nest/nc/2e_SETUP2_outlines_then_freeing_LAST_T1.cnc"
+ },
+ "time_min": {
+  "1": {
+   "moves": 23.5,
+   "tool_loads": 1
+  },
+  "2a": {
+   "moves": 21.0,
+   "tool_loads": 1
+  },
+  "2a2": {
+   "moves": 0.6,
+   "tool_loads": 1
+  },
+  "2b": {
+   "moves": 147.2,
+   "tool_loads": 1
+  },
+  "2c": {
+   "moves": 3.3,
+   "tool_loads": 1
+  },
+  "2d": {
+   "moves": 2.3,
+   "tool_loads": 1
+  },
+  "2e": {
+   "moves": 56.9,
+   "tool_loads": 1
+  }
+ },
+ "checks": {
+  "freeing_level_by_level": [
+   {
+    "lap_to_Z": -4.2,
+    "source": "alu5 parts",
+    "parts_still_held": [
+     "right cap",
+     "right leaf",
+     "right clamp",
+     "right rack",
+     "left rack"
+    ],
+    "freed": [],
+    "frame_pieces_with_a_clamp": 1,
+    "loose_waste_cells": []
+   },
+   {
+    "lap_to_Z": -4.2,
+    "source": "rack 1",
+    "parts_still_held": [
+     "right cap",
+     "right leaf",
+     "right clamp",
+     "right rack",
+     "left rack"
+    ],
+    "freed": [],
+    "frame_pieces_with_a_clamp": 1,
+    "loose_waste_cells": []
+   },
+   {
+    "lap_to_Z": -4.2,
+    "source": "rack 2",
+    "parts_still_held": [
+     "right cap",
+     "right leaf",
+     "right clamp",
+     "right rack",
+     "left rack"
+    ],
+    "freed": [],
+    "frame_pieces_with_a_clamp": 1,
+    "loose_waste_cells": []
+   },
+   {
+    "lap_to_Z": -4.4,
+    "source": "alu5 parts",
+    "parts_still_held": [
+     "right cap",
+     "right leaf",
+     "right clamp",
+     "right rack",
+     "left rack"
+    ],
+    "freed": [],
+    "frame_pieces_with_a_clamp": 1,
+    "loose_waste_cells": []
+   },
+   {
+    "lap_to_Z": -4.4,
+    "source": "rack 1",
+    "parts_still_held": [
+     "right cap",
+     "right leaf",
+     "right clamp",
+     "right rack",
+     "left rack"
+    ],
+    "freed": [],
+    "frame_pieces_with_a_clamp": 1,
+    "loose_waste_cells": []
+   },
+   {
+    "lap_to_Z": -4.4,
+    "source": "rack 2",
+    "parts_still_held": [
+     "right cap",
+     "right leaf",
+     "right clamp",
+     "right rack",
+     "left rack"
+    ],
+    "freed": [],
+    "frame_pieces_with_a_clamp": 1,
+    "loose_waste_cells": []
+   },
+   {
+    "lap_to_Z": -4.6,
+    "source": "alu5 parts",
+    "parts_still_held": [
+     "right cap",
+     "right leaf",
+     "right clamp",
+     "right rack",
+     "left rack"
+    ],
+    "freed": [],
+    "frame_pieces_with_a_clamp": 1,
+    "loose_waste_cells": []
+   },
+   {
+    "lap_to_Z": -4.6,
+    "source": "rack 1",
+    "parts_still_held": [
+     "right cap",
+     "right leaf",
+     "right clamp",
+     "right rack",
+     "left rack"
+    ],
+    "freed": [],
+    "frame_pieces_with_a_clamp": 1,
+    "loose_waste_cells": []
+   },
+   {
+    "lap_to_Z": -4.6,
+    "source": "rack 2",
+    "parts_still_held": [
+     "right cap",
+     "right leaf",
+     "right clamp",
+     "right rack",
+     "left rack"
+    ],
+    "freed": [],
+    "frame_pieces_with_a_clamp": 1,
+    "loose_waste_cells": []
+   },
+   {
+    "lap_to_Z": -4.8,
+    "source": "alu5 parts",
+    "parts_still_held": [
+     "right cap",
+     "right leaf",
+     "right clamp",
+     "right rack",
+     "left rack"
+    ],
+    "freed": [],
+    "frame_pieces_with_a_clamp": 1,
+    "loose_waste_cells": []
+   },
+   {
+    "lap_to_Z": -4.8,
+    "source": "rack 1",
+    "parts_still_held": [
+     "right cap",
+     "right leaf",
+     "right clamp",
+     "right rack",
+     "left rack"
+    ],
+    "freed": [],
+    "frame_pieces_with_a_clamp": 1,
+    "loose_waste_cells": []
+   },
+   {
+    "lap_to_Z": -4.8,
+    "source": "rack 2",
+    "parts_still_held": [
+     "right cap",
+     "right leaf",
+     "right clamp",
+     "right rack",
+     "left rack"
+    ],
+    "freed": [],
+    "frame_pieces_with_a_clamp": 1,
+    "loose_waste_cells": []
+   },
+   {
+    "lap_to_Z": -5.0,
+    "source": "rack 1",
+    "parts_still_held": [
+     "right cap",
+     "right leaf",
+     "right clamp",
+     "right rack",
+     "left rack"
+    ],
+    "freed": [],
+    "frame_pieces_with_a_clamp": 1,
+    "loose_waste_cells": []
+   },
+   {
+    "lap_to_Z": -5.0,
+    "source": "rack 2",
+    "parts_still_held": [
+     "right cap",
+     "right leaf",
+     "right clamp",
+     "right rack",
+     "left rack"
+    ],
+    "freed": [],
+    "frame_pieces_with_a_clamp": 1,
+    "loose_waste_cells": []
+   },
+   {
+    "lap_to_Z": -5.15,
+    "source": "alu5 parts",
+    "parts_still_held": [
+     "right rack",
+     "left rack"
+    ],
+    "freed": [
+     "right cap",
+     "right leaf",
+     "right clamp"
+    ],
+    "frame_pieces_with_a_clamp": 1,
+    "loose_waste_cells": []
+   },
+   {
+    "lap_to_Z": -5.2,
+    "source": "rack 1",
+    "parts_still_held": [
+     "left rack"
+    ],
+    "freed": [
+     "right cap",
+     "right leaf",
+     "right clamp",
+     "right rack"
+    ],
+    "frame_pieces_with_a_clamp": 1,
+    "loose_waste_cells": []
+   },
+   {
+    "lap_to_Z": -5.2,
+    "source": "rack 2",
+    "parts_still_held": [],
+    "freed": [
+     "right cap",
+     "right leaf",
+     "right clamp",
+     "right rack",
+     "left rack"
+    ],
+    "frame_pieces_with_a_clamp": 1,
+    "loose_waste_cells": []
+   },
+   {
+    "lap_to_Z": -5.3,
+    "source": "rack 1",
+    "parts_still_held": [],
+    "freed": [
+     "right cap",
+     "right leaf",
+     "right clamp",
+     "right rack",
+     "left rack"
+    ],
+    "frame_pieces_with_a_clamp": 1,
+    "loose_waste_cells": []
+   },
+   {
+    "lap_to_Z": -5.3,
+    "source": "rack 2",
+    "parts_still_held": [],
+    "freed": [
+     "right cap",
+     "right leaf",
+     "right clamp",
+     "right rack",
+     "left rack"
+    ],
+    "frame_pieces_with_a_clamp": 1,
+    "loose_waste_cells": []
+   }
+  ],
+  "parts": {
+   "right cap": {
+    "overcut_from_top_cells": 0,
+    "overcut_from_top_worst_mm": 0.0,
+    "overcut_from_underside_cells": 0,
+    "outline_not_through_cells": 0,
+    "openings_not_through_cells": 0,
+    "top_face_left_max_mm": 0.0,
+    "underside_feature_to_outline_least_mm": 2.98,
+    "with_the_turn_0.5_off_least_mm": 2.48,
+    "blind_holes": [
+     {
+      "designed": 2.99,
+      "reached": 2.99,
+      "skin_over_with_engraving": 1.56
+     },
+     {
+      "designed": 2.99,
+      "reached": 2.99,
+      "skin_over_with_engraving": 1.725
+     }
+    ],
+    "engraving_deepest_mm": 0.55,
+    "engraving_least_skin_over_lightening_pocket_mm": 2.45,
+    "engraving_outside_the_top_face_cells": 0,
+    "least_thickness_mm": 1.56
+   },
+   "right leaf": {
+    "overcut_from_top_cells": 0,
+    "overcut_from_top_worst_mm": 0.0,
+    "overcut_from_underside_cells": 0,
+    "outline_not_through_cells": 0,
+    "openings_not_through_cells": 0,
+    "faced_top_designed": 3.6,
+    "faced_top_simulated_range": [
+     3.6,
+     3.6
+    ],
+    "countersink_left_max_mm": 0.1,
+    "countersink_overcut_max_mm": 0.035,
+    "sleeve_bore_simulated_least_dia": [
+     4.159
+    ]
+   },
+   "right clamp": {
+    "overcut_from_top_cells": 0,
+    "overcut_from_top_worst_mm": 0.0,
+    "overcut_from_underside_cells": 0,
+    "outline_not_through_cells": 0,
+    "openings_not_through_cells": 0,
+    "faced_top_designed": 3.0,
+    "faced_top_simulated_range": [
+     3.0,
+     3.0
+    ],
+    "countersink_left_max_mm": 0.007,
+    "countersink_overcut_max_mm": 0.036
+   },
+   "right rack": {
+    "overcut_from_top_cells": 0,
+    "overcut_from_top_worst_mm": 0.0,
+    "overcut_from_underside_cells": 0,
+    "overcut_from_top_cells_over_0.06": 0,
+    "outline_not_through_cells": 0,
+    "openings_not_through_cells": 0
+   },
+   "left rack": {
+    "overcut_from_top_cells": 0,
+    "overcut_from_top_worst_mm": 0.0,
+    "overcut_from_underside_cells": 0,
+    "overcut_from_top_cells_over_0.06": 0,
+    "outline_not_through_cells": 0,
+    "openings_not_through_cells": 0
+   }
+  },
+  "deep_cuts_closer_than_2.0_to_an_outer_edge_cells": 0,
+  "deep_cuts_closer_than_2.5_to_the_notch_cells": 0,
+  "least_deep_cut_to_outer_edge_mm": 2.25,
+  "least_deep_cut_to_notch_mm": 2.7,
+  "clamp_spots": [
+   {
+    "edge": "right long face",
+    "centre_setup2": [
+     -3.0,
+     31.0
+    ],
+    "centre_setup1": [
+     3.0,
+     31.0
+    ],
+    "least_distance_to_any_cut_mm": 3.4,
+    "cut_cells_inside": 0
+   },
+   {
+    "edge": "back",
+    "centre_setup2": [
+     -90.0,
+     97.0
+    ],
+    "centre_setup1": [
+     90.0,
+     97.0
+    ],
+    "least_distance_to_any_cut_mm": 2.05,
+    "cut_cells_inside": 0
+   },
+   {
+    "edge": "notch side edge",
+    "centre_setup2": [
+     -65.0,
+     7.0
+    ],
+    "centre_setup1": [
+     65.0,
+     7.0
+    ],
+    "least_distance_to_any_cut_mm": 2.66,
+    "cut_cells_inside": 0
+   }
+  ],
+  "rapids": {
+   "2a": {
+    "xy_below_Z2": 0,
+    "ending_below_Z1": 0
+   },
+   "2a2": {
+    "xy_below_Z2": 0,
+    "ending_below_Z1": 0
+   },
+   "2b": {
+    "xy_below_Z2": 0,
+    "ending_below_Z1": 0
+   },
+   "2c": {
+    "xy_below_Z2": 0,
+    "ending_below_Z1": 0
+   },
+   "2d": {
+    "xy_below_Z2": 0,
+    "ending_below_Z1": 0
+   },
+   "2e_channels": {
+    "xy_below_Z2": 0,
+    "ending_below_Z1": 0
+   },
+   "1": {
+    "xy_below_Z2": 0,
+    "ending_below_Z1": 0
+   }
+  },
+  "deepest_vs_flute": {
+   "T1": {
+    "deepest": 5.3,
+    "flute": 12.0,
+    "collet_nut_over_plate": 14.7
+   },
+   "T4": {
+    "deepest": 5.3,
+    "flute": 5.5,
+    "collet_nut_over_plate": 14.7
+   },
+   "T3": {
+    "deepest": 3.45,
+    "flute": 1.5374999999999999,
+    "collet_nut_over_plate": 16.55
+   },
+   "T2": {
+    "deepest": 0.55,
+    "flute": 5.4,
+    "collet_nut_over_plate": 19.45
+   }
+  },
+  "T3_shank_least_clearance_mm": 0.093,
+  "T4_fine": [
+   {
+    "rack": "right rack",
+    "gaps": 7,
+    "posted_2b_is_this_path_turned_and_moved": true,
+    "width_max_away_from_root_corners": 0.0695,
+    "steps_over_0p08_away_from_root_corners": 0,
+    "width_max_in_root_corners": 0.3665,
+    "load_max_width_x_feed_over_260": 0.0763,
+    "load_max_removal_per_mm_x_feed_over_260": 0.0737,
+    "conventional_fraction_max": 0.0,
+    "axial_depth_max": 0.4417,
+    "deepest_Z": -5.3,
+    "rapid_in_material": 0,
+    "overcut_max_mm": 0.005,
+    "left_max_mm": 0.005
+   },
+   {
+    "rack": "left rack",
+    "gaps": 7,
+    "posted_2b_is_this_path_turned_and_moved": true,
+    "width_max_away_from_root_corners": 0.0695,
+    "steps_over_0p08_away_from_root_corners": 0,
+    "width_max_in_root_corners": 0.3665,
+    "load_max_width_x_feed_over_260": 0.0763,
+    "load_max_removal_per_mm_x_feed_over_260": 0.0738,
+    "conventional_fraction_max": 0.0,
+    "axial_depth_max": 0.4417,
+    "deepest_Z": -5.3,
+    "rapid_in_material": 0,
+    "overcut_max_mm": 0.005,
+    "left_max_mm": 0.005
+   }
+  ],
+  "zero_offset_audit": [
+   {
+    "setup": "S1",
+    "offset": [
+     0,
+     0,
+     0
+    ],
+    "rapids_into_metal": 0,
+    "rapid_worst_mm": 0.0,
+    "feed_plunges_T1_T3_T4": 0,
+    "rack_hole_pecks_by_design": 0,
+    "rack_hole_peck_most_metal_mm": 0,
+    "T2_entry_plunges": 0,
+    "T3_shank_least_mm": null,
+    "worst": []
+   },
+   {
+    "setup": "S1",
+    "offset": [
+     0.5,
+     0,
+     0
+    ],
+    "rapids_into_metal": 0,
+    "rapid_worst_mm": 0.0,
+    "feed_plunges_T1_T3_T4": 0,
+    "rack_hole_pecks_by_design": 0,
+    "rack_hole_peck_most_metal_mm": 0,
+    "T2_entry_plunges": 0,
+    "T3_shank_least_mm": null,
+    "worst": []
+   },
+   {
+    "setup": "S1",
+    "offset": [
+     -0.5,
+     0,
+     0
+    ],
+    "rapids_into_metal": 0,
+    "rapid_worst_mm": 0.0,
+    "feed_plunges_T1_T3_T4": 0,
+    "rack_hole_pecks_by_design": 0,
+    "rack_hole_peck_most_metal_mm": 0,
+    "T2_entry_plunges": 0,
+    "T3_shank_least_mm": null,
+    "worst": []
+   },
+   {
+    "setup": "S1",
+    "offset": [
+     0,
+     0.5,
+     0
+    ],
+    "rapids_into_metal": 0,
+    "rapid_worst_mm": 0.0,
+    "feed_plunges_T1_T3_T4": 0,
+    "rack_hole_pecks_by_design": 0,
+    "rack_hole_peck_most_metal_mm": 0,
+    "T2_entry_plunges": 0,
+    "T3_shank_least_mm": null,
+    "worst": []
+   },
+   {
+    "setup": "S1",
+    "offset": [
+     0,
+     -0.5,
+     0
+    ],
+    "rapids_into_metal": 0,
+    "rapid_worst_mm": 0.0,
+    "feed_plunges_T1_T3_T4": 0,
+    "rack_hole_pecks_by_design": 0,
+    "rack_hole_peck_most_metal_mm": 0,
+    "T2_entry_plunges": 0,
+    "T3_shank_least_mm": null,
+    "worst": []
+   },
+   {
+    "setup": "S1",
+    "offset": [
+     0,
+     0,
+     -0.5
+    ],
+    "rapids_into_metal": 0,
+    "rapid_worst_mm": 0.0,
+    "feed_plunges_T1_T3_T4": 0,
+    "rack_hole_pecks_by_design": 0,
+    "rack_hole_peck_most_metal_mm": 0,
+    "T2_entry_plunges": 0,
+    "T3_shank_least_mm": null,
+    "worst": []
+   },
+   {
+    "setup": "S1",
+    "offset": [
+     0.5,
+     0.5,
+     -0.5
+    ],
+    "rapids_into_metal": 0,
+    "rapid_worst_mm": 0.0,
+    "feed_plunges_T1_T3_T4": 0,
+    "rack_hole_pecks_by_design": 0,
+    "rack_hole_peck_most_metal_mm": 0,
+    "T2_entry_plunges": 0,
+    "T3_shank_least_mm": null,
+    "worst": []
+   },
+   {
+    "setup": "S1",
+    "offset": [
+     -0.5,
+     -0.5,
+     -0.5
+    ],
+    "rapids_into_metal": 0,
+    "rapid_worst_mm": 0.0,
+    "feed_plunges_T1_T3_T4": 0,
+    "rack_hole_pecks_by_design": 0,
+    "rack_hole_peck_most_metal_mm": 0,
+    "T2_entry_plunges": 0,
+    "T3_shank_least_mm": null,
+    "worst": []
+   },
+   {
+    "setup": "S1",
+    "offset": [
+     0.5,
+     -0.5,
+     -0.5
+    ],
+    "rapids_into_metal": 0,
+    "rapid_worst_mm": 0.0,
+    "feed_plunges_T1_T3_T4": 0,
+    "rack_hole_pecks_by_design": 0,
+    "rack_hole_peck_most_metal_mm": 0,
+    "T2_entry_plunges": 0,
+    "T3_shank_least_mm": null,
+    "worst": []
+   },
+   {
+    "setup": "S1",
+    "offset": [
+     -0.5,
+     0.5,
+     -0.5
+    ],
+    "rapids_into_metal": 0,
+    "rapid_worst_mm": 0.0,
+    "feed_plunges_T1_T3_T4": 0,
+    "rack_hole_pecks_by_design": 0,
+    "rack_hole_peck_most_metal_mm": 0,
+    "T2_entry_plunges": 0,
+    "T3_shank_least_mm": null,
+    "worst": []
+   },
+   {
+    "setup": "S2",
+    "offset": [
+     0,
+     0,
+     0
+    ],
+    "rapids_into_metal": 0,
+    "rapid_worst_mm": 0.0,
+    "feed_plunges_T1_T3_T4": 0,
+    "rack_hole_pecks_by_design": 40,
+    "rack_hole_peck_most_metal_mm": 0.5,
+    "T2_entry_plunges": 72,
+    "T3_shank_least_mm": 0.113,
+    "worst": []
+   },
+   {
+    "setup": "S2",
+    "offset": [
+     0.5,
+     0,
+     0
+    ],
+    "rapids_into_metal": 0,
+    "rapid_worst_mm": 0.0,
+    "feed_plunges_T1_T3_T4": 0,
+    "rack_hole_pecks_by_design": 40,
+    "rack_hole_peck_most_metal_mm": 0.5,
+    "T2_entry_plunges": 72,
+    "T3_shank_least_mm": 0.113,
+    "worst": []
+   },
+   {
+    "setup": "S2",
+    "offset": [
+     -0.5,
+     0,
+     0
+    ],
+    "rapids_into_metal": 0,
+    "rapid_worst_mm": 0.0,
+    "feed_plunges_T1_T3_T4": 0,
+    "rack_hole_pecks_by_design": 40,
+    "rack_hole_peck_most_metal_mm": 0.5,
+    "T2_entry_plunges": 72,
+    "T3_shank_least_mm": 0.113,
+    "worst": []
+   },
+   {
+    "setup": "S2",
+    "offset": [
+     0,
+     0.5,
+     0
+    ],
+    "rapids_into_metal": 0,
+    "rapid_worst_mm": 0.0,
+    "feed_plunges_T1_T3_T4": 0,
+    "rack_hole_pecks_by_design": 40,
+    "rack_hole_peck_most_metal_mm": 0.5,
+    "T2_entry_plunges": 72,
+    "T3_shank_least_mm": 0.113,
+    "worst": []
+   },
+   {
+    "setup": "S2",
+    "offset": [
+     0,
+     -0.5,
+     0
+    ],
+    "rapids_into_metal": 0,
+    "rapid_worst_mm": 0.0,
+    "feed_plunges_T1_T3_T4": 0,
+    "rack_hole_pecks_by_design": 40,
+    "rack_hole_peck_most_metal_mm": 0.5,
+    "T2_entry_plunges": 72,
+    "T3_shank_least_mm": 0.113,
+    "worst": []
+   },
+   {
+    "setup": "S2",
+    "offset": [
+     0,
+     0,
+     -0.5
+    ],
+    "rapids_into_metal": 0,
+    "rapid_worst_mm": 0.0,
+    "feed_plunges_T1_T3_T4": 0,
+    "rack_hole_pecks_by_design": 36,
+    "rack_hole_peck_most_metal_mm": 1.0,
+    "T2_entry_plunges": 72,
+    "T3_shank_least_mm": 0.113,
+    "worst": []
+   },
+   {
+    "setup": "S2",
+    "offset": [
+     0.5,
+     0.5,
+     -0.5
+    ],
+    "rapids_into_metal": 0,
+    "rapid_worst_mm": 0.0,
+    "feed_plunges_T1_T3_T4": 0,
+    "rack_hole_pecks_by_design": 36,
+    "rack_hole_peck_most_metal_mm": 1.0,
+    "T2_entry_plunges": 72,
+    "T3_shank_least_mm": 0.113,
+    "worst": []
+   },
+   {
+    "setup": "S2",
+    "offset": [
+     -0.5,
+     -0.5,
+     -0.5
+    ],
+    "rapids_into_metal": 0,
+    "rapid_worst_mm": 0.0,
+    "feed_plunges_T1_T3_T4": 0,
+    "rack_hole_pecks_by_design": 36,
+    "rack_hole_peck_most_metal_mm": 1.0,
+    "T2_entry_plunges": 72,
+    "T3_shank_least_mm": 0.113,
+    "worst": []
+   },
+   {
+    "setup": "S2",
+    "offset": [
+     0.5,
+     -0.5,
+     -0.5
+    ],
+    "rapids_into_metal": 0,
+    "rapid_worst_mm": 0.0,
+    "feed_plunges_T1_T3_T4": 0,
+    "rack_hole_pecks_by_design": 36,
+    "rack_hole_peck_most_metal_mm": 1.0,
+    "T2_entry_plunges": 72,
+    "T3_shank_least_mm": 0.113,
+    "worst": []
+   },
+   {
+    "setup": "S2",
+    "offset": [
+     -0.5,
+     0.5,
+     -0.5
+    ],
+    "rapids_into_metal": 0,
+    "rapid_worst_mm": 0.0,
+    "feed_plunges_T1_T3_T4": 0,
+    "rack_hole_pecks_by_design": 36,
+    "rack_hole_peck_most_metal_mm": 1.0,
+    "T2_entry_plunges": 72,
+    "T3_shank_least_mm": 0.113,
+    "worst": []
+   }
+  ]
+ },
+ "problems": [],
+ "pictures": [
+  "hardware/cnc/wing_alu5_nest/sheet_setup1.png",
+  "hardware/cnc/wing_alu5_nest/sheet_setup2.png"
+ ]
+}

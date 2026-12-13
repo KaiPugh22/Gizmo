@@ -16,6 +16,129 @@ Kai, 2026-12-01: "finalize the actual headband, so I can start putting in the el
 it ... the electronics is now here." **[build-guide.md](build-guide.md) is the bench guide for the bare v4
 band with dry electrodes**, from the snap test to a first wear. What changed that day:
 
+- **2026-12-12, latest: no under-eye arms, and the band has its shorter front plate again** (Kai: "can we drop them
+  and go back to using the old band that's smaller?", after asking how likely under-eye tracking was: "we were
+  struggling from the test to even find like a good bony area"). `arm_infraorbital` moved from `ARMS` to
+  `RETIRED_ARMS` in `../headband.py`; nothing else in the generator changed. plate1 is 57.0–106.1 mm of arc again
+  (nut lane 61 to 102), its covers θ 40.1–70.5 with bolts at θ 48 and θ 62. **The rebuilt `band_v3_long`,
+  `band_v3_short`, the four `wood_plate1*` covers and `v4_params.json` are byte for byte the files in
+  `stl/before_third_set/`, and every other STL is byte for byte what it was on 2026-12-11**, so the band printed
+  before 2026-12-09 is the current band and the Ø2.0 sewing holes stay. `stl/engraved/wood_plate1_{R,L}.stl` are the
+  2026-12-02 engraved covers again; `stl/placed_for_fusion/` is rebuilt (arms unchanged, `assembly_v4` and the display
+  band are the shorter band). Retired, moved and kept: the arm STLs, the longer band and covers
+  (`stl/superseded/third_set_2026-12-12/`), the placed and formed arm meshes
+  (`stl/placed_for_fusion/superseded/third_set_2026-12-12/`), the three under-eye print plates
+  (`print/superseded/*.UNDER-EYE-RETIRED.*`). `hardware/cnc/band_plate1` (the longer covers) is not to be run.
+  **Fusion: `EEG Headband v1` is saved as v14 with all of this** (Kai, 2026-12-12: "Yes, update it", to "update and
+  save the headband document"). Re-imported in place with `next-pass/fusion_reimport.py`, every box 0.0000 off its
+  file: the four engraved plate1 covers (`stl/engraved/`), the seven arms (`stl/placed_for_fusion/`, so the document
+  has the Ø2.0 sewing holes at last), `band_v4_short`, `assembly_v4`, and the long band **as printed**
+  (`band_v4_long_display.stl`, new in the script's list) as the mesh `band_v4_long (as printed, display mesh)` in
+  `band_v4_long`, shown, with the native solid `band_v4_long_solid` still hidden beside it, so the anchors show where
+  they print. `arm_infraorbital_R/L` are hidden, not deleted. 24 components, timeline 153, healthy. The master was
+  first moved to v12 (01:00) and then to **v14** (01:10): `check` 0 among 291 solids, `meshcheck` 0 with the band mesh
+  in it. **The master is saved as v26** (02:03, Kai: "Save it now"). A second, modified copy of v13 is still in Fusion's memory from the
+  stopped re-import of 2026-12-11; it is not a tab, v14 holds everything it had, and it should be discarded if Fusion
+  asks.
+  [under-eye-arms.md, "Retired, 2026-12-12"](under-eye-arms.md).
+- **2026-12-11: no ear clip, the left mastoid is the reference** (Kai: "stop using the ear clip and just use
+  the mastoid"). Nothing printed changes. The `arm_mastoid_L` lead goes in J6 pins 3 / 4 (`REF_BUS`) and `E_TP9`'s
+  pins 11 / 12 stay empty, so the left mastoid is the contact every channel but the gaze pair hangs on: seat it first.
+  Wiring table: [build-guide.md](build-guide.md). Why, and what it costs: [../README.md](../README.md), "REF and BIAS",
+  and `software/firmware/bc_eye/README.md`, "The reference is the left mastoid". The ear dock and the ear caps are not
+  needed any more.
+- **2026-12-10: bigger sewing holes** (Kai: "on the pet G arms, can you make the holes bigger? Because I don't
+  think I could fit a sewing needle through there"). `ARM_SEW_D` 1.4 → **2.0 drawn (about 1.8 printed)**, `ARM_SEW_EDGE`
+  1.2 → 1.0. 2.2 was the aim, but it lost holes even with the 1.0 edge, so by the rule set for the job it is 2.0 / 1.0.
+  Two arms still lose one hole each, a rib pair that becomes one centre hole: `pod_forehead_{R,L}_petg_dry` (4 → 3)
+  and `arm_infraorbital_{R,L}` in every set (26 → 25). Every other arm keeps its count; no hole is in a spring, bend
+  zone or land. The 27 arm STLs, `assembly_preview` and `placed_for_fusion/` (arms, `_formed` pair, `assembly_v4`) are
+  rebuilt, and the ten that exist in Fusion are re-imported into `EEG Headband v1` (2026-12-11, **unsaved on v13**; Kai stopped
+  the save, so leave it unless he asks; next-pass.md, "Built 2026-12-10"); the four PETG arm plates are re-sliced and repacked, print the `_bbs` files:
+  `v4_arms_dry_petg_a1` 1 h 22 m 15 s, 18.52 g; `v4_undereye_pair_petg_a1` 50 m 44 s, 10.60 g;
+  `v4_undereye_bias_petg_a1` 55 m 22 s, 11.81 g; `v4_arms_dry_undereye_petg_a1` 2 h 5 m 43 s, 29.01 g (no brim, no
+  ironing, as before). **Fusion not updated**: re-import the arms with `next-pass/fusion_reimport.py`. Old files in
+  `stl/superseded/before_sew_2mm_2026-12-10/`, `stl/placed_for_fusion/superseded/before_sew_2mm_2026-12-10/`,
+  `print/superseded/*.PRE-SEW-2MM.*`. [next-pass.md, "Built 2026-12-10: bigger sewing holes"](next-pass.md).
+- **2026-12-09, latest: the under-eye arm is a wrap, so it really gets under the eye** (Kai: "I don't think they're
+  going to reach under the eye"). On a proper face model (new `next-pass/face_model.py`, `next-pass/formed_arm.py`) the
+  θ 74 hook met the cheekbone at about 10° of fold and stopped 11 mm off the face, beside the eye. The generator's
+  head model had no face, so nothing caught it. Now the arm (same station, θ 74) hangs straight down the temple,
+  runs forward along the cheekbone, and its one bend zone, 26.7 mm in that run from 100.8 mm, folds 65.6° round the
+  45 mm can to wrap the tip round the cheek. Formed, the electrode lands at **(33, 87.7, −22)**: under the pupil, below
+  the lower lid, 0.80 N, the land 11.7° off the skin. 148.9 mm long, spring 13 mm. Clear of the eye opening, 3.9 mm
+  from the rim arm, **9.5 mm from the wing's whole sweep**. Band and covers unchanged. Six arm STLs, `assembly_preview`,
+  `placed_for_fusion/` (plus `arm_infraorbital_{R,L}_formed.stl`, bent to touching, for display) and both under-eye
+  PETG plates regenerated (`v4_undereye_bias_petg_a1` 54 m 48 s, 11.9 g; the full plate 2 h 5 m 7 s, 29.3 g; every
+  part held); old ones in `stl/before_wrap/`,
+  `placed_for_fusion/superseded/before_wrap_2026-12-09/`, `print/superseded/*.PRE-WRAP.*`.
+  [under-eye-arms.md, "The wrap"](under-eye-arms.md).
+- **2026-12-09, later: the under-eye arms are a third set, at their own station** (Kai: "also the 3rd set of under eye
+  arm", worn with the rims, not instead of them). `arm_infraorbital` is in `ARMS` now, at **θ 74° (112.0 mm of arc)**,
+  20 mm behind `arm_rim`, with its own M3 pair. **plate1 grew 57–106 → 57–128 mm of arc**, so the band (long and short)
+  and the four plate1 covers are new parts, with a third bolt at θ 74. The mastoid plate, its covers, the keystone and
+  the long band's length are unchanged. The arm is reshaped for the station (112.8 mm, 38.6° on the 45 mm can, 0.83 N
+  in the whole-arm model, like the rim). Both under-eye PETG plates re-sliced: `v4_undereye_bias_petg_a1` 46 m 29 s,
+  9.8 g; `v4_arms_dry_undereye_petg_a1` 1 h 56 m 38 s, 27.2 g; every part held. **Open:** the engraved plate1 covers and
+  CNC block1's plate1 covers are the old length; BC-EYE has no input for the pair (stated reading: they take CH5/CH6,
+  the rims keep CH7, needs board rework); the plate1 countersunk heads now stand 0.63–0.79 mm proud (item 12 below,
+  worse with the longer cover); Fusion not updated. Old files in `stl/before_third_set/`, `*_before_third_set.py` and
+  `print/superseded/*.PRE-THIRD-SET.*`. [under-eye-arms.md, "A third set"](under-eye-arms.md).
+- **2026-12-09, later: `EEG Headband v1` v13 has the third set** (the under-eye arms at θ 74, shown), plate1's covers as
+  plain blanks (re-engrave, then re-import from `stl/engraved/`), the short band and `assembly_v4` rebuilt, and the long band
+  as a display mesh, with the native solid hidden. The old placed files are in
+  `stl/placed_for_fusion/superseded/before_third_set_2026-12-09/`. The master (v16) links it.
+- **2026-12-09: `EEG Headband v1` carries today's arms, saved as v12; the master (v14) links it** (Kai: "why havent you updated fusion with all the new
+  parts", then "Yes, update it"). `next-pass/placed_for_fusion.py petg_dry` rebuilt `stl/placed_for_fusion/` (the 2026-12-02
+  files are in its `superseded/before_2026-12-09/`), and `next-pass/fusion_reimport.py` swapped in the seven arms
+  (`pod_bias` at 24 mm, from `pod_bias_petg.stl`), `assembly_v4`, and the under-eye pair as new hidden components
+  `arm_infraorbital_R/L` (both scripts now carry them). Every box 0.0000 off its file, timeline 152, healthy. Not
+  re-imported: the native long band (anchors still centred, below) and the hidden `band_v4_short` (13 triangles off).
+  Saved at Kai's word ("save everything"); `meshcheck` in the master is 0.
+- **2026-12-08: `pod_bias` 28 → 24 mm** (Kai: "Middle bias, shorter still"). The land is at its r 5 floor, the rib
+  1 mm, and there is no slot travel, all as per-arm overrides (`land_r`, `rib_min`, `slot`). Below 24 the land would
+  cut into the rib. Fold just to touching on the 30 mm tube: about 2.2 N per extra degree now. Both PETG plates are
+  re-sliced (1 h 22 m, 18.7 g; under-eye 1 h 54 m, 26.7 g), and every part is held. Kai only wants the new shapes
+  reprinted ("just the under eye and the center one"), so `print/v4_undereye_bias_petg_a1` has just those three:
+  43 m 53 s, 9.3 g, held, made with `./print/slice.sh v4_undereye_bias_petg_a1 a1_process_arms_nobrim petg ""
+  arm_infraorbital_L_petg_dry.stl arm_infraorbital_R_petg_dry.stl pod_bias_petg.stl`. [arm-preload.md, "Shorter
+  bias"](arm-preload.md).
+- **2026-12-06, late: eased, a 28 mm `pod_bias`, and hooked under-eye arms** (Kai: "slightly too much pressure";
+  the middle spring "shortened, and be really quite small"; the under-eye ones "a lot bigger and a lot more
+  curved"). `pod_forehead` and `arm_rim` preload ×0.85 (−15 % force), mastoids unchanged. `pod_bias` is a 28 mm
+  stub on the **30 mm tube**, folded just to touching. `arm_infraorbital` is a 104.7 mm hook, sized on the
+  whole-arm model to press like the rim. Plates re-sliced; nothing printed; the Fusion master still has the old
+  `pod_bias`. Kai also started on "the support" and on moving the band further back, and parked both.
+  [arm-preload.md](arm-preload.md), "Eased"; [under-eye-arms.md](under-eye-arms.md), "The hook".
+- **2026-12-06: one former, the 45 mm can, for every PETG arm** (Kai: "I don't have a 40mm tube"). `arm_mastoid`
+  and `pod_bias_petg` moved off the 40 mm tube at the same preload, with bend zones 10.53 → 11.82 and 7.38 → 8.30.
+  The force is unchanged by the generator, and 4–5 % lower in the whole-arm model. `pod_bias_pla` goes to the
+  30 mm tube. The 9 changed STLs are regenerated (the old ones are in `stl/before_45_can/`). Both PETG plates
+  were re-sliced: `v4_arms_dry_petg_a1` 1 h 23 m 50 s, 19.03 g, and `v4_arms_dry_undereye_petg_a1` 1 h 51 m 45 s,
+  25.62 g. Arms printed before this change come out short on the can; reprint them.
+  [arm-preload.md, "One former"](arm-preload.md).
+- **2026-12-06: wider necks on the short arms** (Kai: "a lot of the smaller arms have really thin necks"). The spring
+  rails on `pod_forehead` and `pod_bias` tapered to 2.75 mm; now 4.5, as on the rims. Preload eased to 1.76 to hold
+  2.48 / 2.35 N, stress ×0.61. Both PETG plates re-sliced (1 h 25 m, 1 h 53 m). [arm-preload.md, "Wider necks"](arm-preload.md).
+- **2026-12-06: thicker springs, 1.0 mm** (Kai: "a little bit thicker to apply a bit more pressure"). `SPRING_T` = 1.0 on
+  every arm, preloads eased to 0.8 and bend zones re-solved on the same formers: force ×1.56 (pods 2.48 N, rims 1.74,
+  bias 2.35, mastoids 2.54, under-eye 1.65), bending stress unchanged, snap land still 0.8. Both PETG arm plates re-sliced
+  with no brim: `v4_arms_dry_petg_a1` 1 h 24 m 46 s and 18.99 g, `v4_arms_dry_undereye_petg_a1` 1 h 52 m 31 s and 25.58 g.
+  The build guide's section 5 scale figures are now stale. [arm-preload.md, "Thicker springs"](arm-preload.md).
+- **2026-12-06: no brim on the PETG arm plates** (Kai: "get rid of the brim entirely ... not really needed for
+  the PETG arms"). New `print/profiles/a1_process_arms_nobrim.json` is `a1_process_arms` with `brim_type` no_brim.
+  `v4_arms_dry_petg_a1` is 1 h 22 m 33 s, and `v4_arms_dry_undereye_petg_a1` is 1 h 49 m 56 s. The arms lie flat, so
+  their whole footprint is the first layer (800-1550 mm² each), and `bed_grip` passes every part. Kai also reports
+  that some printed arms **snapped while he peeled the brim off**: the 0.8 mm springs. No brim removes the cause.
+- **2026-12-06: the band plates print with tree supports** (Kai: "the overhang is too great where the slot
+  is ... just add clean tree supports"). Printed standing, the rail slot's flat roof is an unsupported overhang
+  27–41 mm long. The nut lane's 1.8 mm ledge sits above it, and the arches' undersides are 3.5 mm above the bed.
+  A geometry fix (45° teeth on the slot roof) was tried and dropped the same day at Kai's word. The band is
+  unchanged. New `print/profiles/a1_process_band_tree.json` is `a1_process_band` with `enable_support` on (tree(auto),
+  allowed on the model, 0.2 mm gap, 2 interface layers, all already in the profile). The supports land under
+  the arches, in each slot from both faces, and as a thin column in each elastic anchor's slot.
+  `v4_band_long_pla_a1` is 1 h 33 m 47 s and 29.8 g (was 58 m and 24.7 g). `band_v3_short_pla_a1` is 1 h 6 m 38 s.
+  12 mm brim, no ironing. Slice with `a1_process_band_tree` in place of `a1_process_band` for any plate with a band.
 - **2026-12-06: under-eye test arms for vertical gaze** (Kai: arms that "loop around to the bottom of my
   orbitals"). `arm_infraorbital_L/R` clamp at the rim arms' station and replace `arm_rim` for a test. The
   electrode lands about 22 mm below the line of the eye corners, under the forehead pod; 1.06 N, folded on
@@ -84,7 +207,7 @@ band with dry electrodes**, from the snap test to a first wear. What changed tha
   the arms printed since held their snaps. The audit missed it because no doc recorded the latch.
 - **The electronics that arrived are the BC-EYE PCBs** (2026-12-01), brought up in another session.
 - **Sewing holes in the arms** (Kai's line 5, 2026-12-01): `ARM_SEW_HOLES` puts Ø1.4 holes (about 1.2
-  printed) in pairs on the clamp plate beside the lash hole and along the 3 mm rib, never in a spring, bend
+  printed; **Ø2.0 since 2026-12-10**, top of this file) in pairs on the clamp plate beside the lash hole and along the 3 mm rib, never in a spring, bend
   zone or land, for sewing a fabric sleeve on later. Only the 21 arm STLs and `assembly_preview` changed;
   `False` rebuilds the old arms byte for byte; springs and `cover_check.py` unchanged. Both arm plates
   were re-sliced from the holed arms the same day: `v4_arms_dry_petg_a1` 1 h 35 m 9 s, 16.94 cm³,
@@ -325,7 +448,7 @@ Sliced 2026-11-25 from the then-current STLs, and updated 2026-12-01:
 
 | plate | |
 |---|---|
-| `v4_arms_dry_petg_a1` | **the arms Kai prints (in PETG)**: the six `_petg_dry` arms, `pod_bias_petg` and 2 clips, with sewing holes. 1 h 35 m, PETG 245 / 70 °C, Textured PEI, 12 mm brim. Re-sliced 2026-12-01. **Never printed.** Goes with `v4_band_long_pla_a1` for the band. |
+| `v4_arms_dry_petg_a1` | **the arms Kai prints (in PETG)**: the six `_petg_dry` arms, `pod_bias_petg` and 2 clips, with sewing holes (Ø2.0 drawn since 2026-12-10). 1 h 22 m 15 s, 18.52 g, PETG 245 / 70 °C, Textured PEI, no brim (since 2026-12-06). Re-sliced 2026-12-10; print `v4_arms_dry_petg_a1_bbs.gcode.3mf`. **Never printed.** Goes with `v4_band_long_pla_a1` for the band. |
 | `v4_arms_dry_pla_a1` + `v4_band_long_pla_a1` | **the PLA build for dry electrodes**, as two plates since 2026-12-01: the six `_petg` arms in PLA, `pod_bias_pla` and 2 clips (1 h 22 m with the sewing holes, re-sliced 2026-12-01), then the long band alone with 4 fan-off layers (58 m). Textured PEI at 65 °C, 12 mm brim, no supports. **Never printed.** The one-plate `v4_long_full_dry_pla_a1` is retired (brim cut by the bed edge). |
 | `v4_long_full_pla_a1` | retired 2026-12-01 to `superseded/` (floating band, and the wet springs). |
 | `pad_cap_pla_a1` | stale: sliced from the 3.0 mm pad cap, which is now 4.3 mm and countersunk. |
@@ -395,7 +518,9 @@ From the covers work of 2026-11-27 and 28:
 12. **`plate1`'s countersunk heads stand 0.29 to 0.40 mm proud** (0.27 to 0.41
     on `plate1_short`), because its bolts lean 6° to 7°. A wider countersink on
     `plate1` only, about 7.2 by estimate, or wedged stock per hole would fix
-    it. Neither is built or checked. Kai's call.
+    it. Neither is built or checked. Kai's call. **Since 2026-12-09 it is worse:** plate1 is longer for the
+    under-eye station, its bolts lean 10° to 12° at θ 48 and θ 74, and those heads stand 0.63 to 0.79 mm
+    proud (θ 62 sits 0.16 under). [under-eye-arms.md, "A third set"](under-eye-arms.md).
 13. **The last cover's end face sits on the elastic anchor's face with zero
     clearance**, on both bands. The booleans show 0.005 to 0.019 mm³. It was
     so before 2026-11-27. A slip gap of about 0.3 mm off `anchor_lo` in

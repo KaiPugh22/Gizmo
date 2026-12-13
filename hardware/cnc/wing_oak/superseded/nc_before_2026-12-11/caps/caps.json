@@ -1,0 +1,50 @@
+{
+ "job": "caps",
+ "blank": [
+  46,
+  135,
+  8.0
+ ],
+ "parts": [
+  "wing_cap_R",
+  "wing_cap_L"
+ ],
+ "thick": 7.000000000004116,
+ "top_inside": [],
+ "top_outline": [],
+ "top_floors": [],
+ "open_slots_top": [],
+ "rest_islands_top": [],
+ "rest_islands_skipped_top": [],
+ "tool_loads_top": 2,
+ "rapids_into_wood_top": 0,
+ "air_dropped_top": [
+  0,
+  0
+ ],
+ "faced_bottom": 0.5,
+ "open_slots_bottom": [],
+ "rest_islands_bottom": [],
+ "rest_islands_skipped_bottom": [],
+ "bottom_inside": [],
+ "bottom_outline": [
+  6.5,
+  7.65
+ ],
+ "free": [],
+ "meet_model_z": 7.65,
+ "bottom_floors": [],
+ "tool_loads_bottom": 3,
+ "rapids_into_wood_bottom": 0,
+ "air_dropped_bottom": [
+  0,
+  6
+ ],
+ "feed_by_load_top": "caps_TOP.cnc: 0 moves slowed; worst bite was 0.00 mm3 a turn at line 0; 3.7 min -> 3.7 min",
+ "feed_by_load_bottom": "caps_BOTTOM_page.cnc: 478 moves slowed; worst bite was 2.10 mm3 a turn at line 637; 6.5 min -> 6.8 min",
+ "drill_by_hand": [],
+ "files": [
+  "nc/caps/caps_TOP.cnc",
+  "nc/caps/caps_BOTTOM_page.cnc"
+ ]
+}

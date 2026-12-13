@@ -1,0 +1,8 @@
+  upper link (alu)                         linkU    0.185  {'tl': -30.0, 'tu': 50.0}  at [27.89, 4.0, -29.6]   (136 s)
+  upper M2 screw (alu set)                 linkU    0.950  {'tl': -27.5, 'tu': 42.5}  at [30.36, 6.2, -69.8]   (801 s)
+  lower link (alu)                         linkL    0.250  {'tl': -45.0}  at [36.05, 8.05, 10.2]   (804 s)
+  lower M2 screw (alu set)                 linkL   -0.152  {'tl': -32.5}  at [35.22, 9.72, 2.7]   (881 s)
+  upper link (printed)                     linkU    0.185  {'tl': -12.5, 'tu': 50.0}  at [28.33, 4.0, -12.5]   (1133 s)
+  upper M2 screw                           linkU    0.951  {'tl': -30.0, 'tu': 40.0}  at [30.71, 6.2, -69.9]   (1537 s)
+  lower link (printed)                     linkL    0.450  {'tl': -47.5}  at [36.05, 10.48, 7.1]   (1541 s)
+  lower M2 screw                           linkL   -0.162  {'tl': -22.5}  at [36.05, 8.8, -6.2]   (1555 s)

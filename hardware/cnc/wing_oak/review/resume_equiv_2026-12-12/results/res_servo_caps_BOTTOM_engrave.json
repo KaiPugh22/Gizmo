@@ -1,0 +1,624 @@
+{
+ "job": "servo_caps",
+ "prog": "BOTTOM_engrave",
+ "md5": "acf4441f5e4ca57577db2031d2a129bd",
+ "n_lines": 1812,
+ "size": 31681,
+ "orig": {
+  "main": {
+   "rapid_min_clear": 0.8,
+   "n_rapids_under_0_3": 0,
+   "n_rapids_into_wood": 0,
+   "rapid_clear_by_line": [],
+   "total_vol": 46.7
+  }
+ },
+ "restarts": [
+  {
+   "file": "servo_caps_BOTTOM_engrave_from_22_engrave_R.cnc",
+   "N_name": 22,
+   "N_hdr": 22,
+   "dz": 0.5,
+   "touch": [
+    31.3,
+    15.3
+   ],
+   "unknown_xy_plunges": [
+    26
+   ],
+   "unknownG": [],
+   "tools": [
+    2
+   ],
+   "sections": {
+    "n_orig": 3,
+    "n_restart": 3,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 46.7,
+    "total_restart": 46.7,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.5,
+      "line": 30,
+      "at": [
+       38.65,
+       14.05
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 36,
+   "feed_max": 1000.0,
+   "time_min": 3.72,
+   "secs": 4.7
+  },
+  {
+   "file": "servo_caps_BOTTOM_engrave_from_198_engrave_R_at11pct.cnc",
+   "N_name": 198,
+   "N_hdr": 198,
+   "dz": 0.5,
+   "touch": [
+    31.4,
+    79.7
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    2
+   ],
+   "sections": {
+    "n_orig": 2,
+    "n_restart": 2,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 34.73,
+    "total_restart": 34.73,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.8,
+      "line": 32,
+      "at": [
+       33.65,
+       9.05
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 28,
+   "feed_max": 1000.0,
+   "time_min": 3.22,
+   "secs": 4.4
+  },
+  {
+   "file": "servo_caps_BOTTOM_engrave_from_378_engrave_R_at21pct.cnc",
+   "N_name": 378,
+   "N_hdr": 378,
+   "dz": 0.5,
+   "touch": [
+    31.4,
+    79.7
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    2
+   ],
+   "sections": {
+    "n_orig": 2,
+    "n_restart": 2,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 30.87,
+    "total_restart": 30.87,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.8,
+      "line": 32,
+      "at": [
+       29.95,
+       21.15
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 28,
+   "feed_max": 1000.0,
+   "time_min": 2.72,
+   "secs": 3.9
+  },
+  {
+   "file": "servo_caps_BOTTOM_engrave_from_492_engrave_R_at27pct.cnc",
+   "N_name": 492,
+   "N_hdr": 492,
+   "dz": 0.5,
+   "touch": [
+    31.4,
+    79.7
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    2
+   ],
+   "sections": {
+    "n_orig": 2,
+    "n_restart": 2,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 29.72,
+    "total_restart": 29.72,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.8,
+      "line": 271,
+      "at": [
+       21.05,
+       12.05
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 28,
+   "feed_max": 1000.0,
+   "time_min": 2.41,
+   "secs": 3.5
+  },
+  {
+   "file": "servo_caps_BOTTOM_engrave_from_773_engrave_R_at43pct.cnc",
+   "N_name": 773,
+   "N_hdr": 773,
+   "dz": 0.5,
+   "touch": [
+    31.4,
+    79.7
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    2
+   ],
+   "sections": {
+    "n_orig": 2,
+    "n_restart": 2,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 28.48,
+    "total_restart": 28.48,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.8,
+      "line": 32,
+      "at": [
+       20.35,
+       13.85
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 28,
+   "feed_max": 1000.0,
+   "time_min": 2.27,
+   "secs": 2.7
+  },
+  {
+   "file": "servo_caps_BOTTOM_engrave_from_913_engrave_L.cnc",
+   "N_name": 913,
+   "N_hdr": 913,
+   "dz": 0.5,
+   "touch": [
+    31.4,
+    79.7
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    2
+   ],
+   "sections": {
+    "n_orig": 2,
+    "n_restart": 2,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 23.35,
+    "total_restart": 23.35,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.8,
+      "line": 34,
+      "at": [
+       38.45,
+       81.55
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 30,
+   "feed_max": 1000.0,
+   "time_min": 1.89,
+   "secs": 2.3
+  },
+  {
+   "file": "servo_caps_BOTTOM_engrave_from_1089_engrave_L_at60pct.cnc",
+   "N_name": 1089,
+   "N_hdr": 1089,
+   "dz": 0.5,
+   "touch": [
+    25.8,
+    79.4
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    2
+   ],
+   "sections": {
+    "n_orig": 1,
+    "n_restart": 1,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 11.38,
+    "total_restart": 11.38,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.8,
+      "line": 32,
+      "at": [
+       33.65,
+       73.35
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 28,
+   "feed_max": 1000.0,
+   "time_min": 1.34,
+   "secs": 1.8
+  },
+  {
+   "file": "servo_caps_BOTTOM_engrave_from_1269_engrave_L_at70pct.cnc",
+   "N_name": 1269,
+   "N_hdr": 1269,
+   "dz": 0.5,
+   "touch": [
+    9.0,
+    47.5
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    2
+   ],
+   "sections": {
+    "n_orig": 1,
+    "n_restart": 1,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 7.52,
+    "total_restart": 7.52,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.8,
+      "line": 32,
+      "at": [
+       29.95,
+       85.45
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 28,
+   "feed_max": 1000.0,
+   "time_min": 0.84,
+   "secs": 1.4
+  },
+  {
+   "file": "servo_caps_BOTTOM_engrave_from_1383_engrave_L_at76pct.cnc",
+   "N_name": 1383,
+   "N_hdr": 1383,
+   "dz": 0.5,
+   "touch": [
+    9.0,
+    47.5
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    2
+   ],
+   "sections": {
+    "n_orig": 1,
+    "n_restart": 1,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 6.37,
+    "total_restart": 6.37,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.8,
+      "line": 271,
+      "at": [
+       21.05,
+       76.45
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 28,
+   "feed_max": 1000.0,
+   "time_min": 0.53,
+   "secs": 1.0
+  },
+  {
+   "file": "servo_caps_BOTTOM_engrave_from_1634_engrave_L_at90pct.cnc",
+   "N_name": 1634,
+   "N_hdr": 1634,
+   "dz": 0.5,
+   "touch": [
+    9.0,
+    47.5
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    2
+   ],
+   "sections": {
+    "n_orig": 1,
+    "n_restart": 1,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 5.6,
+    "total_restart": 5.6,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.8,
+      "line": 32,
+      "at": [
+       21.25,
+       77.05
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 28,
+   "feed_max": 1000.0,
+   "time_min": 0.44,
+   "secs": 0.5
+  }
+ ],
+ "orig_unknown_xy_plunges": [
+  23
+ ],
+ "orig_time_min": 3.84
+}

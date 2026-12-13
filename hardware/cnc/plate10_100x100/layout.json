@@ -1,0 +1,11 @@
+{
+ "plate": {"x": 100.0, "y": 100.0, "t": 10.3},
+ "web": 1.5,
+ "note": "layout_bottom_left.json moved 0.5 in X so the side margins are even. Each part: its own blank frame turned `turn` quarter turns anticlockwise seen from above, then moved by ox, oy. See ncgeom.py.",
+ "blanks": {"mount_R": [42.5, 76.5], "mount_L": [42.5, 76.5], "cap_L": [46.7, 83.8]},
+ "parts": {
+  "mount_R": {"turn": 2, "ox": 56.0, "oy": 0.0},
+  "mount_L": {"turn": 3, "ox": -5.5, "oy": 7.0},
+  "cap_L": {"turn": 1, "ox": -5.75, "oy": 38.25}
+ }
+}

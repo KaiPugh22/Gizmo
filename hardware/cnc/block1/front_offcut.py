@@ -187,7 +187,7 @@ def build():
     H.write_program(os.path.join(OUT, "front_TOP.cnc"), A)
     H.write_program(os.path.join(OUT, "front_BOTTOM.cnc"), B)
     rep = dict(block=[W, L, T], top="front_TOP.cnc", bottom="front_BOTTOM.cnc",
-               safe_entries=[len([q for q in plA if q != "_patch"]), len([q for q in plB if q != "_patch"])],
+               safe_entries=[len([q for q in plA if isinstance(q, int)]), len([q for q in plB if isinstance(q, int)])],
                slowed=[len(slA), len(slB)], other_rapids_into_wood=[len(otA), len(otB)])
     json.dump(rep, open(os.path.join(OUT, "front.json"), "w"), indent=1); print(rep)
 

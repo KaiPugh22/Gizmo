@@ -1,0 +1,568 @@
+{
+ "old": {
+  "file": "../../crown_bits_1209/build/c2/print/parts/cradle_pink.stl",
+  "triangles": 21506,
+  "finite": true,
+  "shells": 197,
+  "every_edge_used_twice": true,
+  "consistent_orientation": true,
+  "negative_shells": 0,
+  "min_triangle_area": 0.00016468369346966938,
+  "zero_area_triangles": 0,
+  "volume_sum_of_shells": 2912.146,
+  "bbox_min": [
+   -11.7063,
+   -15.003,
+   -0.0
+  ],
+  "bbox_max": [
+   11.7022,
+   14.9933,
+   19.5
+  ],
+  "size": [
+   23.408,
+   29.996,
+   19.5
+  ],
+  "holes": [
+   {
+    "z": 1.0,
+    "bore_dia_min": 4.998,
+    "bore_dia_max": 5.0,
+    "insert_dia_min": [
+     3.989,
+     3.989
+    ],
+    "insert_dia_max": [
+     4.0,
+     4.0
+    ],
+    "wall_bore_to_insert": [
+     2.301,
+     2.301
+    ]
+   },
+   {
+    "z": 3.0,
+    "bore_dia_min": 4.998,
+    "bore_dia_max": 5.0,
+    "insert_dia_min": [
+     3.989,
+     3.989
+    ],
+    "insert_dia_max": [
+     4.0,
+     4.0
+    ],
+    "wall_bore_to_insert": [
+     2.301,
+     2.301
+    ]
+   },
+   {
+    "z": 5.0,
+    "bore_dia_min": 4.998,
+    "bore_dia_max": 5.0,
+    "insert_dia_min": [
+     3.989,
+     3.989
+    ],
+    "insert_dia_max": [
+     4.0,
+     4.0
+    ],
+    "wall_bore_to_insert": [
+     2.301,
+     2.301
+    ]
+   }
+  ]
+ },
+ "cradle_pink_led52": {
+  "file": "cradle_pink_led52.stl",
+  "triangles": 24688,
+  "finite": true,
+  "shells": 197,
+  "every_edge_used_twice": true,
+  "consistent_orientation": true,
+  "negative_shells": 0,
+  "min_triangle_area": 1.584445845992377e-05,
+  "zero_area_triangles": 0,
+  "volume_sum_of_shells": 2902.014,
+  "bbox_min": [
+   -11.7063,
+   -15.003,
+   -0.0
+  ],
+  "bbox_max": [
+   11.7022,
+   14.9933,
+   19.5
+  ],
+  "size": [
+   23.408,
+   29.996,
+   19.5
+  ],
+  "full_detail": {
+   "triangles": 132260,
+   "volume_sum_of_shells": 2902.232,
+   "every_edge_used_twice": true,
+   "finite": true
+  },
+  "lightening_max_deviation": 0.00439,
+  "vs_printed": {
+   "samples": 40000,
+   "max_anywhere": 0.1007,
+   "max_outside_changed_regions": 0.0263,
+   "changed_regions": [
+    "bore"
+   ],
+   "max_in_bore": 0.1007,
+   "max_in_seat": 0.0883,
+   "max_in_seat_clear_of_bore_rim": 0.0067,
+   "max_in_dot": 0.0,
+   "points_over_0p02_outside_changed": 2
+  },
+  "holes": [
+   {
+    "z": 1.0,
+    "bore_dia_min": 5.2,
+    "bore_dia_max": 5.2,
+    "insert_dia_min": [
+     4.0,
+     4.0
+    ],
+    "insert_dia_max": [
+     4.0,
+     4.0
+    ],
+    "wall_bore_to_insert": [
+     2.2,
+     2.2
+    ]
+   },
+   {
+    "z": 3.0,
+    "bore_dia_min": 5.2,
+    "bore_dia_max": 5.2,
+    "insert_dia_min": [
+     4.0,
+     4.0
+    ],
+    "insert_dia_max": [
+     4.0,
+     4.0
+    ],
+    "wall_bore_to_insert": [
+     2.2,
+     2.2
+    ]
+   },
+   {
+    "z": 5.0,
+    "bore_dia_min": 5.2,
+    "bore_dia_max": 5.2,
+    "insert_dia_min": [
+     4.0,
+     4.0
+    ],
+    "insert_dia_max": [
+     4.0,
+     4.0
+    ],
+    "wall_bore_to_insert": [
+     2.2,
+     2.2
+    ]
+   }
+  ],
+  "volume_change_vs_printed": -10.132
+ },
+ "cradle_pink_led52_seat": {
+  "file": "cradle_pink_led52_seat.stl",
+  "triangles": 25984,
+  "finite": true,
+  "shells": 197,
+  "every_edge_used_twice": true,
+  "consistent_orientation": true,
+  "negative_shells": 0,
+  "min_triangle_area": 2.2276392073194984e-06,
+  "zero_area_triangles": 0,
+  "volume_sum_of_shells": 2858.375,
+  "bbox_min": [
+   -11.7063,
+   -15.003,
+   -0.0
+  ],
+  "bbox_max": [
+   11.7022,
+   14.9933,
+   19.5
+  ],
+  "size": [
+   23.408,
+   29.996,
+   19.5
+  ],
+  "full_detail": {
+   "triangles": 142388,
+   "volume_sum_of_shells": 2858.579,
+   "every_edge_used_twice": true,
+   "finite": true
+  },
+  "lightening_max_deviation": 0.00447,
+  "vs_printed": {
+   "samples": 40000,
+   "max_anywhere": 0.4,
+   "max_outside_changed_regions": 0.0285,
+   "changed_regions": [
+    "bore",
+    "seat",
+    "dot"
+   ],
+   "max_in_bore": 0.1007,
+   "max_in_seat": 0.1563,
+   "max_in_seat_clear_of_bore_rim": 0.1563,
+   "max_in_dot": 0.4,
+   "points_over_0p02_outside_changed": 2
+  },
+  "holes": [
+   {
+    "z": 1.0,
+    "bore_dia_min": 5.2,
+    "bore_dia_max": 5.2,
+    "insert_dia_min": [
+     4.0,
+     4.0
+    ],
+    "insert_dia_max": [
+     4.0,
+     4.0
+    ],
+    "wall_bore_to_insert": [
+     2.2,
+     2.2
+    ]
+   },
+   {
+    "z": 3.0,
+    "bore_dia_min": 5.2,
+    "bore_dia_max": 5.2,
+    "insert_dia_min": [
+     4.0,
+     4.0
+    ],
+    "insert_dia_max": [
+     4.0,
+     4.0
+    ],
+    "wall_bore_to_insert": [
+     2.2,
+     2.2
+    ]
+   },
+   {
+    "z": 5.0,
+    "bore_dia_min": 5.2,
+    "bore_dia_max": 5.2,
+    "insert_dia_min": [
+     4.0,
+     4.0
+    ],
+    "insert_dia_max": [
+     4.0,
+     4.0
+    ],
+    "wall_bore_to_insert": [
+     2.2,
+     2.2
+    ]
+   }
+  ],
+  "volume_change_vs_printed": -53.771
+ },
+ "expected_bore_volume_change": 10.094,
+ "seat_easing": {
+  "collar_seat_offset_min_max": [
+   0.15,
+   0.1517
+  ],
+  "jaw_inner_face_out_by_slab_mid_z": [
+   [
+    1.125,
+    0.15
+   ],
+   [
+    1.373,
+    0.15
+   ],
+   [
+    1.622,
+    0.15
+   ],
+   [
+    1.871,
+    0.15
+   ],
+   [
+    2.12,
+    0.15
+   ],
+   [
+    2.369,
+    0.15
+   ],
+   [
+    2.618,
+    0.15
+   ],
+   [
+    2.867,
+    0.15
+   ],
+   [
+    3.116,
+    0.15
+   ],
+   [
+    3.365,
+    0.15
+   ],
+   [
+    3.614,
+    0.15
+   ],
+   [
+    3.863,
+    0.15
+   ],
+   [
+    4.112,
+    0.15
+   ],
+   [
+    4.361,
+    0.15
+   ],
+   [
+    4.61,
+    0.15
+   ],
+   [
+    4.859,
+    0.15
+   ],
+   [
+    5.108,
+    0.15
+   ],
+   [
+    5.357,
+    0.15
+   ],
+   [
+    5.606,
+    0.15
+   ],
+   [
+    5.855,
+    0.15
+   ],
+   [
+    6.104,
+    0.15
+   ],
+   [
+    6.353,
+    0.15
+   ],
+   [
+    6.602,
+    0.15
+   ],
+   [
+    6.851,
+    0.1488
+   ],
+   [
+    7.1,
+    0.143
+   ],
+   [
+    7.349,
+    0.1371
+   ],
+   [
+    7.598,
+    0.1313
+   ],
+   [
+    7.847,
+    0.1255
+   ],
+   [
+    8.096,
+    0.1196
+   ],
+   [
+    8.345,
+    0.1138
+   ],
+   [
+    8.594,
+    0.108
+   ],
+   [
+    8.843,
+    0.1021
+   ],
+   [
+    9.092,
+    0.0963
+   ],
+   [
+    9.341,
+    0.0904
+   ],
+   [
+    9.59,
+    0.0846
+   ],
+   [
+    9.839,
+    0.0788
+   ],
+   [
+    10.088,
+    0.0729
+   ],
+   [
+    10.337,
+    0.0671
+   ],
+   [
+    10.586,
+    0.0613
+   ],
+   [
+    10.835,
+    0.0554
+   ],
+   [
+    11.084,
+    0.0496
+   ],
+   [
+    11.333,
+    0.0438
+   ],
+   [
+    11.582,
+    0.0379
+   ],
+   [
+    11.831,
+    0.0321
+   ],
+   [
+    12.08,
+    0.0263
+   ],
+   [
+    12.329,
+    0.0204
+   ],
+   [
+    12.578,
+    0.0146
+   ],
+   [
+    12.826,
+    0.0088
+   ],
+   [
+    13.075,
+    0.0029
+   ]
+  ],
+  "base_volume": {
+   "cradle_pink_led52_full": 2337.012,
+   "cradle_pink_led52": 2336.998,
+   "cradle_pink_led52_seat_full": 2325.165,
+   "cradle_pink_led52_seat": 2325.152
+  }
+ },
+ "B_jaw_face_into_stone_outline": [
+  {
+   "z_over_floor": 1.12,
+   "printed": -0.689,
+   "B": -0.839
+  },
+  {
+   "z_over_floor": 2.12,
+   "printed": -0.591,
+   "B": -0.741
+  },
+  {
+   "z_over_floor": 3.12,
+   "printed": -0.493,
+   "B": -0.643
+  },
+  {
+   "z_over_floor": 4.11,
+   "printed": -0.395,
+   "B": -0.545
+  },
+  {
+   "z_over_floor": 5.11,
+   "printed": -0.297,
+   "B": -0.447
+  },
+  {
+   "z_over_floor": 6.1,
+   "printed": -0.199,
+   "B": -0.348
+  },
+  {
+   "z_over_floor": 7.1,
+   "printed": -0.101,
+   "B": -0.244
+  },
+  {
+   "z_over_floor": 8.1,
+   "printed": -0.002,
+   "B": -0.122
+  },
+  {
+   "z_over_floor": 9.09,
+   "printed": 0.095,
+   "B": -0.001
+  },
+  {
+   "z_over_floor": 10.09,
+   "printed": 0.194,
+   "B": 0.121
+  },
+  {
+   "z_over_floor": 11.08,
+   "printed": 0.291,
+   "B": 0.242
+  },
+  {
+   "z_over_floor": 12.08,
+   "printed": 0.39,
+   "B": 0.363
+  },
+  {
+   "z_over_floor": 13.08,
+   "printed": 0.488,
+   "B": 0.485
+  }
+ ],
+ "B_collar_clearance_to_stone": {
+  "printed": 0.8,
+  "B": 0.95
+ }
+}

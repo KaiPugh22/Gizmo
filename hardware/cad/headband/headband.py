@@ -6,11 +6,11 @@ Carries the eight BC-EYE electrode positions (hardware/electronics/netlist.txt s
 
     E_AF7  / E_AF8    left / right forehead          -> pod_forehead
     E_LOR_L/ E_LOR_R  lateral orbital rim (gaze)     -> arm_rim
-    E_TP9  / E_TP10   mastoid, behind the ear        -> arm_mastoid
-    REF_BUS           left earlobe                   -> ear clip, no part needed
-    BIAS_ELECTRODE    right earlobe                  -> ear clip, no part needed
+    E_TP10            right mastoid, behind the ear  -> arm_mastoid_R
+    REF_BUS           left mastoid (since 2026-12-11; E_TP9 has no electrode) -> arm_mastoid_L
+    BIAS_ELECTRODE    centre forehead, Fpz           -> pod_bias
 
-Six 10 mm gold cup electrodes in the printed parts, two ear clips hanging free.
+Seven dry snap electrodes in the printed parts and no ear clip: README.md, "REF and BIAS".
 
 COORDINATES (head frame, used for the assembly preview only):
     x  lateral, +right          y  anterior, +forward        z  up
@@ -397,8 +397,8 @@ WIRE_LOOP_D = 2.0  # wire lead-through, in the plate past the pivot pad (mm)
 # lash hole, pairs along the 3 mm rib. False rebuilds the arms of 2026-12-01 exactly.
 # docs/next-pass.md, "Built 2026-12-01: sewing holes in the arms".
 ARM_SEW_HOLES = True
-ARM_SEW_D = 1.4  # drawn; this printer makes it about 1.2, a needle with doubled thread (mm)
-ARM_SEW_EDGE = 1.2  # full-thickness plastic kept round every hole, to any edge or step (mm)
+ARM_SEW_D = 2.0  # drawn, about 1.8 printed; 1.4 until 2026-12-10, docs/next-pass.md, "Built 2026-12-10: bigger sewing holes" (mm)
+ARM_SEW_EDGE = 1.0  # full-thickness plastic kept round every hole, to any edge or step; 1.2 until 2026-12-10 (mm)
 ARM_SEW_PAD_V = 4.0  # the clamp plate's pair, either side of the lash hole (mm)
 ARM_SEW_PITCH = 8.0  # rib stations, centred on the rib (mm)
 
@@ -425,6 +425,10 @@ CLIP_ROOF_TAPER = 2.0  # 45 deg peak above the straight section     (mm)
 
 # --- Plate thicknesses -----------------------------------------------------
 PLATE_T = 0.8  # the spring - 2 perimeters at 0.4 mm     (mm)
+SPRING_T = 1.0  # the ARMS' base plate and springs since 2026-12-06 (Kai: "make the spring ... a little bit
+#                 thicker to apply a bit more pressure"); five 0.2 layers. k goes as t^3 (x1.95) and stress
+#                 as t, so every preload was eased to 0.8 of itself: force x1.56, stress unchanged. The snap land
+#                 stays LAND_T. PLATE_T is still the test coupons'. docs/arm-preload.md, "Thicker springs".
 # The spring is as wide as the band and forked down the middle. Stiffness
 # follows TOTAL MATERIAL width, not how it is spread, so two rails of the
 # old half-width press exactly as the old solid blade did - no arm got
@@ -540,13 +544,16 @@ ARMS = {
         # sideways along the brow: there is no room for a 20 mm cantilever
         # in the 20 mm between the band and AF7/AF8.
         pts=[(0, 0), (13, 0), (18, 5), (21, 12), (22, 20), (22, 30)],
-        halfw=[PIVOT_R, PIVOT_R, 6.5, 4.5, 3.4, 2.75],
-        sched=[(0, 13, PAD_T, 0.0), (13, 23, BEND_T, 1.2), (23, 28, PAD_T, RIB_INSET)],
+        # rails 4.5 like the rim's since 2026-12-06 (Kai: "a lot of the smaller arms have really thin necks");
+        # they were 3.4 -> 2.75, preload eased to hold the force: docs/arm-preload.md, "Wider necks"
+        halfw=[PIVOT_R, PIVOT_R, 6.5, 4.5, 4.5, 4.5],
+        sched=[(0, 13, PAD_T, 0.0), (13, 20.95, BEND_T, 1.2), (20.95, 28, PAD_T, RIB_INSET)],
         theta=48.0,  # band station, deg from forehead centre
         bend_hint=16,
-        preload=3.6,  # was 3.0 on a 9.0 mm zone: docs/arm-preload.md
-        # the _pla (wet) set's rib clamps its zone to 8.4: 40 mm gives 3.0
-        former={"petg": 45.0, "petg_dry": 45.0, "pla": 40.0},
+        # eased 0.85x 2026-12-06 (Kai: "slightly too much pressure"): docs/arm-preload.md, "Eased"
+        preload=1.50,  # 1.76 before that, 2.88 on the thin rails, 3.6 on the 0.8 springs, 3.0 before 2026-12-04
+        # one former for every arm since 2026-12-06: docs/arm-preload.md, "One former"
+        former=45.0,
     ),
     "arm_rim": dict(
         # the gaze pair. Down in front of the ear and forward along the
@@ -558,10 +565,11 @@ ARMS = {
         # 2026-12-04, 9.1 for the raised preload.
         pts=[(0, 0), (13, 0), (22, 4), (32, 10), (40, 16), (48, 25)],
         halfw=[PIVOT_R, PIVOT_R, 7, 5.5, 4.8, 4.5],
-        sched=[(0, 13, PAD_T, 0.0), (13, 22.1, BEND_T, 1.2), (22.1, 33, PAD_T, RIB_INSET)],
+        sched=[(0, 13, PAD_T, 0.0), (13, 21.42, BEND_T, 1.2), (21.42, 33, PAD_T, RIB_INSET)],
         theta=62.0,
         bend_hint=17,
-        preload=3.6,  # was 3.0: docs/arm-preload.md
+        # eased 0.85x 2026-12-06: docs/arm-preload.md, "Eased"
+        preload=2.45,  # 2.88 before that, 3.6 until the 1.0 springs (2026-12-06), 3.0 before
         former=45.0,
     ),
     "pod_bias": dict(
@@ -571,16 +579,21 @@ ARMS = {
         # 40 mm is the SHORTEST it can be and still have a spring - it lands
         # above the brow ridge at the midline and presses 1.25 N, which only
         # a DRL return can afford. README.md, "v4", has why.
-        pts=[(0, 0), (13, 0), (24, 0), (32, 0), (40, 0)],
-        halfw=[PIVOT_R, PIVOT_R, 5.5, 3.6, 2.75],
-        sched=[(0, 13, PAD_T, 0.0), (13, 22, BEND_T, 1.2), (22, 25, PAD_T, RIB_INSET)],
+        #
+        # 2026-12-06, Kai: shortened to "really quite small", 40 -> 28 mm. It is a STUB now, not a
+        # spring: fold it to just touching and the band presses it. docs/arm-preload.md, "Eased".
+        # 2026-12-08, Kai: "shorter still", 28 -> 24 mm: the land at its floor (r 5, SNAP_BEAR_R), a 1 mm rib and no
+        # slot travel, so the land starts just past the rib. docs/arm-preload.md, "Shorter bias".
+        pts=[(0, 0), (13, 0), (24, 0)],
+        halfw=[PIVOT_R, PIVOT_R, 4.5],
+        sched=[(0, 13, PAD_T, 0.0), (13, 17.59, BEND_T, 1.2), (17.59, 18.59, PAD_T, RIB_INSET)],
+        rib_min=1.0,
+        land_r=5.0,
+        slot=0.0,
         theta=0.0,
         bend_hint=16,
-        # its rib is already RIB_MIN, so the zone cannot grow: the preload
-        # comes from the former instead, the 40 mm tube giving 3.45 of 3.6.
-        # The _pla set's rib clamps its zone to 5.9, which wants the 27 mm.
-        preload=3.6,  # was 3.0: docs/arm-preload.md
-        former={"petg": 40.0, "petg_dry": 40.0, "pla": 27.0},
+        preload=0.1,  # 1.76 on the 40 mm arm; 1 deg of fold is ~0.2 mm here: docs/arm-preload.md, "Eased"
+        former=30.0,  # the 30 mm tube: the 45 mm can's zone would eat the spring. docs/arm-preload.md, "Eased"
         single=True,  # BIAS needs one contact, not a left/right pair
         fixed=CENTRE_FIXED,  # clamped flat, no boss: see CENTRE_PAD_T
     ),
@@ -593,12 +606,39 @@ ARMS = {
         # not the mastoid. README.md, "v4", has the anatomy.
         pts=[(0, 0), (13, 0), (28, 2), (46, 5), (60, 9), (72, 13)],
         halfw=[PIVOT_R, PIVOT_R, 7, 5.5, 4.8, 4.5],
-        sched=[(0, 13, PAD_T, 0.0), (13, 24, BEND_T, 1.2), (24, 49, PAD_T, RIB_INSET)],
+        sched=[(0, 13, PAD_T, 0.0), (13, 24.82, BEND_T, 1.2), (24.82, 49, PAD_T, RIB_INSET)],
         theta=100.0,
         bend_hint=24,
         # Kai, 2026-12-04: the mastoids "are not given enough pressure".
-        preload=6.0,  # was 3.0 on a 10 mm zone: docs/arm-preload.md
-        former=40.0,
+        preload=4.8,  # 6.0 until the 1.0 springs (2026-12-06), 3.0 before 2026-12-04: docs/arm-preload.md
+        former=45.0,  # 40 mm tube until 2026-12-06: docs/arm-preload.md, "One former"
+    ),
+}
+
+# Arms that are drawn but not worn. They are NOT in ARMS, so the band has no station for them, no cover has a
+# bolt for them and main() writes no STL. Moving an entry back into ARMS brings its station, the longer plate1
+# and the longer covers back. under_eye_arms.py still builds the pair from here.
+# Retired 2026-12-12 (Kai: "can we drop them and go back to using the old band that's smaller"):
+# docs/under-eye-arms.md, "Retired, 2026-12-12".
+RETIRED_ARMS = {
+    "arm_infraorbital": dict(
+        # the under-eye pair, for vertical gaze. From 2026-12-09 to 2026-12-12 it was a THIRD set, worn with the
+        # rims (Kai: "also the 3rd set of under eye arm"), at its own station 20 mm of arc behind arm_rim's.
+        # 2026-12-09, Kai: "I don't think they're going to reach under the eye". They didn't: folded at the band, the
+        # hook hit the cheekbone at ~10 deg and stopped 11 mm off the face beside the eye. Now it hangs straight
+        # (no fold at the band), runs forward along the cheekbone, and its ONE bend zone is in that run: folded
+        # round the 45 mm can about the arm's own vertical, it wraps the last 50 mm round the cheek to under the
+        # pupil. Spring 13 mm: on this arm the force comes from the wrap. docs/under-eye-arms.md, "The wrap".
+        # The pad ends at 12 and there is a corner-free vertex at (70, 30): without them the pad and the first rib,
+        # both PAD_T, leave a few non-manifold edges where they meet (under-eye-arms.md, "The wrap").
+        pts=[(0, 0), (13, 0), (58, 0), (64, 1.6), (68.4, 6), (70, 12), (70, 30), (70, 84.3)],
+        halfw=[PIVOT_R, PIVOT_R, 7.0, 6.8, 6.5, 6.2, 5.78, 4.5],
+        sched=[(0, 12, PAD_T, 0.0), (12, 100.8, PAD_T, RIB_INSET), (100.8, 127.5, BEND_T, 1.2),
+               (127.5, 136.0, PAD_T, RIB_INSET)],
+        theta=74.0,
+        bend_hint=56.3,  # the wrap, electrode just touching the face model (docs/next-pass/formed_arm.py)
+        preload=5.67,  # fold_plan's in-plane mm for 9.3 deg more: 5.4 mm into the cheek, 0.8 N on the formed model
+        former=45.0,
     ),
 }
 
@@ -989,7 +1029,7 @@ def spring_plan(spec, material=REF_MATERIAL):
     # stretch the spring, and let the rib absorb it
     rib = sched[-1]
     rib[1] = total - (total - rib[1]) * scale
-    rib[0] = min(rib[0], rib[1] - RIB_MIN)
+    rib[0] = min(rib[0], rib[1] - spec.get("rib_min", RIB_MIN))   # rib_min: pod_bias's stub, docs/arm-preload.md "Shorter bias"
     for e in sched[:-1]:
         e[1] = min(e[1], rib[0])
         e[0] = min(e[0], e[1])
@@ -1076,7 +1116,7 @@ def spring_force(spec, material, deflection=None, slot_offset=0.0, printed_in=No
         deflection = spec.get("preload", PRELOAD)
     _, spring_s, _ = spring_plan(spec, material)
     length = cumulative_s(spec["pts"])[-1] - spring_s + slot_offset
-    inertia = 2 * spec["halfw"][-1] * PLATE_T**3 / 12.0
+    inertia = 2 * spec["halfw"][-1] * SPRING_T**3 / 12.0
     modulus = MATERIALS[printed_in or material]
     return 3 * modulus * inertia / length**3 * deflection
 
@@ -1172,6 +1212,8 @@ def land_radius(spec=None):
     12 mm domes, 18 mm domes and disposable pads - they share the stud, and
     the stud is the only thing the plastic actually touches.
     """
+    if spec is not None and "land_r" in spec:     # pod_bias's stub: docs/arm-preload.md, "Shorter bias"
+        return max(SNAP_BEAR_R, spec["land_r"])
     smallest = min(ELECTRODE_SIZES)
     return max(SNAP_BEAR_R, min(TIP_R, smallest / 2.0 - DOME_MARGIN))
 
@@ -1509,10 +1551,10 @@ def build_arm(spec, material=REF_MATERIAL):
     sched, _spring_s, strain_s = spring_plan(spec, material)
     land_r = land_radius(spec)
 
-    # base plate: the whole ribbon at PLATE_T, plus the slotted snap land
-    arm = extrude(face_from(ribbon(pts, halfw)), amount=PLATE_T)
+    # base plate: the whole ribbon at SPRING_T, plus the slotted snap land
+    arm = extrude(face_from(ribbon(pts, halfw)), amount=SPRING_T)
     for f in stadium(spec, land_r, material):
-        arm += extrude(f, amount=PLATE_T)
+        arm += extrude(f, amount=SPRING_T)
 
     # Widen the spring to SPRING_W and split it into two rails. The outer
     # edge ramps out from the rib so the slot opens from nothing instead of
@@ -1525,7 +1567,7 @@ def build_arm(spec, material=REF_MATERIAL):
     if rows:
         fpts = [r[0] for r in rows]
         arm += extrude(face_from(ribbon(fpts, [r[1] for r in rows])),
-                       amount=PLATE_T)
+                       amount=SPRING_T)
         # Round ends, not tapered ones: a taper to zero is two coincident
         # points at the ribbon's end, and even floored to a sliver it is a
         # face too thin for OCC to triangulate - which silently drops it
@@ -1563,7 +1605,7 @@ def build_arm(spec, material=REF_MATERIAL):
 
     # thickness schedule: pads, bend zones and rigid ribs
     for s0, s1, thick, inset in sched:
-        if thick <= PLATE_T:
+        if thick <= SPRING_T:
             continue
         cp, cw = slice_centreline(pts, halfw, s0 - 0.2, s1 + 0.2, inset)
         if len(cp) >= 2:
@@ -1571,9 +1613,12 @@ def build_arm(spec, material=REF_MATERIAL):
 
     # No boss at the tip. The land stays at LAND_T so the stud keeps as much
     # of its 3.5 mm as possible for the snap to latch onto.
-    if LAND_T > PLATE_T:
+    if LAND_T > SPRING_T:
         for f in stadium(spec, land_r, material):
             arm += extrude(f, amount=LAND_T)
+    elif LAND_T < SPRING_T:  # the springs are thicker than the land: take the land back to its tested LAND_T
+        for f in stadium(spec, land_r, material):
+            arm -= Pos(0, 0, LAND_T) * extrude(f, amount=SPRING_T)
 
     # snap stud clearance: a slot, so the electrode slides and the snap locks
     for f in stadium(spec, SNAP_HOLE_D / 2.0, material):
@@ -1671,7 +1716,16 @@ def sew_hole_plan(spec, material=REF_MATERIAL):
     (x, y), _w = sample_at(pts, halfw, cs, loop_s)
     nx, ny = _centre_normal(pts, cs, loop_s)
     out += [(x + nx * v, y + ny * v, "plate") for v in (ARM_SEW_PAD_V, -ARM_SEW_PAD_V)]
-    r0, r1 = sched[-1][0], sched[-1][1]
+    # every rigid rib, not only the last: arm_infraorbital's wrap has two, and the first carries its lead for 90 mm
+    # (docs/under-eye-arms.md, "The wrap"). Every other arm has one rib, so nothing else changes.
+    for r0, r1, _t, _i in [e for e in sched[1:] if abs(e[2] - PAD_T) < 1e-9]:
+        out += _rib_sew(pts, halfw, cs, r0, r1, keep)
+    return out
+
+
+def _rib_sew(pts, halfw, cs, r0, r1, keep):
+    """sew_hole_plan's pairs along one rib, r0..r1 in arc length."""
+    out = []
     span = (r1 - keep) - (r0 + keep)
     if span >= 0.0:
         n = 1 + int(span // ARM_SEW_PITCH)
@@ -2899,7 +2953,7 @@ def wall_report():
         ("lug", "beside the webbing slot", (LUG_ARC - LUG_SLOT) / 2, ""),
         ("lug", "bar above the slot", LUG_BAR, ""),
         ("lug", "slot down to the band's edge", LUG_RISE - LUG_SLOT_H / 2, ""),
-        ("arm", "spring plate", PLATE_T, "by design"),
+        ("arm", "spring plate", SPRING_T, "by design"),
         ("arm", "bend zone", BEND_T, "by design"),
         ("arm", "land around the snap slot", lr - SNAP_HOLE_D / 2, ""),
         ("arm", "land thickness", LAND_T, "by design"),

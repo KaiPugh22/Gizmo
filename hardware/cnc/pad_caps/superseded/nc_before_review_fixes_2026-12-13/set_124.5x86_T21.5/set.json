@@ -1,0 +1,421 @@
+{
+ "job": "set",
+ "stock": [
+  124.5,
+  86.0,
+  21.5
+ ],
+ "faced_after_top": 21.0,
+ "least_blank": [
+  95.35,
+  52.671
+ ],
+ "caps": [
+  {
+   "n": 1,
+   "x": 17.675,
+   "y": 17.675,
+   "t": 4.3,
+   "name": "cap 4.3",
+   "order": 0
+  },
+  {
+   "n": 2,
+   "x": 37.675,
+   "y": 17.675,
+   "t": 4.3,
+   "name": "cap 4.3",
+   "order": 1
+  },
+  {
+   "n": 3,
+   "x": 57.675,
+   "y": 17.675,
+   "t": 4.3,
+   "name": "cap 4.3",
+   "order": 2
+  },
+  {
+   "n": 4,
+   "x": 77.675,
+   "y": 17.675,
+   "t": 4.3,
+   "name": "cap 4.3",
+   "order": 3
+  },
+  {
+   "n": 5,
+   "x": 67.675,
+   "y": 34.9955,
+   "t": 4.3,
+   "name": "cap 4.3",
+   "order": 4
+  },
+  {
+   "n": 6,
+   "x": 47.675,
+   "y": 34.9955,
+   "t": 4.3,
+   "name": "cap 4.3",
+   "order": 5
+  },
+  {
+   "n": 7,
+   "x": 27.675,
+   "y": 34.9955,
+   "t": 5.3,
+   "name": "centre cap 5.3",
+   "order": 6
+  }
+ ],
+ "top": {
+  "bores": [
+   {
+    "cap": 1,
+    "deep": 4.8,
+    "past": 0.5
+   },
+   {
+    "cap": 2,
+    "deep": 4.8,
+    "past": 0.5
+   },
+   {
+    "cap": 3,
+    "deep": 4.8,
+    "past": 0.5
+   },
+   {
+    "cap": 4,
+    "deep": 4.8,
+    "past": 0.5
+   },
+   {
+    "cap": 5,
+    "deep": 4.8,
+    "past": 0.5
+   },
+   {
+    "cap": 6,
+    "deep": 4.8,
+    "past": 0.5
+   },
+   {
+    "cap": 7,
+    "deep": 5.8,
+    "past": 0.5
+   }
+  ],
+  "rings": [
+   {
+    "cap": 1,
+    "deep": 2.3
+   },
+   {
+    "cap": 2,
+    "deep": 2.3
+   },
+   {
+    "cap": 3,
+    "deep": 2.3
+   },
+   {
+    "cap": 4,
+    "deep": 2.3
+   },
+   {
+    "cap": 5,
+    "deep": 2.3
+   },
+   {
+    "cap": 6,
+    "deep": 2.3
+   },
+   {
+    "cap": 7,
+    "deep": 3.3
+   }
+  ],
+  "face": 0.5
+ },
+ "bottom": {
+  "face": 15.7,
+  "skim": 0.6,
+  "pockets": [
+   {
+    "cap": 1,
+    "floor": -16.7,
+    "levels": 17
+   },
+   {
+    "cap": 2,
+    "floor": -16.7,
+    "levels": 17
+   },
+   {
+    "cap": 3,
+    "floor": -16.7,
+    "levels": 17
+   },
+   {
+    "cap": 4,
+    "floor": -16.7,
+    "levels": 17
+   },
+   {
+    "cap": 5,
+    "floor": -16.7,
+    "levels": 17
+   },
+   {
+    "cap": 6,
+    "floor": -16.7,
+    "levels": 17
+   },
+   {
+    "cap": 7,
+    "floor": -15.7,
+    "levels": 16
+   }
+  ],
+  "picks": [
+   {
+    "x": 96.825,
+    "y": 23.448,
+    "z_from": -15.7,
+    "z_to": -19.2
+   },
+   {
+    "x": 76.825,
+    "y": 23.448,
+    "z_from": -16.7,
+    "z_to": -19.2
+   },
+   {
+    "x": 86.825,
+    "y": 29.222,
+    "z_from": -15.7,
+    "z_to": -19.2
+   },
+   {
+    "x": 56.825,
+    "y": 23.448,
+    "z_from": -16.7,
+    "z_to": -19.2
+   },
+   {
+    "x": 66.825,
+    "y": 29.222,
+    "z_from": -16.7,
+    "z_to": -19.2
+   }
+  ],
+  "free_levels": [
+   0.6,
+   1.2,
+   2.5
+  ],
+  "safe": 2.0,
+  "mode": "pockets",
+  "face_levels": [],
+  "face_step": null,
+  "pocket": null
+ },
+ "programs": [
+  "nc/set_124.5x86_T21.5/pad_caps_set_1_TOP.cnc",
+  "nc/set_124.5x86_T21.5/pad_caps_set_2_BOTTOM.cnc"
+ ],
+ "minutes": {
+  "top": 21.14,
+  "bottom": 47.66,
+  "top_cutting": 20.24,
+  "bottom_cutting": 45.09,
+  "with_tool_loads": 72.8,
+  "bottom_if_faced_round_the_caps": 74.08,
+  "note": "side 2 pockets each cap; facing the whole area round the caps to the centre cap underside instead (same skim area, same free cut) would take bottom_if_faced_round_the_caps"
+ },
+ "tool_loads": {
+  "top": [
+   20,
+   3,
+   20
+  ],
+  "bottom": [
+   20
+  ]
+ },
+ "geometry": {
+  "pad_cap": {
+   "t": 4.3,
+   "d": 16.0,
+   "volume": 806.157
+  },
+  "pad_cap_centre": {
+   "t": 5.3,
+   "d": 16.0,
+   "volume": 998.139
+  },
+  "fillet": 0.6,
+  "hole_d": 3.4,
+  "csk_d": 6.4
+ },
+ "facing_load_worked_out": {
+  "side1": 0.143,
+  "side2_skim": 0.171,
+  "side2_pocket_laps": 0.111
+ },
+ "layout": {
+  "kind": "corner hex",
+  "rows": [
+   4,
+   3
+  ],
+  "rows_along": "X",
+  "picks": [
+   {
+    "x": 27.675,
+    "y": 23.4485,
+    "caps": [
+     0,
+     1,
+     6
+    ],
+    "island_reach": 0.75
+   },
+   {
+    "x": 47.675,
+    "y": 23.4485,
+    "caps": [
+     1,
+     2,
+     5
+    ],
+    "island_reach": 0.75
+   },
+   {
+    "x": 37.675,
+    "y": 29.222,
+    "caps": [
+     1,
+     5,
+     6
+    ],
+    "island_reach": 0.75
+   },
+   {
+    "x": 67.675,
+    "y": 23.4485,
+    "caps": [
+     2,
+     3,
+     4
+    ],
+    "island_reach": 0.75
+   },
+   {
+    "x": 57.675,
+    "y": 29.222,
+    "caps": [
+     2,
+     4,
+     5
+    ],
+    "island_reach": 0.75
+   }
+  ],
+  "skim": {
+   "x0": 27.825,
+   "y1": 53.995,
+   "wall_x": true,
+   "wall_y": true,
+   "x_lo": 29.4125,
+   "y_hi": 52.408,
+   "area": 5220.0149624999995,
+   "zones": [
+    {
+     "side": "2_BOTTOM",
+     "id": "A",
+     "name": "the left strip, on the raw face",
+     "rect": [
+      0.0,
+      15.83,
+      0.0,
+      86.0
+     ],
+     "top": 9.0
+    },
+    {
+     "side": "2_BOTTOM",
+     "id": "B",
+     "name": "the back strip, on the raw face",
+     "rect": [
+      0.0,
+      124.5,
+      66.0,
+      86.0
+     ],
+     "top": 9.0
+    }
+   ],
+   "touch": [
+    76.2,
+    59.5
+   ]
+  },
+  "zones_top": [
+   {
+    "side": "1_TOP",
+    "id": "C",
+    "name": "right of the blank, against its right face",
+    "rect": [
+     124.5,
+     131.5,
+     0.0,
+     86.0
+    ],
+    "top": -1.0
+   },
+   {
+    "side": "1_TOP",
+    "id": "D",
+    "name": "right of the blank, further out",
+    "rect": [
+     131.5,
+     144.5,
+     0.0,
+     86.0
+    ],
+    "top": 9.0
+   },
+   {
+    "side": "1_TOP",
+    "id": "E",
+    "name": "behind the blank, against its back face",
+    "rect": [
+     0.0,
+     124.5,
+     86.0,
+     95.0
+    ],
+    "top": -1.0
+   },
+   {
+    "side": "1_TOP",
+    "id": "F",
+    "name": "behind the blank, further out",
+    "rect": [
+     0.0,
+     144.5,
+     95.0,
+     106.0
+    ],
+    "top": 9.0
+   }
+  ],
+  "touch_top": [
+   17.675,
+   17.675
+  ],
+  "note": "caps, picks, zones_top and touch_top in side 1 X Y; skim with its zones and touch in side 2 X Y"
+ }
+}

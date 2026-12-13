@@ -1,0 +1,813 @@
+{
+ "mech": {
+  "internal": [
+   {
+    "s": 0.0,
+    "a": "blade_leading",
+    "b": "pivot_spacers",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_lower",
+    "b": "pivot_nut",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_lower",
+    "b": "pivot_spacers",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_middle",
+    "b": "pivot_spacers",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "cassette",
+    "b": "frame",
+    "dist": 0.0,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "frame",
+    "b": "pivot_spacers",
+    "dist": 0.0,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "pivot_nut",
+    "b": "pivot_screw",
+    "dist": 0.0,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "cassette",
+    "b": "drum_pin",
+    "dist": 0.05,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_leading",
+    "b": "follower_leading",
+    "dist": 0.1,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_lower",
+    "b": "follower_lower",
+    "dist": 0.1,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_middle",
+    "b": "follower_middle",
+    "dist": 0.1,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "pivot_screw",
+    "b": "pivot_spacers",
+    "dist": 0.1,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "frame",
+    "b": "pivot_screw",
+    "dist": 0.1061,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_leading",
+    "b": "pivot_screw",
+    "dist": 0.15,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_lower",
+    "b": "pivot_screw",
+    "dist": 0.15,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_middle",
+    "b": "pivot_screw",
+    "dist": 0.15,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "frame",
+    "b": "sector",
+    "dist": 0.15,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "cassette",
+    "b": "follower_leading",
+    "dist": 0.2493,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 12.0,
+    "a": "cassette",
+    "b": "follower_lower",
+    "dist": 0.2493,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "cassette",
+    "b": "follower_middle",
+    "dist": 0.2497,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_leading",
+    "b": "cassette",
+    "dist": 0.7,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_lower",
+    "b": "cassette",
+    "dist": 0.7,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_middle",
+    "b": "cassette",
+    "dist": 0.7,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_leading",
+    "b": "follower_middle",
+    "dist": 0.8,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_middle",
+    "b": "follower_lower",
+    "dist": 0.8,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "follower_leading",
+    "b": "follower_middle",
+    "dist": 0.8,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "follower_lower",
+    "b": "follower_middle",
+    "dist": 0.8,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cassette",
+    "b": "pivot_spacers",
+    "dist": 1.1894,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cassette",
+    "b": "pivot_screw",
+    "dist": 2.1894,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "follower_leading",
+    "b": "frame",
+    "dist": 3.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 12.0,
+    "a": "drum_pin",
+    "b": "frame",
+    "dist": 3.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 2.0,
+    "a": "cassette",
+    "b": "pivot_nut",
+    "dist": 4.6108,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_leading",
+    "b": "frame",
+    "dist": 6.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_middle",
+    "b": "frame",
+    "dist": 8.6274,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 12.0,
+    "a": "blade_lower",
+    "b": "frame",
+    "dist": 9.4172,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "follower_middle",
+    "b": "frame",
+    "dist": 10.2202,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 12.0,
+    "a": "follower_lower",
+    "b": "frame",
+    "dist": 10.9942,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_lower",
+    "b": "sector",
+    "dist": 17.739,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 12.0,
+    "a": "blade_leading",
+    "b": "sector",
+    "dist": 17.8614,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "frame",
+    "b": "pivot_nut",
+    "dist": 18.0,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 12.0,
+    "a": "blade_middle",
+    "b": "sector",
+    "dist": 18.1955,
+    "clash": 0.0,
+    "kind": ""
+   }
+  ],
+  "vs_base": [
+   {
+    "theta": -4.0,
+    "a": "frame",
+    "b": "axle_left_nut",
+    "dist": 0.0,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "theta": -4.0,
+    "a": "frame",
+    "b": "axle_right_nut",
+    "dist": 0.0,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "theta": -4.0,
+    "a": "cassette",
+    "b": "drum",
+    "dist": 0.0,
+    "clash": 0.1278,
+    "kind": ""
+   },
+   {
+    "theta": 20.0,
+    "a": "drum_pin",
+    "b": "drum",
+    "dist": 0.0,
+    "clash": 1.3379,
+    "kind": "turns on"
+   },
+   {
+    "theta": 0.0,
+    "a": "axle_left",
+    "b": "axle_left_nut",
+    "dist": 0.0,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "theta": 0.0,
+    "a": "axle_left",
+    "b": "leaf",
+    "dist": 0.0,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "theta": 0.0,
+    "a": "axle_left_nut",
+    "b": "axle_left_sleeve",
+    "dist": 0.0,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": 0.0,
+    "a": "axle_left_sleeve",
+    "b": "leaf",
+    "dist": 0.0,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "theta": 0.0,
+    "a": "axle_right",
+    "b": "axle_right_nut",
+    "dist": 0.0,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "theta": 0.0,
+    "a": "axle_right_nut",
+    "b": "axle_right_sleeve",
+    "dist": 0.0,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": 0.0,
+    "a": "axle_right_sleeve",
+    "b": "drum",
+    "dist": 0.0,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "theta": 0.0,
+    "a": "pinion",
+    "b": "servo",
+    "dist": 0.0,
+    "clash": 0.9915,
+    "kind": "fixed"
+   },
+   {
+    "theta": -4.0,
+    "a": "frame",
+    "b": "axle_left_sleeve",
+    "dist": 0.05,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "theta": -4.0,
+    "a": "frame",
+    "b": "axle_right_sleeve",
+    "dist": 0.05,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "theta": -4.0,
+    "a": "sector",
+    "b": "axle_left_sleeve",
+    "dist": 0.05,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "theta": 0.0,
+    "a": "axle_left",
+    "b": "axle_left_sleeve",
+    "dist": 0.05,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "theta": 0.0,
+    "a": "axle_right",
+    "b": "axle_right_sleeve",
+    "dist": 0.05,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "theta": -4.0,
+    "a": "frame",
+    "b": "drum",
+    "dist": 0.1,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "theta": 0.0,
+    "a": "axle_right",
+    "b": "drum",
+    "dist": 0.1,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "theta": 0.0,
+    "a": "leaf",
+    "b": "servo",
+    "dist": 0.1,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "theta": 68.0,
+    "a": "sector",
+    "b": "pinion",
+    "dist": 0.161,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "theta": 0.0,
+    "a": "leaf",
+    "b": "pinion",
+    "dist": 0.2,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "theta": -4.0,
+    "a": "sector",
+    "b": "leaf",
+    "dist": 0.4,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "theta": -4.0,
+    "a": "sector",
+    "b": "axle_left_nut",
+    "dist": 0.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": -4.0,
+    "a": "frame",
+    "b": "axle_left",
+    "dist": 0.55,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "theta": -4.0,
+    "a": "frame",
+    "b": "axle_right",
+    "dist": 0.55,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "theta": -4.0,
+    "a": "sector",
+    "b": "axle_left",
+    "dist": 0.55,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "theta": 20.0,
+    "a": "frame",
+    "b": "pinion",
+    "dist": 1.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": -4.0,
+    "a": "cassette",
+    "b": "axle_right",
+    "dist": 4.7755,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": -4.0,
+    "a": "cassette",
+    "b": "axle_right_nut",
+    "dist": 4.9191,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": 92.0,
+    "a": "cassette",
+    "b": "axle_left",
+    "dist": 6.0839,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": 68.0,
+    "a": "sector",
+    "b": "servo",
+    "dist": 6.5451,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": -4.0,
+    "a": "cassette",
+    "b": "axle_right_sleeve",
+    "dist": 7.3135,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": 50.0,
+    "a": "blade_middle",
+    "b": "axle_left",
+    "dist": 15.4563,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": 92.0,
+    "a": "blade_leading",
+    "b": "axle_left",
+    "dist": 15.8285,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": 50.0,
+    "a": "blade_middle",
+    "b": "axle_left_nut",
+    "dist": 16.3241,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": 65.0,
+    "a": "blade_leading",
+    "b": "axle_left_nut",
+    "dist": 16.5709,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": -4.0,
+    "a": "blade_lower",
+    "b": "axle_left",
+    "dist": 16.6629,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": -4.0,
+    "a": "blade_lower",
+    "b": "axle_left_nut",
+    "dist": 17.0282,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": 35.0,
+    "a": "blade_leading",
+    "b": "axle_right",
+    "dist": 17.5391,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": 32.0,
+    "a": "blade_leading",
+    "b": "axle_right_nut",
+    "dist": 18.3865,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": 53.0,
+    "a": "blade_middle",
+    "b": "axle_left_sleeve",
+    "dist": 18.9907,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": 65.0,
+    "a": "blade_leading",
+    "b": "axle_left_sleeve",
+    "dist": 19.2445,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": -4.0,
+    "a": "blade_lower",
+    "b": "axle_left_sleeve",
+    "dist": 19.6926,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": 32.0,
+    "a": "blade_leading",
+    "b": "axle_right_sleeve",
+    "dist": 20.8518,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": -4.0,
+    "a": "blade_leading",
+    "b": "drum",
+    "dist": 22.6133,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": 167.0,
+    "a": "blade_lower",
+    "b": "pinion",
+    "dist": 22.8876,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": 11.0,
+    "a": "blade_lower",
+    "b": "leaf",
+    "dist": 23.3779,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": 149.0,
+    "a": "blade_leading",
+    "b": "leaf",
+    "dist": 24.8546,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "theta": 137.0,
+    "a": "blade_middle",
+    "b": "leaf",
+    "dist": 25.765,
+    "clash": 0.0,
+    "kind": ""
+   }
+  ],
+  "follower_paths": {
+   "01 Leading": {
+    "min_wall_distance_of_centre": 1.75,
+    "max": 1.768,
+    "slot_half_width": 1.75,
+    "follower_radius": 1.5,
+    "end_arc_centres": [
+     [
+      -5.839,
+      22.023
+     ],
+     [
+      -11.337,
+      2.456
+     ]
+    ]
+   },
+   "02 Middle": {
+    "min_wall_distance_of_centre": 1.75,
+    "max": 1.759,
+    "slot_half_width": 1.75,
+    "follower_radius": 1.5,
+    "end_arc_centres": [
+     [
+      -7.017,
+      19.125
+     ],
+     [
+      -9.48,
+      3.184
+     ]
+    ]
+   },
+   "03 Lower": {
+    "min_wall_distance_of_centre": 1.75,
+    "max": 1.752,
+    "slot_half_width": 1.75,
+    "follower_radius": 1.5,
+    "end_arc_centres": [
+     [
+      -8.706,
+      15.27
+     ],
+     [
+      -8.101,
+      4.567
+     ]
+    ]
+   }
+  },
+  "seconds": 243.0,
+  "clashes": [
+   {
+    "theta": -4.0,
+    "a": "cassette",
+    "b": "drum",
+    "dist": 0.0,
+    "clash": 0.1278,
+    "kind": ""
+   },
+   {
+    "theta": 20.0,
+    "a": "drum_pin",
+    "b": "drum",
+    "dist": 0.0,
+    "clash": 1.3379,
+    "kind": "turns on"
+   },
+   {
+    "theta": 0.0,
+    "a": "pinion",
+    "b": "servo",
+    "dist": 0.0,
+    "clash": 0.9915,
+    "kind": "fixed"
+   }
+  ]
+ }
+}

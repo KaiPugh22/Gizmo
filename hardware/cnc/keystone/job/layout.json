@@ -1,0 +1,70 @@
+{
+ "block": [
+  37,
+  66,
+  21.5
+ ],
+ "parts": {
+  "keystone": {
+   "box": [
+    5.7038,
+    5.7855,
+    31.2962,
+    60.2145
+   ],
+   "z_bottom": 4.5705,
+   "z_top": 21.0,
+   "thickness": 16.4295,
+   "frame_rows": [
+    [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   ],
+   "offset": [
+    22.59624,
+    33.0,
+    115.87027
+   ],
+   "setup1_side": "inside up (the channel, notch and flange)",
+   "volume_mm3": 9212.3,
+   "triangles": [
+    750826,
+    1803760
+   ]
+  }
+ },
+ "parts_dir": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/keystone/job/parts",
+ "holes_file": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/keystone/job/holes.json",
+ "flip": "x",
+ "ring": 1.95,
+ "shift_x": 0.0,
+ "fusion_block_w": 37,
+ "sides": 2,
+ "what": "keystone cover",
+ "face_top": 0.5,
+ "face_bottom_min": 0.5,
+ "part_lowest_below_raw_bottom": 4.57,
+ "need": {
+  "w": 36.67,
+  "l": 65.5,
+  "t": 17.43,
+  "part": [
+   25.592,
+   54.429,
+   16.43
+  ]
+ },
+ "frame": "model = nest rows x band + offset: X = -band z across, Y = band x along (the long side), Z up from the bed; the inside up, flush with the faced top; turned over like a page for the outer face (X -> W - X)"
+}

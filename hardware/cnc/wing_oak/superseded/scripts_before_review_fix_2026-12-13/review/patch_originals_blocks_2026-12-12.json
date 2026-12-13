@@ -1,0 +1,86 @@
+{
+ "this_run": {
+  "blocks_TOP": {
+   "lines": 6583,
+   "md5_before": "9d08c8143309d5295e99c93826d1eff5",
+   "converted": 51,
+   "setter_lines": [],
+   "lines_changed": 99,
+   "status": "patched",
+   "backup": "nc/blocks/superseded/blocks_TOP_before_patch_2026-12-12.cnc",
+   "md5_after": "16e128b2f8fe5a759cf64e73bfced3a6",
+   "minutes_before": 23.6,
+   "minutes_after": 23.9
+  },
+  "blocks_BOTTOM_page": {
+   "lines": 33492,
+   "md5_before": "93588f78602c8bdd5d1234a26d3ab842",
+   "converted": 310,
+   "setter_lines": [],
+   "lines_changed": 676,
+   "status": "patched",
+   "backup": "nc/blocks/superseded/blocks_BOTTOM_page_before_patch_2026-12-12.cnc",
+   "md5_after": "7f2450472ea5c06ff989a65da54237ef",
+   "minutes_before": 54.1,
+   "minutes_after": 55.5
+  },
+  "blocks_BOTTOM_engrave": {
+   "lines": 1871,
+   "md5_before": "b7b919bf5888f32871e948d59952f91c",
+   "converted": 0,
+   "setter_lines": [],
+   "lines_changed": 0,
+   "status": "already patched, nothing to change"
+  },
+  "blocks_BOTTOM_outline": {
+   "lines": 6749,
+   "md5_before": "021598fddea856ef6e8dd20a7c6e57ed",
+   "converted": 177,
+   "setter_lines": [],
+   "lines_changed": 259,
+   "status": "patched",
+   "backup": "nc/blocks/superseded/blocks_BOTTOM_outline_before_patch_2026-12-12.cnc",
+   "md5_after": "2932a6ce3415455cfd4bb12802065274",
+   "minutes_before": 13.8,
+   "minutes_after": 15.3
+  }
+ },
+ "against_the_backups": {
+  "blocks_TOP": {
+   "lines": 6583,
+   "same_line_count": true,
+   "backup": "nc/blocks/superseded/blocks_TOP_before_patch_2026-12-12.cnc",
+   "md5_before": "9d08c8143309d5295e99c93826d1eff5",
+   "md5_now": "16e128b2f8fe5a759cf64e73bfced3a6",
+   "rapids_made_feeds": 51,
+   "setter_lines": [],
+   "lines_changed": 99,
+   "minutes_before": 23.6,
+   "minutes_now": 23.9
+  },
+  "blocks_BOTTOM_page": {
+   "lines": 33492,
+   "same_line_count": true,
+   "backup": "nc/blocks/superseded/blocks_BOTTOM_page_before_patch_2026-12-12.cnc",
+   "md5_before": "93588f78602c8bdd5d1234a26d3ab842",
+   "md5_now": "7f2450472ea5c06ff989a65da54237ef",
+   "rapids_made_feeds": 310,
+   "setter_lines": [],
+   "lines_changed": 676,
+   "minutes_before": 54.1,
+   "minutes_now": 55.5
+  },
+  "blocks_BOTTOM_outline": {
+   "lines": 6749,
+   "same_line_count": true,
+   "backup": "nc/blocks/superseded/blocks_BOTTOM_outline_before_patch_2026-12-12.cnc",
+   "md5_before": "021598fddea856ef6e8dd20a7c6e57ed",
+   "md5_now": "2932a6ce3415455cfd4bb12802065274",
+   "rapids_made_feeds": 177,
+   "setter_lines": [],
+   "lines_changed": 259,
+   "minutes_before": 13.8,
+   "minutes_now": 15.3
+  }
+ }
+}

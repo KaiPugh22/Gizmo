@@ -1,0 +1,8 @@
+{
+ "POS": {"oak_front": [0, 0], "oak_motor_plate": [118, 0]},
+ "OVR": {
+  "oak_front": {"enable_support": "1", "support_type": "tree(auto)", "brim_type": "no_brim", "sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid", "wall_loops": "3"},
+  "oak_motor_plate": {"enable_support": "1", "support_type": "tree(auto)", "brim_type": "no_brim", "sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid", "wall_loops": "3"}
+ },
+ "title": "Eye CNC parts as PLA test prints: oak front as cut, oak motor plate (2026-12-08)"
+}

@@ -210,13 +210,16 @@ and no clamp on the right. `front_offcut.py` writes `nc/front_108/front_TOP.cnc`
   so `ring_nc.rough_loops` cuts one exact slot 0.3 off the part at each level instead, plus concentric
   loops only inside the outline. Part windows are padded past the block's edges, so the ring runs off
   the free right edge into the air rather than being closed off along the grid's edge.
-- **Turned END OVER END for the bottom side** (`flip: "y"`: X = x, Y = L - y). Turned like a page, the
-  right edge, where the cut runs off the block, would go against the bracket and the cutter would hit it.
-  End over end, the same left edge stays on the bracket for both sides, and front and back swap.
-- **The bracket side.** Below 4 mm deep the cutter comes within 0.225 of the block's left edge (an independent
-  check measured it; my first figure, 0.35, was optimistic). A hand-set zero a little off would reach the
-  bracket. **Put a wood or plastic spacer of about 3 mm between the block and the L's left leg**, and set X
-  zero on the block's own left edge, not on the bracket. The front and back keep 7.82 of wood. On the tongue-and-groove edges, set Y zero on the board's face edge, not on the tongue.
+- **Turning for the bottom side.** The plate was re-centred across X (2026-12-04, `RIGHT = None`), so both
+  side edges have the same room and either turn works: like a page (`flip: "x"`, X = W - x, the
+  layout's default) or end over end (`flip: "y"`, Y = L - y, `front_108/layout_end_over_end.json`). What must be
+  exact is the block's size along the turn: W = 108.2 for a page turn, L = 107.7 for end over end. An error
+  there shifts every bottom feature against the top side's by the same amount.
+- **The bracket side.** At full depth the tool centre reaches X 0.21, so the cutter runs about 1.4 past the
+  block's left face (independent review, 2026-12-06). **Put a spacer of at least 2 mm (5 mm is used) between
+  the block and the L's left leg** for `front_TOP.cnc` (the new bottoms don't need one, see below), and set X zero on the block's own left edge, not on the bracket. The
+  spacer's thickness doesn't matter. On the tongue-and-groove edges, set Y zero on the board's face edge,
+  not on the tongue.
 - **Checked:**
   - the part comes free only at the last cut, with no loose waste;
   - no gouges, no rapids into wood, the bore clear through;
@@ -229,6 +232,34 @@ and no clamp on the right. `front_offcut.py` writes `nc/front_108/front_TOP.cnc`
   below, at 44% of the bit's width. With a ring this narrow the slot paths at different depths don't
   quite line up where the face's edge curves. That is a lighter load than the full-width 5 mm slot the
   library's preset allows. About 1 h 10 for the top and 40 min for the bottom at programmed feed.
+
+## The front's bottom: 2 mm skin, free cut last (2026-12-06)
+
+Kai, on the first bottom: "0.5 isn't going to hold it in place", then "You can run a free and cut after,
+because it will stay on the 6 tabs, but it needs to be like the last thing." `front_bottom_skin2_page.py`
+and `front_bottom_skin2_end_over_end.py` write `nc/front_108/front_BOTTOM_page_skin2.cnc` and
+`front_BOTTOM_end_over_end_skin2.cnc`, about 38 min each by `nc_time.py` (63.5 before the pass-order and link changes of the same day, see "Ordering and linking the 3D finish"). They are identical except for the turn.
+
+- The outline ring on the bottom stops 6.5 deep, so everything before the free cut works on a plate held
+  all round by 2 mm of oak (the top ring went 12 deep on 20.5).
+- Inside the eye bore the outline loops go right through (7.5, 8.5, 9.5). Otherwise two crescents of
+  waste, 2 mm thick, came loose in the bore during the free cut.
+- The free cut is the last section: 1 mm steps at 7.5, 8.5 and 9.5, every pass kept (9.5 is 1 mm past the
+  top ring's floor, margin for a thicker block). Then 11.5 to 17 only where wood is left. That is the tab
+  zones, which the top side left standing. Without these levels, the tabs came out up to 9.35 thick (review,
+  2026-12-06). Air passes there are dropped.
+- Checked in the height map with the top program that ran: the plate is held only by the six tabs
+  (`tabs.json`, the same as the top's), 2.3 to 2.5 thick; nothing comes loose; no gouges; no rapids into
+  wood; travel passes. The T3 rest pass runs at S12000, as in the file that ran.
+- The narrow frame strip between the slot and the block's edge at the eye end is left at the skin
+  thickness. It is frame, not plate (one reviewer misread it as unfreed skin).
+- **No spacer needed (Kai, 2026-12-06: the L bracket is only about 5 mm tall).** `bracket.clear()` holds every
+  point whose tool centre is within 2.6 of X0 at Z -14.5 or above, 0.5 clear of a 5 mm bracket's top
+  (Z -15.0: the top was faced 0.5, so the block is 20.0). Only the tab-trimming passes went that deep there, and they were cutting air, so the
+  tabs and times are unchanged. The front leg is never reached: the cutter stays 7.9 inside the front face.
+  The versions sent before this change are in `superseded/front_108_sent_1240/`.
+- `front_BOTTOM.cnc` (0.5 skin) is kept for the record. The no-free 2 mm version is in
+  `superseded/front_108_no_free/`.
 
 ## How the programs are made now (2026-12-04)
 
@@ -263,6 +294,244 @@ Kai's toolpath preferences, in his words and dated, are in the `opencamlib-cam` 
   faster than its feed). Then ordering by nearest neighbour, dropping air within a pass, and ramps
   instead of pecks.
 
+## The front again: front2.py (2026-12-06)
+
+The first front's top crashed into a clamp at 86% of its continuation (the slot ran out through both side
+faces of the 108.2 block), and its continuation then rapided back into the cut after a reset. Kai: "it's the
+I front ... I'm gonna go cut some more stock". `front2.py` writes a complete top and bottom for a fresh
+offcut, `FRONT2_BLOCK=W,L,T`: `front2/` (layout, the front_108 model and holes, centred) and
+`nc/front2/front2_TOP.cnc` and `front2_BOTTOM_page.cnc`. As the caps (`caps_72.py`), plus:
+
+- **The block must hold the slot:** at least 104.3 + 2 x (1.95 + 1.59 + 2) = 115.4 across X and 96.2 front
+  to back, or `layout` stops. Every slot then stays 2 mm inside every face.
+- **Inner contours early.** The bore is cleared from each side to meet 1 mm past the part's mid-thickness
+  (`bore_pockets`), and the bore's own edge (`outline_sel(..., want_inner=True)`) is cut right after, on
+  each side, with the carving. Only the outside outline waits for the end.
+- **Tabs 1.0**, six, spread all round (`pick_tabs_local`): each at the part's mid-height (10.75 to 11.75 on
+  the 124.36 block) where its wall spans that, else as near as the wall allows. The right half's face meets
+  the edge 11.8 to 14 up, so the tab there sits at 15.7 to 16.7, and the bottom's free cut goes on up under
+  it (passes that only cut air are dropped). The first version put one band everywhere, so all six landed
+  on the left half and the right half hung free (independent review). Before the free cut 41% of the
+  outline is already through on the right, where the bottom's carving meets the top's slot, but the part
+  stays joined to the frame after every section (the left skin and the right tabs).
+- **Z0 on the top of the stock**, both sides (Kai: "change that back", after a first build zeroed on the bed).
+  The bottom is built for the block's thickness after the top's facing (21.0 here): measure it.
+- On a 116 x 107.7 x 20.5 placeholder: no rapid into wood, no overcut, the six tabs 1.00, held only by
+  them at the end, nothing loose, the bore clear through. The back has the same 143 mm² of narrow corners
+  and reliefs left for hand work as the first front. About 53 min top, 35 bottom by `nc_time.py`.
+- Resumes (`resume_at.py`) now go back into the cut at F300 from 0.5 over the top.
+
+## The two big caps on the 72.6 offcut (2026-12-06)
+
+Kai: "the next thing I want to machine is the 2 large caps ... Make sure that it's tabbed, but tabbed pretty
+thinly, so I can very easily cut it out and leave the contouring till the end. The stock is ... 72.6 ... and
+the length is 105 ... keep it in the lower bit, and we'll flip it x-axis ways ... make this as efficient as
+possible". The caps are plate1_L and plate1_R, the two big band covers; the board is "21.5 ish". `caps_72.py`
+writes `caps_72/` (layout, moved models, holes) and `nc/caps_72/caps_TOP.cnc` and `caps_BOTTOM_page.cnc`.
+
+- **Z0 on the top of the stock, both sides** (first built with Z0 on the bed; Kai: "change that back"). The
+  bottom is built for the block 21.0 thick after the top's facing: measure it. The block must also be at least
+  21.1, and exactly 72.6 across X, or the page turn puts the bottom side off by the difference. If the
+  block sits on tape, touch off on a scrap of the same tape on the bed. The programs are built and checked
+  with the zero on the block's top as usual, then every Z is
+  raised by 21.5 (top) and 21.0 (bottom) on the way out (`bed_zero`).
+- **Placed** with orientation kept from the 152 block, 8 from the front edge, 10 apart, 5.1 from each side.
+  The back 37 mm of the board is left free.
+- **Thin tabs, centred.** Three per cap, 1.0 thick and 3 wide (1.2 first; Kai: "a little bit thinner again"), centred on the caps' mid-thickness (13.04 to
+  14.04 over the bed), and only where the wall spans that band with 0.5 to spare (`pick_tabs`): the caps'
+  right edges are only 6.1 to 9.6, and a tab there would hang over the part, with the top side held above
+  it leaving a 3 x 4 mm lump on the back (independent review). The top side's slot (one bit wide) goes to
+  12.04, 1 mm past the tabs' underside; the
+  bottom side's comes up to 13.04. Elsewhere the two sides' slots overlap by 1 mm, and each face is cut at
+  least 6 mm past it by the compression bit (SKILL.md, 2026-12-06, "compression bit straight through").
+- **Top side (the backs):** face, then per cap the back inside the outline (4, 7, 9.56) and its 3D finish,
+  T3 rest, the 3.6 holes bored with T5 (T9 until the evening of 2026-12-06: one corn bit for the whole job now), then the outline last, 9.06 below the faced top.
+- **Feeds limited by load** (`feed_by_load.py`, 0.8 mm3 a turn) on both programs after the build: top 30.9 min, bottom 37.2.
+- **Bottom side (the faces):** per cap the face inside the outline (3, 6) and its 3D finish, the 1.0 holes
+  (T5, drilled: the bit is the hole's size), T3 countersinks and rest, the star chart (T2, 0.3 deeper than on
+  the first block: grooves 0.56 deep typically, dots wider; the strokes' rapids stop 0.3 over the face's
+  highest point instead of 1.0), then the outline to 10.04 (2 mm skin), and the free cut last: 11.04, 12.04,
+  13.04, with no tool change after it.
+- **Checked** in the height map: no rapid into wood; no overcut except the star chart and 0.17 at the tilted
+  1.0 holes (as on the first block); both caps joined all round until the free cut, then held only by the
+  six tabs (each 1.00 across the slot); nothing loose. A groove about 1 mm wide along one edge of each face
+  is left (104 mm², narrower than any bit), as before. About 30 min for the top and 37 for the bottom by
+  `nc_time.py`.
+- **Clamps:** the facing runs 4 mm past every edge at the top surface, so on the top side nothing may sit
+  above the block's top (as for the front). Below the top, the cutter stays within X 1.7 to 70.9 and Y 4.6
+  to 69.9 (tool edge included), so on the bottom side clamps can go on the back 35 mm.
+- **What ran (corrected 2026-12-12):** caps_TOP up to its T5 holes, where T5 snapped. Its outline and the whole
+  bottom side never ran. Next section.
+
+## Continuing the caps on 2026-12-12 (caps72_continue.py)
+
+Kai, 2026-12-12: "can we continue with the unfinished oak plates now from before? Tell me what orientation it needs
+to be in as well", then "it's the headband cat ... It's a 72-ish mil by 108-ish".
+
+**Where the board really is.** The first version of this section, and of `caps72_continue.py`, took the faces as
+cut up to T5. MakeraStudio's controller log (`log_2026-12-06-00-00-04.txt`, review 2026-12-12) says otherwise:
+- 20:45 `caps_TOP.cnc` played (its third start). The machine measured T20 (20:47), T3 (21:28), then T5 (21:34:25), and
+  halted at 21:35:25. In caps_TOP T3 comes before T5; in caps_BOTTOM_page T5 comes before T3. So T5 snapped in
+  **caps_TOP**, about a minute into helix-boring the 3.6 bolt holes from the back (plate1_L X22.6 Y25.96 first).
+  Kai, 21:35: "I got onto the T5 part of the front side": the side he was on, not the faces.
+- caps_TOP's outline never ran. `caps_BOTTOM_page.cnc` was never played, from 12-06 to today. No caps file has
+  run since 22:08 on 12-06.
+- 21:43 `caps_BOTTOM_set_Z0_with_T3.cnc`, 21:49 `caps_BOTTOM_page_from_T3_no_T5.cnc` (spindle alarm at 21:51) and
+  22:05 `caps_BOTTOM_page_from_rest_no_rub.cnc` (spindle alarm at 22:08) were built for the faces. Kai zeroed Z
+  on "the top of the current stock that's already been cut", so they most likely ran on the backs. That makes
+  the 12-06 diagnosis of those two stalls (T3's shank on uncut edges) doubtful too.
+- `caps_BOTTOM_page_T2_and_outline_only.cnc` (22:12) and this script's first output,
+  `caps_BOTTOM_page_T2_and_outline_only_2026-12-12.cnc`, rest on the wrong guess. On the real board, turned, the
+  12-12 file plunges T2 7.4 mm into raw oak and drags it sideways up to 5.8 deep (T2 bites up to 9.5 by this script's count, 5.8 by the review's). **Do not run either.**
+
+So: the backs are faced, carved, 3D finished and T3-rested; perhaps one or two bolt holes started, maybe with a
+piece of T5 in one; no outline; the bottom raw, 21.0 thick. Simulated on the backs, the two T3 files would have
+left four 90° pits, each about 29 mm² and 5.0 to 5.5 deep into a cap's back, at X12.0 Y23.7, X12.0 Y48.5,
+X48.2 Y25.9 and X48.2 Y50.7 (backs up), a T3 plunge at X58.2 Y8.0 and a groove along Y8 to its left. Nobody has
+looked yet. Both programs' headers ask Kai to, before anything runs.
+
+`caps72_continue.py` now writes two programs (the first version is in `superseded/caps72_continue_pre_redo_2026-12-12.py`):
+
+| order | file | side up | zero | bits | time |
+|---|---|---|---|---|---|
+| 1 | `nc/caps_72/caps_1_TOP_backs_up_holes_and_outline_2026-12-12.cnc` | **carved backs up**, as for caps_TOP | front-left corner; Z0 on the faced top at X36.3 Y90 | T20 | 4.5 min |
+| 2 | `nc/caps_72/caps_2_BOTTOM_raw_side_up_faces_to_free_2026-12-12.cnc` | **raw bottom up**, turned like a page (front stays front, right edge to the left) | front-left corner, **measure X: 72.6**; Z0 on the raw bottom at X36.3 Y90, **measure the thickness: 21.0** | T20, T3, T2, T20 | 39.1 min |
+
+- **caps 1:** caps_TOP from its T5 block on, all Z words +0.5 (Z0 on the faced top; safe heights stay 20). T5 is
+  gone: the four 3.6 bolt holes are bored by T20 on a helix, 0.3 a turn at F300 (skill, 2026-12-09: 3.4 and up on
+  T20, no corn bit), from the back's mouth to 0.5 past the countersink's top, inside its cone. Then caps_TOP's own
+  outline, 8.96 below the faced top, round the six tabs. One bit, no change after the first.
+- **caps 2:** caps_BOTTOM_page whole, except T5's pilot holes (the 1.0 holes get T2 spots, 0.8 deep, for drilling
+  by hand) and T3's rest pass, dropped (skill: no cone bit along an edge whose outline is still uncut). From the
+  star chart on it is the 22:12 file's body.
+- **The rules,** applied to both by the script: Z feeds at most 600 (`oak_nc.zfeed`); nothing down after a tool
+  change before the first XY move; every rapid below **1.0** over Z0 other than a straight lift made a feed
+  (`resume_menu.convert_low_rapids`), a straight one split into a rapid to Z1.0 and a feed; the first move down a
+  straight feed at F300 from Z1.0; every comment one plain (...). The 1.0, not 0.3, answers the review's point that
+  with Z set 0.5 low the 12-12 file's Z0.5 entries ended exactly on the wood.
+- **Tabs stay** on this job, though the oak jobs since 2026-12-09 go without: the top's slot was designed round
+  them on 12-06, and the free cut relies on them. The headers say so.
+- **Board size:** built for 72.6 x 105. Kai's "108-ish" only adds wood at the back; X matters for the page turn.
+  `CAPS72_WIDTH=<measured X>` rebuilds caps 2 shifted by the difference (checked as built, travel-checked as written).
+
+**Checked** in block1's height map, starting from caps_TOP up to its T5 block (`BLOCK1_LAYOUT` on `caps_72/layout.json`):
+caps 1, then the page turn, then caps 2.
+- the same wood as the source lines before the rules (difference 0.0) and the same moves below Z1.0 in order;
+- no rapid within 0.3 of the wood as cut (least: 0.53 top, 0.50 bottom); the zero-off audit (X or Y ±0.5, Z 0.5
+  low, XY with Z low): no rapid meets wood, least clearance 0.50, so even Z 0.5 low leaves half a millimetre;
+- cone bits: no wood above T3's or T2's flutes within the bit's circle plus 0.3 (T3's countersinks come within
+  0.07 of it). Sideways bite: T3 at most 1.32 (its countersink circles), T2 at most 1.19 (112 star-chart moves
+  over 1.0, on faces with no rest pass);
+- caps 1 cuts nothing into a cap's back outside the bolt holes; the touch-off spot X36.3 Y90 stays as it was
+  (faced, then raw) to the end of each file;
+- caps 2: both caps joined to the frame by more than their tabs until the free cut, by their tabs only at the end,
+  nothing loose, no crumbs (T20's bore leaves no core); all four bolt holes open through;
+- Z feeds at most 600, feeds at most 1200, block1's travel check, the skill's `fixture_check.py` with clamps on the
+  back (up to 15 over the top from Y79, or 4 from Y72).
+
+**Not known until Kai looks:** which side is carved and whether the pits and the groove are there (if they are
+in the backs, whether the caps are still worth finishing is his call); whether a piece of T5 is in a bolt hole
+(both programs cut through every hole: get it out or tell me first); whether T3's point survived the two stalls;
+the real width and thickness. The skill's note on where T5 snapped (SKILL.md, 2026-12-06) and the comment on
+`holes_nc.CORN` still say "the faces' 1.0 holes" and need the same correction.
+
+## Ordering and linking the 3D finish (2026-12-06)
+
+Kai, watching the front's top continuation: "it's spending quite a lot of time like traveling ... it's not
+going along an edge first". `nc_time.py` put that run at 59% not cutting. OpenCAMLib lists its contours
+level by level across the whole part, so the bit crossed the part (30 mm on average) between stretches. It
+also rose to 1 mm over the block each time and pecked back down at F360. Five changes, all checked in the
+height-map sim against the files they replace:
+
+- **Pass order** (`link_order.py`, `ocl_finish.ORDER`): the nearest pass next. A contour waits for every
+  higher contour within 2R + 0.5 of it, so each wall is finished from the top down, a stack at a time, and
+  the bit steps down the edge it is on. Closed loops start at their vertex nearest the bit. Contours keep
+  their climb direction; rows go either way, nearest end first.
+- **Links at local clearance** (`holes_nc.relink`, run after `drop_air` and before `bracket.clear` and
+  `make_safe`): up only 0.5 over the highest wood under the bit's path, as simulated so far.
+- **Ramped entries** (`holes_nc.ramp_entry`, called by `make_safe`): where an entry goes more than 0.5 into
+  wood, the bit ramps down out and back along the pass that follows, at no more than 15 deg. At 1200
+  mm/min that is about F360 straight down, plus a sideways move. Ramps run only along straight G1 moves,
+  and never below the pass's own Z at any point, so they stay over a tab's clamp and over rows' rises.
+- **Entries judged by the bit's core** (`holes_nc.CORE` = 0.15): the 0.1 grid can put a just-cut wall up to
+  0.1 inside the bit's edge, which made entries peck down from the wall's top. Now pecks and ramps start
+  0.5 over the wood under the core. A descent that only grazes a wall at the edge becomes a feed at 1200
+  (the "_graze" entries), so the sim counts no rapid into wood. On the Z1 a feed at 1200 takes as long as a rapid.
+- **The T3 rest pass** hops in by rapid to 0.3 over each row, then F200 for the tip, rather than F200 all
+  the way down from the link height.
+
+Front bottom, page turn: 63.5 to 38.3 min (end over end: 63.6 to 37.9). The 3D finish went from 40.6 to
+17.8 min, and not cutting from 60% to 25% of the run. Tabs (2.29 to 2.5), the free cut last, the bracket
+hold, 0 gouges, 0 rapids into wood and 0 loose pieces are unchanged. Away from steep walls the finished
+surface matches the old files to within 0.18 mm. On steep walls the 0.1 grid swings heights by millimetres.
+The files before this are in `superseded/front_108_before_relink/`.
+
+## Holes are bored (2026-12-06)
+
+Kai, watching T12 plunge the front's 3.2 holes: "use a smaller corn bit and bore holes rather than trying to
+drill with it, because it's burning the wood a bit". A corn-cob bit has no point and no chip flutes for
+plunging, so a same-size plunge rubs and scorches. `holes_nc.hole_sections(side, drills)` bores every hole
+at least 0.3 bigger than a bit in `BORE`, and drills only where the bit is the hole's own size:
+
+One corn bit, `CORN`, takes every hole it reaches. It is T9, the 2.0, since the 1.0 (T5) snapped on 2026-12-06 helix-boring the caps' first 3.6 bolt hole from the back, in caps_TOP (MakeraStudio's log; it was first noted as the faces' 1.0 holes, which never ran); a 1.0 hole now gets a T2 spot for drilling by hand. Each corn bit reaches its flute length (T5 6 mm, T9 9.5), or any depth when the hole
+is open at both ends and gets bored from both sides. A bigger corn bit comes in only past that, and the build
+says so (Kai: "You could make do with a 1 mil one and then bore the rest. Because you need to factor in how
+annoying it is to change bits"). Holes too close to the 3.175's own size are not given to T20: below about
+4.5 its orbit is under 0.6 mm and the chips have nowhere to go.
+
+- 3.2 to 3.6 holes: T9, the 2.0 corn bit. 2.1 holes: T5, the 1.0 bit. The 1.0 holes are still drilled with T5.
+- Each hole: rapid to 1 over the mouth beside the centre, F150 to 0.2 over it, then a climb helix (G3 full
+  circles with a Z change, as the eye pocket's helix already does). Each bit runs its library hardwood slot
+  preset: T9 at F800, 6700 rpm, 0.5 a turn; T5 at F400, 12000 rpm, 0.25 a turn. One more full turn at the
+  bottom, back to the centre, straight up.
+- No deeper than the bit's own reach below the mouth: 9.5 for T9 (10.5 flutes), 6.0 for T5. A hole open at
+  both ends may be bored short of the plan's stop, and the bottom build scripts stop if it then no longer
+  meets the top side's drilling. A hole deeper than that from one side only is drilled as before, with a
+  printed note (on the front's top that would be 15 of them, mostly 2.1 holes 8 to 9.5 deep). On the front, the 3.2 holes from
+  the bottom go 9.5 (they meet the top's 3.0 holes 4.5 to 6.7 deep) and 2.8.
+- `bracket.clear()` now checks an arc against its real circle rather than refusing any deep arc within 12.6
+  of the left face (the end-over-end bottom has two holes at X 10.5).
+
+The front's bottom files bore their six 3.2 holes this way (old files in `superseded/front_108_before_boring/`). The top side's holes, drilled with T12 and T9
+before this, are 3.0 in the top half.
+
+## Feed by load (feed_by_load.py, 2026-12-06)
+
+The second front halted with "spindle halted" 11% in (most likely the bottom; on the top, 11% is the same section), in the roughing inside the outline.
+Cutting both programs into the height map line by line showed the bites there at about 15,000 mm3 of
+oak a minute (15 mm2 of wood per mm of travel at F1000), against a median of about 1,000-2,000. The
+programs had worse spots too, which had run, or hadn't been reached yet:
+
+- the bottom's bore edge at about 16% of its time: short strokes at Z-11.5 that bury the bit about
+  11 mm deep at full width, at F1200, up to 46,000 mm3/min, because the higher levels of that
+  section didn't reach as far;
+- the top's last outline: a full-width slot about 6 mm deep at F1000 for about 3 minutes.
+
+None of the checks looked at load: they look at gouges, rapids and what is left. `feed_by_load.py`
+cuts the feed on any move that takes more than CAP (0.8 mm3) of wood per spindle turn, and leaves
+everything else. It was mm3 a minute at first; Kai: "Surely the amount that's being taken per minute
+doesn't matter. It's just the instantaneous like chip load." Per turn is the measure: the spindle stalls
+on torque, and torque goes with the wood sheared each turn, which is chip load times how deep and how
+wide the bit is buried. Chip load alone misses the depth (the same 0.05 a tooth is eleven times the
+force 11 mm deep as 1 mm deep), and per minute penalises a fast spindle. The halt was at about 1.5 a
+turn; the bore-edge strokes were near 6.
+It changes only F words, so line numbers and percentages still match, and the geometry checks still
+hold. On the front it added 1.3 min to each side. Run it on every program before it goes out, and
+run `resume_at.py` on its output, not the other way round: the resume's height map starts at the
+restart, so it would judge every bite as if nothing before had been cut.
+
+The real fixes belong in the builders: no level may leave wood that a lower level then meets at full
+depth, and outlines should be cut as a slot a bit and a half wide (or with a trochoid), not one bit
+wide, so chips can get out. A compression bit packs chips down into a deep one-bit slot.
+
+## Where the time goes (nc_time.py)
+
+`nc_time.py PROGRAM.cnc --sections` splits a program's time into cut, plunge, lift, traverse and descent,
+with every move at its feed and rapids at the Z1's 1200 cap. With `--sections` it also lists each
+section's cut time against everything else. It leaves out tool changes (about 1 min each) and
+short-segment slowdowns, so the Carvera's own figure stays the real one. Run it before handing a program
+over: if more than about a third of the time is spent not cutting, the links or entries need work.
+
 ## Resuming the top side
 
 Kai, 2026-12-03, about the earlier top program (Fusion's order, now
@@ -277,6 +546,15 @@ really cut, so the only cost is a few extra pecks. Simulated after a stop at the
 and the backs end as the old program would have left them (317 mm² over 0.5 against 325). Fusion's
 passes meet no more than 5.4 mm of wood. The contours' deeper moves are all a wall's last 0.3. About
 1 h 35 at programmed feed; the old program's remainder was about 1 h 45, in 0.07 mm moves.
+
+
+**Z0 on a surface that is still there (2026-12-06).** Kai: "If I tell you to continue, can you just have it so
+that I can set it as 0 and that will be the correct height, just generally ... the stock that's not there
+anymore isn't the 0." `resume_at.zero_surface` looks at what is left at the restart and takes the highest
+flat level with a patch at least 3 mm in radius. If any of the stock's own top is uncut, Z0 stays there. If
+the facing took it all, Z0 moves to the faced top and every Z word is shifted by the facing depth, with the
+safe height capped at 20. The program's second line says which surface it is and gives an X Y on it to
+touch off at. Hand-built continuations carry the same line.
 
 ## Travel check
 

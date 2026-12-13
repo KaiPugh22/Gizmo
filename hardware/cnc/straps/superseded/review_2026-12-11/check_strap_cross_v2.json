@@ -1,0 +1,61 @@
+{
+ "program": "hardware/cnc/straps/nc/strap_cross_v2_blank56x66_T3_T1.cnc",
+ "blank_mm": [
+  56.0,
+  66.0,
+  2.0
+ ],
+ "part_origin_on_blank": [
+  28.0,
+  25.25
+ ],
+ "holes_on_blank": [
+  [
+   6.75,
+   6.75
+  ],
+  [
+   49.25,
+   6.75
+  ]
+ ],
+ "time": "strap_cross_v2_blank56x66_T3_T1.cnc: 7.0 min",
+ "time_detail": "strap_cross_v2_blank56x66_T3_T1.cnc: 7.0 min\n  cut          6.6 min    94%      3553 mm     451 moves\n  plunge       0.0 min     1%         8 mm      15 moves\n  lift         0.1 min     2%        72 mm      11 moves\n  traverse     0.2 min     2%       211 mm       8 moves\n  descend      0.1 min     1%        45 mm      10 moves\n  not cutting: 0.4 min (6%)\n  per section (min: cut / everything else, lifts):\n      0.3    0.2 /   0.0      1  Countersink at X6.75 Y6.75 - 8 circles, tip down 0.2 a circle to -1.55, F600\n      0.3    0.2 /   0.1      2  Countersink at X49.25 Y6.75 - 8 circles, tip down 0.2 a circle to -1.55, F600\n      0.3    0.1 /   0.1      2  Holes - 2 x 3.4 bored through: helix r 0.1125, 0.10 a turn at F300, one full turn at the b\n      0.6    0.6 /   0.0      1  elastic slot, right, 24.6 x 4.0: ramps round it, 5 laps at F500, 0.15 left, then one climb\n      0.6    0.6 /   0.0      1  elastic slot, left, 24.6 x 4.0: ramps round it, 5 laps at F500, 0.15 left, then one climb \n      0.6    0.6 /   0.0      1  overhead slot, lower, 24.6 x 4.0: ramps round it, 5 laps at F500, 0.15 left, then one clim\n      0.6    0.6 /   0.0      1  overhead slot, upper, 24.6 x 4.0: ramps round it, 5 laps at F500, 0.15 left, then one clim\n      0.9    0.9 /   0.0      0  Outline - roughing to -1.0, 0.5 a lap, F500\n      0.5    0.5 /   0.0      0  Outline - freeing, lap down to -1.25\n      0.5    0.5 /   0.0      0  Outline - freeing, lap down to -1.50\n      0.5    0.5 /   0.0      0  Outline - freeing, lap down to -1.75\n      0.5    0.5 /   0.0      0  Outline - freeing, lap down to -2.00\n      0.9    0.9 /   0.0      0  Outline - freeing, lap down to -2.15\n      0.2    0.2 /   0.0      2  Outline - finishing lap, full depth, F1200, 10000 rpm\n",
+ "checks": {
+  "overcut_on_the_flat_plate_max_mm": 0.0,
+  "through_in_every_slot_hole_and_round_the_outline": true,
+  "metal_left_where_it_should_be_cut_max_mm": -0.15,
+  "waste_outside_the_channel": "stays as a frame, joined to the tape; nothing comes loose but the part",
+  "countersink_vs_design": {
+   "max_metal_left": 0.015,
+   "max_overcut": 0.063,
+   "note": "on a 0.1 grid a 45 deg cone reads up to about 0.07 either way"
+  },
+  "countersink_rim_dia_as_cut": [
+   6.51,
+   6.51
+  ],
+  "rapids_that_cut": 0,
+  "t3_shank_meets_metal": 0,
+  "deepest_cut": -2.15,
+  "zero_0_5_low_rapids_that_cut": 0,
+  "cutting_moves_span_x": [
+   -0.99,
+   56.99
+  ],
+  "cutting_moves_span_y": [
+   -0.99,
+   66.99
+  ],
+  "cutter_edge_span_x": [
+   -2.58,
+   58.58
+  ],
+  "cutter_edge_span_y": [
+   -2.58,
+   68.58
+  ]
+ },
+ "problems": [],
+ "picture": "hardware/cnc/straps/sim_strap_cross_v2.png"
+}

@@ -1,0 +1,126 @@
+{
+ "webbing": {
+  "webbing_w": 20.0,
+  "slot_straight": 20.6,
+  "clearance_each_side": 0.3,
+  "slot_w": 4.0,
+  "webbing_t_assumed": 1.5,
+  "room_in_slot_for": 2.7,
+  "note": "each slot carries one layer (woven over-under-over): 4.0 takes up to about 3.5 thick"
+ },
+ "bars_mm": {
+  "elastic left to the edge": 10.54,
+  "elastic left to elastic right": 6.0,
+  "elastic left to overhead lower": 8.2,
+  "elastic left to overhead upper": 18.2,
+  "elastic right to the edge": 10.54,
+  "elastic right to overhead lower": 8.2,
+  "elastic right to overhead upper": 18.2,
+  "overhead lower to the edge": 3.2,
+  "overhead lower to overhead upper": 6.0,
+  "overhead upper to the edge": 3.2,
+  "eye hole left: hole (\u00d83.4) to the edge": 4.3,
+  "eye hole left: countersink rim (\u00d86.5) to the edge": 2.75,
+  "eye hole left: countersink rim to the nearest slot": 12.95,
+  "eye hole right: hole (\u00d83.4) to the edge": 4.3,
+  "eye hole right: countersink rim (\u00d86.5) to the edge": 2.75,
+  "eye hole right: countersink rim to the nearest slot": 12.95
+ },
+ "thinnest_bar_mm": 2.75,
+ "corners": {
+  "inside": 3.0,
+  "slot_end": 2.0,
+  "t1_radius": 1.587,
+  "ok": true
+ },
+ "countersink": {
+  "opening_dia_at_z": [
+   [
+    0.1,
+    3.4
+   ],
+   [
+    0.3,
+    3.4
+   ],
+   [
+    0.44,
+    3.4
+   ],
+   [
+    0.6,
+    3.7
+   ],
+   [
+    1.0,
+    4.5
+   ],
+   [
+    1.5,
+    5.5
+   ],
+   [
+    1.9,
+    6.3
+   ],
+   [
+    1.99,
+    6.48
+   ]
+  ],
+  "expect": "\u00d83.4 up to z 0.45, then 90 deg out to \u00d86.5 at z 2.0 (the head side)",
+  "depth": 1.55,
+  "land_left": 0.45,
+  "iso10642_m3_head": {
+   "dk_theoretical": 6.72,
+   "dk_min": 5.54,
+   "k_max": 1.86
+  },
+  "head_below_surface": {
+   "dk_6_72": -0.11,
+   "dk_6_0": 0.25,
+   "dk_5_54": 0.48,
+   "note": "positive = the head sits under the head side; a sharp-edged 6.72 head would stand 0.11 proud: file it or sink it a touch deeper by hand"
+  }
+ },
+ "eye2_footprint": {
+  "x": [
+   -26.25,
+   26.25
+  ],
+  "y": [
+   -23.5,
+   -13.5
+  ],
+  "corners_past_the_plate_edge_mm": [
+   0.24,
+   0.0,
+   0.24,
+   0.0
+  ],
+  "to_the_elastic_slots_ends_y": 1.2,
+  "to_the_elastic_webbing_y": 3.5,
+  "a_12_wide_foot_still_clears_webbing_by": 2.5,
+  "loop_axis": "along y (up and down the head): cables from the overhead strap pass under the bridge and on down"
+ },
+ "screws": {
+  "what": "M3 countersunk (ISO 10642), from the head side, through plate and eye foot, washer and nut outside",
+  "length_rule": "plate 2.0 + eye foot + washer 0.5 + nut 2.4 + 0.5 = foot + 5.4",
+  "foot_up_to_2_6": "M3 x 8",
+  "foot_up_to_4_6": "M3 x 10",
+  "foot_up_to_6_6": "M3 x 12"
+ },
+ "retrofit_v1": {
+  "v1_size": [
+   42.0,
+   55.0
+  ],
+  "hole_centres_x": 21.25,
+  "v1_bar_half_width": 21.0,
+  "hole_centre_past_v1_edge": 0.25,
+  "need_half_width": 26.5,
+  "verdict": "no: the 42.5 hole pitch puts each hole centre 0.25 outside version 1's 42 wide bar, and the eye's feet (52.5 long) would hang 5.25 past each side. The only place a 42.5 pitch fits across version 1 is the bar itself, which the elastic and its slots fill."
+ },
+ "mass_g_6061": 11.67,
+ "problems": []
+}

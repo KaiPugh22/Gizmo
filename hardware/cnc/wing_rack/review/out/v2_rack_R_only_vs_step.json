@@ -1,0 +1,95 @@
+{
+ "R": {
+  "place": [
+   41.55,
+   24.55
+  ],
+  "overcut_mm": 0.0,
+  "overcut_cells": 0,
+  "overcut_at": [],
+  "left_mm": 0.0447,
+  "left_cells": 14,
+  "left_blobs": [
+   {
+    "cells": 4,
+    "max_mm": 0.045,
+    "x": 8.62,
+    "y": 18.71,
+    "top": 0.0
+   },
+   {
+    "cells": 6,
+    "max_mm": 0.045,
+    "x": 8.69,
+    "y": 18.66,
+    "top": 0.0
+   },
+   {
+    "cells": 2,
+    "max_mm": 0.04,
+    "x": 8.57,
+    "y": 18.74,
+    "top": 0.0
+   },
+   {
+    "cells": 1,
+    "max_mm": 0.028,
+    "x": 8.52,
+    "y": 18.76,
+    "top": 0.0
+   },
+   {
+    "cells": 1,
+    "max_mm": 0.028,
+    "x": 8.74,
+    "y": 18.62,
+    "top": 0.0
+   }
+  ],
+  "holes": [
+   {
+    "at": [
+     15.55,
+     21.55
+    ],
+    "through": true,
+    "inscribed_dia": 3.175,
+    "step_dia": 3.2
+   },
+   {
+    "at": [
+     15.55,
+     39.55
+    ],
+    "through": true,
+    "inscribed_dia": 3.175,
+    "step_dia": 3.2
+   }
+  ],
+  "part_bbox": [
+   [
+    6.55,
+    18.55
+   ],
+   [
+    18.55,
+    42.55
+   ]
+  ]
+ },
+ "components": [
+  {
+   "cells": 2363634,
+   "in_parts": 0,
+   "outside_parts": 2363634,
+   "touches_blank_edge": false
+  },
+  {
+   "cells": 612558,
+   "in_parts": 611846,
+   "outside_parts": 712,
+   "touches_blank_edge": false
+  }
+ ],
+ "n_components": 2
+}

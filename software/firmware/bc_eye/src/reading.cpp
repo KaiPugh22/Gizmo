@@ -114,9 +114,11 @@ void sample_imu() {
 enum RevealStep : uint8_t {
   REVEAL_POWER = 0,
   REVEAL_WINGS,
+  REVEAL_FANS,
   REVEAL_EYE,
   REVEAL_PANEL,
   REVEAL_DWELL,
+  REVEAL_FOLD,
   REVEAL_CLOSE,
   REVEAL_CLAIM,
 };
@@ -348,7 +350,17 @@ void tick_reveal() {
       if (millis() - g_reveal_step_ms < WING_START_STAGGER_MS) {
         return;
       }
-      actuators_move(ACT_GROUP_WINGS, g_phase, WING_OPEN_DEG, 2);
+      actuators_wings(WINGS_SWING_IN, g_phase);       // the right wing first, the left 30 ms behind
+      g_reveal_step = REVEAL_FANS;
+      g_reveal_step_ms = millis();
+      return;
+    }
+    case REVEAL_FANS: {
+      // The fans open only once both wings are across the eye.
+      if (actuators_motion_in_progress()) {
+        return;
+      }
+      actuators_wings(WINGS_FAN_SPREAD, g_phase);
       g_reveal_step = REVEAL_EYE;
       g_reveal_step_ms = millis();
       return;
@@ -358,7 +370,8 @@ void tick_reveal() {
       if (actuators_motion_in_progress()) {
         return;
       }
-      actuators_move(ACT_GROUP_EYE, g_phase, EYE_REVEAL_DEG, 4);
+      // Open, looking EYE_REVEAL_LOOK_DEG (centred): docs/eye-orientation.md, "Poses".
+      actuators_eye_pose(actuators_eye_reveal_pose(), g_phase);
       g_reveal_step = REVEAL_PANEL;
       g_reveal_step_ms = millis();
       return;
@@ -382,8 +395,17 @@ void tick_reveal() {
       }
       if (g_mechanism_live) {
         actuators_stones_all_off();
-        actuators_move(ACT_GROUP_WINGS, g_phase, WING_REST_DEG, 2);
+        actuators_wings(WINGS_FAN_FOLD, g_phase);     // closing: the fans fold first
       }
+      g_reveal_step = g_mechanism_live ? REVEAL_FOLD : REVEAL_CLOSE;
+      g_reveal_step_ms = millis();
+      return;
+    }
+    case REVEAL_FOLD: {
+      if (actuators_motion_in_progress()) {
+        return;
+      }
+      actuators_wings(WINGS_SWING_OUT, g_phase);      // then the left (front) wing swings out first
       g_reveal_step = REVEAL_CLOSE;
       g_reveal_step_ms = millis();
       return;
@@ -437,13 +459,14 @@ void pump() {
                       : 0.0f;
     }
     g_pipeline.push(sample);
-    // The double-blink seal works from the DIFFERENCES between the four montage
-    // channels, so it needs all four fitted. On a reduced montage it is simply off and
-    // the reading seals on config.yaml's seal_timeout_s instead.
-    if (g_blinks_ready && EEG_MONTAGE_N == 4) {
-      // AF7, AF8, TP9, TP10 - EEG_MONTAGE_NAMES is in that order, which is the order the
-      // detector takes them in.
-      g_blinks.push(sample[0], sample[1], sample[2], sample[3]);
+    // The double-blink seal works from two DIFFERENCES, AF7-TP9 and AF8-TP10, so it needs
+    // the full montage fitted: AF7, AF8, TP10, in that order (config.h). TP9 is not a
+    // channel. Its electrode, the left mastoid, is the reference, so CH1 is already
+    // AF7-TP9 and the detector's TP9 input is zero by construction. README.md, "The
+    // reference is the left mastoid". On a reduced montage the seal is simply off and the
+    // reading seals on config.yaml's seal_timeout_s instead.
+    if (g_blinks_ready && EEG_MONTAGE_N == 3) {
+      g_blinks.push(sample[0], sample[1], 0.0f, sample[2]);
     }
   }
   g_status.missed_samples = ads_missed_count();

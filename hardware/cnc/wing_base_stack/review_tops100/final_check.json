@@ -1,0 +1,38 @@
+{
+ "final_components": 3,
+ "sizes": [
+  4866.14,
+  1661.87,
+  1335.92
+ ],
+ "frame_touches_all_corners": [
+  true,
+  true,
+  true,
+  true
+ ],
+ "cut_extent": [
+  2.55,
+  2.55,
+  97.45,
+  97.45
+ ],
+ "cut_min_to_faces": 2.55,
+ "cut_min_to_spots": {
+  "FL": 6.05,
+  "FR": 18.519,
+  "BL": 19.135,
+  "BR": 7.382
+ },
+ "cut_components": 12,
+ "web_between_cut_regions": 2.186,
+ "web_at": [
+  53.4,
+  42.9
+ ],
+ "frame_min_halfwidth_on_ridge": 1.95,
+ "spot_FL_min_H": 0.0,
+ "spot_FR_min_H": 0.0,
+ "spot_BL_min_H": 0.0,
+ "spot_BR_min_H": 0.0
+}

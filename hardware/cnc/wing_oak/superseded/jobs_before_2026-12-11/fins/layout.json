@@ -1,0 +1,51 @@
+{
+ "block": [
+  27,
+  64,
+  4.5
+ ],
+ "parts": {
+  "wing_fin_panel_R": {
+   "box": [
+    6.000000000000001,
+    5.733000000000004,
+    21.000000000003556,
+    24.264250000000004
+   ],
+   "z_bottom": -9.436895709313614e-16,
+   "z_top": 4.000000000000007,
+   "moved_from_native": [
+    6.0,
+    5.733,
+    0.0
+   ],
+   "provisional": true
+  },
+  "wing_fin_panel_L": {
+   "box": [
+    6.0,
+    33.339,
+    21.0,
+    58.267571428569994
+   ],
+   "z_bottom": -9.726020834383694e-17,
+   "z_top": 4.0,
+   "moved_from_native": [
+    6.0,
+    33.339,
+    0.0
+   ],
+   "provisional": true
+  }
+ },
+ "parts_dir": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/wing_oak/fins/parts",
+ "holes_file": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/wing_oak/fins/holes_unused.json",
+ "flip": "x",
+ "ring": 1.95,
+ "shift_x": 0.0,
+ "fusion_block_w": 27,
+ "sides": 1,
+ "part": "fin_panel",
+ "what": "oak fin panel",
+ "frame": "each part turned first side up, its long side along Y, the right wing's in front, the left's behind; the bottom side turned like a page (X -> W - X)"
+}

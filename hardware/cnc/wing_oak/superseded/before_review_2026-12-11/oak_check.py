@@ -1,0 +1,270 @@
+"""
+Checks one oak job's POSTED programs in order (top; then, turned like a page, the page file, the engraving file if the
+job has one, and the outline file) in block1's 0.1 mm height map against the parts as designed (real/, holes and all),
+as eye_back_check.py does for the eye back. README.md, "Checks".
+
+    ~/.local/share/crown-cad/bin/python -I oak_check.py <job>        exits 1 on any problem
+
+Overcut, wood left (flat faces and slopes), every outline cut right through all round, no hole through a part that
+isn't designed, openings and the bore through an end through, the engraving's depth against its depth map, rapids into
+wood, T3's shank, the collet nut, the deepest each bit goes against its flutes, travel, the same run with the zero off
+by 0.5 in X, Y and Z, and the engraving file skipped. Writes nc/<job>/<job>_check.json and <job>_sim.png.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+B1 = os.path.normpath(os.path.join(HERE, '..', 'block1'))
+EBD = os.path.normpath(os.path.join(HERE, '..', 'eye_back'))
+sys.path.insert(0, HERE)
+
+FLUTE = {20: 17.0, 2: 5.4, 3: 1.54, 9: 10.5, 1: 12.0}     # cutting length below the tip (the library)
+STICK = 20.0
+
+
+def deepest(lines):
+    """{tool: deepest Z} over a program's moves."""
+    tool, out = None, {}
+    for raw in lines:
+        s = re.sub(r'\(.*?\)', '', raw).strip().upper()
+        m = re.match(r'T(\d+)M6', s)
+        if m:
+            tool = int(m.group(1))
+            continue
+        z = re.search(r'\bZ([-+]?\d*\.?\d+)', s)
+        if z and tool is not None:
+            out[tool] = min(out.get(tool, 99.0), float(z.group(1)))
+    return out
+
+
+def main(job):
+    os.environ['BLOCK1_LAYOUT'] = os.path.join(HERE, job, 'layout.json')
+    for p in (B1, EBD):
+        sys.path.insert(0, p)
+    import nc_sim as N
+    import numpy as np
+    import eye_back_check as EC
+    import holes_nc as H
+    import oak_extra as X
+    from scipy.ndimage import minimum_filter, maximum_filter, label, distance_transform_edt, binary_fill_holes, binary_erosion, uniform_filter
+    d = os.path.join(HERE, 'nc', job)
+    lay = N.LAY
+    face_t, face_b = lay['face_top'], lay['face_bottom']
+    ops = json.load(open(os.path.join(HERE, job, 'ops.json')))['ops']
+    engr = [o for o in ops if o['kind'] == 'engrave']
+    files = dict(top=os.path.join(d, job + '_TOP.cnc'), page=os.path.join(d, job + '_BOTTOM_page.cnc'),
+                 engrave=os.path.join(d, job + '_BOTTOM_engrave.cnc') if engr else None,
+                 outline=os.path.join(d, job + '_BOTTOM_outline.cnc'))
+    progs = {k: open(f).read().splitlines() for k, f in files.items() if f}
+    N.LAY['parts_dir'] = os.path.join(HERE, job, 'real')
+    top, bot = N.envelopes()
+    inside = np.isfinite(top)
+    m_top, m_bot = (lambda x, y: (x, y)), N.bottom_xy
+    rep = {'job': job, 'programs': [os.path.basename(f) for f in files.values() if f], 'blank': lay['block'],
+           'faced': [face_t, face_b]}
+    s1, rapA, rubA = EC.simulate(progs['top'], m_top)
+    nut = {'top': EC.simulate.nut}
+    sp, rapP, rubP = EC.simulate(progs['page'], m_bot)
+    nut['page'] = EC.simulate.nut
+    s2 = sp.copy()
+    rapE = rubE = []
+    if engr:
+        s2, rapE, rubE = EC.simulate(progs['engrave'], m_bot, surf=s2)
+        nut['engrave'] = EC.simulate.nut
+    s_before_outline = s2.copy()
+    s2, rapO, rubO = EC.simulate(progs['outline'], m_bot, surf=s2)
+    nut['outline'] = EC.simulate.nut
+    _, rapO_skip, _ = EC.simulate(progs['outline'], m_bot, surf=sp.copy())     # the engraving file skipped
+    z_top, z_bot = N.T + s1, -s2
+    X_, Y_ = np.meshgrid((np.arange(s1.shape[0]) + 0.5) * N.PX, (np.arange(s1.shape[1]) + 0.5) * N.PX, indexing='ij')
+    # the engraving: expected depth in each cell, measured on the part's bottom face
+    eng = X.expected_engraving(N, engr, s1.shape) if engr else np.zeros(s1.shape)
+    eng_zone = binary_fill_holes(eng > 0) | (maximum_filter(eng, size=5) > 0)
+    top_ok = minimum_filter(np.where(inside, top, -1e9), size=5)
+    bot_ok = maximum_filter(np.where(inside, bot, 1e9), size=5)
+    g1 = inside & (z_top < top_ok - 0.05)
+    g2 = inside & (z_bot > bot_ok + 0.05) & ~eng_zone
+    for nm, g, err in (('from_top', g1, top_ok - z_top), ('from_bottom', g2, z_bot - bot_ok)):
+        rep['overcut_' + nm] = dict(cells=int(g.sum()), worst=round(float(np.max(np.where(g, err, 0))), 3), spots=EC.spots(g, err))
+    if engr:
+        cut = np.where(inside, z_bot - bot, 0.0)                    # how far up into the part from its bottom face
+        on_face = inside & (np.abs(bot - min(o['z_face'] for o in engr)) < 0.01)
+        zone = eng_zone & on_face
+        face_core = binary_erosion(on_face, iterations=2)          # a wall's own edge cell is the grid, not a cut
+        # the V's flank is steep (a 0.1 cell is 0.37 of depth on it): the map's own value one cell either way is allowed
+        hi_ok, lo_ok = maximum_filter(eng, size=3), minimum_filter(eng, size=3)
+        dev = np.where(zone, np.where(cut > hi_ok, cut - hi_ok, np.where(cut < lo_ok, cut - lo_ok, 0.0)), 0.0)
+        full = (eng >= max(o['depth'] for o in engr) - 1e-6) & on_face
+        rep['engraving'] = dict(
+            depth=[o['depth'] for o in engr], cells=int(zone.sum()),
+            deeper_than_map_worst=round(float(dev.max()), 3), shallower_than_map_worst=round(float(-dev.min()), 3),
+            full_depth_cells_reached_pct=round(100.0 * float(((cut >= eng - 0.06) & full).sum()) / max(1, full.sum()), 1),
+            cut_outside_its_zone_cells=int((face_core & ~eng_zone & (cut > 0.05)).sum()),
+            cut_outside_its_zone_spots=EC.spots(face_core & ~eng_zone & (cut > 0.05), cut, min_cells=1),
+            pictures='hardware/cad/wings/docs/engraving-caps.png; ' + ', '.join(sorted({o['picture'].split(' and ')[-1] for o in engr})))
+    pil = np.zeros_like(inside)
+    for o in ops:                                    # the pilots are spotted and drilled by hand
+        if o['kind'] == 'spot':
+            pil |= np.hypot(X_ - o['x'], Y_ - o['y']) <= o['d'] / 2 + 0.5
+    tz = np.where(inside, top, np.nan)
+    bz = np.where(inside, bot, np.nan)
+    flat_t = inside & ~pil & ((maximum_filter(np.nan_to_num(tz, nan=-1e3), size=5) - minimum_filter(np.nan_to_num(tz, nan=1e3), size=5)) < 0.3)
+    flat_b = inside & ~pil & ~eng_zone & ((maximum_filter(np.nan_to_num(bz, nan=-1e3), size=5) - minimum_filter(np.nan_to_num(bz, nan=1e3), size=5)) < 0.3)
+    lt = np.where(inside, z_top - top, 0)
+    lb = np.where(inside & ~eng_zone, bot - z_bot, 0)
+    rep['left_on_top_p95'] = round(float(np.percentile(lt[inside], 95)), 3)
+    rep['left_on_top_over_0.3'] = EC.spots(flat_t & (lt > 0.3), lt)
+    rep['left_below_p95'] = round(float(np.percentile(lb[inside], 95)), 3)
+    rep['left_below_over_0.3'] = EC.spots(flat_b & (lb > 0.3), lb)
+    # the slopes (rows) and the walls next to nothing flat: how much is left on them
+    for nm, env, left in (('top', tz, lt), ('bottom', -bz, lb)):
+        fill = np.where(inside, env, np.nanmin(env) - 50)
+        gx, gy = np.gradient(fill, N.PX)
+        sl = uniform_filter(np.where(inside, np.degrees(np.arctan(np.hypot(gx, gy))), 90.0), size=3)
+        slope = binary_erosion(inside & (sl > X.SLOPE_MIN) & (sl < X.SLOPE_MAX), iterations=3) & ~pil & ~eng_zone
+        if slope.sum():
+            rep['slopes_%s' % nm] = dict(mm2=round(float(slope.sum() * N.PX ** 2), 1), left_p95=round(float(np.percentile(left[slope], 95)), 3),
+                                         left_max=round(float(left[slope].max()), 3), over_0_3=EC.spots(slope & (left > 0.3), left))
+    sil = inside
+    dist = distance_transform_edt(~sil) * N.PX
+    band = (dist > 0.3) & (dist < 1.5) & ~pil
+    # a bore breaking out of an end leaves its mouth outside the outline: not an outline band
+    obs = [o for o in ops if o['kind'] == 'open_bore']
+    for o in obs:
+        band &= np.hypot(X_ - o['x'], Y_ - o['y']) > o['d'] / 2 + 1.6
+    through = z_top <= z_bot + 1e-6
+    rep['outline_band_cut_through_pct'] = round(100.0 * float((band & through).sum()) / max(1, band.sum()), 2)
+    lab, k = label(band & ~through)
+    rep['outline_band_bridges'] = int(k)
+    core = binary_erosion(sil, iterations=2)
+    rep['cut_through_inside_part_cells'] = int((core & through).sum())
+    opening = binary_erosion(binary_fill_holes(sil) & ~sil, iterations=3)
+    for o in ops:
+        if o['kind'] == 'spot':
+            opening &= np.hypot(X_ - o['x'], Y_ - o['y']) > o['d'] / 2 + 0.3
+    stuck = opening & (z_top > z_bot + 0.05)
+    rep['openings_not_through_mm2'] = round(float(stuck.sum() * N.PX ** 2), 2)
+    rep['open_bores'] = []
+    for o in obs:
+        hole = (np.hypot(X_ - o['x'], Y_ - o['y']) <= o['d'] / 2 - 0.15)
+        bbx = lay['parts'][o['part']]['box']
+        hole &= (X_ >= bbx[0]) & (X_ <= bbx[2]) & (Y_ >= bbx[1]) & (Y_ <= bbx[3])
+        rep['open_bores'].append(dict(what=o['what'], cells=int(hole.sum()), through_pct=round(100.0 * float((hole & through).sum()) / max(1, hole.sum()), 2)))
+    spots = []
+    for o in ops:
+        if o['kind'] != 'spot':
+            continue
+        i, j = int(o['x'] / N.PX), int(o['y'] / N.PX)
+        mouth = o['z_top_mouth'] if o['side'] == 'top' else o['z_bot_mouth']
+        got = (mouth - z_top[i, j]) if o['side'] == 'top' else (z_bot[i, j] - mouth)
+        spots.append(dict(what=o['what'], d=o['d'], mark_depth=round(float(got), 2), drill_by_hand_depth=o['depth']))
+    rep['t2_marks'] = spots
+    rep['rapids_into_wood'] = dict(top=len(rapA), page=len(rapP), engrave=len(rapE), outline=len(rapO), outline_if_engraving_skipped=len(rapO_skip))
+    rep['t3_shank_rubs'] = dict(top=len(rubA), page=len(rubP), engrave=len(rubE), outline=len(rubO))
+    rep['collet_nut_least_clearance'] = {k: round(v[0], 2) for k, v in nut.items()}
+    rep['collet_nut_moves_under_1mm'] = {k: int(v[1]) for k, v in nut.items()}
+    reach = {}
+    for k, ln in progs.items():
+        surface = -face_t if k == 'top' else -face_b
+        for tool, z in deepest(ln).items():
+            reach.setdefault(k, {})['T%d' % tool] = dict(deepest_z=round(z, 3), below_faced_surface=round(surface - z, 3),
+                                                       flute=FLUTE.get(tool), past_flute=round(max(0.0, surface - z - FLUTE.get(tool, 99)), 3),
+                                                       collet_nut_over_z0=round(STICK + z, 3))
+    rep['reach'] = reach
+    travel = {}
+    for k, ln in progs.items():
+        H.Z_BOTTOM = -(STICK - 1.0)
+        try:
+            H.check_travel(ln, k)
+            travel[k] = 'inside the blank plus the facing margin (2.5 in X, 4.5 in Y)'
+        except Exception as e:
+            travel[k] = 'FAIL: %s' % e
+    rep['travel'] = travel
+    W, L, T = lay['block']
+    rep['machine'] = 'blank %g x %g x %g inside the Z1\'s 200 x 200 x 100: %s' % (W, L, T, W + 5 <= 200 and L + 9 <= 200)
+    audit = {}
+    for lbl, sh in (('X+0.5', (0.5, 0, 0)), ('X-0.5', (-0.5, 0, 0)), ('Y+0.5', (0, 0.5, 0)), ('Y-0.5', (0, -0.5, 0)), ('Z-0.5', (0, 0, -0.5))):
+        _, ra, ua = EC.simulate(progs['top'], m_top, sh)
+        sb, rb, ub = EC.simulate(progs['page'], m_bot, sh)
+        re_, ue = [], []
+        if engr:
+            sb, re_, ue = EC.simulate(progs['engrave'], m_bot, sh, surf=sb)
+        _, ro, uo = EC.simulate(progs['outline'], m_bot, sh, surf=sb)
+        allr = ra + rb + re_ + ro
+        bad = [c for c in allr if c[4] > 0.1]
+        audit[lbl] = dict(rapids_over_0_1=len(bad), worst_rapid=round(max([c[4] for c in allr] or [0]), 3),
+                          t3_rubs=len(ua) + len(ub) + len(ue) + len(uo), worst=sorted(bad, key=lambda c: -c[4])[:3])
+    rep['zero_off_audit'] = audit
+    for k, f in files.items():
+        if not f:
+            continue
+        r = subprocess.run([sys.executable, '-I', os.path.join(B1, 'nc_time.py'), f], capture_output=True, text=True)
+        rep['time_' + os.path.basename(f)] = r.stdout.strip().splitlines()[0] if r.stdout else r.stderr[-300:]
+    problems = []
+    for k_ in ('left_on_top_over_0.3', 'left_below_over_0.3'):
+        big = [sp_ for sp_ in rep.get(k_, []) if sp_['mm2'] > 0.5]
+        if big:
+            problems.append('wood left (%s): %s' % (k_, big[:3]))
+    for nm in ('top', 'bottom'):
+        s_ = rep.get('slopes_%s' % nm)
+        if s_ and [q for q in s_['over_0_3'] if q['mm2'] > 0.5]:
+            problems.append('wood left on the slopes (%s): %s' % (nm, s_['over_0_3'][:3]))
+    for nm in ('from_top', 'from_bottom'):
+        if rep['overcut_' + nm]['cells'] and rep['overcut_' + nm]['worst'] > 0.1:
+            problems.append('overcut %s: %d cells, worst %.2f' % (nm, rep['overcut_' + nm]['cells'], rep['overcut_' + nm]['worst']))
+    if engr:
+        e = rep['engraving']
+        if e['deeper_than_map_worst'] > 0.15 or e['full_depth_cells_reached_pct'] < 90 or e['cut_outside_its_zone_cells'] > 5:
+            problems.append('engraving off its depth map: %s' % e)
+    if rep['outline_band_cut_through_pct'] < 99.5 or rep['outline_band_bridges']:
+        problems.append('outline not through all round: %.1f%%, %d bridges' % (rep['outline_band_cut_through_pct'], rep['outline_band_bridges']))
+    if rep['cut_through_inside_part_cells'] > 20:
+        problems.append('%d cells cut right through inside a part' % rep['cut_through_inside_part_cells'])
+    if rep['openings_not_through_mm2'] > 0.5:
+        problems.append('openings not through: %.1f mm2' % rep['openings_not_through_mm2'])
+    for b in rep['open_bores']:
+        if b['through_pct'] < 99.0:
+            problems.append('bore not through: %s' % b)
+    for s_ in spots:
+        if s_['mark_depth'] < 1.0:
+            problems.append('T2 mark too shallow: %s' % s_)
+    if sum(rep['rapids_into_wood'].values()):
+        problems.append('rapids into wood: %s' % rep['rapids_into_wood'])
+    if sum(rep['t3_shank_rubs'].values()):
+        problems.append('T3 shank rubs: %s' % rep['t3_shank_rubs'])
+    if min(rep['collet_nut_least_clearance'].values()) < 1.0:
+        problems.append('collet nut within %.2f of the wood' % min(rep['collet_nut_least_clearance'].values()))
+    for k, tl in reach.items():
+        for t_, r_ in tl.items():
+            if t_ != 'T20' and r_['past_flute'] > 0 and t_ != 'T3':
+                problems.append('%s in %s goes %.2f past its flutes' % (t_, k, r_['past_flute']))
+    for k, v in travel.items():
+        if v.startswith('FAIL'):
+            problems.append('travel: %s' % v)
+    for lbl, a in audit.items():
+        if a['rapids_over_0_1'] or a['t3_rubs']:
+            problems.append('zero %s: %d rapids into wood, %d T3 rubs' % (lbl, a['rapids_over_0_1'], a['t3_rubs']))
+    rep['problems'] = problems
+    np.savez_compressed(os.path.join(d, job + '_sim.npz'), z_top=z_top, z_bot=z_bot, top=top, bot=bot)
+    json.dump(rep, open(os.path.join(d, job + '_check.json'), 'w'), indent=1)
+    try:
+        from PIL import Image
+        def shade(z, lo, hi):
+            a = np.clip((z - lo) / (hi - lo), 0, 1)
+            return (np.stack([a * 0.8 + 0.1, a * 0.6 + 0.1, a * 0.4 + 0.1], -1) * 255).astype(np.uint8)
+        im1 = shade(np.rot90(z_top), 0, N.T)
+        im2 = shade(np.rot90(-z_bot[::-1, :]), -N.T, 0)
+        img = np.concatenate([im1, np.full((im1.shape[0], 20, 3), 255, np.uint8), im2], axis=1)
+        Image.fromarray(img).resize((img.shape[1] * 3, img.shape[0] * 3), Image.NEAREST).save(os.path.join(d, job + '_sim.png'))
+    except Exception as e:
+        print('picture skipped:', e)
+    print(json.dumps(rep, indent=1, default=str))
+    return rep
+
+
+if __name__ == '__main__':
+    r = main(sys.argv[1])
+    sys.exit(1 if r['problems'] else 0)

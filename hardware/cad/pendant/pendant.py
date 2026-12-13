@@ -42,6 +42,7 @@ from build123d import (
     Axis,
     Box,
     Circle,
+    Cone,
     Cylinder,
     Kind,
     Plane,
@@ -74,7 +75,10 @@ MHOLE_INSET = 2.6             # hole centre, in from each PCB edge
 
 # --machinable is read here rather than in main(), because WALL depends on it
 # and every case dimension derives from WALL.
-MACHINABLE = "--machinable" in sys.argv
+# --oak-back builds only the milled oak back plate (back_plate_oak), for the
+# milled shell, so it implies --machinable; it writes nothing else.
+OAK_BACK = "--oak-back" in sys.argv
+MACHINABLE = "--machinable" in sys.argv or OAK_BACK
 
 # --- Case ------------------------------------------------------------------
 WALL = 3.5 if MACHINABLE else 1.8   # side walls
@@ -137,6 +141,9 @@ MILL_BOSS_D = 4.6             # milled: the boss is a plain post, no nut trap
 MILL_PILOT_D = 1.6            # milled: tap M2 in metal, or let the screw cut wood
 MILL_BOLT_L = 6.0             # milled: the screw this is drawn for, M2 x 6
 GLASS_MARGIN = 0.25           # kept clear all round the glass, in plan
+OAK_BACK_T = 2.5              # oak back plate: outer face to the parting plane.
+                              # Not the printed 1.5: why, README "An oak back"
+OAK_MOUTH = 0.3               # oak back: 45 deg chamfer on each counterbore mouth (README "An oak back")
 
 # --- Inset panels, above and below the window ------------------------------
 INLAY_BORDER = 3.5            # border left round each panel
@@ -504,6 +511,79 @@ def back_plate():
     return body
 
 
+def back_plate_oak():
+    """The back plate for the milled shell, milled from oak (Kai, 2026-12-13).
+
+    The printed MACHINABLE back_plate() with three changes, each argued in
+    README.md, "An oak back for the milled shell": the slab is OAK_BACK_T
+    thick and grows outward, so the parting plane, the standoffs and the head
+    seat stay where they were and the screw is still M2 x 6; the rib is left
+    off, because the trimmed standoffs already locate the plate in the pocket;
+    and the outer edge has the front's EDGE_R chamfer. Every shape opens
+    straight up or straight down and the standoffs are convex, so this is
+    the solid a 3.175 cutter leaves.
+    """
+    up = (Align.CENTER, Align.CENTER, Align.MIN)
+    z_out = Z_BACK_IN - OAK_BACK_T
+    body = plate(CASE_W, CASE_L, CORNER_R, CASE_L / 2, z_out, Z_BACK_IN)
+    body = chamfer(body.edges().filter_by(Plane.XY).group_by(Axis.Z)[0], EDGE_R)
+    keep = plate(POCKET_W - 0.3, POCKET_Y1 - POCKET_Y0 - 0.3, POCKET_R,
+                 (POCKET_Y0 + POCKET_Y1) / 2, Z_BACK_IN - 1, Z_PCB_BACK + 1)
+    for x, y in MHOLES:
+        body += (Pos(x, y, Z_BACK_IN) * Cylinder(BOSS_D / 2, BACK_RELIEF, align=up)) & keep
+        body -= Pos(x, y, z_out - 1) * Cylinder(BOLT_CLEAR_D / 2, Z_PCB_BACK - z_out + 2, align=up)
+        # Head seat at BOLT_HEAD_H, as printed: the bore just starts further out.
+        body -= Pos(x, y, z_out - 0.01) * Cylinder(BOLT_HEAD_D / 2, BOLT_HEAD_H - z_out + 0.01, align=up)
+        body -= Pos(x, y, z_out - 0.01) * Cone(BOLT_HEAD_D / 2 + OAK_MOUTH + 0.01, BOLT_HEAD_D / 2,
+                                                OAK_MOUTH + 0.01, align=up)
+    return body
+
+
+def write_oak_back(solid):
+    """--oak-back: export back_plate_oak() and the numbers its CAM reads
+    (hardware/cnc/pendant_back_oak), touching no other file."""
+    import json
+
+    z_out = Z_BACK_IN - OAK_BACK_T
+    problems = []
+    if OAK_BACK_T - EDGE_R < 0.5:
+        problems.append(f"chamfer leaves {OAK_BACK_T - EDGE_R:.2f} of edge")
+    if BOLT_HEAD_H - z_out < 2.0 + 0.2:
+        problems.append("counterbore too shallow for a 2.0 cap head")
+    if MILL_BOLT_TIP - Z_PCB_FRONT < 1.8:
+        problems.append("screw thread in the post under 1.8")
+    if problems:
+        raise SystemExit("oak back: " + "; ".join(problems))
+    os.makedirs(OUT, exist_ok=True)
+    os.makedirs(STEP_OUT, exist_ok=True)
+    step_path = os.path.join(STEP_OUT, "pendant_back_oak.step")
+    stl_path = os.path.join(OUT, "pendant_back_oak.stl")
+    export_step(solid, step_path)
+    export_stl(on_the_bed(solid, False), stl_path)
+    numbers = dict(
+        case_w=CASE_W, case_l=CASE_L, corner_r=CORNER_R, edge=EDGE_R,
+        z_out=z_out, z_part=Z_BACK_IN, z_standoff=Z_PCB_BACK, slab_t=OAK_BACK_T,
+        holes=MHOLES, clear_d=BOLT_CLEAR_D, head_d=BOLT_HEAD_D, z_head=BOLT_HEAD_H,
+        standoff_r=BOSS_D / 2, mouth=OAK_MOUTH,
+        keep=dict(w=POCKET_W - 0.3, l=POCKET_Y1 - POCKET_Y0 - 0.3, r=POCKET_R,
+                  yc=(POCKET_Y0 + POCKET_Y1) / 2),
+        pocket=dict(w=POCKET_W, y0=POCKET_Y0, y1=POCKET_Y1, r=POCKET_R),
+        screw="M2 x 6 socket cap, ISO 4762", screw_tip=MILL_BOLT_TIP,
+        thread_in_post=round(MILL_BOLT_TIP - Z_PCB_FRONT, 3), z_pilot=MILL_PILOT_TOP,
+        z_front=Z_FRONT, volume_cm3=round(solid.volume / 1000, 4),
+    )
+    json_path = os.path.join(STEP_OUT, "pendant_back_oak.json")
+    with open(json_path, "w") as fh:
+        json.dump(numbers, fh, indent=1)
+    bb = solid.bounding_box()
+    print(f"pendant_back_oak {bb.size.X:6.2f} x {bb.size.Y:6.2f} x {bb.size.Z:6.2f} mm"
+          f"   {solid.volume / 1000:7.2f} cm3   -> "
+          + ", ".join(os.path.relpath(p, HERE) for p in (step_path, stl_path, json_path)))
+    print(f"case with it {CASE_W:.1f} x {CASE_L:.1f} x {Z_FRONT - z_out:.1f} mm; screw M2 x 6, "
+          f"head {BOLT_HEAD_H - z_out - 2.0:.1f} under the outer face, "
+          f"{MILL_BOLT_TIP - Z_PCB_FRONT:.1f} of thread in each post")
+
+
 def bead():
     """Cord bead. The bore takes one wire bundle; print two."""
     b = Cylinder(BEAD_D / 2, BEAD_L, align=(Align.CENTER, Align.CENTER, Align.MIN))
@@ -767,6 +847,9 @@ def write_mill_numbers(volume):
 def main():
     check_mirror()
     check_geometry()
+    if OAK_BACK:
+        write_oak_back(back_plate_oak())
+        return
     os.makedirs(OUT, exist_ok=True)
     report_stack()
     print(f"case   {CASE_W:.1f} x {CASE_L:.1f} x {Z_FRONT:.1f} mm"

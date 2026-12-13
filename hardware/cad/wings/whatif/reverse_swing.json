@@ -1,0 +1,1412 @@
+{
+ "note": "What-if: the turntable driven the other way, past folded, so the wing turns out from the head (Kai, 2026-12-11: \"make",
+ "fold_beta": 15.0,
+ "rows": [
+  {
+   "past_deg": 0,
+   "beta": 15.0,
+   "folded": {
+    "to_crown": 4.22,
+    "crown_pair": [
+     "block",
+     "master/stone_green :: cradle (PLA, traced seat)"
+    ],
+    "to_base": 0.8,
+    "base_pair": [
+     "sector",
+     "leaf_screws"
+    ]
+   },
+   "spread": {
+    "to_crown": 1.51,
+    "crown_pair": [
+     "cam_leading",
+     "master/stone_green :: cradle (PLA, traced seat)"
+    ],
+    "to_base": 0.8,
+    "base_pair": [
+     "sector",
+     "leaf_screws"
+    ]
+   },
+   "wing_points": [
+    0.89,
+    0.38,
+    -0.25
+   ],
+   "cap_faces": [
+    0.37,
+    -0.92,
+    -0.11
+   ]
+  },
+  {
+   "past_deg": 5,
+   "beta": 10.0,
+   "folded": {
+    "to_crown": 4.92,
+    "crown_pair": [
+     "block",
+     "master/stone_green :: cradle (PLA, traced seat)"
+    ],
+    "to_base": 0.8,
+    "base_pair": [
+     "sector",
+     "leaf_screws"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.47,
+    "crown_pair": [
+     "cam_leading",
+     "master/stone_green :: cradle (PLA, traced seat)"
+    ],
+    "to_base": 0.8,
+    "base_pair": [
+     "sector",
+     "leaf_screws"
+    ]
+   },
+   "wing_points": [
+    0.92,
+    0.3,
+    -0.26
+   ],
+   "cap_faces": [
+    0.29,
+    -0.95,
+    -0.08
+   ]
+  },
+  {
+   "past_deg": 10,
+   "beta": 5.0,
+   "folded": {
+    "to_crown": 4.87,
+    "crown_pair": [
+     "cap",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.69,
+    "base_pair": [
+     "block",
+     "pinion24"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.08,
+    "crown_pair": [
+     "cam_leading",
+     "master/arm_straight_R (2.0, as cut)"
+    ],
+    "to_base": 0.69,
+    "base_pair": [
+     "block",
+     "pinion24"
+    ]
+   },
+   "wing_points": [
+    0.94,
+    0.22,
+    -0.27
+   ],
+   "cap_faces": [
+    0.21,
+    -0.98,
+    -0.06
+   ]
+  },
+  {
+   "past_deg": 15,
+   "beta": 0.0,
+   "folded": {
+    "to_crown": 0.86,
+    "crown_pair": [
+     "cap",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.11,
+    "base_pair": [
+     "block",
+     "pad_plate"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.09,
+    "crown_pair": [
+     "cam_leading",
+     "master/arm_straight_R (2.0, as cut)"
+    ],
+    "to_base": 0.11,
+    "base_pair": [
+     "block",
+     "pad_plate"
+    ]
+   },
+   "wing_points": [
+    0.95,
+    0.13,
+    -0.27
+   ],
+   "cap_faces": [
+    0.13,
+    -0.99,
+    -0.04
+   ]
+  },
+  {
+   "past_deg": 20,
+   "beta": -5.0,
+   "folded": {
+    "to_crown": 0.15,
+    "crown_pair": [
+     "cap",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.04,
+    "base_pair": [
+     "block",
+     "pad_plate"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.11,
+    "crown_pair": [
+     "cam_middle",
+     "master/stone_green :: led_cover (wood, provisional)"
+    ],
+    "to_base": 0.04,
+    "base_pair": [
+     "block",
+     "pad_plate"
+    ]
+   },
+   "wing_points": [
+    0.96,
+    0.04,
+    -0.28
+   ],
+   "cap_faces": [
+    0.04,
+    -1.0,
+    -0.01
+   ]
+  },
+  {
+   "past_deg": 25,
+   "beta": -10.0,
+   "folded": {
+    "to_crown": 0.12,
+    "crown_pair": [
+     "cap",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.05,
+    "base_pair": [
+     "block",
+     "pad_plate"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.06,
+    "crown_pair": [
+     "cam_middle",
+     "master/stone_green :: led_cover (wood, provisional)"
+    ],
+    "to_base": 0.05,
+    "base_pair": [
+     "block",
+     "pad_plate"
+    ]
+   },
+   "wing_points": [
+    0.96,
+    -0.04,
+    -0.28
+   ],
+   "cap_faces": [
+    -0.04,
+    -1.0,
+    0.01
+   ]
+  },
+  {
+   "past_deg": 30,
+   "beta": -15.0,
+   "folded": {
+    "to_crown": 0.04,
+    "crown_pair": [
+     "cap",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.04,
+    "base_pair": [
+     "spread_servo",
+     "pad_plate"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.04,
+    "crown_pair": [
+     "cap",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.04,
+    "base_pair": [
+     "spread_servo",
+     "pad_plate"
+    ]
+   },
+   "wing_points": [
+    0.95,
+    -0.13,
+    -0.27
+   ],
+   "cap_faces": [
+    -0.13,
+    -0.99,
+    0.04
+   ]
+  },
+  {
+   "past_deg": 35,
+   "beta": -20.0,
+   "folded": {
+    "to_crown": 0.02,
+    "crown_pair": [
+     "cap",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "spread_servo",
+     "side_plate"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.02,
+    "crown_pair": [
+     "cap",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "spread_servo",
+     "side_plate"
+    ]
+   },
+   "wing_points": [
+    0.94,
+    -0.22,
+    -0.27
+   ],
+   "cap_faces": [
+    -0.21,
+    -0.98,
+    0.06
+   ]
+  },
+  {
+   "past_deg": 40,
+   "beta": -25.0,
+   "folded": {
+    "to_crown": 0.03,
+    "crown_pair": [
+     "cap",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.06,
+    "base_pair": [
+     "spread_servo",
+     "pad_plate"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.03,
+    "crown_pair": [
+     "cap",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.06,
+    "base_pair": [
+     "spread_servo",
+     "pad_plate"
+    ]
+   },
+   "wing_points": [
+    0.92,
+    -0.3,
+    -0.26
+   ],
+   "cap_faces": [
+    -0.29,
+    -0.95,
+    0.08
+   ]
+  },
+  {
+   "past_deg": 45,
+   "beta": -30.0,
+   "folded": {
+    "to_crown": 0.07,
+    "crown_pair": [
+     "cap",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.04,
+    "base_pair": [
+     "pinion16",
+     "pad_plate"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.07,
+    "crown_pair": [
+     "cap",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "pinion16",
+     "side_plate"
+    ]
+   },
+   "wing_points": [
+    0.89,
+    -0.38,
+    -0.25
+   ],
+   "cap_faces": [
+    -0.37,
+    -0.92,
+    0.11
+   ]
+  },
+  {
+   "past_deg": 50,
+   "beta": -35.0,
+   "folded": {
+    "to_crown": 0.06,
+    "crown_pair": [
+     "cap",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.03,
+    "base_pair": [
+     "pinion16",
+     "side_plate"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.06,
+    "crown_pair": [
+     "cap",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "pinion16",
+     "side_plate"
+    ]
+   },
+   "wing_points": [
+    0.85,
+    -0.46,
+    -0.24
+   ],
+   "cap_faces": [
+    -0.44,
+    -0.89,
+    0.13
+   ]
+  },
+  {
+   "past_deg": 55,
+   "beta": -40.0,
+   "folded": {
+    "to_crown": 0.04,
+    "crown_pair": [
+     "cap",
+     "master/eye_saddle (master v20)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "spread_servo",
+     "pad_plate"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.04,
+    "crown_pair": [
+     "cap",
+     "master/eye_saddle (master v20)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "spread_servo",
+     "pad_plate"
+    ]
+   },
+   "wing_points": [
+    0.81,
+    -0.54,
+    -0.23
+   ],
+   "cap_faces": [
+    -0.52,
+    -0.84,
+    0.15
+   ]
+  },
+  {
+   "past_deg": 60,
+   "beta": -45.0,
+   "folded": {
+    "to_crown": 0.04,
+    "crown_pair": [
+     "cap",
+     "master/eye_backplate_alu (2.0)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "block",
+     "leaf"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.04,
+    "crown_pair": [
+     "cap",
+     "master/eye_backplate_alu (2.0)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "block",
+     "leaf"
+    ]
+   },
+   "wing_points": [
+    0.76,
+    -0.61,
+    -0.22
+   ],
+   "cap_faces": [
+    -0.59,
+    -0.79,
+    0.17
+   ]
+  },
+  {
+   "past_deg": 65,
+   "beta": -50.0,
+   "folded": {
+    "to_crown": 0.03,
+    "crown_pair": [
+     "cap",
+     "master/eye_saddle (master v20)"
+    ],
+    "to_base": 0.03,
+    "base_pair": [
+     "cam_leading",
+     "pad_plate"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.03,
+    "crown_pair": [
+     "cap",
+     "master/eye_saddle (master v20)"
+    ],
+    "to_base": 0.03,
+    "base_pair": [
+     "pinion16",
+     "hanger_bolt_b"
+    ]
+   },
+   "wing_points": [
+    0.71,
+    -0.68,
+    -0.2
+   ],
+   "cap_faces": [
+    -0.65,
+    -0.74,
+    0.19
+   ]
+  },
+  {
+   "past_deg": 70,
+   "beta": -55.0,
+   "folded": {
+    "to_crown": 0.04,
+    "crown_pair": [
+     "cap",
+     "master/arm_straight_R (2.0, as cut)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "cassette_clamp",
+     "hanger_nut_a"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.04,
+    "crown_pair": [
+     "cap",
+     "master/arm_straight_R (2.0, as cut)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "cam_middle",
+     "pad_plate"
+    ]
+   },
+   "wing_points": [
+    0.65,
+    -0.74,
+    -0.19
+   ],
+   "cap_faces": [
+    -0.71,
+    -0.68,
+    0.2
+   ]
+  },
+  {
+   "past_deg": 75,
+   "beta": -60.0,
+   "folded": {
+    "to_crown": 0.0,
+    "crown_pair": [
+     "cap",
+     "master/eye_backplate_alu (2.0)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "rack_plate",
+     "pad_plate"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.0,
+    "crown_pair": [
+     "cap",
+     "master/eye_backplate_alu (2.0)"
+    ],
+    "to_base": 0.03,
+    "base_pair": [
+     "cam_middle",
+     "hanger_nut_b"
+    ]
+   },
+   "wing_points": [
+    0.59,
+    -0.79,
+    -0.17
+   ],
+   "cap_faces": [
+    -0.76,
+    -0.61,
+    0.22
+   ]
+  },
+  {
+   "past_deg": 80,
+   "beta": -65.0,
+   "folded": {
+    "to_crown": 0.05,
+    "crown_pair": [
+     "cap",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "cap",
+     "side_plate"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.05,
+    "crown_pair": [
+     "rack_plate",
+     "master/hub_cover_R :: hub_cover_R (wood)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "cap",
+     "side_plate"
+    ]
+   },
+   "wing_points": [
+    0.52,
+    -0.84,
+    -0.15
+   ],
+   "cap_faces": [
+    -0.81,
+    -0.54,
+    0.23
+   ]
+  },
+  {
+   "past_deg": 85,
+   "beta": -70.0,
+   "folded": {
+    "to_crown": 0.05,
+    "crown_pair": [
+     "blade_middle",
+     "headband/arm_infraorbital_R_formed"
+    ],
+    "to_base": 0.04,
+    "base_pair": [
+     "column_screws",
+     "side_plate"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.06,
+    "crown_pair": [
+     "cam_lower",
+     "master/hub_cover_R :: hub_cover_R (wood)"
+    ],
+    "to_base": 0.04,
+    "base_pair": [
+     "column_screws",
+     "side_plate"
+    ]
+   },
+   "wing_points": [
+    0.44,
+    -0.89,
+    -0.13
+   ],
+   "cap_faces": [
+    -0.85,
+    -0.46,
+    0.24
+   ]
+  },
+  {
+   "past_deg": 90,
+   "beta": -75.0,
+   "folded": {
+    "to_crown": 0.02,
+    "crown_pair": [
+     "cam_lower",
+     "master/hub_cover_R :: hub_cover_R (wood)"
+    ],
+    "to_base": 0.04,
+    "base_pair": [
+     "cam_leading",
+     "pad_plate"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.05,
+    "crown_pair": [
+     "blade_middle",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.03,
+    "base_pair": [
+     "blade_leading",
+     "pad_plate"
+    ]
+   },
+   "wing_points": [
+    0.37,
+    -0.92,
+    -0.11
+   ],
+   "cap_faces": [
+    -0.89,
+    -0.38,
+    0.25
+   ]
+  },
+  {
+   "past_deg": 95,
+   "beta": -80.0,
+   "folded": {
+    "to_crown": 0.03,
+    "crown_pair": [
+     "blade_leading",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "cam_middle",
+     "side_plate"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.04,
+    "crown_pair": [
+     "cam_middle",
+     "master/hub_cover_R :: hub_cover_R (wood)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "cam_lower",
+     "pad_plate"
+    ]
+   },
+   "wing_points": [
+    0.29,
+    -0.95,
+    -0.08
+   ],
+   "cap_faces": [
+    -0.92,
+    -0.3,
+    0.26
+   ]
+  },
+  {
+   "past_deg": 100,
+   "beta": -85.0,
+   "folded": {
+    "to_crown": 0.0,
+    "crown_pair": [
+     "pivot_top_spacer",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "cam_leading",
+     "pad_plate"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.0,
+    "crown_pair": [
+     "pivot_top_spacer",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.03,
+    "base_pair": [
+     "cap",
+     "pad_plate"
+    ]
+   },
+   "wing_points": [
+    0.21,
+    -0.98,
+    -0.06
+   ],
+   "cap_faces": [
+    -0.94,
+    -0.22,
+    0.27
+   ]
+  },
+  {
+   "past_deg": 105,
+   "beta": -90.0,
+   "folded": {
+    "to_crown": 0.08,
+    "crown_pair": [
+     "cap",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "cam_middle",
+     "hanger_bolt_a"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.03,
+    "crown_pair": [
+     "blade_middle",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.03,
+    "base_pair": [
+     "cap",
+     "side_plate"
+    ]
+   },
+   "wing_points": [
+    0.13,
+    -0.99,
+    -0.04
+   ],
+   "cap_faces": [
+    -0.95,
+    -0.13,
+    0.27
+   ]
+  },
+  {
+   "past_deg": 110,
+   "beta": -95.0,
+   "folded": {
+    "to_crown": 0.04,
+    "crown_pair": [
+     "blade_middle",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "cam_middle",
+     "pad_plate"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.04,
+    "crown_pair": [
+     "blade_leading",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.03,
+    "base_pair": [
+     "blade_leading",
+     "pad_plate"
+    ]
+   },
+   "wing_points": [
+    0.04,
+    -1.0,
+    -0.01
+   ],
+   "cap_faces": [
+    -0.96,
+    -0.04,
+    0.28
+   ]
+  },
+  {
+   "past_deg": 115,
+   "beta": -100.0,
+   "folded": {
+    "to_crown": 0.11,
+    "crown_pair": [
+     "blade_middle",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "blade_leading",
+     "hanger_nut_b"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.04,
+    "crown_pair": [
+     "blade_leading",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.01,
+    "base_pair": [
+     "cam_middle",
+     "pad_plate"
+    ]
+   },
+   "wing_points": [
+    -0.04,
+    -1.0,
+    0.01
+   ],
+   "cap_faces": [
+    -0.96,
+    0.04,
+    0.28
+   ]
+  },
+  {
+   "past_deg": 120,
+   "beta": -105.0,
+   "folded": {
+    "to_crown": 0.31,
+    "crown_pair": [
+     "blade_middle",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.03,
+    "base_pair": [
+     "block",
+     "leaf"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.04,
+    "crown_pair": [
+     "blade_leading",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.03,
+    "base_pair": [
+     "block",
+     "leaf"
+    ]
+   },
+   "wing_points": [
+    -0.13,
+    -0.99,
+    0.04
+   ],
+   "cap_faces": [
+    -0.95,
+    0.13,
+    0.27
+   ]
+  },
+  {
+   "past_deg": 125,
+   "beta": -110.0,
+   "folded": {
+    "to_crown": 1.86,
+    "crown_pair": [
+     "blade_leading",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "block",
+     "pinion24"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.06,
+    "crown_pair": [
+     "blade_leading",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "block",
+     "pinion24"
+    ]
+   },
+   "wing_points": [
+    -0.21,
+    -0.98,
+    0.06
+   ],
+   "cap_faces": [
+    -0.94,
+    0.22,
+    0.27
+   ]
+  },
+  {
+   "past_deg": 130,
+   "beta": -115.0,
+   "folded": {
+    "to_crown": 3.36,
+    "crown_pair": [
+     "blade_leading",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.01,
+    "base_pair": [
+     "cam_leading",
+     "base_frame"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.03,
+    "crown_pair": [
+     "blade_leading",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.04,
+    "base_pair": [
+     "blade_middle",
+     "side_plate"
+    ]
+   },
+   "wing_points": [
+    -0.29,
+    -0.95,
+    0.08
+   ],
+   "cap_faces": [
+    -0.92,
+    0.3,
+    0.26
+   ]
+  },
+  {
+   "past_deg": 135,
+   "beta": -120.0,
+   "folded": {
+    "to_crown": 3.13,
+    "crown_pair": [
+     "cap",
+     "master/eye_front (oak)"
+    ],
+    "to_base": 0.03,
+    "base_pair": [
+     "block",
+     "pinion24"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.06,
+    "crown_pair": [
+     "blade_leading",
+     "master/eye_saddle (master v20)"
+    ],
+    "to_base": 0.03,
+    "base_pair": [
+     "block",
+     "pinion24"
+    ]
+   },
+   "wing_points": [
+    -0.37,
+    -0.92,
+    0.11
+   ],
+   "cap_faces": [
+    -0.89,
+    0.38,
+    0.25
+   ]
+  },
+  {
+   "past_deg": 140,
+   "beta": -125.0,
+   "folded": {
+    "to_crown": 4.8,
+    "crown_pair": [
+     "cap",
+     "master/eye_front (oak)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "block",
+     "pinion24"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.03,
+    "crown_pair": [
+     "blade_leading",
+     "master/arm_straight_R (2.0, as cut)"
+    ],
+    "to_base": 0.02,
+    "base_pair": [
+     "block",
+     "pinion24"
+    ]
+   },
+   "wing_points": [
+    -0.44,
+    -0.89,
+    0.13
+   ],
+   "cap_faces": [
+    -0.85,
+    0.46,
+    0.24
+   ]
+  },
+  {
+   "past_deg": 145,
+   "beta": -130.0,
+   "folded": {
+    "to_crown": 2.65,
+    "crown_pair": [
+     "blade_middle",
+     "master/eye_backplate_alu (2.0)"
+    ],
+    "to_base": 0.06,
+    "base_pair": [
+     "block",
+     "pinion24"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.05,
+    "crown_pair": [
+     "blade_leading",
+     "master/eye_saddle (master v20)"
+    ],
+    "to_base": 0.06,
+    "base_pair": [
+     "blade_leading",
+     "side_plate"
+    ]
+   },
+   "wing_points": [
+    -0.52,
+    -0.84,
+    0.15
+   ],
+   "cap_faces": [
+    -0.81,
+    0.54,
+    0.23
+   ]
+  },
+  {
+   "past_deg": 150,
+   "beta": -135.0,
+   "folded": {
+    "to_crown": 0.89,
+    "crown_pair": [
+     "blade_middle",
+     "master/eye_back_wood (oak, CNC)"
+    ],
+    "to_base": 0.06,
+    "base_pair": [
+     "block",
+     "pinion24"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.04,
+    "crown_pair": [
+     "blade_leading",
+     "master/eye_back_wood (oak, CNC)"
+    ],
+    "to_base": 0.06,
+    "base_pair": [
+     "block",
+     "pinion24"
+    ]
+   },
+   "wing_points": [
+    -0.59,
+    -0.79,
+    0.17
+   ],
+   "cap_faces": [
+    -0.76,
+    0.61,
+    0.22
+   ]
+  },
+  {
+   "past_deg": 155,
+   "beta": -140.0,
+   "folded": {
+    "to_crown": 0.02,
+    "crown_pair": [
+     "blade_middle",
+     "headband/assembly_v4 (no keystone, no flat under-eye arms)"
+    ],
+    "to_base": 0.05,
+    "base_pair": [
+     "block",
+     "pinion24"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.03,
+    "crown_pair": [
+     "blade_middle",
+     "master/eye_front (oak)"
+    ],
+    "to_base": 0.05,
+    "base_pair": [
+     "block",
+     "pinion24"
+    ]
+   },
+   "wing_points": [
+    -0.65,
+    -0.74,
+    0.19
+   ],
+   "cap_faces": [
+    -0.71,
+    0.68,
+    0.2
+   ]
+  },
+  {
+   "past_deg": 160,
+   "beta": -145.0,
+   "folded": {
+    "to_crown": 0.07,
+    "crown_pair": [
+     "blade_middle",
+     "master/eye_front (oak)"
+    ],
+    "to_base": 0.04,
+    "base_pair": [
+     "block",
+     "pinion24"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.04,
+    "crown_pair": [
+     "blade_middle",
+     "master/eye_front (oak)"
+    ],
+    "to_base": 0.04,
+    "base_pair": [
+     "block",
+     "pinion24"
+    ]
+   },
+   "wing_points": [
+    -0.71,
+    -0.68,
+    0.2
+   ],
+   "cap_faces": [
+    -0.65,
+    0.74,
+    0.19
+   ]
+  },
+  {
+   "past_deg": 165,
+   "beta": -150.0,
+   "folded": {
+    "to_crown": 0.03,
+    "crown_pair": [
+     "blade_middle",
+     "master/eye_front (oak)"
+    ],
+    "to_base": 0.01,
+    "base_pair": [
+     "block",
+     "pinion24"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.05,
+    "crown_pair": [
+     "blade_leading",
+     "master/eye_front (oak)"
+    ],
+    "to_base": 0.01,
+    "base_pair": [
+     "block",
+     "pinion24"
+    ]
+   },
+   "wing_points": [
+    -0.76,
+    -0.61,
+    0.22
+   ],
+   "cap_faces": [
+    -0.59,
+    0.79,
+    0.17
+   ]
+  },
+  {
+   "past_deg": 170,
+   "beta": -155.0,
+   "folded": {
+    "to_crown": 0.5,
+    "crown_pair": [
+     "blade_middle",
+     "master/eye_front (oak)"
+    ],
+    "to_base": 0.8,
+    "base_pair": [
+     "sector",
+     "leaf_screws"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.01,
+    "crown_pair": [
+     "blade_leading",
+     "eye/Eyeball (glue in) :: Eye shell"
+    ],
+    "to_base": 0.8,
+    "base_pair": [
+     "sector",
+     "leaf_screws"
+    ]
+   },
+   "wing_points": [
+    -0.81,
+    -0.54,
+    0.23
+   ],
+   "cap_faces": [
+    -0.52,
+    0.84,
+    0.15
+   ]
+  },
+  {
+   "past_deg": 175,
+   "beta": -160.0,
+   "folded": {
+    "to_crown": 2.43,
+    "crown_pair": [
+     "blade_leading",
+     "master/eye_front (oak)"
+    ],
+    "to_base": 0.8,
+    "base_pair": [
+     "sector",
+     "leaf_screws"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.04,
+    "crown_pair": [
+     "blade_leading",
+     "eye/Eyeball (glue in) :: Eye shell"
+    ],
+    "to_base": 0.8,
+    "base_pair": [
+     "sector",
+     "leaf_screws"
+    ]
+   },
+   "wing_points": [
+    -0.85,
+    -0.46,
+    0.24
+   ],
+   "cap_faces": [
+    -0.44,
+    0.89,
+    0.13
+   ]
+  },
+  {
+   "past_deg": 180,
+   "beta": -165.0,
+   "folded": {
+    "to_crown": 5.68,
+    "crown_pair": [
+     "blade_leading",
+     "master/eye_front (oak)"
+    ],
+    "to_base": 0.8,
+    "base_pair": [
+     "sector",
+     "leaf_screws"
+    ]
+   },
+   "spread": {
+    "to_crown": 0.06,
+    "crown_pair": [
+     "blade_middle",
+     "eye/Eyeball (glue in) :: Eye shell"
+    ],
+    "to_base": 0.8,
+    "base_pair": [
+     "sector",
+     "leaf_screws"
+    ]
+   },
+   "wing_points": [
+    -0.89,
+    -0.38,
+    0.25
+   ],
+   "cap_faces": [
+    -0.37,
+    0.92,
+    0.11
+   ]
+  }
+ ]
+}

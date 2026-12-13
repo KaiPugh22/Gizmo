@@ -1,0 +1,8 @@
+(WING CAM PLATE, 2.0 6061 - LEFT LOWER - ALL IN ONE - TUCKED IN THE STOCK FRONT-LEFT CORNER, NOT CENTRED - TOOL T1: 1 tool change)
+(XY0 = THE STOCK FRONT-LEFT CORNER. Z0 = THE TOP OF THE STOCK, touched off with paper. The cuts start 1.55 in from the front and left edges, so the whole outline is cut in metal)
+(STOCK: any 2 mm piece with at least 45 x 43 of flat metal from that corner, X x Y. The cuts stop at X 44.4 and Y 42.6. Measure it: 1.95 to 2.05 thick)
+(PLATE - left lower, its own box X 4.9 to 41.1, Y 4.9 to 39.3)
+(TAPE ONLY: X-Fasten tape under the stock on a flat sacrificial board, through cuts go 0.15 into it. Any clamp only at X 47.5 or more, or Y 45.6 or more)
+(ORDER: T1 cuts each plate in turn: the 3.4 bolt holes, the cam slot, zigzag then a climb lap, and both guide slots, then the outlines LAST. Instead of A and C)
+(Air blast on for the whole job, M7: the cam slot is only 0.33 wider than the bit. README: hardware/cnc/wing_blades/README.md, Cam plates)
+(Same moves as L70x46x128_left_lower_cam ALL IN ONE, only this header is new. README: hardware/cnc/wing_blades/README.md)

@@ -62,9 +62,9 @@ site is placed anatomically rather than computed.
 
 ![what each electrode does](electrode-map.svg)
 
-**Six of the eight measure; two do not.** `REF_BUS` is the other leg of
+**Five of the seven measure; two do not.** `REF_BUS` is the other leg of
 every referential channel — it reads nothing on its own, and noise there
-lands on all six. `BIAS_ELECTRODE` reads nothing either: it is the
+lands on all five. `BIAS_ELECTRODE` reads nothing either: it is the
 driven-right-leg return, which pushes the inverse of your common-mode mains
 hum back into you. Neither is a channel, and that is the usual surprise.
 
@@ -73,16 +73,20 @@ hum back into you. Neither is a channel, and that is the usual surprise.
 |---|---|---|---|
 | left / right forehead | `E_AF7` / `E_AF8` | `pod_forehead_L/R` | x ≈ ±35, z ≈ +26 — just above the brow |
 | **lateral orbital rim** | `E_LOR_L` / `E_LOR_R` | `arm_rim_L/R` | x ≈ ±50, z = 0 — where a spectacle hinge sits |
-| behind the ears | `E_TP9` / `E_TP10` | `arm_mastoid_L/R` | mastoid, z ≈ −25 |
-| left earlobe | `REF_BUS` | ear clip, no part | — |
-| right earlobe | `BIAS_ELECTRODE` | ear clip, no part | — |
+| behind the right ear | `E_TP10` | `arm_mastoid_R` | mastoid, z ≈ −25 |
+| behind the left ear | `REF_BUS` | `arm_mastoid_L` | mastoid, z ≈ −25 |
+| centre forehead | `BIAS_ELECTRODE` | `pod_bias` | Fpz |
+
+> **No ear clip since 2026-12-11.** The left mastoid electrode is the reference, so `E_TP9` has no
+> electrode and five sites measure, not six. See [REF and BIAS](#ref-and-bias). The drawing above is
+> redrawn to match.
 
 z = 0 is the lateral canthus / interpupillary line; x is from the midline.
 Positions follow `hardware/electronics/design-decisions.md` §2 and `hardware/electronics/netlist.txt` §6.
 
 Six **silver-cloth dry electrodes on standard ECG snaps** in the printed
-parts, a seventh on `pod_bias` for the BIAS return, and one ear clip for
-`REF`. That is the full eight-channel map, so
+parts, and a seventh on `pod_bias` for the BIAS return. One of the six, the
+left mastoid, is `REF`. That is the full map for the eight-channel board, so
 the band outlives the AD8232 bench rig.
 
 > **Changed from wet gold cups.** The cups were not going to arrive in time,
@@ -161,7 +165,7 @@ union of touching bodies and is deliberately not.
 - **7 × silver-cloth dry electrodes** on a 4.0 mm ECG snap stud — 6 head
   sites plus `BIAS`. One lot of 12 mm and one lot of 18 mm (5 each) covers
   it with spares; see [Electrode budget](#electrode-budget).
-- **1 × ear-clip electrode** for `REF_BUS`.
+- No ear clip (retired 2026-12-11: the left mastoid electrode is `REF_BUS`).
 - Disposable adhesive ECG pads, optionally — same stud, so they drop into
   the same arms, and they work on the bench with no headband at all.
 - **Snap leads** — the Din 1.5 Holter set. The female snaps clip onto the
@@ -1201,17 +1205,30 @@ each other, not against the mirror one at a time.
 
 ## REF and BIAS
 
-The map wants two earlobe contacts: `REF_BUS` left and `BIAS_ELECTRODE`
-right. There is one ear clip, so `REF` takes it and `BIAS` moved onto the
-band as **`pod_bias`**.
+**Since 2026-12-11 there is no ear clip** (Kai: "stop using the ear clip and
+just use the mastoid"). Both contacts are on the band:
 
-That is less of a compromise than it sounds. `REF` is the voltage
-everything else is measured against, so it genuinely wants a quiet,
-low-muscle site, and an earlobe is the classic one. `BIAS` is the
-driven-right-leg return: it only needs decent ohmic contact somewhere on
-the head, and the bench rig has run it on mid-forehead all along — see
-`software/firmware/crown_test/README.md`, which puts RL on "the earlobe or
-mid-forehead".
+- `REF_BUS` is the **left mastoid** electrode, on `arm_mastoid_L`. Its lead
+  goes in J6 pins 3 / 4, and `E_TP9`'s pins 11 / 12 stay empty.
+- `BIAS_ELECTRODE` is **`pod_bias`**, as before.
+
+Nothing printed changes. It is one lead in a different pair of pins.
+
+`REF` is the voltage everything else is measured against, so it wants a
+quiet, low-muscle site, and an earlobe is the classic one. A mastoid is a
+step down from that: it sits by the neck and jaw muscles, and what it picks
+up lands on every referential channel. In return nothing hangs off the ear,
+and the reference is the same dry electrode under the same spring as the
+signals, which is what cancelled the offset on the bench. The left mastoid
+is now the contact to get right first. What it costs, and the firmware side:
+`software/firmware/bc_eye/README.md`, "The reference is the left mastoid".
+
+Before that the map wanted two earlobe contacts, `REF_BUS` left and
+`BIAS_ELECTRODE` right. There was one ear clip, so `REF` took it and `BIAS`
+moved onto the band. `BIAS` is the driven-right-leg return: it only needs
+decent ohmic contact somewhere on the head, and the bench rig has run it on
+mid-forehead all along — see `software/firmware/crown_test/README.md`,
+which puts RL on "the earlobe or mid-forehead".
 
 `pod_bias` is `pod_forehead`'s L-profile mounted at **theta = 20°** rather
 than 48°. The L runs toward the midline, so from 20° it reaches **x = 0.7,
@@ -1270,9 +1287,9 @@ Seven head sites, and the lots come in fives:
 |---|---|---|---|
 | orbital rim (gaze) | 2 | 12 mm | the 12 mm lot |
 | forehead `AF7`/`AF8` | 2 | 18 mm | the 18 mm lot |
-| mastoid `TP9`/`TP10` | 2 | 18 mm | the 18 mm lot |
+| right mastoid `TP10` | 1 | 18 mm | the 18 mm lot |
+| `REF` at the left mastoid (since 2026-12-11, was an ear clip) | 1 | 18 mm | the 18 mm lot |
 | `BIAS` at Fpz | 1 | 18 mm | the 18 mm lot |
-| `REF` left earlobe | 1 | — | the ear clip |
 
 That is **2 of the 12 mm lot and 5 of the 18 mm**, so one lot of each
 covers the build with three 12 mm spares and none at 18 mm. A third lot is

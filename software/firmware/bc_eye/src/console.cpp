@@ -81,8 +81,17 @@ void print_help() {
       "  imu               accelerometer, in g\n"
       "  act on|off        ACT_EN\n"
       "  oe on|off         PCA9685 outputs (off = the hard kill)\n"
-      "  wing <l> <r>      move the wings, degrees\n"
-      "  eye <a> <b> <c> <d>  move the eye, degrees\n"
+      "  wing <rs> <ls> [<rf> <lf>]  move the wings, degrees: right/left swing, then right/left fan\n"
+      "  wings in|spread|fold|out    one wing stage, in the safe order (in, spread; fold, out)\n"
+      "  wings rest        fans fold, then swing out (left first), then limp\n"
+      "  wings assemble    the same, then HOLD all four powered at the folded ends\n"
+      "                    for fitting horns and gears; `wings release` lets go\n"
+      "  wings limits      each wing servo's ends, spread target and hard limits\n"
+      "  eye <a> [<b> <c> <d>]  raw eye angles in plug order EYE_1..4, clamped to the limits\n"
+      "  eye look <-1..1>  look to the wearer's left (-1) .. right (+1); up/down centred, lids open\n"
+      "  eye centre        look ahead, up/down centred, lids open (the boot pose)\n"
+      "  eye open|shut     both lids only: open (gaze-open) or shut\n"
+      "  eye roles         which plug does what as worn, each sign, the limits and the poses\n"
       "  stone <1-4> on|off\n"
       "  card [text]       full e-ink refresh, tens of seconds\n"
       "  deal [spec]       a card from the deck: \"deal 16\", \"deal cups 7\",\n"
@@ -644,11 +653,14 @@ void cmd_lead_off() {
   }
 
   // Two steps, per hardware/electronics/external-designs-review.md "Lead-off and bias management":
-  // the scalp and rim electrodes together, then the reference clip alone. SBAS499C 9.3.2.5
-  // is explicit that a referential montage uses one source with the reference electrode.
+  // the scalp and rim electrodes together, then the reference electrode alone (the left
+  // mastoid since 2026-12-11; CH3 has no electrode and reads open in step 1). SBAS499C
+  // 9.3.2.5 is explicit that a referential montage uses one source with the reference
+  // electrode.
   struct Step { const char *what; uint8_t sensp; uint8_t sensn; };
-  const Step steps[2] = {{"electrodes, CH1-CH6", 0x3F, 0x00},
-                         {"reference clip alone", 0x00, 0x01}};
+  const Step steps[2] = {{"electrodes, CH1-CH6 (CH3 has none: its electrode is the reference)",
+                          0x3F, 0x00},
+                         {"reference alone, the left mastoid", 0x00, 0x01}};
 
   LOG("loff: 6 nA at 31.2 Hz, two steps. Figures are peak-to-peak with the mean removed;");
   LOG("loff: C89-C95 cap the reading near 5 M at 31.2 Hz, so anything at or above that is");
@@ -738,12 +750,16 @@ void cmd_imu() {
 
 void cmd_move(ActGroup group, const char *args) {
   int16_t angles[4] = {90, 90, 90, 90};
-  uint8_t count = (group == ACT_GROUP_WINGS) ? 2 : 4;
+  uint8_t count = 0;                        // only the servos given an angle move
   const char *p = args;
-  for (uint8_t i = 0; i < count && *p; i++) {
-    angles[i] = (int16_t)atoi(p);
+  while (count < 4 && *p) {
+    angles[count++] = (int16_t)atoi(p);
     while (*p && *p != ' ') p++;
     while (*p == ' ') p++;
+  }
+  if (count == 0) {
+    LOG("move: give at least one angle");
+    return;
   }
   if (!power_actuators_enabled()) {
     LOG("move: ACT_EN is low - `act on` first");
@@ -754,6 +770,173 @@ void cmd_move(ActGroup group, const char *args) {
     return;
   }
   LOG("move: %s started", actuators_group_name(group));
+}
+
+// The eye as worn: docs/eye-orientation.md. Roles, signs and limits are config.h's; this only prints and asks.
+void cmd_eye_roles() {
+  static const uint8_t J22_PIN[4] = {7, 8, 10, 12};  // EYE_1..4
+  LOG("eye: mounted turned 90 deg, motors up. Worn + = look to the wearer's right, tilt up, lid opens");
+  for (uint8_t r = 0; r < EYE_ROLE_COUNT; r++) {
+    const EyeRole role = (EyeRole)r;
+    const uint8_t ch = actuators_eye_channel(role);
+    int16_t lo = 0, hi = 0;
+    actuators_eye_limits(ch, &lo, &hi);
+    LOG("  %-20s EYE_%u (LED%u, J22.%u)  centre %3d  sign %+d  limits %3d..%3d", actuators_eye_role_name(role),
+        EYE_ROLE_PLUG[r], ch, J22_PIN[EYE_ROLE_PLUG[r] - 1], EYE_CENTRE_DEG[r], EYE_SIGN[r], lo, hi);
+  }
+  const EyePose left = actuators_eye_look_pose(-1.0f);
+  const EyePose right = actuators_eye_look_pose(1.0f);
+  LOG("  look -1 (wearer's left): look %d, tilt %d | look +1 (right): look %d, tilt %d",
+      actuators_eye_command(EYE_LOOK, left.look), actuators_eye_command(EYE_TILT, left.tilt),
+      actuators_eye_command(EYE_LOOK, right.look), actuators_eye_command(EYE_TILT, right.tilt));
+  LOG("  lids right / left: gaze-open %d / %d, shut %d / %d",
+      actuators_eye_command(EYE_LID_R, EYE_LID_GAZE_OPEN_DEG), actuators_eye_command(EYE_LID_L, EYE_LID_GAZE_OPEN_DEG),
+      actuators_eye_command(EYE_LID_R, -EYE_LID_SHUT_DEG), actuators_eye_command(EYE_LID_L, -EYE_LID_SHUT_DEG));
+  LOG("  boot and `eye centre`: look %d; the reveal: look %d", actuators_eye_command(EYE_LOOK, 0),
+      actuators_eye_command(EYE_LOOK, EYE_REVEAL_LOOK_DEG));
+}
+
+void cmd_eye(const char *args) {
+  if (!strcmp(args, "roles")) {
+    cmd_eye_roles();
+    return;
+  }
+  if ((*args >= '0' && *args <= '9') || *args == '-' || *args == '+') {
+    cmd_move(ACT_GROUP_EYE, args);  // raw angles, plug order; actuators.cpp clamps them
+    return;
+  }
+  const bool look = !strncmp(args, "look", 4) && (args[4] == ' ' || args[4] == '\0');
+  const bool centre = !strcmp(args, "centre") || !strcmp(args, "center") || !strcmp(args, "rest");
+  const bool open = !strcmp(args, "open");
+  const bool shut = !strcmp(args, "shut");
+  if (!(look || centre || open || shut)) {
+    LOG("eye: <a> [<b> <c> <d>], look <-1..1>, centre, open, shut or roles");
+    return;
+  }
+  float x = 0.0f;
+  if (look) {
+    const char *p = args + 4;
+    while (*p == ' ') p++;
+    if (!*p) {
+      LOG("eye: look <-1..1>, -1 = the wearer's left, +1 = right");
+      return;
+    }
+    x = (float)atof(p);
+    if (x < -1.0f || x > 1.0f) {
+      LOG("eye: look %.2f is outside -1..1, held to %+d", (double)x, x < 0.0f ? -1 : 1);
+    }
+  }
+  if (!power_actuators_enabled()) {
+    LOG("eye: ACT_EN is low - `act on` first");
+    return;
+  }
+  bool started;
+  if (look || centre) {
+    const EyePose pose = look ? actuators_eye_look_pose(x) : actuators_eye_rest_pose();
+    started = actuators_eye_pose(pose, g_phase);
+    if (started) {
+      LOG("eye: look %d, tilt %d, lids %d / %d (worn deg) = %d %d %d %d", pose.look, pose.tilt, pose.lid_r,
+          pose.lid_l, actuators_eye_command(EYE_LOOK, pose.look), actuators_eye_command(EYE_TILT, pose.tilt),
+          actuators_eye_command(EYE_LID_R, pose.lid_r), actuators_eye_command(EYE_LID_L, pose.lid_l));
+    }
+  } else {
+    const int16_t opening = open ? EYE_LID_GAZE_OPEN_DEG : (int16_t)-EYE_LID_SHUT_DEG;
+    started = actuators_eye_lids(opening, g_phase);
+    if (started) {
+      LOG("eye: lids %s, right %d left %d", open ? "open" : "shut", actuators_eye_command(EYE_LID_R, opening),
+          actuators_eye_command(EYE_LID_L, opening));
+    }
+  }
+  if (!started) {
+    LOG("eye: refused");
+  }
+}
+
+void wait_for_motion() {
+  while (actuators_motion_in_progress()) {
+    actuators_tick();
+    power_tick(g_phase, true);
+    delay(2);
+  }
+}
+
+void cmd_wing_limits() {
+  static const struct {
+    uint8_t channel;
+    const char *name;
+  } SERVOS[] = {{SERVO_WING_R, "right swing"}, {SERVO_WING_L, "left swing "},
+                {SERVO_WING_R_FAN, "right fan  "}, {SERVO_WING_L_FAN, "left fan   "}};
+  for (const auto &s : SERVOS) {
+    int16_t lo = 0, hi = 0;
+    actuators_wing_limits(s.channel, &lo, &hi);
+    const bool fan = (s.channel == SERVO_WING_R_FAN || s.channel == SERVO_WING_L_FAN);
+    const uint8_t side = (s.channel == SERVO_WING_L || s.channel == SERVO_WING_L_FAN) ? 1 : 0;
+    if (fan) {
+      LOG("  %s LED%-2u folded %3d  spread %3d (full %3d)  limits %3d..%3d", s.name, s.channel,
+          WING_FAN_FOLDED_DEG[side], actuators_wing_fan_spread_deg(side), WING_FAN_FULL_DEG[side], lo, hi);
+    } else {
+      LOG("  %s LED%-2u folded %3d  in %3d  limits %3d..%3d", s.name, s.channel,
+          WING_SWING_FOLDED_DEG[side], WING_SWING_IN_DEG[side], lo, hi);
+    }
+  }
+  LOG("  assembly pose = every servo at its folded end%s", actuators_wings_holding() ? " (held now)" : "");
+}
+
+// `wings rest` and `wings assemble`: the closing order from any pose (as boot homing does), so a built wing
+// never swings with its fan open. docs/wings-assembly.md.
+void wings_to_rest(bool hold) {
+  const WingStage order[] = {WINGS_FAN_FOLD, WINGS_SWING_OUT};
+  for (WingStage stage : order) {
+    if (!actuators_wings(stage, g_phase, hold)) {
+      LOG("wings: refused");
+      return;
+    }
+    wait_for_motion();
+  }
+  if (hold) {
+    LOG("wings: HELD at the assembly pose - swings R %d L %d, fans R %d L %d. `wings release` lets go",
+        WING_SWING_FOLDED_DEG[0], WING_SWING_FOLDED_DEG[1], WING_FAN_FOLDED_DEG[0], WING_FAN_FOLDED_DEG[1]);
+  } else {
+    LOG("wings: at rest, limp");
+  }
+}
+
+void cmd_wings(const char *args) {
+  if (!strcmp(args, "limits")) {
+    cmd_wing_limits();
+    return;
+  }
+  if (!strcmp(args, "release")) {
+    actuators_wings_release();
+    LOG("wings: released, limp");
+    return;
+  }
+  const bool rest = !strcmp(args, "rest");
+  const bool assemble = !strcmp(args, "assemble");
+  WingStage stage = WINGS_SWING_IN;
+  if (rest || assemble) {
+    // the stages are chosen in wings_to_rest()
+  } else if (!strcmp(args, "in")) stage = WINGS_SWING_IN;
+  else if (!strcmp(args, "spread")) stage = WINGS_FAN_SPREAD;
+  else if (!strcmp(args, "fold")) stage = WINGS_FAN_FOLD;
+  else if (!strcmp(args, "out")) stage = WINGS_SWING_OUT;
+  else {
+    LOG("wings: in, spread, fold, out, rest, assemble, release or limits");
+    return;
+  }
+  if (!power_actuators_enabled()) {
+    LOG("wings: ACT_EN is low - `act on` first");
+    return;
+  }
+  if (rest || assemble) {
+    wings_to_rest(assemble);
+    return;
+  }
+  if (actuators_wings(stage, g_phase)) {
+    LOG("wings: started");
+  } else {
+    LOG("wings: refused");
+  }
 }
 
 void cmd_stone(const char *args) {
@@ -1072,6 +1255,9 @@ void handle_line(char *line) {
     if (strstr(arg, "on")) {
       LOG("act: %s", power_actuators_enable(g_phase) ? "ACT_EN high" : "refused");
     } else {
+      if (!actuators_motion_in_progress()) {
+        actuators_wings_release();  // a hold ends with the rail, so it cannot come back on by itself
+      }
       LOG("act: %s", power_actuators_disable(actuators_motion_in_progress())
                          ? "ACT_EN low"
                          : "refused, motion in progress");
@@ -1085,7 +1271,8 @@ void handle_line(char *line) {
       LOG("oe: outputs disabled - the hard kill");
     }
   } else if (!strcmp(line, "wing")) cmd_move(ACT_GROUP_WINGS, arg);
-  else if (!strcmp(line, "eye")) cmd_move(ACT_GROUP_EYE, arg);
+  else if (!strcmp(line, "wings")) cmd_wings(arg);
+  else if (!strcmp(line, "eye")) cmd_eye(arg);
   else if (!strcmp(line, "stone")) cmd_stone(arg);
   else if (!strcmp(line, "card")) cmd_card(arg);
   else if (!strcmp(line, "deal")) cmd_deal(arg);

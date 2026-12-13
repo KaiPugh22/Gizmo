@@ -47,6 +47,11 @@ Added the same evening:
    The core, sockets and yaw rod should stay printed. And an aluminium eyeball or lids is advised
    against: about 2.2× the weight on 2 g servos. So "and stuff" probably means links, cranks and
    perhaps the horn sockets. Confirm the list with him.
+   **Done 2026-12-10 (not cut, not saved):** the two lid links, both horn sockets and the yaw crank are now 2 mm
+   6061, all from one plate. The horns get epoxied into windows (Kai: "I don't mind epoxying the horns into a cap"):
+   cut the lid horns' blades at r 6.0 and file every horn's back stub flush. A printed PETG click pin, glued into each
+   socket, keeps the link's click. The lids, yaw rod and core stay printed.
+   Design: `../../cad/master/docs/eye-links-alu.md`. Program: `../../cnc/eye_links/`.
 9. **The back cover has to be printed, because of its structure where the PCB goes. The back is hard
    to machine too.** His proposal: make the back from two parts.
    - Another back piece, about 20 mm thick. "20 mil" read as 20 mm; it is a structural block, not a
@@ -96,3 +101,78 @@ Added later still:
    layout's overrides. The headband's profiles already have it off.
 
 Nothing above has been started. Today's plates, files and checks are in `README.md`.
+
+## Done 2026-12-06: the print-settings points
+
+Kai, 2026-12-06: "do these". The print-only points are applied in `ThirdEye_all_v2_A1_PLA.gcode.3mf` (README.md,
+"v2"): higher infill on the back cover (point 1), the hatch flat (3), normal brims and tree supports (6),
+and no ironing (15). The same day he confirmed **the taper is the hatch against its opening** (point 5), and
+**M3 means an ordinary assorted pack of lengths** (points 9, 13). The shape changes (2, 4, 5, 10, 11, 12) are
+next, in the eye's design source.
+
+## Plan for the shape changes (2026-12-06, not started)
+
+All in `~/Downloads/ThirdEye_v6_STL/v7/src/third_eye_compact.py`. Rebuilt in Fusion in "Eye Mechanism Small", one stage per
+call. **Nothing is saved without Kai's word, and the master stays linked at v63.** Then the eye's checks (`clash_c2`,
+`verify_c2` lids/gaze/clear, `asm_c2`, `columns.py`, `walls.py`), export, orient, plate, slice, `bed_grip`. Line numbers
+are from a read-only survey of the source.
+
+1. **Board flat (do first: it simplifies 2, 3 and 5).** `HWDG_D` 8.0 → 0 makes `_brd_floor` constant; the outside stays as
+   it is. The hatch becomes a wedge with a flat inner face (2.0 mm at the eye end to about 10 mm at the far end),
+   which also prints flat. How deep the board sits is set by component room at its eye end. Read the tallest part there
+   off the BC-EYE layout before choosing; about 2 mm deeper than today's top end is the survey's estimate.
+2. **Hatch fits its opening.** The cause: the pad's side draft planes run on the flat plane, not the tilted one
+   (`_brd_pad`, src:1611-1617), so the opening narrows by up to 3.2 mm per side toward the far end. With the board
+   flat the two outlines agree. Check by measuring hatch against opening.
+3. **Wire slots.** The two Ø4 holes per side become slots about 3.5 mm tall. Two per side (x about 30-42 and 49-61),
+   because one long slot would cut the hatch screw pilots at x 45.5.
+4. **M3 heat-set inserts.**
+   - The four frame-to-cover screws (M2.5 today) become M3 countersunk from the front, into inserts in the cover's split
+     face. The walls allow it: about 2.8-3.3 mm.
+   - The two hatch screws are already M3 countersunk; they go into inserts.
+   - The pitch axle can't take an insert (its bore is on the split line), so it gets an M3 nut trap from the back.
+   - The lid pivots, horn sockets and stone ring stay M2: there's no room.
+5. **Stronger joints.**
+   - Build the pitch-bearing collar that was designed and never applied (`apply_pitch_bearing.py`, study §21-24): the right-hand stub
+     is today carried by the servo shaft through a 75° scrap of bearing.
+   - Thicken the lower lid's sleeve, which has 0.65 mm of wall (the source calls it "not enough").
+   - Fix the `PIV_CLR` double assignment (0.2 then 0.25), which leaves the stub bush at 0.575 mm.
+6. **Print flat with no supports.**
+   - Hatch: the flat-faced wedge from 1.
+   - Core: bring the fins down to the boss's tangent plane so the ring stands on the bed.
+   - Eyeball: a planar rim, separate glue pins in place of the 0.7 mm tabs, and a 45° cone inside the pole.
+   - Yaw rod: move the crank-end ball pin onto the crank, leaving a plain hole in the rod, so it lies flat.
+   - Lids: a snap-off flat foot on each rim.
+
+   These touch the moving parts, so `verify_c2` lids and gaze must pass after each one.
+
+## Done 2026-12-06: the shape changes (built, not saved)
+
+All six plan items are in `ThirdEye_all_v3_A1_PLA.gcode.3mf` (README.md, "v3"). Two came out short of the plan:
+- the **pitch axle** has no room for a nut trap, so it stays M3 self-tapping;
+- the **yaw rod and both lids still need tree supports**. The rod's joints are at right angles, and the lids are
+  domes with no flat rim. The upper lid now prints upright and the lower lid tilted. Both stand on a real first
+  layer and pass bed_grip, where before they stood on a 0.19 mm edge.
+
+**Saved 2026-12-09** (Kai: "Yes, save it") as Eye Mechanism Small **v66**: the shape changes, the 8 Dec gimbal/crank fixes (SOLID_STUB, YAW_BAND_R, CRANK_PLATE_FILL with an r 3.0 boss fill) and EYE_PIN_FIT, built from source sha f68162f3fb3a. v65 was a save of the v3 build. The master still links v63 until its link is moved.
+
+## Kai, 2026-12-08, after printing the v3 plate
+
+- **Brims off on everything** ("I think that's causing a lot of issues"). Done on the gimbal-and-crank plate.
+- **Yaw crank never printed right.** Fixed in `../eye_fix/`: plate filled down and printed plate down.
+- **Gimbal didn't print in place** (pliers needed). Fixed in `../eye_fix/`: no brim, and the yaw member's band runs
+  0.40 from the ring, was 0.24.
+- **"Thicken the mounting hole" on the gimbal.** Read as the left stub's M3 bore (0.6 mm walls). Made solid in
+  `../eye_fix/`.
+- **Eyeball:** prints much better, but the four glue pins wouldn't go in ("too overrun"): too tight. Then "the I
+  itself would be good": redone in `../eye_fix/` (a shallower closed socket in a thicker wall, a stepped pin).
+- **Lids:** the supports don't come off cleanly, worst on the upper lid's current placement. No new lids needed
+  now; revisit their poses next time they're printed.
+- The "mountain plate" (read: the mounting plate) is good.
+- He is staying on the old all-printed version (v3), not the oak front, for now.
+
+## Kai, 2026-12-09
+
+- **Don't add another eyeball (dome) to plates.** "the eye dome isn't slicing properly, like it causes the supports
+  go a bit funny each time, but it's fine. This version's fine." He has a good one; leave it off future plates.
+- He hasn't printed the master gimbal yet. It's on `../mixed_1209/CrownMix_A1_PLA.gcode.3mf` with a spare.

@@ -1,0 +1,536 @@
+{
+ "job": "tops100",
+ "programs": {
+  "both": {
+   "program": "hardware/cnc/wing_base_stack/nc/tops/tops_4_both_tops_on_plate100x100_T2_T1.cnc",
+   "parts": [
+    {
+     "part": "left top",
+     "step": "hardware/cad/wings/step/left/base_plate_top3_L.step",
+     "turned_deg": 180.0,
+     "moved": [
+      58.0476,
+      19.0364
+     ],
+     "extent_in_blank": [
+      [
+       7.07,
+       7.04
+      ],
+      [
+       67.05,
+       66.89
+      ]
+     ]
+    },
+    {
+     "part": "right top",
+     "step": "hardware/cad/wings/step/base_plate_top3.step",
+     "turned_deg": 90.0,
+     "moved": [
+      66.0706,
+      83.9636
+     ],
+     "extent_in_blank": [
+      [
+       54.07,
+       33.54
+      ],
+      [
+       92.93,
+       92.96
+      ]
+     ]
+    }
+   ],
+   "blank_mm": [
+    100.0,
+    100.0,
+    3.0
+   ],
+   "smallest_blank_mm": [
+    99.1,
+    99.1
+   ],
+   "mount_measured": 10.0,
+   "z": {
+    "zt": 0.0,
+    "z_cb": -2.2,
+    "z_pk": -0.9,
+    "z_skin": -2.0,
+    "z_last": -2.9,
+    "z_thru": -3.3
+   },
+   "cut_order": [
+    "L_top",
+    "R_top"
+   ],
+   "freeing_levels": [
+    -2.225,
+    -2.45,
+    -2.675,
+    -2.9,
+    -3.3
+   ],
+   "time_min": {
+    "total": 31.9,
+    "moves": 29.9,
+    "note": "nc_time.py at the Z1 caps, plus 1 min a tool change; the Carvera figure runs longer"
+   },
+   "feeds_slowed": 221,
+   "method": "0.05 height map of the posted file (flat T1 swept exactly per move, T2 cone) against the STEP up faces; base_nc.run_sim",
+   "checks": {
+    "rapid_near_metal": 0,
+    "rapid_xy_below_2": 0,
+    "rapid_down_below_1": 0,
+    "plunges_into_metal": 0,
+    "overcut_cells": 0,
+    "uncut_cells": 0,
+    "uncut_worst": 0.0,
+    "sheet top_error": [
+     0.0,
+     0.0
+    ],
+    "register pocket floor_error": [
+     0.0,
+     0.0
+    ],
+    "counterbore floors_error": [
+     0.0,
+     0.0
+    ],
+    "through": {
+     "left top 3.4 hole 1": {
+      "cells": 3256,
+      "not_through": 0
+     },
+     "left top 3.4 hole 2": {
+      "cells": 3254,
+      "not_through": 0
+     },
+     "left top 3.4 hole 3": {
+      "cells": 3255,
+      "not_through": 0
+     },
+     "left top 3.4 hole 4": {
+      "cells": 3255,
+      "not_through": 0
+     },
+     "left top 3.4 hole 5": {
+      "cells": 3255,
+      "not_through": 0
+     },
+     "left top 8.5 bore": {
+      "cells": 21737,
+      "not_through": 0
+     },
+     "left top servo window": {
+      "cells": 129351,
+      "not_through": 0
+     },
+     "right top 3.4 hole 1": {
+      "cells": 3256,
+      "not_through": 0
+     },
+     "right top 3.4 hole 2": {
+      "cells": 3254,
+      "not_through": 0
+     },
+     "right top 3.4 hole 3": {
+      "cells": 3255,
+      "not_through": 0
+     },
+     "right top 3.4 hole 4": {
+      "cells": 3255,
+      "not_through": 0
+     },
+     "right top 3.4 hole 5": {
+      "cells": 3255,
+      "not_through": 0
+     },
+     "right top 8.5 bore": {
+      "cells": 21751,
+      "not_through": 0
+     },
+     "right top servo window": {
+      "cells": 129352,
+      "not_through": 0
+     },
+     "left top outline, all round": {
+      "cells": 8306,
+      "not_through": 0
+     },
+     "right top outline, all round": {
+      "cells": 6352,
+      "not_through": 0
+     }
+    },
+    "pieces_at_end": {
+     "frame": 1,
+     "parts": 2,
+     "loose": []
+    },
+    "held_until_last_lap": {
+     "left top": {
+      "held_before_last_lap": true,
+      "pieces_before_last_lap": 1,
+      "centre": [
+       33.91,
+       34.37
+      ]
+     },
+     "right top": {
+      "held_before_last_lap": true,
+      "pieces_before_last_lap": 2,
+      "centre": [
+       72.72,
+       62.6
+      ]
+     }
+    },
+    "clamp_spots": {
+     "front-left": {
+      "spot": "X 0.0..10.0 Y 0.0..10.0",
+      "cells_cut_within_2_of_it": 0
+     },
+     "front-right": {
+      "spot": "X 90.0..100.0 Y 0.0..10.0",
+      "cells_cut_within_2_of_it": 0
+     },
+     "back-left": {
+      "spot": "X 0.0..10.0 Y 90.0..100.0",
+      "cells_cut_within_2_of_it": 0
+     },
+     "back-right": {
+      "spot": "X 90.0..100.0 Y 90.0..100.0",
+      "cells_cut_within_2_of_it": 0
+     }
+    },
+    "front_back_margins_cut_cells": 0,
+    "left_over": [
+     [
+      0.0,
+      71.5,
+      49.9,
+      100.0
+     ],
+     [
+      72.0,
+      0.0,
+      100.0,
+      28.9
+     ],
+     [
+      0.0,
+      0.0,
+      15.9,
+      29.4
+     ]
+    ],
+    "side_margins_cut_cells": 0,
+    "web_between_channels": {
+     "left top / right top": 2.229
+    },
+    "T2_marks": [
+     {
+      "at": [
+       34.0476,
+       10.6364,
+       -2.7
+      ],
+      "off_centre": 0.0
+     },
+     {
+      "at": [
+       34.0476,
+       38.4364,
+       -2.7
+      ],
+      "off_centre": 0.0
+     },
+     {
+      "at": [
+       57.6706,
+       59.9636,
+       -2.7
+      ],
+      "off_centre": 0.0
+     },
+     {
+      "at": [
+       85.4706,
+       59.9636,
+       -2.7
+      ],
+      "off_centre": 0.0
+     }
+    ],
+    "T2_mark_depths_wanted": {
+     "L_top": -2.7,
+     "R_top": -2.7
+    },
+    "T2_peck_max": 0.3,
+    "pocket_vs_step": {
+     "L_top": {
+      "step_pocket_cells": 45870,
+      "cam_pocket_cells": 45870,
+      "xor_cells": 0
+     },
+     "R_top": {
+      "step_pocket_cells": 45877,
+      "cam_pocket_cells": 45877,
+      "xor_cells": 0
+     }
+    },
+    "T1_reach": {
+     "deepest": -3.3,
+     "flute": 12.0,
+     "engaged_max": 3.3,
+     "collet_nut_over_top_at_deepest": 16.7
+    },
+    "T2_reach": {
+     "deepest": -2.7,
+     "cone": 5.4,
+     "engaged_max": 2.7
+    },
+    "loads_mm3_per_turn": {
+     "left top outline channel, 4.4 wide, 4 levels of 0.50 to Z-2.": {
+      "worst": 0.066,
+      "file_line": 2087,
+      "F": 480,
+      "move_mm": 0.091
+     },
+     "right top outline channel, 4.4 wide, 4 levels of 0.50 to Z-2": {
+      "worst": 0.0659,
+      "file_line": 7111,
+      "F": 470,
+      "move_mm": 0.101
+     },
+     "left top outline finishing lap at Z-2.000, climb, F1200, 120": {
+      "worst": 0.0658,
+      "file_line": 4712,
+      "F": 1190,
+      "move_mm": 0.196
+     },
+     "right top register pocket, 10.10 wide = mount 10.00 + 0.10, ": {
+      "worst": 0.0655,
+      "file_line": 6134,
+      "F": 680,
+      "move_mm": 0.099
+     },
+     "left top register pocket, 10.10 wide = mount 10.00 + 0.10, 0": {
+      "worst": 0.062,
+      "file_line": 646,
+      "F": 1200,
+      "move_mm": 0.45
+     },
+     "right top outline finishing lap at Z-2.000, climb, F1200, 12": {
+      "worst": 0.0612,
+      "file_line": 8864,
+      "F": 1200,
+      "move_mm": 0.196
+     },
+     "right top servo window 24.3 x 13.7, R 1.65 corners, pocketed": {
+      "worst": 0.0541,
+      "file_line": 6255,
+      "F": 500,
+      "move_mm": 1.136
+     },
+     "left top servo window 24.3 x 13.7, R 1.65 corners, pocketed ": {
+      "worst": 0.054,
+      "file_line": 983,
+      "F": 500,
+      "move_mm": 1.136
+     },
+     "left top freeing lap, Z-2.225 to Z-2.450, F500": {
+      "worst": 0.0436,
+      "file_line": 10739,
+      "F": 500,
+      "move_mm": 0.011
+     },
+     "left top freeing lap, Z-2.450 to Z-2.675, F500": {
+      "worst": 0.0436,
+      "file_line": 11841,
+      "F": 500,
+      "move_mm": 0.011
+     },
+     "left top freeing lap, Z-2.675 to Z-2.900, F500": {
+      "worst": 0.0436,
+      "file_line": 12943,
+      "F": 500,
+      "move_mm": 0.011
+     },
+     "left top freeing LAST LAP - through into the tape, the part ": {
+      "worst": 0.0386,
+      "file_line": 14045,
+      "F": 500,
+      "move_mm": 0.011
+     }
+    },
+    "load_moves": {
+     "cutting_moves": 15558,
+     "over_limit": 0,
+     "over_0_08": 0,
+     "limit": 0.066,
+     "worst": 0.066
+    },
+    "zero_off_audit": {
+     "X-0.5 Y-0.5 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     },
+     "X+0.5 Y-0.5 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     },
+     "X-0.5 Y+0.5 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     },
+     "X+0.5 Y+0.5 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     },
+     "X+0.5 Y+0.0 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     },
+     "X+0.0 Y+0.5 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     }
+    },
+    "travel": "holes_nc.write_program: every move within the blank (+2.5 X, +4.5 Y), Z -3.35..20"
+   },
+   "problems": [],
+   "picture": "hardware/cnc/wing_base_stack/sheet_tops100_both.png",
+   "stack": {
+    "posted_programs": {
+     "right": {
+      "reference": "R_top in tops_1_both_tops_T2_T1.cnc",
+      "largest_difference_mm": {
+       "R_top in tops_1_both_tops_T2_T1.cnc": {
+        "holes_3_4": 0.0,
+        "bore_8_5": 0.0,
+        "bore_8_5_lap_r": 2.6625,
+        "window_lap": 0.0,
+        "outline_last_lap": 0.0
+       },
+       "R_top in tops_2_right_top_alone_T2_T1.cnc": {
+        "holes_3_4": 0.0,
+        "bore_8_5": 0.0,
+        "bore_8_5_lap_r": 2.6625,
+        "window_lap": 0.0,
+        "outline_last_lap": 0.0
+       },
+       "R_mid in layers2_1_all_four_2mm_T2_T1.cnc": {
+        "holes_3_4": 0.0,
+        "bore_8_5": 0.0,
+        "bore_8_5_lap_r": 2.6625,
+        "window_lap": 0.0,
+        "outline_last_lap": 0.0
+       },
+       "R_bot in layers2_1_all_four_2mm_T2_T1.cnc": {
+        "holes_3_4": 0.0,
+        "bore_8_5": 0.0,
+        "bore_8_5_lap_r": 2.6625,
+        "window_lap": 0.0,
+        "outline_last_lap": 0.0
+       },
+       "R_mid in layers2_2_right_mid_alone_T2_T1.cnc": {
+        "holes_3_4": 0.0,
+        "bore_8_5": 0.0,
+        "bore_8_5_lap_r": 2.6625,
+        "window_lap": 0.0,
+        "outline_last_lap": 0.0
+       },
+       "R_bot in layers2_3_right_bot_alone_T2_T1.cnc": {
+        "holes_3_4": 0.0,
+        "bore_8_5": 0.0,
+        "bore_8_5_lap_r": 2.6625,
+        "window_lap": 0.0,
+        "outline_last_lap": 0.0
+       },
+       "R_top in tops_4_both_tops_on_plate100x100_T2_T1.cnc": {
+        "holes_3_4": 0.0001,
+        "bore_8_5": 0.0001,
+        "bore_8_5_lap_r": 2.6625,
+        "window_lap": 0.0001,
+        "outline_last_lap": 0.0001
+       }
+      }
+     },
+     "left": {
+      "reference": "L_top in tops_1_both_tops_T2_T1.cnc",
+      "largest_difference_mm": {
+       "L_top in tops_1_both_tops_T2_T1.cnc": {
+        "holes_3_4": 0.0,
+        "bore_8_5": 0.0,
+        "bore_8_5_lap_r": 2.6625,
+        "window_lap": 0.0,
+        "outline_last_lap": 0.0
+       },
+       "L_top in tops_3_left_top_alone_T2_T1.cnc": {
+        "holes_3_4": 0.0,
+        "bore_8_5": 0.0,
+        "bore_8_5_lap_r": 2.6625,
+        "window_lap": 0.0,
+        "outline_last_lap": 0.0
+       },
+       "L_mid in layers2_1_all_four_2mm_T2_T1.cnc": {
+        "holes_3_4": 0.0,
+        "bore_8_5": 0.0,
+        "bore_8_5_lap_r": 2.6625,
+        "window_lap": 0.0,
+        "outline_last_lap": 0.0
+       },
+       "L_bot in layers2_1_all_four_2mm_T2_T1.cnc": {
+        "holes_3_4": 0.0,
+        "bore_8_5": 0.0,
+        "bore_8_5_lap_r": 2.6625,
+        "window_lap": 0.0,
+        "outline_last_lap": 0.0
+       },
+       "L_mid in layers2_4_left_mid_alone_T2_T1.cnc": {
+        "holes_3_4": 0.0,
+        "bore_8_5": 0.0,
+        "bore_8_5_lap_r": 2.6625,
+        "window_lap": 0.0,
+        "outline_last_lap": 0.0
+       },
+       "L_bot in layers2_5_left_bot_alone_T2_T1.cnc": {
+        "holes_3_4": 0.0,
+        "bore_8_5": 0.0,
+        "bore_8_5_lap_r": 2.6625,
+        "window_lap": 0.0,
+        "outline_last_lap": 0.0
+       },
+       "L_top in tops_4_both_tops_on_plate100x100_T2_T1.cnc": {
+        "holes_3_4": 0.0001,
+        "bore_8_5": 0.0001,
+        "bore_8_5_lap_r": 2.6625,
+        "window_lap": 0.0001,
+        "outline_last_lap": 0.0001
+       }
+      }
+     }
+    },
+    "problems": [],
+    "tolerance_mm": 0.02,
+    "how": "as check_stack.json: this file read back and compared, in each part own frame, with the reviewed files already in nc/"
+   }
+  }
+ }
+}

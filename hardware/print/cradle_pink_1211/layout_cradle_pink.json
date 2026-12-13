@@ -1,0 +1,26 @@
+{
+ "POS": {
+  "cradle_pink": [
+   0,
+   0
+  ]
+ },
+ "OVR": {
+  "cradle_pink": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "tree_support_auto_brim": "0",
+   "tree_support_brim_width": "0",
+   "support_object_first_layer_gap": "5.2",
+   "wall_loops": "3",
+   "support_object_xy_distance": "0.5"
+  }
+ },
+ "AT": [
+  105,
+  100
+ ],
+ "title": "Pink stone cradle 2026-12-11"
+}

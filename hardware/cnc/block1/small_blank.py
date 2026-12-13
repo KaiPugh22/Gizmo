@@ -251,7 +251,7 @@ def build():
     H.write_program(os.path.join(OUT, "small_TOP.cnc"), A)
     H.write_program(os.path.join(OUT, "small_BOTTOM.cnc"), B)
     rep = dict(order=order, block=[W, L, T], top="small_TOP.cnc", bottom="small_BOTTOM.cnc",
-               safe_entries=[len([q for q in plA if q != "_patch"]), len([q for q in plB if q != "_patch"])],
+               safe_entries=[len([q for q in plA if isinstance(q, int)]), len([q for q in plB if isinstance(q, int)])],
                slowed=[len(slA), len(slB)], other_rapids_into_wood=[len(otA), len(otB)])
     json.dump(rep, open(os.path.join(OUT, "small.json"), "w"), indent=1); print(rep)
 
@@ -288,7 +288,7 @@ def touchup():
     pl, ot, sl = H.analyse(A, lambda x, y: (x, y), surf=surf)
     A = H.make_safe(A, pl, ot, sl)
     H.write_program(os.path.join(OUT, "small_TOP_finish3d.cnc"), A)
-    print("touch-up: safe entries %d, slowed %d, rapids into wood %d" % (len([q for q in pl if q != "_patch"]), len(sl), len(ot)))
+    print("touch-up: safe entries %d, slowed %d, rapids into wood %d" % (len([q for q in pl if isinstance(q, int)]), len(sl), len(ot)))
 
 
 if __name__ == "__main__":

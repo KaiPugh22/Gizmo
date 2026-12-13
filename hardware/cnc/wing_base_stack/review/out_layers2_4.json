@@ -1,0 +1,226 @@
+{
+ "file": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/wing_base_stack/review/../nc/layers2/layers2_4_left_mid_alone_T2_T1.cnc",
+ "blank": [
+  73.2,
+  83.1,
+  2.0
+ ],
+ "layer": "mid",
+ "problems": [
+  "load over 0.0715 mm3/turn: [(0.0752, 561, 200.0, 'left mid servo window 24.3 x 13.7, R 1.65 corners, pocketed '), (0.0737, 670, 200.0, 'left mid servo window 24.3 x 13.7, R 1.65 corners, pocketed '), (0.0671, 994, 190.0, 'left mid servo window 24.3 x 13.7, R 1.65 corners, pocketed ')]"
+ ],
+ "sim_s": 5.3,
+ "bad_comments": [],
+ "air_feed_cuts_F600_or_Z": [],
+ "load_max": [
+  [
+   0.0752,
+   561,
+   200.0,
+   "left mid servo window 24.3 x 13.7, R 1.65 corners, pocketed "
+  ],
+  [
+   0.0737,
+   670,
+   200.0,
+   "left mid servo window 24.3 x 13.7, R 1.65 corners, pocketed "
+  ],
+  [
+   0.0671,
+   994,
+   190.0,
+   "left mid servo window 24.3 x 13.7, R 1.65 corners, pocketed "
+  ],
+  [
+   0.0662,
+   1417,
+   490.0,
+   "left mid outline channel, 4.4 wide, 2 levels of 0.50 to Z-1."
+  ],
+  [
+   0.0658,
+   1351,
+   480.0,
+   "left mid outline channel, 4.4 wide, 2 levels of 0.50 to Z-1."
+  ]
+ ],
+ "rpm": [
+  12000.0
+ ],
+ "tools": [
+  1,
+  2
+ ],
+ "zmin": -2.3,
+ "minutes_feed_only": 9.8,
+ "cut_cells_within_2_of_side": 0,
+ "cut_cells_within_clamp_band_plus_2": 0,
+ "cut_extent": [
+  2.04,
+  71.08,
+  7.06,
+  75.96
+ ],
+ "frame_pieces": 1,
+ "loose_pieces_mm2": [
+  1662.1
+ ],
+ "parts": {
+  "L_mid": {
+   "fit_rms_hole_centres": 0.0011,
+   "mirrored": false,
+   "angle": 0.0,
+   "piece_mm2": 1662.1,
+   "overcut_xy_max": 0.03,
+   "left_xy_max": 0.03,
+   "floor_0.0": [
+    0.0,
+    0.0,
+    1799374
+   ],
+   "top_face": [
+    -2.3,
+    0.0
+   ],
+   "marks": [
+    {
+     "off": 0.001,
+     "depth": -0.6,
+     "mark_dia": 0.6,
+     "disk_rest": [
+      -0.045,
+      0.0
+     ]
+    },
+    {
+     "off": 0.0,
+     "depth": -0.6,
+     "mark_dia": 0.6,
+     "disk_rest": [
+      -0.043,
+      0.0
+     ]
+    }
+   ],
+   "feats_own_frame": {
+    "h34_0": [
+     5.5009,
+     -5.0002
+    ],
+    "h34_1": [
+     5.5004,
+     5.0008
+    ],
+    "h34_2": [
+     11.9999,
+     -0.0013
+    ],
+    "h34_3": [
+     44.1588,
+     -38.2057
+    ],
+    "h34_4": [
+     44.3169,
+     -44.2052
+    ],
+    "h85_0": [
+     -0.0001,
+     -0.0005
+    ],
+    "window_0": [
+     23.9998,
+     -5.5088,
+     330.15
+    ],
+    "outline_centroid": [
+     23.5292,
+     -13.8594,
+     2094.3
+    ],
+    "outline_centroid_step": [
+     23.5298,
+     -13.8599,
+     2094.3
+    ]
+   },
+   "placed_origin": [
+    15.575,
+    59.426
+   ]
+  }
+ },
+ "cut_regions": 3,
+ "min_web_between_cut_regions": 4.74,
+ "last_laps": [
+  "(left mid freeing LAST LAP - through int"
+ ],
+ "non_freeing_comments_after_freeing_start": [
+  "(PART left mid)",
+  "(left mid 3.4 hole 1 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-2.300, out every 1.0)",
+  "(left mid 3.4 hole 2 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-2.300, out every 1.0)",
+  "(left mid 3.4 hole 3 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-2.300, out every 1.0)",
+  "(left mid 3.4 hole 4 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z0.000 to Z-2.300, out every 1.0)"
+ ],
+ "held_snapshots": [
+  {
+   "line": 47,
+   "what": "(T1 - Makera single-flute O-flute 3.175 x 12, alum",
+   "pieces_not_frame_mm2": [],
+   "held": {
+    "L_mid": true
+   }
+  },
+  {
+   "line": 5707,
+   "what": "(left mid freeing LAST LAP - through into the tape",
+   "pieces_not_frame_mm2": [],
+   "held": {
+    "L_mid": true
+   }
+  }
+ ],
+ "zero_off": {
+  "(0.5, 0, -0.5)": {
+   "rapid_hits": [],
+   "plunges": [],
+   "air_cuts": [],
+   "clamp_band_cells": 0,
+   "load_max": 0.1279
+  },
+  "(0, 0.5, -0.5)": {
+   "rapid_hits": [],
+   "plunges": [],
+   "air_cuts": [],
+   "clamp_band_cells": 0,
+   "load_max": 0.1287
+  },
+  "(0.5, 0.5, -0.5)": {
+   "rapid_hits": [],
+   "plunges": [],
+   "air_cuts": [],
+   "clamp_band_cells": 0,
+   "load_max": 0.1303
+  },
+  "(-0.5, -0.5, -0.5)": {
+   "rapid_hits": [],
+   "plunges": [],
+   "air_cuts": [],
+   "clamp_band_cells": 0,
+   "load_max": 0.1323
+  },
+  "(-0.5, 0.5, 0)": {
+   "rapid_hits": [],
+   "plunges": [],
+   "air_cuts": [],
+   "clamp_band_cells": 0,
+   "load_max": 0.0706
+  },
+  "(0, 0, -0.5)": {
+   "rapid_hits": [],
+   "plunges": [],
+   "air_cuts": [],
+   "clamp_band_cells": 0,
+   "load_max": 0.1287
+  }
+ }
+}

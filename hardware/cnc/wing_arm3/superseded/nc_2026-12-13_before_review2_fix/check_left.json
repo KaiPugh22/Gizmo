@@ -1,0 +1,412 @@
+{
+ "job": "left",
+ "blank_mm": [
+  86.0,
+  54.0,
+  3.0
+ ],
+ "sheet_runs_as_built": [
+  2.85,
+  3.1
+ ],
+ "parts": [
+  {
+   "name": "left L1",
+   "source": "hardware/cad/wings/whatif/arm_metal_2026-12-13/A3_3mm_sheet/step/arm_L1_3mm_cut_pose.step",
+   "at": [
+    9.0,
+    7.75
+   ],
+   "centre": [
+    23.7,
+    25.0
+   ]
+  },
+  {
+   "name": "left L2",
+   "source": "hardware/cad/wings/whatif/arm_metal_2026-12-13/A3_3mm_sheet/step/arm_L2_left_3mm_cut_pose.step",
+   "at": [
+    47.6,
+    7.75
+   ],
+   "centre": [
+    62.3,
+    25.0
+   ]
+  }
+ ],
+ "clamps": "front-left X0..12 Y0..12, front-right X74..86 Y0..12, back-left X0..8 Y46..54, back-right X78..86 Y46..54",
+ "clamp_max_height": 14.0,
+ "programs": {
+  "A": "hardware/cnc/wing_arm3/nc/left/arm3_left_A_holes_windows_csk_deburr_light_T9_T3_T1.cnc",
+  "C": "hardware/cnc/wing_arm3/nc/left/arm3_left_C_outlines_LAST_T1.cnc",
+  "ALL": "hardware/cnc/wing_arm3/nc/left/arm3_left_ALL_IN_ONE_T9_T3_T1.cnc"
+ },
+ "time": {
+  "A": {
+   "cutting_min": 51.5,
+   "tool_loads": 3
+  },
+  "C": {
+   "cutting_min": 5.8,
+   "tool_loads": 1
+  },
+  "ALL": {
+   "cutting_min": 57.3,
+   "tool_loads": 3
+  }
+ },
+ "countersink_passes": {
+  "left L2": [
+   [
+    [
+     0.2,
+     2.9
+    ],
+    [
+     0.4,
+     2.7
+    ],
+    [
+     0.6,
+     2.5
+    ],
+    [
+     0.8,
+     2.3
+    ],
+    [
+     1.0,
+     2.1
+    ],
+    [
+     1.2,
+     1.9
+    ],
+    [
+     1.4,
+     1.7
+    ],
+    [
+     1.45,
+     1.65
+    ]
+   ],
+   [
+    [
+     0.2,
+     2.9
+    ],
+    [
+     0.4,
+     2.7
+    ],
+    [
+     0.6,
+     2.5
+    ],
+    [
+     0.8,
+     2.3
+    ],
+    [
+     1.0,
+     2.1
+    ],
+    [
+     1.2,
+     1.9
+    ],
+    [
+     1.4,
+     1.7
+    ],
+    [
+     1.45,
+     1.65
+    ]
+   ]
+  ]
+ },
+ "checks": {
+  "features": {
+   "left L1": {
+    "holes": [
+     3.4,
+     3.4,
+     3.4
+    ],
+    "t9_window_corner_r": [
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "hex_af": null,
+    "hex_corner_r": null,
+    "necks": [
+     3.6,
+     3.6
+    ],
+    "countersinks": [],
+    "L1_reading_vs_step_mm2": 0.0714,
+    "t1_corners": {
+     "outline_arcs": [
+      1.65,
+      1.65
+     ],
+     "outline_sharp_concave": 0,
+     "light_arcs": [
+      1.65,
+      1.65,
+      1.65,
+      1.65
+     ],
+     "light_sharp_concave": 0
+    }
+   },
+   "left L2": {
+    "holes": [
+     3.4,
+     3.4
+    ],
+    "t9_window_corner_r": [
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "hex_af": 5.9,
+    "hex_corner_r": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "necks": [],
+    "countersinks": [
+     [
+      6.3,
+      1.45
+     ],
+     [
+      6.3,
+      1.45
+     ]
+    ],
+    "L1_reading_vs_step_mm2": null,
+    "t1_corners": {
+     "outline_arcs": [
+      1.65,
+      1.65
+     ],
+     "outline_sharp_concave": 0,
+     "light_arcs": [
+      1.65,
+      1.65,
+      1.65,
+      1.65
+     ],
+     "light_sharp_concave": 0
+    }
+   }
+  },
+  "rules": {
+   "A": {
+    "z_feed_max": 600,
+    "feed_max": 1200,
+    "rpm_max": 12000,
+    "problems": []
+   },
+   "C": {
+    "z_feed_max": 200,
+    "feed_max": 1200,
+    "rpm_max": 12000,
+    "problems": []
+   },
+   "ALL": {
+    "z_feed_max": 600,
+    "feed_max": 1200,
+    "rpm_max": 12000,
+    "problems": []
+   }
+  },
+  "A_plus_C_moves_equal_ALL": true,
+  "rapids": {
+   "xy_below_Z2": 0,
+   "ending_below_Z1": 0
+  },
+  "deepest": {
+   "T9": -3.15,
+   "T3": -1.45,
+   "T1": -3.15
+  },
+  "T3_shank_least_mm": 0.6,
+  "gouge_pixels": 0,
+  "gouge_worst_mm": 0.0,
+  "not_through_pixels": 0,
+  "L2_deburr_depth_at_edge_mm": {
+   "left L2": [
+    0.3,
+    3.221
+   ]
+  },
+  "walls": {
+   "T1_least_clearance_mm": -0.0,
+   "T9_least_clearance_mm": -0.0,
+   "through_all_round_worst_mm": {
+    "outline T1": 0.0035,
+    "lightening window T1": 0.0021,
+    "holes T9": 0.0002,
+    "L1 windows and necks T9": 0.0002,
+    "windows and hex T9": 0.0001
+   }
+  },
+  "clamp_corner_squares_mm": {
+   "front-left": 11.5,
+   "front-right": 11.5,
+   "back-left": 8.0,
+   "back-right": 8.0
+  },
+  "cut_least_to_edges_mm": {
+   "x0": 5.7,
+   "x1": 5.7,
+   "y0": 4.45,
+   "y1": 8.45
+  },
+  "least_web_between_channels_mm": 2.55,
+  "zero_off_audit": {
+   "runs": [
+    {
+     "offset": [
+      0.5,
+      0,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": 0.6,
+     "worst": []
+    },
+    {
+     "offset": [
+      -0.5,
+      0,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": 0.6,
+     "worst": []
+    },
+    {
+     "offset": [
+      0,
+      0.5,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": 0.6,
+     "worst": []
+    },
+    {
+     "offset": [
+      0,
+      -0.5,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": 0.6,
+     "worst": []
+    },
+    {
+     "offset": [
+      0,
+      0,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": -0.006,
+     "worst": []
+    },
+    {
+     "offset": [
+      0.5,
+      0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": -0.006,
+     "worst": []
+    },
+    {
+     "offset": [
+      -0.5,
+      -0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": -0.006,
+     "worst": []
+    },
+    {
+     "offset": [
+      0.5,
+      -0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": -0.006,
+     "worst": []
+    },
+    {
+     "offset": [
+      -0.5,
+      0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": -0.006,
+     "worst": []
+    }
+   ],
+   "accepted": "Z0 touched off 0.5 low: the countersinks go 0.5 deeper and T3 shank touches the rim by 0.006 at worst, as on the clamps_3mm job"
+  }
+ },
+ "problems": [],
+ "picture": "hardware/cnc/wing_arm3/sheet_left.png"
+}

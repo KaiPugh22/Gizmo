@@ -1,0 +1,214 @@
+{
+ "POS": {
+  "pendant_back": [
+   5,
+   5
+  ],
+  "saddle": [
+   68,
+   5
+  ],
+  "cradle_green": [
+   109,
+   5
+  ],
+  "cradle_yellow": [
+   151,
+   5
+  ],
+  "cradle_gray": [
+   109,
+   54
+  ],
+  "cradle_pink": [
+   151,
+   54
+  ],
+  "led_cap_1": [
+   109,
+   102
+  ],
+  "led_cap_2": [
+   151,
+   102
+  ],
+  "led_cap_3": [
+   193,
+   5
+  ],
+  "led_cap_4": [
+   193,
+   42
+  ],
+  "pitch_seat": [
+   195,
+   84
+  ],
+  "pitch_seat_2": [
+   195,
+   106
+  ],
+  "eyeball_pin_1": [
+   215,
+   84
+  ],
+  "eyeball_pin_2": [
+   215,
+   98
+  ],
+  "eyeball_pin_3": [
+   215,
+   112
+  ],
+  "eyeball_pin_4": [
+   215,
+   126
+  ]
+ },
+ "OVR": {
+  "pendant_back": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0"
+  },
+  "saddle": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "tree_support_auto_brim": "0",
+   "tree_support_brim_width": "0",
+   "support_object_first_layer_gap": "1.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "cradle_green": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "tree_support_auto_brim": "0",
+   "tree_support_brim_width": "0",
+   "support_object_first_layer_gap": "1.2",
+   "wall_loops": "3",
+   "support_object_xy_distance": "0.5"
+  },
+  "cradle_yellow": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "tree_support_auto_brim": "0",
+   "tree_support_brim_width": "0",
+   "support_object_first_layer_gap": "1.2",
+   "wall_loops": "3",
+   "support_object_xy_distance": "0.5"
+  },
+  "cradle_gray": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "tree_support_auto_brim": "0",
+   "tree_support_brim_width": "0",
+   "support_object_first_layer_gap": "1.2",
+   "wall_loops": "3",
+   "support_object_xy_distance": "0.5"
+  },
+  "cradle_pink": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "tree_support_auto_brim": "0",
+   "tree_support_brim_width": "0",
+   "support_object_first_layer_gap": "1.2",
+   "wall_loops": "3",
+   "support_object_xy_distance": "0.5"
+  },
+  "led_cap_1": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0"
+  },
+  "led_cap_2": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0"
+  },
+  "led_cap_3": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0"
+  },
+  "led_cap_4": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0"
+  },
+  "pitch_seat": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "tree_support_auto_brim": "0",
+   "tree_support_brim_width": "0",
+   "support_object_first_layer_gap": "1.2",
+   "support_critical_regions_only": "1",
+   "wall_loops": "3"
+  },
+  "pitch_seat_2": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "tree_support_auto_brim": "0",
+   "tree_support_brim_width": "0",
+   "support_object_first_layer_gap": "1.2",
+   "support_critical_regions_only": "1",
+   "wall_loops": "3"
+  },
+  "eyeball_pin_1": {
+   "brim_type": "outer_only",
+   "brim_width": "3",
+   "enable_support": "0"
+  },
+  "eyeball_pin_2": {
+   "brim_type": "outer_only",
+   "brim_width": "3",
+   "enable_support": "0"
+  },
+  "eyeball_pin_3": {
+   "brim_type": "outer_only",
+   "brim_width": "3",
+   "enable_support": "0"
+  },
+  "eyeball_pin_4": {
+   "brim_type": "outer_only",
+   "brim_width": "3",
+   "enable_support": "0"
+  }
+ },
+ "BLOCKERS": {
+  "saddle": [
+   [
+    15.5,
+    23.5,
+    28.5,
+    33.6,
+    8.4,
+    15.0
+   ],
+   [
+    15.5,
+    23.5,
+    61.4,
+    66.6,
+    8.4,
+    15.0
+   ]
+  ]
+ },
+ "title": "Crown bits 2026-12-09: pendant back (milled shell), 4 stone cradles + 4 LED caps, 2 pitch seats, saddle, 4 eyeball pins (5 mm brims, 3 on pins)"
+}

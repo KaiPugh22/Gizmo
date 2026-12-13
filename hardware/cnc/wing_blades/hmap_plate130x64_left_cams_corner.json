@@ -1,0 +1,210 @@
+{
+ "build": "plate130x64_left_cams_corner",
+ "grid": 0.025,
+ "rigid": [
+  {
+   "plate": "left middle",
+   "area_step": 784.352,
+   "area_placed": 784.352,
+   "hole_gap_step": 18.0,
+   "hole_gap_placed": 18.0,
+   "hole_d": [
+    3.4,
+    3.4
+   ],
+   "same_hand": true,
+   "centre": [
+    22.07,
+    26.23
+   ]
+  },
+  {
+   "plate": "left lower",
+   "area_step": 766.368,
+   "area_placed": 766.368,
+   "hole_gap_step": 18.0,
+   "hole_gap_placed": 18.0,
+   "hole_d": [
+    3.4,
+    3.4
+   ],
+   "same_hand": true,
+   "centre": [
+    63.28,
+    26.23
+   ]
+  },
+  {
+   "plate": "left leading",
+   "area_step": 912.892,
+   "area_placed": 912.892,
+   "hole_gap_step": 18.0,
+   "hole_gap_placed": 18.0,
+   "hole_d": [
+    3.0,
+    3.0
+   ],
+   "same_hand": true,
+   "centre": [
+    106.63,
+    24.6
+   ]
+  }
+ ],
+ "programs": {
+  "ALL": {
+   "text_problems": [],
+   "F_max": 1200.0,
+   "S_max": 12000.0,
+   "Z_feed_max_G1": 200.0,
+   "T9_lifts_per_hole": {
+    "93.097,11.125": [
+     -0.5,
+     -1.0,
+     -1.5,
+     -2.0,
+     -2.15
+    ],
+    "111.097,11.125": [
+     -0.5,
+     -1.0,
+     -1.5,
+     -2.0,
+     -2.15
+    ]
+   },
+   "rapids_into_stock": 0,
+   "feed_entries": 44,
+   "deepest": {
+    "T9": -2.15,
+    "T1": -2.15
+   },
+   "exact_centres_inside_material": 0,
+   "exact_max_penetration_mm": 0.0004,
+   "exact_wall_reach_worst_mm": {
+    "guide": 0.0035,
+    "cam": 0.0004,
+    "3.4 hole T1": 0.0004,
+    "outline": 0.0001,
+    "3.0 hole T9": 0.0002
+   },
+   "max_penetration_into_part_mm": 0.0559,
+   "gouge_cells_deeper_than_0.05": 0,
+   "want_through_cells": 1960196,
+   "not_through_cells": 0,
+   "not_through_where": [],
+   "cut_outside_stock_cells": 0,
+   "least_cut_to_stock_edge_mm": 1.6,
+   "cut_extent_xy": [
+    1.56,
+    1.56,
+    127.69,
+    47.64
+   ],
+   "cuts_clear_of_clamp_spots": true,
+   "parts_freed": [
+    {
+     "plate": "left middle",
+     "components": 1,
+     "touches_frame": false
+    },
+    {
+     "plate": "left lower",
+     "components": 1,
+     "touches_frame": false
+    },
+    {
+     "plate": "left leading",
+     "components": 1,
+     "touches_frame": false
+    }
+   ],
+   "ok": true
+  },
+  "A": {
+   "text_problems": [],
+   "F_max": 1200.0,
+   "S_max": 12000.0,
+   "Z_feed_max_G1": 200.0,
+   "T9_lifts_per_hole": {
+    "93.097,11.125": [
+     -0.5,
+     -1.0,
+     -1.5,
+     -2.0,
+     -2.15
+    ],
+    "111.097,11.125": [
+     -0.5,
+     -1.0,
+     -1.5,
+     -2.0,
+     -2.15
+    ]
+   },
+   "rapids_into_stock": 0,
+   "feed_entries": 23,
+   "deepest": {
+    "T9": -2.15,
+    "T1": -2.15
+   },
+   "exact_centres_inside_material": 0,
+   "exact_max_penetration_mm": 0.0004,
+   "exact_wall_reach_worst_mm": {
+    "guide": 0.0035,
+    "cam": 0.0004,
+    "3.4 hole T1": 0.0004,
+    "3.0 hole T9": 0.0002
+   },
+   "max_penetration_into_part_mm": 0.025,
+   "gouge_cells_deeper_than_0.05": 0,
+   "want_through_cells": 1390757,
+   "not_through_cells": 0,
+   "not_through_where": [],
+   "outline_ring_through_frac_in_A": 0.0,
+   "cut_outside_stock_cells": 0,
+   "least_cut_to_stock_edge_mm": 7.425,
+   "cut_extent_xy": [
+    7.39,
+    9.44,
+    119.86,
+    43.01
+   ],
+   "cuts_clear_of_clamp_spots": true,
+   "ok": true
+  },
+  "C": {
+   "text_problems": [],
+   "F_max": 1200.0,
+   "S_max": 12000.0,
+   "Z_feed_max_G1": 200.0,
+   "rapids_into_stock": 0,
+   "feed_entries": 21,
+   "deepest": {
+    "T1": -2.15
+   },
+   "exact_centres_inside_material": 0,
+   "exact_max_penetration_mm": 0.0001,
+   "exact_wall_reach_worst_mm": {
+    "outline": 0.0001
+   },
+   "max_penetration_into_part_mm": 0.0559,
+   "gouge_cells_deeper_than_0.05": 0,
+   "want_through_cells": 569439,
+   "not_through_cells": 0,
+   "not_through_where": [],
+   "cut_outside_stock_cells": 0,
+   "least_cut_to_stock_edge_mm": 1.6,
+   "cut_extent_xy": [
+    1.56,
+    1.56,
+    127.69,
+    47.64
+   ],
+   "cuts_clear_of_clamp_spots": true,
+   "ok": true
+  }
+ },
+ "rigid_ok": true,
+ "ok": true
+}

@@ -1,0 +1,118 @@
+{
+ "block": [
+  72.6,
+  105.0,
+  21.5
+ ],
+ "parts": {
+  "plate1_L": {
+   "rot_deg": 180,
+   "offset_xy": [
+    97.253,
+    143.486
+   ],
+   "frame_rows": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     -0.479425,
+     -0.877583,
+     0.0
+    ],
+    [
+     0.877583,
+     -0.479425,
+     0.0
+    ]
+   ],
+   "centre_in_frame": [
+    4.397319481068745,
+    -18.026389015310166,
+    -88.13954678742337
+   ],
+   "thickness": 14.914,
+   "z_bottom": 6.086,
+   "z_top": 21.0,
+   "box": [
+    5.109999999999999,
+    7.998000000000005,
+    31.299999999999997,
+    66.528
+   ],
+   "volume_mm3": 7760.5,
+   "setup1_side": "inside up",
+   "provisional": false,
+   "moved_from_152": [
+    -79.05,
+    -106.222,
+    0.0
+   ]
+  },
+  "plate1_R": {
+   "rot_deg": 0,
+   "offset_xy": [
+    129.497,
+    103.264
+   ],
+   "frame_rows": [
+    [
+     0.0,
+     -0.0,
+     -1.0
+    ],
+    [
+     0.479425,
+     -0.877583,
+     0.0
+    ],
+    [
+     -0.877583,
+     -0.479425,
+     0.0
+    ]
+   ],
+   "centre_in_frame": [
+    -4.397319481068745,
+    -18.026389015310166,
+    -88.13954678742337
+   ],
+   "thickness": 14.914,
+   "z_bottom": 6.086,
+   "z_top": 21.0,
+   "box": [
+    41.30000000000001,
+    8.0,
+    67.49000000000001,
+    66.53
+   ],
+   "volume_mm3": 7760.9,
+   "setup1_side": "inside up",
+   "provisional": false,
+   "moved_from_152": [
+    -75.1,
+    -66.0,
+    0.0
+   ]
+  }
+ },
+ "parts_dir": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/block1/caps_72/parts",
+ "holes_file": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/block1/caps_72/holes.json",
+ "flip": "x",
+ "ring": 1.95,
+ "shift_x": 0.0,
+ "fusion_block_w": 72.6,
+ "moves": {
+  "plate1_L": [
+   -79.05,
+   -106.222
+  ],
+  "plate1_R": [
+   -75.1,
+   -66.0
+  ]
+ },
+ "frame": "as block1_layout.json; the two plate1 covers moved from the 152 block, orientation kept; turned like a page"
+}

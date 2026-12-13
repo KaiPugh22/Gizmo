@@ -1,0 +1,54 @@
+{
+ "upper link (alu)": {
+  "kind": "linkU",
+  "least": 0.522,
+  "pose": {
+   "tl": -50.0,
+   "tu": 50.0
+  },
+  "at_lid_x_rho_theta": [
+   28.87,
+   4.15,
+   -78.0
+  ]
+ },
+ "upper M2 screw (alu set)": {
+  "kind": "linkU",
+  "least": 0.95,
+  "pose": {
+   "tl": -27.5,
+   "tu": 42.5
+  },
+  "at_lid_x_rho_theta": [
+   30.36,
+   6.2,
+   -69.8
+  ]
+ },
+ "upper link (printed)": {
+  "kind": "linkU",
+  "least": 0.521,
+  "pose": {
+   "tl": -50.0,
+   "tu": 50.0
+  },
+  "at_lid_x_rho_theta": [
+   27.45,
+   4.15,
+   -78.0
+  ]
+ },
+ "upper M2 screw": {
+  "kind": "linkU",
+  "least": 0.951,
+  "pose": {
+   "tl": -30.0,
+   "tu": 40.0
+  },
+  "at_lid_x_rho_theta": [
+   30.71,
+   6.2,
+   -69.9
+  ]
+ }
+}

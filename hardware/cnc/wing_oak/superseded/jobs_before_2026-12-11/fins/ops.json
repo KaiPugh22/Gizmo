@@ -1,0 +1,70 @@
+{
+ "job": "fins",
+ "part": "fin_panel",
+ "ops": [
+  {
+   "x": 17.0,
+   "y": 11.22,
+   "d": 3.4,
+   "z_top_mouth": 4.0,
+   "z_bot_mouth": -0.0,
+   "part": "wing_fin_panel_R",
+   "kind": "through",
+   "side": "top",
+   "what": "wing_fin_panel_R M3 clear",
+   "csk": 6.38,
+   "csk_side": "top",
+   "z_face": 4.0,
+   "cb_depth": 0.0,
+   "csk_depth": 1.49
+  },
+  {
+   "x": 9.5,
+   "y": 12.8,
+   "d": 3.4,
+   "z_top_mouth": 4.0,
+   "z_bot_mouth": -0.0,
+   "part": "wing_fin_panel_R",
+   "kind": "through",
+   "side": "top",
+   "what": "wing_fin_panel_R M3 clear",
+   "csk": 6.38,
+   "csk_side": "top",
+   "z_face": 4.0,
+   "cb_depth": 0.0,
+   "csk_depth": 1.49
+  },
+  {
+   "x": 10.0,
+   "y": 50.09,
+   "d": 3.4,
+   "z_top_mouth": 4.0,
+   "z_bot_mouth": -0.0,
+   "part": "wing_fin_panel_L",
+   "kind": "through",
+   "side": "top",
+   "what": "wing_fin_panel_L M3 clear",
+   "csk": 6.38,
+   "csk_side": "top",
+   "z_face": 4.0,
+   "cb_depth": 0.0,
+   "csk_depth": 1.49
+  },
+  {
+   "x": 17.5,
+   "y": 45.21,
+   "d": 3.4,
+   "z_top_mouth": 4.0,
+   "z_bot_mouth": -0.0,
+   "part": "wing_fin_panel_L",
+   "kind": "through",
+   "side": "top",
+   "what": "wing_fin_panel_L M3 clear",
+   "csk": 6.38,
+   "csk_side": "top",
+   "z_face": 4.0,
+   "cb_depth": 0.0,
+   "csk_depth": 1.49
+  }
+ ]
+}

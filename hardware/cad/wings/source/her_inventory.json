@@ -1,0 +1,3191 @@
+{
+ "components": [
+  {
+   "name": "01 Fixed frame and common pivot",
+   "bodies": [
+    {
+     "name": "Mounting foot with M3 through-hole",
+     "solid": true,
+     "vis": true,
+     "vol_mm3": 4445.46,
+     "mat": "Steel",
+     "faces": 23,
+     "bb": [
+      -25.0,
+      -22.0,
+      -7.0,
+      5.8,
+      15.0,
+      23.5
+     ],
+     "mass_g": 34.897
+    },
+    {
+     "name": "MF90 body envelope",
+     "solid": true,
+     "vis": true,
+     "vol_mm3": 8137.4,
+     "mat": "Steel",
+     "faces": 6,
+     "bb": [
+      -45.1,
+      -5.5,
+      -42.5,
+      -32.9,
+      17.5,
+      -13.5
+     ],
+     "mass_g": 63.879
+    },
+    {
+     "name": "Servo saddle and mounting bridge",
+     "solid": true,
+     "vis": true,
+     "vol_mm3": 446.25,
+     "mat": "Steel",
+     "faces": 6,
+     "bb": [
+      -46.5,
+      -5.5,
+      -35.0,
+      -21.0,
+      1.5,
+      -32.5
+     ],
+     "mass_g": 3.503
+    },
+    {
+     "name": "Mounting riser",
+     "solid": true,
+     "vis": true,
+     "vol_mm3": 588.0,
+     "mat": "Steel",
+     "faces": 6,
+     "bb": [
+      -24.0,
+      -5.5,
+      -35.0,
+      -21.0,
+      1.5,
+      -7.0
+     ],
+     "mass_g": 4.616
+    },
+    {
+     "name": "Servo output axis",
+     "solid": true,
+     "vis": true,
+     "vol_mm3": 9.43,
+     "mat": "Steel",
+     "faces": 3,
+     "bb": [
+      -41.45,
+      -2.45,
+      -13.5,
+      -36.55,
+      2.45,
+      -13.0
+     ],
+     "mass_g": 0.074
+    }
+   ],
+   "sketches": [
+    {
+     "name": "Mounting foot and integral rib axle",
+     "curves": 4,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "Captive slide guide",
+     "curves": 4,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "Lower guide shoulder",
+     "curves": 4,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "Upper guide shoulder",
+     "curves": 4,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "Lower retaining lip",
+     "curves": 4,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "Upper retaining lip",
+     "curves": 4,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "Reinforced bolt seat",
+     "curves": 1,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "Pivot clearance tool",
+     "curves": 1,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "Joint axes",
+     "curves": 0,
+     "profiles": 0,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "MF90 body envelope",
+     "curves": 4,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "Servo saddle and mounting bridge",
+     "curves": 4,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "Mounting riser",
+     "curves": 4,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "Servo output axis",
+     "curves": 1,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    }
+   ],
+   "features": 16,
+   "joints": 0,
+   "asBuilt": 0,
+   "jointOrigins": 0,
+   "meshes": 0
+  },
+  {
+   "name": "Untitled",
+   "bodies": [],
+   "sketches": [],
+   "features": 0,
+   "joints": 0,
+   "asBuilt": 9,
+   "jointOrigins": 0,
+   "meshes": 0
+  },
+  {
+   "name": "02 Compact cam cassette - 12 mm travel",
+   "bodies": [
+    {
+     "name": "Carriage spine with captive key",
+     "solid": true,
+     "vis": true,
+     "vol_mm3": 1904.4,
+     "mat": "Steel",
+     "faces": 15,
+     "bb": [
+      -23.65,
+      -3.0,
+      -2.7,
+      -17.0,
+      18.0,
+      21.3
+     ],
+     "mass_g": 14.95
+    },
+    {
+     "name": "Scotch yoke",
+     "solid": true,
+     "vis": false,
+     "vol_mm3": 339.34,
+     "mat": "Steel",
+     "faces": 14,
+     "bb": [
+      -37.0,
+      2.6,
+      -10.6,
+      -16.7,
+      18.0,
+      -8.1
+     ],
+     "mass_g": 2.664
+    },
+    {
+     "name": "01 Leading cam plate",
+     "solid": true,
+     "vis": true,
+     "vol_mm3": 632.7,
+     "mat": "Steel",
+     "faces": 10,
+     "bb": [
+      -18.0,
+      -0.644,
+      -0.9,
+      -3.689,
+      25.123,
+      1.3
+     ],
+     "mass_g": 4.967
+    },
+    {
+     "name": "02 Middle cam plate",
+     "solid": true,
+     "vis": true,
+     "vol_mm3": 494.24,
+     "mat": "Steel",
+     "faces": 10,
+     "bb": [
+      -18.0,
+      0.084,
+      5.9,
+      -4.867,
+      22.225,
+      8.1
+     ],
+     "mass_g": 3.88
+    },
+    {
+     "name": "03 Lower cam plate",
+     "solid": true,
+     "vis": true,
+     "vol_mm3": 344.34,
+     "mat": "Steel",
+     "faces": 10,
+     "bb": [
+      -18.0,
+      1.467,
+      12.7,
+      -5.951,
+      18.37,
+      14.9
+     ],
+     "mass_g": 2.703
+    },
+    {
+     "name": "Module 1 rack with lug interface",
+     "solid": true,
+     "vis": true,
+     "vol_mm3": 515.99,
+     "mat": "Steel",
+     "faces": 42,
+     "bb": [
+      -32.0,
+      -16.0,
+      -10.6,
+      -17.0,
+      18.0,
+      -2.2
+     ],
+     "mass_g": 4.051
+    }
+   ],
+   "sketches": [
+    {
+     "name": "Carriage spine with captive key",
+     "curves": 4,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "Captured key head",
+     "curves": 4,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "Captured key neck",
+     "curves": 4,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "Horizontal yoke track",
+     "curves": 12,
+     "profiles": 2,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "Yoke-to-carriage lug",
+     "curves": 4,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "01 Leading cam track",
+     "curves": 8,
+     "profiles": 2,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "02 Middle cam track",
+     "curves": 8,
+     "profiles": 2,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "03 Lower cam track",
+     "curves": 8,
+     "profiles": 2,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "Module 1 rack with lug interface profile",
+     "curves": 34,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    }
+   ],
+   "features": 11,
+   "joints": 0,
+   "asBuilt": 0,
+   "jointOrigins": 0,
+   "meshes": 0
+  },
+  {
+   "name": "MF90 rack-drive pinion",
+   "bodies": [
+    {
+     "name": "Crank adapter with integral drive peg",
+     "solid": true,
+     "vis": false,
+     "vol_mm3": 165.37,
+     "mat": "Steel",
+     "faces": 9,
+     "bb": [
+      -3.0,
+      -3.0,
+      -13.0,
+      11.085,
+      3.0,
+      -7.9
+     ],
+     "mass_g": 1.298
+    },
+    {
+     "name": "16T MF90 cam-drive pinion",
+     "solid": true,
+     "vis": true,
+     "vol_mm3": 516.69,
+     "mat": "Steel",
+     "faces": 372,
+     "bb": [
+      -8.997,
+      -8.997,
+      -13.0,
+      8.997,
+      8.997,
+      -8.1
+     ],
+     "mass_g": 4.056
+    }
+   ],
+   "sketches": [
+    {
+     "name": "Crank cap and centre fastener",
+     "curves": 5,
+     "profiles": 2,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "Integral yoke drive peg",
+     "curves": 1,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "16T MF90 cam-drive pinion profile",
+     "curves": 368,
+     "profiles": 2,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "MF90 pinion hub profile",
+     "curves": 81,
+     "profiles": 2,
+     "plane": "XY",
+     "vis": false
+    }
+   ],
+   "features": 6,
+   "joints": 0,
+   "asBuilt": 0,
+   "jointOrigins": 0,
+   "meshes": 0
+  },
+  {
+   "name": "01 Leading rib",
+   "bodies": [
+    {
+     "name": "Rib with integral follower peg",
+     "solid": true,
+     "vis": true,
+     "vol_mm3": 2689.15,
+     "mat": "Steel",
+     "faces": 22,
+     "bb": [
+      -11.191,
+      -5.172,
+      -3.1,
+      115.909,
+      11.366,
+      3.0
+     ],
+     "mass_g": 21.11
+    }
+   ],
+   "sketches": [
+    {
+     "name": "Wing 25 rib profile and compact follower tab",
+     "curves": 16,
+     "profiles": 2,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "01 Leading integral follower peg",
+     "curves": 1,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "01 Leading reinforced follower root",
+     "curves": 1,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    }
+   ],
+   "features": 5,
+   "joints": 0,
+   "asBuilt": 0,
+   "jointOrigins": 0,
+   "meshes": 0
+  },
+  {
+   "name": "02 Middle rib",
+   "bodies": [
+    {
+     "name": "Rib with integral follower peg",
+     "solid": true,
+     "vis": true,
+     "vol_mm3": 1838.11,
+     "mat": "Steel",
+     "faces": 21,
+     "bb": [
+      -12.343,
+      -4.382,
+      -3.1,
+      77.621,
+      10.256,
+      3.0
+     ],
+     "mass_g": 14.429
+    }
+   ],
+   "sketches": [
+    {
+     "name": "Wing 25 rib profile and compact follower tab",
+     "curves": 16,
+     "profiles": 3,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "02 Middle integral follower peg",
+     "curves": 1,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "02 Middle reinforced follower root",
+     "curves": 1,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    }
+   ],
+   "features": 5,
+   "joints": 0,
+   "asBuilt": 0,
+   "jointOrigins": 0,
+   "meshes": 0
+  },
+  {
+   "name": "03 Lower rib",
+   "bodies": [
+    {
+     "name": "Rib with integral follower peg",
+     "solid": true,
+     "vis": true,
+     "vol_mm3": 1365.55,
+     "mat": "Steel",
+     "faces": 22,
+     "bb": [
+      -12.183,
+      -5.052,
+      -3.1,
+      64.464,
+      7.99,
+      3.0
+     ],
+     "mass_g": 10.72
+    }
+   ],
+   "sketches": [
+    {
+     "name": "Wing 25 rib profile and compact follower tab",
+     "curves": 17,
+     "profiles": 3,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "03 Lower integral follower peg",
+     "curves": 1,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "03 Lower reinforced follower root",
+     "curves": 1,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    }
+   ],
+   "features": 5,
+   "joints": 0,
+   "asBuilt": 0,
+   "jointOrigins": 0,
+   "meshes": 0
+  },
+  {
+   "name": "Book hinge - wing sector gear",
+   "bodies": [
+    {
+     "name": "Book hinge sector - 180 deg travel",
+     "solid": true,
+     "vis": true,
+     "vol_mm3": 1377.28,
+     "mat": "Steel",
+     "faces": 315,
+     "bb": [
+      -12.997,
+      -7.0,
+      -1.0,
+      12.997,
+      12.997,
+      7.0
+     ],
+     "mass_g": 10.812
+    }
+   ],
+   "sketches": [
+    {
+     "name": "Book hinge sector - 180 deg travel profile",
+     "curves": 270,
+     "profiles": 2,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "M3 sector pivot hub profile",
+     "curves": 2,
+     "profiles": 2,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "Sector wing mounting tab profile",
+     "curves": 4,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "Wing-frame seat extension profile",
+     "curves": 4,
+     "profiles": 1,
+     "plane": "XY",
+     "vis": false
+    }
+   ],
+   "features": 6,
+   "joints": 0,
+   "asBuilt": 0,
+   "jointOrigins": 0,
+   "meshes": 0
+  },
+  {
+   "name": "Book hinge - motor pinion",
+   "bodies": [
+    {
+     "name": "24T MF90 swing pinion",
+     "solid": true,
+     "vis": true,
+     "vol_mm3": 1724.28,
+     "mat": "Steel",
+     "faces": 516,
+     "bb": [
+      -12.921,
+      -12.921,
+      -4.8,
+      12.921,
+      12.921,
+      3.0
+     ],
+     "mass_g": 13.536
+    }
+   ],
+   "sketches": [
+    {
+     "name": "24T MF90 swing pinion profile",
+     "curves": 512,
+     "profiles": 2,
+     "plane": "XY",
+     "vis": false
+    },
+    {
+     "name": "Pinion hub through mounting leaf profile",
+     "curves": 81,
+     "profiles": 2,
+     "plane": "XY",
+     "vis": false
+    }
+   ],
+   "features": 3,
+   "joints": 0,
+   "asBuilt": 0,
+   "jointOrigins": 0,
+   "meshes": 0
+  },
+  {
+   "name": "Book hinge - fixed mounting leaf",
+   "bodies": [
+    {
+     "name": "Fixed leaf with pivot and motor bores",
+     "solid": true,
+     "vis": true,
+     "vol_mm3": 2200.07,
+     "mat": "Steel",
+     "faces": 8,
+     "bb": [
+      -34.0,
+      -8.0,
+      -5.0,
+      7.0,
+      8.0,
+      -1.4
+     ],
+     "mass_g": 17.271
+    }
+   ],
+   "sketches": [
+    {
+     "name": "Fixed leaf with pivot and motor bores profile",
+     "curves": 6,
+     "profiles": 3,
+     "plane": "XY",
+     "vis": false
+    }
+   ],
+   "features": 1,
+   "joints": 0,
+   "asBuilt": 0,
+   "jointOrigins": 0,
+   "meshes": 0
+  }
+ ],
+ "occurrences": [
+  {
+   "path": "02 Compact cam cassette - 12 mm travel:1",
+   "comp": "02 Compact cam cassette - 12 mm travel",
+   "grounded": false,
+   "vis": true,
+   "T": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "bb": [
+    -32.02,
+    -16.02,
+    -10.62,
+    -3.669,
+    25.143,
+    21.31
+   ]
+  },
+  {
+   "path": "MF90 rack-drive pinion:1",
+   "comp": "MF90 rack-drive pinion",
+   "grounded": false,
+   "vis": true,
+   "T": [
+    0.7071,
+    -0.7071,
+    0.0,
+    -39.0,
+    0.7071,
+    0.7071,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "bb": [
+    -51.738,
+    -12.738,
+    -13.01,
+    -26.262,
+    12.738,
+    -8.09
+   ]
+  },
+  {
+   "path": "01 Leading rib:1",
+   "comp": "01 Leading rib",
+   "grounded": false,
+   "vis": true,
+   "T": [
+    0.8334,
+    -0.5527,
+    0.0,
+    0.0,
+    0.5527,
+    0.8334,
+    -0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "bb": [
+    -15.622,
+    -10.509,
+    -1.11,
+    99.471,
+    73.546,
+    5.01
+   ]
+  },
+  {
+   "path": "02 Middle rib:1",
+   "comp": "02 Middle rib",
+   "grounded": false,
+   "vis": true,
+   "T": [
+    0.9977,
+    -0.0675,
+    0.0,
+    0.0,
+    0.0675,
+    0.9977,
+    -0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    8.8,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "bb": [
+    -13.018,
+    -5.216,
+    5.69,
+    77.751,
+    15.488,
+    11.81
+   ]
+  },
+  {
+   "path": "03 Lower rib:1",
+   "comp": "03 Lower rib",
+   "grounded": false,
+   "vis": true,
+   "T": [
+    0.7452,
+    0.6669,
+    0.0,
+    0.0,
+    -0.6669,
+    0.7452,
+    0.0,
+    -0.0,
+    0.0,
+    0.0,
+    1.0,
+    15.6,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "bb": [
+    -12.461,
+    -46.767,
+    12.49,
+    53.383,
+    14.096,
+    18.61
+   ]
+  },
+  {
+   "path": "01 Fixed frame and common pivot:1",
+   "comp": "01 Fixed frame and common pivot",
+   "grounded": false,
+   "vis": true,
+   "T": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "bb": [
+    -46.52,
+    -22.01,
+    -42.52,
+    5.81,
+    17.52,
+    23.51
+   ]
+  },
+  {
+   "path": "Book hinge - wing sector gear:1",
+   "comp": "Book hinge - wing sector gear",
+   "grounded": false,
+   "vis": true,
+   "T": [
+    1.0,
+    0.0,
+    0.0,
+    -24.0,
+    0.0,
+    -0.0,
+    1.0,
+    -10.0,
+    0.0,
+    -1.0,
+    -0.0,
+    -42.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "bb": [
+    -37.007,
+    -11.01,
+    -55.007,
+    -10.993,
+    -2.99,
+    -34.99
+   ]
+  },
+  {
+   "path": "Book hinge - motor pinion:1",
+   "comp": "Book hinge - motor pinion",
+   "grounded": false,
+   "vis": true,
+   "T": [
+    1.0,
+    0.0,
+    0.0,
+    -48.0,
+    -0.0,
+    -0.0,
+    1.0,
+    -10.0,
+    0.0,
+    -1.0,
+    -0.0,
+    -42.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "bb": [
+    -60.931,
+    -14.81,
+    -54.931,
+    -35.069,
+    -6.99,
+    -29.069
+   ]
+  },
+  {
+   "path": "Book hinge - fixed mounting leaf:1",
+   "comp": "Book hinge - fixed mounting leaf",
+   "grounded": true,
+   "vis": true,
+   "T": [
+    1.0,
+    0.0,
+    0.0,
+    -24.0,
+    0.0,
+    -0.0,
+    1.0,
+    -10.0,
+    0.0,
+    -1.0,
+    -0.0,
+    -42.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "bb": [
+    -58.01,
+    -15.01,
+    -50.01,
+    -16.99,
+    -11.39,
+    -33.99
+   ]
+  }
+ ],
+ "joints": [],
+ "asbuilt": [
+  {
+   "kind": "asbuilt",
+   "name": "Drive this slider",
+   "comp": "Untitled",
+   "suppressed": false,
+   "occ1": "01 Fixed frame and common pivot:1",
+   "occ2": "02 Compact cam cassette - 12 mm travel:1",
+   "type": "SliderJointMotion",
+   "slideValue": 0.0,
+   "slideDirection": 1,
+   "slideLimits": {
+    "min_on": true,
+    "min": 0.0,
+    "max_on": true,
+    "max": 1.2000000000000002,
+    "rest_on": false,
+    "rest": 0.0
+   },
+   "geom_err": "'AsBuiltJoint' object has no attribute 'geometryOrOriginOne'"
+  },
+  {
+   "kind": "asbuilt",
+   "name": "01 Leading pivot",
+   "comp": "Untitled",
+   "suppressed": false,
+   "occ1": "01 Fixed frame and common pivot:1",
+   "occ2": "01 Leading rib:1",
+   "type": "RevoluteJointMotion",
+   "rotationValue": 0.0,
+   "rotationAxis": 2,
+   "rotationLimits": {
+    "min_on": false,
+    "min": 0.0,
+    "max_on": false,
+    "max": 0.0,
+    "rest_on": false,
+    "rest": 0.0
+   },
+   "geom_err": "'AsBuiltJoint' object has no attribute 'geometryOrOriginOne'"
+  },
+  {
+   "kind": "asbuilt",
+   "name": "02 Middle pivot",
+   "comp": "Untitled",
+   "suppressed": false,
+   "occ1": "01 Fixed frame and common pivot:1",
+   "occ2": "02 Middle rib:1",
+   "type": "RevoluteJointMotion",
+   "rotationValue": 0.0,
+   "rotationAxis": 2,
+   "rotationLimits": {
+    "min_on": false,
+    "min": 0.0,
+    "max_on": false,
+    "max": 0.0,
+    "rest_on": false,
+    "rest": 0.0
+   },
+   "geom_err": "'AsBuiltJoint' object has no attribute 'geometryOrOriginOne'"
+  },
+  {
+   "kind": "asbuilt",
+   "name": "03 Lower pivot",
+   "comp": "Untitled",
+   "suppressed": false,
+   "occ1": "01 Fixed frame and common pivot:1",
+   "occ2": "03 Lower rib:1",
+   "type": "RevoluteJointMotion",
+   "rotationValue": -0.0,
+   "rotationAxis": 2,
+   "rotationLimits": {
+    "min_on": false,
+    "min": 0.0,
+    "max_on": false,
+    "max": 0.0,
+    "rest_on": false,
+    "rest": 0.0
+   },
+   "geom_err": "'AsBuiltJoint' object has no attribute 'geometryOrOriginOne'"
+  },
+  {
+   "kind": "asbuilt",
+   "name": "Drive MF90 output",
+   "comp": "Untitled",
+   "suppressed": false,
+   "occ1": "01 Fixed frame and common pivot:1",
+   "occ2": "MF90 rack-drive pinion:1",
+   "type": "RevoluteJointMotion",
+   "rotationValue": 0.0,
+   "rotationAxis": 2,
+   "rotationLimits": {
+    "min_on": true,
+    "min": 0.0,
+    "max_on": true,
+    "max": 1.4992378274631293,
+    "rest_on": false,
+    "rest": 0.0
+   },
+   "geom_err": "'AsBuiltJoint' object has no attribute 'geometryOrOriginOne'"
+  },
+  {
+   "kind": "asbuilt",
+   "name": "Crank pin in yoke",
+   "comp": "Untitled",
+   "suppressed": true,
+   "occ1": "MF90 rack-drive pinion:1",
+   "occ2": "02 Compact cam cassette - 12 mm travel:1",
+   "type": "PinSlotJointMotion",
+   "rotationValue": 0.0,
+   "slideValue": 0.0,
+   "rotationAxis": 2,
+   "slideDirection": 0,
+   "rotationLimits": {
+    "min_on": false,
+    "min": 0.0,
+    "max_on": false,
+    "max": 0.0,
+    "rest_on": false,
+    "rest": 0.0
+   },
+   "slideLimits": {
+    "min_on": false,
+    "min": 0.0,
+    "max_on": false,
+    "max": 0.0,
+    "rest_on": false,
+    "rest": 0.0
+   },
+   "geom_err": "'AsBuiltJoint' object has no attribute 'geometryOrOriginOne'"
+  },
+  {
+   "kind": "asbuilt",
+   "name": "Sector fixed to original wing frame",
+   "comp": "Untitled",
+   "suppressed": false,
+   "occ1": "01 Fixed frame and common pivot:1",
+   "occ2": "Book hinge - wing sector gear:1",
+   "type": "RigidJointMotion",
+   "geom_err": "'AsBuiltJoint' object has no attribute 'geometryOrOriginOne'"
+  },
+  {
+   "kind": "asbuilt",
+   "name": "Book hinge - wing swing",
+   "comp": "Untitled",
+   "suppressed": false,
+   "occ1": "Book hinge - fixed mounting leaf:1",
+   "occ2": "Book hinge - wing sector gear:1",
+   "type": "RevoluteJointMotion",
+   "rotationValue": 0.0,
+   "rotationAxis": 2,
+   "rotationLimits": {
+    "min_on": true,
+    "min": -3.141592653589793,
+    "max_on": true,
+    "max": 0.0,
+    "rest_on": false,
+    "rest": 0.0
+   },
+   "geom_err": "'AsBuiltJoint' object has no attribute 'geometryOrOriginOne'"
+  },
+  {
+   "kind": "asbuilt",
+   "name": "Book hinge - drive motor pinion",
+   "comp": "Untitled",
+   "suppressed": false,
+   "occ1": "Book hinge - fixed mounting leaf:1",
+   "occ2": "Book hinge - motor pinion:1",
+   "type": "RevoluteJointMotion",
+   "rotationValue": -0.0,
+   "rotationAxis": 2,
+   "rotationLimits": {
+    "min_on": true,
+    "min": 0.0,
+    "max_on": true,
+    "max": 3.141592653589793,
+    "rest_on": false,
+    "rest": 0.0
+   },
+   "geom_err": "'AsBuiltJoint' object has no attribute 'geometryOrOriginOne'"
+  }
+ ],
+ "timeline": [
+  {
+   "i": 0,
+   "name": " 01 Fixed frame and common pivot:1",
+   "type": "Occurrence",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 1,
+   "name": "Mounting foot and integral rib axle",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 2,
+   "name": "Extrude1",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 3,
+   "name": "Captive slide guide",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 4,
+   "name": "Extrude2",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 5,
+   "name": "Lower guide shoulder",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 6,
+   "name": "Extrude3",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 7,
+   "name": "Upper guide shoulder",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 8,
+   "name": "Extrude4",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 9,
+   "name": "Lower retaining lip",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 10,
+   "name": "Extrude5",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 11,
+   "name": "Upper retaining lip",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 12,
+   "name": "Extrude6",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 13,
+   "name": "Combine1",
+   "type": "CombineFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 14,
+   "name": "Combine2",
+   "type": "CombineFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 15,
+   "name": "Reinforced bolt seat",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 16,
+   "name": "Extrude7",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 17,
+   "name": "Combine3",
+   "type": "CombineFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 18,
+   "name": "Pivot clearance tool",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 19,
+   "name": "Extrude8",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 20,
+   "name": "Combine4",
+   "type": "CombineFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 21,
+   "name": "Pin1",
+   "type": "Occurrence",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 22,
+   "name": " 02 Compact cam cassette - 12 mm travel:1",
+   "type": "Occurrence",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 23,
+   "name": "Carriage spine with captive key",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 24,
+   "name": "Extrude1",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 25,
+   "name": "Captured key head",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 26,
+   "name": "Extrude2",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 27,
+   "name": "Captured key neck",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 28,
+   "name": "Extrude3",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 29,
+   "name": "Combine1",
+   "type": "CombineFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 30,
+   "name": "Joint axes",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 31,
+   "name": "MF90 body envelope",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 32,
+   "name": "Extrude9",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 33,
+   "name": "Servo saddle and mounting bridge",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 34,
+   "name": "Extrude10",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 35,
+   "name": "Mounting riser",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 36,
+   "name": "Extrude11",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 37,
+   "name": "Servo output axis",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 38,
+   "name": "Extrude12",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 39,
+   "name": " MF90 rack-drive pinion:1",
+   "type": "Occurrence",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 40,
+   "name": "Crank cap and centre fastener",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 41,
+   "name": "Extrude1",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 42,
+   "name": "Integral yoke drive peg",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 43,
+   "name": "Extrude2",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 44,
+   "name": "Combine1",
+   "type": "CombineFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 45,
+   "name": "Horizontal yoke track",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 46,
+   "name": "Extrude4",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 47,
+   "name": "Yoke-to-carriage lug",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 48,
+   "name": "Extrude5",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 49,
+   "name": " 01 Leading rib:1",
+   "type": "Occurrence",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 50,
+   "name": "Wing 25 rib profile and compact follower tab",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 51,
+   "name": "Extrude1",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 52,
+   "name": "01 Leading integral follower peg",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 53,
+   "name": "Extrude2",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 54,
+   "name": "Combine1",
+   "type": "CombineFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 55,
+   "name": "01 Leading reinforced follower root",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 56,
+   "name": "Extrude3",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 57,
+   "name": "Combine2",
+   "type": "CombineFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 58,
+   "name": "01 Leading cam track",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 59,
+   "name": "Extrude6",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 60,
+   "name": " 02 Middle rib:1",
+   "type": "Occurrence",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 61,
+   "name": "Wing 25 rib profile and compact follower tab",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 62,
+   "name": "Extrude1",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 63,
+   "name": "02 Middle integral follower peg",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 64,
+   "name": "Extrude2",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 65,
+   "name": "Combine1",
+   "type": "CombineFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 66,
+   "name": "02 Middle reinforced follower root",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 67,
+   "name": "Extrude3",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 68,
+   "name": "Combine2",
+   "type": "CombineFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 69,
+   "name": "02 Middle cam track",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 70,
+   "name": "Extrude7",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 71,
+   "name": " 03 Lower rib:1",
+   "type": "Occurrence",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 72,
+   "name": "Wing 25 rib profile and compact follower tab",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 73,
+   "name": "Extrude1",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 74,
+   "name": "03 Lower integral follower peg",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 75,
+   "name": "Extrude2",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 76,
+   "name": "Combine1",
+   "type": "CombineFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 77,
+   "name": "03 Lower reinforced follower root",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 78,
+   "name": "Extrude3",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 79,
+   "name": "Combine2",
+   "type": "CombineFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 80,
+   "name": "03 Lower cam track",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 81,
+   "name": "Extrude8",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 82,
+   "name": "Drive this slider",
+   "type": "AsBuiltJoint",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 83,
+   "name": "01 Leading pivot",
+   "type": "AsBuiltJoint",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 84,
+   "name": "Motion Link 3",
+   "type": "MotionLink",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 85,
+   "name": "02 Middle pivot",
+   "type": "AsBuiltJoint",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 86,
+   "name": "Motion Link 5",
+   "type": "MotionLink",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 87,
+   "name": "03 Lower pivot",
+   "type": "AsBuiltJoint",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 88,
+   "name": "Motion Link 7",
+   "type": "MotionLink",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 89,
+   "name": "Drive MF90 output",
+   "type": "AsBuiltJoint",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 90,
+   "name": "Crank pin in yoke",
+   "type": "AsBuiltJoint",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 91,
+   "name": "16T MF90 cam-drive pinion profile",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 92,
+   "name": "Extrude3",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 93,
+   "name": "MF90 pinion hub profile",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 94,
+   "name": "Extrude4",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 95,
+   "name": "Module 1 rack with lug interface profile",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 96,
+   "name": "Extrude9",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 97,
+   "name": " Book hinge - wing sector gear:1",
+   "type": "Occurrence",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 98,
+   "name": " Book hinge - motor pinion:1",
+   "type": "Occurrence",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 99,
+   "name": " Book hinge - fixed mounting leaf:1",
+   "type": "Occurrence",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 100,
+   "name": "Book hinge sector - 180 deg travel profile",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 101,
+   "name": "Extrude1",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 102,
+   "name": "M3 sector pivot hub profile",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 103,
+   "name": "Extrude2",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 104,
+   "name": "Sector wing mounting tab profile",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 105,
+   "name": "Extrude3",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 106,
+   "name": "24T MF90 swing pinion profile",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 107,
+   "name": "Extrude1",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 108,
+   "name": "Fixed leaf with pivot and motor bores profile",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 109,
+   "name": "Extrude1",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 110,
+   "name": "Cam drive - pinion and rack",
+   "type": "MotionLink",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 111,
+   "name": "Pin2",
+   "type": "Occurrence",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 112,
+   "name": "Unpin3",
+   "type": "Occurrence",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 113,
+   "name": "Sector fixed to original wing frame",
+   "type": "AsBuiltJoint",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 114,
+   "name": "Book hinge - wing swing",
+   "type": "AsBuiltJoint",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 115,
+   "name": "Book hinge - drive motor pinion",
+   "type": "AsBuiltJoint",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 116,
+   "name": "Book hinge - opposite 1 to 1 rotation",
+   "type": "MotionLink",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 117,
+   "name": "Combine2",
+   "type": "CombineFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 118,
+   "name": "Combine1",
+   "type": "CombineFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 119,
+   "name": "Combine2",
+   "type": "CombineFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 120,
+   "name": "Wing-frame seat extension profile",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 121,
+   "name": "Extrude4",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 122,
+   "name": "Combine2",
+   "type": "CombineFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 123,
+   "name": "Pinion hub through mounting leaf profile",
+   "type": "Sketch",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 124,
+   "name": "Extrude2",
+   "type": "ExtrudeFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  },
+  {
+   "i": 125,
+   "name": "Combine1",
+   "type": "CombineFeature",
+   "health": "0",
+   "supp": false,
+   "group": false
+  }
+ ],
+ "params": [
+  {
+   "name": "d91",
+   "expr": "0.00 mm",
+   "val": 0.0,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d92",
+   "expr": "12.00 mm",
+   "val": 1.2000000000000002,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d93",
+   "expr": "1.20 cm",
+   "val": 1.2,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d94",
+   "expr": "0.8299138 rad",
+   "val": 0.8299138,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d95",
+   "expr": "1.20 cm",
+   "val": 1.2,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d96",
+   "expr": "0.4689593 rad",
+   "val": 0.4689593,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d97",
+   "expr": "1.20 cm",
+   "val": 1.2,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d98",
+   "expr": "0.1540273 rad",
+   "val": 0.1540273,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d131",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d132",
+   "expr": "85.9 deg",
+   "val": 1.4992378274631293,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d123",
+   "expr": "85.94366927 deg",
+   "val": 1.5000000000065714,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d124",
+   "expr": "12 mm",
+   "val": 1.2000000000000002,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d127",
+   "expr": "-180.0 deg",
+   "val": -3.141592653589793,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d128",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d129",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d130",
+   "expr": "180.0 deg",
+   "val": 3.141592653589793,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d125",
+   "expr": "180 deg",
+   "val": 3.141592653589793,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d126",
+   "expr": "180 deg",
+   "val": 3.141592653589793,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d25",
+   "expr": "-2.70 mm",
+   "val": -0.27,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d26",
+   "expr": "24.00 mm",
+   "val": 2.4000000000000004,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d27",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d28",
+   "expr": "9.30 mm",
+   "val": 0.9300000000000002,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d29",
+   "expr": "3.00 mm",
+   "val": 0.30000000000000004,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d30",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d31",
+   "expr": "10.20 mm",
+   "val": 1.02,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d32",
+   "expr": "1.20 mm",
+   "val": 0.12,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d33",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d52",
+   "expr": "-10.60 mm",
+   "val": -1.06,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d53",
+   "expr": "2.50 mm",
+   "val": 0.25,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d54",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d55",
+   "expr": "-8.30 mm",
+   "val": -0.8300000000000001,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d56",
+   "expr": "6.10 mm",
+   "val": 0.61,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d57",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d66",
+   "expr": "-0.90 mm",
+   "val": -0.09000000000000001,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d67",
+   "expr": "2.20 mm",
+   "val": 0.22000000000000003,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d68",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d77",
+   "expr": "5.90 mm",
+   "val": 0.5900000000000001,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d78",
+   "expr": "2.20 mm",
+   "val": 0.22000000000000003,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d79",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d88",
+   "expr": "12.70 mm",
+   "val": 1.27,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d89",
+   "expr": "2.20 mm",
+   "val": 0.22000000000000003,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d90",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d105",
+   "expr": "-10.60 mm",
+   "val": -1.06,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d106",
+   "expr": "2.50 mm",
+   "val": 0.25,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d107",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d46",
+   "expr": "-13.00 mm",
+   "val": -1.3,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d47",
+   "expr": "2.00 mm",
+   "val": 0.2,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d48",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d49",
+   "expr": "-11.20 mm",
+   "val": -1.1199999999999999,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d50",
+   "expr": "3.30 mm",
+   "val": 0.33,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d51",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d99",
+   "expr": "-10.60 mm",
+   "val": -1.06,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d100",
+   "expr": "2.50 mm",
+   "val": 0.25,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d101",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d102",
+   "expr": "-13.00 mm",
+   "val": -1.3,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d103",
+   "expr": "2.40 mm",
+   "val": 0.24,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d104",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d58",
+   "expr": "3.00 mm",
+   "val": 0.30000000000000004,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d59",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d60",
+   "expr": "-3.10 mm",
+   "val": -0.31000000000000005,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d61",
+   "expr": "3.60 mm",
+   "val": 0.36000000000000004,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d62",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d63",
+   "expr": "-0.42 mm",
+   "val": -0.042,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d64",
+   "expr": "0.75 mm",
+   "val": 0.07500000000000001,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d65",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d69",
+   "expr": "3.00 mm",
+   "val": 0.30000000000000004,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d70",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d71",
+   "expr": "-3.10 mm",
+   "val": -0.31000000000000005,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d72",
+   "expr": "3.60 mm",
+   "val": 0.36000000000000004,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d73",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d74",
+   "expr": "-0.42 mm",
+   "val": -0.042,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d75",
+   "expr": "0.75 mm",
+   "val": 0.07500000000000001,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d76",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d80",
+   "expr": "3.00 mm",
+   "val": 0.30000000000000004,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d81",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d82",
+   "expr": "-3.10 mm",
+   "val": -0.31000000000000005,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d83",
+   "expr": "3.60 mm",
+   "val": 0.36000000000000004,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d84",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d85",
+   "expr": "-0.42 mm",
+   "val": -0.042,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d86",
+   "expr": "0.75 mm",
+   "val": 0.07500000000000001,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d87",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d1",
+   "expr": "-7.00 mm",
+   "val": -0.7000000000000001,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d2",
+   "expr": "2.50 mm",
+   "val": 0.25,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d3",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d4",
+   "expr": "-4.50 mm",
+   "val": -0.45,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d5",
+   "expr": "28.00 mm",
+   "val": 2.8000000000000003,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d6",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d7",
+   "expr": "-4.50 mm",
+   "val": -0.45,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d8",
+   "expr": "13.45 mm",
+   "val": 1.345,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d9",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d10",
+   "expr": "12.65 mm",
+   "val": 1.2650000000000001,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d11",
+   "expr": "10.85 mm",
+   "val": 1.085,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d12",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d13",
+   "expr": "8.65 mm",
+   "val": 0.8650000000000001,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d14",
+   "expr": "1.30 mm",
+   "val": 0.13,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d15",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d16",
+   "expr": "11.65 mm",
+   "val": 1.165,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d17",
+   "expr": "1.30 mm",
+   "val": 0.13,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d18",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d19",
+   "expr": "-7.00 mm",
+   "val": -0.7000000000000001,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d20",
+   "expr": "2.50 mm",
+   "val": 0.25,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d21",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d22",
+   "expr": "-8.00 mm",
+   "val": -0.8,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d23",
+   "expr": "4.00 mm",
+   "val": 0.4,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d24",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d34",
+   "expr": "-42.50 mm",
+   "val": -4.25,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d35",
+   "expr": "29.00 mm",
+   "val": 2.9000000000000004,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d36",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d37",
+   "expr": "-35.00 mm",
+   "val": -3.5,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d38",
+   "expr": "2.50 mm",
+   "val": 0.25,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d39",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d40",
+   "expr": "-35.00 mm",
+   "val": -3.5,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d41",
+   "expr": "28.00 mm",
+   "val": 2.8000000000000003,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d42",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d43",
+   "expr": "-13.50 mm",
+   "val": -1.35,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d44",
+   "expr": "0.50 mm",
+   "val": 0.05,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d45",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d108",
+   "expr": "-1.00 mm",
+   "val": -0.1,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d109",
+   "expr": "4.00 mm",
+   "val": 0.4,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d110",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d111",
+   "expr": "3.00 mm",
+   "val": 0.30000000000000004,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d112",
+   "expr": "1.50 mm",
+   "val": 0.15000000000000002,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d113",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d114",
+   "expr": "4.50 mm",
+   "val": 0.45,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d115",
+   "expr": "2.50 mm",
+   "val": 0.25,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d116",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d133",
+   "expr": "4.50 mm",
+   "val": 0.45,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d134",
+   "expr": "2.50 mm",
+   "val": 0.25,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d135",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d117",
+   "expr": "-1.00 mm",
+   "val": -0.1,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d118",
+   "expr": "4.00 mm",
+   "val": 0.4,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d119",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d136",
+   "expr": "-4.80 mm",
+   "val": -0.48,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d137",
+   "expr": "3.80 mm",
+   "val": 0.38,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d138",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  },
+  {
+   "name": "d120",
+   "expr": "-5.00 mm",
+   "val": -0.5,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d121",
+   "expr": "3.60 mm",
+   "val": 0.36000000000000004,
+   "unit": "mm",
+   "comment": ""
+  },
+  {
+   "name": "d122",
+   "expr": "0.0 deg",
+   "val": 0.0,
+   "unit": "deg",
+   "comment": ""
+  }
+ ],
+ "motionlinks": []
+}

@@ -1,0 +1,745 @@
+{
+ "job": "keystone",
+ "programs": [
+  "keystone_1_TOP_inside_up.cnc",
+  "keystone_2_BOTTOM_face_up_with_star_chart.cnc",
+  "keystone_2_BOTTOM_face_up_no_star_chart.cnc"
+ ],
+ "blank": [
+  37,
+  66,
+  21.5
+ ],
+ "step": "hardware/cad/headband/step/engraved/wood_keystone.step",
+ "engraving_deeper_than_step": 0.3,
+ "overcut_from_side1": {
+  "cells": 0,
+  "worst": 0.0,
+  "spots": []
+ },
+ "overcut_from_side2_with_star_chart": {
+  "cells": 2,
+  "worst": 0.092,
+  "spots": []
+ },
+ "overcut_from_side2_no_star_chart": {
+  "cells": 0,
+  "worst": 0.0,
+  "spots": []
+ },
+ "left_on_inside_vs_step": {
+  "p50": 0.017,
+  "p95": 0.215,
+  "max": 4.43,
+  "min": -0.038,
+  "mm2_over_0_3": 26.77
+ },
+ "left_on_inside_over_0_3": [
+  {
+   "x": 24.9,
+   "y": 13.1,
+   "mm2": 10.8,
+   "worst": 0.561
+  },
+  {
+   "x": 24.9,
+   "y": 52.8,
+   "mm2": 10.79,
+   "worst": 0.561
+  },
+  {
+   "x": 14.2,
+   "y": 7.4,
+   "mm2": 0.35,
+   "worst": 0.467
+  },
+  {
+   "x": 14.2,
+   "y": 9.5,
+   "mm2": 0.28,
+   "worst": 0.462
+  },
+  {
+   "x": 14.3,
+   "y": 20.4,
+   "mm2": 0.28,
+   "worst": 4.427
+  },
+  {
+   "x": 13.5,
+   "y": 53.0,
+   "mm2": 0.25,
+   "worst": 3.701
+  }
+ ],
+ "left_on_face_vs_step": {
+  "p50": 0.03,
+  "p95": 0.185,
+  "max": 2.609,
+  "min": -0.038,
+  "mm2_over_0_3": 30.33
+ },
+ "left_on_face_over_0_3": [
+  {
+   "x": 28.7,
+   "y": 35.7,
+   "mm2": 28.81,
+   "worst": 2.609
+  },
+  {
+   "x": 25.5,
+   "y": 59.3,
+   "mm2": 1.13,
+   "worst": 0.45
+  },
+  {
+   "x": 21.1,
+   "y": 59.1,
+   "mm2": 0.16,
+   "worst": 0.34
+  },
+  {
+   "x": 29.7,
+   "y": 59.4,
+   "mm2": 0.13,
+   "worst": 0.434
+  },
+  {
+   "x": 18.6,
+   "y": 59.0,
+   "mm2": 0.09,
+   "worst": 0.319
+  }
+ ],
+ "left_on_edges_inside_side1_reachable": {
+  "over_0_3_mm2": 6.9,
+  "volume_mm3": 13.1,
+  "worst": 0.618,
+  "spots": [
+   {
+    "x": 30.2,
+    "y": 13.2,
+    "mm2": 2.09,
+    "worst": 0.618
+   },
+   {
+    "x": 30.2,
+    "y": 52.7,
+    "mm2": 2.09,
+    "worst": 0.618
+   },
+   {
+    "x": 14.1,
+    "y": 7.3,
+    "mm2": 0.56,
+    "worst": 0.516
+   },
+   {
+    "x": 14.1,
+    "y": 58.7,
+    "mm2": 0.5,
+    "worst": 0.516
+   },
+   {
+    "x": 18.4,
+    "y": 7.2,
+    "mm2": 0.37,
+    "worst": 0.433
+   },
+   {
+    "x": 18.4,
+    "y": 58.7,
+    "mm2": 0.36,
+    "worst": 0.493
+   }
+  ]
+ },
+ "left_on_edges_inside_side1_past_the_slot_floor_hand_work": {
+  "mm2": 0.0,
+  "volume_mm3": 0.1,
+  "worst": 0.13,
+  "spots": []
+ },
+ "left_on_edges_inside_side1": {
+  "band_mm": 2.0,
+  "over_0_3_mm2": 6.9,
+  "over_0_1_mm2": 48.6,
+  "volume_mm3": 13.2,
+  "worst": 0.618,
+  "p95": 0.23,
+  "at_0_3_inside_pct_over_0_3": 1.6,
+  "spots": [
+   {
+    "x": 30.2,
+    "y": 13.2,
+    "mm2": 2.09,
+    "worst": 0.618
+   },
+   {
+    "x": 30.2,
+    "y": 52.7,
+    "mm2": 2.09,
+    "worst": 0.618
+   },
+   {
+    "x": 14.1,
+    "y": 7.3,
+    "mm2": 0.56,
+    "worst": 0.516
+   },
+   {
+    "x": 14.1,
+    "y": 58.7,
+    "mm2": 0.5,
+    "worst": 0.516
+   },
+   {
+    "x": 18.4,
+    "y": 7.2,
+    "mm2": 0.37,
+    "worst": 0.433
+   },
+   {
+    "x": 18.4,
+    "y": 58.7,
+    "mm2": 0.36,
+    "worst": 0.493
+   }
+  ]
+ },
+ "left_on_edges_outer_face_side2_reachable": {
+  "over_0_3_mm2": 2.1,
+  "volume_mm3": 6.5,
+  "worst": 0.538,
+  "spots": [
+   {
+    "x": 5.8,
+    "y": 33.0,
+    "mm2": 0.46,
+    "worst": 0.538
+   },
+   {
+    "x": 6.0,
+    "y": 33.0,
+    "mm2": 0.24,
+    "worst": 0.362
+   },
+   {
+    "x": 5.9,
+    "y": 29.6,
+    "mm2": 0.14,
+    "worst": 0.537
+   },
+   {
+    "x": 5.9,
+    "y": 36.4,
+    "mm2": 0.14,
+    "worst": 0.537
+   },
+   {
+    "x": 6.0,
+    "y": 28.2,
+    "mm2": 0.1,
+    "worst": 0.509
+   },
+   {
+    "x": 6.0,
+    "y": 37.8,
+    "mm2": 0.1,
+    "worst": 0.509
+   }
+  ]
+ },
+ "left_on_edges_outer_face_side2_past_the_slot_floor_hand_work": {
+  "mm2": 57.7,
+  "volume_mm3": 47.8,
+  "worst": 2.728,
+  "spots": [
+   {
+    "x": 19.5,
+    "y": 7.7,
+    "mm2": 29.41,
+    "worst": 1.522
+   },
+   {
+    "x": 19.5,
+    "y": 58.1,
+    "mm2": 28.16,
+    "worst": 2.728
+   },
+   {
+    "x": 8.0,
+    "y": 17.0,
+    "mm2": 0.03,
+    "worst": 0.587
+   },
+   {
+    "x": 8.0,
+    "y": 48.9,
+    "mm2": 0.03,
+    "worst": 0.587
+   }
+  ]
+ },
+ "left_on_edges_outer_face_side2": {
+  "band_mm": 2.0,
+  "over_0_3_mm2": 59.8,
+  "over_0_1_mm2": 101.8,
+  "volume_mm3": 54.3,
+  "worst": 2.728,
+  "p95": 0.889,
+  "at_0_3_inside_pct_over_0_3": 46.9,
+  "spots": [
+   {
+    "x": 19.5,
+    "y": 7.7,
+    "mm2": 29.41,
+    "worst": 1.522
+   },
+   {
+    "x": 19.5,
+    "y": 58.1,
+    "mm2": 28.16,
+    "worst": 2.728
+   },
+   {
+    "x": 5.8,
+    "y": 33.0,
+    "mm2": 0.46,
+    "worst": 0.538
+   },
+   {
+    "x": 6.0,
+    "y": 33.0,
+    "mm2": 0.24,
+    "worst": 0.362
+   },
+   {
+    "x": 5.9,
+    "y": 29.6,
+    "mm2": 0.14,
+    "worst": 0.537
+   },
+   {
+    "x": 5.9,
+    "y": 36.4,
+    "mm2": 0.14,
+    "worst": 0.537
+   }
+  ]
+ },
+ "star_chart_vs_step": {
+  "step_groove_mm2": 139.4,
+  "step_depth_p50": 0.252,
+  "step_depth_max": 0.619,
+  "planned_extra": 0.3,
+  "cut_depth_p50": 0.575,
+  "cut_depth_max": 0.953,
+  "cells_within_0_1_of_plan_pct": 96.8,
+  "cells_cut_at_least_step_depth_pct": 99.6,
+  "deeper_than_plan_worst": 0.048,
+  "shallower_than_plan_worst": 0.567,
+  "cut_off_the_chart_cells": 3,
+  "no_star_chart_file_cuts_none": true
+ },
+ "bolt_hole": {
+  "d": 3.4,
+  "x": 22.6,
+  "y": 33.0,
+  "open_through_pct": 100.0,
+  "wall_overcut_cells": 0
+ },
+ "countersink": {
+  "d_at_face": 6.4,
+  "depth": 1.5,
+  "deviation_p50": 0.028,
+  "deviation_min": -0.029,
+  "deviation_max": 0.061,
+  "note": "cut z minus the cone (model z): + means cut past the cone, - means wood left on it; the grid puts 0.07 either way on a 45 deg wall"
+ },
+ "outline_through_with_star_chart": {
+  "pct": 100.0,
+  "bridges": 0
+ },
+ "cut_through_inside_part_cells_with_star_chart": 0,
+ "outline_through_no_star_chart": {
+  "pct": 100.0,
+  "bridges": 0
+ },
+ "cut_through_inside_part_cells_no_star_chart": 0,
+ "held_with_star_chart": {
+  "before_free_cut": {
+   "held": true,
+   "part_pieces": 1,
+   "loose_pieces": []
+  },
+  "skin_under_side1_slot_before_free_cut": {
+   "min": 2.0,
+   "p50": 3.029
+  },
+  "free_section_starts_line": 38203,
+  "part_comes_free_at_line": 39018,
+  "deepest_z_when_free": -12.485,
+  "free_levels_model_z": [
+   8.774,
+   9.678,
+   10.581,
+   11.485,
+   12.485
+  ],
+  "free_only_at_the_last_level": true,
+  "lines_after_it": 195,
+  "after_everything": {
+   "held": false,
+   "part_pieces": 1,
+   "loose_pieces": []
+  }
+ },
+ "held_no_star_chart": {
+  "before_free_cut": {
+   "held": true,
+   "part_pieces": 1,
+   "loose_pieces": []
+  },
+  "skin_under_side1_slot_before_free_cut": {
+   "min": 2.0,
+   "p50": 3.029
+  },
+  "free_section_starts_line": 29196,
+  "part_comes_free_at_line": 30011,
+  "deepest_z_when_free": -12.485,
+  "free_levels_model_z": [
+   8.774,
+   9.678,
+   10.581,
+   11.485,
+   12.485
+  ],
+  "free_only_at_the_last_level": true,
+  "lines_after_it": 195,
+  "after_everything": {
+   "held": false,
+   "part_pieces": 1,
+   "loose_pieces": []
+  }
+ },
+ "rapids_into_wood": {
+  "keystone_1_TOP_inside_up.cnc": 0,
+  "keystone_2_BOTTOM_face_up_with_star_chart.cnc": 0,
+  "keystone_2_BOTTOM_face_up_no_star_chart.cnc": 0
+ },
+ "t3_shank_rubs_block1": {
+  "keystone_1_TOP_inside_up.cnc": 0,
+  "keystone_2_BOTTOM_face_up_with_star_chart.cnc": 0,
+  "keystone_2_BOTTOM_face_up_no_star_chart.cnc": 0
+ },
+ "rapid_clearance_grid": {
+  "keystone_1_TOP_inside_up.cnc": {
+   "rapids_within_0_3": 0,
+   "least_clearance": 0.35,
+   "worst": []
+  },
+  "keystone_2_BOTTOM_face_up_with_star_chart.cnc": {
+   "rapids_within_0_3": 0,
+   "least_clearance": 0.8,
+   "worst": []
+  },
+  "keystone_2_BOTTOM_face_up_no_star_chart.cnc": {
+   "rapids_within_0_3": 0,
+   "least_clearance": 0.8,
+   "worst": []
+  }
+ },
+ "zero_off_audit": {
+  "X+0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0
+  },
+  "X-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0
+  },
+  "Y+0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0
+  },
+  "Y-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0
+  },
+  "Z-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0
+  },
+  "X+0.5 Z-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0
+  },
+  "X-0.5 Z-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0
+  },
+  "Y+0.5 Z-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0
+  },
+  "Y-0.5 Z-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0
+  }
+ },
+ "cone_bits_wood_above_flutes": {
+  "keystone_2_BOTTOM_face_up_with_star_chart.cnc": [
+   0,
+   0.0
+  ],
+  "keystone_2_BOTTOM_face_up_no_star_chart.cnc": [
+   0,
+   0.0
+  ]
+ },
+ "collet_nut_least_clearance": {
+  "keystone_1_TOP_inside_up.cnc": 99.0,
+  "keystone_2_BOTTOM_face_up_with_star_chart.cnc": 99.0,
+  "keystone_2_BOTTOM_face_up_no_star_chart.cnc": 99.0
+ },
+ "z1_rules": {
+  "keystone_1_TOP_inside_up.cnc": {
+   "comments": {
+    "count": 0,
+    "lines": []
+   },
+   "feed_over_1200": {
+    "count": 0,
+    "lines": []
+   },
+   "z_over_600": {
+    "count": 0,
+    "lines": []
+   },
+   "z_after_m6_before_xy": {
+    "count": 0,
+    "lines": []
+   },
+   "first_down_not_feed": {
+    "count": 0,
+    "lines": []
+   },
+   "low_rapids": {
+    "count": 0,
+    "lines": []
+   },
+   "sliver_arcs": {
+    "count": 0,
+    "lines": []
+   },
+   "no_g90": false,
+   "no_m30": false,
+   "tools": [
+    20
+   ]
+  },
+  "keystone_2_BOTTOM_face_up_with_star_chart.cnc": {
+   "comments": {
+    "count": 0,
+    "lines": []
+   },
+   "feed_over_1200": {
+    "count": 0,
+    "lines": []
+   },
+   "z_over_600": {
+    "count": 0,
+    "lines": []
+   },
+   "z_after_m6_before_xy": {
+    "count": 0,
+    "lines": []
+   },
+   "first_down_not_feed": {
+    "count": 0,
+    "lines": []
+   },
+   "low_rapids": {
+    "count": 0,
+    "lines": []
+   },
+   "sliver_arcs": {
+    "count": 0,
+    "lines": []
+   },
+   "no_g90": false,
+   "no_m30": false,
+   "tools": [
+    20,
+    3,
+    2,
+    20
+   ]
+  },
+  "keystone_2_BOTTOM_face_up_no_star_chart.cnc": {
+   "comments": {
+    "count": 0,
+    "lines": []
+   },
+   "feed_over_1200": {
+    "count": 0,
+    "lines": []
+   },
+   "z_over_600": {
+    "count": 0,
+    "lines": []
+   },
+   "z_after_m6_before_xy": {
+    "count": 0,
+    "lines": []
+   },
+   "first_down_not_feed": {
+    "count": 0,
+    "lines": []
+   },
+   "low_rapids": {
+    "count": 0,
+    "lines": []
+   },
+   "sliver_arcs": {
+    "count": 0,
+    "lines": []
+   },
+   "no_g90": false,
+   "no_m30": false,
+   "tools": [
+    20,
+    3,
+    20
+   ]
+  }
+ },
+ "side2_files_same_but_the_star_chart": true,
+ "reach": {
+  "keystone_1_TOP_inside_up.cnc": {
+   "T20": {
+    "deepest_z": -14.78,
+    "below_faced": 14.28,
+    "collet_nut_over_z0": 5.22
+   }
+  },
+  "keystone_2_BOTTOM_face_up_with_star_chart.cnc": {
+   "T20": {
+    "deepest_z": -12.485,
+    "below_faced": 11.985,
+    "collet_nut_over_z0": 7.52
+   },
+   "T3": {
+    "deepest_z": -6.07,
+    "below_faced": 5.57,
+    "collet_nut_over_z0": 13.93
+   },
+   "T2": {
+    "deepest_z": -9.285,
+    "below_faced": 8.785,
+    "collet_nut_over_z0": 10.71
+   }
+  },
+  "keystone_2_BOTTOM_face_up_no_star_chart.cnc": {
+   "T20": {
+    "deepest_z": -12.485,
+    "below_faced": 11.985,
+    "collet_nut_over_z0": 7.52
+   },
+   "T3": {
+    "deepest_z": -6.07,
+    "below_faced": 5.57,
+    "collet_nut_over_z0": 13.93
+   }
+  }
+ },
+ "travel": {
+  "keystone_1_TOP_inside_up.cnc": "inside the blank plus the facing margin (2.5 in X, 4.5 in Y)",
+  "keystone_2_BOTTOM_face_up_with_star_chart.cnc": "inside the blank plus the facing margin (2.5 in X, 4.5 in Y)",
+  "keystone_2_BOTTOM_face_up_no_star_chart.cnc": "inside the blank plus the facing margin (2.5 in X, 4.5 in Y)"
+ },
+ "fixture_check": {
+  "keystone_1_TOP_inside_up.cnc": {
+   "ok": true,
+   "issues": [],
+   "bbox_work": [
+    -2.087,
+    -4.0,
+    -14.78,
+    39.087,
+    70.0,
+    20.0
+   ],
+   "exit": 0,
+   "clamps": "right face X37.5..52.5 Y25.0..41.0 and back face X10.5..26.5 Y66.5..81.5, top at Z-1.0"
+  },
+  "keystone_2_BOTTOM_face_up_with_star_chart.cnc": {
+   "ok": true,
+   "issues": [],
+   "bbox_work": [
+    -2.087,
+    -4.0,
+    -12.485,
+    39.087,
+    70.0,
+    20.0
+   ],
+   "exit": 0,
+   "clamps": "right face X37.5..52.5 Y25.0..41.0 and back face X10.5..26.5 Y66.5..81.5, top at Z-1.0"
+  },
+  "keystone_2_BOTTOM_face_up_no_star_chart.cnc": {
+   "ok": true,
+   "issues": [],
+   "bbox_work": [
+    -2.087,
+    -4.0,
+    -12.485,
+    39.087,
+    70.0,
+    20.0
+   ],
+   "exit": 0,
+   "clamps": "right face X37.5..52.5 Y25.0..41.0 and back face X10.5..26.5 Y66.5..81.5, top at Z-1.0"
+  }
+ },
+ "times": {
+  "keystone_1_TOP_inside_up.cnc": "keystone_1_TOP_inside_up.cnc: 21.1 min",
+  "keystone_2_BOTTOM_face_up_with_star_chart.cnc": "keystone_2_BOTTOM_face_up_with_star_chart.cnc: 31.8 min",
+  "keystone_2_BOTTOM_face_up_no_star_chart.cnc": "keystone_2_BOTTOM_face_up_no_star_chart.cnc: 18.5 min"
+ },
+ "wood_left_spots_over_2mm2": {
+  "left_on_inside_over_0_3": [
+   {
+    "x": 24.9,
+    "y": 13.1,
+    "mm2": 10.8,
+    "worst": 0.561
+   },
+   {
+    "x": 24.9,
+    "y": 52.8,
+    "mm2": 10.79,
+    "worst": 0.561
+   }
+  ],
+  "left_on_face_over_0_3": [
+   {
+    "x": 28.7,
+    "y": 35.7,
+    "mm2": 28.81,
+    "worst": 2.609
+   }
+  ]
+ },
+ "problems": []
+}

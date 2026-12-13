@@ -1,0 +1,93 @@
+{
+ "title": "Strong eyelids on their side (2026-12-13)",
+ "AT": [
+  128,
+  128
+ ],
+ "POS": {
+  "upper_lid_strong_side": [
+   0,
+   0
+  ],
+  "lower_lid_strong_side": [
+   60,
+   0
+  ]
+ },
+ "OVR": {
+  "upper_lid_strong_side": {
+   "enable_support": "1",
+   "support_type": "normal(auto)",
+   "support_style": "snug",
+   "support_on_build_plate_only": "1",
+   "support_threshold_angle": "25",
+   "support_top_z_distance": "0.24",
+   "support_interface_top_layers": "3",
+   "support_interface_spacing": "0.2",
+   "support_interface_pattern": "rectilinear",
+   "support_object_xy_distance": "0.5",
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "brim_object_gap": "0",
+   "seam_position": "back",
+   "wall_loops": "4",
+   "sparse_infill_density": "60%"
+  },
+  "lower_lid_strong_side": {
+   "enable_support": "1",
+   "support_type": "normal(auto)",
+   "support_style": "snug",
+   "support_on_build_plate_only": "1",
+   "support_threshold_angle": "25",
+   "support_top_z_distance": "0.24",
+   "support_interface_top_layers": "3",
+   "support_interface_spacing": "0.2",
+   "support_interface_pattern": "rectilinear",
+   "support_object_xy_distance": "0.5",
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "brim_object_gap": "0",
+   "seam_position": "back",
+   "wall_loops": "4",
+   "sparse_infill_density": "60%"
+  }
+ },
+ "BLOCKERS": {
+  "upper_lid_strong_side": [
+   [
+    20.216,
+    29.766,
+    -0.186,
+    2.314,
+    4.2,
+    10.9
+   ],
+   [
+    20.216,
+    29.766,
+    50.514,
+    53.414,
+    4.2,
+    10.9
+   ]
+  ],
+  "lower_lid_strong_side": [
+   [
+    19.004,
+    26.654,
+    -0.17,
+    13.83,
+    3.6,
+    9.7
+   ],
+   [
+    19.004,
+    26.654,
+    58.33,
+    62.83,
+    3.6,
+    9.7
+   ]
+  ]
+ }
+}

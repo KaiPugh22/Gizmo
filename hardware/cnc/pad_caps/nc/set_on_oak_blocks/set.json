@@ -1,0 +1,491 @@
+{
+ "job": "set",
+ "stock": [
+  151.3,
+  86.0,
+  21.0
+ ],
+ "faced_after_top": 20.0,
+ "least_blank": [
+  151.3,
+  86.0
+ ],
+ "caps": [
+  {
+   "n": 1,
+   "x": 16.925,
+   "y": 16.925,
+   "t": 4.3,
+   "name": "cap 4.3",
+   "order": 0
+  },
+  {
+   "n": 2,
+   "x": 36.925,
+   "y": 16.925,
+   "t": 4.3,
+   "name": "cap 4.3",
+   "order": 1
+  },
+  {
+   "n": 3,
+   "x": 46.925,
+   "y": 34.2455,
+   "t": 4.3,
+   "name": "cap 4.3",
+   "order": 2
+  },
+  {
+   "n": 4,
+   "x": 26.925,
+   "y": 34.2455,
+   "t": 4.3,
+   "name": "cap 4.3",
+   "order": 3
+  },
+  {
+   "n": 5,
+   "x": 16.925,
+   "y": 51.566,
+   "t": 4.3,
+   "name": "cap 4.3",
+   "order": 4
+  },
+  {
+   "n": 6,
+   "x": 36.925,
+   "y": 51.566,
+   "t": 4.3,
+   "name": "cap 4.3",
+   "order": 5
+  },
+  {
+   "n": 7,
+   "x": 26.925,
+   "y": 68.8865,
+   "t": 5.3,
+   "name": "centre cap 5.3",
+   "order": 6
+  }
+ ],
+ "top": {
+  "bores": [
+   {
+    "cap": 1,
+    "deep": 5.0,
+    "past": 0.7
+   },
+   {
+    "cap": 2,
+    "deep": 5.0,
+    "past": 0.7
+   },
+   {
+    "cap": 3,
+    "deep": 5.0,
+    "past": 0.7
+   },
+   {
+    "cap": 4,
+    "deep": 5.0,
+    "past": 0.7
+   },
+   {
+    "cap": 5,
+    "deep": 5.0,
+    "past": 0.7
+   },
+   {
+    "cap": 6,
+    "deep": 5.0,
+    "past": 0.7
+   },
+   {
+    "cap": 7,
+    "deep": 6.0,
+    "past": 0.7
+   }
+  ],
+  "rings": [
+   {
+    "cap": 1,
+    "deep": 2.3
+   },
+   {
+    "cap": 2,
+    "deep": 2.3
+   },
+   {
+    "cap": 3,
+    "deep": 2.3
+   },
+   {
+    "cap": 4,
+    "deep": 2.3
+   },
+   {
+    "cap": 5,
+    "deep": 2.3
+   },
+   {
+    "cap": 6,
+    "deep": 2.3
+   },
+   {
+    "cap": 7,
+    "deep": 3.3
+   }
+  ],
+  "face": 1.0
+ },
+ "bottom": {
+  "face": 14.7,
+  "skim": 0.6,
+  "pockets": [
+   {
+    "cap": 1,
+    "floor": -15.7,
+    "levels": 16
+   },
+   {
+    "cap": 2,
+    "floor": -15.7,
+    "levels": 16
+   },
+   {
+    "cap": 3,
+    "floor": -15.7,
+    "levels": 16
+   },
+   {
+    "cap": 4,
+    "floor": -15.7,
+    "levels": 16
+   },
+   {
+    "cap": 5,
+    "floor": -15.7,
+    "levels": 16
+   },
+   {
+    "cap": 6,
+    "floor": -15.7,
+    "levels": 16
+   },
+   {
+    "cap": 7,
+    "floor": -14.7,
+    "levels": 15
+   }
+  ],
+  "picks": [
+   {
+    "x": 124.375,
+    "y": 22.698,
+    "z_from": -15.7,
+    "z_to": -18.4
+   },
+   {
+    "x": 114.375,
+    "y": 28.472,
+    "z_from": -15.7,
+    "z_to": -18.4
+   },
+   {
+    "x": 114.375,
+    "y": 40.019,
+    "z_from": -15.7,
+    "z_to": -18.4
+   },
+   {
+    "x": 124.375,
+    "y": 45.792,
+    "z_from": -15.7,
+    "z_to": -18.4
+   },
+   {
+    "x": 124.375,
+    "y": 57.34,
+    "z_from": -14.7,
+    "z_to": -18.4
+   }
+  ],
+  "free_levels": [
+   0.6,
+   1.2,
+   2.7
+  ],
+  "safe": 2.0,
+  "mode": "pockets",
+  "face_levels": [],
+  "face_step": null,
+  "pocket": null
+ },
+ "programs": [
+  "nc/set_on_oak_blocks/pad_caps_set_1_TOP.cnc",
+  "nc/set_on_oak_blocks/pad_caps_set_2_BOTTOM.cnc"
+ ],
+ "minutes": {
+  "top": 20.98,
+  "bottom": 49.09,
+  "top_cutting": 20.05,
+  "bottom_cutting": 46.6,
+  "with_tool_loads": 74.1,
+  "bottom_if_faced_round_the_caps": 82.38,
+  "note": "side 2 pockets each cap; facing the whole area round the caps to the centre cap underside instead (same skim area, same free cut) would take bottom_if_faced_round_the_caps"
+ },
+ "tool_loads": {
+  "top": [
+   20,
+   3,
+   20
+  ],
+  "bottom": [
+   20
+  ]
+ },
+ "geometry": {
+  "pad_cap": {
+   "t": 4.3,
+   "d": 16.0,
+   "volume": 806.157
+  },
+  "pad_cap_centre": {
+   "t": 5.3,
+   "d": 16.0,
+   "volume": 998.139
+  },
+  "fillet": 0.6,
+  "hole_d": 3.4,
+  "csk_d": 6.4
+ },
+ "spacers": {
+  "height": 17.5,
+  "rects": [
+   [
+    -7.0,
+    78.0,
+    -7.0,
+    0.0
+   ],
+   [
+    -7.0,
+    0.0,
+    0.0,
+    78.0
+   ]
+  ],
+  "zones": [
+   {
+    "side": "1_TOP",
+    "id": "S",
+    "name": "spacer bar along the front arm",
+    "rect": [
+     -7.0,
+     78.0,
+     -7.0,
+     0.0
+    ],
+    "top": -3.5
+   },
+   {
+    "side": "1_TOP",
+    "id": "S",
+    "name": "spacer bar along the left arm",
+    "rect": [
+     -7.0,
+     0.0,
+     0.0,
+     78.0
+    ],
+    "top": -3.5
+   },
+   {
+    "side": "2_BOTTOM",
+    "id": "S",
+    "name": "spacer bar along the front arm",
+    "rect": [
+     -7.0,
+     78.0,
+     -7.0,
+     0.0
+    ],
+    "top": -2.5
+   },
+   {
+    "side": "2_BOTTOM",
+    "id": "S",
+    "name": "spacer bar along the left arm",
+    "rect": [
+     -7.0,
+     0.0,
+     0.0,
+     78.0
+    ],
+    "top": -2.5
+   }
+  ],
+  "low": [
+   20.0,
+   19.4
+  ]
+ },
+ "face_top": 1.0,
+ "region": {
+  "name": "oak_blocks",
+  "what": "the free right half of the wing oak blocks blank, 151.3 x 86 x 21.5, after blocks_BOTTOM_outline.cnc, lying as that job left it, its side 2 (the blocks backs) up",
+  "base": "nc/set_on_oak_blocks/base.npz",
+  "face_w_tool_centre": 59.015,
+  "face_cutter_edge": 62.69,
+  "x_faced_by_the_other_job": 61.69,
+  "blocks_faced": [
+   0.5,
+   1.0
+  ],
+  "touch_top_is_the_blocks_side2_zero": [
+   56.2,
+   43.0
+  ]
+ },
+ "facing_load_worked_out": {
+  "side1": 0.286,
+  "side2_skim": 0.171,
+  "side2_pocket_laps": 0.111
+ },
+ "layout": {
+  "kind": "hex on the region",
+  "region": "oak_blocks",
+  "rows": [
+   2,
+   2,
+   2,
+   1
+  ],
+  "rows_along": "X",
+  "picks": [
+   {
+    "x": 26.925,
+    "y": 22.6985,
+    "caps": [
+     0,
+     1,
+     3
+    ],
+    "island_reach": 0.75
+   },
+   {
+    "x": 36.925,
+    "y": 28.472,
+    "caps": [
+     1,
+     2,
+     3
+    ],
+    "island_reach": 0.75
+   },
+   {
+    "x": 36.925,
+    "y": 40.019,
+    "caps": [
+     2,
+     3,
+     5
+    ],
+    "island_reach": 0.75
+   },
+   {
+    "x": 26.925,
+    "y": 45.7925,
+    "caps": [
+     3,
+     4,
+     5
+    ],
+    "island_reach": 0.75
+   },
+   {
+    "x": 26.925,
+    "y": 57.3395,
+    "caps": [
+     4,
+     5,
+     6
+    ],
+    "island_reach": 0.75
+   }
+  ],
+  "skim": {
+   "x0": 85.375,
+   "y1": 87.886,
+   "wall_x": true,
+   "wall_y": false,
+   "x_lo": 86.9625,
+   "y_hi": 90.0,
+   "area": 5669.55,
+   "zones": [
+    {
+     "side": "2_BOTTOM",
+     "id": "J",
+     "name": "the front strip by the old block holes, on the blocks faced fronts",
+     "rect": [
+      0.0,
+      73.38,
+      0.0,
+      9.9
+     ],
+     "top": 9.0
+    },
+    {
+     "side": "2_BOTTOM",
+     "id": "K",
+     "name": "the back strip by the old block holes, on the blocks faced fronts",
+     "rect": [
+      0.0,
+      73.38,
+      76.1,
+      86.0
+     ],
+     "top": 9.0
+    }
+   ],
+   "touch": [
+    79.4,
+    5.0
+   ]
+  },
+  "margin_to_faces": 5.25,
+  "margin_to_holes": 7.875,
+  "left_out": 0,
+  "note": "caps, picks, zones_top and touch_top in side 1 X Y; skim with its zones and touch in side 2 X Y",
+  "zones_top": [
+   {
+    "side": "1_TOP",
+    "id": "G",
+    "name": "the front strip by the old block holes, on the blocks faced backs",
+    "rect": [
+     74.69,
+     151.3,
+     0.0,
+     9.9
+    ],
+    "top": 9.0
+   },
+   {
+    "side": "1_TOP",
+    "id": "H",
+    "name": "the back strip by the old block holes, on the blocks faced backs",
+    "rect": [
+     74.69,
+     151.3,
+     76.1,
+     86.0
+    ],
+    "top": 9.0
+   }
+  ],
+  "touch_top": [
+   56.2,
+   43.0
+  ]
+ }
+}

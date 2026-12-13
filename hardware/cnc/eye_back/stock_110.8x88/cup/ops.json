@@ -1,0 +1,305 @@
+{
+ "part": "eye_back_cup",
+ "moved": [
+  55.393,
+  7.569,
+  36.0
+ ],
+ "ops": [
+  {
+   "kind": "spot",
+   "x": 32.393,
+   "y": 30.569,
+   "d": 2.5,
+   "side": "top",
+   "depth": 6.8,
+   "what": "M3 pilot in a pillar",
+   "ring": 1.9,
+   "plug": 1.3,
+   "native_xy": [
+    23.0,
+    23.0
+   ],
+   "native": [
+    -23.0,
+    23.0
+   ],
+   "void": [
+    [
+     14.25,
+     21.0
+    ]
+   ],
+   "z_top_mouth": 21.0,
+   "z_bot_mouth": 14.25,
+   "solid_runs": [
+    [
+     12.6,
+     14.2
+    ]
+   ]
+  },
+  {
+   "kind": "spot",
+   "x": 20.393,
+   "y": 63.569,
+   "d": 2.5,
+   "side": "top",
+   "depth": 6.8,
+   "what": "M3 pilot in a pillar",
+   "ring": 1.9,
+   "plug": 1.3,
+   "native_xy": [
+    56.0,
+    35.0
+   ],
+   "native": [
+    -35.0,
+    56.0
+   ],
+   "void": [
+    [
+     14.25,
+     21.0
+    ]
+   ],
+   "z_top_mouth": 21.0,
+   "z_bot_mouth": 14.25,
+   "solid_runs": [
+    [
+     6.18,
+     14.2
+    ]
+   ]
+  },
+  {
+   "kind": "spot",
+   "x": 87.393,
+   "y": 32.569,
+   "d": 2.5,
+   "side": "top",
+   "depth": 6.8,
+   "what": "M3 pilot in a pillar",
+   "ring": 1.9,
+   "plug": 1.3,
+   "native_xy": [
+    25.0,
+    -32.0
+   ],
+   "native": [
+    32.0,
+    25.0
+   ],
+   "void": [
+    [
+     14.25,
+     21.0
+    ]
+   ],
+   "z_top_mouth": 21.0,
+   "z_bot_mouth": 14.25,
+   "solid_runs": [
+    [
+     11.938,
+     14.2
+    ]
+   ]
+  },
+  {
+   "kind": "spot",
+   "x": 83.393,
+   "y": 64.569,
+   "d": 2.5,
+   "side": "top",
+   "depth": 6.8,
+   "what": "M3 pilot in a pillar",
+   "ring": 1.9,
+   "plug": 1.3,
+   "native_xy": [
+    57.0,
+    -28.0
+   ],
+   "native": [
+    28.0,
+    57.0
+   ],
+   "void": [
+    [
+     14.25,
+     21.0
+    ]
+   ],
+   "z_top_mouth": 21.0,
+   "z_bot_mouth": 14.25,
+   "solid_runs": [
+    [
+     5.775,
+     14.2
+    ]
+   ]
+  },
+  {
+   "kind": "spot",
+   "x": 35.893,
+   "y": 69.349,
+   "d": 1.6,
+   "side": "top",
+   "depth": 5.0,
+   "what": "M2 pilot, board post H1",
+   "ring": 1.4,
+   "plug": 0.85,
+   "native_xy": [
+    61.78,
+    19.5
+   ],
+   "native": [
+    -19.5,
+    61.78
+   ],
+   "void": [
+    [
+     9.2,
+     14.15
+    ]
+   ],
+   "z_top_mouth": 14.15,
+   "z_bot_mouth": 9.2,
+   "solid_runs": [
+    [
+     4.28,
+     9.178
+    ]
+   ]
+  },
+  {
+   "kind": "spot",
+   "x": 56.743,
+   "y": 44.829,
+   "d": 1.6,
+   "side": "top",
+   "depth": 5.0,
+   "what": "M2 pilot, board post H2",
+   "ring": 1.4,
+   "plug": 0.85,
+   "native_xy": [
+    37.26,
+    -1.35
+   ],
+   "native": [
+    1.35,
+    37.26
+   ],
+   "void": [
+    [
+     9.2,
+     14.15
+    ]
+   ],
+   "z_top_mouth": 14.15,
+   "z_bot_mouth": 9.2,
+   "solid_runs": [
+    [
+     8.194,
+     9.178
+    ]
+   ]
+  },
+  {
+   "kind": "spot",
+   "x": 74.893,
+   "y": 59.649,
+   "d": 1.6,
+   "side": "top",
+   "depth": 5.0,
+   "what": "M2 pilot, board post H3",
+   "ring": 1.4,
+   "plug": 0.85,
+   "native_xy": [
+    52.08,
+    -19.5
+   ],
+   "native": [
+    19.5,
+    52.08
+   ],
+   "void": [
+    [
+     9.2,
+     14.15
+    ]
+   ],
+   "z_top_mouth": 14.15,
+   "z_bot_mouth": 9.2,
+   "solid_runs": [
+    [
+     7.349,
+     9.178
+    ]
+   ]
+  },
+  {
+   "kind": "nut",
+   "x": 34.143,
+   "y": 53.569,
+   "d": 3.4,
+   "af": 5.9,
+   "what": "fishing eye: M3 nut pocket and bolt hole",
+   "ring": 4.05,
+   "plug": 3.95,
+   "native_xy": [
+    46.0,
+    21.25
+   ],
+   "native": [
+    -21.25,
+    46.0
+   ],
+   "void": [
+    [
+     7.45,
+     13.2
+    ]
+   ],
+   "z_top_mouth": 13.2,
+   "z_bot_mouth": 7.45,
+   "solid_runs": []
+  },
+  {
+   "kind": "nut",
+   "x": 76.643,
+   "y": 53.569,
+   "d": 3.4,
+   "af": 5.9,
+   "what": "fishing eye: M3 nut pocket and bolt hole",
+   "ring": 4.05,
+   "plug": 3.95,
+   "native_xy": [
+    46.0,
+    -21.25
+   ],
+   "native": [
+    21.25,
+    46.0
+   ],
+   "void": [
+    [
+     7.45,
+     13.2
+    ]
+   ],
+   "z_top_mouth": 13.2,
+   "z_bot_mouth": 7.45,
+   "solid_runs": []
+  }
+ ],
+ "rot": [
+  [
+   0.0,
+   -1.0
+  ],
+  [
+   1.0,
+   0.0
+  ]
+ ]
+}

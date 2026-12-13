@@ -1,0 +1,138 @@
+{
+ "block": [
+  151.3,
+  86.0,
+  21.5
+ ],
+ "parts": {
+  "wing_block_R": {
+   "box": [
+    5.537,
+    13.700000000000003,
+    39.03700020017,
+    72.300000200085
+   ],
+   "z_bottom": 1.000000000000001,
+   "z_top": 21.000000200000002,
+   "seam": 16.0,
+   "moved_from_native": [
+    5.537,
+    13.7,
+    1.0
+   ],
+   "provisional": false
+  },
+  "wing_block_L": {
+   "box": [
+    48.11299999999999,
+    13.7,
+    81.61300020016999,
+    72.300000200085
+   ],
+   "z_bottom": 1.000000000000001,
+   "z_top": 21.000000200000002,
+   "seam": 16.0,
+   "moved_from_native": [
+    48.113,
+    13.7,
+    1.0
+   ],
+   "provisional": false
+  }
+ },
+ "parts_dir": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/wing_oak/blocks/parts",
+ "holes_file": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/wing_oak/blocks/holes_unused.json",
+ "flip": "x",
+ "ring": 1.95,
+ "shift_x": 0.0,
+ "fusion_block_w": 151.3,
+ "sides": 2,
+ "part": "block",
+ "what": "oak block",
+ "face_top": 0.5,
+ "face_bottom": 1.0,
+ "face_min": 0.5,
+ "faces": [
+  "the FRONT face (servo pocket, arm countersinks, tab pilots) UP",
+  "the BACK (the arm pocket, the bevel, the column counterbores; the star engraving is its own file) UP"
+ ],
+ "frame": "the parts in the front-left corner of the first side, each turned first side up, its long side along Y, the right wing's on the left, the left's beside it on the right; the bottom side turned like a page (X -> W - X)",
+ "row": true,
+ "free_blank": true,
+ "bottom_facing": {
+  "x0": 61.69,
+  "y1": null,
+  "note": "the second side is faced from X61.69 to past the right face and from past the front face to Y past the back face (cutter edge), in its own X Y"
+ },
+ "touch_bottom": [
+  56.2,
+  43.0
+ ],
+ "clamp_zones": [
+  {
+   "side": "bottom",
+   "id": "A",
+   "name": "the left strip",
+   "rect": [
+    0.0,
+    49.69,
+    0.0,
+    86.0
+   ],
+   "below_z": 9.0,
+   "on": "the raw face, on the blank"
+  },
+  {
+   "side": "top",
+   "id": "C",
+   "name": "right of the blank, against it",
+   "rect": [
+    151.3,
+    158.3,
+    0.0,
+    86.0
+   ],
+   "below_z": -1.0,
+   "on": "the bed, beside the blank: lower than the faced top less 0.5"
+  },
+  {
+   "side": "top",
+   "id": "D",
+   "name": "right of the blank, further out",
+   "rect": [
+    158.3,
+    171.3,
+    0.0,
+    86.0
+   ],
+   "below_z": 9.0,
+   "on": "the bed, beside the blank"
+  },
+  {
+   "side": "top",
+   "id": "E",
+   "name": "behind the blank, against it",
+   "rect": [
+    0.0,
+    151.3,
+    86.0,
+    93.0
+   ],
+   "below_z": -1.0,
+   "on": "the bed, beside the blank: lower than the faced top less 0.5"
+  },
+  {
+   "side": "top",
+   "id": "F",
+   "name": "behind the blank, further out",
+   "rect": [
+    0.0,
+    171.3,
+    93.0,
+    106.0
+   ],
+   "below_z": 9.0,
+   "on": "the bed, beside the blank"
+  }
+ ]
+}

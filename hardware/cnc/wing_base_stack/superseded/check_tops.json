@@ -1,0 +1,980 @@
+{
+ "job": "tops",
+ "programs": {
+  "both": {
+   "program": "hardware/cnc/wing_base_stack/nc/tops/tops_1_both_tops_T2_T1.cnc",
+   "parts": [
+    {
+     "part": "right top",
+     "step": "hardware/cad/wings/step/base_plate_top3.step",
+     "turned_deg": 0.0,
+     "moved": [
+      57.0023,
+      38.4338
+     ],
+     "extent_in_blank": [
+      [
+       6.58,
+       11.57
+      ],
+      [
+       66.0,
+       50.43
+      ]
+     ]
+    },
+    {
+     "part": "left top",
+     "step": "hardware/cad/wings/step/left/base_plate_top3_L.step",
+     "turned_deg": 0.0,
+     "moved": [
+      15.575,
+      108.8854
+     ],
+     "extent_in_blank": [
+      [
+       6.57,
+       61.03
+      ],
+      [
+       66.55,
+       120.89
+      ]
+     ]
+    }
+   ],
+   "blank_mm": [
+    73.2,
+    132.5,
+    3.0
+   ],
+   "smallest_blank_mm": [
+    73.2,
+    132.5
+   ],
+   "mount_measured": 10.0,
+   "z": {
+    "zt": 0.0,
+    "z_cb": -2.2,
+    "z_pk": -0.9,
+    "z_skin": -2.0,
+    "z_last": -2.9,
+    "z_thru": -3.3
+   },
+   "cut_order": [
+    "R_top",
+    "L_top"
+   ],
+   "freeing_levels": [
+    -2.225,
+    -2.45,
+    -2.675,
+    -2.9,
+    -3.3
+   ],
+   "time_min": {
+    "total": 32.1,
+    "moves": 30.1,
+    "note": "nc_time.py at the Z1 caps, plus 1 min a tool change; the Carvera figure runs longer"
+   },
+   "feeds_slowed": 222,
+   "method": "0.05 height map of the posted file (flat T1 swept exactly per move, T2 cone) against the STEP up faces; base_nc.run_sim",
+   "checks": {
+    "rapid_near_metal": 0,
+    "rapid_xy_below_2": 0,
+    "rapid_down_below_1": 0,
+    "plunges_into_metal": 0,
+    "overcut_cells": 0,
+    "uncut_cells": 0,
+    "uncut_worst": 0.0,
+    "sheet top_error": [
+     0.0,
+     0.0
+    ],
+    "register pocket floor_error": [
+     0.0,
+     0.0
+    ],
+    "counterbore floors_error": [
+     0.0,
+     0.0
+    ],
+    "through": {
+     "right top 3.4 hole 1": {
+      "cells": 3256,
+      "not_through": 0
+     },
+     "right top 3.4 hole 2": {
+      "cells": 3255,
+      "not_through": 0
+     },
+     "right top 3.4 hole 3": {
+      "cells": 3256,
+      "not_through": 0
+     },
+     "right top 3.4 hole 4": {
+      "cells": 3256,
+      "not_through": 0
+     },
+     "right top 3.4 hole 5": {
+      "cells": 3256,
+      "not_through": 0
+     },
+     "right top 8.5 bore": {
+      "cells": 21738,
+      "not_through": 0
+     },
+     "right top servo window": {
+      "cells": 129350,
+      "not_through": 0
+     },
+     "left top 3.4 hole 1": {
+      "cells": 3256,
+      "not_through": 0
+     },
+     "left top 3.4 hole 2": {
+      "cells": 3256,
+      "not_through": 0
+     },
+     "left top 3.4 hole 3": {
+      "cells": 3260,
+      "not_through": 0
+     },
+     "left top 3.4 hole 4": {
+      "cells": 3260,
+      "not_through": 0
+     },
+     "left top 3.4 hole 5": {
+      "cells": 3260,
+      "not_through": 0
+     },
+     "left top 8.5 bore": {
+      "cells": 21746,
+      "not_through": 0
+     },
+     "left top servo window": {
+      "cells": 129352,
+      "not_through": 0
+     },
+     "right top outline, all round": {
+      "cells": 6354,
+      "not_through": 0
+     },
+     "left top outline, all round": {
+      "cells": 8308,
+      "not_through": 0
+     }
+    },
+    "pieces_at_end": {
+     "frame": 1,
+     "parts": 2,
+     "loose": []
+    },
+    "held_until_last_lap": {
+     "right top": {
+      "held_before_last_lap": true,
+      "pieces_before_last_lap": 1,
+      "centre": [
+       35.64,
+       31.78
+      ]
+     },
+     "left top": {
+      "held_before_last_lap": true,
+      "pieces_before_last_lap": 2,
+      "centre": [
+       39.72,
+       93.56
+      ]
+     }
+    },
+    "clamp_bands": {
+     "front": "Y 0..5.0",
+     "back": "Y 127.5..132.5",
+     "cells_cut_within_2_of_them": 0
+    },
+    "side_margins_cut_cells": 0,
+    "web_between_channels": {
+     "right top / left top": 1.834
+    },
+    "T2_marks": [
+     {
+      "at": [
+       33.0023,
+       19.0338,
+       -2.7
+      ],
+      "off_centre": 0.0
+     },
+     {
+      "at": [
+       33.0023,
+       46.8338,
+       -2.7
+      ],
+      "off_centre": 0.0
+     },
+     {
+      "at": [
+       39.575,
+       89.4854,
+       -2.7
+      ],
+      "off_centre": 0.0
+     },
+     {
+      "at": [
+       39.575,
+       117.2854,
+       -2.7
+      ],
+      "off_centre": 0.0
+     }
+    ],
+    "T2_mark_depths_wanted": {
+     "R_top": -2.7,
+     "L_top": -2.7
+    },
+    "pocket_vs_step": {
+     "R_top": {
+      "step_pocket_cells": 45872,
+      "cam_pocket_cells": 45872,
+      "xor_cells": 0
+     },
+     "L_top": {
+      "step_pocket_cells": 45862,
+      "cam_pocket_cells": 45862,
+      "xor_cells": 0
+     }
+    },
+    "T1_reach": {
+     "deepest": -3.3,
+     "flute": 12.0,
+     "engaged_max": 3.3,
+     "collet_nut_over_top_at_deepest": 16.7
+    },
+    "T2_reach": {
+     "deepest": -2.7,
+     "cone": 5.4,
+     "engaged_max": 2.7
+    },
+    "loads_mm3_per_turn": {
+     "left top outline channel, 4.4 wide, 4 levels of 0.50 to Z-2.": {
+      "worst": 0.066,
+      "file_line": 5976,
+      "F": 480,
+      "move_mm": 0.091
+     },
+     "right top outline channel, 4.4 wide, 4 levels of 0.50 to Z-2": {
+      "worst": 0.0659,
+      "file_line": 1865,
+      "F": 480,
+      "move_mm": 0.081
+     },
+     "right top register pocket, 10.10 wide = mount 10.00 + 0.10, ": {
+      "worst": 0.0656,
+      "file_line": 897,
+      "F": 740,
+      "move_mm": 0.099
+     },
+     "left top outline finishing lap at Z-2.000, climb, F1200, 120": {
+      "worst": 0.0654,
+      "file_line": 8639,
+      "F": 1140,
+      "move_mm": 0.196
+     },
+     "left top register pocket, 10.10 wide = mount 10.00 + 0.10, 0": {
+      "worst": 0.0617,
+      "file_line": 4897,
+      "F": 760,
+      "move_mm": 0.099
+     },
+     "right top outline finishing lap at Z-2.000, climb, F1200, 12": {
+      "worst": 0.0612,
+      "file_line": 3627,
+      "F": 1200,
+      "move_mm": 0.196
+     },
+     "right top servo window 24.3 x 13.7, R 1.65 corners, pocketed": {
+      "worst": 0.0536,
+      "file_line": 1020,
+      "F": 500,
+      "move_mm": 1.136
+     },
+     "left top servo window 24.3 x 13.7, R 1.65 corners, pocketed ": {
+      "worst": 0.0536,
+      "file_line": 5024,
+      "F": 500,
+      "move_mm": 1.136
+     },
+     "left top freeing lap, Z-2.225 to Z-2.450, F500": {
+      "worst": 0.0392,
+      "file_line": 11141,
+      "F": 500,
+      "move_mm": 0.011
+     },
+     "left top freeing lap, Z-2.450 to Z-2.675, F500": {
+      "worst": 0.0392,
+      "file_line": 12243,
+      "F": 500,
+      "move_mm": 0.011
+     },
+     "left top freeing lap, Z-2.675 to Z-2.900, F500": {
+      "worst": 0.0392,
+      "file_line": 13345,
+      "F": 500,
+      "move_mm": 0.011
+     },
+     "right top freeing LAST LAP - through into the tape, the part": {
+      "worst": 0.0371,
+      "file_line": 13773,
+      "F": 500,
+      "move_mm": 0.061
+     }
+    },
+    "load_moves": {
+     "cutting_moves": 15558,
+     "over_limit": 0,
+     "over_0_08": 0,
+     "limit": 0.066,
+     "worst": 0.066
+    },
+    "zero_off_audit": {
+     "X-0.5 Y-0.5 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     },
+     "X+0.5 Y-0.5 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     },
+     "X-0.5 Y+0.5 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     },
+     "X+0.5 Y+0.5 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     },
+     "X+0.5 Y+0.0 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     },
+     "X+0.0 Y+0.5 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     }
+    },
+    "travel": "holes_nc.write_program: every move within the blank (+2.5 X, +4.5 Y), Z -3.35..20"
+   },
+   "problems": [],
+   "picture": "hardware/cnc/wing_base_stack/sheet_tops_both.png"
+  },
+  "R": {
+   "program": "hardware/cnc/wing_base_stack/nc/tops/tops_2_right_top_alone_T2_T1.cnc",
+   "parts": [
+    {
+     "part": "right top",
+     "step": "hardware/cad/wings/step/base_plate_top3.step",
+     "turned_deg": 90.0,
+     "moved": [
+      18.575,
+      62.0023
+     ],
+     "extent_in_blank": [
+      [
+       6.57,
+       11.58
+      ],
+      [
+       45.43,
+       71.0
+      ]
+     ]
+    }
+   ],
+   "blank_mm": [
+    52.1,
+    82.6,
+    3.0
+   ],
+   "smallest_blank_mm": [
+    52.1,
+    82.6
+   ],
+   "mount_measured": 10.0,
+   "z": {
+    "zt": 0.0,
+    "z_cb": -2.2,
+    "z_pk": -0.9,
+    "z_skin": -2.0,
+    "z_last": -2.9,
+    "z_thru": -3.3
+   },
+   "cut_order": [
+    "R_top"
+   ],
+   "freeing_levels": [
+    -2.225,
+    -2.45,
+    -2.675,
+    -2.9,
+    -3.3
+   ],
+   "time_min": {
+    "total": 16.0,
+    "moves": 14.0,
+    "note": "nc_time.py at the Z1 caps, plus 1 min a tool change; the Carvera figure runs longer"
+   },
+   "feeds_slowed": 93,
+   "method": "0.05 height map of the posted file (flat T1 swept exactly per move, T2 cone) against the STEP up faces; base_nc.run_sim",
+   "checks": {
+    "rapid_near_metal": 0,
+    "rapid_xy_below_2": 0,
+    "rapid_down_below_1": 0,
+    "plunges_into_metal": 0,
+    "overcut_cells": 0,
+    "uncut_cells": 0,
+    "uncut_worst": 0.0,
+    "sheet top_error": [
+     0.0,
+     0.0
+    ],
+    "register pocket floor_error": [
+     0.0,
+     0.0
+    ],
+    "counterbore floors_error": [
+     0.0,
+     0.0
+    ],
+    "through": {
+     "right top 3.4 hole 1": {
+      "cells": 3257,
+      "not_through": 0
+     },
+     "right top 3.4 hole 2": {
+      "cells": 3256,
+      "not_through": 0
+     },
+     "right top 3.4 hole 3": {
+      "cells": 3252,
+      "not_through": 0
+     },
+     "right top 3.4 hole 4": {
+      "cells": 3252,
+      "not_through": 0
+     },
+     "right top 3.4 hole 5": {
+      "cells": 3252,
+      "not_through": 0
+     },
+     "right top 8.5 bore": {
+      "cells": 21748,
+      "not_through": 0
+     },
+     "right top servo window": {
+      "cells": 129346,
+      "not_through": 0
+     },
+     "right top outline, all round": {
+      "cells": 6354,
+      "not_through": 0
+     }
+    },
+    "pieces_at_end": {
+     "frame": 1,
+     "parts": 1,
+     "loose": []
+    },
+    "held_until_last_lap": {
+     "right top": {
+      "held_before_last_lap": true,
+      "pieces_before_last_lap": 1,
+      "centre": [
+       25.23,
+       40.64
+      ]
+     }
+    },
+    "clamp_bands": {
+     "front": "Y 0..5.0",
+     "back": "Y 77.6..82.6",
+     "cells_cut_within_2_of_them": 0
+    },
+    "side_margins_cut_cells": 0,
+    "web_between_channels": {},
+    "T2_marks": [
+     {
+      "at": [
+       10.175,
+       38.0023,
+       -2.7
+      ],
+      "off_centre": 0.0
+     },
+     {
+      "at": [
+       37.975,
+       38.0023,
+       -2.7
+      ],
+      "off_centre": 0.0
+     }
+    ],
+    "T2_mark_depths_wanted": {
+     "R_top": -2.7
+    },
+    "pocket_vs_step": {
+     "R_top": {
+      "step_pocket_cells": 45867,
+      "cam_pocket_cells": 45868,
+      "xor_cells": 1
+     }
+    },
+    "T1_reach": {
+     "deepest": -3.3,
+     "flute": 12.0,
+     "engaged_max": 3.3,
+     "collet_nut_over_top_at_deepest": 16.7
+    },
+    "T2_reach": {
+     "deepest": -2.7,
+     "cone": 5.4,
+     "engaged_max": 2.7
+    },
+    "loads_mm3_per_turn": {
+     "right top outline channel, 4.4 wide, 4 levels of 0.50 to Z-2": {
+      "worst": 0.066,
+      "file_line": 1870,
+      "F": 480,
+      "move_mm": 0.091
+     },
+     "right top outline finishing lap at Z-2.000, climb, F1200, 12": {
+      "worst": 0.0658,
+      "file_line": 3600,
+      "F": 1190,
+      "move_mm": 0.196
+     },
+     "right top register pocket, 10.10 wide = mount 10.00 + 0.10, ": {
+      "worst": 0.0648,
+      "file_line": 870,
+      "F": 730,
+      "move_mm": 0.099
+     },
+     "right top servo window 24.3 x 13.7, R 1.65 corners, pocketed": {
+      "worst": 0.0538,
+      "file_line": 883,
+      "F": 500,
+      "move_mm": 1.136
+     },
+     "right top freeing LAST LAP - through into the tape, the part": {
+      "worst": 0.0367,
+      "file_line": 6075,
+      "F": 500,
+      "move_mm": 0.061
+     },
+     "8.5 bore, pocketed - 7 levels of 0.50, a 0.6 helix then circ": {
+      "worst": 0.0333,
+      "file_line": 487,
+      "F": 300,
+      "move_mm": 1.2
+     },
+     "right top 3.4 hole 1 of 5 - 3.4, helix r 0.1125, 0.10 a turn": {
+      "worst": 0.0325,
+      "file_line": 150,
+      "F": 300,
+      "move_mm": 0.696
+     },
+     "right top 3.4 hole 2 of 5 - 3.4, helix r 0.1125, 0.10 a turn": {
+      "worst": 0.0325,
+      "file_line": 207,
+      "F": 300,
+      "move_mm": 0.696
+     },
+     "right top 3.4 hole 3 of 5 - 3.4, helix r 0.1125, 0.10 a turn": {
+      "worst": 0.0325,
+      "file_line": 264,
+      "F": 300,
+      "move_mm": 0.696
+     },
+     "right top 3.4 hole 4 of 5 - 3.4, helix r 0.1125, 0.10 a turn": {
+      "worst": 0.0325,
+      "file_line": 321,
+      "F": 300,
+      "move_mm": 0.696
+     },
+     "right top 3.4 hole 5 of 5 - 3.4, helix r 0.1125, 0.10 a turn": {
+      "worst": 0.0325,
+      "file_line": 414,
+      "F": 300,
+      "move_mm": 0.696
+     },
+     "right top freeing lap, Z-2.225 to Z-2.450, F500": {
+      "worst": 0.0325,
+      "file_line": 4871,
+      "F": 500,
+      "move_mm": 0.061
+     }
+    },
+    "load_moves": {
+     "cutting_moves": 6741,
+     "over_limit": 0,
+     "over_0_08": 0,
+     "limit": 0.066,
+     "worst": 0.066
+    },
+    "zero_off_audit": {
+     "X-0.5 Y-0.5 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     },
+     "X+0.5 Y-0.5 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     },
+     "X-0.5 Y+0.5 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     },
+     "X+0.5 Y+0.5 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     },
+     "X+0.5 Y+0.0 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     },
+     "X+0.0 Y+0.5 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     }
+    },
+    "travel": "holes_nc.write_program: every move within the blank (+2.5 X, +4.5 Y), Z -3.35..20"
+   },
+   "problems": [],
+   "picture": "hardware/cnc/wing_base_stack/sheet_tops_R.png"
+  },
+  "L": {
+   "program": "hardware/cnc/wing_base_stack/nc/tops/tops_3_left_top_alone_T2_T1.cnc",
+   "parts": [
+    {
+     "part": "left top",
+     "step": "hardware/cad/wings/step/left/base_plate_top3_L.step",
+     "turned_deg": 0.0,
+     "moved": [
+      15.575,
+      59.4266
+     ],
+     "extent_in_blank": [
+      [
+       6.57,
+       11.58
+      ],
+      [
+       66.55,
+       71.43
+      ]
+     ]
+    }
+   ],
+   "blank_mm": [
+    73.2,
+    83.1,
+    3.0
+   ],
+   "smallest_blank_mm": [
+    73.2,
+    83.1
+   ],
+   "mount_measured": 10.0,
+   "z": {
+    "zt": 0.0,
+    "z_cb": -2.2,
+    "z_pk": -0.9,
+    "z_skin": -2.0,
+    "z_last": -2.9,
+    "z_thru": -3.3
+   },
+   "cut_order": [
+    "L_top"
+   ],
+   "freeing_levels": [
+    -2.225,
+    -2.45,
+    -2.675,
+    -2.9,
+    -3.3
+   ],
+   "time_min": {
+    "total": 17.7,
+    "moves": 15.7,
+    "note": "nc_time.py at the Z1 caps, plus 1 min a tool change; the Carvera figure runs longer"
+   },
+   "feeds_slowed": 142,
+   "method": "0.05 height map of the posted file (flat T1 swept exactly per move, T2 cone) against the STEP up faces; base_nc.run_sim",
+   "checks": {
+    "rapid_near_metal": 0,
+    "rapid_xy_below_2": 0,
+    "rapid_down_below_1": 0,
+    "plunges_into_metal": 0,
+    "overcut_cells": 0,
+    "uncut_cells": 0,
+    "uncut_worst": 0.0,
+    "sheet top_error": [
+     0.0,
+     0.0
+    ],
+    "register pocket floor_error": [
+     0.0,
+     0.0
+    ],
+    "counterbore floors_error": [
+     0.0,
+     0.0
+    ],
+    "through": {
+     "left top 3.4 hole 1": {
+      "cells": 3259,
+      "not_through": 0
+     },
+     "left top 3.4 hole 2": {
+      "cells": 3258,
+      "not_through": 0
+     },
+     "left top 3.4 hole 3": {
+      "cells": 3262,
+      "not_through": 0
+     },
+     "left top 3.4 hole 4": {
+      "cells": 3262,
+      "not_through": 0
+     },
+     "left top 3.4 hole 5": {
+      "cells": 3262,
+      "not_through": 0
+     },
+     "left top 8.5 bore": {
+      "cells": 21750,
+      "not_through": 0
+     },
+     "left top servo window": {
+      "cells": 129368,
+      "not_through": 0
+     },
+     "left top outline, all round": {
+      "cells": 8302,
+      "not_through": 0
+     }
+    },
+    "pieces_at_end": {
+     "frame": 1,
+     "parts": 1,
+     "loose": []
+    },
+    "held_until_last_lap": {
+     "left top": {
+      "held_before_last_lap": true,
+      "pieces_before_last_lap": 1,
+      "centre": [
+       39.72,
+       44.1
+      ]
+     }
+    },
+    "clamp_bands": {
+     "front": "Y 0..5.0",
+     "back": "Y 78.1..83.1",
+     "cells_cut_within_2_of_them": 0
+    },
+    "side_margins_cut_cells": 0,
+    "web_between_channels": {},
+    "T2_marks": [
+     {
+      "at": [
+       39.575,
+       40.0266,
+       -2.7
+      ],
+      "off_centre": 0.0
+     },
+     {
+      "at": [
+       39.575,
+       67.8266,
+       -2.7
+      ],
+      "off_centre": 0.0
+     }
+    ],
+    "T2_mark_depths_wanted": {
+     "L_top": -2.7
+    },
+    "pocket_vs_step": {
+     "L_top": {
+      "step_pocket_cells": 45863,
+      "cam_pocket_cells": 45863,
+      "xor_cells": 0
+     }
+    },
+    "T1_reach": {
+     "deepest": -3.3,
+     "flute": 12.0,
+     "engaged_max": 3.3,
+     "collet_nut_over_top_at_deepest": 16.7
+    },
+    "T2_reach": {
+     "deepest": -2.7,
+     "cone": 5.4,
+     "engaged_max": 2.7
+    },
+    "loads_mm3_per_turn": {
+     "left top outline channel, 4.4 wide, 4 levels of 0.50 to Z-2.": {
+      "worst": 0.0659,
+      "file_line": 2006,
+      "F": 480,
+      "move_mm": 0.083
+     },
+     "left top outline finishing lap at Z-2.000, climb, F1200, 120": {
+      "worst": 0.0656,
+      "file_line": 4902,
+      "F": 180,
+      "move_mm": 0.022
+     },
+     "left top register pocket, 10.10 wide = mount 10.00 + 0.10, 0": {
+      "worst": 0.0643,
+      "file_line": 870,
+      "F": 740,
+      "move_mm": 0.099
+     },
+     "left top servo window 24.3 x 13.7, R 1.65 corners, pocketed ": {
+      "worst": 0.0537,
+      "file_line": 1005,
+      "F": 500,
+      "move_mm": 1.136
+     },
+     "left top freeing lap, Z-2.225 to Z-2.450, F500": {
+      "worst": 0.0364,
+      "file_line": 6164,
+      "F": 500,
+      "move_mm": 0.022
+     },
+     "left top freeing lap, Z-2.450 to Z-2.675, F500": {
+      "worst": 0.0364,
+      "file_line": 6791,
+      "F": 500,
+      "move_mm": 0.022
+     },
+     "left top freeing lap, Z-2.675 to Z-2.900, F500": {
+      "worst": 0.0364,
+      "file_line": 7418,
+      "F": 500,
+      "move_mm": 0.022
+     },
+     "left top freeing LAST LAP - through into the tape, the part ": {
+      "worst": 0.0361,
+      "file_line": 7907,
+      "F": 500,
+      "move_mm": 0.492
+     },
+     "8.5 bore, pocketed - 7 levels of 0.50, a 0.6 helix then circ": {
+      "worst": 0.0335,
+      "file_line": 487,
+      "F": 300,
+      "move_mm": 1.2
+     },
+     "left top 3.4 hole 1 of 5 - 3.4, helix r 0.1125, 0.10 a turn ": {
+      "worst": 0.0326,
+      "file_line": 150,
+      "F": 300,
+      "move_mm": 0.696
+     },
+     "left top 3.4 hole 2 of 5 - 3.4, helix r 0.1125, 0.10 a turn ": {
+      "worst": 0.0326,
+      "file_line": 207,
+      "F": 300,
+      "move_mm": 0.696
+     },
+     "left top 3.4 hole 3 of 5 - 3.4, helix r 0.1125, 0.10 a turn ": {
+      "worst": 0.0326,
+      "file_line": 264,
+      "F": 300,
+      "move_mm": 0.696
+     }
+    },
+    "load_moves": {
+     "cutting_moves": 8817,
+     "over_limit": 0,
+     "over_0_08": 0,
+     "limit": 0.066,
+     "worst": 0.0659
+    },
+    "zero_off_audit": {
+     "X-0.5 Y-0.5 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     },
+     "X+0.5 Y-0.5 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     },
+     "X-0.5 Y+0.5 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     },
+     "X+0.5 Y+0.5 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     },
+     "X+0.5 Y+0.0 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     },
+     "X+0.0 Y+0.5 Z-0.5": {
+      "rapid_into_metal": 0,
+      "plunges": 0,
+      "T1_engaged": 3.8,
+      "T2_engaged": 3.2
+     }
+    },
+    "travel": "holes_nc.write_program: every move within the blank (+2.5 X, +4.5 Y), Z -3.35..20"
+   },
+   "problems": [],
+   "picture": "hardware/cnc/wing_base_stack/sheet_tops_L.png"
+  }
+ }
+}

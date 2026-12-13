@@ -1,0 +1,688 @@
+{
+"rapid": [],
+"plunge": [
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+31,
+2,
+"G1 Z-0.15",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+37,
+2,
+"G1 Z-0.15",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+45,
+2,
+"G1 Z-0.15",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+53,
+2,
+"G1 Z-0.15",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+61,
+2,
+"G1 Z-0.15",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+69,
+2,
+"G1 Z-0.15",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+75,
+2,
+"G1 Z-0.15",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+81,
+2,
+"G1 Z-0.15",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+87,
+2,
+"G1 Z-0.15",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+93,
+2,
+"G1 Z-0.15",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+101,
+2,
+"G1 Z-0.15",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+107,
+2,
+"G1 Z-0.15",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+113,
+2,
+"G1 Z-0.15",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+119,
+2,
+"G1 Z-0.15",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+125,
+2,
+"G1 Z-0.15",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+133,
+2,
+"G1 Z-0.15",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+141,
+2,
+"G1 Z-0.15",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+149,
+2,
+"G1 Z-0.15",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+157,
+2,
+"G1 Z-0.15",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+177,
+2,
+"G1 Z-0.3",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+183,
+2,
+"G1 Z-0.3",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+191,
+2,
+"G1 Z-0.3",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+199,
+2,
+"G1 Z-0.3",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+207,
+2,
+"G1 Z-0.3",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+215,
+2,
+"G1 Z-0.3",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+221,
+2,
+"G1 Z-0.3",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+227,
+2,
+"G1 Z-0.3",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+233,
+2,
+"G1 Z-0.3",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+239,
+2,
+"G1 Z-0.3",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+247,
+2,
+"G1 Z-0.3",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+253,
+2,
+"G1 Z-0.3",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+259,
+2,
+"G1 Z-0.3",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+265,
+2,
+"G1 Z-0.3",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+271,
+2,
+"G1 Z-0.3",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+279,
+2,
+"G1 Z-0.3",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+287,
+2,
+"G1 Z-0.3",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+295,
+2,
+"G1 Z-0.3",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+303,
+2,
+"G1 Z-0.3",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+323,
+2,
+"G1 Z-0.45",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+329,
+2,
+"G1 Z-0.45",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+337,
+2,
+"G1 Z-0.45",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+345,
+2,
+"G1 Z-0.45",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+353,
+2,
+"G1 Z-0.45",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+361,
+2,
+"G1 Z-0.45",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+367,
+2,
+"G1 Z-0.45",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+373,
+2,
+"G1 Z-0.45",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+379,
+2,
+"G1 Z-0.45",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+385,
+2,
+"G1 Z-0.45",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+393,
+2,
+"G1 Z-0.45",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+399,
+2,
+"G1 Z-0.45",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+405,
+2,
+"G1 Z-0.45",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+411,
+2,
+"G1 Z-0.45",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+417,
+2,
+"G1 Z-0.45",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+425,
+2,
+"G1 Z-0.45",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+433,
+2,
+"G1 Z-0.45",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+441,
+2,
+"G1 Z-0.45",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+449,
+2,
+"G1 Z-0.45",
+0.02,
+"(right cap - the star on the pivot - 1 filled shape, 0.2 a level, rows"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+470,
+2,
+"G1 Z-0.2",
+0.019,
+"(right cap - the rays - 9 strokes, 0.2 a level, F500)"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+552,
+2,
+"G1 Z-0.55 F200",
+0.019,
+"(right cap - the rays - 9 strokes, 0.2 a level, F500)"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+571,
+2,
+"G1 Z-0.2",
+0.019,
+"(right cap - the rays - 9 strokes, 0.2 a level, F500)"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+653,
+2,
+"G1 Z-0.55 F200",
+0.019,
+"(right cap - the rays - 9 strokes, 0.2 a level, F500)"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+672,
+2,
+"G1 Z-0.2",
+0.019,
+"(right cap - the rays - 9 strokes, 0.2 a level, F500)"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+754,
+2,
+"G1 Z-0.55 F200",
+0.019,
+"(right cap - the rays - 9 strokes, 0.2 a level, F500)"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+773,
+2,
+"G1 Z-0.2",
+0.019,
+"(right cap - the rays - 9 strokes, 0.2 a level, F500)"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+855,
+2,
+"G1 Z-0.55 F200",
+0.019,
+"(right cap - the rays - 9 strokes, 0.2 a level, F500)"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+874,
+2,
+"G1 Z-0.2",
+0.019,
+"(right cap - the rays - 9 strokes, 0.2 a level, F500)"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+956,
+2,
+"G1 Z-0.55 F200",
+0.019,
+"(right cap - the rays - 9 strokes, 0.2 a level, F500)"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+975,
+2,
+"G1 Z-0.2",
+0.019,
+"(right cap - the rays - 9 strokes, 0.2 a level, F500)"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+1057,
+2,
+"G1 Z-0.55 F200",
+0.019,
+"(right cap - the rays - 9 strokes, 0.2 a level, F500)"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+1076,
+2,
+"G1 Z-0.2",
+0.019,
+"(right cap - the rays - 9 strokes, 0.2 a level, F500)"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+1158,
+2,
+"G1 Z-0.55 F200",
+0.019,
+"(right cap - the rays - 9 strokes, 0.2 a level, F500)"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+1177,
+2,
+"G1 Z-0.2",
+0.019,
+"(right cap - the rays - 9 strokes, 0.2 a level, F500)"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+1259,
+2,
+"G1 Z-0.55 F200",
+0.019,
+"(right cap - the rays - 9 strokes, 0.2 a level, F500)"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+1278,
+2,
+"G1 Z-0.2",
+0.019,
+"(right cap - the rays - 9 strokes, 0.2 a level, F500)"
+],
+[
+"2d_SETUP2_OPTIONAL_cap_engraving_T2.cnc",
+1360,
+2,
+"G1 Z-0.55 F200",
+0.019,
+"(right cap - the rays - 9 strokes, 0.2 a level, F500)"
+]
+],
+"zspeed": [],
+"feed": {
+"('1_S', 1)": [
+200.0,
+300.0,
+500.0,
+600.0,
+1200.0
+],
+"('2a_', 1)": [
+100.0,
+200.0,
+300.0,
+500.0,
+600.0,
+690.0,
+1200.0
+],
+"('2a2', 1)": [
+200.0,
+300.0,
+600.0
+],
+"('2b_', 4)": [
+52.0,
+54.0,
+56.0,
+57.0,
+61.0,
+64.0,
+94.0,
+95.0,
+100.0,
+132.0,
+134.0,
+230.0,
+234.0,
+237.0,
+244.0,
+247.0,
+248.0,
+249.0,
+250.0,
+251.0,
+252.0,
+253.0,
+257.0,
+258.0,
+260.0,
+430.0,
+600.0
+],
+"('2c_', 3)": [
+200.0,
+600.0
+],
+"('2d_', 2)": [
+200.0,
+500.0,
+1000.0
+],
+"('2e_', 1)": [
+200.0,
+500.0,
+1200.0
+]
+},
+"clampd": [
+3.555947451855611,
+1.500499999999994,
+2.2898283856284327
+],
+"loosecut": [],
+"arcerr": 0.001038180673653688,
+"deepest": {
+"('1_S', 1)": -2.99,
+"('2a_', 1)": -5.3,
+"('2a2', 1)": -5.15,
+"('2b_', 4)": -5.3,
+"('2c_', 3)": -3.45,
+"('2d_', 2)": -0.55,
+"('2e_', 1)": -5.3
+}
+}

@@ -39,13 +39,15 @@ across sits fully on the paddle.
 
 | order | plate | what is on it | time |
 |---|---|---|---|
-| 1 | **`print/v4_arms_dry_petg_a1`** (you said you'd print the arms in PETG) | the six `_petg_dry` arms in PETG, `pod_bias_petg`, 2 cable clips | 1 h 35 m, 16.9 cm³, 21.2 g |
+| 1 | **`print/v4_arms_dry_petg_a1`** (you said you'd print the arms in PETG) | the six `_petg_dry` arms in PETG, `pod_bias_petg`, 2 cable clips | 1 h 22 m 15 s, 14.8 cm³, 18.5 g (print `v4_arms_dry_petg_a1_bbs.gcode.3mf`) |
 | 2 | **`print/v4_band_long_pla_a1`** | the long band, alone, PLA | 58 m, 19.6 cm³ |
 | or 1 | `print/v4_arms_dry_pla_a1` | the same arms in PLA instead: the six `_petg` arms, `pod_bias_pla`, 2 clips | 1 h 22 m, 17.3 cm³ |
 
 Print the arms first: their scale test and bending (sections 5 and 6) can go on while the band prints.
 Both arm plates were re-sliced on 2026-12-01 with the sewing holes (section 7). The plates from before
-that are in `print/superseded/*.NO-SEW-HOLES.*`. The holes add about 15 minutes of printing.
+that are in `print/superseded/*.NO-SEW-HOLES.*`. The holes add about 15 minutes of printing. On 2026-12-10 the
+holes went from Ø1.4 to Ø2.0 drawn (you: "I don't think I could fit a sewing needle through there") and the PETG
+plate was re-sliced (the old one is `print/superseded/v4_arms_dry_petg_a1.PRE-SEW-2MM.*`).
 
 Every plate uses the Textured PEI plate, a 12 mm outer brim round every part, 5 walls and no supports.
 PLA plates print at 65 °C bed, and the band plate keeps the fan off for the first 4 layers. The PETG
@@ -95,18 +97,17 @@ plate prints at 245 °C nozzle and 70 °C bed, with the fan off for 3 layers.
 **Electrodes**
 - 7 × white 16.7 mm dry silver-cloth electrodes on 4 mm snaps (6 head sites and `pod_bias`), and leads
   with 4 mm female snaps.
-- An ear clip, only for the 8-channel board (`REF`).
+- No ear clip. Since 2026-12-11 the 8-channel board takes its reference from the left mastoid electrode.
 - Alcohol prep pads.
 
 **Tools**
 - 2.0 mm hex key, calipers, a multimeter, a kitchen scale reading to 1 g, two books (one heavy), a 3 mm
   spacer you have measured, a small riser and a thin flat bar (a hex key's short leg).
 - A hot-air gun on its lowest setting (a hairdryer works, slower); card or foil to shield the arm.
-- Formers, measured with calipers on the outside:
-  - a **27 mm** tube;
-  - a **40 mm** tube (39 to 41). Pipe sold as "40 mm" is often 43 mm outside (solvent-weld waste), which
-    folds the mastoid arms only 25.7° and gives them half the force;
-  - a **45 mm** can, empty and not pressurised. Never an aerosol: you will point a hot-air gun at it.
+- One former, measured with calipers on the outside: a **45 mm** can (44 to 46), empty and not pressurised.
+  Never an aerosol: you will point a hot-air gun at it. Since 2026-12-06 every PETG arm folds on it
+  ([arm-preload.md](arm-preload.md), "One former"), **except `pod_bias`**, which
+  since its shortening (2026-12-06, "Eased") folds on a **30 mm** tube. No 27 or 40 mm tube is needed any more.
 - A needle file; a 3.2 mm drill bit turned by hand.
 
 ## 4. Off the plate
@@ -123,7 +124,7 @@ plate prints at 245 °C nozzle and 70 °C bed, with the fan off for 3 layers.
 5. On each arm's skin face (the flat, textured side that was on the bed), scrape off any first-layer lip
    round the slot so the electrode sits flat.
 6. Each arm's bolt hole prints about 3.0 mm. If an M3 binds, ream it with the 3.2 mm bit by hand.
-   The small holes (about 1.2 mm) in pairs beside the 2.0 mm lash hole and along the thick rib are for
+   The small holes (about 1.8 mm, Ø2.0 drawn since 2026-12-10) in pairs beside the 2.0 mm lash hole and along the thick rib are for
    sewing a fabric sleeve over the arm later; nothing goes in them now. A needle opens any that print closed.
    The sleeve can cover the springs too. It's anchored at these holes and runs over the springs and round
    the tip, with a window for the electrode. Use stretch fabric or a loose fit there, never glued or
@@ -160,22 +161,24 @@ half or over double: stop and check which files were printed. Write the readings
 ## 6. Bend each arm once, warm
 
 The fold is what sets the force: an unbent arm stands off the face, and the fold brings the electrode to
-the skin and then past it by the preload, which the spring presses back with. Since 2026-12-04 the
-preload is 3.6 mm on the forehead pods and rims, about 3.45 mm on `pod_bias` and 6.0 mm on the mastoids
-(it was 3 mm everywhere). [arm-preload.md](arm-preload.md) has why, the forces, and how to re-form arms
-printed before that.
+the skin and then past it by the preload, which the spring presses back with. The preloads and forces are
+in [arm-preload.md](arm-preload.md). This table is for the arms generated late on 2026-12-06 (1.0 mm
+springs, wide necks, eased preloads, the 28 mm `pod_bias`). **Every arm folds
+on the 45 mm can except `pod_bias`, which goes on the 30 mm tube.**
 
 | arm | bend zone (the 1.6 mm thin stretch) | former | fold it gives |
 |---|---|---|---|
-| `pod_forehead` | 10.0 mm, starting 13 mm from the bolt | 45 mm can | 24.6° |
-| `arm_rim` | 9.1 mm, from 13 mm | 45 mm can | 22.4° |
-| `arm_mastoid` | 11.0 mm, from 13 mm | 40 mm tube (not a drinks can: it leaves the electrode short of the skin) | 30.3° |
-| `pod_bias_petg` (PETG plate) | 9.0 mm, from 13 mm | **40 mm tube**, folded square across the arm | 24.8° |
-| `pod_bias_pla` (PLA plate) | 5.9 mm, from 13 mm | 27 mm tube, folded square across the arm | 23.7° |
+| `pod_forehead` | 7.95 mm, starting 13 mm from the bolt | 45 mm can | 19.5° |
+| `arm_rim` | 8.4 mm, from 13 mm | 45 mm can | 20.7° |
+| `arm_mastoid` | 11.8 mm, from 13 mm | 45 mm can | 29.1° |
+| `pod_bias_petg` (PETG plate) | 4.55 mm, from 13 mm | **30 mm tube**, folded square across the arm | 16.5°, just touching |
+| `pod_bias_pla` (PLA plate only) | 3.0 mm: too short for any former Kai has | (none) | not usable |
 
-Until 2026-12-04 this table gave the 27 mm tube for `pod_bias` on both plates. On `pod_bias_petg` that
-folds to 36°, more than twice the force and past what PETG takes. If you folded one that way, re-form it
-over the 40 mm tube; if it no longer springs back flat, reprint it.
+Keep other cylinders away from these arms. A drinks can leaves every arm short of the skin; a 30 mm tube
+folds a mastoid to about 43°, nearly four times its preload. `pod_bias` is the other way round: it is a
+28 mm stub with almost no spring, so on the 45 mm can it would come out about 7° over, which is several
+newtons. Arms printed before 2026-12-06 have other bend
+zones, so check [arm-preload.md](arm-preload.md) before folding one.
 
 1. Shield everything from the thick rib outward (spring, paddle) with folded card or foil: the 0.8 mm
    spring is half as thick as the bend zone and softens first, and on `pod_bias` it starts only 3 mm past
@@ -206,6 +209,11 @@ over the 40 mm tube; if it no longer springs back flat, reprint it.
 | `pod_forehead` | 69 mm | 61 to 102, shared with the rim |
 | `arm_rim` | 92 mm | the same lane; the two pads need 17 mm between centres |
 | `arm_mastoid` | 157 mm | 144 to 171 |
+
+No under-eye arms since 2026-12-12 (Kai: "can we drop them and go back to using the old band that's smaller"). The
+band is the one from before 2026-12-09: its front plate each side ends 106 mm from the midline, and the cover over
+it has two bolts. A band whose front plate runs on to 128 mm, under a cover with three bolts, is the 2026-12-09
+design and isn't used ([under-eye-arms.md, "Retired, 2026-12-12"](under-eye-arms.md)).
 
 ## 8. Electrodes and leads, at each arm
 
@@ -285,14 +293,19 @@ session.
 | site | arm | net | J6 pins, signal / GND |
 |---|---|---|---|
 | centre | `pod_bias` | `BIAS_ELECTRODE` | 1 / 2 |
-| left earlobe | ear clip | `REF_BUS` | 3 / 4 |
+| **left mastoid** | `arm_mastoid_L` | **`REF_BUS`**, the reference | 3 / 4 |
 | left rim | `arm_rim_L` | `E_LOR_L` (CH5, CH7 −) | 5 / 6 |
 | right rim | `arm_rim_R` | `E_LOR_R` (CH6, CH7 +) | 7 / 8 |
 | right mastoid | `arm_mastoid_R` | `E_TP10` (CH4) | 9 / 10 |
-| left mastoid | `arm_mastoid_L` | `E_TP9` (CH3) | 11 / 12 |
+| nothing | | `E_TP9` (CH3), left empty | 11 / 12 |
 | right forehead | `pod_forehead_R` | `E_AF8` (CH2) | 13 / 14 |
 | left forehead | `pod_forehead_L` | `E_AF7` (CH1) | 15 / 16 |
 
+- **No ear clip since 2026-12-11** (Kai: "stop using the ear clip and just use the mastoid"). The left mastoid
+  lead goes in pins 3 / 4, where the clip went, and pins 11 / 12 stay empty. The left mastoid is then the
+  reference for every channel but the gaze pair, so seat it first, and seat it well: if it lifts, CH1 to CH6
+  all go. CH4 reads right mastoid minus left mastoid. The board is unchanged. What it costs:
+  `software/firmware/bc_eye/README.md`, "The reference is the left mastoid".
 - J6 is fitted by hand, and it must be a **female** 2×08 socket, never a male header. That split is what
   keeps an electrode lead from ever meeting 5 V.
 - No lead you have plugs into J6. Each lead becomes a twisted pair: the signal wire to the snap, and a
@@ -329,9 +342,10 @@ from the eye, eyes closed. Dry contacts depend on clean skin.
   electrode mid-slot; slide it toward the tip only to cover an exposed plastic edge, and only if the dome
   still clears the eye. Left and right at the same height (a 5 mm mismatch leaks blinks into the gaze
   channel).
-- `pod_bias`: it lands on the midline at the top of the nose bridge, about 10 mm above the eye-corner
-  line once folded. If the dome or the paddle touches the nose, raise the whole band a few millimetres
-  (and re-check the rims) or swing `pod_bias` off the midline on its bolt; it is only the bias return.
+- `pod_bias`: since 2026-12-06 it is a 28 mm stub, landing on the midline in the middle of the forehead,
+  about 20 mm above the eye-corner line. It is nearly rigid: the band's tension presses it, and 1° of fold
+  is about 1.2 N. It should sit flat on the skin with no visible bow; if it digs in, re-fold it a degree or
+  two less.
 - Mastoids: on the bony lump behind the earlobe, below the ear canal, not in hair.
 - Press and release each electrode:
   - **Too little**: it lifts away instead of staying seated. On a rim or mastoid, slide the electrode
@@ -344,8 +358,8 @@ from the eye, eyes closed. Dry contacts depend on clean skin.
 
 **Re-folding**: unsnap the electrode and lead and unbolt the arm first. Re-fold a rim or mastoid only by
 what is missing: about 1° more per missing millimetre on a mastoid (a former about 1.5 mm smaller), about
-1.5° per millimetre on a rim (about 3 mm smaller). Never put a mastoid on the 27 mm tube: that is four
-times the force and cracks the spring.
+1.5° per millimetre on a rim (about 3 mm smaller). Never put a mastoid on the 30 mm tube: that is nearly
+four times the force and cracks the spring.
 
 **Is it reading?** (laptop on battery, nothing mains-powered connected; from `software/firmware/crown_test`)
 1. `uv run heart_monitor.py`: the window's contact strip, for about 10 minutes, then close it. Orange

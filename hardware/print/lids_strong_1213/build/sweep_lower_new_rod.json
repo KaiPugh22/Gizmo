@@ -1,0 +1,30 @@
+{
+ "yaw rod (printed v3)": {
+  "kind": "rod",
+  "least": 0.767,
+  "pose": {
+   "tl": 5.0,
+   "servo": 62.0,
+   "pitch": 25.0
+  },
+  "at_lid_x_rho_theta": [
+   23.51,
+   5.75,
+   -158.1
+  ]
+ },
+ "yaw rod (bolted, with screws/nuts)": {
+  "kind": "rod",
+  "least": 0.458,
+  "pose": {
+   "tl": 5.0,
+   "servo": 62.0,
+   "pitch": -25.0
+  },
+  "at_lid_x_rho_theta": [
+   22.5,
+   6.3,
+   -142.6
+  ]
+ }
+}

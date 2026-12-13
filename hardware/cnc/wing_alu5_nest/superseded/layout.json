@@ -1,0 +1,186 @@
+{
+ "plate": {
+  "W": 100,
+  "L": 100,
+  "T": 5.0,
+  "notch": [
+   32,
+   76
+  ]
+ },
+ "kept_free_for_a_clamp": [
+  [
+   34.0,
+   0.0,
+   44.0,
+   6.0
+  ]
+ ],
+ "counts": {
+  "caps": 1,
+  "racks": 2,
+  "leaves": 1,
+  "clamps": 1
+ },
+ "parts": [
+  {
+   "kind": "cap",
+   "side": "R",
+   "name": "right cap",
+   "turn_deg": 270,
+   "offset": [
+    50.75,
+    20.25
+   ],
+   "src": "hardware/cad/wings/step/cap.step",
+   "grid": [
+    134,
+    26
+   ]
+  },
+  {
+   "kind": "rack",
+   "side": "R",
+   "name": "right rack",
+   "turn_deg": 270,
+   "offset": [
+    65.75,
+    18.75
+   ],
+   "src": "hardware/cad/wings/step/rack_plate.step",
+   "grid": [
+    230,
+    4
+   ]
+  },
+  {
+   "kind": "rack",
+   "side": "L",
+   "name": "left rack",
+   "turn_deg": 180,
+   "offset": [
+    89.75,
+    65.75
+   ],
+   "src": "hardware/cad/wings/step/left/rack_plate_L.step",
+   "grid": [
+    288,
+    134
+   ]
+  },
+  {
+   "kind": "leaf",
+   "side": "R",
+   "name": "right leaf",
+   "turn_deg": 0,
+   "offset": [
+    86.25,
+    85.25
+   ],
+   "src": "hardware/cad/wings/step/leaf_alu.step",
+   "grid": [
+    186,
+    286
+   ]
+  },
+  {
+   "kind": "clamp",
+   "side": "R",
+   "name": "right clamp",
+   "turn_deg": 90,
+   "offset": [
+    40.25,
+    115.5
+   ],
+   "src": "hardware/cad/wings/step/cassette_clamp.step",
+   "grid": [
+    66,
+    310
+   ]
+  }
+ ],
+ "judge": {
+  "bad": [],
+  "zones": [
+   {
+    "part": 3,
+    "name": "right leaf",
+    "kind": "leaf",
+    "side": "back",
+    "edge": 100,
+    "rect": [
+     47.0,
+     72.0,
+     104.075,
+     104.075
+    ],
+    "span": 32.075,
+    "top": 3.6
+   },
+   {
+    "part": 4,
+    "name": "right clamp",
+    "kind": "clamp",
+    "side": "back",
+    "edge": 100,
+    "rect": [
+     17.0,
+     78.0,
+     51.25,
+     104.075
+    ],
+    "span": 26.075000000000003,
+    "top": 3.0
+   }
+  ],
+  "clamps": [
+   {
+    "edge": "right long face",
+    "centre": [
+     97.0,
+     31.0
+    ],
+    "rect": [
+     94.0,
+     26.0,
+     100.0,
+     36.0
+    ],
+    "clearance": 2.69
+   },
+   {
+    "edge": "back",
+    "centre": [
+     10.0,
+     97.0
+    ],
+    "rect": [
+     5.0,
+     94.0,
+     15.0,
+     100.0
+    ],
+    "clearance": 2.0
+   },
+   {
+    "edge": "notch side edge",
+    "centre": [
+     35.0,
+     7.0
+    ],
+    "rect": [
+     32.0,
+     2.0,
+     38.0,
+     12.0
+    ],
+    "clearance": 2.46
+   }
+  ],
+  "thin_reach": 1.46,
+  "thin_cells": 79,
+  "waste_pieces": 1,
+  "waste_mm2": 2205.0
+ },
+ "runners_up": []
+}

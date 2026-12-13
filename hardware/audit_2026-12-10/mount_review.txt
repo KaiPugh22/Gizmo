@@ -1,0 +1,290 @@
+=====LENS structure
+VERDICT: Is "mounts strongly enough" true? On stress, yes, with a lot of margin. The joint as drawn cannot be assembled or tightened, though: two blockers, both in the hanger-to-base-plate joint, plus one major issue.
+
+The metal is not the problem. The worst section is the bare 2.0 web between the ear's lower edge (z -11.2) and the top of the rail block (about z -13.4). The left wing is the heavier case: 3 g jolt plus the full MG90S stall torque reacted. Even then that section sees about 34 MPa von Mises. That is 8 times below yield and about 3 times below fatigue. Deflection at the wing is under 0.1 mm.
+
+The problems are all in the joint:
+1. **The two socket heads collide.** The bolts are 4.5 apart and each head is Ø5.5, so they overlap by 1.0 mm in plan (6.45 mm³ interference, both wings). The "0 clashes" check misses it because both bolts are one body (`hanger_bolts`).
+2. **The window reliefs eat the nut seat.** `tslot_faces()` puts each floor-corner relief at u = w - r + 0.75 = 2.2, which is inboard of the wall. The relief removes the whole 1.4 floor ledge from the neck (u 1.7) to the wall (u 3.1), down to 0.75 below the floor. So the nut has no flat to sit on. It drops about 0.7 onto sharp edges, which crush and lose preload. Worse, the reliefs widen the window to ±3.4–3.85 over the nut's whole height. An M3 nut's across-corners half-width is 3.0–3.18, so the nut spins and the bolts can't be tightened from below. The README's "6.2 window, so a nut can't turn" is not true as model
+NUMBERS: Masses and volumes are from the STEPs (6061 at 2.70, oak 0.70, PLA 1.24 solid, steel 7.85, MG90S taken as 13.4 g each):
+- mount.step: 5099.8 mm3, 13.8 g (both sides)
+- base plate: right 8262.6 mm3, 22.3 g; left 10876.4 mm3, 29.4 g
+- rack_plate: 1223.6 mm3, 3.3 g
+- cap_servo (oak): 14294 mm3, 10.0 g
+- Wing without its mount: right 139.4 g, left 146.5 g. With the mount: about 153 g and 160 g.
+
+Centre of gravity, wing across the eye, crown coordinates:
+- right (60.7, 150.6, -48.8), which is 24.2 outboard and 40.9 forward of the joint
+- left 58.3 forward of its joint (its base is 21 further forward)
+
+Static moments (N·mm):
+- About the ear-bolt line: right Mx -61.9, My 28.5; left Mx -90.1, My -28.5. Folded, the right is Mx -11.5, My 48.5.
+- About the joint: right Mx -56, My 33; left Mx -84, My -33.
+
+Servo: an MG90S on VACT 5 V. It is not a 2 g micro servo. Stall is about 1.8–2.0 kg·cm, so 0.18–0.20 N·m (2.2 at 6 V), reacted about the turntable axis (the plate normal, tilted 16°). Components: about 55 N·mm about crown x and about 192 N·mm about z.
+
+Mount sections, found by slicing at z:
+- z -0.8 to -13: web only, 32.2 mm2 (2.0 × 16.1). The ear covers it down to -11.2 and the tab down to -10.3, so about 2.2 of web is bare.
+- z -14: 59.3 mm2 (start of the rail block)
+- z -20 to -24: 161 mm2
+- Smallest hanger section: 99.7 mm2 at z -36 (at the windows)
+- Inner wall beside the windows: about 2.2 (2.3 at window A, 2.2 at B)
+
+Web, weak-axis bending: Z = 10.73 mm3.
+- Static: right 5.8 MPa
+
+  [blocker] The two M3 socket heads under the base plate collide (4.5 apart, Ø5.5 heads)
+     detail: HANGER_BOLT_Y = (107.4, 111.9) puts the two socket heads 4.5 apart on the same plane under the base plate. An M3 socket head is Ø5.5 (dk max), so they overlap by 1.0 mm and the second bolt can't go in. A low-head ISO 7984 is also Ø5.5; button heads (5.7) and countersunk (6.0+) are bigger; M2.5 heads (4.5) just touch and their nuts would spin in the window. wings_check reports 0 clashes only because both bolts and both nuts are one body, 'hanger_bolts', so they are never checked against each other.
+     fix: Set HANGER_BOLT_Y = (106.65, 112.65): 6.0 apart, symmetric about the hanger's 109.65 mid-plane, leaving 0.5 between the heads. With the nuts turned square, each nut's bearing strips (|u| 1.7–2.75) span y ±2.19 around its bolt, so they stay within the hanger's 10 (only 0.19 overhangs each face). The heads stay inside the plate outline (footprint + 1.2, so 0.45 margin). The ligament between the plate holes goes from 1.1 to 2.6. Then re-run the chec
+     VERIFY holds=True (high): Reproduced by building wings.hanger_bolts_local() in scratch (a2.py). Local bolt points are R (-38.975,-21.698) and (-38.387,-17.237), which are 4.50 apart. Heads are modelled as Cylinder(2.75, 3.0), so they overlap by 1.0. bolt A ∩ bolt B = 6.449 mm3 on both wings. wings_check.py:76 only pairs 'hanger_bolts' against other bodies, never against itself, so the clash goes unreported. It also looks like the staggered window heights (3.0 / 9.4) were chosen to keep the two nuts apart, and nobody chec
+     corrected fix: Spreading to HANGER_BOLT_Y = (106.65, 112.65) is right and fixes both clashes: the heads have 0.5 between them, and nut A's corner reaches 109.83 against shank B at 111.15. Cost: each nut's corner now stands 1.18 proud of a hanger y face (0.43 today). Nut A sticks out the rear face at y 103.47 and nut B the front face at 115.83. Re-check both against the headband/straight arm behind and the swing 
+
+  [blocker] The window floor reliefs remove the nut seat and let the nut spin
+     detail: tslot_faces() centres each floor-corner relief at u = ±(w - r + 0.75) = ±2.2, v = floor + 0.9, R 1.65. That is inboard of the window wall (u 3.1), not on the corner. At floor level each relief spans u 0.82–3.58, so the whole flat ledge between the neck (u 1.7) and the wall (u 3.1) is cut away, down to 0.75 below the floor. A slice of the STEP shows no material within ±3.1 at v = floor - 0.05. The first metal is at about v = floor - 0.7: the knife edge where the neck wall meets the arc (u ±1.75, v -0.69) and the arc near u ±2.6. So the nut sits about 0.7 low on two line contacts about 3 mm long
+     fix: Put the reliefs in the side walls: each circle centred on the wall line at (±w, floor + R 1.65), so it is tangent to the floor line at the corner. Narrow the window to win_w 5.8 (nut 5.5 AF + 0.3, under e_min 6.01). Re-simulated in scratch, the floor is flat and solid from the neck to the wall (|u| 1.7–2.9, a 1.2 ledge each side, about 6 mm² of nut bearing, 167 MPa at 1 kN), and the nut can't turn. The thinnest inner wall drops to 1.5 (at window 
+     VERIFY holds=True (high): Reproduced by point-classifying wings.mount('R') along the slot (a1.py, y 109.65, u across the slot, v from the plate top). At window A there is no metal outside the 1.725 neck wall from v = floor-0.7 upward. First metal is at u 3.075 at floor-0.5, 3.53 at floor-0.1, 3.85 at floor+0.7 to +1.1, 3.33 at floor+2.1 and 2.93 at floor+2.5. Window B is the same (2.875 at -0.6, 3.85 at +0.8/+1.0). The floor ledge is gone and the nut seats about 0.66 low on edges. The opening's half-width exceeds the nut
+     corrected fix: In tslot_faces(): (1) win_w 5.8, both sides. (2) Floor-corner reliefs centred diagonally at (±(w+1.4), floor+0.75), R1.65. Each still reaches the corner, leaves the floor flat out to ±w, and eats the wall only up to about floor+1.5. (3) win_h about 4.4, so the straight wall runs from floor+1.5 to the roof corners' start (win_h-1.65 = 2.75) and covers the nut's top 0.9 (nut 2.4). That also clears t
+
+  [major] No positive register between the hanger and the base plate: y and yaw depend only on friction
+     detail: Both bolts run in one neck that is open right through the hanger's 10 in y, and they lie on a single line. Nothing locates the plate in y, and yaw about the plate normal (the turntable axis) is limited only by clearance: ±0.2 in the Ø3.4 plate holes plus ±0.2 in the 3.4 neck, so ±0.4 per bolt. At 4.5 spacing that is ±5.1° of yaw (±3.8° at 6.0). At the wing's 60–100 mm reach that is several mm, against the 5.0 gap between the two wings, the firmware's order margins and about 4 mm to the stone cradles. Under preload, friction easily resists the swing servo: needing about 111 N per bolt at μ 0.3 
+     fix: Cut a pocket 1.0 deep and 10.1 wide into the base plate's top, the width of the hanger foot in y, its walls along the plate's normal, in the same top setup with T1, with round ends beyond the foot's ends. Extend the hanger's foot 1.0 along the normal to fill it. The window floors stay measured from the old plate top, so bolt lengths and nut heights don't change, and the plate under the pocket is 5.95. The hanger's y faces then register y and yaw;
+     VERIFY holds=True (medium): Geometry confirmed. The neck is a through-y stadium. Both bolts are collinear along crown y. Plate holes are Ø3.4 and the neck 3.4 against Ø3.0 shanks, so there is ±0.4 relative play per bolt and 0.8/4.5 = ±5.1° of yaw (±3.8° at 6.0 spacing). Foot contact is ample and measured the same as the reviewer: R 140.7, L 156.4 mm2. Under a properly preloaded, Loctited joint, friction holds with large margin. The real issue is repeatability on reassembly and after any loosening, not strength. That makes 
+     corrected fix: The pocket fix is sound for the machine: same top setup, T1, 1.0 deep, the plate stays 5.95 under it, with round ends past the foot's ends. On the right plate, stop it short of the servo window or accept it breaking into one corner (the foot already overhangs that window, see the contact finding). The rim at the y walls is about 1.15 thanks to the 1.2 footprint grow. Apply this only together with 
+
+  [minor] Ear end: two collinear M3 self-tapped into PLA carry the whole wing; creep and wear
+     detail: The ear bolts (M3 × 12 inner, M3 × 16 outer, both at band z -5.5, 7 apart along x) go through the hub cover (outer only), the ear, the 2.0 web and the arm's tab, into Ø2.5 pilots in the PLA saddle (6.0 and 6.2 of thread). The forward-lean moment acts about an axis parallel to this bolt line. It is held by the sandwich (ear down to -11.2, tab down to -10.3, about ±4.8 from the bolt line) through preload, which PLA limits to about 300–500 N per bolt and which creeps. Demand is fine (about 70 N of bolt pull worst case against 400–700 N strip). The risk is preload decay, so the web can rock in the
+     fix: For now, snug the ear bolts and re-check them after the first week of wear. Next time the saddle is printed (or by hand, if its walls allow), open the four ear pilots for M3 heat-set inserts (he has M2–M6) and keep the same bolts; check that the M3 × 12 still has 3 or more mm in the insert. Keep the README's 'print the recess 0.1 shallow' so the stack is really clamped.
+     VERIFY holds=True (medium): master/fusion_master.py:168 has PILOT_D = 2.5 '# M3 into PLA', and :893 is the 'ear pilot'. EAR_BOLTS ((36.5,-5.5),(43.5,-5.5)) are collinear along x, 7 apart (wings.py:943). I did not re-derive the pull figures, but the reasoning (demand far below strip strength; creep and wear on removal are the real risk) is consistent. Minor is the right severity.
+     corrected fix: As proposed: snug and re-check them; heat-set M3 inserts at the next saddle print. Ask whether the saddle that was printed 2026-12-09/10 ('old saddle' on the crown bits plate) is the one in use.
+
+  [minor] Loctite 243 is called for at assembly but missing from the buy list
+     detail: Assembly step 10 says 'Loctite 243' for the two base-plate bolts. That is the joint's only locking: aluminium on aluminium, steel nuts in aluminium windows, with servo vibration. A nylon-insert nut (4.0 tall) won't fit the 3.4 window. The to-buy list has only Loctite 638 (retaining), and the socket heads themselves are listed as 'not on hand'.
+     fix: Add Loctite 243 to the buy list, and update the socket-head lengths if the bolt spacing or a pocket changes anything (they don't change with the fixes above).
+     VERIFY holds=True (high): README.md:540 says 'Loctite 243' for the hanger bolts, and README.md:150 calls for 243 on other wing screws too. docs/handoff.md:121 and README.md:684 list only Loctite 638. Kai's fasteners memory (2026-12-04) shows no threadlocker on hand.
+     corrected fix: Add Loctite 243 (medium strength) to both to-buy lists. Leave 638 to the other session, since its use may disappear with the M2 + sleeve followers.
+
+  [minor] Right wing: about 10% of the hanger foot overhangs the servo window
+     detail: The README says the foot 'bears flat on the plate over its whole 10 × 18.3'. On the right wing, the foot's outboard corner lies over the base plate's through window for the swing servo. Measured contact is 140.7 mm² against about 156 on the left, which has full contact. The bearing is still ample. It mainly matters if a register pocket is added, because the pocket would merge with the servo window at that corner.
+     fix: No change needed for strength. If the pocket is added, end it short of the servo window on the right plate, or accept that the window opens one end of it.
+     VERIFY holds=True (high): Re-measured with a 0.05 shift along the plate normal (a3.py): R 140.7 mm2, L 156.4 mm2, the same as the reviewer. Bearing is ample. It only matters for the pocket and for any outboard move of HANGER_BOLT_X (heads near that corner).
+
+  [minor] The T-slot's 3.4 neck is 10 deep, cut with a 3.175 single-flute
+     detail: The neck has only 0.225 of radial room for T1 and runs about 15 long through the full 10 of 6061: full-width slotting about 3 diameters deep with a fixed 20 mm stick-out. Chip packing can break the bit, and a broken bit or a tapered wall changes the bolt's fit in the neck. This affects whether the joint exists more than how strong it is, so it is flagged for the machining session.
+     fix: In CAM, cut the neck at very shallow steps (0.3–0.5) with air blast, or open it to 3.6 (which loses little: the nut is 5.5) so the bit has room to clear chips.
+     VERIFY holds=True (medium): TSLOT neck 3.4 against T1 3.175 is 0.225 of total radial room, and it runs full depth through the 10 stock. It is a real chip-evacuation risk for the machining session.
+     corrected fix: Shallow steps (0.3-0.5) with air blast are fine. Don't widen to 3.6 unless the register pocket is added (yaw play, see above). An alternative is to rough the neck as a 3.4 slot with a ramp/trochoidal side-step instead of plunge-slotting.
+
+  -- verify verdict titles unmatched: []
+  -- MISSED:
+   [major] Nut A clashes with bolt B's shank (also hidden inside the 'hanger_bolts' body): With its flats on the window walls, nut A at y 107.4 has its corners along y, spanning 104.22-110.58. Bolt B's M3 x 20 shank passes through window A at y 111.9 (surface at 110.40), at the same height (v 3.0-5.4). Measured in scratch a2.py: nutA ∩ boltB = 0.116 mm3 on both wings. A real nut (e 6.01-6.35) touches or rubs the neighbouring bolt, so bolt B may bind or not pass. wings_check never tests parts within hanger_bolts against each other.
+        fix: Fixed by the same 6.0 spread (clearance becomes 1.32). Add the four solids of hanger_bolts as separate bodies, or an intra-compound pairwise check, to wings_check.py so head, nut and shank clashes inside the joint are caught.
+   [minor] Window roof corners pinch the nut once the floor is fixed: Today's nut sits about 0.66 low, so this is hidden. Once the floor is made flat at the design height, the nut's top is at floor+2.4. The roof's R1.65 corners start at floor+1.75 (win_h 3.4). At floor+2.4 the roof arc is at u 2.77 for w 2.9 (5.8 window), or 2.97 for w 3.1, against a max-size nut flat at 2.75. That leaves 0.02 of clearance with a 5.8 window, so the nut won't slide in from the y face.
+        fix: Raise win_h to about 4.4 (also needed for a straight anti-rotation wall, see the corrected fix for the relief finding). Re-check that window B's raised roof and the neck top (floor B + win_h + 2 = 15.8) stay inside the hanger.
+   [minor] README and check report claim things the model doesn't do: README 'Base frame' says the floor is 'flat full width (T1 reliefs in its corners)', the window is '6.2 ... so a nut can't turn', and the foot 'bears flat on the plate over its whole 10 × 18.3'. Measured: no flat floor, no 6.2 wall within the nut's height (half-widths 3.3-3.85), and contact of 140.7 (R) and 156.4 (L) mm2 against a nominal 183. check.json's 0-clash result for the joint is a blind spot, not a pass. Kai or anyone cutting from the README would trust it.
+        fix: After the geometry change, rewrite those README lines from measured values, and add an explicit nut-seat check (nut ∩ mount after a 0.05 shift > 0, and window width at the straight wall < e_min 6.01) to wings_check so the claim is enforced.
+   [major] Confirm no mount has been cut yet before changing HANGER_BOLT_X / win_h / the foot: All the fixes change the 10 mm mount's outline and the base plate's holes. Kai's list of what's cut tonight (wing blades, spacers, stone parts, cam plates, oak) doesn't mention the 10 mm mount or the 7.0 base plate. But the handoff warns that the obsolete hardware/cnc/wing_mount/ program exists, and the 2.0 side plates 'may already have been cut' (handoff 'Kai's decisions').
+        fix: Ask Kai before regenerating: has any 10 mm mount or 6061 base plate been cut, from either program? If one has, the joint fix has to be retrofitted: new plate holes at 6.0 spacing only (heads), and a printed/filed nut keeper in the existing windows, rather than a new outline.
+=====LENS machining
+VERDICT: The mount and hanger, the 7.0 base plate and the 5.0 rack plate can all be cut on the Z1 from the top in ONE setup each. Nothing needs the underside, a second setup or a T-slot cutter. The "T-slot" is drawn in the profile plane (crown x-z), which is the plane the cutter works in, and it runs straight through the 10 along the cutter axis. tslot_faces() is subtracted from the 2D outline before the extrude, so it is part of the same through-profile, and the nuts slide in from the face that is up while cutting. Two features are NOT cuttable as specified, though, and both need a change before CAM:
+(1) The base plate's two M2 holes (Ø2.2) can't be cut with T1, yet wings.json says "T1 ... holes, all through". They also sit only 0.64 and 0.68 from the servo window, and their Ø4.2 counterbores break 0.3–0.4 into it.
+(2) The bottom of every rack gap is as narrow as the 0.8 corn bit: 0.86 wide at 2.12 deep, with an R0.4 root equal to the tool radius. So the last ~0.25 mm of each gap, 5.3 deep, is a full-width slot or plunge for T4. That breaks the "never a full-width slot" rule the README gives for it.
+Everything else is fine for T1, with a few cautions: the 3.4 neck is a full-width T1 slot 10.3 deep; the walls between the windows and the inner face are 2.1–2.5; and the clamps must stay under the collet nut. Spindle time for both wings comes to about 3.1 h, plus tool changes and setups (breakdown in numbers). I did not edit any project file; my scratch scripts are in /private/tmp/claude
+NUMBERS: Measured from the STEPs (build123d sections plus a raster cutter test on a 0.02 grid; 6061 at 2.70 g/cm³):
+- Mount (each side, identical): 18.8 × 50.28 × 10, 5099.8 mm³, 13.77 g. Bottom (bed) face 683.2 mm²; 2.0 web exposed 216.6 mm²; top 466.7 mm². Outline perimeter 170.4 (web level) / 142.0 (block). Ear holes Ø3.4 × 2. Step to the web: 216.6 × 8 = 1733 mm³, about 4.3 min at 0.5 a level, 1.6 stepover, F500 (7.2 min at 0.3 a level). Min walls 2.12 (window A relief to the inner face), 2.27–2.52 beside the windows. Neck 3.40. One sharp 112° knee leaves 0.22 mm².
+- Base R: 54.48 × 39.46 × 6.95, 8262.6 mm³, 22.31 g. Base L: 57.23 × 60.28 × 6.95, 10876.4 mm³, 29.37 g. Servo window 330.5 mm²; two Ø2.2 holes that T1 can't cut (3.80 mm² each left); 0.64 / 0.68 walls to the window; counterbores Ø4.2 × 2.2 break into the window; 1.1 between the hanger holes.
+- Rack (each): 12 × 24 × 5, 1223.6 mm³, 3.30 g. 7 full gaps, 20° flanks; gap 2.45 at the tip, 0.99 at 2.02, 0.86 at 2.12, root about 2.3, tip land 0.68. 2.62 mm² per gap that T1 can't reach, so T4 removes about 100 mm³ per rack, about 10 min at the adaptive preset (0.48 × 0.08 × F260 ≈ 10 mm³/min) and about 20 min with linking. Holes Ø3.2, 1.4 from the edge.
+- Aluminium for both wings: 85.8 g finished.
+Machine time estimates: each mount about 25 min (step 4–7, outline channel about 13, T-slot about 5 at 0.2 a level, holes and finishing 1.5), about 50 min for both; the old 2-mount program was 38.4 min. Base R about 35 min (face abou
+
+  [blocker] Base plate M2 tab holes (Ø2.2) can't be cut with T1, and sit on a 0.64 wall beside the servo window
+     detail: I sectioned step/base_frame.step and step/left/base_frame_L.step at z 1.0 and z 5.5 and ran a T1 (r 1.5875) reachability test on a 0.02 mm grid. In each Ø2.2 hole, 3.80 mm² of the 3.8 mm² hole is left uncut: T1 cannot enter at all. The metal between each hole and the servo window is 0.64 / 0.68 thick and 4.75 tall (below the counterbore). At z 5.5 the Ø4.2 × 2.2 counterbores merge with the window (loop count falls from 10 to 8), so each one breaks 0.3–0.4 into it, and the M2 head (Ø3.8) overhangs the window by 0.1–0.2. Cut the hole after the window and that 0.64 wall flexes and tears under a c
+     fix: Cut the two Ø2.2 holes BEFORE the servo window, while the wall is still backed by solid metal. Use either T9 (2.0 corn, 10.5 flute) on a helix after the T1 counterbore (4.75 left below it, its aluminium slot preset 0.14 a level at F580), or a T2 spot and a hand drill (T16, 2 × 10 1F, if he has it, is the better metal tool). In the CAD, take the window's clearance at the two tab ends down from 0.75 to about 0.3 after measuring the MG90S body (22.8
+     VERIFY holds=True (high): Reproduced by sectioning step/base_frame.step and step/left/base_frame_L.step. At z 1.0 there are two Ø2.2 holes at (∓24.0, -19.4) and (∓24.0, 8.4). Each is 0.650 from the 13.70 x 24.30 servo window, on both plates; the reviewer's 0.64/0.68 was raster noise, the exact figure is 0.65. At z 5.5 the window plus counterbores measures 32.0 long (24.3 + 2 x 0.35 + 2 x 2.1), so each Ø4.2 counterbore breaks 0.35 into the window. An M2 head (Ø3.8) overhangs the window by 0.15. T1 (3.175) obviously can't 
+     corrected fix: Make no CAD change to the window clearance. Cut the two holes before the servo window, while metal still backs the 0.65 wall. Either spot them with T2 and hand-drill (his normal practice for small holes), or plunge-helix with T9 (2.0 corn, 10.5 flute) under the T1 counterbore in light aluminium passes. If the wall has to be thicker, the only safe CAD route is to move the tab holes, not to shrink t
+
+  [major] Rack gap bottoms are a full-width slot for the 0.8 corn bit; add a root relief beyond the pinion's reach
+     detail: Gap widths measured from step/rack_plate.step: 2.45 at the tip line, 1.57 at 1.22 deep, 1.07 at 1.92, 0.99 at 2.02, 0.86 at 2.12, 0.57 at 2.22, root about 2.3 (20° flanks, 7 full gaps at pitch π). Adaptive at 0.08 wide needs the gap to be at least 0.96 wide, which runs out below about 2.05 deep. Under that the tool is wrapped about 180° around an R0.4 root equal to its own radius: a slot or plunge 5.3 deep in 6061 with a 4-flute PCB corn cob (slot preset: 0.06 a level, 88 levels). The 16T's tip only reaches about 2.0 below the rack's tip (addendum 1.0 under the pitch line), so the flank below 
+     fix: In rack_plate(), close each gap below 2.0 deep with a parallel 1.0-wide slot down to about 2.5, ending in an R0.5 round. The flanks above 2.0, where the 16T meshes, stay exactly as they are, so the 0.144 mesh is unaffected; re-run mech.rack_2d to confirm the pinion tip clears it. T4 then never takes more than 0.1 a side. Order: face to 5.0 (no thicker than 5.03); T1 cuts a channel along the tip line to full depth first, so T4 enters every gap fro
+     VERIFY holds=True (medium): The geometry reproduces from step/rack_plate.step (7 gaps). Gap widths: 2.47 at the tip, 1.74 at 1.0 deep, 1.58 at 1.22, 1.07 at 1.92, 1.01 at 2.00, 0.99 at 2.02, 0.96 at 2.05, 0.86 at 2.12, 0.66 at 2.20, closed by 2.25. The flanks are 20°. The pinion's tip (r 9.00, from pinion16.step, axis at SPREAD_SHAFT x -42) reaches x -33.0, 2.00 below the rack tip at -35.0, so everything below 2.0 is clearance only. The severity is overstated, though. Below 2.05 there is only about 0.1 mm² per gap, 0.5 mm³
+     corrected fix: Minor, not major. Keep the T1 channel along the tip line first, so T4 never plunges into stock. A root relief is optional: if it is added, make it about 1.1 wide down to about 2.4, so T4 can still trochoid in it, and re-run mech.rack_2d. Face to 5.00 +0/-0.03. Kai measures T4's flute length before posting. Air blast at full depth for chips.
+
+  [major] Mount: T-slot neck is a full-width 3.4 slot for the 3.175 T1, 10.3 deep; enter it from the foot, never plunge
+     detail: Neck 3.4 against T1 3.175 leaves 0.11 a side, so it is pure slotting at full depth: about 52 levels at the Makera slot preset (0.2 a level, F500). A helix can't fit (0.22 helix diameter, which is a plunge). The slotted runs are short: foot to window A about 5 mm, between the windows 3.0, above window B 2.0. The windows act as chip relief, so it is workable with air. T1's 12 flute covers the 10.3–10.5 through-cut, with the shank clear. The windows (6.2 × 3.4) are fine for T1. The roof corners are R1.65 against 1.5875, a margin of only 0.06, so the tool wraps the corner fully: slow the feed ther
+     fix: Cut order: the web step; the ear holes; the outline channel (4.4 wide, as the old wing_mount program did) down to 1.0 over the bed; then the neck, entered sideways from the foot's channel at each level (0.2 a level, F400–500, air on); then the windows through the neck; finishing laps; freeing laps last. Deburr the bed-side edges of the windows with a needle file so the nuts slide. Don't widen the neck: at 4.4 the nut would bear on only 0.55 of le
+     VERIFY holds=True (high): TSLOT neck=3.4 in wings.py, and tslot_faces() is subtracted from mount_outline_xz before the extrude. It is a through-profile, open at the foot (v from -2), with no inner wires in either outline. Neck to the inner face is 3.29 and to the outer face 8.19. One setup is confirmed, and full-width slotting with T1 is unavoidable. One supporting claim is false: 'Don't widen the neck: at 4.4 the nut would bear on only 0.55 of ledge a side (1.05 now)'. I rastered both window floors in the actual profile
+     corrected fix: Keep the cut order (web step, ear holes, outline channel, neck entered from the foot, windows, finishing, freeing laps). Base the neck-width decision on the nut-seat redesign in MISSED, not on the 1.05 ledge.
+
+  [minor] Mount: thin walls beside the nut windows, and a sharp 112° concave knee the cutter rounds
+     detail: Walls between the windows and the hanger's inner face: 2.12 minimum (by window A's floor relief), 2.27–2.52 at the windows, 3.4–3.7 beside the neck. All are 10 tall along the cutter axis, an aspect of about 4.5:1, cut from both sides. The outer legs are 7.2–9.6, not 'about 5' as the README says. The inner-face knee at HANGER_INNER (36.0, −29.0) is a sharp 112° inside corner: T1 leaves 0.22 mm² of extra metal there (R 1.59), 10 deep. The web's outer edge beside the outer ear hole is 2.1, inside the 2.0 web, which is fine. Mass 13.77 g per mount (5099.8 mm³).
+     fix: Model the knee as R1.65 so the CAD matches what is cut (and the checks see it). Finish the inner face and the windows with light radial passes (0.1–0.2) at full depth while the skin still holds the part, before the freeing laps. No change needed to the strength numbers.
+     VERIFY holds=True (high): Measured from tslot_faces() against hanger_outline_pts(): to the inner face, relief A 2.11, relief B 2.19, window A 2.65, window B 2.91, neck 3.29. To the outer face, the minimum is 6.90 (relief B+), not 7.19. The knee at (36.0, -29.0) is 112.3°, so a T1 leaves r²(cot56° - 34° in radians) = about 0.20 mm² (the reviewer said 0.22), 10 deep. Mass 5099.8 mm³ = 13.77 g, confirmed. The ear hole is 2.10 from the web's outer edge, confirmed. The other profile corners are convex (106°, 74°, 154°), so th
+     corrected fix: As proposed: model the knee at R1.65, and take light finishing passes before the freeing laps. Break the 74° outer foot corner by hand.
+
+  [minor] Collet nut sits 9.6 above the stock at full depth: clamp height limit
+     detail: Tools stick out a fixed 20 mm. The through-cut on the mount goes 10.3–10.5 below the top (tape plus 0.3 overcut), so the collet nut passes about 9.5 above the stock top. The nut's radius reaches roughly 10 mm beyond the tool, so any clamp within about 12 mm of a toolpath must stand less than about 9 mm above the stock. For the 7.0 base plate the nut is about 12.5 above the stock, and for the rack about 14.7.
+     fix: Leave at least 12 mm of stock margin outside each mount's 4.4 channel for the clamps, or use low-profile clamps. Run nc_check.py collision with the real clamp height.
+     VERIFY holds=True (medium): The arithmetic follows from the fixed 20 mm stick-out: at a 10.3 cut the nut face is 9.7 above the stock top. The base plate's faced top is 6.95, so its numbers depend on whether the surrounding stock is faced or left at 10. If only the part's footprint is faced, as finding 6 proposes, the collet nut over the base-plate outline is about 9.7 above the surrounding raw stock top, not 12.5. I did not measure the nut's outside diameter.
+     corrected fix: As proposed, and run nc_check collision with the real clamp height.
+
+  [minor] Facing dominates the base-plate and rack time; face only the part plus tool radius, and nest
+     detail: Base R removes 3.05 (10 to 6.95) over 1195 mm² + perimeter 159 × 1.6 ≈ 1450 mm², about 4.4 cm³, roughly 11 min at 0.5 a level × 1.6 stepover × F500. Base L: 1552 + 209 × 1.6 ≈ 1890 mm², 5.8 cm³, about 14 min. Each rack: 5.0 off about 390 mm², 2.0 cm³, about 5 min. Facing the whole blank instead roughly doubles those times. The L plate's bounding box (57.2 × 60.3) is 55% empty (area 1552 of 3451), and both rack blanks (20.8 × 32.8 each with the channel) fit in its notch.
+     fix: Face only each part's outline offset by about 1.6 (the outer channel is cut from the raw top anyway). Put the L plate and both racks on one blank, with the rack faced as a second deeper facing region; one T1 to T4 to T1 program. Measure the stock: the 2.0 web and the 6.95 / 5.0 thicknesses are set from the measured top.
+     VERIFY holds=True (medium): Volumes and boxes reproduced: base R 54.48 x 39.46 x 6.95, 8262.6 mm³, 22.31 g; base L 57.23 x 60.28 x 6.95, 10876.4 mm³, 29.37 g; rack 12 x 24 x 5, 1223.6 mm³, 3.30 g. Top areas of about 1190 and 1565 mm² follow from the volumes. The time estimates are plausible, but I did not re-derive them. Caution on nesting the racks in the L plate's notch: the racks need a 5 mm-deep faced pocket inside the 10. T4's 3.175 shank then runs below the surrounding stock top and needs at least 1.6 of clearance to
+     corrected fix: Face each part's outline plus at least 2.5 (not 1.6) wherever T4 runs inside a pocket. Or cut the racks from a separate offcut faced to 5.0.
+
+  [minor] Stale or contradictory machining notes
+     detail: (a) The README Parts table gives the mount as 21.4 × 50.3 × 10 and the base plate as 57.7 × 39.5 (left 60.4 × 60.3). The STEPs and wings.json say 18.8 × 50.28 × 10, 54.5 × 39.5 and 57.2 × 60.3. (b) docs/handoff.md line 83 says the rack "still needs Kai's measured bit (TAPER)", and MEMORY says 'tapered ball (TAPER assumed)', while the README now says T4 with straight flanks. (c) hardware/cnc/wing_mount/ cuts the old mount with the tapped lock; it is already marked superseded, and must not be run. (d) The handoff (lines 31–33) still lists rolling 681ZZ followers; another session is changing thes
+     fix: Update the README table and the handoff once the CAD settles. Write the new mount, base and rack CAM fresh from the current STEPs; don't reuse wing_mount/mount_nc.py's geometry, only its strategy (channel to 1.0 over the bed, finishing lap, freeing laps 0.25 a step).
+     VERIFY holds=True (high): README.md:440–441 still give 57.7 x 39.5 (left 60.4 x 60.3) and 21.4 x 50.3 x 10. The STEPs measure 54.48 x 39.46, 57.23 x 60.28 and 18.8 x 50.28 x 10. The rack/TAPER text is in docs/handoff.md at lines 97 and 110–111 now, not 83. README.md:25 also still says the rack is cut 'with a tapered ball'. hardware/cnc/wing_mount/ exists, holding the old mount_nc.py. README:270–273 claims 'Each window's floor is flat full width'; the profile shows that is false (see MISSED).
+     corrected fix: As proposed.
+
+  [minor] Base plate: 1.1 wall between the two hanger-bolt holes, 1.5 around the leaf screws
+     detail: The two Ø3.4 hanger-bolt holes are 4.5 apart (crown y 107.4 / 111.9), which leaves a 1.1 wall, 7 tall; they are 2.25 from the plate's edge. The leaf screw holes are 1.48 from the Ø8.5 turntable-screw hole. All are cuttable with a T1 helix, but helix them one at a time and don't take a finishing pass on the shared wall. Left plate the same: 1.12 at (42, −40).
+     fix: Optional: stagger the two bolts so the wall is at least 2.0 (the T-slot windows are 6.2 wide, so there is room). Otherwise just cut them gently.
+     VERIFY holds=True (high): Measured: hanger holes 1.100 apart, 2.24 to the edge; leaf screws 1.483 from the Ø8.5 hole; left plate the same. The optional fix, 'stagger the two bolts, the T-slot windows are 6.2 wide so there is room', is wrong. Both bolts have to pass up the 3.4 neck (Ø3 shank, 0.2 a side), so neither can move across the slot. They can only move apart along y. More importantly, this 4.5 spacing is the symptom of a blocker the lens missed: the two socket heads overlap (see MISSED).
+     corrected fix: Space the bolts apart along y (at least 5.8 centre to centre). This fixes the head clash and makes the plate wall about 2.4. Don't stagger across the slot.
+
+  -- verify verdict titles unmatched: []
+  -- MISSED:
+   [blocker] The two hanger socket heads overlap each other: the joint can't be assembled as drawn: HANGER_BOLT_Y = (107.4, 111.9) puts the bolts 4.5 apart, but each M3 socket head is Ø5.5 (Cylinder(2.75, 3.0) in hanger_bolts_local), so the two heads under the plate overlap by 1.0. Intersecting the solids of wings.hanger_bolts() gives 6.45 mm³ between head A (y 104.65–110.15) and head B (y 109.15–114.65). Nut A also overlaps bolt B's shank by 0.12 mm³. Each nut's corner points along y, 6.35 across corners, so nut A spans y 104.22–110.58 against bolt B's shank edge at 110.40. Both nuts also sta
+        fix: Before CAM, spread the bolts along y to at least 5.8 apart, for example y 106.75 / 112.55, symmetric about the 10's middle at 109.65. That also lifts the plate's hole-to-hole wall from 1.1 to about 2.4. The nuts must keep their corners along y for anti-rotation in the 6.2 window, so they will then stand about 1.07 proud of each face: re-run the ass
+   [major] The nut windows have no flat floor: the corner reliefs remove the whole ledge: The README and the tslot_faces docstring say each window floor is 'flat full width (T1 reliefs in its corners)'. In the actual profile (mount_outline_xz rastered at 0.1 around both floors), the relief circles (r 1.65 at u ±2.2, v floor+0.9) cover u 0.82–3.58 on the floor line, more than the whole 1.7–3.1 ledge. Nothing is flat at the floor height. The metal below is a thin cusp at the neck edge (u 1.7–1.8, about 0.7 below the floor) and the reliefs' outer flanks. So each nut drops about 0.65 and
+        fix: Cut the windows' floor corners with T9 (2.0 corn, 10.5 flute against a 10.3 through-cut: 0.2 margin, light passes) as plain R1.0 corners instead of the T1 reliefs. Keep the window at 6.2, which is needed so the nut can't turn (corners 6.35). That gives a real flat of 1.7–2.1 a side, with the fillet only 0.24 high at the nut's edge. Otherwise keep t
+   [minor] Wing scope ambiguity affects which of these parts are still to cut: Kai said the wings, the spacers, the stone parts and the cam followers have been cut. The mount, the base plates and the racks belong to today's redesign (2026-12-10), so they can't have been cut yet. But hardware/cnc/wing_mount/ holds a program for the OLD mount with the tapped lock (superseded). If he ran it earlier, those parts are scrap, not stock.
+        fix: Ask Kai whether any old wing_mount part was cut. Confirm that neither the mount, the base plate nor the rack has been made yet.
+=====LENS fit-kinematics
+VERDICT: The new mount fits the crown as it stands now. On both sides it clears everything already cut or printed, and every ear-bolt hole it needs is already in the parts Kai has made, so there is nothing loud to report on that question. Four things should go to Kai before any metal is cut for the mount or base plate:
+(1) View, a real design flaw. Folded, the parts that never move (hanger plus base) block 52.8% of each eye's forward window, including the straight-ahead line of sight. They sit 15.5 mm in front of the pupil. The hanger alone accounts for 33%.
+(2) The base plate's two hanger-bolt holes are too close together. Nut A's corner touches bolt B's shank (0.116 mm³ overlap, both sides). Moving the holes in the base plate fixes it; the mount does not change.
+(3) The assembly order in the README cannot be followed. Once the sector is on, two of the three leaf screws are covered at every swing angle.
+(4) The fold-overshoot limit is tighter than the docs say. On the right wing the oak cap also reaches the headband's rim arm: 0.97 mm left at 6° past folded, touching by about 7°.
+Gear mesh is fine. The follower is treated as changing to M2 plus a sleeve; that change does not affect anything here. All my clearances were re-derived against the current parts listed in "numbers"; check.json's "crown" block is stale and was not used. Scripts are in /private/tmp/claude-501/s/983004606397/scratchpad/audit/mount_fit/. No project files were touched.
+NUMBERS: Masses (6061 2.70, oak 0.7, PLA 1.24), each wing:
+- mount 5099.8 mm³ = 13.77 g
+- base plate: R 8262.6 mm³ = 22.31 g; L (with tongue) 10876.4 mm³ = 29.37 g
+- rack plate 3.30 g
+- oak servo cap 14294 mm³ = 10.01 g
+- oak block 7.94 g
+- oak front cap 7.53 g
+- PLA sector 8.28 g, 24T pinion 2.14 g, leaf 2.13 g
+
+Mount sections (crown z):
+- web: 2.0 × 16.1 (32.2 mm²) at z −2 and −12; at the ear holes (z −6) three ligaments 3.68 / 3.75 / 2.18 wide
+- full 10 × 16.1 (161 mm²) at z −20 to −24
+- narrowest hanger at z −29: 135 mm², x 36.0–49.5
+- at the windows (z −34.5 to −46): inner leg 2.31–4.63 wide (thinnest 2.31 at z −36, 2.36 at z −42); outer leg 6.9–11.4 wide; all 10 deep
+
+Ear bolts: crown (±36.5, −5.5) M3×12 and (±43.5, −5.5) M3×16.
+- stack in y: tab 102.65–104.65 | web 104.65–106.65 | ear 106.65–108.65 | inner head pocket to 112.05 / outer counterbore 112.45–115.65
+- PLA engagement 6.0 / 6.2
+- holes present in the 2.0 back plate STEP, the cut arms, the hub covers and the mount
+
+Static clearances (both sides alike):
+- mount to hub cover 0.33 R / 0.35 L
+- mount to diagonal arm 1.2
+- mount to oak eye-back plate 2.05
+- mount to headband 3.96
+- mount to oak front 9.2
+- mount to eye upper lid 10.5
+- mount to oak cup 11.1
+- mount to head model 11.1
+- base plate to headband 1.68 R (false: flat under-eye arm removed; real value is the next item)
+- base plate / servo cap to formed under-eye arm 14.8
+- base plate to head model 9.12
+- hanger bolts to head model 11.8
+- left base plate to headba
+
+  [major] Folded, the hanger and base sit in the wearer's straight-ahead view, 15.5 mm from each eye
+     detail: This uses wings_check's own eye model: eyes at (±31, 88, −48), forward window ±35° wide and −15° to +35° high. That eye point is a real wearer's eye: it sits 4.7 mm inside the head model's surface at x 31.
+
+Folded is the rest pose, and the blocking there comes almost entirely from the parts that never move:
+- all parts: 52.8%
+- mount (hanger and web) alone: 33.1%
+- base without the mount (plate, oak servo cap, swing servo, leaf, 24T pinion): 39.8%
+- the swinging head: 1.6%
+
+Straight ahead (azimuth 0°, elevation 0°) is blocked. So are 10° down and 10° outboard; 10° up and 10° inboard are clear.
+     fix: Ask Kai before cutting the mount. Options:
+(a) Move the hanger outboard so its rear face is at x ≥ 43 (atan(12/16.65) = 35.8°, which is outside the window). That saves at most about 13 points. Per README 'Open', the bolts would then sit under the oak servo cap, so taking the wing off would mean taking the base apart.
+(b) Re-lay the base under the folded position, as README 'Open' suggests: a new pinion position on the half gear. This is the only 
+     VERIFY holds=True (high): Reproduced on step/wing_on_crown_folded.step with wings_check.blocked(): all parts 0.528, mount only 0.331, base without mount 0.398, head 0.016. Eye at x 32.5 gives 0.598, at x 29.5 gives 0.464. Nearest static part is 15.5 mm away. Straight ahead (az 0, el 0) is blocked, el +10 and az -10 are clear. The finding overstates one thing: this is not hidden. README 'Open' records 53% for the metal base against 45.3% for the printed fin, and says the 45% comes from her base layout ('Each base sits in 
+     corrected fix: Put the decision to Kai as two choices: accept about 53% (write his OK into README 'Open'), or re-lay the base under the folded position with a new pinion position on the half gear (the only route past roughly 40%). Moving the hanger outboard buys only a few points, and README 'Open' says it puts the joint bolts under the oak cap.
+
+  [major] Base plate: bolt B's shank touches nut A (hanger-bolt spacing 4.5 is too tight)
+     detail: HANGER_BOLT_Y = (107.4, 111.9) puts the two bolts 4.5 apart in the one T-slot. The window is 6.2 wide and the nut 5.5 across flats, so a nut's corners must point along y.
+- Nut A (window A, centred y 107.4) reaches y 110.58.
+- The M3×20's shank runs up through window A at y 111.9 ± 1.5, so its edge is at y 110.40.
+- B-rep overlap is 0.116 mm³, on both wings.
+
+The hanger_bolts parts are exported as one compound, so check.json never compared them with each other. A real ISO M3 nut (corner at least 6.01) still meets the bolt within about 0.05–0.18 mm. In practice bolt B scrapes or jams on nut A's
+     fix: The T-slot runs the full 10 mm along y, so only the base plate's two Ø3.4 holes (and the bolt positions in the docs) need to move. The mount program is unaffected.
+- Spacing needs to be at least 3.18 + 1.5 + 0.3 ≈ 5.0, e.g. HANGER_BOLT_Y = (107.0, 112.3).
+- Nut A then sits about 0.8 proud of the rear face, where the nearest crown part is about 4 mm away (the headband).
+- Re-run the internal check with nuts and bolts as separate solids.
+     VERIFY holds=True (high): Reproduced from the STEP. Nut A's bbox runs y 104.22..110.58, and bolt B's shank (r 1.5 at y 111.9) has its edge at 110.40, an overlap of 0.18 in y on both wings. The code matches: nut() puts its corners at 30+60k degrees, then turns it so the flats face across the slot, which puts the corners along y. The premise behind that orientation ('6.2 against 5.5, so a nut can't turn', README line 294) is itself wrong; see the missed T-slot floor finding. The fix has room: nut B moved 0.4 forward is sti
+     corrected fix: HANGER_BOLT_Y = (107.0, 112.3), spacing 5.3, which moves only the base plate's two Ø3.4 holes. Nut B then stands about 0.83 proud of the hanger's front face; the nearest part is pinion24 at about 6.8. Do this together with the window-floor fix below, because the nut's seat and orientation change with it. Export hanger_bolts as separate solids so check.json compares nut against bolt.
+
+  [minor] Assembly order fails: the sector covers leaf screws 0 and 1 at every swing angle
+     detail: README 'Assembly' does step 8 (turntable onto the leaf) before step 9 (leaf onto the plate with three M3×20 driven from above).
+- A Ø2 driver along each leaf screw's axis hits the sector at folded, in and spread.
+- Rotating the sector a full 360° in 5° steps: screws 0 and 1 are never clear. Screw 2 is clear only at −60..−25° and ±175°, and its axis also passes through the 24T pinion.
+
+The wing can still be built and serviced, in this order: servo, oak cap and plate (M2 tab screws), then the leaf with all three M3 into the cap, then the 24T pinion, then the turntable (sector plus head) with its
+     fix: Rewrite README 'Assembly' steps 8–9 in the order above: leaf screws first, 24T pinion after screw 2, turntable last from below. Add a line under 'Taking the wing off' that the leaf screws need the turntable off.
+     VERIFY holds=True (high): Reproduced with leafkey: a Ø2 × 40 driver up each leaf-screw axis hits the sector at folded, in and spread, and screw 2 also hits pinion24. README step 9 already contradicts step 8 in its own parenthesis: 'The turntable screw of step 8 goes in from below through the cap's Ø8.5 hole'. So the turntable has to go on after the base is assembled anyway.
+     corrected fix: Rewrite steps 8–9 in this order: servo into the oak cap, then the plate (M2 × 16), then the leaf with all three M3 × 20 (screw 2 before the 24T), then the 24T pinion, then the turntable with its M3 × 16 up through the cap's and plate's Ø8.5 holes. Add to 'Taking the wing off': the turntable screw has to come out before any leaf screw can be reached.
+
+  [major] Fold overshoot: the right wing's oak cap reaches the headband's rim arm at about 7° past folded
+     detail: The docs name one limit: the block meets the 24T past 6°. A sweep of the right wing's swinging parts past folded, against the current headband (flat under-eye arms removed), finds a second one: the front cap against arm_rim_R. Remaining gap by degrees past folded:
+- 0°: 6.27
+- 2°: 4.40
+- 4°: 2.80
+- 5°: 1.90
+- 6°: 0.97
+- 7°: 0.07
+- 8°: 0.04
+
+The left wing sits 21 mm forward and has no headband part within 10 mm.
+
+The firmware's folded end (config.h: WING_SWING_FOLDED_DEG {11, 169}) is only 0.25° past nominal. But that nominal comes from meshing the 24T pinion on the servo spline 'at the folded 
+     fix: Treat the limit as 3° past folded on the right wing, not 6°.
+- On the bench, trim WING_SWING_FOLDED_DEG for each wing so the folded stop lands at nominal or short of it, never past.
+- Write the limit and both causes (24T and rim arm) into config.h.
+- Optionally add a soft stop on the leaf, a bump at about 2° past.
+     VERIFY holds=True (medium): Re-ran over.py. Negative angles are past folded: rotating the folded block centroid +157.5° about (75.07, 134, -42.62)/(0.2756, 0, 0.9613) lands exactly on the 'in' centroid (0.00 mm off). Cap to headband: 6.27 at 0°, 1.90 at 5°, 0.97 at 6°, 0.07 at 7°, near contact from there on. The nearest headband part is arm_rim_R. Confidence is medium because the result depends on the reviewer's headband placement (assembly_v4 minus the flat under-eye arms) and on a 0.3 mm point cloud. One new point: the R
+     corrected fix: Treat 3° past folded as the right wing's limit. Trim WING_SWING_FOLDED_DEG per wing on the bench so the stop lands at nominal or short of it. Put the rim-arm limit in the config.h comment. Re-run the README overshoot sweep with B-rep distances against the current boss and headband.
+
+  [minor] Ear bolts: the holes exist in every part already cut; the clamp's preload depends on PLA and on the recess depth
+     detail: Where the ear bolts are (crown frame, axis along +y): (±36.5, −5.5) is the inner M3×12 and (±43.5, −5.5) the outer M3×16.
+
+Stack, front to back:
+- hub cover (outer bolt only): Ø3.4 from y 108.5 to 112.45, with a Ø6.6 × 3.2 head counterbore to 115.65. The inner bolt's head sits in a hidden 3.4-deep pocket (108.65–112.05) under the cover.
+- 2.0 aluminium ear: y 106.65–108.65, Ø3.4 holes at exactly these points.
+- mount web: 104.65–106.65, holes at these points.
+- straight arm tab: 102.65–104.65. The arms cut 2026-12-09 have their Ø3.4 holes at local (5.5, 0) and (12.5, 0), which is x 36.5 / 43.5
+     fix: No re-cut is needed.
+- At assembly, check the web cannot be wiggled once both ear bolts are snug. If it can, add a 0.1 mm shim, or open the pilots to heat-set inserts (the master README already suggests this).
+- Use M3×12 inner and M3×16 outer as specified, with Loctite 243.
+     VERIFY holds=True (medium): Spot-checked only. Mount web holes Ø3.4 at crown (36.5, -5.5) and (43.5, -5.5) (EAR_BOLTS, wings.py line 979). Web x 31.2..47.3 gives ligaments of about 3.6, 3.6 and 2.1, matching the reported 3.68/3.75/2.18 once the R2 corners are counted. I did not re-ray-cast the saddle pilot or the arm-tab holes. The creep point (two M3 self-tapped into PLA carrying about 159 g) is sound engineering, and so is the shim/insert advice.
+
+  [minor] check.json 'crown' is stale; re-derived clearances against current parts all pass
+     detail: Rebuilt scene, in the band frame:
+- eye_backplate_alu.stl, 2.0 (Dec 9)
+- saddle_master_world.stl (master v20, the printed one)
+- the hub-cover meshes; same size as cnc/block1's as-cut parts, 34.58 × 28.15 × 14.75
+- the four cut arms: arm STEPs placed with fusion_master.arm_frame
+- stone cradles moved with their arm's front face, plus a Ø24 × 4 ring and LED back behind each arm
+- headband placed_for_fusion: assembly_v4 with the flat as-printed under-eye arms removed (its 0.06 'contact' with cap_servo was that flat arm), plus the formed under-eye arms
+- the eye's v63 bodies, the oak front, the o
+     fix: Bring wings_check.master_trees in line with this scene: current saddle, 2.0 plate, arm STEPs placed with arm_frame, flat under-eye arms removed. Then regenerate check.json's crown block and settle the print-status contradiction in the README.
+     VERIFY holds=False (medium): The print-status 'contradiction' does not hold. README 'Open' says 'Print: done' meaning the plate is sliced: handoff line 31 says 're-sliced as one plate ... Wings_precision ... 2 h 58 m, 29.8 g', and the file is dated 2026-12-10 19:06. overnight_1210/README.md, which calls the wings_1209 files stale, was written at 18:25, before that re-slice. Nothing for the wings is claimed as printed. The point that check.json's crown block is stale is consistent with README's own '(the stale scene, as belo
+     corrected fix: Change 'Print: done' to 'Print file: re-sliced 19:06, not printed'. Check the precision plate's parts against the 19:30 exports (or re-slice) before printing. Separately, bring wings_check.master_trees up to the current scene and regenerate the crown block.
+
+  -- verify verdict titles unmatched: []
+  -- MISSED:
+   [major] The T-slot windows have no floor: the corner reliefs and the neck eat it, so the nut seats 0.65 low on two line contacts and can spin: tslot_faces() (wings.py lines 1100–1121) cuts each window floor-corner relief as a circle r 1.65 centred at u ±2.2, v f0+0.9. Its lowest point is f0−0.75, and at v = f0 it spans |u| 0.82–3.58. The neck spans |u| < 1.7, so together they remove the whole floor. Probed in mount.step at both windows on both wings: the first metal below the modelled nut floor is 0.65 down at u ±2.75 (the nut's flats), 0.75 at ±2.2, 0.68 at ±1.7, and absent for |u| < 1.7. So README's 'Each window's floor is flat full 
+        fix: Fix the window profile before the mount is cut (it is not cut yet; the old program is in cnc/wing_mount/superseded). With T1 (R1.59) a 6.2 window cannot keep a flat floor beside a 3.4 neck, so choose one of two options. (a) Widen the windows to about 7.6 with no reliefs: the T1 corners then leave a flat 1.7–2.2 each side, and the nut's flat edges s
+   [major] The base-plate joint has no location: the plate can slide about ±2.5 in y and yaw about ±10° on the hanger before the bolts are tight: The T-slot is part of the mount's (x, z) through-profile, so it runs the full 10 mm along y (both the web and block extrusions carry it, mount_part). The base plate's top is flat with plain Ø3.4 through holes (base_plate_local). So nothing fixes the plate in y: both bolts slide along the open slot, limited only by where nut A stays in its window. Yaw about the plate normal is limited by the slop alone: Ø3.4 plate holes on Ø3 shanks (±0.2) plus the 3.4 neck (±0.2) at each of two bolts 4.5 apart g
+        fix: Add a locating pocket to the base plate, cut in the same top setup: 0.5 deep, the hanger foot's 18.3 × 10 footprint plus 0.05 a side, with T1 dog-bone reliefs in its four corners (the foot's corners are sharp stock edges). The foot then registers in x, y and yaw, and the plate keeps 6.45 under it. Optionally also turn the plate's hanger holes into 
+   [minor] README's fold-overshoot numbers are stale against the current boss: README line 602 says the block meets the 24T: 0.80 at 6°, 0.03 at 8°, a clash at 10°. The same sweep about wings.json's axis (direction verified) gives block to its own base, pinion24 included, 3.66 at 0° (matching the '(list)' 3.66), 1.90 at 6° and 0.66 at 10°. The boss 'follows the plate' rework (bevel 4.0) seems to have pushed the 24T limit out, so the headband rim arm is now the binding limit on the right wing.
+        fix: Re-run the overshoot sweep with B-rep distances in wings_check against the current boss and headband. Replace the README and handoff limit with the rim-arm figure. Make sure the config.h comment names that limit.

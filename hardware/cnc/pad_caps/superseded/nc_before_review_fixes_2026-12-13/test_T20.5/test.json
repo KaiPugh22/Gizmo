@@ -1,0 +1,107 @@
+{
+ "job": "test",
+ "stock": [
+  28.0,
+  28.0,
+  20.5
+ ],
+ "faced_after_top": 20.0,
+ "least_blank": [
+  27.35,
+  27.35
+ ],
+ "caps": [
+  {
+   "n": 1,
+   "x": 14.0,
+   "y": 14.0,
+   "t": 4.3,
+   "name": "cap 4.3"
+  }
+ ],
+ "top": {
+  "bores": [
+   {
+    "cap": 1,
+    "deep": 4.8,
+    "past": 0.5
+   }
+  ],
+  "rings": [
+   {
+    "cap": 1,
+    "deep": 2.3
+   }
+  ],
+  "face": 0.5
+ },
+ "bottom": {
+  "face": 15.7,
+  "face_levels": [
+   -0.9812,
+   -1.9625,
+   -2.9437,
+   -3.925,
+   -4.9062,
+   -5.8875,
+   -6.8687,
+   -7.85,
+   -8.8312,
+   -9.8125,
+   -10.7937,
+   -11.775,
+   -12.7562,
+   -13.7375,
+   -14.7188,
+   -15.7
+  ],
+  "face_step": 1.2,
+  "pocket": null,
+  "free_levels": [
+   0.6,
+   1.2,
+   2.5
+  ],
+  "safe": -13.7
+ },
+ "programs": [
+  "nc/test_T20.5/pad_caps_test_1_TOP.cnc",
+  "nc/test_T20.5/pad_caps_test_2_BOTTOM.cnc"
+ ],
+ "minutes": {
+  "top": 2.88,
+  "bottom": 14.67,
+  "top_cutting": 2.68,
+  "bottom_cutting": 14.47,
+  "with_tool_loads": 21.6
+ },
+ "tool_loads": {
+  "top": [
+   20,
+   3,
+   20
+  ],
+  "bottom": [
+   20
+  ]
+ },
+ "geometry": {
+  "pad_cap": {
+   "t": 4.3,
+   "d": 16.0,
+   "volume": 806.157
+  },
+  "pad_cap_centre": {
+   "t": 5.3,
+   "d": 16.0,
+   "volume": 998.139
+  },
+  "fillet": 0.6,
+  "hole_d": 3.4,
+  "csk_d": 6.4
+ },
+ "facing_load_worked_out": {
+  "side1": 0.143,
+  "side2": 0.118
+ }
+}

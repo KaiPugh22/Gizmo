@@ -1,0 +1,151 @@
+=== hardware/cnc/wing_oak/nc/blocks/blocks_TOP.cnc --line 1500
+ "written": "written"
+}
+
+OK: restart at line 1385 (Inside the outline, 16.50 deep - wing_block_L), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/blocks_TOP_from_1385_inside_L.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/blocks/blocks_TOP.cnc --line 4390
+ "written": "written"
+}
+
+OK: restart at line 4333 (T3 countersinks), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/blocks_TOP_from_4333_T3_countersinks.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/blocks/blocks_TOP.cnc --percent 60
+ "written": "written"
+}
+
+OK: restart at line 3487 (3D finish of the walls, contours - wing_block_L), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/blocks_TOP_from_3487_walls_L.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/blocks/blocks_TOP.cnc --line 6000
+ "written": "written"
+}
+
+OK: restart at line 5921 (The outline, 6.50 deep - wing_block_L), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/blocks_TOP_from_5921_outline_L.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/blocks/blocks_BOTTOM_page.cnc --line 100
+ "written": "written"
+}
+
+OK: restart at line 26 (Face this side 1.00), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/blocks_BOTTOM_page_from_26_face.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/blocks/blocks_BOTTOM_page.cnc --line 30000
+ "written": "written"
+}
+
+OK: restart at line 29924 (3D finish of the slopes, in rows - wing_block_R), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/blocks_BOTTOM_page_from_29924_slopes_R.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/blocks/blocks_BOTTOM_page.cnc --line 64300
+ "written": "written"
+}
+
+OK: restart at line 64246 (T3 countersinks), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/blocks_BOTTOM_page_from_64246_T3_countersinks.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/blocks/blocks_BOTTOM_engrave.cnc --line 50
+ "written": "written"
+}
+
+OK: restart at line 22 (The engraving - wing_block_R), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/blocks_BOTTOM_engrave_from_22_engrave_R.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/blocks/blocks_BOTTOM_engrave.cnc --line 420
+ "written": "written"
+}
+
+OK: restart at line 368 (The engraving - wing_block_R), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/blocks_BOTTOM_engrave_from_368_engrave_R.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/blocks/blocks_BOTTOM_engrave.cnc --line 790
+ "written": "written"
+}
+
+OK: restart at line 740 (The engraving - wing_block_L), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/blocks_BOTTOM_engrave_from_740_engrave_L.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/blocks/blocks_BOTTOM_outline.cnc --line 200
+ "written": "written"
+}
+
+OK: restart at line 24 (The outline, part by part, down to the skin - wing_block_R), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/blocks_BOTTOM_outline_from_24_outline_R.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/blocks/blocks_BOTTOM_outline.cnc --line 17900
+ "written": "written"
+}
+
+OK: restart at line 17814 (Free the parts, 1 mm steps), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/blocks_BOTTOM_outline_from_17814_free.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/blocks/blocks_BOTTOM_outline.cnc --line 19400
+ "written": "written"
+}
+
+OK: restart at line 19328 (Free the parts, 1 mm steps), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/blocks_BOTTOM_outline_from_19328_free.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/servo_caps/servo_caps_TOP.cnc --line 160
+ "written": "written"
+}
+
+OK: restart at line 75 (The 8.5 bore through the end - wing_cap_servo_R), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/servo_caps_TOP_from_75_bore8p5_R.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/servo_caps/servo_caps_TOP.cnc --line 9000
+ "written": "written"
+}
+
+OK: restart at line 8725 (The floor at 2.94, exact - wing_cap_servo_R), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/servo_caps_TOP_from_8725_floor3_R.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/servo_caps/servo_caps_TOP.cnc --line 17480
+ "written": "written"
+}
+
+OK: restart at line 17430 (T2 centre marks for the pilots), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/servo_caps_TOP_from_17430_T2_marks.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/servo_caps/servo_caps_BOTTOM_page.cnc --line 25200
+ "written": "written"
+}
+
+OK: restart at line 25113 (The 8.5 bore through the end - wing_cap_servo_R), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/servo_caps_BOTTOM_page_from_25113_bore8p5_R.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/servo_caps/servo_caps_BOTTOM_page.cnc --line 33000
+ "written": "written"
+}
+
+OK: restart at line 32822 (3D finish of the slopes, in rows - wing_cap_servo_R), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/servo_caps_BOTTOM_page_from_32822_slopes_R.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/servo_caps/servo_caps_BOTTOM_page.cnc --percent 99
+ "written": "written"
+}
+
+OK: restart at line 44436 (3D finish of the slopes, in rows - wing_cap_servo_L), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/servo_caps_BOTTOM_page_from_44436_slopes_L.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/servo_caps/servo_caps_BOTTOM_engrave.cnc --line 300
+ "written": "written"
+}
+
+OK: restart at line 246 (The engraving - wing_cap_servo_R), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/servo_caps_BOTTOM_engrave_from_246_engrave_R.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/servo_caps/servo_caps_BOTTOM_engrave.cnc --line 1000
+ "written": "written"
+}
+
+OK: restart at line 951 (The engraving - wing_cap_servo_L), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/servo_caps_BOTTOM_engrave_from_951_engrave_L.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/servo_caps/servo_caps_BOTTOM_engrave.cnc --line 1800
+ "written": "written"
+}
+
+OK: restart at line 1748 (The engraving - wing_cap_servo_L), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/servo_caps_BOTTOM_engrave_from_1748_engrave_L.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/servo_caps/servo_caps_BOTTOM_outline.cnc --line 1000
+ "written": "written"
+}
+
+OK: restart at line 838 (The outline, part by part, down to the skin - wing_cap_servo_R), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/servo_caps_BOTTOM_outline_from_838_outline_R.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/servo_caps/servo_caps_BOTTOM_outline.cnc --line 25100
+ "written": "written"
+}
+
+OK: restart at line 25045 (The cuts the page held back for the skin), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/servo_caps_BOTTOM_outline_from_25045_heldback.cnc
+exit 0
+=== hardware/cnc/wing_oak/nc/servo_caps/servo_caps_BOTTOM_outline.cnc --line 26400
+ "written": "written"
+}
+
+OK: restart at line 26288 (Free the parts, 1 mm steps), /private/tmp/claude-501/s/983004606397/scratchpad/oak_review/exact/out/servo_caps_BOTTOM_outline_from_26288_free.cnc
+exit 0
+ALLDONE

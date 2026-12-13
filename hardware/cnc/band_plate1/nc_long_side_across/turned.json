@@ -1,0 +1,44 @@
+{
+ "source_blank": [
+  93.3,
+  124.5,
+  21.5
+ ],
+ "turned_blank": [
+  124.5,
+  93.3,
+  21.5
+ ],
+ "files": {
+  "1_TOP_ACROSS.cnc": {
+   "source": "1_TOP.cnc",
+   "side": "top",
+   "lines": 47553,
+   "source_lines": 47552
+  },
+  "2a_BOTTOM_faces_ACROSS.cnc": {
+   "source": "2a_BOTTOM_faces.cnc",
+   "side": "bottom",
+   "lines": 31793,
+   "source_lines": 31792
+  },
+  "2b_BOTTOM_star_chart_T2_ACROSS.cnc": {
+   "source": "2b_BOTTOM_star_chart_T2.cnc",
+   "side": "bottom",
+   "lines": 10383,
+   "source_lines": 10382
+  },
+  "2c_BOTTOM_outline_free_ACROSS.cnc": {
+   "source": "2c_BOTTOM_outline_free.cnc",
+   "side": "bottom",
+   "lines": 14006,
+   "source_lines": 14005
+  },
+  "BOTTOM_all_in_one_ACROSS.cnc": {
+   "source": "BOTTOM_all_in_one.cnc",
+   "side": "bottom",
+   "lines": 56177,
+   "source_lines": 56176
+  }
+ }
+}

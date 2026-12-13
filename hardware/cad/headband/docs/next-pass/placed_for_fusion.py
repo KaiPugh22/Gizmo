@@ -95,6 +95,19 @@ def placed(arm, side, mset):
     return key, f, t @ R.T + o
 
 
+def cover(f):
+    """The engraved cover, or the plain blank in stl/ when the engraved one no longer matches it (its box is more
+    than 0.5 mm off), as it was while plate1 was longer for the under-eye station (2026-12-09 to 2026-12-12)."""
+    eng, blank = read(os.path.join(ENGRAVED, f)), read(os.path.join(STL, f))
+    e, b = eng.reshape(-1, 3), blank.reshape(-1, 3)
+    off = max(np.abs(e.min(0) - b.min(0)).max(), np.abs(e.max(0) - b.max(0)).max())
+    if off > 0.5:
+        print('%-15s engraved copy is %.1f mm off its blank: using the plain blank (re-run '
+              'graphics/engravings/band_stars_cad.py)' % (f, off))
+        return blank
+    return eng
+
+
 def jobs():
     for arm, spec in H.ARMS.items():
         for side in ((+1,) if spec.get('single') else (+1, -1)):
@@ -108,6 +121,8 @@ def main():
             worst = 0.0
             for arm, side in jobs():
                 key, f, t = placed(arm, side, mset)
+                if key not in DOC:     # arm_infraorbital: not in the document on 2026-12-01
+                    continue
                 v = t.reshape(-1, 3)
                 lo, hi = np.array(DOC[key][0]), np.array(DOC[key][1])
                 worst = max(worst, np.abs(v.min(0) - lo).max(), np.abs(v.max(0) - hi).max())
@@ -120,6 +135,8 @@ def main():
         write(os.path.join(OUT, key + '.stl'), t, '%s placed, band frame, from %s' % (key, f))
         v = t.reshape(-1, 3)
         print('%-15s from %-27s %6d triangles  %s .. %s' % (key, f, len(t), np.round(v.min(0), 2), np.round(v.max(0), 2)))
+    # The under-eye arms were in H.ARMS from 2026-12-09 to 2026-12-12, so the loop above placed them. Retired
+    # since (../under-eye-arms.md, "Retired, 2026-12-12"): they are in H.RETIRED_ARMS and nothing here places them.
     # The whole build as one display mesh: the v4 long band, its covers and these arms, so it shows the same
     # parts as the document. Shells overlap; display only.
     from build123d import export_stl
@@ -133,7 +150,7 @@ def main():
     print('band for display: %d triangles (band_v3_long.stl %d), volume %.1f against %.1f mm3, box off by %.3f mm'
           % (len(bt), len(fine), vol(bt), vol(fine),
              max(np.abs(bv.min(0) - fv.min(0)).max(), np.abs(bv.max(0) - fv.max(0)).max())))
-    parts = [bt] + [read(os.path.join(ENGRAVED, f)) for f in LONG_COVERS]
+    parts = [bt] + [cover(f) for f in LONG_COVERS]
     parts += [placed(arm, side, mset)[2] for arm, side in jobs()]
     a = np.concatenate(parts)
     write(os.path.join(OUT, 'assembly_v4.stl'), a, 'long band, covers and %s arms, band frame' % mset)

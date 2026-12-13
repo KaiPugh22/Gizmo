@@ -1,0 +1,15 @@
+{
+ "POS": {
+  "core_pip": [
+   0,
+   0
+  ]
+ },
+ "OVR": {
+  "core_pip": {
+   "enable_support": "0",
+   "brim_type": "no_brim"
+  }
+ },
+ "title": "Third Eye Small - gimbal for the master's eye, modelled 5 mm brim on the outside only (2026-12-09)"
+}

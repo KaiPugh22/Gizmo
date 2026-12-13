@@ -1,0 +1,150 @@
+{
+ "block": [
+  71.5,
+  137.3,
+  20.5
+ ],
+ "parts": {
+  "wing_cap_servo_R": {
+   "box": [
+    5.536999999999999,
+    5.5369999999999955,
+    40.53700000000199,
+    42.8370000000079
+   ],
+   "z_bottom": 0.5,
+   "z_top": 20.0,
+   "seam": null,
+   "moved_from_native": [
+    5.537,
+    5.537,
+    0.5
+   ],
+   "provisional": false
+  },
+  "wing_cap_servo_L": {
+   "box": [
+    5.536999999999999,
+    51.91299999999999,
+    40.53700000000199,
+    89.2130000000079
+   ],
+   "z_bottom": 0.5,
+   "z_top": 20.0,
+   "seam": null,
+   "moved_from_native": [
+    5.537,
+    51.913,
+    0.5
+   ],
+   "provisional": false
+  }
+ },
+ "parts_dir": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/wing_oak/servo_caps/parts",
+ "holes_file": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/wing_oak/servo_caps/holes_unused.json",
+ "flip": "x",
+ "ring": 1.95,
+ "shift_x": 0.0,
+ "fusion_block_w": 71.5,
+ "sides": 2,
+ "part": "cap_servo",
+ "what": "oak servo cap",
+ "face_top": 0.5,
+ "face_bottom": 0.5,
+ "face_min": 0.5,
+ "faces": [
+  "the TOP UP (the face against the base plate: servo pocket, tab recesses, pilots)",
+  "the flat UNDERSIDE UP (the ramp, the engraving)"
+ ],
+ "frame": "the parts in the front-left corner of the first side, each turned first side up, its long side along Y, the right wing's in front, the left's behind; the bottom side turned like a page (X -> W - X)",
+ "free_blank": true,
+ "bottom_facing": {
+  "x0": 22.96,
+  "y1": 97.21,
+  "note": "the second side is faced from X22.96 to past the right face and from past the front face to Y97.21 (cutter edge), in its own X Y"
+ },
+ "touch_bottom": [
+  47.2,
+  102.7
+ ],
+ "clamp_zones": [
+  {
+   "side": "bottom",
+   "id": "A",
+   "name": "the left strip",
+   "rect": [
+    0.0,
+    10.96,
+    0.0,
+    137.3
+   ],
+   "below_z": 9.0,
+   "on": "the raw face, on the blank"
+  },
+  {
+   "side": "bottom",
+   "id": "B",
+   "name": "the back strip",
+   "rect": [
+    0.0,
+    71.5,
+    109.21,
+    137.3
+   ],
+   "below_z": 9.0,
+   "on": "the raw face, on the blank"
+  },
+  {
+   "side": "top",
+   "id": "C",
+   "name": "right of the blank, against it",
+   "rect": [
+    71.5,
+    78.5,
+    0.0,
+    137.3
+   ],
+   "below_z": -1.0,
+   "on": "the bed, beside the blank: lower than the faced top less 0.5"
+  },
+  {
+   "side": "top",
+   "id": "D",
+   "name": "right of the blank, further out",
+   "rect": [
+    78.5,
+    91.5,
+    0.0,
+    137.3
+   ],
+   "below_z": 9.0,
+   "on": "the bed, beside the blank"
+  },
+  {
+   "side": "top",
+   "id": "E",
+   "name": "behind the blank, against it",
+   "rect": [
+    0.0,
+    71.5,
+    137.3,
+    144.3
+   ],
+   "below_z": -1.0,
+   "on": "the bed, beside the blank: lower than the faced top less 0.5"
+  },
+  {
+   "side": "top",
+   "id": "F",
+   "name": "behind the blank, further out",
+   "rect": [
+    0.0,
+    91.5,
+    144.3,
+    157.3
+   ],
+   "below_z": 9.0,
+   "on": "the bed, beside the blank"
+  }
+ ]
+}

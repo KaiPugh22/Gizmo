@@ -1,0 +1,8 @@
+  v63 front frame                          fixed    0.597  {'tu': 17.5}  at [-24.53, 9.2, 76.7]   (22 s)
+  v63 back cover                           fixed    0.756  {'tu': 22.5}  at [25.33, 6.68, 112.8]   (51 s)
+  oak front, as built (master ref)         fixed    0.669  {'tu': 37.5}  at [-24.96, 7.96, 108.9]   (65 s)
+  oak front (eye_wood native)              fixed    0.674  {'tu': 32.5}  at [-24.83, 8.35, 115.4]   (96 s)
+  milled back: eye_back_wood               fixed    0.857  {'tu': 37.5}  at [25.3, 6.81, 127.9]   (199 s)
+  milled back: eye_pitch_seat              fixed    1.007  {'tu': 10.0}  at [-25.67, 5.23, 139.1]   (231 s)
+  c2 front frame                           fixed    0.676  {'tu': 12.5}  at [-25.08, 7.59, 85.1]   (257 s)
+  c2 back cover                            fixed    0.789  {'tu': 42.5}  at [25.09, 7.56, 132.4]   (305 s)

@@ -1,0 +1,141 @@
+{
+ "source_blank": [
+  93.3,
+  124.5,
+  21.5
+ ],
+ "turned_blank": [
+  124.5,
+  93.3,
+  21.5
+ ],
+ "moves": {
+  "1_TOP.cnc": {
+   "points": 46816,
+   "points_turned": 46816,
+   "lines": 47551,
+   "lines_turned": 47552,
+   "worst_xy_difference": 0.0,
+   "worst_z_difference": 0.0,
+   "tool_or_rapid_mismatches": 0,
+   "feeds_same": true,
+   "spindle_same": true,
+   "x_range": [
+    -4.0,
+    128.5
+   ],
+   "y_range": [
+    -2.09,
+    95.39
+   ]
+  },
+  "2a_BOTTOM_faces.cnc": {
+   "points": 33590,
+   "points_turned": 33590,
+   "lines": 31792,
+   "lines_turned": 31793,
+   "worst_xy_difference": 0.0,
+   "worst_z_difference": 0.0,
+   "tool_or_rapid_mismatches": 0,
+   "feeds_same": true,
+   "spindle_same": true,
+   "x_range": [
+    -4.0,
+    128.5
+   ],
+   "y_range": [
+    -2.09,
+    95.39
+   ]
+  },
+  "2b_BOTTOM_star_chart_T2.cnc": {
+   "points": 10267,
+   "points_turned": 10267,
+   "lines": 10382,
+   "lines_turned": 10383,
+   "worst_xy_difference": 0.0,
+   "worst_z_difference": 0.0,
+   "tool_or_rapid_mismatches": 0,
+   "feeds_same": true,
+   "spindle_same": true,
+   "x_range": [
+    25.62,
+    98.86
+   ],
+   "y_range": [
+    16.43,
+    77.71
+   ]
+  },
+  "2c_BOTTOM_outline_free.cnc": {
+   "points": 13804,
+   "points_turned": 13804,
+   "lines": 14005,
+   "lines_turned": 14006,
+   "worst_xy_difference": 0.0,
+   "worst_z_difference": 0.0,
+   "tool_or_rapid_mismatches": 0,
+   "feeds_same": true,
+   "spindle_same": true,
+   "x_range": [
+    20.51,
+    103.99
+   ],
+   "y_range": [
+    9.51,
+    83.79
+   ]
+  },
+  "BOTTOM_all_in_one.cnc": {
+   "points": 57662,
+   "points_turned": 57662,
+   "lines": 56176,
+   "lines_turned": 56177,
+   "worst_xy_difference": 0.0,
+   "worst_z_difference": 0.0,
+   "tool_or_rapid_mismatches": 0,
+   "feeds_same": true,
+   "spindle_same": true,
+   "x_range": [
+    -4.0,
+    128.5
+   ],
+   "y_range": [
+    -2.09,
+    95.39
+   ]
+  }
+ },
+ "as_cut": {
+  "top_worst_cell_difference": 0.0,
+  "top_cells_over_0_05": 0,
+  "bottom_worst_cell_difference": 0.002,
+  "bottom_cells_over_0_05": 0,
+  "cells": 1161585,
+  "rapids_into_wood": [
+   0,
+   1
+  ],
+  "rapids_into_wood_source": [
+   0,
+   1
+  ],
+  "t3_rubs": [
+   0,
+   0
+  ],
+  "bottom_is_the_three_split_files_in_order": true,
+  "rapids_same_as_source": [
+   true,
+   true
+  ]
+ },
+ "first_lines": {
+  "1_TOP.cnc": "(TURNED A QUARTER TURN for the block lying 124.5 ACROSS and 93.3 FRONT TO BACK. Same cuts as the verified long",
+  "2a_BOTTOM_faces.cnc": "(TURNED A QUARTER TURN for the block lying 124.5 ACROSS and 93.3 FRONT TO BACK. Same cuts as the verified long",
+  "2b_BOTTOM_star_chart_T2.cnc": "(TURNED A QUARTER TURN for the block lying 124.5 ACROSS and 93.3 FRONT TO BACK. Same cuts as the verified long",
+  "2c_BOTTOM_outline_free.cnc": "(TURNED A QUARTER TURN for the block lying 124.5 ACROSS and 93.3 FRONT TO BACK. Same cuts as the verified long",
+  "BOTTOM_all_in_one.cnc": "(TURNED A QUARTER TURN for the block lying 124.5 ACROSS and 93.3 FRONT TO BACK. Same cuts as the verified long"
+ },
+ "problems": []
+}

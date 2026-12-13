@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
-ALLOC = PROJECT.parent.parent / "hardware" / "gpio_alloc.json"
+ALLOC = PROJECT.parent.parent.parent / "hardware" / "electronics" / "gpio_alloc.json"  # moved 2026-12-06
 HEADER = PROJECT / "src" / "board_pins.h"
 
 # Nordic: "Standard drive, low frequency I/O only" - up to 10 kHz. Faster or high-drive

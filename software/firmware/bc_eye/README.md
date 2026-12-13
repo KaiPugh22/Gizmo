@@ -199,11 +199,14 @@ their own baseline a minute earlier, and how still they held. Every reading carr
 saying in dB what that was — including when the honest answer is that nothing moved and the
 suit was a narrow call. That wording comes straight across from `mapping.py`.
 
-**The montage is the four scalp electrodes**: CH1 AF7, CH2 AF8, CH3 TP9, CH4 TP10 — the
-montage every threshold in `config.yaml` was measured on. CH5 and CH6 sit on the orbital
-rim and CH7 is the bipolar gaze pair: they see eye movement, not cortex, so they are
-deliberately not in a band power. Blinks are detected on AF7/AF8 and clenches on TP9/TP10,
-resolved by the channel names in `config.yaml` rather than by row.
+**The montage is three scalp channels**: CH1 AF7, CH2 AF8, CH4 TP10. Since 2026-12-11 the
+left mastoid electrode, TP9's, is the reference in place of the ear clip, so CH3 has no
+electrode: see [The reference is the left mastoid](#the-reference-is-the-left-mastoid-2026-12-11).
+Every threshold in `config.yaml` was measured on the Muse's four (those three and TP9).
+CH5 and CH6 sit on the orbital rim and CH7 is the bipolar gaze pair: they see eye movement,
+not cortex, so they are deliberately not in a band power. Blinks are detected on AF7/AF8
+and clenches on TP9/TP10, resolved by the channel names in `config.yaml` rather than by
+row, so with TP9 gone a clench is read from TP10 alone.
 
 **Wands is movement alone.** The laptop adds a heart-rate term from the Muse's PPG; this
 board has no PPG, so `wands.hr_gain` has nothing to multiply. Movement is the RMS deviation
@@ -328,6 +331,10 @@ destroys its duration; a noise floor taken as the 25th percentile of half-second
 does not depend on when the stream started; and the gyro, because a head turn and a blink
 look alike on the electrodes and rotation is what tells them apart.
 
+Since 2026-12-11 the reference is TP9's own electrode, so CH1 is already AF7-TP9 and the
+detector is fed a zero for TP9. The two sides are the same two differences as before:
+[The reference is the left mastoid](#the-reference-is-the-left-mastoid-2026-12-11).
+
 The amplitude detector in `dsp_artefacts` is a different thing and is **not** used for
 this. It is deliberately sensitive because its job is throwing away spoiled band-power
 windows; acting on it would let one loose electrode end a reading.
@@ -410,6 +417,7 @@ firmware drives it.
 | Boot order: OE high, SWRST, full-off + read back, `ACT_EN`, ramp, OE low | netlist §3 | `boot_sequence()` |
 | Wings and eye never move in the same frame | netlist §3 | `actuators_move()` refuses; the reveal sequences the wings, then the eye |
 | Wing starts ≥ 30 ms apart, at most two eye starts a frame | netlist §3 | `actuators_move()` staggering |
+| Clamp every eye command: a servo has been broken past its limits | eye HANDOFF §8 | `actuators_eye_limits()`, in the one clamp the wings use; [`docs/eye-orientation.md`](docs/eye-orientation.md) |
 | Channel full-off after a move | netlist §3 | `actuators_release()`, automatic on completion |
 | Stones full on or full off, never dimmed | netlist §3 | `actuators_stone()` only ever writes full-on/full-off |
 | `PWM_OE` is the hard kill | netlist §3 | `actuators_outputs_disable()` |
@@ -441,7 +449,14 @@ stream <s>           per-channel RMS in uV
 loff                 lead-off step, 6 nA at 31.2 Hz
 imu                  accelerometer in g
 act on|off           ACT_EN            oe on|off   PCA9685 outputs (off = hard kill)
-wing <l> <r>         move the wings    eye <a> <b> <c> <d>
+wing <rs> <ls> [<rf> <lf>]  raw wing angles (swings, then fans), clamped to the limits
+wings in|spread|fold|out    one wing stage, in the safe order
+wings assemble|release      hold all four at the assembly pose / let go
+wings rest|limits           fold and swing out, then limp / print the angles and limits
+eye <a> [<b> <c> <d>]  raw eye angles in plug order EYE_1..4, clamped to the limits
+eye look <-1..1>     look to the wearer's left (-1) .. right (+1); up/down centred, lids open
+eye centre|open|shut look ahead with the lids open / lids open / lids shut
+eye roles            which plug does what as worn, each sign, the limits and the poses
 stone <1-4> on|off   card [text]       full refresh, about 33 s
 phase <idle|contact|baseline|reading|reveal>
 
@@ -452,6 +467,18 @@ status               where the session is, the last window, the DRDY queue
 why                  the card, what was measured, and the baseline
 blinks               blink rate, the noise it is judged against, and what it rejected
 ```
+
+**The wings** (four servos: swings on LED3/LED4, fans hand-wired to LED10/LED11): the angles, the hard limits,
+the assembly pose and the bench steps are in [`docs/wings-assembly.md`](docs/wings-assembly.md) (2026-12-11).
+On each wing the swing and the fan turn opposite ways; which way a bigger number turns the servo is assumed, so
+check each bare spline's direction (bench step 4) **before** any gear goes on.
+
+**The eye** (four servos on `EYE_1`..`EYE_4`, J22 pins 7, 8, 10, 12) is mounted turned 90 deg, motors up, so the
+design's pitch servo turns it left/right, its yaw up/down, and its "upper" and "lower" lids close from the wearer's
+right and left. The roles, plug order, directions, limits, poses and the first-power bench check are in
+[`docs/eye-orientation.md`](docs/eye-orientation.md) (2026-12-12), with the picture
+[`docs/eye-worn-orientation.png`](docs/eye-worn-orientation.png). The plug order and the directions are reasoned,
+not measured: do that bench check before `eye look`, `eye shut` or a sweep.
 
 `phase reading` is the one to try first with a meter on `VACT`: it should stop motion,
 turn the stones off, disable the outputs and drop `ACT_EN`, in that order. While a session
@@ -493,7 +520,7 @@ for it.
   decides to act. The first time one loose electrode takes the whole montage down on the
   bench, this is the answer, and it is already written.
 - **Nothing starts a reading in the worn build.** `reading_start()` has one caller, the
-  console's `read`. Built as `bc_eye_worn` the board boots, homes the wings, drops `VACT`
+  console's `read`. Built as `bc_eye_worn` the board boots, homes the wings and then the eye, drops `VACT`
   and then idles for ever. What should start a session is undecided - the IMU's INT1 on
   being put on a head, a long blink, a button that does not exist on this board - so it is
   a decision rather than an omission, but it is the one thing between this firmware and a
@@ -506,9 +533,13 @@ for it.
   from a Muse. The crown's electrodes are in the same places and the montage is the same
   shape, but its own amplitudes are unmeasured. `blinks` on the console is how to check,
   and the seal failing open - the reading ends on its timer - is the safe direction.
-- **The gaze channel.** CH7 is wired, powered and read, and nothing uses it. The laptop's
+- **The gaze channel.** CH7 is wired, powered and read, and nothing on the board uses it. The laptop's
   `glance.py` is not validated either — 18/20 in sample, then 12/19 on frozen parameters —
-  so there is nothing worth porting yet.
+  so there is nothing worth porting yet. **The eye's side is ready:** `actuators_eye_look(x)` turns the
+  eye from the wearer's left (-1) to right (+1) with the lids held open and up/down centred, the same sign
+  as CH7 (positive = the wearer looks right). The worn build does not call it; the console's `eye look`
+  does. What is missing is a validated detector, and a phase that streams CH7 while the eye may move
+  ([`docs/eye-orientation.md`](docs/eye-orientation.md), "The look API").
 - **No BLE.** The S140 SoftDevice is in the link layout but nothing enables it. Two things
   to know before it goes in. `power.cpp`'s POFCON register access stops working once it is
   enabled — POWER becomes a restricted peripheral — and has to move to
@@ -530,8 +561,14 @@ for it.
   not wired up; `LOG_*` is the seam it lands behind.
 - **`VBUS_SENSE` calibration is a constant.** It should be per board and stored on the
   board.
-- **The wing and eye angles in `config.h` are all placeholders.** They need the real
-  mechanism, and the wings need a rest position that needs no holding.
+- **The wing directions and ends.** The wing angles and limits come from
+  the wing model since 2026-12-11 ([`docs/wings-assembly.md`](docs/wings-assembly.md)), but
+  each servo's direction is assumed and must be seen on the bench before meshing, and each end still
+  needs trimming once its gears are meshed.
+- **The eye's plug order and directions.** Since 2026-12-12 the eye's servos have worn roles, limits and a
+  clamp ([`docs/eye-orientation.md`](docs/eye-orientation.md)). But no document records which servo is on
+  which J22 pin, so the order is a default, and each servo's direction is reasoned from the geometry, not
+  seen. Both are settled by that page's bench check, which has to come before `eye look` or `eye shut`.
 - **Every `BENCH` number in `config.h`.** Measured first, then trusted.
 
 
@@ -877,7 +914,8 @@ it has been exercised on silicon**: it compiles on `bc_eye`, `bc_eye_worn` and
 - `ads_bias_recover()`. PD_BIAS low, then back to `g_config.config3` a second later.
   **Non-blocking**: it sets a deadline and a later `ads_bias_supervise()` finishes the
   bounce. A `delay(1000)` here would have cost 250 samples and starved the console.
-- `ads_bias_set_mask()`. Replaces the whole set, masked to `bias_channels`, refusing empty.
+- `ads_bias_set_mask()`. Replaces the whole set, masked to `bias_channels` (since 2026-12-11
+  `bias_allowed`, a mask and not a count), refusing empty.
 
 **`src/main.cpp`** — `ads_bias_supervise()` runs in `loop()`, guarded on `g_found.ads`.
 
@@ -2206,3 +2244,83 @@ measure. The 6 s cannot be shortened below 4 s: `pick_card` derives stability fr
 chunks and needs more than two of them, so at 3 s the spread collapses to zero, stability
 pins at 1.0, and every reading returns the same Major. Offered the trade of a ~7 s hold
 for a noisier three-chunk stability estimate, the owner kept 9 s.
+
+## The reference is the left mastoid (2026-12-11)
+
+Kai: "stop using the ear clip and just use the mastoid". The ear clip is retired. The left
+mastoid electrode is the reference for CH1 to CH6.
+
+**The board does not change.** `REF_BUS` is pin 3 of the electrode socket, and any lead
+can go in it.
+
+| lead | was on J6 pins | now on J6 pins |
+|---|---|---|
+| left mastoid, `arm_mastoid_L` | 11 / 12 (`E_TP9`, CH3) | **3 / 4 (`REF_BUS`)** |
+| ear clip | 3 / 4 (`REF_BUS`) | unplugged, retired |
+| everything else, `pod_bias` included | | unchanged |
+
+Pins 11 / 12 stay empty, so CH3 has no electrode.
+
+### What each channel reads now
+
+| channel | reads |
+|---|---|
+| CH1 | AF7 minus left mastoid |
+| CH2 | AF8 minus left mastoid |
+| CH3 | nothing: a floating input, ignore it |
+| CH4 | right mastoid minus left mastoid |
+| CH5, CH6 | each rim minus left mastoid |
+| CH7 | right rim minus left rim, as before: it never used the reference |
+
+### What it costs
+
+- **One band-power channel.** The full montage is three, AF7, AF8 and TP10. TP9 cannot be
+  listed as a channel of zeros: a channel with nothing on it scores zero quality and
+  drags the session under `min_accepted_share`.
+- **A noisier reference.** An earlobe has almost no muscle or brain signal under it. A
+  mastoid sits by the neck and jaw muscles and picks up alpha of its own, and whatever the
+  reference picks up lands on every one of CH1 to CH6. A jaw clench should now show on all
+  six. None of this has been measured on this board yet.
+- **Every referential channel now hangs on a mastoid arm**, the station that was least
+  comfortable (`hardware/electronics/bring-up-rev1.md`, 4h). If it lifts, CH1 to CH6 all
+  go. CH7 survives, as it did with the clip.
+
+### What it buys
+
+- Nothing hangs off the ear, and there is no clip to park. The ear caps and the ear dock
+  are not needed.
+- **Matched electrodes.** Signal and reference are the same dry cloth electrode under the
+  same kind of spring. [Wet cloth electrodes](#why-it-was-not-just-fresher) measured what
+  that is worth: the offset went from +218 mV against the metal clip to -5.5 mV between two
+  matched electrodes.
+- A spare input. Pins 11 / 12 (`E_TP9`, CH3) are free for one more referential electrode.
+
+### What changed in the firmware
+
+- **`src/config.h`**: the full montage is rows `{0, 1, 3}`, names `AF7`, `AF8`, `TP10`. It
+  still boots with the two forehead channels, because `EEG_MONTAGE_N` says what is fitted.
+- **The bias supervisor's limit is a mask.** It was a count of low channels, and a count
+  of three would have tapped the empty CH3 and never CH4. `Ads1299Config::bias_allowed`
+  replaces `bias_channels`, set from `EEG_MONTAGE_MASK`.
+- **The seal gesture** needs AF7, AF8 and TP10. The detector takes two differences, AF7-TP9
+  and AF8-TP10. CH1 is AF7-TP9 already, and CH2 minus CH4 is AF8-TP10, so `reading.cpp`
+  hands it a zero for TP9. Checked on this Mac: three Muse recordings replayed through
+  `dsp_check` as recorded, and again re-referenced to TP9 with the TP9 column zeroed, give
+  the same blinks (17 and 17, 4 and 4, 0 and 0; the largest difference in any field is
+  0.005). One thing does change. A disturbance of the reference electrode used to cancel on
+  both sides. Now it cancels on the right and shows on the left, so it is the rule that
+  the two sides must agree that rejects it.
+- **`loff`**: step 2 measures the mastoid reference. Step 1 reports CH3 open, which is
+  correct.
+- The off-range threshold is unchanged. Its bench figures (150 to 230 mV on a connected
+  electrode) were taken against the ear clip, so expect smaller offsets with matched
+  electrodes.
+
+### Not yet run on hardware
+
+Both builds compile, and the three-channel montage was compiled once as a trial. Nothing
+has run on the board with the mastoid as reference. On the first worn run: `loff`, then
+`bias`, then compare CH1 and CH2 with the jaw relaxed and clenched.
+
+To go back: clip on pins 3 / 4, left mastoid lead on 11 / 12, and the four-channel montage
+from `src/superseded/config.h.before-mastoid-ref-2026-12-11`.

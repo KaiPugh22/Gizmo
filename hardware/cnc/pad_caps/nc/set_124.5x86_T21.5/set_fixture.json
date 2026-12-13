@@ -1,0 +1,213 @@
+{
+ "placement": [
+  {
+   "side": "1_TOP",
+   "corner": [
+    22.0,
+    22.0
+   ],
+   "thickness": 21.5,
+   "board": 0.2,
+   "zero_off_z": 0.0,
+   "clamp_zones": [
+    "C",
+    "D",
+    "E",
+    "F",
+    "S",
+    "S"
+   ],
+   "bracket_height": "assumed by fixture_check",
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    19.913,
+    18.0,
+    148.588,
+    112.0
+   ],
+   "svg": "nc/set_124.5x86_T21.5/set_1_TOP_bed.svg"
+  },
+  {
+   "side": "2_BOTTOM",
+   "corner": [
+    22.0,
+    22.0
+   ],
+   "thickness": 21.0,
+   "board": 0.2,
+   "zero_off_z": 0.0,
+   "clamp_zones": [
+    "A",
+    "B",
+    "S",
+    "S"
+   ],
+   "bracket_height": "assumed by fixture_check",
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    51.413,
+    18.0,
+    148.588,
+    74.408
+   ],
+   "svg": "nc/set_124.5x86_T21.5/set_2_BOTTOM_bed.svg"
+  }
+ ],
+ "bracket_at_its_most": [
+  {
+   "side": "1_TOP",
+   "corner": [
+    22.0,
+    22.0
+   ],
+   "thickness": 21.5,
+   "board": 0.2,
+   "zero_off_z": 0.0,
+   "clamp_zones": [
+    "C",
+    "D",
+    "E",
+    "F",
+    "S",
+    "S"
+   ],
+   "bracket_height": 22.0,
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    19.913,
+    18.0,
+    148.588,
+    112.0
+   ],
+   "svg": ""
+  },
+  {
+   "side": "2_BOTTOM",
+   "corner": [
+    22.0,
+    22.0
+   ],
+   "thickness": 21.0,
+   "board": 0.2,
+   "zero_off_z": 0.0,
+   "clamp_zones": [
+    "A",
+    "B",
+    "S",
+    "S"
+   ],
+   "bracket_height": 22.0,
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    51.413,
+    18.0,
+    148.588,
+    74.408
+   ],
+   "svg": ""
+  }
+ ],
+ "zero_half_low": [
+  {
+   "side": "1_TOP",
+   "corner": [
+    22.0,
+    22.0
+   ],
+   "thickness": 21.5,
+   "board": 0.2,
+   "zero_off_z": -0.5,
+   "clamp_zones": [
+    "C",
+    "D",
+    "E",
+    "F",
+    "S",
+    "S"
+   ],
+   "bracket_height": "assumed by fixture_check",
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    19.913,
+    18.0,
+    148.588,
+    112.0
+   ],
+   "svg": ""
+  },
+  {
+   "side": "2_BOTTOM",
+   "corner": [
+    22.0,
+    22.0
+   ],
+   "thickness": 21.0,
+   "board": 0.2,
+   "zero_off_z": -0.5,
+   "clamp_zones": [
+    "A",
+    "B",
+    "S",
+    "S"
+   ],
+   "bracket_height": "assumed by fixture_check",
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    51.413,
+    18.0,
+    148.588,
+    74.408
+   ],
+   "svg": ""
+  }
+ ],
+ "in_the_bracket_corner": [
+  {
+   "side": "1_TOP",
+   "corner": [
+    15.0,
+    15.0
+   ],
+   "thickness": 21.5,
+   "board": 0.2,
+   "zero_off_z": 0.0,
+   "bracket_height": "assumed by fixture_check",
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    12.913,
+    11.0,
+    141.588,
+    105.0
+   ],
+   "svg": ""
+  },
+  {
+   "side": "2_BOTTOM",
+   "corner": [
+    15.0,
+    15.0
+   ],
+   "thickness": 21.0,
+   "board": 0.2,
+   "zero_off_z": 0.0,
+   "bracket_height": "assumed by fixture_check",
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    44.413,
+    11.0,
+    141.588,
+    67.408
+   ],
+   "svg": ""
+  }
+ ],
+ "note": "placement: the clamp zones and the spacer bars as clamps, the bracket as measured or assumed; bracket_at_its_most: the same with the bracket at BRACKET_MAX (the headers allow it with the bars in); zero_half_low: the same with each side touched off 0.5 under its face; in_the_bracket_corner is for the record: it is why the headers say not to use that corner"
+}

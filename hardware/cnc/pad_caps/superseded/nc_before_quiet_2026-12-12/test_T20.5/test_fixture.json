@@ -1,0 +1,99 @@
+{
+ "placement": [
+  {
+   "side": "1_TOP",
+   "corner": [
+    22.0,
+    22.0
+   ],
+   "thickness": 20.5,
+   "board": 0.2,
+   "bracket_height": "assumed by fixture_check",
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    19.913,
+    18.0,
+    52.087,
+    54.0
+   ],
+   "svg": "nc/test_T20.5/test_1_TOP_bed.svg"
+  },
+  {
+   "side": "2_BOTTOM",
+   "corner": [
+    22.0,
+    22.0
+   ],
+   "thickness": 20.0,
+   "board": 0.2,
+   "bracket_height": "assumed by fixture_check",
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    19.913,
+    18.0,
+    52.087,
+    54.0
+   ],
+   "svg": "nc/test_T20.5/test_2_BOTTOM_bed.svg"
+  }
+ ],
+ "in_the_bracket_corner": [
+  {
+   "side": "1_TOP",
+   "corner": [
+    15.0,
+    15.0
+   ],
+   "thickness": 20.5,
+   "board": 0.2,
+   "bracket_height": "assumed by fixture_check",
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    12.913,
+    11.0,
+    45.087,
+    47.0
+   ],
+   "svg": ""
+  },
+  {
+   "side": "2_BOTTOM",
+   "corner": [
+    15.0,
+    15.0
+   ],
+   "thickness": 20.0,
+   "board": 0.2,
+   "bracket_height": "assumed by fixture_check",
+   "ok": false,
+   "issues": [
+    {
+     "kind": "bracket",
+     "line": 141,
+     "what": "the bit (r1.59, cutting) runs 1.59 into the L-bracket's front arm (bed X0-100 Y0-15) with the tip at Z-11.47, 3.28 below its top Z-8.2; lines 141-255 (87 lines)"
+    },
+    {
+     "kind": "bracket",
+     "line": 141,
+     "what": "the bit (r1.59, cutting) runs 1.59 into the L-bracket's left arm (bed X0-15 Y0-100) with the tip at Z-11.47, 3.28 below its top Z-8.2; lines 141-150 (10 lines)"
+    },
+    {
+     "kind": "bracket",
+     "line": 247,
+     "what": "the bit (r1.59, cutting) runs 0.08 into the L-bracket's left arm (bed X0-15 Y0-100) with the tip at Z-15.70, 7.50 below its top Z-8.2; lines 247-255 (9 lines); worst at line 251: 1.59 into it, tip Z-15.70"
+    }
+   ],
+   "bbox_bed": [
+    12.913,
+    11.0,
+    45.087,
+    47.0
+   ],
+   "svg": ""
+  }
+ ],
+ "note": "in_the_bracket_corner is for the record: it is why the headers say not to use that corner"
+}

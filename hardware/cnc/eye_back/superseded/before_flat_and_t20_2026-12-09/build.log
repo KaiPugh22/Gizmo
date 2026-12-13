@@ -1,0 +1,6 @@
+plate: block 118 x 100 x 21.5; part z 3.49..21.00; top inside to 14.10 [3.22, 5.94, 8.66, 11.38, 14.1]; bottom faced 0.00, inside to 8.60 [2.867, 5.733, 7.35, 8.25, 8.6]; tab 11.74..12.74; outer slot from the top to 10.74; skin 8.74; free [9.745, 10.745, 11.745]
+openings cleared: [(2746.3, 46.3, 48.2), (21.4, 92.7, 64.5), (21.4, 100.0, 50.0), (21.4, 101.9, 73.0)]
+floors: top [1.495, 6.495, 7.495, 13.995], bottom [4.995, 7.145]
+tabs (x, y, underside..top): [(6.9, 51.2, 11.74, 12.74), (107.2, 16.0, 11.74, 12.74), (79.2, 92.2, 11.74, 12.74), (52.3, 15.2, 11.74, 12.74), (110.7, 62.6, 11.74, 12.74), (34.5, 83.2, 11.74, 12.74)]
+moves held over tabs: top 205 bottom 0; air passes dropped (250, 634) (257, 660); links lowered 405 406
+{"block": [118.0, 100.0, 21.5], "faced_top": 0.5, "faced_bottom": 0.0, "top_inside": [3.22, 5.94, 8.66, 11.38, 14.1], "bottom_inside": [2.867, 5.733, 7.35, 8.25, 8.6], "tab": [11.744999885559082, 12.744999885559082], "outer_slot_top": 10.744999885559082, "skin": 8.745, "free": [9.745, 10.745, 11.745], "tool_loads": [4, 3], "safe_entries": [169, 220], "other_rapids_into_wood": [0, 0], "zero": "top of the stock, both sides"}

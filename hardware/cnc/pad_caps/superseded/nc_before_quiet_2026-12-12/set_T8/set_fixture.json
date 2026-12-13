@@ -1,0 +1,110 @@
+{
+ "placement": [
+  {
+   "side": "1_TOP",
+   "corner": [
+    22.0,
+    22.0
+   ],
+   "thickness": 8.0,
+   "board": 0.2,
+   "bracket_height": "assumed by fixture_check",
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    19.913,
+    18.0,
+    52.087,
+    177.0
+   ],
+   "svg": "nc/set_T8/set_1_TOP_bed.svg"
+  },
+  {
+   "side": "2_BOTTOM",
+   "corner": [
+    22.0,
+    22.0
+   ],
+   "thickness": 7.5,
+   "board": 0.2,
+   "bracket_height": "assumed by fixture_check",
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    19.913,
+    18.0,
+    52.087,
+    177.0
+   ],
+   "svg": "nc/set_T8/set_2_BOTTOM_bed.svg"
+  }
+ ],
+ "in_the_bracket_corner": [
+  {
+   "side": "1_TOP",
+   "corner": [
+    15.0,
+    15.0
+   ],
+   "thickness": 8.0,
+   "board": 0.2,
+   "bracket_height": "assumed by fixture_check",
+   "ok": false,
+   "issues": [
+    {
+     "kind": "bracket",
+     "line": 26,
+     "what": "the bit (r1.59, cutting) runs 1.59 into the L-bracket's front arm (bed X0-100 Y0-15) with the tip at Z2.00, 1.80 below its top Z3.8; lines 26-57 (25 lines)"
+    },
+    {
+     "kind": "bracket",
+     "line": 26,
+     "what": "the bit (r1.59, cutting) runs 1.59 into the L-bracket's left arm (bed X0-15 Y0-100) with the tip at Z2.00, 1.80 below its top Z3.8; lines 26-32 (6 lines)"
+    }
+   ],
+   "bbox_bed": [
+    12.913,
+    11.0,
+    45.087,
+    170.0
+   ],
+   "svg": ""
+  },
+  {
+   "side": "2_BOTTOM",
+   "corner": [
+    15.0,
+    15.0
+   ],
+   "thickness": 7.5,
+   "board": 0.2,
+   "bracket_height": "assumed by fixture_check",
+   "ok": false,
+   "issues": [
+    {
+     "kind": "bracket",
+     "line": 26,
+     "what": "the bit (r1.59, cutting) runs 1.59 into the L-bracket's front arm (bed X0-100 Y0-15) with the tip at Z2.00, 2.30 below its top Z4.3; lines 26-94 (51 lines)"
+    },
+    {
+     "kind": "bracket",
+     "line": 26,
+     "what": "the bit (r1.59, cutting) runs 1.59 into the L-bracket's left arm (bed X0-15 Y0-100) with the tip at Z2.00, 2.30 below its top Z4.3; lines 26-32 (6 lines)"
+    },
+    {
+     "kind": "bracket",
+     "line": 62,
+     "what": "the bit (r1.59, on a rapid) runs 1.59 into the L-bracket's left arm (bed X0-15 Y0-100) with the tip at Z2.00, 2.30 below its top Z4.3; lines 62-69 (7 lines)"
+    }
+   ],
+   "bbox_bed": [
+    12.913,
+    11.0,
+    45.087,
+    170.0
+   ],
+   "svg": ""
+  }
+ ],
+ "note": "in_the_bracket_corner is for the record: it is why the headers say not to use that corner"
+}

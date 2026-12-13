@@ -78,7 +78,7 @@ face is the good face, the one that faces out. That was not checked.
 prongs keep their angles. The area centroid then sits within 0.6 mm of the
 light tube's axis (green (−0.47, −0.35), the worst).
 
-**Against the interface:**
+**Against the interface** (as it was until 2026-12-09; the inserts and the LED bore are in "Printable cups" below):
 
 | | green | gray | yellow | pink |
 |---|---|---|---|---|
@@ -100,6 +100,8 @@ gray's). So the floor stays the master's, solid with the Ø12 tube, and that
 leaves the stone at least the 3.0 ledge it had.
 
 ## 4. What the master copies
+
+As of 2026-11-29. The floor opening, the fixing and the LED cap changed on 2026-12-09: "Printable cups", below.
 
 | | from the verified carriage | stays the master's |
 |---|---|---|
@@ -160,3 +162,64 @@ printed-STL deviation and the fit numbers come out as before. The old file is
   2.5 thick, spigot under it). The carriages were printed on their ears.
 - Gray's notch at the top right is in the trace and in the printed seat. It
   was kept.
+
+## Printable cups, in the master since 2026-12-09
+
+Kai, 2026-12-06, on the master's holders against the tested ones: the hole had to be bigger, with room for a
+heat-set insert; the steps had to be smoothed; the jaws could be a bit taller; and the LED should press in rather
+than float. The printable cradles and LED caps are in [`../../../print/stones/`](../../../print/stones/README.md),
+built by `tools/stone_cups_print.py`, and Kai is printing them. On 2026-12-09 the master took the same design over,
+because every part change goes into the master:
+
+| | before 2026-12-09 | now, in `fusion_master.py` and `stone_seats.json` |
+|---|---|---|
+| jaws | slabs at most 1.0 tall, +2.0 over the tested holders | **0.25** slabs (`PRONG_STEP`), **+3.0** (`PRONG_EXTRA`): green and yellow 11.25, gray 13.50, pink 13.20 over the floor, in 41 to 50 slabs |
+| fixing | two Ø1.6 M2 pilots at (0, ±8) | two **M3 heat-set insert** holes, Ø4.0 × 5.5 from the spigot's back, at (0, **±6.8**) (`CRADLE_SCREW_R`, `INSERT_HOLE`) |
+| light path | Ø12 tube, the LED floating in it, its dome 1.9 off the stone | a **Ø5.0 bore** through spigot and floor that the LED presses into, tip **0.3** under the seat floor (`LED_BORE_D`, `LED_TIP_BELOW`, `LED_BASE_Z` now −2.4) |
+| LED cap | a tower holding the LED loosely, "provisional" | the printed cap, `led_cap (PLA)`: a flat Ø24 × 3 flange, the LED's rim in a seat at its base, the legs out through a 4 × 1.6 slot, M3 clearance Ø3.4 |
+| wooden cover | M2 clearance and counterbore at (0, ±8) | **Ø3.4 at (0, ±6.8)** with a 90° countersink to Ø6.0, for an M3 × 14 countersunk flush with its back. Still a stand-in otherwise |
+
+Seat, wall, collar, the jaws' place, width and lean are unchanged.
+
+**Why ±6.8.** The spigot is Ø19.6. An M3 insert hole at 8 would break out of its side; at 6.8 it keeps 1.0 to the
+spigot's edge and 2.3 to the LED bore. Only possible because the Ø12 tube is gone.
+
+**The data.** `tools/stone_seats.py` now runs with `PRONG_STEP` 0.25 and `PRONG_EXTRA` 3.0, its yellow carriage
+from `hardware/print/test_plate`, and checks against the inserts and the LED bore instead of the pilots and the
+tube. Its `stone_seats.json` is the print folder's `stone_seats_print.json` in every outline, slab and height; only
+`checks` and `notes` differ. Against the new interface (`checks`):
+
+| | green | gray | yellow | pink |
+|---|---|---|---|---|
+| Ø5 LED bore inside the stone's outline by | 6.71 | 5.94 | 6.76 | 5.71 |
+| inserts' plan inside the seat | yes | yes | yes | yes |
+| insert hole's edge to the seat wall | 3.43 | 1.57 | 4.01 | 4.10 |
+| jaw to insert hole, in plan | 4.37 | 2.67 | 4.14 | 4.22 |
+
+All four: 2.3 between an insert hole and the LED bore, 1.0 to the spigot's edge, 0.8 of floor over the hole's end.
+
+**In Fusion the jaws stay slabs.** The print's STLs are hundreds of overlapping slab shells, because fusing them in
+OCCT left jaw tops floating. `_cup_features` draws each 0.25 level as one sketch of four loops and joins it, face on
+face, to the cradle; Parasolid fuses them, and the stage refuses a cradle in more than one lump. A cup is about a
+hundred features now, against forty, so one cup per call may run past the MCP's ~80 s: the script carries on, so
+read Fusion's log before calling again.
+
+**What the Fusion build should report** (`report`, the cradle in cm³). Worked out offline: the print generator's
+base, which is one valid solid, plus every slab, decimated as `_decimate` draws it.
+
+| | green | gray | yellow | pink |
+|---|---|---|---|---|
+| cradle (PLA, traced seat) | 2.944 | 2.527 | 2.671 | 2.749 |
+| led_cap (PLA) | 1.244 | 1.244 | 1.244 | 1.244 |
+
+**Not done or not checked:**
+
+- **Fusion: rebuilt 2026-12-09, not saved.** `stones` ran once per cup in the open master (unsaved on top of v14). Each
+  cradle came out at the volume above to three decimals, in one lump; 93 to 113 features a cup, each inside one call;
+  `check` on the four: 0 interfering pairs. The wooden covers went from 3.436 to 3.401 cm³, and gray's stepped reference
+  stone from 3.519 to 3.552 (its step is at half the taller jaws).
+- **The cover's holes open into its LED pocket.** Ø3.4 at 6.8 reaches r 5.1; the pocket is Ø11 (r 5.5), so each hole
+  is open to the pocket for 0.4 of its width, from z −7.5 to the cap. The countersink stays in wood. The cover is a
+  stand-in; a pocket under Ø10.2 would close it.
+- **`hardware/cnc/block1/block1_parts.py`** finds the LED cover in `stone_green.step` by its old volume (3436.36 mm³).
+  The new holes change it, so a fresh STEP export will fail that lookup.

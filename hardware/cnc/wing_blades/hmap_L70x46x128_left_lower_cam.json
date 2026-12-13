@@ -1,0 +1,132 @@
+{
+ "build": "L70x46x128_left_lower_cam",
+ "grid": 0.025,
+ "rigid": [
+  {
+   "plate": "left lower",
+   "area_step": 766.368,
+   "area_placed": 766.368,
+   "hole_gap_step": 18.0,
+   "hole_gap_placed": 18.0,
+   "hole_d": [
+    3.4,
+    3.4
+   ],
+   "same_hand": true,
+   "centre": [
+    22.98,
+    22.07
+   ]
+  }
+ ],
+ "programs": {
+  "ALL": {
+   "text_problems": [],
+   "F_max": 1200.0,
+   "S_max": 12000.0,
+   "Z_feed_max_G1": 200.0,
+   "rapids_into_stock": 0,
+   "feed_entries": 12,
+   "deepest": {
+    "T1": -2.15
+   },
+   "exact_centres_inside_material": 0,
+   "exact_max_penetration_mm": 0.0004,
+   "exact_wall_reach_worst_mm": {
+    "guide": 0.0034,
+    "cam": 0.0004,
+    "3.4 hole T1": 0.0004,
+    "outline": 0.0001
+   },
+   "max_penetration_into_part_mm": 0.0559,
+   "gouge_cells_deeper_than_0.05": 0,
+   "want_through_cells": 623691,
+   "not_through_cells": 0,
+   "not_through_where": [],
+   "cut_outside_stock_cells": 0,
+   "least_cut_to_stock_edge_mm": 1.6,
+   "cut_extent_xy": [
+    1.56,
+    1.56,
+    44.39,
+    42.59
+   ],
+   "cuts_clear_of_clamp_spots": true,
+   "parts_freed": [
+    {
+     "plate": "left lower",
+     "components": 1,
+     "touches_frame": false
+    }
+   ],
+   "ok": true
+  },
+  "A": {
+   "text_problems": [],
+   "F_max": 1200.0,
+   "S_max": 12000.0,
+   "Z_feed_max_G1": 200.0,
+   "rapids_into_stock": 0,
+   "feed_entries": 5,
+   "deepest": {
+    "T1": -2.15
+   },
+   "exact_centres_inside_material": 0,
+   "exact_max_penetration_mm": 0.0004,
+   "exact_wall_reach_worst_mm": {
+    "guide": 0.0034,
+    "cam": 0.0004,
+    "3.4 hole T1": 0.0004
+   },
+   "max_penetration_into_part_mm": 0.025,
+   "gouge_cells_deeper_than_0.05": 0,
+   "want_through_cells": 438473,
+   "not_through_cells": 0,
+   "not_through_where": [],
+   "outline_ring_through_frac_in_A": 0.0,
+   "cut_outside_stock_cells": 0,
+   "least_cut_to_stock_edge_mm": 7.425,
+   "cut_extent_xy": [
+    8.89,
+    7.39,
+    39.76,
+    35.26
+   ],
+   "cuts_clear_of_clamp_spots": true,
+   "ok": true
+  },
+  "C": {
+   "text_problems": [],
+   "F_max": 1200.0,
+   "S_max": 12000.0,
+   "Z_feed_max_G1": 200.0,
+   "rapids_into_stock": 0,
+   "feed_entries": 7,
+   "deepest": {
+    "T1": -2.15
+   },
+   "exact_centres_inside_material": 0,
+   "exact_max_penetration_mm": 0.0,
+   "exact_wall_reach_worst_mm": {
+    "outline": 0.0001
+   },
+   "max_penetration_into_part_mm": 0.0559,
+   "gouge_cells_deeper_than_0.05": 0,
+   "want_through_cells": 185218,
+   "not_through_cells": 0,
+   "not_through_where": [],
+   "cut_outside_stock_cells": 0,
+   "least_cut_to_stock_edge_mm": 1.6,
+   "cut_extent_xy": [
+    1.56,
+    1.56,
+    44.39,
+    42.59
+   ],
+   "cuts_clear_of_clamp_spots": true,
+   "ok": true
+  }
+ },
+ "rigid_ok": true,
+ "ok": true
+}

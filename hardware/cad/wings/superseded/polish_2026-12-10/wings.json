@@ -1,0 +1,528 @@
+{
+ "version": "v3 (2026-12-09)",
+ "blades": [
+  {
+   "name": "leading",
+   "length_hers": 127.1,
+   "length": 100.0,
+   "width_hers": 16.5,
+   "width": 16.9,
+   "length_factor": 0.744,
+   "width_factor": 1.2,
+   "area_hers": 897.4,
+   "area": 820.5,
+   "mass_g": 4.36
+  },
+  {
+   "name": "middle",
+   "length_hers": 90.0,
+   "length": 100.0,
+   "width_hers": 14.6,
+   "width": 19.3,
+   "length_factor": 1.148,
+   "width_factor": 1.35,
+   "area_hers": 613.7,
+   "area": 802.0,
+   "mass_g": 4.26
+  },
+  {
+   "name": "lower",
+   "length_hers": 76.6,
+   "length": 100.0,
+   "width_hers": 13.0,
+   "width": 16.6,
+   "length_factor": 1.429,
+   "width_factor": 1.45,
+   "area_hers": 456.2,
+   "area": 708.3,
+   "mass_g": 3.75
+  }
+ ],
+ "parts": {
+  "blade_leading": {
+   "material": "6061 aluminium, 2.0 plate (Carvera Z1: T1 single-flute O 3.175; 1.0 follower pin hole, hand drilled at the T2 spot)",
+   "volume_mm3": 1613.0,
+   "size": [
+    100.0,
+    16.9,
+    2.0
+   ]
+  },
+  "blade_middle": {
+   "material": "6061 aluminium, 2.0 plate",
+   "volume_mm3": 1576.0,
+   "size": [
+    100.0,
+    19.3,
+    2.0
+   ]
+  },
+  "blade_lower": {
+   "material": "6061 aluminium, 2.0 plate",
+   "volume_mm3": 1388.7,
+   "size": [
+    100.0,
+    16.6,
+    2.0
+   ]
+  },
+  "cam_leading": {
+   "material": "6061 aluminium, 2.0 plate",
+   "volume_mm3": 1834.4,
+   "size": [
+    39.5,
+    35.5,
+    2.0
+   ]
+  },
+  "cam_middle": {
+   "material": "6061 aluminium, 2.0 plate",
+   "volume_mm3": 1568.7,
+   "size": [
+    36.2,
+    34.4,
+    2.0
+   ]
+  },
+  "cam_lower": {
+   "material": "6061 aluminium, 2.0 plate",
+   "volume_mm3": 1532.7,
+   "size": [
+    36.2,
+    34.4,
+    2.0
+   ]
+  },
+  "carriage": {
+   "material": "PLA, printed",
+   "volume_mm3": 3190.2,
+   "size": [
+    12.0,
+    24.0,
+    17.0
+   ]
+  },
+  "block": {
+   "material": "oak, milled (Z1), 20 thick",
+   "volume_mm3": 11369.1,
+   "size": [
+    59.6,
+    34.2,
+    20.0
+   ]
+  },
+  "cap": {
+   "material": "oak, milled (Z1), 7 thick",
+   "volume_mm3": 10151.4,
+   "size": [
+    57.1,
+    34.2,
+    7.0
+   ]
+  },
+  "sector": {
+   "material": "PLA, printed",
+   "volume_mm3": 4814.2,
+   "size": [
+    26.0,
+    12.5,
+    47.0
+   ]
+  },
+  "pinion24": {
+   "material": "PLA, printed",
+   "volume_mm3": 1723.8,
+   "size": [
+    25.8,
+    25.8,
+    7.8
+   ]
+  },
+  "pinion16": {
+   "material": "PLA, printed",
+   "volume_mm3": 1229.1,
+   "size": [
+    18.0,
+    18.0,
+    7.0
+   ]
+  },
+  "leaf": {
+   "material": "PLA, printed",
+   "volume_mm3": 1719.8,
+   "size": [
+    41.0,
+    3.6,
+    16.0
+   ]
+  },
+  "base_frame": {
+   "material": "PLA, printed",
+   "volume_mm3": 10591.4,
+   "size": [
+    48.2,
+    39.2,
+    41.9
+   ]
+  },
+  "fin_panel": {
+   "material": "oak, milled (Z1), 4 thick",
+   "volume_mm3": 602.9,
+   "size": [
+    4.0,
+    18.5,
+    15.0
+   ]
+  },
+  "pad_plate": {
+   "material": "PLA, printed standing on its end (no supports); the rail block: two M3 heat-set inserts in its back",
+   "volume_mm3": 1886.8,
+   "size": [
+    23.5,
+    8.8,
+    17.0
+   ]
+  },
+  "side_plate": {
+   "material": "6061 aluminium, 2.0 plate: cut rear face up (the two countersinks), one setup; T1, T3",
+   "volume_mm3": 670.9,
+   "size": [
+    16.1,
+    24.2,
+    2.0
+   ]
+  },
+  "cap_servo": {
+   "material": "oak, milled (Z1), 18.4 thick (a 20 offcut)",
+   "volume_mm3": 9670.8,
+   "size": [
+    23.5,
+    35.0,
+    18.4
+   ]
+  },
+  "spacers": {
+   "material": "PLA, printed",
+   "volume_mm3": 782.8,
+   "size": [
+    57.0,
+    9.0,
+    21.6
+   ]
+  },
+  "assembly_shim": {
+   "material": "PLA, printed flat; two, used only while assembling (README step 4), then pulled out",
+   "volume_mm3": 472.5,
+   "size": [
+    20.0,
+    14.0,
+    2.4
+   ]
+  }
+ },
+ "placement": {
+  "tilt_deg": 16.0,
+  "pivot_in": [
+   52.0,
+   176.0,
+   -36.0
+  ],
+  "turntable_axis_point": [
+   75.07,
+   134.0,
+   -42.62
+  ],
+  "turntable_axis_dir": [
+   0.2756,
+   0.0,
+   0.9613
+  ],
+  "beta_in": 172.5,
+  "swing": 157.5,
+  "mesh": {
+   "pinion24": 0.0,
+   "pinion16": 0.0
+  },
+  "servo_heading": 90.0,
+  "block_bolts": [
+   {
+    "x": 35.5,
+    "z": -20.3,
+    "screw": "M3 x 8 countersunk",
+    "in_block": 6.0,
+    "insert_depth": 7.0
+   },
+   {
+    "x": 42.5,
+    "z": -20.3,
+    "screw": "M3 x 8 countersunk",
+    "in_block": 6.0,
+    "insert_depth": 7.0
+   }
+  ],
+  "side_plate": {
+   "y": [
+    104.65,
+    106.65
+   ],
+   "x": [
+    31.2,
+    47.3
+   ],
+   "z": [
+    -25.0,
+    -0.8
+   ],
+   "ear_bolts": [
+    [
+     36.5,
+     -5.5
+    ],
+    [
+     43.5,
+     -5.5
+    ]
+   ],
+   "block_bolts": [
+    [
+     35.5,
+     -20.3
+    ],
+    [
+     42.5,
+     -20.3
+    ]
+   ]
+  },
+  "fin": [
+   [
+    [
+     33.5,
+     107.0,
+     -52.0
+    ],
+    [
+     50.0,
+     117.0
+    ]
+   ],
+   [
+    [
+     34.0,
+     105.5,
+     -38.0
+    ],
+    [
+     50.0,
+     115.5
+    ]
+   ],
+   [
+    [
+     35.0,
+     106.0,
+     -30.0
+    ],
+    [
+     50.0,
+     126.0
+    ]
+   ],
+   [
+    [
+     37.0,
+     107.5,
+     -24.6
+    ],
+    [
+     50.0,
+     118.0
+    ]
+   ]
+  ]
+ },
+ "drives": {
+  "swing": "MG90S under her leaf, her 24T pinion on her 24T-equivalent half gear, 1:1: 157.5 deg of servo = 157.5 deg of swing",
+  "spread": "MG90S in the oak block, her 16T m1 pinion (7 thick) on her m1 rack (7 thick, on the carriage): 85.94 deg of servo = 12 mm = folded to spread"
+ },
+ "plates": {
+  "R": {
+   "side": "R",
+   "sheet_mm": [
+    150.0,
+    145.0,
+    2.0
+   ],
+   "parts_envelope_mm": [
+    129.3,
+    120.8
+   ],
+   "program_range_mm": [
+    132.5,
+    124.0
+   ],
+   "fits_z1_travel": true,
+   "least_gap_mm": 9.2,
+   "gap": 9.2,
+   "edge": 10.0,
+   "layout": {
+    "blade_leading": {
+     "rot_deg": 0,
+     "at": [
+      10.0,
+      10.0
+     ],
+     "size": [
+      100.0,
+      16.9
+     ]
+    },
+    "blade_middle": {
+     "rot_deg": 180,
+     "at": [
+      10.0,
+      29.73
+     ],
+     "size": [
+      100.0,
+      19.3
+     ]
+    },
+    "blade_lower": {
+     "rot_deg": 0,
+     "at": [
+      10.0,
+      49.81
+     ],
+     "size": [
+      100.0,
+      16.6
+     ]
+    },
+    "cam_leading": {
+     "rot_deg": 0,
+     "at": [
+      10.0,
+      73.81
+     ],
+     "size": [
+      39.5,
+      35.5
+     ]
+    },
+    "cam_middle": {
+     "rot_deg": 0,
+     "at": [
+      57.68,
+      96.44
+     ],
+     "size": [
+      36.2,
+      34.4
+     ]
+    },
+    "cam_lower": {
+     "rot_deg": 0,
+     "at": [
+      103.08,
+      67.75
+     ],
+     "size": [
+      36.2,
+      34.4
+     ]
+    }
+   },
+   "picture": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cad/wings/docs/plate-nest-R.png"
+  },
+  "L": {
+   "side": "L",
+   "sheet_mm": [
+    150.0,
+    150.0,
+    2.0
+   ],
+   "parts_envelope_mm": [
+    129.2,
+    125.6
+   ],
+   "program_range_mm": [
+    132.3,
+    128.7
+   ],
+   "fits_z1_travel": true,
+   "least_gap_mm": 9.2,
+   "gap": 9.2,
+   "edge": 10.0,
+   "layout": {
+    "blade_leading": {
+     "rot_deg": 180,
+     "at": [
+      10.0,
+      10.0
+     ],
+     "size": [
+      100.0,
+      16.9
+     ]
+    },
+    "blade_middle": {
+     "rot_deg": 0,
+     "at": [
+      10.0,
+      32.32
+     ],
+     "size": [
+      100.0,
+      19.3
+     ]
+    },
+    "blade_lower": {
+     "rot_deg": 0,
+     "at": [
+      10.0,
+      54.54
+     ],
+     "size": [
+      100.0,
+      16.6
+     ]
+    },
+    "cam_leading": {
+     "rot_deg": 0,
+     "at": [
+      10.0,
+      78.24
+     ],
+     "size": [
+      39.5,
+      35.5
+     ]
+    },
+    "cam_middle": {
+     "rot_deg": 0,
+     "at": [
+      57.55,
+      101.17
+     ],
+     "size": [
+      36.2,
+      34.4
+     ]
+    },
+    "cam_lower": {
+     "rot_deg": 0,
+     "at": [
+      102.95,
+      70.9
+     ],
+     "size": [
+      36.2,
+      34.4
+     ]
+    }
+   },
+   "picture": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cad/wings/docs/plate-nest-L.png"
+  }
+ }
+}

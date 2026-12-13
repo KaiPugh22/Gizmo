@@ -1,0 +1,167 @@
+{
+ "program": "hardware/cnc/wing_rack/nc/test/rack_test_3_teeth_scrap_T1_T4_T1.cnc",
+ "route": "test",
+ "step": "test",
+ "blank_mm": [
+  18.4,
+  45.7,
+  5.0
+ ],
+ "cut_zone": [
+  0.05,
+  12.028,
+  18.35,
+  33.672
+ ],
+ "estimate": "26 min of moves + 3 tool loads, about 1 min each; the Carvera's own estimate runs longer",
+ "coarse": {
+  "rapid_in_material": 0,
+  "rapid_down_below_Z1": 0,
+  "xy_rapid_below_Z2": 0,
+  "outside_cut_zone": 0,
+  "outside_blank_plus_facing": 0,
+  "deepest_Z": {
+   "T1": -5.3,
+   "T4": -5.3
+  },
+  "deepest_material_over_the_tip": {
+   "T1": 5.3,
+   "T4": 0.4417
+  },
+  "flute": {
+   "T1": 12.0,
+   "T4": 5.5
+  },
+  "collet_lowest_Z": 14.7,
+  "T1_full_slot_depth_max": [
+   0.2,
+   13511
+  ],
+  "T1_plunge_depth_max": 0.0,
+  "overcut_cells_0.02": 0,
+  "not_through_cells": 0,
+  "parts_free": true,
+  "loose_waste_pieces": 0
+ },
+ "fine_T4_per_gap": [
+  {
+   "gap": "test coupon, 3 teeth gap 1",
+   "y": 21.279,
+   "steps": 59184,
+   "width_max": 0.3658,
+   "width_max_at": [
+    8.41,
+    21.154,
+    -0.442
+   ],
+   "width_max_away_from_root_corners": 0.0695,
+   "width_max_away_at": [
+    7.961,
+    21.162,
+    -0.442
+   ],
+   "steps_over_0p08": 216,
+   "steps_over_0p08_away_from_root_corners": 0,
+   "feed_at_wide_steps": [
+    52,
+    95
+   ],
+   "material_per_mm_at_wide_steps_max": 0.339,
+   "material_per_mm_max_mm2": 0.339,
+   "load_max_width_x_feed_over_260": 0.0763,
+   "load_max_removal_per_mm_x_feed_over_260": 0.0732,
+   "load_max_removal_per_mm_x_feed_over_260_unaveraged": 0.082,
+   "steps_real_cut": 49056,
+   "steps_conventional": 0,
+   "conventional_fraction": 0.0,
+   "axial_depth_max": 0.4417,
+   "deepest_Z": -5.3,
+   "rapid_in_material": 0,
+   "overcut_cells": 138,
+   "overcut_max_mm": 0.005,
+   "left_cells": 58,
+   "left_max_mm": 0.005,
+   "hist": [
+    16716,
+    20868,
+    17088,
+    4272,
+    24,
+    0,
+    0,
+    84,
+    132,
+    0
+   ]
+  },
+  {
+   "gap": "test coupon, 3 teeth gap 2",
+   "y": 24.421,
+   "steps": 59184,
+   "width_max": 0.3665,
+   "width_max_at": [
+    8.41,
+    24.296,
+    -0.442
+   ],
+   "width_max_away_from_root_corners": 0.0695,
+   "width_max_away_at": [
+    7.961,
+    24.304,
+    -0.442
+   ],
+   "steps_over_0p08": 216,
+   "steps_over_0p08_away_from_root_corners": 0,
+   "feed_at_wide_steps": [
+    52,
+    95
+   ],
+   "material_per_mm_at_wide_steps_max": 0.3398,
+   "material_per_mm_max_mm2": 0.3398,
+   "load_max_width_x_feed_over_260": 0.0763,
+   "load_max_removal_per_mm_x_feed_over_260": 0.0731,
+   "load_max_removal_per_mm_x_feed_over_260_unaveraged": 0.082,
+   "steps_real_cut": 49056,
+   "steps_conventional": 0,
+   "conventional_fraction": 0.0,
+   "axial_depth_max": 0.4417,
+   "deepest_Z": -5.3,
+   "rapid_in_material": 0,
+   "overcut_cells": 138,
+   "overcut_max_mm": 0.005,
+   "left_cells": 58,
+   "left_max_mm": 0.005,
+   "hist": [
+    16740,
+    20844,
+    17088,
+    4272,
+    24,
+    0,
+    0,
+    84,
+    132,
+    0
+   ]
+  }
+ ],
+ "fine_T4": {
+  "gaps": 2,
+  "width_max": 0.3665,
+  "width_max_away_from_root_corners": 0.0695,
+  "steps": 118368,
+  "steps_over_0p08": 432,
+  "steps_over_0p08_away_from_root_corners": 0,
+  "load_max": 0.0763,
+  "load_max_removal": 0.0732,
+  "load_max_removal_unaveraged": 0.082,
+  "conventional_fraction_max": 0.0,
+  "axial_depth_max": 0.4417,
+  "deepest_Z": -5.3,
+  "rapid_in_material": 0,
+  "overcut_max_mm": 0.005,
+  "left_max_mm": 0.005
+ },
+ "problems": [],
+ "picture": "hardware/cnc/wing_rack/sheet_test_rack_test_3_teeth_scrap_T1_T4_T1.png"
+}

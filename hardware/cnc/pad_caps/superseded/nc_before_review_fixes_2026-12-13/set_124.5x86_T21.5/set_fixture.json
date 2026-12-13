@@ -1,0 +1,93 @@
+{
+ "placement": [
+  {
+   "side": "1_TOP",
+   "corner": [
+    22.0,
+    22.0
+   ],
+   "thickness": 21.5,
+   "board": 0.2,
+   "clamp_zones": [
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "bracket_height": "assumed by fixture_check",
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    19.913,
+    18.0,
+    148.588,
+    112.0
+   ],
+   "svg": "nc/set_124.5x86_T21.5/set_1_TOP_bed.svg"
+  },
+  {
+   "side": "2_BOTTOM",
+   "corner": [
+    22.0,
+    22.0
+   ],
+   "thickness": 21.0,
+   "board": 0.2,
+   "clamp_zones": [
+    "A",
+    "B"
+   ],
+   "bracket_height": "assumed by fixture_check",
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    51.413,
+    18.0,
+    148.588,
+    74.408
+   ],
+   "svg": "nc/set_124.5x86_T21.5/set_2_BOTTOM_bed.svg"
+  }
+ ],
+ "in_the_bracket_corner": [
+  {
+   "side": "1_TOP",
+   "corner": [
+    15.0,
+    15.0
+   ],
+   "thickness": 21.5,
+   "board": 0.2,
+   "bracket_height": "assumed by fixture_check",
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    12.913,
+    11.0,
+    141.588,
+    105.0
+   ],
+   "svg": ""
+  },
+  {
+   "side": "2_BOTTOM",
+   "corner": [
+    15.0,
+    15.0
+   ],
+   "thickness": 21.0,
+   "board": 0.2,
+   "bracket_height": "assumed by fixture_check",
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    44.413,
+    11.0,
+    141.588,
+    67.408
+   ],
+   "svg": ""
+  }
+ ],
+ "note": "in_the_bracket_corner is for the record: it is why the headers say not to use that corner"
+}

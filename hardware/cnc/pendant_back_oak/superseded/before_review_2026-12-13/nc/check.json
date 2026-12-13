@@ -1,0 +1,280 @@
+{
+ "stock": [
+  86.0,
+  124.5,
+  21.5
+ ],
+ "faced": 21.0,
+ "side1": {
+  "rapid_least_clearance": 1.5,
+  "worst_bite": 0.113,
+  "worst_bite_line": 100,
+  "worst_shank": -0.14,
+  "deepest": {
+   "T20": -3.7,
+   "T9": -6.7,
+   "T3": -1.9
+  },
+  "collet_nut_least": 13.8,
+  "collet_nut_line": 274
+ },
+ "side2": {
+  "rapid_least_clearance": 1.0,
+  "worst_bite": 0.8,
+  "worst_bite_line": 4049,
+  "worst_shank": null,
+  "deepest": {
+   "T20": -21.3
+  },
+  "collet_nut_least": 1.2,
+  "collet_nut_line": 8622
+ },
+ "plate": {
+  "overcut_max": 0.001,
+  "overcut_area_mm2": 0.0,
+  "left_max": 0.002,
+  "left_area_mm2": 0.0,
+  "cut_through_inside_mm2": 0.0,
+  "compared_mm2": 4790.0,
+  "off_cells_mm2": 0.095,
+  "off_cells_farthest_from_a_wall": 0.0,
+  "off_cells_deepest": 3.2
+ },
+ "freed": {
+  "pieces_in_plate": 1,
+  "joined_to_frame": false,
+  "loose_bits": 0
+ },
+ "holes": [
+  {
+   "at": [
+    47.0,
+    14.75
+   ],
+   "through": 1.0,
+   "cb_floor_vs_design": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "at": [
+    14.7,
+    14.75
+   ],
+   "through": 1.0,
+   "cb_floor_vs_design": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "at": [
+    47.0,
+    101.35
+   ],
+   "through": 1.0,
+   "cb_floor_vs_design": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "at": [
+    14.7,
+    101.35
+   ],
+   "through": 1.0,
+   "cb_floor_vs_design": [
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "faces": {
+  "standoff_tops": [
+   0.0,
+   0.0
+  ],
+  "parting_face": [
+   0.0,
+   0.0
+  ],
+  "outer_face": [
+   -0.001,
+   0.0
+  ]
+ },
+ "restarts": [
+  {
+   "file": "restart/side1_from_section2.cnc",
+   "same_result": true,
+   "max_diff": 0.0,
+   "rapid_least_clearance": 1.5
+  },
+  {
+   "file": "restart/side1_from_section3.cnc",
+   "same_result": true,
+   "max_diff": 0.0,
+   "rapid_least_clearance": 1.5
+  },
+  {
+   "file": "restart/side1_from_section4.cnc",
+   "same_result": true,
+   "max_diff": 0.0,
+   "rapid_least_clearance": Infinity
+  },
+  {
+   "file": "restart/side2_from_section2.cnc",
+   "same_result": true,
+   "max_diff": 0.0,
+   "rapid_least_clearance": 1.0
+  },
+  {
+   "file": "restart/side2_from_section3.cnc",
+   "same_result": true,
+   "max_diff": 0.0,
+   "rapid_least_clearance": 1.0
+  },
+  {
+   "file": "restart/side2_from_section4.cnc",
+   "same_result": true,
+   "max_diff": 0.0,
+   "rapid_least_clearance": 4.2
+  },
+  {
+   "file": "restart/side2_from_section5.cnc",
+   "same_result": true,
+   "max_diff": 0.0,
+   "rapid_least_clearance": Infinity
+  }
+ ],
+ "zero_off": [
+  {
+   "side": "1",
+   "shift": [
+    0.5,
+    0,
+    0
+   ],
+   "rapid_least_clearance": 1.5,
+   "into_wood": 0
+  },
+  {
+   "side": "1",
+   "shift": [
+    -0.5,
+    0,
+    0
+   ],
+   "rapid_least_clearance": 1.5,
+   "into_wood": 0
+  },
+  {
+   "side": "1",
+   "shift": [
+    0,
+    0.5,
+    0
+   ],
+   "rapid_least_clearance": 1.5,
+   "into_wood": 0
+  },
+  {
+   "side": "1",
+   "shift": [
+    0,
+    -0.5,
+    0
+   ],
+   "rapid_least_clearance": 1.5,
+   "into_wood": 0
+  },
+  {
+   "side": "1",
+   "shift": [
+    0,
+    0,
+    -0.5
+   ],
+   "rapid_least_clearance": 1.5,
+   "into_wood": 0
+  },
+  {
+   "side": "2",
+   "shift": [
+    0.5,
+    0,
+    0
+   ],
+   "rapid_least_clearance": 1.0,
+   "into_wood": 0
+  },
+  {
+   "side": "2",
+   "shift": [
+    -0.5,
+    0,
+    0
+   ],
+   "rapid_least_clearance": 1.0,
+   "into_wood": 0
+  },
+  {
+   "side": "2",
+   "shift": [
+    0,
+    0.5,
+    0
+   ],
+   "rapid_least_clearance": 1.0,
+   "into_wood": 0
+  },
+  {
+   "side": "2",
+   "shift": [
+    0,
+    -0.5,
+    0
+   ],
+   "rapid_least_clearance": 1.0,
+   "into_wood": 0
+  },
+  {
+   "side": "2",
+   "shift": [
+    0,
+    0,
+    -0.5
+   ],
+   "rapid_least_clearance": 1.0,
+   "into_wood": 0
+  }
+ ],
+ "time": {
+  "1": {
+   "Face the top 0.50, rows along Y past every edge - T20": 4.44,
+   "The 4 counterbores, 4.2 x 3.20 deep below the faced face, to Z-3.7, T2": 0.9,
+   "The 4 clearance holes, 2.4, from the counterbore floors to Z-6.7, T9 o": 0.58,
+   "The 1.2 chamfer round the outer face, T3 point 0.25 outside the edge, ": 1.1
+  },
+  "2": {
+   "Skim 2.50 for the collet nut, from 10.59 past the outline to past the ": 3.32,
+   "The well, 4.00 past the outline, to the standoff tops Z-15.3, 3 levels": 13.58,
+   "Inside the well down to the parting face Z-18.5, round the 4 standoffs": 6.16,
+   "The 4 standoffs, one finishing pass each, full height, climb - T20": 0.47,
+   "The outline LAST, climb, 3 laps down from the parting face Z-18.5 to Z": 1.19
+  }
+ },
+ "fixture_check": {
+  "1": {
+   "exit": 0,
+   "issues": []
+  },
+  "2": {
+   "exit": 0,
+   "issues": []
+  }
+ },
+ "problems": []
+}

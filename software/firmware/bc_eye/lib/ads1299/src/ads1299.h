@@ -76,9 +76,11 @@ struct Ads1299Config {
   // Per-channel gain, in channel order, for ads_to_microvolts(). Eight entries.
   const uint8_t *gain = nullptr;
 
-  // How many of the low channels are in the bias loop. ads_begin() builds BIAS_SENSP and
-  // BIAS_SENSN from this, and ads_bias_exclude() will not touch a channel past it.
-  uint8_t bias_channels = 4;
+  // Which channels may be in the bias loop, as a BIAS_SENSP/N mask. The supervisor never
+  // taps a channel outside it, and ads_bias_set_mask() and ads_bias_exclude() will not
+  // touch one. A mask and not a count of low channels, because a fitted montage need not
+  // be contiguous: the caller's README, "The reference is the left mastoid".
+  uint8_t bias_allowed = 0x0F;
 
   // Lead-off: the LOFF_SENSP mask to raise for an impedance step, and the current code
   // that LOFF must already hold for one to be allowed at all. Code 0x02 is 6 nA AC; the
@@ -183,8 +185,8 @@ AdsResult ads_short_inputs_route(bool on, uint8_t gain);
 AdsResult ads_lead_off_begin();
 
 // The two-step form. A referential montage wants the electrodes injected together and then
-// the reference clip on its own: hardware/electronics/external-designs-review.md, "Lead-off and bias
-// management", and SBAS499C 9.3.2.5 ("only use one lead-off current source with the
+// the reference electrode on its own: hardware/electronics/external-designs-review.md, "Lead-off and
+// bias management", and SBAS499C 9.3.2.5 ("only use one lead-off current source with the
 // reference electrode").
 AdsResult ads_lead_off_begin_custom(uint8_t sensp, uint8_t sensn);
 void ads_lead_off_end();

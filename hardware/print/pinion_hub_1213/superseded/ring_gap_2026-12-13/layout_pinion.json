@@ -1,0 +1,51 @@
+{
+ "title": "Swing pinions 2026-12-13, the bigger hub: both wings plus one spare each, PLA, 100%, 5 walls",
+ "POS": {
+  "pinion24_R_1": [
+   0.0,
+   0.0
+  ],
+  "pinion24_L_1": [
+   41.882,
+   0.0
+  ],
+  "pinion24_R_2": [
+   0.0,
+   41.882
+  ],
+  "pinion24_L_2": [
+   41.882,
+   41.882
+  ]
+ },
+ "OVR": {
+  "pinion24_R_1": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "5",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "pinion24_L_1": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "5",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "pinion24_R_2": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "5",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "pinion24_L_2": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "5",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  }
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "R": {
+  "place": [
+   40.55,
+   23.55
+  ],
+  "overcut_mm": 0.0,
+  "overcut_cells": 0,
+  "overcut_at": [],
+  "left_mm": 0.0447,
+  "left_cells": 14,
+  "left_blobs": [
+   {
+    "cells": 4,
+    "max_mm": 0.045,
+    "x": 7.62,
+    "y": 17.71,
+    "top": 0.0
+   },
+   {
+    "cells": 6,
+    "max_mm": 0.045,
+    "x": 7.69,
+    "y": 17.66,
+    "top": 0.0
+   },
+   {
+    "cells": 2,
+    "max_mm": 0.04,
+    "x": 7.57,
+    "y": 17.74,
+    "top": 0.0
+   },
+   {
+    "cells": 1,
+    "max_mm": 0.028,
+    "x": 7.52,
+    "y": 17.76,
+    "top": 0.0
+   },
+   {
+    "cells": 1,
+    "max_mm": 0.028,
+    "x": 7.74,
+    "y": 17.62,
+    "top": 0.0
+   }
+  ],
+  "holes": [
+   {
+    "at": [
+     14.55,
+     20.55
+    ],
+    "through": true,
+    "inscribed_dia": 3.175,
+    "step_dia": 3.2
+   },
+   {
+    "at": [
+     14.55,
+     38.55
+    ],
+    "through": true,
+    "inscribed_dia": 3.175,
+    "step_dia": 3.2
+   }
+  ],
+  "part_bbox": [
+   [
+    5.55,
+    17.55
+   ],
+   [
+    17.55,
+    41.55
+   ]
+  ]
+ },
+ "L": {
+  "place": [
+   40.55,
+   71.55
+  ],
+  "overcut_mm": 0.0,
+  "overcut_cells": 0,
+  "overcut_at": [],
+  "left_mm": 0.0447,
+  "left_cells": 14,
+  "left_blobs": [
+   {
+    "cells": 4,
+    "max_mm": 0.045,
+    "x": 7.62,
+    "y": 77.39,
+    "top": 0.0
+   },
+   {
+    "cells": 6,
+    "max_mm": 0.045,
+    "x": 7.69,
+    "y": 77.44,
+    "top": 0.0
+   },
+   {
+    "cells": 2,
+    "max_mm": 0.04,
+    "x": 7.57,
+    "y": 77.36,
+    "top": 0.0
+   },
+   {
+    "cells": 1,
+    "max_mm": 0.028,
+    "x": 7.52,
+    "y": 77.34,
+    "top": 0.0
+   },
+   {
+    "cells": 1,
+    "max_mm": 0.028,
+    "x": 7.74,
+    "y": 77.48,
+    "top": 0.0
+   }
+  ],
+  "holes": [
+   {
+    "at": [
+     14.55,
+     74.55
+    ],
+    "through": true,
+    "inscribed_dia": 3.175,
+    "step_dia": 3.2
+   },
+   {
+    "at": [
+     14.55,
+     56.55
+    ],
+    "through": true,
+    "inscribed_dia": 3.175,
+    "step_dia": 3.2
+   }
+  ],
+  "part_bbox": [
+   [
+    5.55,
+    53.55
+   ],
+   [
+    17.55,
+    77.55
+   ]
+  ]
+ },
+ "components": [
+  {
+   "cells": 2551214,
+   "in_parts": 0,
+   "outside_parts": 2551214,
+   "touches_blank_edge": false
+  },
+  {
+   "cells": 612564,
+   "in_parts": 611852,
+   "outside_parts": 712,
+   "touches_blank_edge": false
+  },
+  {
+   "cells": 612563,
+   "in_parts": 611851,
+   "outside_parts": 712,
+   "touches_blank_edge": false
+  }
+ ],
+ "n_components": 3
+}

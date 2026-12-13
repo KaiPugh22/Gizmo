@@ -1,0 +1,67 @@
+{
+ "block": [
+  108.2,
+  107.7,
+  20.5
+ ],
+ "parts": {
+  "eye_front": {
+   "rot_deg": 0,
+   "offset_xy": [
+    51.940999999999995,
+    61.638
+   ],
+   "frame_rows": [
+    [
+     -0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ],
+   "centre_in_frame": [
+    0.016043241902767846,
+    18.437151029970018,
+    -9.750000000003448
+   ],
+   "thickness": 19.5,
+   "z_bottom": 0.5,
+   "z_top": 20.0,
+   "box": [
+    1.960000000000008,
+    11.310000000000002,
+    106.24000000000001,
+    96.39
+   ],
+   "volume_mm3": 65749.9,
+   "setup1_side": "back up",
+   "provisional": false,
+   "turned_from_152": {
+    "rot_deg": 90,
+    "dx": 115.74000000000001,
+    "dy": 1.910000000000002,
+    "dz": -1.0
+   }
+  }
+ },
+ "parts_dir": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/block1/front_108/parts",
+ "holes_file": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/block1/front_108/holes.json",
+ "flip": "y",
+ "ring": 1.95,
+ "eye_near": [
+  74.74000000000001,
+  53.910000000000004
+ ],
+ "shift_x": 0.0,
+ "fusion_block_w": 108.2,
+ "frame": "as block1_layout.json; the front turned +90 and moved; bottom side turned END OVER END"
+}

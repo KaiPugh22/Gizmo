@@ -1,0 +1,20 @@
+{
+ "frame": "eye native, mm",
+ "rear_z": -14.89,
+ "front_z": -12.89,
+ "thickness": 2.0,
+ "oak_seat_z": -12.84,
+ "seat_x_max": -7.25,
+ "hole_d": 3.4,
+ "corner_r": 1.65,
+ "tool_d": 3.175,
+ "cuts": {
+  "from rear": [],
+  "from front": [
+   "outline, through",
+   "8 holes \u00d83.4, through",
+   "window \u00d853.0, through",
+   "each ear beyond |y| 29.0: a plane, z -12.945 at x -19.2 to -13.279 at x -7.8 (one 3D parallel pass)"
+  ]
+ }
+}

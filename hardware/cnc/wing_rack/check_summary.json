@@ -1,0 +1,131 @@
+[
+ {
+  "program": "hardware/cnc/wing_rack/nc/plate5/rack_x2_T1_T4_T1.cnc",
+  "problems": [],
+  "estimate": "169 min of moves + 3 tool loads, about 1 min each; the Carvera's own estimate runs longer",
+  "check": "check_plate5_rack_x2_T1_T4_T1.json",
+  "fine": {
+   "gaps": 14,
+   "width_max": 0.3665,
+   "width_max_away_from_root_corners": 0.0695,
+   "steps": 828516,
+   "steps_over_0p08": 3024,
+   "steps_over_0p08_away_from_root_corners": 0,
+   "load_max": 0.0763,
+   "load_max_removal": 0.0738,
+   "load_max_removal_unaveraged": 0.082,
+   "conventional_fraction_max": 0.0,
+   "axial_depth_max": 0.4417,
+   "deepest_Z": -5.3,
+   "rapid_in_material": 0,
+   "overcut_max_mm": 0.005,
+   "left_max_mm": 0.005
+  }
+ },
+ {
+  "program": "hardware/cnc/wing_rack/nc/plate5/rack_R_only_T1_T4_T1.cnc",
+  "problems": [],
+  "estimate": "85 min of moves + 3 tool loads, about 1 min each; the Carvera's own estimate runs longer",
+  "check": "check_plate5_rack_R_only_T1_T4_T1.json",
+  "fine": {
+   "gaps": 7,
+   "width_max": 0.3665,
+   "width_max_away_from_root_corners": 0.0695,
+   "steps": 414240,
+   "steps_over_0p08": 1512,
+   "steps_over_0p08_away_from_root_corners": 0,
+   "load_max": 0.0763,
+   "load_max_removal": 0.0734,
+   "load_max_removal_unaveraged": 0.082,
+   "conventional_fraction_max": 0.0,
+   "axial_depth_max": 0.4417,
+   "deepest_Z": -5.3,
+   "rapid_in_material": 0,
+   "overcut_max_mm": 0.005,
+   "left_max_mm": 0.005
+  }
+ },
+ {
+  "program": "hardware/cnc/wing_rack/nc/plate5/rack_L_only_T1_T4_T1.cnc",
+  "problems": [],
+  "estimate": "85 min of moves + 3 tool loads, about 1 min each; the Carvera's own estimate runs longer",
+  "check": "check_plate5_rack_L_only_T1_T4_T1.json",
+  "fine": {
+   "gaps": 7,
+   "width_max": 0.3665,
+   "width_max_away_from_root_corners": 0.0695,
+   "steps": 414276,
+   "steps_over_0p08": 1512,
+   "steps_over_0p08_away_from_root_corners": 0,
+   "load_max": 0.0763,
+   "load_max_removal": 0.0738,
+   "load_max_removal_unaveraged": 0.082,
+   "conventional_fraction_max": 0.0,
+   "axial_depth_max": 0.4417,
+   "deepest_Z": -5.3,
+   "rapid_in_material": 0,
+   "overcut_max_mm": 0.005,
+   "left_max_mm": 0.005
+  }
+ },
+ {
+  "program": "hardware/cnc/wing_rack/nc/plate10/rack_x2_A_face_10_to_5.1_T1.cnc",
+  "problems": [],
+  "estimate": "30 min of moves + 1 tool load, about 1 min each; the Carvera's own estimate runs longer",
+  "check": "check_plate10_rack_x2_A_face_10_to_5.1_T1.json",
+  "fine": null
+ },
+ {
+  "program": "hardware/cnc/wing_rack/nc/plate10/rack_x2_B_skim_5.1_to_5.00_T1.cnc",
+  "problems": [],
+  "estimate": "2 min of moves + 1 tool load, about 1 min each; the Carvera's own estimate runs longer",
+  "check": "check_plate10_rack_x2_B_skim_5.1_to_5.00_T1.json",
+  "fine": null
+ },
+ {
+  "program": "hardware/cnc/wing_rack/nc/plate10/rack_x2_C_T1_T4_T1.cnc",
+  "problems": [],
+  "estimate": "169 min of moves + 3 tool loads, about 1 min each; the Carvera's own estimate runs longer",
+  "check": "check_plate10_rack_x2_C_T1_T4_T1.json",
+  "fine": {
+   "gaps": 14,
+   "width_max": 0.3665,
+   "width_max_away_from_root_corners": 0.0695,
+   "steps": 828516,
+   "steps_over_0p08": 3024,
+   "steps_over_0p08_away_from_root_corners": 0,
+   "load_max": 0.0763,
+   "load_max_removal": 0.0738,
+   "load_max_removal_unaveraged": 0.082,
+   "conventional_fraction_max": 0.0,
+   "axial_depth_max": 0.4417,
+   "deepest_Z": -5.3,
+   "rapid_in_material": 0,
+   "overcut_max_mm": 0.005,
+   "left_max_mm": 0.005
+  }
+ },
+ {
+  "program": "hardware/cnc/wing_rack/nc/test/rack_test_3_teeth_scrap_T1_T4_T1.cnc",
+  "problems": [],
+  "estimate": "26 min of moves + 3 tool loads, about 1 min each; the Carvera's own estimate runs longer",
+  "check": "check_test_rack_test_3_teeth_scrap_T1_T4_T1.json",
+  "fine": {
+   "gaps": 2,
+   "width_max": 0.3665,
+   "width_max_away_from_root_corners": 0.0695,
+   "steps": 118368,
+   "steps_over_0p08": 432,
+   "steps_over_0p08_away_from_root_corners": 0,
+   "load_max": 0.0763,
+   "load_max_removal": 0.0732,
+   "load_max_removal_unaveraged": 0.082,
+   "conventional_fraction_max": 0.0,
+   "axial_depth_max": 0.4417,
+   "deepest_Z": -5.3,
+   "rapid_in_material": 0,
+   "overcut_max_mm": 0.005,
+   "left_max_mm": 0.005
+  }
+ }
+]

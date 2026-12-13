@@ -1,0 +1,98 @@
+{
+ "v63 front frame": {
+  "kind": "fixed",
+  "least": 0.4,
+  "pose": {
+   "tl": -35.0
+  },
+  "at_lid_x_rho_theta": [
+   -26.5,
+   3.5,
+   -69.9
+  ]
+ },
+ "v63 back cover": {
+  "kind": "fixed",
+  "least": 0.215,
+  "pose": {
+   "tl": -40.0
+  },
+  "at_lid_x_rho_theta": [
+   -26.5,
+   3.5,
+   -130.0
+  ]
+ },
+ "oak front, as built (master ref)": {
+  "kind": "fixed",
+  "least": 0.4,
+  "pose": {
+   "tl": -17.5
+  },
+  "at_lid_x_rho_theta": [
+   -26.5,
+   3.31,
+   45.8
+  ]
+ },
+ "oak front (eye_wood native)": {
+  "kind": "fixed",
+  "least": 0.4,
+  "pose": {
+   "tl": -17.5
+  },
+  "at_lid_x_rho_theta": [
+   -26.5,
+   3.47,
+   -87.2
+  ]
+ },
+ "milled back: eye_back_wood": {
+  "kind": "fixed",
+  "least": 0.39,
+  "pose": {
+   "tl": -50.0
+  },
+  "at_lid_x_rho_theta": [
+   35.65,
+   5.26,
+   37.3
+  ]
+ },
+ "milled back: eye_pitch_seat": {
+  "kind": "fixed",
+  "least": 0.216,
+  "pose": {
+   "tl": -40.0
+  },
+  "at_lid_x_rho_theta": [
+   -26.5,
+   3.5,
+   -130.0
+  ]
+ },
+ "c2 front frame": {
+  "kind": "fixed",
+  "least": 0.4,
+  "pose": {
+   "tl": -45.0
+  },
+  "at_lid_x_rho_theta": [
+   -26.5,
+   2.64,
+   18.7
+  ]
+ },
+ "c2 back cover": {
+  "kind": "fixed",
+  "least": 0.258,
+  "pose": {
+   "tl": -40.0
+  },
+  "at_lid_x_rho_theta": [
+   -26.5,
+   3.5,
+   -130.0
+  ]
+ }
+}

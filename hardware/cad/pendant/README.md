@@ -553,6 +553,79 @@ Both passed on 2026-11-26, the day the plan went from three setups to two at
 Kai's word. A program that fails this test does not go to
 the machine.
 
+### In the master (2026-12-09)
+
+The crown master shows this milled front and its printed back plate in place of the printed shell (Kai: "make
+pendant is cnced version"): `../master/fusion_master.py`, `stage('pendantmilled', 0)` then `1`, from the two
+`step/*_machinable.step` files. Re-run them after any change here.
+
+### An oak back for the milled shell (2026-12-13)
+
+Kai, 2026-12-13: "Can you make a machinable wood back to the pendant?" `back_plate_oak()` in `pendant.py` is that
+back: the printed MACHINABLE `back_plate()` made in oak, for the shell that has been cut. Nothing that is already cut
+changed: the front shell's STEP, STL and json are byte for byte as they were (regenerated in a scratch folder, the
+STEP differs only in its timestamp line), and `--oak-back` writes only the three files below.
+
+```bash
+~/.local/share/crown-cad/bin/python -I hardware/cad/pendant/pendant.py --oak-back
+```
+
+| File | What it is |
+| --- | --- |
+| `step/pendant_back_oak.step` | the oak back, in the assembled frame like the other STEPs: outer face at z −1.0 |
+| `step/pendant_back_oak.json` | its numbers, read by the CAM in `hardware/cnc/pendant_back_oak/` |
+| `stl/pendant_back_oak.stl` | the same, outer face down |
+
+The programs, their checks and the setup sheet are in `hardware/cnc/pendant_back_oak/` (its README). Its
+`cad_check.py` is this folder's `mill_check.py` run on the oak back: nothing a 3.175 cutter (and the 2.0 for the
+screw holes) cannot reach, nothing hidden from above or below, clear of the front, the board and the glass, the board
+seated on all four standoffs (about 31 mm² each), the standoffs 0.15 off the front's pocket walls as drawn, the cord
+slots' mouths closed by the parting face.
+
+**What is the same as the printed back.** The outline, 45.7 × 108.4 with R6 corners, flush with the shell. The parting
+plane at z 1.5 and the four standoffs, trimmed to the pocket less 0.15 a side, up to the board's back at z 4.7, so the
+board is clamped against the posts at exactly the same height. The M2 holes, Ø2.4 clear, and the head seat at z 2.2.
+
+**What changed, and why.**
+
+- **The slab is 2.5 thick, not 1.5** (`OAK_BACK_T`). PLA is much the same every way; oak is weak across its grain,
+  about 5.5 MPa in tension against some 105 along it. The plate rests on the shell's rim all round, a 38.7 × 101.4
+  span, and is pressed in the middle whenever the pendant is pushed against the chest. With the grain along the pendant,
+  which is how it fits the block, that press bends it across the grain. `hardware/cnc/pendant_back_oak/plate_strength.py`
+  (an orthotropic plate on the rim, 20 N on a 10 mm pad, white oak's handbook constants):
+
+  | slab | across the grain at 20 N | cracks along the grain at about | sags |
+  | --- | --- | --- | --- |
+  | 1.5 oak | 6.7 MPa | **16 N**, a firm thumb | 1.06 |
+  | 2.0 oak | 3.8 MPa | 29 N | 0.45 |
+  | **2.5 oak** | **2.4 MPa** | **46 N** | **0.23** |
+  | 3.0 oak | 1.7 MPa | 66 N | 0.13 |
+  | 1.5 printed PLA, for comparison | 12.6 MPa | about 72 N | 0.42 |
+
+  The rule used: at least twice a firm 20 N press. 2.4 is the thinnest that meets it, and 2.5 leaves 0.1 to sand off
+  the outer face. It also takes prying off the tape: a 1.5 oak plate that size splits along the grain when levered up.
+  3.0 would match the PLA plate's strength, but nothing asks for that. The extra 1.0 goes **outward**: the inside of the
+  plate is where it was, so the case is 13.3 thick instead of 12.3, and nothing else moves.
+- **The screw is still M2 × 6** (ISO 4762 socket cap). The head seat stays at z 2.2, inside the standoff, so the
+  counterbore just starts 1.0 further out: Ø4.2, 3.2 deep from the outer face, the head 1.2 under the face, 2.5 of oak
+  under the head. The tip is at z 8.2 as before: 1.9 of thread in each post, the pilot to 9.2.
+- **No rib.** The printed back's 0.8 × 0.6 rib only stops the plate sliding before the screws go in, and the four
+  standoffs already do that: each is trimmed to the same outline, so each stands 0.15 off the pocket wall in both X
+  and Y, at all four corners. In oak the rib would be a 0.8 wide sliver of short grain at each end, the first thing to
+  chip, and its inside corners would want R1.7 anyway.
+- **A 1.2 chamfer round the outer face**, the front's `EDGE_R`, cut by T3 before the outline exists, as on the front.
+- **A 0.3 chamfer round each counterbore mouth** (`OAK_MOUTH`, added 2026-12-13 after the CAM review): the bores are
+  3.2 deep in oak and their mouths are on the visible face, where the bit's up-cut tip lifts the fibres. T3 cuts it in
+  the same session as the edge chamfer. The head seat, the bore and the screw are unchanged.
+- **The screws go in snug only.** Each head bears on about 6.8 mm² of oak across the grain, which gives at about
+  50 N on the head: wick thin CA into the counterbore floors, or use a DIN 433 M2 washer (the head then sits 0.9 under
+  the face). `hardware/cnc/pendant_back_oak/README.md`, "Not sure, or not done".
+- The standoffs are convex and every face opens straight up or down, so the solid is exactly what a 3.175 cutter
+  leaves; there are no dog bones or swept floors to model.
+
+The crown master still shows the printed back (`stage('pendantmilled', 1)` reads `pendant_back_machinable.step`).
+Swapping in `pendant_back_oak.step` is a Fusion job, not done here.
+
 ### What has not been done
 
 - **Nothing has been cut, and no stock simulation has been watched.** The
@@ -562,7 +635,8 @@ the machine.
   the provisional ones. The first shell in an offcut is the fit test: bolt the
   module in before making one to keep.
 - **The back plate is printed**, from `stl/pendant_back_machinable.stl`. It is
-  not sliced.
+  not sliced. Since 2026-12-13 there is an oak one to mill instead (above, "An
+  oak back for the milled shell"); nothing of it has been cut.
 - **Wood.** Nothing here knows about grain. With the shell upright in the
   oak, the grain most likely runs along the pendant: the two long walls are
   long grain, and the 3.5 mm end walls are short grain and the weakest part.

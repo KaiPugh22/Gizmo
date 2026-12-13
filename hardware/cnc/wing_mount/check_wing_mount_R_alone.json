@@ -1,0 +1,264 @@
+{
+ "program": "hardware/cnc/wing_mount/nc/wing_mount_R_alone_blank42.5x76.5_10mm_T1.cnc",
+ "blank_mm": [
+  42.5,
+  76.5,
+  10.0
+ ],
+ "least_blank_mm": [
+  42.5,
+  76.5
+ ],
+ "mounts": [
+  {
+   "name": "right mount",
+   "source": "hardware/cad/wings/step/mount.step",
+   "centre": [
+    21.25,
+    38.24
+   ],
+   "turned": 0
+  }
+ ],
+ "heights": {
+  "web_floor": -8.0,
+  "skin": -9.0,
+  "through": -10.3
+ },
+ "time_min": 48.1,
+ "time_report": [
+  "wing_mount_R_alone_blank42.5x76.5_10mm_T1.cnc: 47.1 min",
+  "  cut         43.5 min    92%     22407 mm   29440 moves",
+  "  plunge       1.4 min     3%       322 mm     171 moves",
+  "  lift         2.1 min     4%       390 mm      55 moves",
+  "  traverse     0.1 min     0%       106 mm       8 moves",
+  "  descend      0.1 min     0%        34 mm      23 moves",
+  "  not cutting: 3.6 min (8%)",
+  "  per section (min: cut / everything else, lifts):",
+  "     10.3   10.2 /   0.1      1  right mount 1/6 - THE WEB STEP down to Z-8, the web 2.0 over the bed: 5 levels of 1.60, ro",
+  "      0.3    0.2 /   0.1      1  right mount 1/6 - the block's wall, one finishing lap at full depth, climb, S8000 F230 - a",
+  "      0.4    0.1 /   0.2     10  right mount 2/6 - THE EAR'S TWO 3.4 through the web: helix r 0.1125, 0.1 a turn at F300, o",
+  "     23.0   23.0 /   0.1      1  right mount 3/6 - THE OUTLINE CHANNEL, 4.5 wide, to Z-9, 1.0 over the bed: the inner loop ",
+  "      0.8    0.7 /   0.1      1  right mount 3/6 - the outline's finishing lap down to Z-9, climb, S8000 F230 - a 0.010 chi",
+  "      0.7    0.7 /   0.0      1  right mount 4/6 - THE T-SLOT'S NECK, 3.6 wide, entered from the foot: 52 levels of 0.2 at ",
+  "      0.8    0.7 /   0.1      2  LIFT 1 of 15, about minute 36: the bit rises slowly over the slot - PAUSE NOW, blow the ch",
+  "      0.8    0.7 /   0.1      2  LIFT 2 of 15, about minute 37: the bit rises slowly over the slot - PAUSE NOW, blow the ch",
+  "      0.8    0.7 /   0.2      2  LIFT 3 of 15, about minute 38: the bit rises slowly over the slot - PAUSE NOW, blow the ch",
+  "      0.9    0.7 /   0.2      2  LIFT 4 of 15, about minute 39: the bit rises slowly over the slot - PAUSE NOW, blow the ch",
+  "      0.3    0.1 /   0.2      2  LIFT 5 of 15, about minute 40: the bit rises slowly over the slot - PAUSE NOW, blow the ch",
+  "      0.3    0.3 /   0.0      1  right mount 5/6 - THE TWO NUT WINDOWS 7.0 x 4.0, the cutter's own corners, from the neck: ",
+  "      0.4    0.3 /   0.1      2  LIFT 6 of 15, about minute 40: the bit rises slowly over the slot - PAUSE NOW, blow the ch",
+  "      0.5    0.3 /   0.2      2  LIFT 7 of 15, about minute 41: the bit rises slowly over the slot - PAUSE NOW, blow the ch",
+  "      0.5    0.3 /   0.2      2  LIFT 8 of 15, about minute 41: the bit rises slowly over the slot - PAUSE NOW, blow the ch",
+  "      0.5    0.3 /   0.2      2  LIFT 9 of 15, about minute 42: the bit rises slowly over the slot - PAUSE NOW, blow the ch",
+  "      0.6    0.4 /   0.2      3  LIFT 10 of 15, about minute 42: the bit rises slowly over the slot - PAUSE NOW, blow the c",
+  "      0.4    0.3 /   0.1      2  LIFT 11 of 15, about minute 43: the bit rises slowly over the slot - PAUSE NOW, blow the c",
+  "      0.5    0.3 /   0.2      2  LIFT 12 of 15, about minute 43: the bit rises slowly over the slot - PAUSE NOW, blow the c",
+  "      0.5    0.3 /   0.2      2  LIFT 13 of 15, about minute 44: the bit rises slowly over the slot - PAUSE NOW, blow the c",
+  "      0.5    0.3 /   0.2      2  LIFT 14 of 15, about minute 44: the bit rises slowly over the slot - PAUSE NOW, blow the c",
+  "      0.2    0.1 /   0.2      2  LIFT 15 of 15, about minute 45: the bit rises slowly over the slot - PAUSE NOW, blow the c",
+  "      0.4    0.3 /   0.1      1  6/6 - FREEING, every mount - lap down to Z-9.2 at the finished size, F500",
+  "      0.4    0.3 /   0.1      1  6/6 - FREEING, every mount - lap down to Z-9.4 at the finished size, F500",
+  "      0.4    0.3 /   0.1      1  6/6 - FREEING, every mount - lap down to Z-9.6 at the finished size, F500",
+  "      0.4    0.3 /   0.1      1  6/6 - FREEING, every mount - lap down to Z-9.8 at the finished size, F500",
+  "      0.4    0.3 /   0.1      1  6/6 - FREEING, every mount - lap down to Z-10 at the finished size, F500",
+  "      0.4    0.3 /   0.1      1  6/6 - FREEING, every mount - lap down to Z-10.2 at the finished size, F500",
+  "      0.7    0.6 /   0.1      2  6/6 - FREEING, every mount - lap down to Z-10.3 at the finished size, F500"
+ ],
+ "checks": {
+  "rapid_xy_below_Z2": 0,
+  "rapid_ends_below_Z1": 0,
+  "rapid_xy_lowest_Z": 2.0,
+  "rapid_lowest_end_Z": 1.0,
+  "cutter_edge_to_blank": {
+   "left": 1.0,
+   "right": 1.005,
+   "front": 8.0,
+   "back": 8.022
+  },
+  "travel_box": [
+   0.0,
+   39.91,
+   0.0,
+   66.89,
+   -10.3,
+   20.0
+  ],
+  "machine": "blank 42.5 x 76.5: inside the Z1's 200 x 200 travel wherever the blank sits on the bed with its front-left corner at least 2.5 from the travel's front-left limits",
+  "deepest_Z": -10.3,
+  "flute_to_spare": 1.7,
+  "collet_nut_over_plate_at_deepest": 9.7,
+  "overcut_cells": 0,
+  "overcut_worst_mm": 0.0,
+  "web_floor_left_max_mm": 0.0,
+  "through": {
+   "outline_ring": {
+    "cells": 7902,
+    "not_through": 0,
+    "worst_left_mm": 0.0
+   },
+   "ear_holes": {
+    "cells": 6760,
+    "not_through": 0,
+    "worst_left_mm": 0.0
+   },
+   "tslot_and_windows": {
+    "cells": 30207,
+    "not_through": 0,
+    "worst_left_mm": 0.0
+   }
+  },
+  "channel_left_over_skin_cells": 0,
+  "pieces": {
+   "parts_free_of_frame": true,
+   "loose_waste_pieces": 0,
+   "loose_waste_mm2": [],
+   "parts_joined": false
+  },
+  "flare_tip": [
+   {
+    "mount": "right mount",
+    "end_face_step_mm": 0.812,
+    "end_face_as_cut_mm": 0.83,
+    "overcut_cells_within_1_5": 0,
+    "metal_left_outside_within_1_5": 0,
+    "part_cells_within_1_5": 632
+   }
+  ],
+  "rapids_meeting_metal": 0,
+  "metal_met_by_section": {
+   "1/6": {
+    "mm3": 2382.0,
+    "max_xs_mm2": 0.905,
+    "feed_at_max": 230.0,
+    "max_depth_mm": 8.0
+   },
+   "2/6": {
+    "mm3": 36.1,
+    "max_xs_mm2": 1.28,
+    "feed_at_max": 300.0,
+    "max_depth_mm": 0.1
+   },
+   "3/6": {
+    "mm3": 6135.6,
+    "max_xs_mm2": 1.657,
+    "feed_at_max": 230.0,
+    "max_depth_mm": 9.0
+   },
+   "4/6": {
+    "mm3": 116.1,
+    "max_xs_mm2": 0.415,
+    "feed_at_max": 500.0,
+    "max_depth_mm": 0.372
+   },
+   "LIFT 1 of 15, about minute 36: the bit r": {
+    "mm3": 116.6,
+    "max_xs_mm2": 0.425,
+    "feed_at_max": 500.0,
+    "max_depth_mm": 0.2
+   },
+   "LIFT 2 of 15, about minute 37: the bit r": {
+    "mm3": 116.6,
+    "max_xs_mm2": 0.425,
+    "feed_at_max": 500.0,
+    "max_depth_mm": 0.2
+   },
+   "LIFT 3 of 15, about minute 38: the bit r": {
+    "mm3": 116.6,
+    "max_xs_mm2": 0.425,
+    "feed_at_max": 500.0,
+    "max_depth_mm": 0.2
+   },
+   "LIFT 4 of 15, about minute 39: the bit r": {
+    "mm3": 129.5,
+    "max_xs_mm2": 0.551,
+    "feed_at_max": 500.0,
+    "max_depth_mm": 0.2
+   },
+   "LIFT 5 of 15, about minute 40: the bit r": {
+    "mm3": 0.6,
+    "max_xs_mm2": 0.037,
+    "feed_at_max": 500.0,
+    "max_depth_mm": 0.199
+   },
+   "5/6": {
+    "mm3": 22.3,
+    "max_xs_mm2": 0.592,
+    "feed_at_max": 500.0,
+    "max_depth_mm": 0.2
+   },
+   "LIFT 6 of 15, about minute 40: the bit r": {
+    "mm3": 22.3,
+    "max_xs_mm2": 0.592,
+    "feed_at_max": 500.0,
+    "max_depth_mm": 0.2
+   },
+   "LIFT 7 of 15, about minute 41: the bit r": {
+    "mm3": 22.3,
+    "max_xs_mm2": 0.592,
+    "feed_at_max": 500.0,
+    "max_depth_mm": 0.2
+   },
+   "LIFT 8 of 15, about minute 41: the bit r": {
+    "mm3": 22.3,
+    "max_xs_mm2": 0.592,
+    "feed_at_max": 500.0,
+    "max_depth_mm": 0.2
+   },
+   "LIFT 9 of 15, about minute 42: the bit r": {
+    "mm3": 22.3,
+    "max_xs_mm2": 0.592,
+    "feed_at_max": 500.0,
+    "max_depth_mm": 0.2
+   },
+   "LIFT 10 of 15, about minute 42: the bit ": {
+    "mm3": 22.3,
+    "max_xs_mm2": 0.529,
+    "feed_at_max": 500.0,
+    "max_depth_mm": 0.2
+   },
+   "LIFT 11 of 15, about minute 43: the bit ": {
+    "mm3": 22.3,
+    "max_xs_mm2": 0.529,
+    "feed_at_max": 500.0,
+    "max_depth_mm": 0.2
+   },
+   "LIFT 12 of 15, about minute 43: the bit ": {
+    "mm3": 22.3,
+    "max_xs_mm2": 0.529,
+    "feed_at_max": 500.0,
+    "max_depth_mm": 0.2
+   },
+   "LIFT 13 of 15, about minute 44: the bit ": {
+    "mm3": 22.3,
+    "max_xs_mm2": 0.529,
+    "feed_at_max": 500.0,
+    "max_depth_mm": 0.2
+   },
+   "LIFT 14 of 15, about minute 44: the bit ": {
+    "mm3": 22.3,
+    "max_xs_mm2": 0.529,
+    "feed_at_max": 500.0,
+    "max_depth_mm": 0.2
+   },
+   "LIFT 15 of 15, about minute 45: the bit ": {
+    "mm3": 0.0,
+    "max_xs_mm2": 0.0,
+    "feed_at_max": null,
+    "max_depth_mm": 0.0
+   },
+   "6/6": {
+    "mm3": 498.3,
+    "max_xs_mm2": 0.693,
+    "feed_at_max": 500.0,
+    "max_depth_mm": 0.2
+   }
+  },
+  "metal_met_note": "swept in order at 0.1 and averaged over about 1 mm of travel, so good to about 15%. The presets: a full-width slot 0.2 deep is 0.64 mm2 at F500; the adaptive 0.32 x 1.9 is 0.61 at F690; the finishing laps 0.1 x 8-9 at S8000 F230 (a 0.010 chip)",
+  "heavy_stretches_over_0p8mm2_at_F400_up": 0,
+  "plunges_into_metal": 0,
+  "zero_audit": "the plate is flat, every XY rapid is at Z2 or higher and every rapid ends at Z1 or higher, and every descent below Z0.5 is a feed: a zero off by +-0.5 in X and Y and 0.5 low leaves every rapid clear of metal. Clamps stay in the front and back bands"
+ },
+ "problems": [],
+ "picture": "hardware/cnc/wing_mount/sheet_wing_mount_R_alone.png"
+}

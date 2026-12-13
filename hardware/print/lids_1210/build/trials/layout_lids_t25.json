@@ -1,0 +1,46 @@
+{
+ "title": "Eyelids clean reprint 2026-12-10",
+ "AT": [
+  128,
+  128
+ ],
+ "POS": {
+  "upper_lid": [
+   0,
+   0
+  ],
+  "lower_lid": [
+   0,
+   44
+  ]
+ },
+ "OVR": {
+  "upper_lid": {
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "support_on_build_plate_only": "1",
+   "support_threshold_angle": "25",
+   "brim_type": "no_brim",
+   "support_top_z_distance": "0.16",
+   "support_interface_top_layers": "3",
+   "support_interface_spacing": "0.2",
+   "support_interface_pattern": "rectilinear",
+   "support_object_xy_distance": "0.5",
+   "seam_position": "back"
+  },
+  "lower_lid": {
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "support_on_build_plate_only": "1",
+   "support_threshold_angle": "25",
+   "brim_type": "no_brim",
+   "support_top_z_distance": "0.16",
+   "support_interface_top_layers": "3",
+   "support_interface_spacing": "0.2",
+   "support_interface_pattern": "rectilinear",
+   "support_object_xy_distance": "0.5",
+   "seam_position": "back"
+  }
+ },
+ "BLOCKERS": {}
+}

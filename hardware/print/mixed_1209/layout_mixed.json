@@ -1,0 +1,198 @@
+{
+ "POS": {
+  "joystick_base": [
+   5,
+   5
+  ],
+  "mpu_mount_1": [
+   5,
+   147
+  ],
+  "mpu_mount_2": [
+   5,
+   178
+  ],
+  "pendant_back": [
+   62,
+   5
+  ],
+  "saddle": [
+   62,
+   124
+  ],
+  "pitch_seat": [
+   96,
+   124
+  ],
+  "pitch_seat_2": [
+   96,
+   142
+  ],
+  "gimbal": [
+   118,
+   5
+  ],
+  "cradle_green": [
+   118,
+   62
+  ],
+  "cradle_yellow": [
+   152,
+   62
+  ],
+  "cradle_gray": [
+   118,
+   104
+  ],
+  "cradle_pink": [
+   152,
+   104
+  ],
+  "led_cap_1": [
+   118,
+   146
+  ],
+  "led_cap_2": [
+   152,
+   146
+  ],
+  "led_cap_3": [
+   118,
+   180
+  ],
+  "led_cap_4": [
+   152,
+   180
+  ],
+  "gyro_mount_1": [
+   205,
+   8
+  ],
+  "gyro_mount_2": [
+   205,
+   44
+  ],
+  "gimbal_spare": [
+   205,
+   78
+  ]
+ },
+ "OVR": {
+  "joystick_base": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0"
+  },
+  "mpu_mount_1": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "wall_loops": "3",
+   "sparse_infill_density": "20%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "mpu_mount_2": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "wall_loops": "3",
+   "sparse_infill_density": "20%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "pendant_back": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "saddle": {
+   "brim_type": "no_brim",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "pitch_seat": {
+   "brim_type": "no_brim",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "support_critical_regions_only": "1",
+   "wall_loops": "3"
+  },
+  "pitch_seat_2": {
+   "brim_type": "no_brim",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "support_critical_regions_only": "1",
+   "wall_loops": "3"
+  },
+  "gimbal": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "cradle_green": {
+   "brim_type": "no_brim",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "wall_loops": "3"
+  },
+  "cradle_yellow": {
+   "brim_type": "no_brim",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "wall_loops": "3"
+  },
+  "cradle_gray": {
+   "brim_type": "no_brim",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "wall_loops": "3"
+  },
+  "cradle_pink": {
+   "brim_type": "no_brim",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "wall_loops": "3"
+  },
+  "led_cap_1": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "led_cap_2": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "led_cap_3": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "led_cap_4": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "gyro_mount_1": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "wall_loops": "3",
+   "sparse_infill_density": "20%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "gyro_mount_2": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "wall_loops": "3",
+   "sparse_infill_density": "20%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "gimbal_spare": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  }
+ },
+ "title": "Crown mixed PLA plate 2026-12-09: gimbal + spare, 2 pitch seats, saddle, stone cradles, LED caps, pendant back; friend gyro, MPU, joystick (brim on his parts only)"
+}

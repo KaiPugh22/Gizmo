@@ -7,7 +7,7 @@
 
 #include <stdint.h>
 
-#define DSP_PARAMS_CONFIG_SHA256 "525ce5e3451ea06c2d115325219553c0cc5eeada8b9fa64aeb96d744b8413480"
+#define DSP_PARAMS_CONFIG_SHA256 "c7596bf157044691f095d0984e0be875d5ddb8afa73c6bbc6733208612ad1134"
 #define DSP_PARAMS_BLINKS_SHA256 "df7e9a32885c24386dc1b9dfa5496faf0ef3fe19fc10be93c953d5893080778d"
 
 // -- processing ------------------------------------------------------------------

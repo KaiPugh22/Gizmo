@@ -1,0 +1,605 @@
+{
+ "program": "pendant_inlays_D_ALL_IN_ONE.cnc",
+ "sheet": 2.0,
+ "grid": 0.02,
+ "problems": [],
+ "text_rules": {
+  "tool_changes": 2,
+  "z_feed_max": 200,
+  "feed_max": 1200,
+  "rpm_max": 12000,
+  "first_move_into_stock_line": 32,
+  "arcs": 364,
+  "full_circles": 56,
+  "shortest_arc": 0.2356,
+  "problems": []
+ },
+ "restart_text_rules": {
+  "restart/from_section2_bottom_engraving.cnc": {
+   "problems": [],
+   "tool_changes": 2
+  },
+  "restart/from_section3_holes.cnc": {
+   "problems": [],
+   "tool_changes": 1
+  },
+  "restart/from_section4_rough_bottom.cnc": {
+   "problems": [],
+   "tool_changes": 1
+  },
+  "restart/from_section5_rough_top.cnc": {
+   "problems": [],
+   "tool_changes": 1
+  },
+  "restart/from_section6_freeing.cnc": {
+   "problems": [],
+   "tool_changes": 1
+  },
+  "restart/from_section7_finishing.cnc": {
+   "problems": [],
+   "tool_changes": 1
+  }
+ },
+ "restarts_match": [
+  {
+   "file": "restart/from_section2_bottom_engraving.cnc",
+   "moves": 502,
+   "same_as_original_tail": true
+  },
+  {
+   "file": "restart/from_section3_holes.cnc",
+   "moves": 341,
+   "same_as_original_tail": true
+  },
+  {
+   "file": "restart/from_section4_rough_bottom.cnc",
+   "moves": 243,
+   "same_as_original_tail": true
+  },
+  {
+   "file": "restart/from_section5_rough_top.cnc",
+   "moves": 210,
+   "same_as_original_tail": true
+  },
+  {
+   "file": "restart/from_section6_freeing.cnc",
+   "moves": 177,
+   "same_as_original_tail": true
+  },
+  {
+   "file": "restart/from_section7_finishing.cnc",
+   "moves": 33,
+   "same_as_original_tail": true
+  }
+ ],
+ "rapids": {
+  "rapids_cutting": 0,
+  "first": [],
+  "rapids_within_0_3": 0,
+  "close_first": [],
+  "least_clear_not_a_lift": 1.0
+ },
+ "loads": {
+  "T1": {
+   "load_cap_mm3_a_turn": 0.066,
+   "worst": [
+    {
+     "mm3_a_turn": 0.06588,
+     "line": 1021,
+     "F": 500.0,
+     "S": 12000.0
+    },
+    {
+     "mm3_a_turn": 0.06588,
+     "line": 1017,
+     "F": 500.0,
+     "S": 12000.0
+    },
+    {
+     "mm3_a_turn": 0.06588,
+     "line": 1012,
+     "F": 500.0,
+     "S": 12000.0
+    }
+   ],
+   "over": 0,
+   "chip_caps": {
+    "T1 full": 0.042,
+    "T1 skim": 0.052
+   },
+   "chip_worst": [
+    {
+     "of_cap": 0.9996,
+     "chip": 0.052,
+     "fz": 0.119,
+     "line": 1191,
+     "F": 1190.0,
+     "S": 10000.0,
+     "cap": 0.052,
+     "ae": 0.159
+    },
+    {
+     "of_cap": 0.9993,
+     "chip": 0.052,
+     "fz": 0.119,
+     "line": 1204,
+     "F": 1190.0,
+     "S": 10000.0,
+     "cap": 0.052,
+     "ae": 0.159
+    },
+    {
+     "of_cap": 0.9991,
+     "chip": 0.052,
+     "fz": 0.119,
+     "line": 1208,
+     "F": 1190.0,
+     "S": 10000.0,
+     "cap": 0.052,
+     "ae": 0.159
+    }
+   ],
+   "chip_over": 0,
+   "fz_max": 0.12
+  },
+  "T2": {
+   "load_cap_mm3_a_turn": 0.005,
+   "worst": [
+    {
+     "mm3_a_turn": 0.00443,
+     "line": 827,
+     "F": 500.0,
+     "S": 12000.0
+    },
+    {
+     "mm3_a_turn": 0.00443,
+     "line": 747,
+     "F": 500.0,
+     "S": 12000.0
+    },
+    {
+     "mm3_a_turn": 0.00421,
+     "line": 837,
+     "F": 500.0,
+     "S": 12000.0
+    }
+   ],
+   "over": 0,
+   "chip_caps": {
+    "T2": 0.042
+   },
+   "chip_worst": [
+    {
+     "of_cap": 0.9921,
+     "chip": 0.0417,
+     "fz": 0.0417,
+     "line": 839,
+     "F": 500.0,
+     "S": 12000.0,
+     "cap": 0.042,
+     "ae": 3.175
+    },
+    {
+     "of_cap": 0.9921,
+     "chip": 0.0417,
+     "fz": 0.0417,
+     "line": 837,
+     "F": 500.0,
+     "S": 12000.0,
+     "cap": 0.042,
+     "ae": 3.175
+    },
+    {
+     "of_cap": 0.9921,
+     "chip": 0.0417,
+     "fz": 0.0417,
+     "line": 836,
+     "F": 500.0,
+     "S": 12000.0,
+     "cap": 0.042,
+     "ae": 3.175
+    }
+   ],
+   "chip_over": 0,
+   "fz_max": 0.0417
+  },
+  "plunges": {
+   "T1_into_metal": [],
+   "T2_count": 48,
+   "T2_deepest_bite": 0.2,
+   "T2_feed_max": 200.0
+  }
+ },
+ "engraving": {
+  "bottom": {
+   "cells_compared": 1195201,
+   "max_abs_diff": 0.0033,
+   "at_inlay_xy": [
+    -0.835,
+    -4.607
+   ],
+   "design_there": 0.3016,
+   "cut_there": 0.342,
+   "cells_off_by_more": 0,
+   "hole": {
+    "design_d": 6.35,
+    "cut_d": 6.33,
+    "cells_inside_r_cut_minus_2_cells": 76696,
+    "not_through": 0,
+    "band_left_out_mm": [
+     3.125,
+     3.215
+    ]
+   },
+   "through_outside_hole": 0,
+   "against_the_map": {
+    "max_abs_diff_elsewhere": 0.0072,
+    "at_inlay_xy": [
+     3.285,
+     5.172
+    ],
+    "tip_flat_cells": 22087,
+    "tip_flat_mm2": 8.8348,
+    "map_vs_envelope_max": 0.0453,
+    "cut_vs_map_there_max": 0.0472,
+    "tip_flat_where": [
+     [
+      -10.1,
+      2.0
+     ],
+     [
+      -8.5,
+      1.7
+     ],
+     [
+      -8.3,
+      5.5
+     ],
+     [
+      -8.3,
+      5.6
+     ],
+     [
+      -8.2,
+      5.4
+     ],
+     [
+      -8.2,
+      5.5
+     ],
+     [
+      -8.1,
+      5.4
+     ],
+     [
+      -8.0,
+      5.2
+     ],
+     [
+      -8.0,
+      5.4
+     ],
+     [
+      -7.9,
+      5.2
+     ],
+     [
+      -7.9,
+      5.3
+     ],
+     [
+      -7.9,
+      5.4
+     ]
+    ],
+    "tip_flat_cut_minus_map": [
+     0.0,
+     0.0472
+    ]
+   },
+   "features": 16,
+   "least_feature_depth": 0.204,
+   "least_after_sanding_0.05": 0.154,
+   "shallowest": [
+    {
+     "kind": "line",
+     "group": null,
+     "design_min": 0.2,
+     "cut_min": 0.204
+    },
+    {
+     "kind": "line",
+     "group": null,
+     "design_min": 0.2,
+     "cut_min": 0.204
+    },
+    {
+     "kind": "line",
+     "group": null,
+     "design_min": 0.2,
+     "cut_min": 0.206
+    }
+   ]
+  },
+  "top": {
+   "cells_compared": 1147101,
+   "max_abs_diff": 0.002,
+   "at_inlay_xy": [
+    15.064,
+    -2.601
+   ],
+   "design_there": 0.1759,
+   "cut_there": 0.1779,
+   "cells_off_by_more": 0,
+   "hole": {
+    "design_d": 6.35,
+    "cut_d": 6.33,
+    "cells_inside_r_cut_minus_2_cells": 76703,
+    "not_through": 0,
+    "band_left_out_mm": [
+     3.125,
+     3.215
+    ]
+   },
+   "through_outside_hole": 0,
+   "against_the_map": {
+    "max_abs_diff_elsewhere": 0.002,
+    "at_inlay_xy": [
+     15.064,
+     -2.601
+    ],
+    "tip_flat_cells": 0,
+    "tip_flat_mm2": 0.0,
+    "map_vs_envelope_max": 0.0,
+    "cut_vs_map_there_max": 0.0,
+    "tip_flat_cut_minus_map": [
+     0.0,
+     0.0
+    ]
+   },
+   "features": 8,
+   "least_feature_depth": 0.2,
+   "least_after_sanding_0.05": 0.15,
+   "shallowest": [
+    {
+     "kind": "line",
+     "group": "m-8",
+     "design_min": 0.2,
+     "cut_min": 0.2
+    },
+    {
+     "kind": "line",
+     "group": "m-15",
+     "design_min": 0.2,
+     "cut_min": 0.2
+    },
+    {
+     "kind": "line",
+     "group": "m+8",
+     "design_min": 0.2,
+     "cut_min": 0.2
+    }
+   ]
+  }
+ },
+ "outlines": {
+  "fin_offset": 0.0,
+  "bottom": {
+   "outline_points": 10052,
+   "wall_off_outline_min": -0.0,
+   "wall_off_outline_max": 0.0,
+   "size_as_cut": [
+    38.541,
+    13.445
+   ],
+   "size_meant": [
+    38.541,
+    13.445
+   ]
+  },
+  "top": {
+   "outline_points": 9952,
+   "wall_off_outline_min": -0.0,
+   "wall_off_outline_max": 0.0,
+   "size_as_cut": [
+    38.541,
+    12.941
+   ],
+   "size_meant": [
+    38.541,
+    12.941
+   ]
+  },
+  "T1_centres_below_top": 553089,
+  "T1_least_centre_to_outline_outside": 1.5875,
+  "T1_centres_inside_an_inlay_not_in_its_hole": 0,
+  "freed": {
+   "ok": true,
+   "inlays": [
+    {
+     "inlay": "bottom",
+     "pieces": 1,
+     "touches_frame": false,
+     "size_on_grid": [
+      38.54,
+      13.44
+     ]
+    },
+    {
+     "inlay": "top",
+     "pieces": 1,
+     "touches_frame": false,
+     "size_on_grid": [
+      38.54,
+      12.94
+     ]
+    }
+   ],
+   "frame_pieces": 1,
+   "loose_pieces_mm2": []
+  },
+  "cut_extent_tool_edge": [
+   1.35,
+   1.35,
+   46.541,
+   43.586
+  ],
+  "least_to_blank_edge": 1.35,
+  "clamp_zone": "X >= 49.6 or Y >= 46.6",
+  "cuts_to_clamp_zone_mm": 3.014
+ },
+ "holes": {
+  "helix_turns": 56,
+  "orbit_r": [
+   1.5775
+  ],
+  "cut_d": [
+   6.33
+  ],
+  "core_r_nominal_cutter": [
+   0.0
+  ],
+  "core_r_cutter_0_02_small": [
+   0.0
+  ],
+  "deepest": -2.15,
+  "bottom_turns_flat": 2
+ },
+ "reach": {
+  "T1": {
+   "deepest_z": -2.6,
+   "into_metal": 2.0,
+   "flute": 12.0,
+   "shank_over_top": 9.4
+  },
+  "T2": {
+   "deepest_z": -0.5,
+   "into_metal": 0.5,
+   "flute": 5.36,
+   "shank_over_top": 4.86
+  },
+  "collet_nut_lowest_over_sheet": 17.4,
+  "clamp_max": 15.0,
+  "nut_reaches_x": 52.95
+ },
+ "zero_off": {
+  "X +0.5": {
+   "rapids_cutting": 0,
+   "first": [],
+   "least_clear_not_a_lift": 1.0,
+   "freed": true,
+   "loose_pieces": [],
+   "holes_through": [
+    true,
+    true
+   ]
+  },
+  "X -0.5": {
+   "rapids_cutting": 0,
+   "first": [],
+   "least_clear_not_a_lift": 1.0,
+   "freed": true,
+   "loose_pieces": [],
+   "holes_through": [
+    true,
+    true
+   ]
+  },
+  "Y +0.5": {
+   "rapids_cutting": 0,
+   "first": [],
+   "least_clear_not_a_lift": 1.0,
+   "freed": true,
+   "loose_pieces": [],
+   "holes_through": [
+    true,
+    true
+   ]
+  },
+  "Y -0.5": {
+   "rapids_cutting": 0,
+   "first": [],
+   "least_clear_not_a_lift": 1.0,
+   "freed": true,
+   "loose_pieces": [],
+   "holes_through": [
+    true,
+    true
+   ]
+  },
+  "Z 0.5 low": {
+   "rapids_cutting": 0,
+   "first": [],
+   "least_clear_not_a_lift": 0.5,
+   "freed": true,
+   "loose_pieces": [],
+   "holes_through": [
+    true,
+    true
+   ]
+  },
+  "Z 0.5 high": {
+   "rapids_cutting": 0,
+   "first": [],
+   "least_clear_not_a_lift": 1.5,
+   "freed": true,
+   "loose_pieces": [],
+   "holes_through": [
+    false,
+    false
+   ]
+  },
+  "sheet 0.05 thicker": {
+   "rapids_cutting": 0,
+   "first": [],
+   "least_clear_not_a_lift": 1.0,
+   "freed": true,
+   "loose_pieces": [],
+   "holes_through": [
+    true,
+    true
+   ]
+  },
+  "sheet 0.05 thinner": {
+   "rapids_cutting": 0,
+   "first": [],
+   "least_clear_not_a_lift": 1.0,
+   "freed": true,
+   "loose_pieces": [],
+   "holes_through": [
+    true,
+    true
+   ]
+  },
+  "Z 0.5 high and sheet 0.05 thicker": {
+   "rapids_cutting": 0,
+   "first": [],
+   "least_clear_not_a_lift": 1.5,
+   "freed": true,
+   "loose_pieces": [],
+   "holes_through": [
+    false,
+    false
+   ]
+  }
+ },
+ "fixture_check": {
+  "exit": 0,
+  "ok": true,
+  "issues": [],
+  "assumptions": [
+   "L-bracket height not measured: taken as 12 over the bed (its top at work Z7); give --bracket-height",
+   "bits from the tool library: T2 r1.587, 5.4 of flute, T1 r1.587, 12.0 of flute; above the flutes the 3.175 shank",
+   "collet nut r8, 23 long, its bottom 20 over the tip (the stickout); margin 2 round the clamps and over clamp and bracket tops for the nut",
+   "clamps are solid boxes from the bed up to their tops; the bed top is at work Z-5 (stock 2 on 3 of board or tape)",
+   "after each M6 the spindle starts over the tool setter at bed X196 Y196, high; rapids over the setter are not checked (every tool change parks there), only cutting moves",
+   "Z travel is only checked as the program's whole Z span: the machine Z of the bed is not known",
+   "line 30 moves in XY and down from an unknown height: checked as if at its end height Z20 the whole way",
+   "line 856 moves in XY and down from an unknown height: checked as if at its end height Z20 the whole way",
+   "G28/G30 at line 1219: moves home, not checked; the height after each is taken as high"
+  ],
+  "command": "-I /Users/kai/.claude/skills/opencamlib-cam/carvera-z1/tools/fixture_check.py hardware/cnc/pendant_inlays_alu/nc/pendant_inlays_D_ALL_IN_ONE.cnc --stock-corner 15,15 --stock-thickness 2.00 --board 3 --stock-size 100,100 --json --clamp 88.0,40,125,52,12 --clamp 20,88.0,32,125,12 --svg hardware/cnc/pendant_inlays_alu/nc/bed.svg"
+ },
+ "ok": true,
+ "seconds": 85.8
+}

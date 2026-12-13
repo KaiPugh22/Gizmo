@@ -1,0 +1,38 @@
+{
+ "v63 back cover": {
+  "kind": "fixed",
+  "least": 1.0,
+  "pose": {
+   "tl": -50.0
+  },
+  "at_lid_x_rho_theta": [
+   32.0,
+   4.52,
+   37.6
+  ]
+ },
+ "milled back: eye_back_wood": {
+  "kind": "fixed",
+  "least": 1.063,
+  "pose": {
+   "tl": -50.0
+  },
+  "at_lid_x_rho_theta": [
+   34.0,
+   4.53,
+   37.4
+  ]
+ },
+ "c2 back cover": {
+  "kind": "fixed",
+  "least": 1.0,
+  "pose": {
+   "tl": -50.0
+  },
+  "at_lid_x_rho_theta": [
+   32.0,
+   4.52,
+   37.6
+  ]
+ }
+}

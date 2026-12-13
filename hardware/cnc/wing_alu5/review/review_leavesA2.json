@@ -1,0 +1,361 @@
+{
+ "job": "leavesA2",
+ "blank": [
+  57.2,
+  67.2,
+  5.0
+ ],
+ "files": [
+  {
+   "file": "leaves_A_face_bores_window_holes_csk_T1_T3.cnc",
+   "issues": [],
+   "stats": {
+    "first_xy_after_m6_z": [
+     20.0,
+     20.0
+    ]
+   },
+   "travel": {
+    "lo": [
+     -1.887,
+     0.0,
+     -5.15
+    ],
+    "hi": [
+     55.7,
+     57.612,
+     20.0
+    ]
+   },
+   "by_tool": {
+    "1": {
+     "maxdepth_cut": 3.7500000000000004,
+     "min_z": -5.15,
+     "max_f": 1200.0,
+     "shank": -9,
+     "slot_depth_max": 0,
+     "worst": [
+      [
+       3.75,
+       1.067,
+       1200.0,
+       443
+      ],
+      [
+       3.75,
+       1.067,
+       1200.0,
+       736
+      ],
+      [
+       1.4,
+       2.419,
+       690.0,
+       52
+      ],
+      [
+       1.4,
+       2.419,
+       690.0,
+       84
+      ],
+      [
+       1.4,
+       2.419,
+       690.0,
+       102
+      ]
+     ]
+    },
+    "3": {
+     "maxdepth_cut": 1.4975,
+     "min_z": -3.1,
+     "max_f": 600.0,
+     "shank": -9,
+     "slot_depth_max": 0,
+     "worst": [
+      [
+       0.8,
+       0.114,
+       600.0,
+       915
+      ],
+      [
+       0.8,
+       0.114,
+       600.0,
+       955
+      ],
+      [
+       0.8,
+       0.114,
+       600.0,
+       995
+      ],
+      [
+       0.8,
+       0.114,
+       600.0,
+       1035
+      ],
+      [
+       0.8,
+       0.114,
+       600.0,
+       1075
+      ]
+     ]
+    }
+   },
+   "n_issues": 0
+  },
+  {
+   "file": "leaves_A2_OPTIONAL_open_bores_to_4.14_T1.cnc",
+   "issues": [],
+   "stats": {
+    "first_xy_after_m6_z": [
+     20.0
+    ]
+   },
+   "travel": {
+    "lo": [
+     0.0,
+     0.0,
+     -5.15
+    ],
+    "hi": [
+     43.057,
+     47.583,
+     20.0
+    ]
+   },
+   "by_tool": {
+    "1": {
+     "maxdepth_cut": 0.09868421052631682,
+     "min_z": -5.15,
+     "max_f": 600.0,
+     "shank": -9,
+     "slot_depth_max": 0,
+     "worst": []
+    }
+   },
+   "n_issues": 0
+  },
+  {
+   "file": "leaves_B_outlines_LAST_T1.cnc",
+   "issues": [],
+   "stats": {
+    "first_xy_after_m6_z": [
+     20.0
+    ]
+   },
+   "travel": {
+    "lo": [
+     0.0,
+     0.0,
+     -5.15
+    ],
+    "hi": [
+     53.513,
+     57.038,
+     20.0
+    ]
+   },
+   "by_tool": {
+    "1": {
+     "maxdepth_cut": 2.6,
+     "min_z": -5.15,
+     "max_f": 1200.0,
+     "shank": -9,
+     "slot_depth_max": 0.4333,
+     "worst": [
+      [
+       2.6,
+       0.6,
+       1200.0,
+       406
+      ],
+      [
+       0.433,
+       3.141,
+       500.0,
+       236
+      ],
+      [
+       0.433,
+       3.134,
+       500.0,
+       39
+      ],
+      [
+       0.431,
+       2.987,
+       500.0,
+       65
+      ],
+      [
+       0.431,
+       2.987,
+       500.0,
+       152
+      ]
+     ]
+    }
+   },
+   "n_issues": 0
+  }
+ ],
+ "parts": [
+  {
+   "overcut_top_cells": 195,
+   "overcut_top_max_xy_mm": 0.05,
+   "overcut_top_beyond_grid_cells": 0,
+   "overcut_top_beyond_grid_max_z": 0.0,
+   "overcut_bot_cells": 0,
+   "overcut_bot_beyond_grid_cells": 0,
+   "overcut_bot_beyond_grid_max_z": 0.0,
+   "material_where_none_cells": 140,
+   "material_where_none_max_xy_mm": 0.05,
+   "leftover_blobs": [],
+   "top_left_above_design_max": 0.115,
+   "top_left_above_design_p99": 0.015,
+   "top_above_design_blobs": [
+    {
+     "mm2": 0.96,
+     "max_dz": 0.115,
+     "at": [
+      9.58,
+      41.63
+     ],
+     "design_z": 2.032
+    },
+    {
+     "mm2": 0.96,
+     "max_dz": 0.115,
+     "at": [
+      14.58,
+      35.13
+     ],
+     "design_z": 2.032
+    },
+    {
+     "mm2": 0.96,
+     "max_dz": 0.115,
+     "at": [
+      19.58,
+      41.63
+     ],
+     "design_z": 2.032
+    }
+   ],
+   "bot_material_below_design_min": 0.0,
+   "holes_not_through_cells": 0,
+   "outline_ring_material_cells": 0,
+   "outline_ring_cells": 6924,
+   "kind": "leaf",
+   "matched": "R",
+   "rotk": 1,
+   "tx": 14.567,
+   "ty": 47.11,
+   "xor_cells": 335,
+   "runner_up": [
+    [
+     2893,
+     "L",
+     3
+    ],
+    [
+     152694,
+     "R",
+     3
+    ]
+   ],
+   "centroid": [
+    14.54,
+    35.48
+   ],
+   "area_mm2": 494.67
+  },
+  {
+   "overcut_top_cells": 195,
+   "overcut_top_max_xy_mm": 0.05,
+   "overcut_top_beyond_grid_cells": 0,
+   "overcut_top_beyond_grid_max_z": 0.0,
+   "overcut_bot_cells": 0,
+   "overcut_bot_beyond_grid_cells": 0,
+   "overcut_bot_beyond_grid_max_z": 0.0,
+   "material_where_none_cells": 140,
+   "material_where_none_max_xy_mm": 0.05,
+   "leftover_blobs": [],
+   "top_left_above_design_max": 0.115,
+   "top_left_above_design_p99": 0.015,
+   "top_above_design_blobs": [
+    {
+     "mm2": 0.96,
+     "max_dz": 0.115,
+     "at": [
+      37.58,
+      25.57
+     ],
+     "design_z": 2.032
+    },
+    {
+     "mm2": 0.96,
+     "max_dz": 0.115,
+     "at": [
+      42.58,
+      32.07
+     ],
+     "design_z": 2.032
+    },
+    {
+     "mm2": 0.96,
+     "max_dz": 0.115,
+     "at": [
+      47.58,
+      25.57
+     ],
+     "design_z": 2.032
+    }
+   ],
+   "bot_material_below_design_min": 0.0,
+   "holes_not_through_cells": 0,
+   "outline_ring_material_cells": 0,
+   "outline_ring_cells": 6924,
+   "kind": "leaf",
+   "matched": "R",
+   "rotk": 3,
+   "tx": 42.567,
+   "ty": 20.09,
+   "xor_cells": 335,
+   "runner_up": [
+    [
+     2893,
+     "L",
+     1
+    ],
+    [
+     152694,
+     "R",
+     1
+    ]
+   ],
+   "centroid": [
+    42.54,
+    31.72
+   ],
+   "area_mm2": 494.67
+  }
+ ],
+ "islands": [
+  {
+   "label": 2,
+   "mm2": 494.67
+  },
+  {
+   "label": 3,
+   "mm2": 494.67
+  }
+ ],
+ "seconds": 17686.4
+}

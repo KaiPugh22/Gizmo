@@ -1,0 +1,110 @@
+[
+ {
+  "fan": "fan folded",
+  "past_in_deg": 0,
+  "least_to_crown": 99,
+  "part": null,
+  "crown_part": null,
+  "to_left_wing_at_its_in_pose": 5.02,
+  "part_l": "blade_lower"
+ },
+ {
+  "fan": "fan folded",
+  "past_in_deg": 1,
+  "least_to_crown": 99,
+  "part": null,
+  "crown_part": null,
+  "to_left_wing_at_its_in_pose": 5.95,
+  "part_l": "blade_lower"
+ },
+ {
+  "fan": "fan folded",
+  "past_in_deg": 2,
+  "least_to_crown": 99,
+  "part": null,
+  "crown_part": null,
+  "to_left_wing_at_its_in_pose": 6.88,
+  "part_l": "blade_lower"
+ },
+ {
+  "fan": "fan folded",
+  "past_in_deg": 3,
+  "least_to_crown": 99,
+  "part": null,
+  "crown_part": null,
+  "to_left_wing_at_its_in_pose": 7.79,
+  "part_l": "blade_lower"
+ },
+ {
+  "fan": "fan folded",
+  "past_in_deg": 5,
+  "least_to_crown": 99,
+  "part": null,
+  "crown_part": null,
+  "to_left_wing_at_its_in_pose": 9.57,
+  "part_l": "blade_lower"
+ },
+ {
+  "fan": "fan folded",
+  "past_in_deg": 7.5,
+  "least_to_crown": 99,
+  "part": null,
+  "crown_part": null,
+  "to_left_wing_at_its_in_pose": 11.68,
+  "part_l": "blade_lower"
+ },
+ {
+  "fan": "fan spread",
+  "past_in_deg": 0,
+  "least_to_crown": 99,
+  "part": null,
+  "crown_part": null,
+  "to_left_wing_at_its_in_pose": 12.99,
+  "part_l": "blade_middle"
+ },
+ {
+  "fan": "fan spread",
+  "past_in_deg": 1,
+  "least_to_crown": 99,
+  "part": null,
+  "crown_part": null,
+  "to_left_wing_at_its_in_pose": 14.59,
+  "part_l": "blade_middle"
+ },
+ {
+  "fan": "fan spread",
+  "past_in_deg": 2,
+  "least_to_crown": 99,
+  "part": null,
+  "crown_part": null,
+  "to_left_wing_at_its_in_pose": 16.32,
+  "part_l": "blade_middle"
+ },
+ {
+  "fan": "fan spread",
+  "past_in_deg": 3,
+  "least_to_crown": 99,
+  "part": null,
+  "crown_part": null,
+  "to_left_wing_at_its_in_pose": 18.13,
+  "part_l": "blade_middle"
+ },
+ {
+  "fan": "fan spread",
+  "past_in_deg": 5,
+  "least_to_crown": 99,
+  "part": null,
+  "crown_part": null,
+  "to_left_wing_at_its_in_pose": 21.93,
+  "part_l": "blade_middle"
+ },
+ {
+  "fan": "fan spread",
+  "past_in_deg": 7.5,
+  "least_to_crown": 13.83,
+  "part": "blade_leading",
+  "crown_part": "master/eye_front (oak)",
+  "to_left_wing_at_its_in_pose": 26.63,
+  "part_l": "blade_middle"
+ }
+]

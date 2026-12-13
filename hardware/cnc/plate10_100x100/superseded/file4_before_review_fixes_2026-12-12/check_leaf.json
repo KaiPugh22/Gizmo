@@ -1,0 +1,759 @@
+{
+ "job": "the left wing leaf from the rest of the 100 x 100 plate, file 4 (4A, 4A2 optional, 4B)",
+ "plate": [
+  101.8,
+  100.0,
+  10.3
+ ],
+ "part": "hardware/cad/wings/step/left/leaf_alu_L.step",
+ "reading": "Kai 2026-12-12: the flat strip with countersunk holes and a big hole is the left leaf, leaf_alu_L. The STEP has three countersunk 3.4 holes, not four, a 4.1 sleeve bore and a 12.4 window",
+ "state": {
+  "how": "files 1 and 2 simulated front up on a 0.050 grid, the plate turned like a page (X -> 101.80 - X), file 3 simulated rear up; every piece of metal not joined to the plate border lifted out",
+  "lifted_out": [
+   {
+    "area_mm2": 1579.6,
+    "x": [
+     36.2,
+     95.1
+    ],
+    "y": [
+     44.7,
+     78.5
+    ]
+   },
+   {
+    "area_mm2": 699.8,
+    "x": [
+     43.3,
+     94.8
+    ],
+    "y": [
+     12.5,
+     43.9
+    ]
+   },
+   {
+    "area_mm2": 699.7,
+    "x": [
+     8.8,
+     40.2
+    ],
+    "y": [
+     12.5,
+     64.0
+    ]
+   }
+  ],
+  "foil_under_file3_freeing_slot": {
+   "area_mm2": 26.68,
+   "thickest_mm": 0.1,
+   "x": [
+    33.0,
+    98.2
+   ],
+   "y": [
+    41.6,
+    81.6
+   ],
+   "reading": "taken as gone: torn when the cap was lifted, or scored through as README File 3 says"
+  },
+  "rapids_of_files_1_to_3": {
+   "file1": {
+    "rapid_xy_below_2": 0,
+    "rapid_end_below_1": 0
+   },
+   "file2": {
+    "rapid_xy_below_2": 0,
+    "rapid_end_below_1": 0
+   },
+   "file3": {
+    "rapid_xy_below_2": 0,
+    "rapid_end_below_1": 0
+   }
+  }
+ },
+ "corners": [
+  {
+   "corner": "back-left",
+   "long_side_along": "X",
+   "turns": "0 or 2",
+   "leaf_x": [
+    1.0,
+    42.0
+   ],
+   "leaf_y": [
+    83.0,
+    99.0
+   ],
+   "share_on_full_metal": 1.0,
+   "fits": true,
+   "least_gap_to_metal_not_full_mm": 3.8
+  },
+  {
+   "corner": "back-left",
+   "long_side_along": "Y",
+   "turns": "1 or 3",
+   "leaf_x": [
+    1.0,
+    17.0
+   ],
+   "leaf_y": [
+    58.0,
+    99.0
+   ],
+   "share_on_full_metal": 0.811,
+   "fits": false,
+   "least_gap_to_metal_not_full_mm": 0.0
+  },
+  {
+   "corner": "back-right",
+   "long_side_along": "X",
+   "turns": "0 or 2",
+   "leaf_x": [
+    59.8,
+    100.8
+   ],
+   "leaf_y": [
+    83.0,
+    99.0
+   ],
+   "share_on_full_metal": 1.0,
+   "fits": true,
+   "least_gap_to_metal_not_full_mm": 0.15
+  },
+  {
+   "corner": "back-right",
+   "long_side_along": "Y",
+   "turns": "1 or 3",
+   "leaf_x": [
+    84.8,
+    100.8
+   ],
+   "leaf_y": [
+    58.0,
+    99.0
+   ],
+   "share_on_full_metal": 0.477,
+   "fits": false,
+   "least_gap_to_metal_not_full_mm": 0.0
+  },
+  {
+   "corner": "front-left",
+   "long_side_along": "X",
+   "turns": "0 or 2",
+   "leaf_x": [
+    1.0,
+    42.0
+   ],
+   "leaf_y": [
+    1.0,
+    17.0
+   ],
+   "share_on_full_metal": 0.735,
+   "fits": false,
+   "least_gap_to_metal_not_full_mm": 0.0
+  },
+  {
+   "corner": "front-left",
+   "long_side_along": "Y",
+   "turns": "1 or 3",
+   "leaf_x": [
+    1.0,
+    17.0
+   ],
+   "leaf_y": [
+    1.0,
+    42.0
+   ],
+   "share_on_full_metal": 0.764,
+   "fits": false,
+   "least_gap_to_metal_not_full_mm": 0.0
+  },
+  {
+   "corner": "front-right",
+   "long_side_along": "X",
+   "turns": "0 or 2",
+   "leaf_x": [
+    59.8,
+    100.8
+   ],
+   "leaf_y": [
+    1.0,
+    17.0
+   ],
+   "share_on_full_metal": 0.566,
+   "fits": false,
+   "least_gap_to_metal_not_full_mm": 0.0
+  },
+  {
+   "corner": "front-right",
+   "long_side_along": "Y",
+   "turns": "1 or 3",
+   "leaf_x": [
+    84.8,
+    100.8
+   ],
+   "leaf_y": [
+    1.0,
+    42.0
+   ],
+   "share_on_full_metal": 0.453,
+   "fits": false,
+   "least_gap_to_metal_not_full_mm": 0.0
+  }
+ ],
+ "chosen": {
+  "corner": "back-left",
+  "long_side_along": "X",
+  "turns": "0 or 2",
+  "leaf_x": [
+   1.0,
+   42.0
+  ],
+  "leaf_y": [
+   83.0,
+   99.0
+  ],
+  "share_on_full_metal": 1.0,
+  "fits": true,
+  "least_gap_to_metal_not_full_mm": 3.8
+ },
+ "placement": {
+  "corner": "back-left",
+  "turn": 0,
+  "leaf_x": [
+   1.0,
+   42.0
+  ],
+  "leaf_y": [
+   83.0,
+   99.0
+  ],
+  "plate_left_outside_mm": 1.0,
+  "facing_depth_mm": 6.7,
+  "leaf_top_z": -6.7,
+  "pocket": {
+   "x": [
+    -4.025,
+    47.075
+   ],
+   "y": [
+    77.925,
+    100.0
+   ],
+   "levels": [
+    -1.675,
+    -3.35,
+    -5.025,
+    -6.7
+   ],
+   "rows": 54,
+   "step": 0.363
+  }
+ },
+ "touch_off": {
+  "at": [
+   55,
+   91
+  ],
+  "clear_mm": 7.95
+ },
+ "programs": {
+  "A": "hardware/cnc/plate10_100x100/nc/plate10_4_REAR_UP_file4A_left_leaf_face_bores_window_holes_csk_T1_T3.cnc",
+  "A2": "hardware/cnc/plate10_100x100/nc/plate10_4_REAR_UP_file4A2_OPTIONAL_open_sleeve_bore_to_4.14_T1.cnc",
+  "B": "hardware/cnc/plate10_100x100/nc/plate10_4_REAR_UP_file4B_left_leaf_outline_LAST_T1.cnc",
+  "ALL": "hardware/cnc/plate10_100x100/nc/plate10_4_REAR_UP_file4_ALL_IN_ONE_left_leaf_T1_T3_then_T1_outline_LAST.cnc"
+ },
+ "extents": {
+  "A": {
+   "cut_x": [
+    -4.03,
+    47.08
+   ],
+   "cut_y": [
+    77.92,
+    104.02
+   ],
+   "deepest_z": -10.45
+  },
+  "A2": {
+   "cut_x": [
+    5.94,
+    10.07
+   ],
+   "cut_y": [
+    88.93,
+    93.07
+   ],
+   "deepest_z": -10.45
+  },
+  "B": {
+   "cut_x": [
+    -3.52,
+    46.52
+   ],
+   "cut_y": [
+    78.47,
+    103.52
+   ],
+   "deepest_z": -10.45
+  },
+  "ALL": {
+   "cut_x": [
+    -4.03,
+    47.08
+   ],
+   "cut_y": [
+    77.92,
+    104.02
+   ],
+   "deepest_z": -10.45
+  }
+ },
+ "time_min": {
+  "A": {
+   "cutting": 26.6,
+   "tool_loads": 2
+  },
+  "A2": {
+   "cutting": 0.7,
+   "tool_loads": 1
+  },
+  "B": {
+   "cutting": 12.2,
+   "tool_loads": 1
+  },
+  "ALL": {
+   "cutting": 38.8,
+   "tool_loads": 3
+  }
+ },
+ "problems": [],
+ "checks": {
+  "rules": {
+   "A": {
+    "bad_comment_lines": [],
+    "semicolons": 0,
+    "fastest_xy_feed": 1200.0,
+    "fastest_z_rate": 600.0,
+    "z_too_fast": 0,
+    "down_after_M6_before_XY": [],
+    "rapid_ending_under_Z1": [],
+    "furthest_past_edge_mm": 2.4375,
+    "lowest_z": -10.45
+   },
+   "A2": {
+    "bad_comment_lines": [],
+    "semicolons": 0,
+    "fastest_xy_feed": 600.0,
+    "fastest_z_rate": 600.0,
+    "z_too_fast": 0,
+    "down_after_M6_before_XY": [],
+    "rapid_ending_under_Z1": [],
+    "furthest_past_edge_mm": 0.0,
+    "lowest_z": -10.45
+   },
+   "B": {
+    "bad_comment_lines": [],
+    "semicolons": 0,
+    "fastest_xy_feed": 1200.0,
+    "fastest_z_rate": 200.0,
+    "z_too_fast": 0,
+    "down_after_M6_before_XY": [],
+    "rapid_ending_under_Z1": [],
+    "furthest_past_edge_mm": 1.9375,
+    "lowest_z": -10.45
+   },
+   "ALL": {
+    "bad_comment_lines": [],
+    "semicolons": 0,
+    "fastest_xy_feed": 1200.0,
+    "fastest_z_rate": 600.0,
+    "z_too_fast": 0,
+    "down_after_M6_before_XY": [],
+    "rapid_ending_under_Z1": [],
+    "furthest_past_edge_mm": 2.4375,
+    "lowest_z": -10.45,
+    "proof": {
+     "moves": 1670,
+     "same_as": "4A then 4B, move for move, feeds included",
+     "code_lines_match": true
+    }
+   },
+   "travel": "block1 holes_nc.check_travel passed every file before it was written: every point of every move over the plate plus 2.5 in X and 4.5 in Y, Z from +20 to -10.50",
+   "off_plate_limits": {
+    "all_files_mm": 2.438,
+    "outline_file_4B_mm": 2.0,
+    "reading": "a tool centre past a plate edge, the facing up to the reviewed 0.85 clear of the face, the outline its outer channel loop"
+   }
+  },
+  "leaf_joined": [
+   {
+    "stage": "after 4A",
+    "leaf_joined_to_the_frame": true
+   },
+   {
+    "stage": "after 4B channel and finishing lap",
+    "leaf_joined_to_the_frame": true
+   },
+   {
+    "stage": "after freeing lap 1 of 5",
+    "leaf_joined_to_the_frame": true
+   },
+   {
+    "stage": "after freeing lap 2 of 5",
+    "leaf_joined_to_the_frame": true
+   },
+   {
+    "stage": "after freeing lap 3 of 5",
+    "leaf_joined_to_the_frame": true
+   },
+   {
+    "stage": "after freeing lap 4 of 5",
+    "leaf_joined_to_the_frame": true
+   },
+   {
+    "stage": "after freeing lap 5 of 5",
+    "leaf_joined_to_the_frame": false
+   }
+  ],
+  "rapids": {
+   "how": "each file run on the real plate in order (4A, 4B; 4A2 on the plate after 4A); before each rapid the cuts so far are swept in, then the tip must clear the metal under the bit and within 0.3 round it by 0.3; straight lifts out of the bit own cut are counted, not judged",
+   "judged": 28,
+   "straight_lifts": 31,
+   "least_clearance_mm": 2.0,
+   "under_the_limit": []
+  },
+  "finished_leaf": {
+   "how": "4A then 4B simulated on the real plate from the posted files, the leaf read from leaf_alu_L.step and placed through the same frame; one cell of give at walls, 0.05 grid",
+   "overcut_cells": 0,
+   "overcut_worst_mm": 0.0,
+   "material_left_T1_could_reach_cells": 0,
+   "faced_top_left_max_mm": 0.0,
+   "leaf_thickness_on_its_flat_top_mm": [
+    3.6,
+    3.6
+   ],
+   "leaf_underside_cut_from_below_cells": 0,
+   "countersink_left_max_mm": 0.1,
+   "countersink_overcut_max_mm": 0.036,
+   "countersink_lip_note": "T3 cone 1.54, countersinks 1.7 deep: the last circle runs 0.10 inside the cone so the shank stays clear, leaving a ring about 0.1 thick where the countersink meets the hole, as on the reviewed leaves (0.107 there). Accepted; on the 4B AFTER line",
+   "outline_not_through_cells": 0,
+   "openings_not_through_cells": 0,
+   "openings": "1 bore, 1 window, 3 holes",
+   "openings_found": [
+    {
+     "kind": "bore",
+     "designed_d": 4.1,
+     "at": [
+      8.0,
+      91.0
+     ],
+     "found_centre_error_mm": 0.0,
+     "simulated_least_dia": 4.1
+    },
+    {
+     "kind": "window",
+     "designed_d": 12.4,
+     "at": [
+      32.0,
+      91.0
+     ],
+     "found_centre_error_mm": 0.0,
+     "simulated_least_dia": 12.4
+    },
+    {
+     "kind": "hole",
+     "designed_d": 3.4,
+     "at": [
+      13.5,
+      86.0
+     ],
+     "found_centre_error_mm": 0.0,
+     "simulated_least_dia": 3.394
+    },
+    {
+     "kind": "hole",
+     "designed_d": 3.4,
+     "at": [
+      20.0,
+      91.0
+     ],
+     "found_centre_error_mm": 0.0,
+     "simulated_least_dia": 3.394
+    },
+    {
+     "kind": "hole",
+     "designed_d": 3.4,
+     "at": [
+      13.5,
+      96.0
+     ],
+     "found_centre_error_mm": 0.0,
+     "simulated_least_dia": 3.394
+    }
+   ],
+   "countersink_tip_passes": [
+    [
+     0.2,
+     3.15
+    ],
+    [
+     0.4,
+     2.95
+    ],
+    [
+     0.6,
+     2.75
+    ],
+    [
+     0.8,
+     2.55
+    ],
+    [
+     1.0,
+     2.35
+    ],
+    [
+     1.2,
+     2.15
+    ],
+    [
+     1.4,
+     1.95
+    ],
+    [
+     1.498,
+     1.853
+    ],
+    [
+     1.7,
+     1.55
+    ]
+   ],
+   "A2_optional": {
+    "bore_least_dia_after": 4.159,
+    "cuts_away_from_the_bore_cells": 0
+   }
+  },
+  "nothing_else_cut": {
+   "how": "every cell whose metal top went down, against the facing pocket (the leaf outline grown 5.075, open to the left and back edges) with two cells of give",
+   "cells_cut_outside": 0,
+   "cut_area_mm2": 1035.4
+  },
+  "pieces_at_the_end": {
+   "how": "every piece of metal at the end not joined to the plate border, 0.05 cells, diagonal neighbours joined",
+   "loose_pieces": 2,
+   "the_leaf_is_one_of_them": true,
+   "other_loose_mm2": [
+    0.0025
+   ],
+   "specks_under_0.05_mm2_listed_not_failed": 1
+  },
+  "tape": {
+   "under_the_leaf_when_freed_mm2": 497.4,
+   "under_the_frame_after_mm2": 3873.3,
+   "under_the_frame_before_file4_mm2": 4784.3,
+   "note": "the leaf underside, its openings out, is the plate front face on the tape from file 3; no clamps. The reviewed 5 mm leaves were freed on about 490 mm2 each"
+  },
+  "touch_off": {
+   "at": [
+    55,
+    91
+   ],
+   "how": "uncut rear face with nothing cut under it, within 3 of the spot, before and after every file 4 cut",
+   "uncut_within_3_mm_at_the_end": true,
+   "nearest_cut_mm": 7.95,
+   "off_edges_mm": [
+    55,
+    46.8,
+    91,
+    9.0
+   ]
+  },
+  "feed_load": {
+   "facing_levels": {
+    "n": 4,
+    "depth_mm": 1.675,
+    "floor": -6.7,
+    "step_mm": 0.363,
+    "preset": "T1 aluminium adaptive F690, one level up to 2.0, depth x step 0.608"
+   },
+   "wall_slot": {
+    "per_level": [
+     {
+      "level": 1,
+      "passes": 10,
+      "most_cut_in_one_pass_mm": 0.1675,
+      "steps_down_least_off_plate_mm": 0.85
+     },
+     {
+      "level": 2,
+      "passes": 10,
+      "most_cut_in_one_pass_mm": 0.1675,
+      "steps_down_least_off_plate_mm": 0.85
+     },
+     {
+      "level": 3,
+      "passes": 10,
+      "most_cut_in_one_pass_mm": 0.1675,
+      "steps_down_least_off_plate_mm": 0.85
+     },
+     {
+      "level": 4,
+      "passes": 10,
+      "most_cut_in_one_pass_mm": 0.1675,
+      "steps_down_least_off_plate_mm": 0.85
+     }
+    ],
+    "preset": "T1 aluminium slot, 0.2 a level, F500, full width",
+    "measured_level_1": {
+     "widest_side_cut_over_1mm": 3.252,
+     "at": [
+      26.79,
+      79.51
+     ],
+     "line": 33,
+     "metal_removed_mm2": 198.3,
+     "travel_mm": 693.5
+    }
+   },
+   "rows_and_links": {
+    "measured_level_1": {
+     "widest_side_cut_over_1mm": 0.375,
+     "at": [
+      12.22,
+      100.54
+     ],
+     "line": 79,
+     "metal_removed_mm2": 829.0,
+     "travel_mm": 2632.1
+    },
+    "depth_x_widest_mm2": 0.6281,
+    "limit_mm2": 0.6688
+   },
+   "level_1_metal_left_inside_the_pocket_mm2": 0.0,
+   "holes_bore_window_countersinks_outline": "alu5_lib operations unchanged from the reviewed leaves job: helices 0.1 a turn F300 pecked every 0.5, the window 0.2 a level F500, countersinks 0.2 a step F600, the channel 0.2 a lap F500, freeing laps 0.2 a step F500"
+  },
+  "zero_offset_audit": {
+   "how": "4A, 4A2 and 4B replayed in order on the real plate (the state files 1-3 left, 0.1 grid) with the zero off by each offset (X, Y, Z; Z -0.5 = touched off 0.5 low): the existing cuts stay put, the new files move. Every rapid but a straight lift judged against the metal at that moment, every straight Z feed down against the metal over its tip (more than 0.1 fails), T3 shank tracked",
+   "runs": [
+    {
+     "offset": [
+      0.5,
+      0,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "rapid_least_clearance_mm": 2.0,
+     "feed_plunges_into_metal": 0,
+     "T3_shank_least_mm": 0.113,
+     "worst": []
+    },
+    {
+     "offset": [
+      -0.5,
+      0,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "rapid_least_clearance_mm": 2.0,
+     "feed_plunges_into_metal": 0,
+     "T3_shank_least_mm": 0.113,
+     "worst": []
+    },
+    {
+     "offset": [
+      0,
+      0.5,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "rapid_least_clearance_mm": 2.0,
+     "feed_plunges_into_metal": 0,
+     "T3_shank_least_mm": 0.113,
+     "worst": []
+    },
+    {
+     "offset": [
+      0,
+      -0.5,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "rapid_least_clearance_mm": 2.0,
+     "feed_plunges_into_metal": 0,
+     "T3_shank_least_mm": 0.113,
+     "worst": []
+    },
+    {
+     "offset": [
+      0,
+      0,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "rapid_least_clearance_mm": 1.5,
+     "feed_plunges_into_metal": 0,
+     "T3_shank_least_mm": 0.113,
+     "worst": []
+    },
+    {
+     "offset": [
+      0.5,
+      0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "rapid_least_clearance_mm": 1.5,
+     "feed_plunges_into_metal": 0,
+     "T3_shank_least_mm": 0.113,
+     "worst": []
+    },
+    {
+     "offset": [
+      -0.5,
+      -0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "rapid_least_clearance_mm": 1.5,
+     "feed_plunges_into_metal": 0,
+     "T3_shank_least_mm": 0.113,
+     "worst": []
+    },
+    {
+     "offset": [
+      0.5,
+      -0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "rapid_least_clearance_mm": 1.5,
+     "feed_plunges_into_metal": 0,
+     "T3_shank_least_mm": 0.113,
+     "worst": []
+    },
+    {
+     "offset": [
+      -0.5,
+      0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "rapid_least_clearance_mm": 1.5,
+     "feed_plunges_into_metal": 0,
+     "T3_shank_least_mm": 0.113,
+     "worst": []
+    }
+   ],
+   "problems": []
+  },
+  "T3_shank_least_clearance_mm": 0.093,
+  "reach": {
+   "T1": "deepest Z-10.45, flute 12, sticks out 20: the collet nut stays 9.55 over the rear face, no clamps",
+   "T3": "deepest tip 1.70 under the faced floor, cone 1.54"
+  }
+ },
+ "programs_written": true
+}

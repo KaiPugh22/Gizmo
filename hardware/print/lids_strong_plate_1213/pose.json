@@ -1,0 +1,64 @@
+{
+ "upper": {
+  "candidates": [
+   {
+    "end": "-x down",
+    "bed_contact_mm2": 26.0,
+    "height": 53.2,
+    "xy": [
+     30.63,
+     28.22
+    ]
+   },
+   {
+    "end": "+x down",
+    "bed_contact_mm2": 39.8,
+    "height": 53.2,
+    "xy": [
+     30.63,
+     28.22
+    ]
+   }
+  ],
+  "chosen": {
+   "end": "+x down",
+   "bed_contact_mm2": 39.8,
+   "height": 53.2,
+   "xy": [
+    30.63,
+    28.22
+   ]
+  }
+ },
+ "lower": {
+  "candidates": [
+   {
+    "end": "-x down",
+    "bed_contact_mm2": 12.9,
+    "height": 62.55,
+    "xy": [
+     28.67,
+     23.02
+    ]
+   },
+   {
+    "end": "+x down",
+    "bed_contact_mm2": 53.5,
+    "height": 62.55,
+    "xy": [
+     28.67,
+     23.02
+    ]
+   }
+  ],
+  "chosen": {
+   "end": "+x down",
+   "bed_contact_mm2": 53.5,
+   "height": 62.55,
+   "xy": [
+    28.67,
+    23.02
+   ]
+  }
+ }
+}

@@ -32,12 +32,28 @@ card_check: card_check.cpp $(CARD_SRC)/crown_cards.cpp
 cards: card_check
 	python3 compare_cards.py
 
-check: dsp_check fft_check card_check
+# The wing limits, clamp and assembly hold in src/actuators.cpp (docs/wings-assembly.md). The shipped sources are
+# copied beside a stand-in board_drivers.h, so their quoted includes find it instead of the real one.
+WING_SRC := ../../src
+wings_check: wings_check.cpp $(WING_SRC)/actuators.cpp $(WING_SRC)/actuators.h $(WING_SRC)/config.h $(WING_SRC)/phase.h wings_stubs/board_drivers.h
+	mkdir -p wings_build
+	cp $(WING_SRC)/actuators.cpp $(WING_SRC)/actuators.h $(WING_SRC)/config.h $(WING_SRC)/phase.h wings_stubs/board_drivers.h wings_build/
+	$(CXX) $(CXXFLAGS) -Iwings_build -Iwings_stubs -o $@ wings_check.cpp wings_build/actuators.cpp
+
+# The eye's roles, limits, clamp and poses in src/actuators.cpp (docs/eye-orientation.md), built the same way.
+eye_check: eye_check.cpp $(WING_SRC)/actuators.cpp $(WING_SRC)/actuators.h $(WING_SRC)/config.h $(WING_SRC)/phase.h wings_stubs/board_drivers.h
+	mkdir -p eye_build
+	cp $(WING_SRC)/actuators.cpp $(WING_SRC)/actuators.h $(WING_SRC)/config.h $(WING_SRC)/phase.h wings_stubs/board_drivers.h eye_build/
+	$(CXX) $(CXXFLAGS) -Ieye_build -Iwings_stubs -o $@ eye_check.cpp eye_build/actuators.cpp -lm
+
+check: dsp_check fft_check card_check wings_check eye_check
 	./fft_check
+	./wings_check
+	./eye_check
 	python3 compare_cards.py
 
 clean:
-	rm -f dsp_check fft_check card_check
-	rm -rf pgm
+	rm -f dsp_check fft_check card_check wings_check eye_check
+	rm -rf pgm wings_build eye_build
 
 .PHONY: clean check cards

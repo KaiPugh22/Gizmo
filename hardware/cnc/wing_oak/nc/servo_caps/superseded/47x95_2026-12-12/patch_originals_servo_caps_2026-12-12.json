@@ -1,0 +1,88 @@
+{
+ "this_run": {
+  "servo_caps_TOP": {
+   "lines": 19691,
+   "md5_before": "1b4bba380eab35fb3ed1609b8ba65fde",
+   "converted": 0,
+   "setter_lines": [],
+   "lines_changed": 0,
+   "status": "already patched, nothing to change"
+  },
+  "servo_caps_BOTTOM_page": {
+   "lines": 45053,
+   "md5_before": "ba136a778ed3ee1b0a3d0fc3953b7be5",
+   "converted": 0,
+   "setter_lines": [],
+   "lines_changed": 0,
+   "status": "already patched, nothing to change"
+  },
+  "servo_caps_BOTTOM_engrave": {
+   "lines": 1812,
+   "md5_before": "7de5c0568b95d17ea6cd7277c70c3330",
+   "converted": 0,
+   "setter_lines": [],
+   "lines_changed": 0,
+   "status": "already patched, nothing to change"
+  },
+  "servo_caps_BOTTOM_outline": {
+   "lines": 26429,
+   "md5_before": "c46290a9f38af42502e154f5bf14444a",
+   "converted": 0,
+   "setter_lines": [],
+   "lines_changed": 0,
+   "status": "already patched, nothing to change"
+  }
+ },
+ "against_the_backups": {
+  "servo_caps_TOP": {
+   "lines": 19691,
+   "same_line_count": true,
+   "backup": "nc/servo_caps/superseded/servo_caps_TOP_before_patch_2026-12-12.cnc",
+   "md5_before": "69a2a84188540274b10cbd8ba2a8610c",
+   "md5_now": "1b4bba380eab35fb3ed1609b8ba65fde",
+   "rapids_made_feeds": 85,
+   "setter_lines": [],
+   "lines_changed": 168,
+   "minutes_before": 27.0,
+   "minutes_now": 27.7
+  },
+  "servo_caps_BOTTOM_page": {
+   "lines": 45053,
+   "same_line_count": true,
+   "backup": "nc/servo_caps/superseded/servo_caps_BOTTOM_page_before_patch_2026-12-12.cnc",
+   "md5_before": "17157b4c2b09c939f6f92946779ad06d",
+   "md5_now": "ba136a778ed3ee1b0a3d0fc3953b7be5",
+   "rapids_made_feeds": 209,
+   "setter_lines": [],
+   "lines_changed": 521,
+   "minutes_before": 39.0,
+   "minutes_now": 40.0
+  },
+  "servo_caps_BOTTOM_engrave": {
+   "lines": 1812,
+   "same_line_count": true,
+   "backup": "nc/servo_caps/superseded/servo_caps_BOTTOM_engrave_before_patch_2026-12-12.cnc",
+   "md5_before": "acf4441f5e4ca57577db2031d2a129bd",
+   "md5_now": "7de5c0568b95d17ea6cd7277c70c3330",
+   "rapids_made_feeds": 0,
+   "setter_lines": [
+    24
+   ],
+   "lines_changed": 1,
+   "minutes_before": 3.8,
+   "minutes_now": 3.8
+  },
+  "servo_caps_BOTTOM_outline": {
+   "lines": 26429,
+   "same_line_count": true,
+   "backup": "nc/servo_caps/superseded/servo_caps_BOTTOM_outline_before_patch_2026-12-12.cnc",
+   "md5_before": "72a045bbf1da13a730fd951a206f1ecd",
+   "md5_now": "c46290a9f38af42502e154f5bf14444a",
+   "rapids_made_feeds": 426,
+   "setter_lines": [],
+   "lines_changed": 637,
+   "minutes_before": 27.9,
+   "minutes_now": 29.4
+  }
+ }
+}

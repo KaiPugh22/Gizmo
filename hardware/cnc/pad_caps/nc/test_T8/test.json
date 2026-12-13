@@ -1,0 +1,166 @@
+{
+ "job": "test",
+ "stock": [
+  28.0,
+  28.0,
+  8.0
+ ],
+ "faced_after_top": 7.5,
+ "least_blank": [
+  27.35,
+  27.35
+ ],
+ "caps": [
+  {
+   "n": 1,
+   "x": 14.0,
+   "y": 14.0,
+   "t": 4.3,
+   "name": "cap 4.3"
+  }
+ ],
+ "top": {
+  "bores": [
+   {
+    "cap": 1,
+    "deep": 5.0,
+    "past": 0.7
+   }
+  ],
+  "rings": [
+   {
+    "cap": 1,
+    "deep": 2.3
+   }
+  ],
+  "face": 0.5
+ },
+ "bottom": {
+  "face": 3.2,
+  "face_levels": [
+   -0.8,
+   -1.6,
+   -2.4,
+   -3.2
+  ],
+  "face_step": 1.2,
+  "pocket": null,
+  "free_levels": [
+   0.6,
+   1.2,
+   2.7
+  ],
+  "safe": -1.2
+ },
+ "programs": [
+  "nc/test_T8/pad_caps_test_1_TOP.cnc",
+  "nc/test_T8/pad_caps_test_2_BOTTOM.cnc"
+ ],
+ "minutes": {
+  "top": 2.88,
+  "bottom": 4.68,
+  "top_cutting": 2.68,
+  "bottom_cutting": 4.57,
+  "with_tool_loads": 11.6
+ },
+ "tool_loads": {
+  "top": [
+   20,
+   3,
+   20
+  ],
+  "bottom": [
+   20
+  ]
+ },
+ "geometry": {
+  "pad_cap": {
+   "t": 4.3,
+   "d": 16.0,
+   "volume": 806.157
+  },
+  "pad_cap_centre": {
+   "t": 5.3,
+   "d": 16.0,
+   "volume": 998.139
+  },
+  "fillet": 0.6,
+  "hole_d": 3.4,
+  "csk_d": 6.4
+ },
+ "spacers": {
+  "height": 2.5,
+  "rects": [
+   [
+    -7.0,
+    28.0,
+    -7.0,
+    0.0
+   ],
+   [
+    -7.0,
+    0.0,
+    0.0,
+    28.0
+   ]
+  ],
+  "zones": [
+   {
+    "side": "1_TOP",
+    "id": "S",
+    "name": "spacer bar along the front arm",
+    "rect": [
+     -7.0,
+     28.0,
+     -7.0,
+     0.0
+    ],
+    "top": -5.5
+   },
+   {
+    "side": "1_TOP",
+    "id": "S",
+    "name": "spacer bar along the left arm",
+    "rect": [
+     -7.0,
+     0.0,
+     0.0,
+     28.0
+    ],
+    "top": -5.5
+   },
+   {
+    "side": "2_BOTTOM",
+    "id": "S",
+    "name": "spacer bar along the front arm",
+    "rect": [
+     -7.0,
+     28.0,
+     -7.0,
+     0.0
+    ],
+    "top": -5.0
+   },
+   {
+    "side": "2_BOTTOM",
+    "id": "S",
+    "name": "spacer bar along the left arm",
+    "rect": [
+     -7.0,
+     0.0,
+     0.0,
+     28.0
+    ],
+    "top": -5.0
+   }
+  ],
+  "low": [
+   7.5,
+   4.3
+  ]
+ },
+ "facing_load_worked_out": {
+  "side1": 0.143,
+  "side2": 0.096
+ }
+}

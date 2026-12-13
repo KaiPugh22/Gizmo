@@ -1,0 +1,29 @@
+{
+ "POS": {
+  "rack_print": [
+   0.0,
+   0.0
+  ],
+  "rack_print_2": [
+   30.0,
+   0.0
+  ]
+ },
+ "OVR": {
+  "rack_print": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "rack_print_2": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  }
+ },
+ "title": "Wing racks 2026-12-11, printed stand-ins for the aluminium rack, both wings (0.12 mm)"
+}

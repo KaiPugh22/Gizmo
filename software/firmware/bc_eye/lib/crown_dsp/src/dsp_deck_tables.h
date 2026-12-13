@@ -4,7 +4,7 @@
 // the tables dsp_deck.h declares extern.
 #pragma once
 
-#define DSP_DECK_TABLES_JSON_SHA256 "768f9e2f6e9cc5f8a9ad061fdf8d47d4cb64c893aae13d7ce5e1bd8435569543"
+#define DSP_DECK_TABLES_JSON_SHA256 "37c5629c363ecbdd27914aef7270a6f5fa006aef4044654e51e6a4724274b535"
 
 namespace dsp {
 

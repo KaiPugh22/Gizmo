@@ -1,0 +1,51 @@
+{
+ "title": "Lower eyelid alone, on its side (2026-12-13)",
+ "AT": [
+  128.0,
+  128.0
+ ],
+ "POS": {
+  "lower_lid_side": [
+   113.688,
+   96.725
+  ]
+ },
+ "OVR": {
+  "lower_lid_side": {
+   "enable_support": "1",
+   "support_type": "normal(auto)",
+   "support_style": "snug",
+   "support_on_build_plate_only": "1",
+   "support_threshold_angle": "25",
+   "support_top_z_distance": "0.24",
+   "support_interface_top_layers": "3",
+   "support_interface_spacing": "0.2",
+   "support_interface_pattern": "rectilinear",
+   "support_object_xy_distance": "0.5",
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "brim_object_gap": "0",
+   "seam_position": "back"
+  }
+ },
+ "BLOCKERS": {
+  "lower_lid_side": [
+   [
+    18.99,
+    26.64,
+    -0.2,
+    13.8,
+    3.6,
+    9.7
+   ],
+   [
+    18.99,
+    26.64,
+    58.3,
+    62.8,
+    3.6,
+    9.7
+   ]
+  ]
+ }
+}

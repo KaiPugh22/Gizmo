@@ -1,0 +1,48 @@
+{
+ "footprint_mm": [
+  27.3,
+  83.6,
+  10.0
+ ],
+ "floor": -8.0,
+ "skin": -9.0,
+ "through": -10.3,
+ "mounts": [
+  {
+   "name": "right mount",
+   "centre": [
+    13.65,
+    20.68
+   ],
+   "source": "hardware/cad/wings/step/mount.step"
+  },
+  {
+   "name": "left mount",
+   "centre": [
+    13.65,
+    62.88
+   ],
+   "source": "hardware/cad/wings/step/left/mount_L.step"
+  }
+ ],
+ "program": "hardware/cnc/wing_mount/nc/wing_mounts_x2_10mm_ONE_FILE_T1_T2_T1.cnc",
+ "time": "wing_mounts_x2_10mm_ONE_FILE_T1_T2_T1.cnc: 38.4 min",
+ "checks": {
+  "rapid_xy_below_2": 0,
+  "rapid_end_below_1": 0,
+  "outside_edge": 0,
+  "overcut_cells": 0,
+  "overcut_worst": 0.0,
+  "web_left_max": 0.0,
+  "web_left_p99": 0.0,
+  "mouth_wedge_cells": 192,
+  "mouth_wedge_mm2_each": 0.24,
+  "not_through_cells": 0,
+  "T1_deepest": -10.3,
+  "T2_off_the_lock": 0,
+  "T2_deepest": -1.5,
+  "zero_audit": "every XY rapid is at Z2 or higher and ends at Z1 or higher, over a flat plate: a zero off by +-0.5 in X and Y and 0.5 low leaves every rapid 0.5 clear of metal"
+ },
+ "problems": [],
+ "picture": "hardware/cnc/wing_mount/sheet_wing_mounts.png"
+}

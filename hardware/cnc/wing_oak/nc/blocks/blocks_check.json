@@ -1,0 +1,511 @@
+{
+ "job": "blocks",
+ "programs": [
+  "blocks_TOP.cnc",
+  "blocks_BOTTOM_page.cnc",
+  "blocks_BOTTOM_engrave.cnc",
+  "blocks_BOTTOM_outline.cnc"
+ ],
+ "blank": [
+  151.3,
+  86.0,
+  21.5
+ ],
+ "faced": [
+  0.5,
+  1.0
+ ],
+ "t3_in_counterbores": {
+  "t3_moves_below_face": 604,
+  "outside_a_counterbore": 0,
+  "bores": [
+   {
+    "what": "wing_block_R M3 clear, counterbored 6.4",
+    "bore_r": 3.2005,
+    "t3_orbit": 1.513,
+    "shank_edge_r": 3.1005,
+    "shank_clearance": 0.1,
+    "deepest_t3_z": -16.587
+   },
+   {
+    "what": "wing_block_R M3 clear, counterbored 6.4",
+    "bore_r": 3.2005,
+    "t3_orbit": 1.513,
+    "shank_edge_r": 3.1005,
+    "shank_clearance": 0.1,
+    "deepest_t3_z": -16.587
+   },
+   {
+    "what": "wing_block_L M3 clear, counterbored 6.4",
+    "bore_r": 3.2005,
+    "t3_orbit": 1.513,
+    "shank_edge_r": 3.1005,
+    "shank_clearance": 0.1,
+    "deepest_t3_z": -16.587
+   },
+   {
+    "what": "wing_block_L M3 clear, counterbored 6.4",
+    "bore_r": 3.2005,
+    "t3_orbit": 1.513,
+    "shank_edge_r": 3.1005,
+    "shank_clearance": 0.1,
+    "deepest_t3_z": -16.587
+   }
+  ]
+ },
+ "skin_round_parts": {
+  "after_page": {
+   "band_mm2": 319.8,
+   "least": 2.0,
+   "pct_at_least_1_9": 100.0,
+   "pct_at_least_1_0": 100.0,
+   "through_cells": 0,
+   "least_if_blank_0_2_thinner": 1.8,
+   "thin_spots": []
+  },
+  "after_engrave": {
+   "band_mm2": 319.8,
+   "least": 2.0,
+   "pct_at_least_1_9": 100.0,
+   "pct_at_least_1_0": 100.0,
+   "through_cells": 0,
+   "least_if_blank_0_2_thinner": 1.8,
+   "thin_spots": []
+  }
+ },
+ "overcut_from_top": {
+  "cells": 0,
+  "worst": 0.0,
+  "spots": []
+ },
+ "overcut_from_bottom": {
+  "cells": 0,
+  "worst": 0.0,
+  "spots": []
+ },
+ "engraving": {
+  "depth": [
+   0.45,
+   0.45
+  ],
+  "cells": 22372,
+  "deeper_than_map_worst": 0.0,
+  "shallower_than_map_worst": 0.0,
+  "full_depth_cells_reached_pct": 100.0,
+  "cut_outside_its_zone_cells": 0,
+  "cut_outside_its_zone_spots": [],
+  "pictures": "hardware/cad/wings/docs/engraving-caps.png; engraving/cap_back.png"
+ },
+ "left_on_top_p95": 0.005,
+ "left_on_top_over_0.3": [],
+ "left_below_p95": 0.124,
+ "left_below_over_0.3": [
+  {
+   "mm2": 0.23,
+   "worst": 3.4,
+   "x": 25.8,
+   "y": 28.1
+  },
+  {
+   "mm2": 0.23,
+   "worst": 10.605,
+   "x": 25.8,
+   "y": 31.7
+  },
+  {
+   "mm2": 0.23,
+   "worst": 14.0,
+   "x": 25.8,
+   "y": 53.3
+  },
+  {
+   "mm2": 0.23,
+   "worst": 14.0,
+   "x": 68.4,
+   "y": 32.6
+  },
+  {
+   "mm2": 0.23,
+   "worst": 10.605,
+   "x": 68.4,
+   "y": 54.2
+  },
+  {
+   "mm2": 0.16,
+   "worst": 3.4,
+   "x": 68.3,
+   "y": 57.8
+  }
+ ],
+ "slopes_top": {
+  "mm2": 61.5,
+  "left_p95": -0.05,
+  "left_max": 0.0,
+  "over_0_3": []
+ },
+ "slopes_bottom": {
+  "mm2": 747.4,
+  "left_p95": 0.138,
+  "left_max": 0.2,
+  "over_0_3": []
+ },
+ "outline_band_cut_through_pct": 100.0,
+ "outline_band_bridges": 0,
+ "cut_through_inside_part_cells": 0,
+ "openings_not_through_mm2": 0.0,
+ "open_bores": [],
+ "t2_marks": [],
+ "pilot_bores": [
+  {
+   "what": "wing_block_R M2 pilot",
+   "d": 1.6,
+   "planned": 5.0,
+   "design": 6.0,
+   "least_in_core": 5.0,
+   "deepest": 5.0,
+   "wood_left_over_hollow": null
+  },
+  {
+   "what": "wing_block_R M2 pilot",
+   "d": 1.6,
+   "planned": 5.0,
+   "design": 6.0,
+   "least_in_core": 5.0,
+   "deepest": 5.0,
+   "wood_left_over_hollow": 1.0
+  },
+  {
+   "what": "wing_block_L M2 pilot",
+   "d": 1.6,
+   "planned": 5.0,
+   "design": 6.0,
+   "least_in_core": 5.0,
+   "deepest": 5.0,
+   "wood_left_over_hollow": null
+  },
+  {
+   "what": "wing_block_L M2 pilot",
+   "d": 1.6,
+   "planned": 5.0,
+   "design": 6.0,
+   "least_in_core": 5.0,
+   "deepest": 5.0,
+   "wood_left_over_hollow": 1.0
+  }
+ ],
+ "rapids_into_wood": {
+  "top": 0,
+  "page": 0,
+  "engrave": 0,
+  "outline": 0,
+  "outline_if_engraving_skipped": 0
+ },
+ "t3_shank_rubs": {
+  "top": 0,
+  "page": 0,
+  "engrave": 0,
+  "outline": 0
+ },
+ "collet_nut_least_clearance": {
+  "top": 99.0,
+  "page": 99.0,
+  "engrave": 99.0,
+  "outline": 99.0
+ },
+ "collet_nut_moves_under_1mm": {
+  "top": 0,
+  "page": 0,
+  "engrave": 0,
+  "outline": 0
+ },
+ "reach": {
+  "top": {
+   "T20": {
+    "deepest_z": -16.4,
+    "below_faced_surface": 15.9,
+    "flute": 17.0,
+    "past_flute": 0.0,
+    "collet_nut_over_z0": 3.6
+   },
+   "T3": {
+    "deepest_z": -1.95,
+    "below_faced_surface": 1.45,
+    "flute": 1.54,
+    "past_flute": 0.0,
+    "collet_nut_over_z0": 18.05
+   },
+   "T4": {
+    "deepest_z": -5.5,
+    "below_faced_surface": 5.0,
+    "flute": 5.5,
+    "past_flute": 0.0,
+    "collet_nut_over_z0": 14.5
+   }
+  },
+  "page": {
+   "T20": {
+    "deepest_z": -15.0,
+    "below_faced_surface": 14.0,
+    "flute": 17.0,
+    "past_flute": 0.0,
+    "collet_nut_over_z0": 5.0
+   },
+   "T3": {
+    "deepest_z": -16.587,
+    "below_faced_surface": 15.587,
+    "flute": 1.54,
+    "past_flute": 14.047,
+    "collet_nut_over_z0": 3.413
+   }
+  },
+  "engrave": {
+   "T2": {
+    "deepest_z": -1.45,
+    "below_faced_surface": 0.45,
+    "flute": 5.4,
+    "past_flute": 0.0,
+    "collet_nut_over_z0": 18.55
+   }
+  },
+  "outline": {
+   "T20": {
+    "deepest_z": -17.0,
+    "below_faced_surface": 16.0,
+    "flute": 17.0,
+    "past_flute": 0.0,
+    "collet_nut_over_z0": 3.0
+   }
+  }
+ },
+ "travel": {
+  "top": "inside the blank plus the facing margin (2.5 in X, 4.5 in Y)",
+  "page": "inside the blank plus the facing margin (2.5 in X, 4.5 in Y)",
+  "engrave": "inside the blank plus the facing margin (2.5 in X, 4.5 in Y)",
+  "outline": "inside the blank plus the facing margin (2.5 in X, 4.5 in Y)"
+ },
+ "machine": "blank 151.3 x 86 x 21.5 inside the Z1's 200 x 200 x 100: True",
+ "zero_off_audit": {
+  "X+0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "X-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "Y+0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "Y-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "Z-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  }
+ },
+ "rapids_below_0_3_over_the_wood": {
+  "top": {
+   "count": 0,
+   "over_z": -0.5,
+   "first": []
+  },
+  "page": {
+   "count": 0,
+   "over_z": 0.0,
+   "first": []
+  },
+  "engrave": {
+   "count": 0,
+   "over_z": 0.0,
+   "first": []
+  },
+  "outline": {
+   "count": 0,
+   "over_z": 0.0,
+   "first": []
+  }
+ },
+ "steep_diagonal_feeds": {
+  "top": {
+   "count": 0,
+   "first": []
+  },
+  "page": {
+   "count": 0,
+   "first": []
+  },
+  "engrave": {
+   "count": 0,
+   "first": []
+  },
+  "outline": {
+   "count": 0,
+   "first": []
+  }
+ },
+ "feed_moves_after_m6_without_f": {
+  "top": {
+   "count": 0,
+   "first": []
+  },
+  "page": {
+   "count": 0,
+   "first": []
+  },
+  "engrave": {
+   "count": 0,
+   "first": []
+  },
+  "outline": {
+   "count": 0,
+   "first": []
+  }
+ },
+ "raw_area": {
+  "mm2": 5289.0,
+  "deepest_cut": 0.0,
+  "note": "the second side's raw wood outside the faced area, after the page, engraving and outline files"
+ },
+ "facing_round_parts": {
+  "faced_cells_pct": 100.0,
+  "raw_cells_cut": 0
+ },
+ "touch_off_spot": {
+  "x": 56.2,
+  "y": 43.0,
+  "raw_to_the_end": true,
+  "full_thickness_under": true
+ },
+ "clamp_zones_and_touch_spot_with_the_zero_off": {
+  "X+0.5": {
+   "clamp_zone_cells_cut": 0,
+   "touch_spot_cells_cut": 0
+  },
+  "X-0.5": {
+   "clamp_zone_cells_cut": 0,
+   "touch_spot_cells_cut": 0
+  },
+  "Y+0.5": {
+   "clamp_zone_cells_cut": 0,
+   "touch_spot_cells_cut": 0
+  },
+  "Y-0.5": {
+   "clamp_zone_cells_cut": 0,
+   "touch_spot_cells_cut": 0
+  },
+  "Z-0.5": {
+   "clamp_zone_cells_cut": 0,
+   "touch_spot_cells_cut": 0
+  }
+ },
+ "clamp_zones": {
+  "C": {
+   "side": "top",
+   "name": "right of the blank, against it",
+   "rect": [
+    151.3,
+    158.3,
+    0.0,
+    86.0
+   ],
+   "said_below_z": -1.0,
+   "room_below_z": -0.5,
+   "margin": 0.5,
+   "tightest_move": [
+    150.3,
+    -1.5,
+    -0.5
+   ]
+  },
+  "D": {
+   "side": "top",
+   "name": "right of the blank, further out",
+   "rect": [
+    158.3,
+    171.3,
+    0.0,
+    86.0
+   ],
+   "said_below_z": 9.0,
+   "room_below_z": 19.5,
+   "margin": 10.5,
+   "tightest_move": [
+    147.9,
+    87.5,
+    -0.5
+   ]
+  },
+  "E": {
+   "side": "top",
+   "name": "behind the blank, against it",
+   "rect": [
+    0.0,
+    151.3,
+    86.0,
+    93.0
+   ],
+   "said_below_z": -1.0,
+   "room_below_z": -0.5,
+   "margin": 0.5,
+   "tightest_move": [
+    -2.1,
+    86.0,
+    -0.5
+   ]
+  },
+  "F": {
+   "side": "top",
+   "name": "behind the blank, further out",
+   "rect": [
+    0.0,
+    171.3,
+    93.0,
+    106.0
+   ],
+   "said_below_z": 9.0,
+   "room_below_z": 19.5,
+   "margin": 10.5,
+   "tightest_move": [
+    -2.1,
+    83.0,
+    -0.5
+   ]
+  },
+  "A": {
+   "side": "bottom",
+   "name": "the left strip",
+   "rect": [
+    0.0,
+    49.69,
+    0.0,
+    86.0
+   ],
+   "said_below_z": 9.0,
+   "room_below_z": 99.0,
+   "margin": 90.0,
+   "tightest_move": [
+    153.4,
+    -4.0,
+    15.0
+   ]
+  }
+ },
+ "time_blocks_TOP.cnc": "blocks_TOP.cnc: 30.4 min",
+ "time_blocks_BOTTOM_page.cnc": "blocks_BOTTOM_page.cnc: 61.3 min",
+ "time_blocks_BOTTOM_engrave.cnc": "blocks_BOTTOM_engrave.cnc: 4.9 min",
+ "time_blocks_BOTTOM_outline.cnc": "blocks_BOTTOM_outline.cnc: 16.2 min",
+ "problems": []
+}

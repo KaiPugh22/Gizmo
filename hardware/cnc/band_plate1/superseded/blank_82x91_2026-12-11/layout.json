@@ -1,0 +1,124 @@
+{
+ "block": [
+  82,
+  91,
+  21.5
+ ],
+ "parts": {
+  "plate1_R": {
+   "rot_deg": 0,
+   "offset_xy": [
+    20.8264,
+    45.5
+   ],
+   "frame_rows": [
+    [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    [
+     0.39354252110225657,
+     -0.9193064146868987,
+     0.0
+    ],
+    [
+     -0.9193064146868987,
+     -0.39354252110225657,
+     -0.0
+    ]
+   ],
+   "centre_in_frame": [
+    -6.43613221821048,
+    -15.186968279874685,
+    -84.89781473504978
+   ],
+   "thickness": 18.017,
+   "z_bottom": 2.983,
+   "z_top": 21.0,
+   "box": [
+    5.69,
+    5.555,
+    35.963,
+    85.445
+   ],
+   "volume_mm3": 13225.4,
+   "setup1_side": "inside up",
+   "triangles": 30086,
+   "theta": {
+    "t0": 40.14999999999986,
+    "t1": 83.09999999999742,
+    "bolts": [
+     48.04999999999941,
+     62.04999999999861,
+     74.04999999999794
+    ]
+   }
+  },
+  "plate1_L": {
+   "rot_deg": 180,
+   "offset_xy": [
+    61.1736,
+    45.5
+   ],
+   "frame_rows": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     -0.39354252110225657,
+     -0.9193064146868987,
+     0.0
+    ],
+    [
+     0.9193064146868987,
+     -0.39354252110225657,
+     -0.0
+    ]
+   ],
+   "centre_in_frame": [
+    6.43613221821048,
+    -15.186968279874685,
+    -84.89781473504978
+   ],
+   "thickness": 18.017,
+   "z_bottom": 2.983,
+   "z_top": 21.0,
+   "box": [
+    46.037,
+    5.555,
+    76.31,
+    85.445
+   ],
+   "volume_mm3": 13225.4,
+   "setup1_side": "inside up",
+   "triangles": 30340,
+   "theta": {
+    "t0": 40.14999999999986,
+    "t1": 83.09999999999742,
+    "bolts": [
+     48.04999999999941,
+     62.04999999999861,
+     74.04999999999794
+    ]
+   }
+  }
+ },
+ "parts_dir": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/band_plate1/job/parts",
+ "holes_file": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/band_plate1/job/holes.json",
+ "flip": "x",
+ "ring": 1.95,
+ "shift_x": 0.0,
+ "fusion_block_w": 82,
+ "sides": 2,
+ "what": "long band covers",
+ "need": {
+  "x": 81.69,
+  "y": 90.97,
+  "t": 19.02,
+  "cover_thickness": 18.017
+ },
+ "frame": "x across the blank, y along it (the long side), z up from the bed; the covers' insides (backs) up, flush with the faced top; turned over like a page for the faces"
+}

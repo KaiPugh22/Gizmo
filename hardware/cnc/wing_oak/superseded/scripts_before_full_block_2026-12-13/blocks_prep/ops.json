@@ -1,0 +1,412 @@
+{
+ "job": "blocks",
+ "part": "block",
+ "ops": [
+  {
+   "x": 30.65,
+   "y": 29.46,
+   "d": 3.4,
+   "z_top_mouth": 21.0,
+   "z_bot_mouth": 15.0,
+   "part": "wing_block_R",
+   "kind": "through",
+   "side": "top",
+   "what": "wing_block_R M3 clear",
+   "csk": 6.3,
+   "csk_side": "top",
+   "z_face": 21.0,
+   "cb_depth": 0.0,
+   "csk_depth": 1.45
+  },
+  {
+   "x": 30.65,
+   "y": 41.46,
+   "d": 3.4,
+   "z_top_mouth": 21.0,
+   "z_bot_mouth": 15.0,
+   "part": "wing_block_R",
+   "kind": "through",
+   "side": "top",
+   "what": "wing_block_R M3 clear",
+   "csk": 6.3,
+   "csk_side": "top",
+   "z_face": 21.0,
+   "cb_depth": 0.0,
+   "csk_depth": 1.45
+  },
+  {
+   "x": 8.25,
+   "y": 14.46,
+   "d": 1.6,
+   "z_top_mouth": 21.0,
+   "z_bot_mouth": 15.0,
+   "part": "wing_block_R",
+   "kind": "spot",
+   "side": "top",
+   "depth": 6.0,
+   "what": "wing_block_R M2 pilot"
+  },
+  {
+   "x": 36.05,
+   "y": 14.46,
+   "d": 1.6,
+   "z_top_mouth": 21.0,
+   "z_bot_mouth": 15.0,
+   "part": "wing_block_R",
+   "kind": "spot",
+   "side": "top",
+   "depth": 6.0,
+   "what": "wing_block_R M2 pilot"
+  },
+  {
+   "x": 27.65,
+   "y": 56.46,
+   "d": 3.4,
+   "z_top_mouth": 21.0,
+   "z_bot_mouth": 15.0,
+   "part": "wing_block_R",
+   "kind": "through",
+   "side": "top",
+   "what": "wing_block_R M3 clear",
+   "csk": 6.3,
+   "csk_side": "bottom",
+   "z_face": 15.0,
+   "cb_depth": 0.0,
+   "csk_depth": 1.45
+  },
+  {
+   "x": 19.65,
+   "y": 36.96,
+   "d": 3.4,
+   "z_top_mouth": 21.0,
+   "z_bot_mouth": 15.0,
+   "part": "wing_block_R",
+   "kind": "through",
+   "side": "top",
+   "what": "wing_block_R M3 clear",
+   "csk": 6.3,
+   "csk_side": "bottom",
+   "z_face": 15.0,
+   "cb_depth": 0.0,
+   "csk_depth": 1.45
+  },
+  {
+   "kind": "engrave",
+   "side": "bottom",
+   "part": "wing_block_R",
+   "what": "wing_block_R engraving: three four-point stars from the band covers' star chart, T2 filled 0.45 deep",
+   "depth": 0.45,
+   "z_face": 1.0,
+   "polys": [
+    [
+     [
+      16.25,
+      14.562
+     ],
+     [
+      18.757,
+      15.355
+     ],
+     [
+      19.55,
+      17.862
+     ],
+     [
+      20.343,
+      15.355
+     ],
+     [
+      22.85,
+      14.562
+     ],
+     [
+      20.343,
+      13.769
+     ],
+     [
+      19.55,
+      11.262
+     ],
+     [
+      18.757,
+      13.769
+     ]
+    ],
+    [
+     [
+      23.728,
+      15.967
+     ],
+     [
+      25.273,
+      16.953
+     ],
+     [
+      25.355,
+      18.784
+     ],
+     [
+      26.341,
+      17.239
+     ],
+     [
+      28.172,
+      17.157
+     ],
+     [
+      26.627,
+      16.171
+     ],
+     [
+      26.545,
+      14.34
+     ],
+     [
+      25.559,
+      15.885
+     ]
+    ],
+    [
+     [
+      28.676,
+      13.457
+     ],
+     [
+      30.018,
+      13.635
+     ],
+     [
+      30.645,
+      14.836
+     ],
+     [
+      30.823,
+      13.494
+     ],
+     [
+      32.024,
+      12.867
+     ],
+     [
+      30.682,
+      12.689
+     ],
+     [
+      30.055,
+      11.488
+     ],
+     [
+      29.877,
+      12.83
+     ]
+    ]
+   ],
+   "source": "hardware/cad/wings/engraving/cap_back.json",
+   "picture": "hardware/cad/wings/docs/engraving-caps.png and engraving/cap_back.png",
+   "design": "three four-point stars from the band covers' star chart, T2 filled 0.45 deep"
+  },
+  {
+   "x": 30.65,
+   "y": 108.54,
+   "d": 3.4,
+   "z_top_mouth": 21.0,
+   "z_bot_mouth": 15.0,
+   "part": "wing_block_L",
+   "kind": "through",
+   "side": "top",
+   "what": "wing_block_L M3 clear",
+   "csk": 6.3,
+   "csk_side": "top",
+   "z_face": 21.0,
+   "cb_depth": 0.0,
+   "csk_depth": 1.45
+  },
+  {
+   "x": 30.65,
+   "y": 96.54,
+   "d": 3.4,
+   "z_top_mouth": 21.0,
+   "z_bot_mouth": 15.0,
+   "part": "wing_block_L",
+   "kind": "through",
+   "side": "top",
+   "what": "wing_block_L M3 clear",
+   "csk": 6.3,
+   "csk_side": "top",
+   "z_face": 21.0,
+   "cb_depth": 0.0,
+   "csk_depth": 1.45
+  },
+  {
+   "x": 8.25,
+   "y": 123.54,
+   "d": 1.6,
+   "z_top_mouth": 21.0,
+   "z_bot_mouth": 15.0,
+   "part": "wing_block_L",
+   "kind": "spot",
+   "side": "top",
+   "depth": 6.0,
+   "what": "wing_block_L M2 pilot"
+  },
+  {
+   "x": 36.05,
+   "y": 123.54,
+   "d": 1.6,
+   "z_top_mouth": 21.0,
+   "z_bot_mouth": 15.0,
+   "part": "wing_block_L",
+   "kind": "spot",
+   "side": "top",
+   "depth": 6.0,
+   "what": "wing_block_L M2 pilot"
+  },
+  {
+   "x": 27.65,
+   "y": 81.54,
+   "d": 3.4,
+   "z_top_mouth": 21.0,
+   "z_bot_mouth": 15.0,
+   "part": "wing_block_L",
+   "kind": "through",
+   "side": "top",
+   "what": "wing_block_L M3 clear",
+   "csk": 6.3,
+   "csk_side": "bottom",
+   "z_face": 15.0,
+   "cb_depth": 0.0,
+   "csk_depth": 1.45
+  },
+  {
+   "x": 19.65,
+   "y": 101.04,
+   "d": 3.4,
+   "z_top_mouth": 21.0,
+   "z_bot_mouth": 15.0,
+   "part": "wing_block_L",
+   "kind": "through",
+   "side": "top",
+   "what": "wing_block_L M3 clear",
+   "csk": 6.3,
+   "csk_side": "bottom",
+   "z_face": 15.0,
+   "cb_depth": 0.0,
+   "csk_depth": 1.45
+  },
+  {
+   "kind": "engrave",
+   "side": "bottom",
+   "part": "wing_block_L",
+   "what": "wing_block_L engraving: three four-point stars from the band covers' star chart, T2 filled 0.45 deep",
+   "depth": 0.45,
+   "z_face": 1.0,
+   "polys": [
+    [
+     [
+      16.25,
+      123.437
+     ],
+     [
+      18.757,
+      122.644
+     ],
+     [
+      19.55,
+      120.137
+     ],
+     [
+      20.343,
+      122.644
+     ],
+     [
+      22.85,
+      123.437
+     ],
+     [
+      20.343,
+      124.23
+     ],
+     [
+      19.55,
+      126.737
+     ],
+     [
+      18.757,
+      124.23
+     ]
+    ],
+    [
+     [
+      23.728,
+      122.032
+     ],
+     [
+      25.273,
+      121.046
+     ],
+     [
+      25.355,
+      119.215
+     ],
+     [
+      26.341,
+      120.76
+     ],
+     [
+      28.172,
+      120.842
+     ],
+     [
+      26.627,
+      121.828
+     ],
+     [
+      26.545,
+      123.659
+     ],
+     [
+      25.559,
+      122.114
+     ]
+    ],
+    [
+     [
+      28.676,
+      124.542
+     ],
+     [
+      30.018,
+      124.364
+     ],
+     [
+      30.645,
+      123.163
+     ],
+     [
+      30.823,
+      124.505
+     ],
+     [
+      32.024,
+      125.132
+     ],
+     [
+      30.682,
+      125.31
+     ],
+     [
+      30.055,
+      126.511
+     ],
+     [
+      29.877,
+      125.169
+     ]
+    ]
+   ],
+   "source": "hardware/cad/wings/engraving/cap_back.json",
+   "picture": "hardware/cad/wings/docs/engraving-caps.png and engraving/cap_back.png",
+   "design": "three four-point stars from the band covers' star chart, T2 filled 0.45 deep"
+  }
+ ]
+}

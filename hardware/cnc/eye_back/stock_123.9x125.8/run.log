@@ -1,0 +1,267 @@
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+moved by 3.0 12.9
+plate: block 123.9 x 125.8 x 21.5; part z 3.49..21.00; top inside to 14.10 [3.22, 5.94, 8.66, 11.38, 14.1]; bottom faced 0.50, inside to 8.60 [2.867, 5.733, 7.35, 8.25, 8.6]; tab 11.74..12.74; outer slot from the top to 10.74; skin 8.74; free [9.745, 10.745, 11.745]
+openings cleared: [(2746.3, 49.3, 61.1), (21.4, 95.7, 77.4), (21.4, 103.0, 62.9), (21.4, 104.9, 85.9)]
+floors: top [1.495, 6.495, 7.495, 13.995], bottom [4.995, 7.145]
+tabs (x, y, underside..top): [(9.9, 64.0, 11.74, 12.74), (110.2, 28.9, 11.74, 12.74), (82.2, 105.1, 11.74, 12.74), (55.3, 28.2, 11.74, 12.74), (113.7, 75.5, 11.74, 12.74), (37.5, 96.1, 11.74, 12.74)]
+moves held over tabs: top 205 bottom 0; air passes dropped (252, 632) (253, 630); links lowered 404 382
+{"block": [123.9, 125.8, 21.5], "faced_top": 0.5, "faced_bottom": 0.5, "top_inside": [3.22, 5.94, 8.66, 11.38, 14.1], "bottom_inside": [2.867, 5.733, 7.35, 8.25, 8.6], "tab": [11.744999885559082, 12.744999885559082], "outer_slot_top": 10.744999885559082, "skin": 8.745, "free": [9.745, 10.745, 11.745], "tool_loads": [4, 3], "safe_entries": [184, 201], "other_rapids_into_wood": [0, 0], "zero": "top of the stock, both sides"}
+{
+ "program": [
+  "eye_back_plate_TOP.cnc",
+  "eye_back_plate_BOTTOM_page.cnc"
+ ],
+ "overcut_from_top": {
+  "cells": 0,
+  "worst": 0.0,
+  "spots": []
+ },
+ "planned_past_model_from_top": 0.0,
+ "overcut_from_bottom": {
+  "cells": 0,
+  "worst": 0.0,
+  "spots": []
+ },
+ "planned_past_model_from_bottom": 0.0,
+ "left_on_top_p95": 0.005,
+ "left_below_p95": 0.015,
+ "left_over_0.5_top": [
+  {
+   "mm2": 15.45,
+   "worst": 6.505,
+   "x": 85.9,
+   "y": 85.9
+  },
+  {
+   "mm2": 15.24,
+   "worst": 6.505,
+   "x": 76.6,
+   "y": 77.4
+  },
+  {
+   "mm2": 5.28,
+   "worst": 1.0,
+   "x": 108.9,
+   "y": 62.9
+  },
+  {
+   "mm2": 3.5,
+   "worst": 5.9,
+   "x": 24.2,
+   "y": 39.9
+  },
+  {
+   "mm2": 3.5,
+   "worst": 5.9,
+   "x": 24.2,
+   "y": 85.9
+  },
+  {
+   "mm2": 3.5,
+   "worst": 6.81,
+   "x": 63.0,
+   "y": 34.4
+  },
+  {
+   "mm2": 3.5,
+   "worst": 6.81,
+   "x": 63.0,
+   "y": 91.4
+  },
+  {
+   "mm2": 3.5,
+   "worst": 5.7,
+   "x": 105.5,
+   "y": 30.9
+  }
+ ],
+ "left_over_0.5_below": [
+  {
+   "mm2": 3.48,
+   "worst": 6.815,
+   "x": 18.7,
+   "y": 45.5
+  },
+  {
+   "mm2": 3.48,
+   "worst": 6.8,
+   "x": 30.7,
+   "y": 35.4
+  },
+  {
+   "mm2": 3.48,
+   "worst": 6.8,
+   "x": 30.7,
+   "y": 90.3
+  },
+  {
+   "mm2": 3.47,
+   "worst": 6.815,
+   "x": 18.7,
+   "y": 80.2
+  },
+  {
+   "mm2": 0.32,
+   "worst": 0.581,
+   "x": 53.6,
+   "y": 30.2
+  },
+  {
+   "mm2": 0.32,
+   "worst": 0.581,
+   "x": 53.6,
+   "y": 95.5
+  },
+  {
+   "mm2": 0.29,
+   "worst": 1.18,
+   "x": 45.9,
+   "y": 91.7
+  },
+  {
+   "mm2": 0.08,
+   "worst": 1.261,
+   "x": 46.0,
+   "y": 94.0
+  }
+ ],
+ "outline_band_cut_through_pct": 96.7,
+ "outline_band_bridges": 6,
+ "cut_through_inside_part_cells": 65,
+ "openings_not_through_mm2": 0.0,
+ "openings_not_through": [],
+ "rapids_into_wood": [
+  0,
+  0
+ ],
+ "t3_shank_rubs": [
+  0,
+  0
+ ],
+ "collet_nut_least_clearance": [
+  99.0,
+  3.41
+ ],
+ "collet_nut_moves_under_1mm": [
+  0,
+  0
+ ],
+ "zero_off_audit": {
+  "X+0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "X-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "Y+0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "Y-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "Z-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  }
+ },
+ "time_eye_back_plate_TOP.cnc": [
+  "  traverse     6.2 min     9%      7475 mm     405 moves",
+  "  descend      1.9 min     3%      1147 mm     320 moves",
+  "  not cutting: 14.3 min (21%)"
+ ],
+ "time_eye_back_plate_BOTTOM_page.cnc": [
+  "  traverse     6.0 min     9%      7168 mm     383 moves",
+  "  descend      1.2 min     2%       705 mm     297 moves",
+  "  not cutting: 11.3 min (18%)"
+ ]
+}
+eye_back_plate_TOP_load.cnc: 1192 moves slowed; worst bite was 3.00 mm3 a turn at line 241528; 63.3 min -> 63.4 min
+eye_back_plate_BOTTOM_page_load.cnc: 2063 moves slowed; worst bite was 2.21 mm3 a turn at line 272234; 61.5 min -> 61.6 min

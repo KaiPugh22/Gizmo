@@ -48,7 +48,7 @@ show the sixth pass.
 | `eye_pivot_block (PROPOSAL)` | built here | the printed block for the eye's pitch axle at the brow end, which the wooden front has a pocket for. It stands in for material the eye's cover would gain, so it is a proposal for the eye project |
 | `star_and_moons` | built here | the star and both moons seated in those pockets. Their traced outlines, not lit. |
 | `eye_shown (copies)` | built here, **copies** | the eyeball, its iris and pupil, so that they can be shown in their own colours. The linked originals are hidden. |
-| `ear_cap_L/R` | STEP import | the ear electrode caps, parked roughly at the earlobes |
+| `ear_cap_L/R` | STEP import | the ear electrode caps, parked roughly at the earlobes. Not needed since 2026-12-11 (no ear clip); still in the document |
 
 The three linked documents are **external references**, not copies. When one of
 them is saved as a new version the master shows it as out of date and takes it
@@ -107,7 +107,7 @@ seventh pass. Every layer is doing a job:
 | band | 4.0 | 103.0 |
 | `pod_bias`'s pad | 3.0 | 106.0 |
 | saddle roof | 2.0 | 108.0 |
-| back plate | 3.0 | 111.0 (seventh pass) |
+| back plate | 3.0 | 111.0 (seventh pass; since 2026-12-09 the aluminium plate is 2.0 on a 1.0 saddle land, so the stack is unchanged: `docs/eye-back-split.md`) |
 | eye cover, to the eye's centre | | 123.9 (123.89) (seventh pass) |
 | eyeball apex | | 143.9 (143.86) (seventh pass) |
 
@@ -175,7 +175,8 @@ was 4.3 and the eye's centre was at 127.19.
   bolt through the middle of the pad. That bolt is gone. Two countersunk band
   bolts set the roof now (see *The saddle*). 1.0 and 2.3 make the 3.3 mm.
 - **The back plate stays at 3.0.** Behind the eye's window it is already only
-  1.5 thick, so it has nothing to give.
+  1.5 thick, so it has nothing to give. (2026-12-09: the aluminium plate is 2.0 on a
+  1.0 land, so the eye is still where this puts it.)
 - **The electrode, its spring and its force do not change.** The pad's skin
   face is still on the band's face.
 
@@ -295,6 +296,8 @@ back starts to slope, with an ear each side.
   `EYE_SINK` 0 builds). The plate is 2.291 cm³.
 - **Four M2.5 × 8 countersunk from behind**, on the r 30.3 ring at 35° and 65°
   either side of straight down — native (−24.82, ±17.38) and (−12.81, ±27.46).
+  On the 2.0 aluminium plate (2026-12-09) they are **button heads on 5.0 washers**, so
+  the plate cuts in one setup. The saddle has pockets for the upper two.
 
 **The eye's cover has no holes there.** It needs four pilots, Ø2.1 × 7 deep —
 the red markers in `eye_cover_pilots (PROPOSAL)`. The cover is solid PC from the
@@ -312,8 +315,10 @@ can reach them.
 
 ## The arms
 
-Four flat pieces of **4 mm** aluminium. Each carries a stone on a ring at its
-tip and is screwed flat, by two M3, to a pad on the saddle. They were 2 mm
+Four flat pieces of **2 mm** aluminium (since 2026-12-09; 4 before). Each carries a stone on a ring at its
+tip and is screwed flat, by two M3, to a pad on the saddle. Since 2026-12-09 each straight arm's tab sits under the
+wing's 2.0 aluminium side plate, so it is 1.0 further back in a 4.0-deep recess (`SIDE_T`, `TAB_RECESS`;
+`docs/metal-options.md`). They were 2 mm
 until 2026-11-26, when Kai asked for "fairly thick arms"; 4 is a pick, and
 `ARM_T` is the one number. The tab recess, the hood's pocket and the LED's
 place behind each stone all follow it.
@@ -449,9 +454,9 @@ beside the eye, and because the joint looked thin: a 3 mm printed ear over a
   thickness — sitting on the back plate's ear.
 - **One bolt shows, one does not.** The ear has two M3. The outer one goes
   through the wood as well, head let in flush (Ø6.5 × 3.2 counterbore): 3.8
-  wood + 3 ear + 4 arm under the head, so an **M3 × 16** has 5.2 mm in the
-  saddle. The inner one stops under the wood: an **M3 × 12** clamps ear and
-  arm on its own, 5.0 mm into the saddle, and the cover has a blind pocket on
+  wood + 2 ear + 2 side plate + 2 arm under the head (2026-12-09), so an
+  **M3 × 16** has 6.2 mm in the saddle. The inner one stops under the wood: an
+  **M3 × 12** clamps ear, side plate and arm on its own, 6.0 mm into the saddle, and the cover has a blind pocket on
   its back for the head with 3.6 mm of wood left over it. Until 2026-11-26
   both came through the face, and the inner one's counterbore broke the edge
   beside the eye. Kai asked for at least one to sit under the cover; it also
@@ -473,8 +478,10 @@ beside the eye, and because the joint looked thin: a 3 mm printed ear over a
   4.5 g each in oak. The box was 3.851 cm³.
 
 **Order of assembly:** saddle on the band; diagonal arms onto their facets;
-straight arms into their recesses; eye and back plate, with the inner M3 × 12
-each side; then the hub covers, with the outer M3 × 16.
+straight arms into their recesses; each wing's side plate (its rail block already
+screwed on) over the straight arm's tab; eye and back plate, with the inner M3 × 12
+each side; then the hub covers, with the outer M3 × 16; then the wings slide onto
+their rail blocks.
 
 **Making them.** They are mirror images, so two parts. All the awkward
 geometry — the seat, the hood's pocket, the relief — is on the back, which is
@@ -582,14 +589,17 @@ stones in size and shape. They are not the real stones.
   ray, the engraving's end and the hub cover;
 - how the cup should be printed. The carriages were printed on their ears. This
   cup has a floor and a spigot under it.
-- An **LED cap** closes it from behind and holds the LED on the axis.
+- An **LED cap** closes it from behind: a flat Ø24 × 3 flange that traps the LED's
+  rim, its legs out through a slot (the printed cap since 2026-12-09).
 - A **wooden cover** goes over the cap: a puck the ring's own Ø28 and 10 mm
   deep, with a pocket for the LED's legs and the joint to its wire, and a
   4 × 3 mm slot the pair leaves through, pointing back along the arm to the
   hub. From behind and from the side the stone's mount is wood and aluminium;
   the white plastic only shows as the rim round the stone.
-- **Two M2 × 16** from the back, through wood, cap and ring into the cradle,
-  clamp the lot. They sit on the stone's long axis, clear of the wire slot. The
+- **Two M3 × 14 countersunk** from the back, through wood, cap and ring into
+  heat-set inserts in the cradle's spigot, clamp the lot (two M2 × 16 into pilots
+  before 2026-12-09). They sit on the stone's long axis at ±6.8, clear of the
+  wire slot. The
   bore is round on purpose: the stone can be turned to whatever angle looks
   right before it is nipped up.
 
@@ -602,12 +612,11 @@ something like half the light even off white plastic — an estimate, not a
 measurement. Sideways wins on depth (about 4 mm behind the arm instead of 6)
 and on evenness, and nothing else.
 
-As drawn the LED's base sits 6 mm behind the arm's rear face and its dome ends
-**1.9 mm behind the stone's back**, inside a Ø12 tube. Print the cradle and cap
-in **white** — that tube is the reflector. If a stone shows a hot spot, the
-fixes in order of effort: a diffused or flat-top LED, sanding the dome matt, or
-pulling the LED back with `LED_BASE_Z`. The LED bore is 5.2 with a 5.6 seat for
-the rim (5.3 measured).
+Since 2026-12-09 the LED **presses into a Ø5.0 bore** through the cradle's
+spigot and floor, its tip 0.3 under the stone, its rim held from behind by the
+cap; the Ø12 tube it floated in is gone (`docs/stone-seats.md`, "Printable
+cups"). If a stone shows a hot spot, the fixes in order of effort: a diffused or
+flat-top LED, or sanding the dome matt.
 
 Which stone is on which arm is a guess, in `ARMS` in the script: green on the
 straight right arm (swords), yellow on the straight left (cups), pink on the
@@ -1036,6 +1045,5 @@ everything here.
 - **The star and the moons** are flat-topped prisms of the stones' outlines.
   The real ones are domed.
 - **The eyeball's blue iris** is a colour picked so that it reads as an eye.
-- **The wings are not here.** Nothing is reserved for them either; the sketch
-  puts them out toward the temple, and the diagonal rays cross about 15 mm
-  above the temple covers there.
+- **The wings** are built in `../wings/` (her "4646 Geared Swing", both sides) and imported whole by
+  `stage('wings', 0..3)`.

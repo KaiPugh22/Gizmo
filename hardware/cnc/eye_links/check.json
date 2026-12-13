@@ -1,0 +1,111 @@
+{
+ "t1_centres_closer_than_the_radius": 0,
+ "t1_nearest_centre_to_metal": 1.5867,
+ "t1_deepest_z": -2.15,
+ "parts": [
+  {
+   "part": "link_upper, set 1",
+   "metal_cut_mm2": 0.0,
+   "ring_left_uncut_mm2": 0.0,
+   "window_left_uncut_mm2": 0.0,
+   "uncut_0_04_to_0_06_off_the_metal_mm2": 0.0
+  },
+  {
+   "part": "link_lower, set 1",
+   "metal_cut_mm2": 0.0,
+   "ring_left_uncut_mm2": 0.0,
+   "window_left_uncut_mm2": 0.0,
+   "uncut_0_04_to_0_06_off_the_metal_mm2": 0.0
+  },
+  {
+   "part": "socket, set 1",
+   "metal_cut_mm2": 0.0,
+   "ring_left_uncut_mm2": 0.0,
+   "window_left_uncut_mm2": 0.0,
+   "uncut_0_04_to_0_06_off_the_metal_mm2": 0.0
+  },
+  {
+   "part": "socket, set 1",
+   "metal_cut_mm2": 0.0,
+   "ring_left_uncut_mm2": 0.0,
+   "window_left_uncut_mm2": 0.0,
+   "uncut_0_04_to_0_06_off_the_metal_mm2": 0.0
+  },
+  {
+   "part": "yaw_crank, set 1",
+   "metal_cut_mm2": 0.0,
+   "ring_left_uncut_mm2": 0.0,
+   "window_left_uncut_mm2": 0.0,
+   "uncut_0_04_to_0_06_off_the_metal_mm2": 0.0
+  },
+  {
+   "part": "link_upper, set 2",
+   "metal_cut_mm2": 0.0,
+   "ring_left_uncut_mm2": 0.0,
+   "window_left_uncut_mm2": 0.0,
+   "uncut_0_04_to_0_06_off_the_metal_mm2": 0.0
+  },
+  {
+   "part": "link_lower, set 2",
+   "metal_cut_mm2": 0.0,
+   "ring_left_uncut_mm2": 0.0,
+   "window_left_uncut_mm2": 0.0,
+   "uncut_0_04_to_0_06_off_the_metal_mm2": 0.0
+  },
+  {
+   "part": "socket, set 2",
+   "metal_cut_mm2": 0.0,
+   "ring_left_uncut_mm2": 0.0,
+   "window_left_uncut_mm2": 0.0,
+   "uncut_0_04_to_0_06_off_the_metal_mm2": 0.0
+  },
+  {
+   "part": "socket, set 2",
+   "metal_cut_mm2": 0.0,
+   "ring_left_uncut_mm2": 0.0,
+   "window_left_uncut_mm2": 0.0,
+   "uncut_0_04_to_0_06_off_the_metal_mm2": 0.0
+  },
+  {
+   "part": "yaw_crank, set 2",
+   "metal_cut_mm2": 0.0,
+   "ring_left_uncut_mm2": 0.0,
+   "window_left_uncut_mm2": 0.0,
+   "uncut_0_04_to_0_06_off_the_metal_mm2": 0.0
+  }
+ ],
+ "t2_marks": 8,
+ "t2_marks_wanted": 8,
+ "t2_marks_on_hole_centres": true,
+ "t2_deepest_z": -1.5,
+ "rapids_xy_below_z1": 0,
+ "rapids_down_below_z1": 0,
+ "first_xy_move_z_after_each_tool_change": [
+  20.0,
+  20.0
+ ],
+ "cuts_x": [
+  0.493,
+  25.799
+ ],
+ "cuts_y": [
+  0.494,
+  123.742
+ ],
+ "footprint": [
+  26.05,
+  124.23
+ ],
+ "inside_footprint": true,
+ "arcs": {
+  "count": 348,
+  "radii": [
+   0.0625,
+   0.1875,
+   0.9625
+  ],
+  "all_full_turns": true
+ },
+ "time_min": 24.4,
+ "tool_changes": 2
+}

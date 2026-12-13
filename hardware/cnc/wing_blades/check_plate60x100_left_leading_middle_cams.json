@@ -1,0 +1,145 @@
+{
+ "stock_mm": [
+  60.0,
+  100.0,
+  2.0
+ ],
+ "long_side": "Y",
+ "smallest_stock_two_across": [
+  96.0,
+  46.0
+ ],
+ "clamps": "tape",
+ "plates": [
+  {
+   "name": "left middle",
+   "centre": [
+    23.0,
+    22.1
+   ],
+   "turned": 0.0,
+   "bbox": [
+    4.9,
+    4.9,
+    41.1,
+    39.3
+   ],
+   "source": "hardware/cad/wings/step/left/cam_middle_L.step"
+  },
+  {
+   "name": "left leading",
+   "centre": [
+    24.6,
+    65.5
+   ],
+   "turned": 0.0,
+   "bbox": [
+    4.9,
+    47.8,
+    44.3,
+    83.3
+   ],
+   "source": "hardware/cad/wings/step/left/cam_leading_L.step"
+  }
+ ],
+ "parts_extent": [
+  39.5,
+  78.4
+ ],
+ "least_gap": 9.25,
+ "programs": {
+  "A": "hardware/cnc/wing_blades/nc/plate60x100_left_leading_middle_cams/plate60x100_left_leading_middle_cams_A_holes3_bores_slots_T9_T1.cnc",
+  "C": "hardware/cnc/wing_blades/nc/plate60x100_left_leading_middle_cams/plate60x100_left_leading_middle_cams_C_outlines_LAST_T1.cnc",
+  "ALL": "hardware/cnc/wing_blades/nc/plate60x100_left_leading_middle_cams/plate60x100_left_leading_middle_cams_ALL_IN_ONE_holes3_slots_outlines_T9_T1.cnc"
+ },
+ "time": {
+  "A": "6 min + 2 tool changes",
+  "C": "5 min + 1 tool change",
+  "ALL": "11 min + 2 tool changes"
+ },
+ "checks": {
+  "A": {
+   "rapid_xy_below_2": 0,
+   "rapid_end_below_1": 0,
+   "clamp_or_edge": 0,
+   "T9_deepest": -2.15,
+   "T9_off_its_hole": 0,
+   "T1_deepest": -2.15,
+   "T1_least_wall_clearance": -0.0003,
+   "T1_into_a_plate": 0,
+   "through_all_round_worst_mm": {
+    "guide slot": 0.0035,
+    "cam slot": 0.0038,
+    "bolt hole": 0.003,
+    "3.0 hole (T9)": 0.001
+   },
+   "text_rules": {
+    "tool_changes": 2,
+    "z_feed_max": 200,
+    "feed_max": 1200,
+    "rpm_max": 12000,
+    "first_move_into_stock_line": 36,
+    "problems": []
+   }
+  },
+  "C": {
+   "rapid_xy_below_2": 0,
+   "rapid_end_below_1": 0,
+   "clamp_or_edge": 0,
+   "T1_deepest": -2.15,
+   "T1_least_wall_clearance": -0.0001,
+   "T1_into_a_plate": 0,
+   "through_all_round_worst_mm": {
+    "outline": 0.0002
+   },
+   "text_rules": {
+    "tool_changes": 1,
+    "z_feed_max": 200,
+    "feed_max": 1200,
+    "rpm_max": 12000,
+    "first_move_into_stock_line": 63,
+    "problems": []
+   }
+  },
+  "ALL": {
+   "rapid_xy_below_2": 0,
+   "rapid_end_below_1": 0,
+   "clamp_or_edge": 0,
+   "T9_deepest": -2.15,
+   "T9_off_its_hole": 0,
+   "T1_deepest": -2.15,
+   "T1_least_wall_clearance": -0.0003,
+   "T1_into_a_plate": 0,
+   "through_all_round_worst_mm": {
+    "guide slot": 0.0035,
+    "cam slot": 0.0038,
+    "bolt hole": 0.003,
+    "outline": 0.0002,
+    "3.0 hole (T9)": 0.001
+   },
+   "text_rules": {
+    "tool_changes": 2,
+    "z_feed_max": 200,
+    "feed_max": 1200,
+    "rpm_max": 12000,
+    "first_move_into_stock_line": 36,
+    "problems": []
+   }
+  },
+  "cam_slots": {
+   "left middle": {
+    "width": 3.5,
+    "centre_line_length": 16.14,
+    "per_side": 0.1625
+   },
+   "left leading": {
+    "width": 3.5,
+    "centre_line_length": 20.44,
+    "per_side": 0.1625
+   }
+  },
+  "offset_audit": "the stock is flat and every rapid is at Z1 or higher over its top, so a zero off by +-0.5 in X and Y and -0.5 in Z leaves every rapid 0.5+ clear of metal"
+ },
+ "problems": [],
+ "picture": "hardware/cnc/wing_blades/sheet_plate60x100_left_leading_middle_cams.png"
+}

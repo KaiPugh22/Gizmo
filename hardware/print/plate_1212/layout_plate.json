@@ -1,0 +1,388 @@
+{
+ "title": "Plate 2026-12-12: lids on their side, pink cradles, wing parts, bolted yaw links",
+ "AT": [
+  126.645,
+  121.221
+ ],
+ "POS": {
+  "upper_lid_side": [
+   128.401,
+   12.0
+  ],
+  "lower_lid_side": [
+   12.0,
+   12.0
+  ],
+  "cradle_pink_led52": [
+   133.64,
+   91.55
+  ],
+  "cradle_pink_led52_seat": [
+   176.048,
+   91.55
+  ],
+  "sector_R": [
+   168.339,
+   6.0
+  ],
+  "sector_L": [
+   6.0,
+   83.55
+  ],
+  "pinion24_R": [
+   210.457,
+   83.55
+  ],
+  "pinion24_L": [
+   6.0,
+   135.967
+  ],
+  "base_lower_print_R": [
+   58.413,
+   88.55
+  ],
+  "base_lower_print_L": [
+   54.624,
+   11.0
+  ],
+  "rack_print_1": [
+   112.582,
+   135.967
+  ],
+  "rack_print_2": [
+   137.482,
+   135.967
+  ],
+  "pinion16_R": [
+   162.382,
+   135.967
+  ],
+  "pinion16_L": [
+   193.376,
+   135.967
+  ],
+  "cassette_spacer_R": [
+   45.832,
+   135.967
+  ],
+  "cassette_spacer_L": [
+   68.082,
+   135.967
+  ],
+  "cassette_clamp_L": [
+   90.332,
+   135.967
+  ],
+  "leaf_L": [
+   6.0,
+   175.849
+  ],
+  "spacers_1": [
+   180.997,
+   180.849
+  ],
+  "spacers_2": [
+   11.0,
+   209.845
+  ],
+  "assembly_shim_1": [
+   59.997,
+   175.849
+  ],
+  "assembly_shim_2": [
+   88.997,
+   175.849
+  ],
+  "assembly_shim_3": [
+   117.997,
+   175.849
+  ],
+  "assembly_shim_4": [
+   146.997,
+   175.849
+  ],
+  "yaw_link_bolted_1": [
+   81.0,
+   209.845
+  ],
+  "yaw_link_bolted_2": [
+   135.721,
+   209.845
+  ],
+  "yaw_link_bolted_3": [
+   190.442,
+   209.845
+  ],
+  "yaw_button_1": [
+   11.0,
+   231.842
+  ],
+  "yaw_button_2": [
+   28.6,
+   231.842
+  ],
+  "yaw_button_3": [
+   46.2,
+   231.842
+  ],
+  "yaw_button_4": [
+   63.8,
+   231.842
+  ]
+ },
+ "OVR": {
+  "upper_lid_side": {
+   "enable_support": "1",
+   "support_type": "normal(auto)",
+   "support_style": "snug",
+   "support_on_build_plate_only": "1",
+   "support_threshold_angle": "25",
+   "support_top_z_distance": "0.24",
+   "support_interface_top_layers": "3",
+   "support_interface_spacing": "0.2",
+   "support_interface_pattern": "rectilinear",
+   "support_object_xy_distance": "0.5",
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "brim_object_gap": "0",
+   "seam_position": "back"
+  },
+  "lower_lid_side": {
+   "enable_support": "1",
+   "support_type": "normal(auto)",
+   "support_style": "snug",
+   "support_on_build_plate_only": "1",
+   "support_threshold_angle": "25",
+   "support_top_z_distance": "0.24",
+   "support_interface_top_layers": "3",
+   "support_interface_spacing": "0.2",
+   "support_interface_pattern": "rectilinear",
+   "support_object_xy_distance": "0.5",
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "brim_object_gap": "0",
+   "seam_position": "back"
+  },
+  "cradle_pink_led52": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "tree_support_auto_brim": "0",
+   "tree_support_brim_width": "0",
+   "support_object_first_layer_gap": "5.2",
+   "wall_loops": "3",
+   "support_object_xy_distance": "0.5"
+  },
+  "cradle_pink_led52_seat": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "tree_support_auto_brim": "0",
+   "tree_support_brim_width": "0",
+   "support_object_first_layer_gap": "5.2",
+   "wall_loops": "3",
+   "support_object_xy_distance": "0.5"
+  },
+  "sector_R": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "sector_L": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "pinion24_R": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "pinion24_L": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "base_lower_print_R": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "base_lower_print_L": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "rack_print_1": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "rack_print_2": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "pinion16_R": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "pinion16_L": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "cassette_spacer_R": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "cassette_spacer_L": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "cassette_clamp_L": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "leaf_L": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "spacers_1": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0"
+  },
+  "spacers_2": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0"
+  },
+  "assembly_shim_1": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "assembly_shim_2": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "assembly_shim_3": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "assembly_shim_4": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "yaw_link_bolted_1": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "yaw_link_bolted_2": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "yaw_link_bolted_3": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "yaw_button_1": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "yaw_button_2": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "yaw_button_3": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "yaw_button_4": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  }
+ },
+ "BLOCKERS": {
+  "upper_lid_side": [
+   [
+    20.2,
+    29.75,
+    -0.2,
+    2.3,
+    4.2,
+    10.9
+   ],
+   [
+    20.2,
+    29.75,
+    50.5,
+    53.4,
+    4.2,
+    10.9
+   ]
+  ],
+  "lower_lid_side": [
+   [
+    18.99,
+    26.64,
+    -0.2,
+    13.8,
+    3.6,
+    9.7
+   ],
+   [
+    18.99,
+    26.64,
+    58.3,
+    62.8,
+    3.6,
+    9.7
+   ]
+  ]
+ }
+}

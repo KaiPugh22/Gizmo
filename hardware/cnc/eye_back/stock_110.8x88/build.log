@@ -1,0 +1,248 @@
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+~AdaptiveWaterline_py()
+cup: block 110.8 x 88 x 21.5; part z 3.60..21.02; top inside to 15.44 [3.488, 6.476, 9.464, 12.452, 15.44]; bottom faced 2.77, inside to 19.57 [5.57, 8.37, 11.17, 13.97, 16.77, 18.32, 19.22, 19.57]; tab 11.81..12.81; outer slot from the top to 10.81; skin 8.81; free [9.81, 10.81, 11.81, 12.31, 12.81, 13.31, 13.81, 14.31, 14.81, np.float64(15.24), np.float64(15.74), np.float64(16.24), np.float64(16.74), np.float64(17.24), np.float64(17.74), np.float64(18.24), np.float64(18.74), np.float64(19.24), 19.49]
+openings cleared: []
+floors: top [7.295, 7.845, 8.245, 8.295, 11.495, 11.545, 11.595, 14.995], bottom [3.595, 3.645, 7.395, 7.445]
+tabs (x, y, underside..top): [(12.9, 53.8, 11.81, 12.81), (97.9, 49.9, 11.81, 12.81), (54.1, 78.1, 11.81, 12.81), (56.7, 34.5, np.float64(11.82), np.float64(12.82)), (20.2, 24.2, np.float64(15.24), np.float64(16.24))]
+moves held over tabs: top 371 bottom 838; air passes dropped (153, 515) (46, 366); links lowered 371 305
+{"block": [110.8, 88.0, 21.5], "faced_top": 0.5, "faced_bottom": 2.77, "top_inside": [3.488, 6.476, 9.464, 12.452, 15.44], "bottom_inside": [5.57, 8.37, 11.17, 13.97, 16.77, 18.32, 19.22, 19.57], "tab": [11.809998474121063, 12.809998474121063], "outer_slot_top": 10.809998474121063, "skin": 8.81, "free": [9.81, 10.81, 11.81, 12.31, 12.81, 13.31, 13.81, 14.31, 14.81, 15.24, 15.74, 16.24, 16.74, 17.24, 17.74, 18.24, 18.74, 19.24, 19.49], "tool_loads": [4, 1], "safe_entries": [191, 273], "other_rapids_into_wood": [1, 0], "zero": "top of the stock, both sides"}
+{
+ "program": [
+  "eye_back_cup_TOP.cnc",
+  "eye_back_cup_BOTTOM_page.cnc"
+ ],
+ "overcut_from_top": {
+  "cells": 0,
+  "worst": 0.0,
+  "spots": []
+ },
+ "planned_past_model_from_top": 2.776,
+ "overcut_from_bottom": {
+  "cells": 0,
+  "worst": 0.0,
+  "spots": []
+ },
+ "planned_past_model_from_bottom": 0.0,
+ "left_on_top_p95": 0.353,
+ "left_below_p95": 0.268,
+ "left_over_0.5_top": [
+  {
+   "mm2": 77.48,
+   "worst": 5.476,
+   "x": 61.8,
+   "y": 72.4
+  },
+  {
+   "mm2": 13.92,
+   "worst": 14.28,
+   "x": 27.4,
+   "y": 72.0
+  },
+  {
+   "mm2": 4.89,
+   "worst": 6.8,
+   "x": 20.3,
+   "y": 63.5
+  },
+  {
+   "mm2": 4.89,
+   "worst": 6.8,
+   "x": 32.3,
+   "y": 30.5
+  },
+  {
+   "mm2": 4.89,
+   "worst": 6.8,
+   "x": 83.3,
+   "y": 64.5
+  },
+  {
+   "mm2": 4.89,
+   "worst": 6.8,
+   "x": 87.3,
+   "y": 32.5
+  },
+  {
+   "mm2": 4.78,
+   "worst": 1.782,
+   "x": 55.4,
+   "y": 75.2
+  },
+  {
+   "mm2": 1.99,
+   "worst": 5.0,
+   "x": 56.7,
+   "y": 44.8
+  }
+ ],
+ "left_over_0.5_below": [
+  {
+   "mm2": 3.57,
+   "worst": 0.64,
+   "x": 85.8,
+   "y": 10.2
+  },
+  {
+   "mm2": 3.55,
+   "worst": 0.64,
+   "x": 24.9,
+   "y": 10.2
+  },
+  {
+   "mm2": 0.08,
+   "worst": 0.549,
+   "x": 59.8,
+   "y": 34.2
+  },
+  {
+   "mm2": 0.06,
+   "worst": 0.521,
+   "x": 51.0,
+   "y": 34.2
+  }
+ ],
+ "outline_band_cut_through_pct": 94.2,
+ "outline_band_bridges": 6,
+ "cut_through_inside_part_cells": 68,
+ "openings_not_through_mm2": 0.0,
+ "openings_not_through": [],
+ "rapids_into_wood": [
+  0,
+  0
+ ],
+ "t3_shank_rubs": [
+  0,
+  0
+ ],
+ "collet_nut_least_clearance": [
+  99.0,
+  3.28
+ ],
+ "collet_nut_moves_under_1mm": [
+  0,
+  0
+ ],
+ "zero_off_audit": {
+  "X+0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "X-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "Y+0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "Y-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "Z-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  }
+ },
+ "time_eye_back_cup_TOP.cnc": [
+  "  traverse     3.6 min     6%      4349 mm     371 moves",
+  "  descend      1.6 min     3%       938 mm     241 moves",
+  "  not cutting: 10.7 min (19%)"
+ ],
+ "time_eye_back_cup_BOTTOM_page.cnc": [
+  "  traverse     3.0 min     8%      3561 mm     305 moves",
+  "  descend      1.3 min     3%       758 mm     238 moves",
+  "  not cutting: 6.9 min (18%)"
+ ]
+}
+eye_back_cup_TOP_load.cnc: 1438 moves slowed; worst bite was 2.04 mm3 a turn at line 35748; 52.2 min -> 52.4 min
+eye_back_cup_BOTTOM_page_load.cnc: 1054 moves slowed; worst bite was 2.54 mm3 a turn at line 35442; 36.7 min -> 36.8 min
+exit 0

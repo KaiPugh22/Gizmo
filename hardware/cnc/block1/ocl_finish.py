@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import nc_sim as S          # noqa: E402
 import ring_nc as RN        # noqa: E402
+import link_order as LO     # noqa: E402
 
 OCL_PY = os.path.expanduser("~/Documents/Claude/opencamlib/.venv/bin/python")
 OCL_SCRIPT = os.path.expanduser("~/Documents/Claude/opencamlib/ocl_paths.py")
@@ -27,6 +28,8 @@ SAME = 0.08                 # a contour within this of the next level's has not 
 EXTEND = 1.0                # each stretch runs on this far into the unchanged part
 F = RN.F_FINISH
 DEEPEST = RN.DEEPEST
+ORDER = True                # nearest pass next, walls top-down (link_order.py); False = OpenCAMLib's own order
+OVERLAP = 2 * RN.R + 0.5    # a contour waits for every higher one whose path comes this close
 
 
 def machine(side, x, y, z):
@@ -191,6 +194,7 @@ def section(part, side, result):
     levels = result["waterline"]
     steep_max, shallow_min = slope_map(part, side)
     res = [[resample(np.array(lp)) for lp in lv["loops"] if len(lp) > 3] for lv in levels]
+    contours, rows = [], []
     for k, lv in enumerate(levels):
         z = lv["z"]
         nxt = np.vstack(res[k + 1]) if k + 1 < len(levels) and res[k + 1] else None
@@ -214,10 +218,7 @@ def section(part, side, result):
                 Q = RN.simplify_open(Q, 0.01)
                 if len(Q) < 2:
                     continue
-                out += ["G0 Z%.1f" % RN.LINK, "G0 X%.3f Y%.3f" % tuple(Q[0]), "G0 Z%.3f" % z,
-                        "G1 X%.3f Y%.3f F%d" % (Q[1][0], Q[1][1], F)]
-                out += ["G1 X%.3f Y%.3f" % tuple(q) for q in Q[2:]]
-                out.append("G0 Z%.1f" % RN.LINK)
+                contours.append(dict(P=Q, z=z, closed=bool(len(run) > 2 and run[0] == run[-1]), rev=False, level=True))
     flip = False
     for row in result["raster"]:
         R = np.array(row)
@@ -230,12 +231,25 @@ def section(part, side, result):
                 Q = Q[::-1]
             if len(Q) < 2:
                 continue
-            Q = thin_row(Q)
+            rows.append(dict(P=thin_row(Q), z=None, closed=False, rev=True, level=False))
+        flip = not flip
+    if ORDER:      # nearest pass next, walls top-down a stack at a time (README, "Ordering and linking the 3D finish")
+        cs = LO.order(contours, (0.0, 0.0, RN.LINK), OVERLAP)
+        end = cs[-1][1][-1] if cs else (0.0, 0.0)
+        rs = LO.order(rows, (end[0], end[1], contours[cs[-1][0]]["z"] if cs else RN.LINK), OVERLAP)
+        seq = [(contours[i], P) for i, P in cs] + [(rows[i], P) for i, P in rs]
+    else:
+        seq = [(s, s["P"]) for s in contours + rows]
+    for s, Q in seq:
+        if s["z"] is not None:
+            out += ["G0 Z%.1f" % RN.LINK, "G0 X%.3f Y%.3f" % tuple(Q[0]), "G0 Z%.3f" % s["z"],
+                    "G1 X%.3f Y%.3f F%d" % (Q[1][0], Q[1][1], F)]
+            out += ["G1 X%.3f Y%.3f" % tuple(q) for q in Q[2:]]
+        else:
             out += ["G0 Z%.1f" % RN.LINK, "G0 X%.3f Y%.3f" % (Q[0][0], Q[0][1]), "G0 Z%.3f" % Q[0][2],
                     "G1 X%.3f Y%.3f Z%.3f F%d" % (Q[1][0], Q[1][1], Q[1][2], F)]
             out += ["G1 X%.3f Y%.3f Z%.3f" % tuple(q) for q in Q[2:]]
-            out.append("G0 Z%.1f" % RN.LINK)
-        flip = not flip
+        out.append("G0 Z%.1f" % RN.LINK)
     out.append("G0 Z%.1f" % RN.SAFE)
     return out
 
@@ -343,7 +357,10 @@ def cone_rest(parts, side, surf):
                     lines.append("G0 Z%.1f" % RN.LINK); pos = None
             used[i] = True
             if pos is None:
-                lines += ["G0 X%.3f Y%.3f" % (Q[0][0], Q[0][1]), "G1 Z%.3f F%d" % (Q[0][2], 200)]
+                # rapid to 0.3 over the wood left at the row start (relink lowers the hop), then the tip in at F200
+                mq = to_model_xy(side, Q[0][0], Q[0][1]); ci, cj = int(mq[0] / S.PX), int(mq[1] / S.PX)
+                wood = float(surf[max(ci - 3, 0):ci + 4, max(cj - 3, 0):cj + 4].max())    # what is left within 0.3 of the tip
+                lines += ["G0 X%.3f Y%.3f" % (Q[0][0], Q[0][1]), "G0 Z%.3f" % (max(Q[0][2], wood) + 0.3), "G1 Z%.3f F%d" % (Q[0][2], 200)]
             else:
                 hop = max(last_z, Q[0][2]) + 0.1
                 lines += ["G1 Z%.3f F%d" % (hop, F_CONE_), "G1 X%.3f Y%.3f" % (Q[0][0], Q[0][1]), "G1 Z%.3f" % Q[0][2]]

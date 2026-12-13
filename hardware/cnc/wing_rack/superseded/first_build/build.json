@@ -1,0 +1,13 @@
+{
+ "t4_level": {
+  "(np.float64(1.85), np.float64(-0.135), np.float64(1.85), np.float64(0.135), np.float64(0.0), np.float64(-1.234), np.float64(0.0), np.float64(1.234), np.float64(2.25))": {
+   "info": {
+    "loops": 63,
+    "left_cells": 57,
+    "overcut_cells": 0,
+    "px": 0.005
+   },
+   "moves": 394
+  }
+ }
+}

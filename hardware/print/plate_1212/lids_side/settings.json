@@ -1,0 +1,89 @@
+{
+ "what": "per-part slicer settings for the two lids on their side (plate_1212/lids_side, README.md)",
+ "process": "0.12 mm layers, 0.2 first layer, the bed-grip profile (cradle_pink_1211/profiles/process_overnight_0.12_grip.json)",
+ "place": "as the STLs sit: no turn, no flip on the plate (pivot axis along bed Y; seam_position back relies on it)",
+ "POS_hint": {
+  "upper_lid_side": [
+   0,
+   0
+  ],
+  "lower_lid_side": [
+   60,
+   0
+  ]
+ },
+ "keep_out_mm": "part bounding box plus 6 mm on every side (5 mm brim at the three bed spots, support stays inside the box +2 mm)",
+ "OVR": {
+  "upper_lid_side": {
+   "enable_support": "1",
+   "support_type": "normal(auto)",
+   "support_style": "snug",
+   "support_on_build_plate_only": "1",
+   "support_threshold_angle": "25",
+   "support_top_z_distance": "0.24",
+   "support_interface_top_layers": "3",
+   "support_interface_spacing": "0.2",
+   "support_interface_pattern": "rectilinear",
+   "support_object_xy_distance": "0.5",
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "brim_object_gap": "0",
+   "seam_position": "back"
+  },
+  "lower_lid_side": {
+   "enable_support": "1",
+   "support_type": "normal(auto)",
+   "support_style": "snug",
+   "support_on_build_plate_only": "1",
+   "support_threshold_angle": "25",
+   "support_top_z_distance": "0.24",
+   "support_interface_top_layers": "3",
+   "support_interface_spacing": "0.2",
+   "support_interface_pattern": "rectilinear",
+   "support_object_xy_distance": "0.5",
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "brim_object_gap": "0",
+   "seam_position": "back"
+  }
+ },
+ "BLOCKERS": {
+  "upper_lid_side": [
+   [
+    20.2,
+    29.75,
+    -0.2,
+    2.3,
+    4.2,
+    10.9
+   ],
+   [
+    20.2,
+    29.75,
+    50.5,
+    53.4,
+    4.2,
+    10.9
+   ]
+  ],
+  "lower_lid_side": [
+   [
+    18.99,
+    26.64,
+    -0.2,
+    13.8,
+    3.6,
+    9.7
+   ],
+   [
+    18.99,
+    26.64,
+    58.3,
+    62.8,
+    3.6,
+    9.7
+   ]
+  ]
+ },
+ "BLOCKERS_note": "boxes [x0, x1, y0, y1, z0, z1] in each STL's own coordinates (min corner 0), the BLOCKERS key of build_plate_blockers.py; they keep support out of the clip bores; on the opening side each box stops at the bore edge so the jaw tip gets support"
+}

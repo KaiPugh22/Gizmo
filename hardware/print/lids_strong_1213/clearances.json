@@ -1,0 +1,965 @@
+{
+ "upper lid / upper M2 screw": {
+  "v66": {
+   "kind": "linkU",
+   "least": -0.15,
+   "pose": {
+    "tu": 22.5
+   },
+   "at_lid_x_rho_theta": [
+    26.8,
+    8.79,
+    6.2
+   ]
+  },
+  "new": {
+   "kind": "linkU",
+   "least": -0.153,
+   "pose": {
+    "tu": 22.5
+   },
+   "at_lid_x_rho_theta": [
+    26.8,
+    8.79,
+    6.2
+   ]
+  }
+ },
+ "upper lid / upper M2 screw (alu set)": {
+  "v66": {
+   "kind": "linkU",
+   "least": -0.152,
+   "pose": {
+    "tu": 35.0
+   },
+   "at_lid_x_rho_theta": [
+    25.97,
+    9.73,
+    2.7
+   ]
+  },
+  "new": {
+   "kind": "linkU",
+   "least": -0.152,
+   "pose": {
+    "tu": 35.0
+   },
+   "at_lid_x_rho_theta": [
+    25.97,
+    9.73,
+    2.7
+   ]
+  }
+ },
+ "upper lid / v63 back cover": {
+  "v66": {
+   "kind": "fixed",
+   "least": 0.048,
+   "pose": {
+    "tu": 35.0
+   },
+   "at_lid_x_rho_theta": [
+    -26.4,
+    5.2,
+    -55.8
+   ]
+  },
+  "new": {
+   "kind": "fixed",
+   "least": 0.048,
+   "pose": {
+    "tu": 35.0
+   },
+   "at_lid_x_rho_theta": [
+    -26.4,
+    5.2,
+    -55.8
+   ]
+  }
+ },
+ "upper lid / c2 back cover": {
+  "v66": {
+   "kind": "fixed",
+   "least": 0.082,
+   "pose": {
+    "tu": 40.0
+   },
+   "at_lid_x_rho_theta": [
+    -26.4,
+    5.2,
+    -50.0
+   ]
+  },
+  "new": {
+   "kind": "fixed",
+   "least": 0.082,
+   "pose": {
+    "tu": 40.0
+   },
+   "at_lid_x_rho_theta": [
+    -26.4,
+    5.2,
+    -50.0
+   ]
+  }
+ },
+ "upper lid / milled back: eye_back_wood": {
+  "v66": {
+   "kind": "fixed",
+   "least": 0.149,
+   "pose": {
+    "tu": 40.0
+   },
+   "at_lid_x_rho_theta": [
+    -26.4,
+    5.2,
+    -50.0
+   ]
+  },
+  "new": {
+   "kind": "fixed",
+   "least": 0.149,
+   "pose": {
+    "tu": 40.0
+   },
+   "at_lid_x_rho_theta": [
+    -26.4,
+    5.2,
+    -50.0
+   ]
+  }
+ },
+ "upper lid / v63 front frame": {
+  "v66": {
+   "kind": "fixed",
+   "least": 0.154,
+   "pose": {
+    "tu": 47.5
+   },
+   "at_lid_x_rho_theta": [
+    -26.35,
+    5.2,
+    129.8
+   ]
+  },
+  "new": {
+   "kind": "fixed",
+   "least": 0.154,
+   "pose": {
+    "tu": 50.0
+   },
+   "at_lid_x_rho_theta": [
+    -26.35,
+    5.2,
+    132.6
+   ]
+  }
+ },
+ "upper lid / oak front, as built (master ref)": {
+  "v66": {
+   "kind": "fixed",
+   "least": 0.188,
+   "pose": {
+    "tu": 50.0
+   },
+   "at_lid_x_rho_theta": [
+    -26.35,
+    5.2,
+    121.3
+   ]
+  },
+  "new": {
+   "kind": "fixed",
+   "least": 0.188,
+   "pose": {
+    "tu": -2.5
+   },
+   "at_lid_x_rho_theta": [
+    -26.35,
+    5.2,
+    61.3
+   ]
+  }
+ },
+ "upper lid / oak front (eye_wood native)": {
+  "v66": {
+   "kind": "fixed",
+   "least": 0.198,
+   "pose": {
+    "tu": 30.0
+   },
+   "at_lid_x_rho_theta": [
+    -26.35,
+    5.2,
+    118.4
+   ]
+  },
+  "new": {
+   "kind": "fixed",
+   "least": 0.198,
+   "pose": {
+    "tu": 32.5
+   },
+   "at_lid_x_rho_theta": [
+    -26.35,
+    5.2,
+    115.5
+   ]
+  }
+ },
+ "upper lid / other lid": {
+  "v66": {
+   "kind": "lidL",
+   "least": 0.2,
+   "pose": {
+    "tu": -5.0,
+    "tl": -20.0
+   },
+   "at_lid_x_rho_theta": [
+    24.3,
+    4.53,
+    60.4
+   ]
+  },
+  "new": {
+   "kind": "lidL",
+   "least": 0.2,
+   "pose": {
+    "tu": -5.0,
+    "tl": -42.5
+   },
+   "at_lid_x_rho_theta": [
+    24.3,
+    4.6,
+    52.8
+   ]
+  }
+ },
+ "upper lid / milled back: eye_pitch_seat": {
+  "v66": {
+   "kind": "fixed",
+   "least": 0.231,
+   "pose": {
+    "tu": 42.5
+   },
+   "at_lid_x_rho_theta": [
+    -26.4,
+    4.05,
+    -47.5
+   ]
+  },
+  "new": {
+   "kind": "fixed",
+   "least": 0.231,
+   "pose": {
+    "tu": 42.5
+   },
+   "at_lid_x_rho_theta": [
+    -26.4,
+    4.05,
+    -47.5
+   ]
+  }
+ },
+ "upper lid / upper link (alu)": {
+  "v66": {
+   "kind": "linkU",
+   "least": 0.25,
+   "pose": {
+    "tu": 15.0
+   },
+   "at_lid_x_rho_theta": [
+    26.8,
+    9.28,
+    10.3
+   ]
+  },
+  "new": {
+   "kind": "linkU",
+   "least": 0.25,
+   "pose": {
+    "tu": 15.0
+   },
+   "at_lid_x_rho_theta": [
+    26.8,
+    9.28,
+    10.3
+   ]
+  }
+ },
+ "upper lid / upper link (printed)": {
+  "v66": {
+   "kind": "linkU",
+   "least": 0.45,
+   "pose": {
+    "tu": 10.0
+   },
+   "at_lid_x_rho_theta": [
+    26.8,
+    10.04,
+    15.1
+   ]
+  },
+  "new": {
+   "kind": "linkU",
+   "least": 0.45,
+   "pose": {
+    "tu": 10.0
+   },
+   "at_lid_x_rho_theta": [
+    26.8,
+    10.04,
+    15.1
+   ]
+  }
+ },
+ "upper lid / c2 front frame": {
+  "v66": {
+   "kind": "fixed",
+   "least": 0.484,
+   "pose": {
+    "tu": 17.5
+   },
+   "at_lid_x_rho_theta": [
+    26.65,
+    11.46,
+    6.2
+   ]
+  },
+  "new": {
+   "kind": "fixed",
+   "least": 0.484,
+   "pose": {
+    "tu": 17.5
+   },
+   "at_lid_x_rho_theta": [
+    26.65,
+    11.46,
+    6.2
+   ]
+  }
+ },
+ "upper lid / upper socket (printed)": {
+  "v66": null,
+  "new": {
+   "kind": "sockU",
+   "least": 0.978,
+   "pose": {
+    "tu": 50.0
+   },
+   "at_lid_x_rho_theta": [
+    25.07,
+    7.55,
+    103.3
+   ]
+  }
+ },
+ "upper lid / yaw rod (bolted, with screws/nuts)": {
+  "v66": {
+   "kind": "rod",
+   "least": 1.091,
+   "pose": {
+    "tu": 10.0,
+    "servo": 62.0,
+    "pitch": 25.0
+   },
+   "at_lid_x_rho_theta": [
+    24.4,
+    5.2,
+    -150.2
+   ]
+  },
+  "new": {
+   "kind": "rod",
+   "least": 1.091,
+   "pose": {
+    "tu": 10.0,
+    "servo": 62.0,
+    "pitch": 25.0
+   },
+   "at_lid_x_rho_theta": [
+    24.4,
+    5.2,
+    -150.1
+   ]
+  }
+ },
+ "upper lid / gimbal ring": {
+  "v66": null,
+  "new": {
+   "kind": "pitch",
+   "least": 1.142,
+   "pose": {
+    "tu": 30.0,
+    "pitch": -25.0
+   },
+   "at_lid_x_rho_theta": [
+    -22.8,
+    5.0,
+    126.7
+   ]
+  }
+ },
+ "upper lid / gimbal ring (v63 pitch end)": {
+  "v66": null,
+  "new": {
+   "kind": "pitch",
+   "least": 1.15,
+   "pose": {
+    "tu": -5.0,
+    "pitch": 25.0
+   },
+   "at_lid_x_rho_theta": [
+    -22.8,
+    5.0,
+    99.7
+   ]
+  }
+ },
+ "lower lid / lower M2 screw": {
+  "v66": {
+   "kind": "linkL",
+   "least": -0.161,
+   "pose": {
+    "tl": -50.0
+   },
+   "at_lid_x_rho_theta": [
+    36.05,
+    9.3,
+    -5.9
+   ]
+  },
+  "new": {
+   "kind": "linkL",
+   "least": -0.162,
+   "pose": {
+    "tl": -22.5
+   },
+   "at_lid_x_rho_theta": [
+    36.05,
+    8.8,
+    -6.2
+   ]
+  }
+ },
+ "lower lid / lower M2 screw (alu set)": {
+  "v66": {
+   "kind": "linkL",
+   "least": -0.152,
+   "pose": {
+    "tl": -32.5
+   },
+   "at_lid_x_rho_theta": [
+    35.22,
+    9.72,
+    2.7
+   ]
+  },
+  "new": {
+   "kind": "linkL",
+   "least": -0.152,
+   "pose": {
+    "tl": -32.5
+   },
+   "at_lid_x_rho_theta": [
+    35.22,
+    9.72,
+    2.7
+   ]
+  }
+ },
+ "lower lid / upper link (alu)": {
+  "v66": {
+   "kind": "linkU",
+   "least": 0.185,
+   "pose": {
+    "tl": -12.5,
+    "tu": 50.0
+   },
+   "at_lid_x_rho_theta": [
+    27.3,
+    4.0,
+    -12.1
+   ]
+  },
+  "new": {
+   "kind": "linkU",
+   "least": 0.185,
+   "pose": {
+    "tl": -30.0,
+    "tu": 50.0
+   },
+   "at_lid_x_rho_theta": [
+    27.89,
+    4.0,
+    -29.6
+   ]
+  }
+ },
+ "lower lid / upper link (printed)": {
+  "v66": {
+   "kind": "linkU",
+   "least": 0.185,
+   "pose": {
+    "tl": 5.0,
+    "tu": 50.0
+   },
+   "at_lid_x_rho_theta": [
+    27.25,
+    4.0,
+    5.0
+   ]
+  },
+  "new": {
+   "kind": "linkU",
+   "least": 0.185,
+   "pose": {
+    "tl": -12.5,
+    "tu": 50.0
+   },
+   "at_lid_x_rho_theta": [
+    28.33,
+    4.0,
+    -12.5
+   ]
+  }
+ },
+ "lower lid / other lid": {
+  "v66": {
+   "kind": "lidU",
+   "least": 0.2,
+   "pose": {
+    "tl": -37.5,
+    "tu": -5.0
+   },
+   "at_lid_x_rho_theta": [
+    24.1,
+    4.12,
+    10.7
+   ]
+  },
+  "new": {
+   "kind": "lidU",
+   "least": 0.2,
+   "pose": {
+    "tl": -32.5,
+    "tu": -5.0
+   },
+   "at_lid_x_rho_theta": [
+    24.1,
+    4.12,
+    16.1
+   ]
+  }
+ },
+ "lower lid / v63 back cover": {
+  "v66": {
+   "kind": "fixed",
+   "least": 0.215,
+   "pose": {
+    "tl": -40.0
+   },
+   "at_lid_x_rho_theta": [
+    -26.5,
+    3.5,
+    -130.0
+   ]
+  },
+  "new": {
+   "kind": "fixed",
+   "least": 0.215,
+   "pose": {
+    "tl": -40.0
+   },
+   "at_lid_x_rho_theta": [
+    -26.5,
+    3.5,
+    -130.0
+   ]
+  }
+ },
+ "lower lid / milled back: eye_pitch_seat": {
+  "v66": {
+   "kind": "fixed",
+   "least": 0.216,
+   "pose": {
+    "tl": -40.0
+   },
+   "at_lid_x_rho_theta": [
+    -26.5,
+    3.5,
+    -130.0
+   ]
+  },
+  "new": {
+   "kind": "fixed",
+   "least": 0.216,
+   "pose": {
+    "tl": -40.0
+   },
+   "at_lid_x_rho_theta": [
+    -26.5,
+    3.5,
+    -130.0
+   ]
+  }
+ },
+ "lower lid / lower link (alu)": {
+  "v66": {
+   "kind": "linkL",
+   "least": 0.25,
+   "pose": {
+    "tl": -45.0
+   },
+   "at_lid_x_rho_theta": [
+    36.05,
+    8.05,
+    10.2
+   ]
+  },
+  "new": {
+   "kind": "linkL",
+   "least": 0.25,
+   "pose": {
+    "tl": -45.0
+   },
+   "at_lid_x_rho_theta": [
+    36.05,
+    8.05,
+    10.2
+   ]
+  }
+ },
+ "lower lid / upper socket (printed)": {
+  "v66": {
+   "kind": "sockU",
+   "least": 0.25,
+   "pose": {
+    "tl": -47.5,
+    "tu": 30.0
+   },
+   "at_lid_x_rho_theta": [
+    34.05,
+    11.13,
+    5.2
+   ]
+  },
+  "new": {
+   "kind": "sockU",
+   "least": 0.25,
+   "pose": {
+    "tl": -50.0,
+    "tu": 50.0
+   },
+   "at_lid_x_rho_theta": [
+    34.05,
+    6.73,
+    -2.3
+   ]
+  }
+ },
+ "lower lid / c2 back cover": {
+  "v66": {
+   "kind": "fixed",
+   "least": 0.258,
+   "pose": {
+    "tl": -40.0
+   },
+   "at_lid_x_rho_theta": [
+    -26.5,
+    3.5,
+    -130.0
+   ]
+  },
+  "new": {
+   "kind": "fixed",
+   "least": 0.258,
+   "pose": {
+    "tl": -40.0
+   },
+   "at_lid_x_rho_theta": [
+    -26.5,
+    3.5,
+    -130.0
+   ]
+  }
+ },
+ "lower lid / gimbal ring (v63 pitch end)": {
+  "v66": {
+   "kind": "pitch",
+   "least": 0.377,
+   "pose": {
+    "tl": 5.0,
+    "pitch": -20.0
+   },
+   "at_lid_x_rho_theta": [
+    -21.83,
+    5.76,
+    -85.8
+   ]
+  },
+  "new": {
+   "kind": "pitch",
+   "least": 0.376,
+   "pose": {
+    "tl": 5.0,
+    "pitch": -20.0
+   },
+   "at_lid_x_rho_theta": [
+    -21.83,
+    5.76,
+    -85.8
+   ]
+  }
+ },
+ "lower lid / gimbal ring": {
+  "v66": {
+   "kind": "pitch",
+   "least": 0.377,
+   "pose": {
+    "tl": -30.0,
+    "pitch": -20.0
+   },
+   "at_lid_x_rho_theta": [
+    21.87,
+    5.59,
+    -84.0
+   ]
+  },
+  "new": {
+   "kind": "pitch",
+   "least": 0.377,
+   "pose": {
+    "tl": -30.0,
+    "pitch": -20.0
+   },
+   "at_lid_x_rho_theta": [
+    21.87,
+    5.59,
+    -84.0
+   ]
+  }
+ },
+ "lower lid / milled back: eye_back_wood": {
+  "v66": {
+   "kind": "fixed",
+   "least": 0.39,
+   "pose": {
+    "tl": -50.0
+   },
+   "at_lid_x_rho_theta": [
+    35.65,
+    5.26,
+    37.3
+   ]
+  },
+  "new": {
+   "kind": "fixed",
+   "least": 0.39,
+   "pose": {
+    "tl": -50.0
+   },
+   "at_lid_x_rho_theta": [
+    35.62,
+    5.27,
+    37.2
+   ]
+  }
+ },
+ "lower lid / oak front (eye_wood native)": {
+  "v66": {
+   "kind": "fixed",
+   "least": 0.4,
+   "pose": {
+    "tl": -17.5
+   },
+   "at_lid_x_rho_theta": [
+    -26.5,
+    3.47,
+    -87.2
+   ]
+  },
+  "new": {
+   "kind": "fixed",
+   "least": 0.4,
+   "pose": {
+    "tl": -47.5
+   },
+   "at_lid_x_rho_theta": [
+    -26.5,
+    3.5,
+    20.6
+   ]
+  }
+ },
+ "lower lid / v63 front frame": {
+  "v66": {
+   "kind": "fixed",
+   "least": 0.4,
+   "pose": {
+    "tl": -35.0
+   },
+   "at_lid_x_rho_theta": [
+    -26.5,
+    3.5,
+    -69.9
+   ]
+  },
+  "new": {
+   "kind": "fixed",
+   "least": 0.4,
+   "pose": {
+    "tl": -32.5
+   },
+   "at_lid_x_rho_theta": [
+    -26.5,
+    3.31,
+    30.9
+   ]
+  }
+ },
+ "lower lid / oak front, as built (master ref)": {
+  "v66": {
+   "kind": "fixed",
+   "least": 0.4,
+   "pose": {
+    "tl": -17.5
+   },
+   "at_lid_x_rho_theta": [
+    -26.5,
+    3.31,
+    45.8
+   ]
+  },
+  "new": {
+   "kind": "fixed",
+   "least": 0.4,
+   "pose": {
+    "tl": -35.0
+   },
+   "at_lid_x_rho_theta": [
+    -26.5,
+    3.36,
+    25.6
+   ]
+  }
+ },
+ "lower lid / c2 front frame": {
+  "v66": {
+   "kind": "fixed",
+   "least": 0.4,
+   "pose": {
+    "tl": -45.0
+   },
+   "at_lid_x_rho_theta": [
+    -26.5,
+    2.64,
+    18.7
+   ]
+  },
+  "new": {
+   "kind": "fixed",
+   "least": 0.4,
+   "pose": {
+    "tl": 5.0
+   },
+   "at_lid_x_rho_theta": [
+    -26.5,
+    3.45,
+    29.1
+   ]
+  }
+ },
+ "lower lid / lower link (printed)": {
+  "v66": {
+   "kind": "linkL",
+   "least": 0.45,
+   "pose": {
+    "tl": -47.5
+   },
+   "at_lid_x_rho_theta": [
+    36.05,
+    10.48,
+    7.1
+   ]
+  },
+  "new": {
+   "kind": "linkL",
+   "least": 0.45,
+   "pose": {
+    "tl": -47.5
+   },
+   "at_lid_x_rho_theta": [
+    36.05,
+    10.48,
+    7.1
+   ]
+  }
+ },
+ "lower lid / yaw rod (bolted, with screws/nuts)": {
+  "v66": null,
+  "new": {
+   "kind": "rod",
+   "least": 0.458,
+   "pose": {
+    "tl": 5.0,
+    "servo": 62.0,
+    "pitch": -25.0
+   },
+   "at_lid_x_rho_theta": [
+    22.5,
+    6.3,
+    -142.6
+   ]
+  }
+ },
+ "lower lid / yaw rod (printed v3)": {
+  "v66": null,
+  "new": {
+   "kind": "rod",
+   "least": 0.767,
+   "pose": {
+    "tl": 5.0,
+    "servo": 62.0,
+    "pitch": 25.0
+   },
+   "at_lid_x_rho_theta": [
+    23.51,
+    5.75,
+    -158.1
+   ]
+  }
+ },
+ "lower lid / upper M2 screw (alu set)": {
+  "v66": null,
+  "new": {
+   "kind": "linkU",
+   "least": 0.95,
+   "pose": {
+    "tl": -27.5,
+    "tu": 42.5
+   },
+   "at_lid_x_rho_theta": [
+    30.36,
+    6.2,
+    -69.8
+   ]
+  }
+ },
+ "lower lid / upper M2 screw": {
+  "v66": null,
+  "new": {
+   "kind": "linkU",
+   "least": 0.951,
+   "pose": {
+    "tl": -30.0,
+    "tu": 40.0
+   },
+   "at_lid_x_rho_theta": [
+    30.71,
+    6.2,
+    -69.9
+   ]
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "material": "6061, 2.0 plate: one setup, T1 (slots and outline); deburr all edges, they sit on the head",
+ "size": [
+  42.0,
+  55.0,
+  2.0
+ ],
+ "volume_mm3": 3278.9,
+ "grams_6061": 8.85,
+ "valid": true,
+ "slots": {
+  "overall": 24.6,
+  "width": 4.0,
+  "pitch": 10.0,
+  "webbing": 20.0
+ },
+ "corners": {
+  "outer": 4.0,
+  "inner": 3.0
+ }
+}

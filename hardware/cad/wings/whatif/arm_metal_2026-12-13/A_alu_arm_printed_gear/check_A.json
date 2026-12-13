@@ -1,0 +1,690 @@
+{
+ "beta_range": [
+  -13.5,
+  178.5
+ ],
+ "poses": 36,
+ "s_values": [
+  0,
+  6,
+  12
+ ],
+ "internal_least": [
+  {
+   "s": 0.0,
+   "a": "arm_alu",
+   "b": "block",
+   "dist": 0.0,
+   "clash": 0
+  },
+  {
+   "s": 0.0,
+   "a": "arm_alu",
+   "b": "gear_print",
+   "dist": 0.0,
+   "clash": 0
+  },
+  {
+   "s": 0.0,
+   "a": "arm_alu",
+   "b": "packer_print",
+   "dist": 0.0,
+   "clash": 0
+  },
+  {
+   "s": 0.0,
+   "a": "gear_print",
+   "b": "turntable_sleeve",
+   "dist": 0.0,
+   "clash": 0
+  },
+  {
+   "s": 0.0,
+   "a": "packer_print",
+   "b": "block",
+   "dist": 0.0,
+   "clash": 0
+  },
+  {
+   "s": 0.0,
+   "a": "arm_nuts",
+   "b": "head_screws",
+   "dist": 0.0,
+   "clash": 0
+  },
+  {
+   "s": 0.0,
+   "a": "turntable_nut",
+   "b": "turntable_screw",
+   "dist": 0.0,
+   "clash": 0
+  },
+  {
+   "s": 0.0,
+   "a": "arm_alu",
+   "b": "arm_nuts",
+   "dist": 0.0086,
+   "clash": 0.0
+  },
+  {
+   "s": 0.0,
+   "a": "arm_alu",
+   "b": "turntable_nut",
+   "dist": 0.05,
+   "clash": 0.0
+  },
+  {
+   "s": 0.0,
+   "a": "gear_print",
+   "b": "gear_screws",
+   "dist": 0.1,
+   "clash": 0.0
+  },
+  {
+   "s": 0.0,
+   "a": "arm_alu",
+   "b": "gear_screws",
+   "dist": 0.1061,
+   "clash": 0.0
+  },
+  {
+   "s": 0.0,
+   "a": "arm_alu",
+   "b": "turntable_screw",
+   "dist": 0.2,
+   "clash": 0.0
+  },
+  {
+   "s": 0.0,
+   "a": "gear_print",
+   "b": "turntable_screw",
+   "dist": 0.2,
+   "clash": 0.0
+  },
+  {
+   "s": 0.0,
+   "a": "arm_alu",
+   "b": "head_screws",
+   "dist": 0.3,
+   "clash": 0.0
+  },
+  {
+   "s": 0.0,
+   "a": "arm_nuts",
+   "b": "packer_print",
+   "dist": 0.65,
+   "clash": 0.0
+  },
+  {
+   "s": 0.0,
+   "a": "gear_print",
+   "b": "block",
+   "dist": 1.0,
+   "clash": 0.0
+  },
+  {
+   "s": 0.0,
+   "a": "packer_print",
+   "b": "head_screws",
+   "dist": 1.0,
+   "clash": 0.0
+  },
+  {
+   "s": 0.0,
+   "a": "gear_screws",
+   "b": "turntable_nut",
+   "dist": 1.2362,
+   "clash": 0.0
+  },
+  {
+   "s": 0.0,
+   "a": "arm_nuts",
+   "b": "block",
+   "dist": 1.6932,
+   "clash": 0.0
+  },
+  {
+   "s": 0.0,
+   "a": "gear_print",
+   "b": "turntable_nut",
+   "dist": 2.55,
+   "clash": 0.0
+  },
+  {
+   "s": 0.0,
+   "a": "gear_screws",
+   "b": "turntable_screw",
+   "dist": 2.9061,
+   "clash": 0.0
+  },
+  {
+   "s": 0.0,
+   "a": "arm_alu",
+   "b": "spread_servo",
+   "dist": 3.1113,
+   "clash": 0.0
+  },
+  {
+   "s": 0.0,
+   "a": "gear_screws",
+   "b": "block",
+   "dist": 3.2016,
+   "clash": 0.0
+  },
+  {
+   "s": 0.0,
+   "a": "packer_print",
+   "b": "column_screws",
+   "dist": 3.3,
+   "clash": 0.0
+  },
+  {
+   "s": 0.0,
+   "a": "gear_screws",
+   "b": "turntable_sleeve",
+   "dist": 3.9379,
+   "clash": 0.0
+  },
+  {
+   "s": 0.0,
+   "a": "arm_alu",
+   "b": "column_screws",
+   "dist": 5.5,
+   "clash": 0.0
+  },
+  {
+   "s": 0.0,
+   "a": "arm_nuts",
+   "b": "column_screws",
+   "dist": 5.6913,
+   "clash": 0.0
+  }
+ ],
+ "base_least": [
+  {
+   "beta": 178.5,
+   "a": "gear_print",
+   "b": "pinion24",
+   "dist": 0.0,
+   "clash": 63.3599
+  },
+  {
+   "beta": -13.5,
+   "a": "gear_print",
+   "b": "leaf",
+   "dist": 0.4,
+   "clash": 0.0
+  },
+  {
+   "beta": -13.5,
+   "a": "gear_print",
+   "b": "leaf_screws",
+   "dist": 0.8,
+   "clash": 0.0
+  },
+  {
+   "beta": -13.5,
+   "a": "gear_screws",
+   "b": "leaf",
+   "dist": 0.9,
+   "clash": 0.0
+  },
+  {
+   "beta": 166.5,
+   "a": "gear_screws",
+   "b": "leaf_screws",
+   "dist": 1.3,
+   "clash": 0.0
+  },
+  {
+   "beta": 172.5,
+   "a": "arm_alu",
+   "b": "pinion24",
+   "dist": 1.5,
+   "clash": 0.0
+  },
+  {
+   "beta": 178.5,
+   "a": "gear_screws",
+   "b": "pinion24",
+   "dist": 2.2077,
+   "clash": 0.0
+  },
+  {
+   "beta": -13.5,
+   "a": "gear_print",
+   "b": "base_frame",
+   "dist": 4.05,
+   "clash": 0.0
+  },
+  {
+   "beta": -13.5,
+   "a": "gear_screws",
+   "b": "base_frame",
+   "dist": 4.55,
+   "clash": 0.0
+  },
+  {
+   "beta": 178.5,
+   "a": "gear_print",
+   "b": "swing_servo",
+   "dist": 5.7844,
+   "clash": 0.0
+  },
+  {
+   "beta": -13.5,
+   "a": "arm_alu",
+   "b": "leaf",
+   "dist": 5.9,
+   "clash": 0.0
+  },
+  {
+   "beta": -13.5,
+   "a": "arm_alu",
+   "b": "leaf_screws",
+   "dist": 6.3,
+   "clash": 0.0
+  },
+  {
+   "beta": 178.5,
+   "a": "packer_print",
+   "b": "pinion24",
+   "dist": 6.9463,
+   "clash": 0.0
+  },
+  {
+   "beta": -13.5,
+   "a": "turntable_nut",
+   "b": "leaf",
+   "dist": 8.45,
+   "clash": 0.0
+  },
+  {
+   "beta": -13.5,
+   "a": "arm_alu",
+   "b": "base_frame",
+   "dist": 9.55,
+   "clash": 0.0
+  },
+  {
+   "beta": -13.5,
+   "a": "gear_print",
+   "b": "cap_servo",
+   "dist": 11.0,
+   "clash": 0.0
+  },
+  {
+   "beta": 178.5,
+   "a": "arm_alu",
+   "b": "swing_servo",
+   "dist": 11.1893,
+   "clash": 0.0
+  },
+  {
+   "beta": -13.5,
+   "a": "gear_screws",
+   "b": "cap_servo",
+   "dist": 11.5,
+   "clash": 0.0
+  },
+  {
+   "beta": -13.5,
+   "a": "turntable_nut",
+   "b": "base_frame",
+   "dist": 12.1476,
+   "clash": 0.0
+  },
+  {
+   "beta": 118.5,
+   "a": "packer_print",
+   "b": "leaf",
+   "dist": 12.7945,
+   "clash": 0.0
+  },
+  {
+   "beta": -13.5,
+   "a": "arm_nuts",
+   "b": "base_frame",
+   "dist": 12.8912,
+   "clash": 0.0
+  },
+  {
+   "beta": -13.5,
+   "a": "packer_print",
+   "b": "base_frame",
+   "dist": 14.7462,
+   "clash": 0.0
+  },
+  {
+   "beta": -13.5,
+   "a": "arm_alu",
+   "b": "cap_servo",
+   "dist": 16.5,
+   "clash": 0.0
+  },
+  {
+   "beta": -13.5,
+   "a": "arm_nuts",
+   "b": "cap_servo",
+   "dist": 19.1239,
+   "clash": 0.0
+  }
+ ],
+ "mesh": {
+  "least": 0.0,
+  "most": 0.0152,
+  "clash": 16.5231,
+  "not_in_mesh": [
+   34.5,
+   106.5,
+   112.5
+  ]
+ },
+ "clashes": [
+  {
+   "beta": 166.5,
+   "a": "gear_print",
+   "b": "pinion24",
+   "dist": 0.0,
+   "clash": 1.3256
+  },
+  {
+   "beta": 172.5,
+   "a": "gear_print",
+   "b": "pinion24",
+   "dist": 0.0,
+   "clash": 18.4506
+  },
+  {
+   "beta": 172.5,
+   "a": "gear_print",
+   "b": "pinion24",
+   "dist": 0.0,
+   "clash": 18.4506
+  },
+  {
+   "beta": 178.5,
+   "a": "gear_print",
+   "b": "pinion24",
+   "dist": 0.0,
+   "clash": 63.3599
+  },
+  {
+   "beta": -13.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 2.8179,
+   "in_mesh": true
+  },
+  {
+   "beta": -7.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 16.4307,
+   "in_mesh": true
+  },
+  {
+   "beta": -7.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 16.4307,
+   "in_mesh": true
+  },
+  {
+   "beta": -1.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 1.4154,
+   "in_mesh": true
+  },
+  {
+   "beta": 4.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 9.9673,
+   "in_mesh": true
+  },
+  {
+   "beta": 10.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 11.96,
+   "in_mesh": true
+  },
+  {
+   "beta": 15.0,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 0.1542,
+   "in_mesh": true
+  },
+  {
+   "beta": 16.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 0.3689,
+   "in_mesh": true
+  },
+  {
+   "beta": 22.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 15.7145,
+   "in_mesh": true
+  },
+  {
+   "beta": 28.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 4.5694,
+   "in_mesh": true
+  },
+  {
+   "beta": 34.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 5.7349,
+   "in_mesh": false
+  },
+  {
+   "beta": 40.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 15.0829,
+   "in_mesh": true
+  },
+  {
+   "beta": 46.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 0.0123,
+   "in_mesh": true
+  },
+  {
+   "beta": 52.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 13.0548,
+   "in_mesh": true
+  },
+  {
+   "beta": 58.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 8.7037,
+   "in_mesh": true
+  },
+  {
+   "beta": 64.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 2.2096,
+   "in_mesh": true
+  },
+  {
+   "beta": 70.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 16.5231,
+   "in_mesh": true
+  },
+  {
+   "beta": 76.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 1.9293,
+   "in_mesh": true
+  },
+  {
+   "beta": 82.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 9.1305,
+   "in_mesh": true
+  },
+  {
+   "beta": 88.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 12.7004,
+   "in_mesh": true
+  },
+  {
+   "beta": 94.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 0.098,
+   "in_mesh": true
+  },
+  {
+   "beta": 100.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 15.309,
+   "in_mesh": true
+  },
+  {
+   "beta": 106.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 5.3376,
+   "in_mesh": false
+  },
+  {
+   "beta": 112.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 4.9491,
+   "in_mesh": false
+  },
+  {
+   "beta": 118.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 15.5193,
+   "in_mesh": true
+  },
+  {
+   "beta": 124.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 0.2183,
+   "in_mesh": true
+  },
+  {
+   "beta": 130.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 12.3354,
+   "in_mesh": true
+  },
+  {
+   "beta": 136.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 9.5517,
+   "in_mesh": true
+  },
+  {
+   "beta": 142.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 1.6654,
+   "in_mesh": true
+  },
+  {
+   "beta": 148.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 16.4923,
+   "in_mesh": true
+  },
+  {
+   "beta": 154.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 2.5058,
+   "in_mesh": true
+  },
+  {
+   "beta": 160.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 8.2717,
+   "in_mesh": true
+  },
+  {
+   "beta": 166.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 13.3936,
+   "in_mesh": true
+  },
+  {
+   "beta": 178.5,
+   "a": "gear_print",
+   "b": "pinion24(mesh)",
+   "dist": 0.0,
+   "clash": 14.8407,
+   "in_mesh": true
+  }
+ ],
+ "seconds": 359.8,
+ "mesh_vs_current_sector": {
+  "note": "overlap mm3 with the 25T, gear_print vs wings.sector_part() as wings.py stood at 08:04 on 2026-12-13, per beta: identical (max difference 0.000). wings check.json (07:07) had the sector 0.02..0.075 clear; the live wings.py gives the same sector up to 16.5 mm3 into the 25T, so that is upstream of this what-if.",
+  "max_difference_mm3": 0.0
+ }
+}

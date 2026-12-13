@@ -1,0 +1,65 @@
+{
+ "frame": "the ring's: origin on the arm's rear face, +z out of the engraved face, the stone's long axis y",
+ "stack": {
+  "arm": [
+   0,
+   2.0
+  ],
+  "spacer_ring": [
+   -2.0,
+   0
+  ],
+  "led_cap": [
+   -5.0,
+   -2.0
+  ],
+  "body": [
+   -9.0,
+   -2.05
+  ],
+  "disc": [
+   -11.0,
+   -9.0
+  ]
+ },
+ "screw": "M3 x 14 countersunk",
+ "parts": {
+  "disc": {
+   "material": "6061, 2.0 plate: one setup, back face up (the countersinks), T1 + T3; four",
+   "volume_mm3": 1166.3,
+   "grams_6061": 3.15,
+   "valid": true
+  },
+  "ring": {
+   "material": "6061, 2.0 plate: one setup, T1; four",
+   "volume_mm3": 603.2,
+   "grams_6061": 1.63,
+   "valid": true
+  },
+  "body_straight": {
+   "material": "PLA (dark), printed back face down; or oak, one setup front up",
+   "volume_mm3": 2388.3,
+   "valid": true,
+   "for_stones": [
+    "green",
+    "yellow"
+   ]
+  },
+  "body_diagonal_R": {
+   "material": "PLA (dark), printed back face down; or oak, one setup front up",
+   "volume_mm3": 2388.3,
+   "valid": true,
+   "for_stones": [
+    "pink"
+   ]
+  },
+  "body_diagonal_L": {
+   "material": "PLA (dark), printed back face down; or oak, one setup front up",
+   "volume_mm3": 2388.3,
+   "valid": true,
+   "for_stones": [
+    "gray"
+   ]
+  }
+ }
+}

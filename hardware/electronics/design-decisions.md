@@ -47,6 +47,12 @@ deleted.
 This split is the right one and resolves what was previously a contradiction. Nothing fast is
 asked of the e-ink, and nothing static is asked of the mechanism.
 
+*The converter choice itself — ADS1299 against the Muse 2 and against an AD8232 feeding the
+ESP32's own ADC — is written up as a trade study in
+[front-end-trade-study.md](front-end-trade-study.md) (added 2026-12-12). It records the
+requirements each alternative fails and, in its §7, which of this file's figures must not be
+presented as measured.*
+
 ---
 
 ## 2. Electrode placement — for seeing where the eyes look

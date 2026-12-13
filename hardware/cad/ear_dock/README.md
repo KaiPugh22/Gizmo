@@ -1,5 +1,9 @@
 # Ear-clip dock
 
+> **Not needed since 2026-12-11.** Kai: "stop using the ear clip and just use the mastoid". The left mastoid
+> electrode is the reference now, so there is no clip to park. Kept as a record; do not print.
+> `software/firmware/bc_eye/README.md`, "The reference is the left mastoid".
+
 Somewhere to park the ear electrode when the crown is off, or when the ear
 channel is not in use. Kai, 2026-11-26: "a little dock or something, like a
 little clip thing where you can dock the thing."

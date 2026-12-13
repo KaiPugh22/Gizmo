@@ -339,10 +339,11 @@ AdsResult ads_begin(const Ads1299Config &config) {
     return verified;
   }
 
-  // NOT recomputed from bias_channels here. That assumed the fitted rows were 0..N-1
+  // NOT recomputed from a channel count here. That assumed the fitted rows were 0..N-1
   // contiguous, so a montage of {0, 1, 4, 5} would have tapped rows 0-3. The table's
   // value, seeded above, is the one source of truth and it is built from the montage's
-  // actual rows (EEG_MONTAGE_MASK in src/config.h).
+  // actual rows (EEG_MONTAGE_MASK in src/config.h). The supervisor's limit,
+  // bias_allowed, is the same mask for the same reason.
 
   char gains[48];
   int at = 0;
@@ -619,7 +620,7 @@ static void apply_bias_mask(uint8_t next) {
 }
 
 static uint8_t bias_limit() {
-  return (uint8_t)((1u << g_config.bias_channels) - 1u);
+  return g_config.bias_allowed;
 }
 
 // Writes CONFIG3 with PD_BIAS (bit 2) forced low or restored to the configured value.
@@ -637,8 +638,8 @@ static void set_bias_power(bool on) {
 }
 
 void ads_bias_exclude(uint8_t channel, bool exclude) {
-  if (channel >= g_config.bias_channels) {
-    return;  // only the low channels are in the bias loop
+  if (channel >= ADS1299_CHANNELS || ((1u << channel) & bias_limit()) == 0) {
+    return;  // only the fitted montage's channels are in the bias loop
   }
   const uint8_t bit = (uint8_t)(1u << channel);
   const uint8_t next =

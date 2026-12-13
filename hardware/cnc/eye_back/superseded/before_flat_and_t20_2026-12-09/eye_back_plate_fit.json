@@ -1,0 +1,34 @@
+{
+ "oak front as cut": {
+  "points": 34,
+  "deepest": 0.2,
+  "native_box": [
+   [
+    -20.9,
+    -34.1,
+    0.0
+   ],
+   [
+    64.2,
+    31.6,
+    0.1
+   ]
+  ]
+ },
+ "the other oak part (as designed)": {
+  "points": 6,
+  "deepest": 1.5,
+  "native_box": [
+   [
+    2.3,
+    -31.1,
+    -15.6
+   ],
+   [
+    2.3,
+    30.4,
+    -15.0
+   ]
+  ]
+ }
+}

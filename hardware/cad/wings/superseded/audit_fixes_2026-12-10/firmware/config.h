@@ -1,0 +1,190 @@
+// Tunables for BC-EYE. Pins live in board_pins.h, which is generated.
+//
+// Several numbers here are marked BENCH. They are first guesses from the design notes and
+// the docs say outright to set them against the real board - an undebounced sag guard at
+// 4.6 V, for instance, trips on every wing move on a 1 m lead. Measure, then edit.
+#pragma once
+
+#include <stdint.h>
+
+// ---------------------------------------------------------------------------- supply
+//
+// VBUS_SENSE is AIN4 behind the R7/R10 divider (100k/100k), so it reads half of V5. The
+// divider taps V5 after the R78 damper, about 0.11 V below VBUS at 100 mA, so set every
+// threshold below with any J18 or J24 add-ons fitted.
+
+// SAADC counts to millivolts at the pin, then doubled for the divider. 12-bit at the
+// internal 0.6 V reference with gain 1/6 gives 3.6 V full scale over 4096 counts.
+constexpr uint32_t ADC_RESOLUTION_BITS = 12;
+constexpr uint32_t ADC_FULL_SCALE_MV = 3600;
+
+// Per-board correction, parts per thousand. SAADC plus divider error is about 4 %, so
+// this has to be measured per board at a known 5.00 V (netlist section 3). The bring-up
+// console's `cal 5000` command prints the value to paste in here.
+constexpr int32_t VBUS_SENSE_CAL_PPT = 837;   // measured 2026-12-01: the ADC read
+                                              // 6206 mV against 5200 mV on a meter at
+                                              // the bare R59 land. 1000 = uncorrected
+
+// Two separate checks, neither replacing the other (design-decisions.md section 9).
+constexpr uint32_t V5_SAG_GUARD_MV = 4600;      // BENCH: during a move
+constexpr uint32_t V5_IDLE_TRIP_MV = 4500;      // with ACT_EN low, nothing moving
+constexpr uint32_t V5_IDLE_RELEASE_MV = 4800;   // hysteresis, latched for a card cycle
+constexpr uint32_t V5_BOOT_MIN_MV = 4800;       // no actuator below this at boot
+constexpr uint32_t V5_FAULT_DROP_MV = 150;      // uncommanded drop from the idle value
+
+// BENCH: on a 1 m lead a wing start alone can dip V5 to about 4.5 V, so the sag guard has
+// to outlast a legitimate surge without missing a real sag. Scope it and set this.
+constexpr uint32_t V5_SAG_DEBOUNCE_MS = 40;
+
+// No actuator for 2 to 3 s after boot, and only with V5 at or above V5_BOOT_MIN_MV and
+// steady (netlist section 3, FIRMWARE RULES ADDED 2026-11-02).
+constexpr uint32_t ACT_BOOT_HOLDOFF_MS = 2500;
+constexpr uint32_t ACT_BOOT_STEADY_MS = 500;    // V5 has to hold the floor this long
+
+// TPS22918 with CT = 1 nF ramps VACT in about 2.9 ms at 5 V (netlist, U21_CT). Wait for
+// the ramp before enabling the PCA9685's outputs.
+constexpr uint32_t VACT_RAMP_MS = 10;
+
+// ---------------------------------------------------------------------------- actuators
+//
+// U22 PCA9685 at 0x40 on 3V3_MAIN. PWM_OE (active low) enables its outputs and is the
+// hard kill; ACT_EN gates the VACT rail that the servos and stones run from.
+constexpr uint8_t PCA9685_ADDR = 0x40;
+constexpr uint8_t PCA9685_ALLCALL_ADDR = 0x70;
+constexpr uint32_t SERVO_FRAME_HZ = 50;
+
+// MG90S. Same numbers as crown_test, which drove them on the bench.
+constexpr uint16_t SERVO_MIN_US = 500;
+constexpr uint16_t SERVO_MAX_US = 2400;
+
+// The rules that make a 5 V 2 A supply enough. Load-bearing, not advice.
+constexpr uint32_t WING_START_STAGGER_MS = 30;  // one surge at a time
+constexpr uint8_t EYE_MAX_SIMULTANEOUS_STARTS = 2;
+constexpr uint32_t SERVO_MOVING_TAIL_MS = 150;  // current outlasts the last step
+constexpr uint32_t SERVO_FULL_SWING_MS = 350;   // MG90S does 180 degrees in about 300 ms
+constexpr uint32_t STALL_RELEASE_GAP_MS = 20;   // release stalled wings a frame apart
+
+// ---------------------------------------------------------------------------- ADS1299
+//
+// Mode 1, 4 MHz or below: above that the nRF sends register bytes with no tSDECODE gap
+// and writes fail silently (SBAS499C 9.5.3.1).
+constexpr uint32_t ADS_SPI_HZ = 4000000;
+constexpr uint32_t ADS_SPI_REG_HZ = 2000000;  // fallback if read-back ever disagrees
+constexpr uint32_t ADS_SAMPLE_RATE_HZ = 250;
+constexpr uint8_t ADS_CHANNELS = 8;
+constexpr uint8_t ADS_FRAME_BYTES = 3 + 3 * ADS_CHANNELS;  // 1 status word + 8 channels
+
+// VCAP1 charges 100 uF through the internal 9.8k, so 1.1 V arrives at about 2.4 s, 2.9 s
+// with C16 at +20%. SBAS499C 11.1 wants tPOR and VCAP1 > 1.1 V before the reset, and
+// OpenBCI's delay(50) resets too early and works by luck.
+constexpr uint32_t ADS_POWERUP_MS = 3000;
+constexpr uint32_t ADS_RAILS_SETTLE_MS = 50;   // BENCH: scope AVSS on the first board
+constexpr uint32_t ADS_REFERENCE_MS = 200;     // 150 ms spec with 10 uF; C21 is 22 uF
+constexpr uint32_t ADS_SETTLE_MS = 16;         // tSETTLE, first DRDY after START
+constexpr uint32_t ADS_BASELINE_HOLDOFF_MS = 10000;  // no baseline until 10 s after PWDN
+
+// Per-channel gain, in the order of the channel map in netlist section 5. CH7 is the
+// true-bipolar gaze pair at gain 8; CH8 is powered down with its inputs tied to AVDD.
+constexpr uint8_t ADS_CHANNEL_GAIN[ADS_CHANNELS] = {4, 4, 4, 4, 4, 4, 8, 1};
+
+// ---------------------------------------------------------------------------- IMU
+constexpr uint8_t LSM6DS3_ADDR = 0x6A;
+constexpr uint8_t LSM6DS3_WHO_AM_I_VALUE = 0x6A;
+
+// ---------------------------------------------------------------------------- e-ink
+//
+// 2.9 in 128 x 296 four-colour, JD7966x family, about 33 s a refresh. crown_test drives
+// the same panel with the same driver, so these match its config.h.
+constexpr uint32_t EPD_SPI_HZ = 4000000;
+constexpr uint32_t EPD_MIN_FULL_MS = 800;    // finishing sooner means the panel ignored us
+constexpr uint32_t EPD_MAX_FULL_MS = 45000;  // the driver gives up on BUSY after 50 s
+
+// ---------------------------------------------------------------------------- reading
+//
+// The reading's own timings and thresholds are not here: they live in ../../config.yaml,
+// the tuning the laptop pipeline was measured with, and reach the firmware through
+// lib/crown_dsp/src/dsp_params.h, which software/utilities/gen_dsp.py generates and the build checks. What is
+// below belongs to this board rather than to the pipeline.
+
+// The band-power montage, in ADS1299 channel order, and the names config.yaml knows them
+// by. CH5 to CH7 are deliberately absent: the orbital-rim pair and the bipolar gaze
+// channel see eye movement, not cortex, and a band power taken from them would move with
+// the eyes rather than with the state being measured.
+//
+// EEG_MONTAGE_N is how many of these are ACTUALLY FITTED with an electrode. It is not
+// cosmetic: dsp::Window::overall_quality() averages the quality score across every channel
+// in the montage, so a listed channel with nothing on it scores zero and drags the whole
+// session below config.yaml's min_accepted_share. With four listed and one fitted the
+// reading never starts, however good that one channel is.
+//
+// The full designed montage is the four below. Set N to match what is on the head, and
+// trim the two arrays to the same length.
+constexpr uint8_t EEG_MONTAGE_N = 2;
+constexpr uint8_t EEG_MONTAGE_ROWS[EEG_MONTAGE_N] = {0, 1};
+constexpr const char *const EEG_MONTAGE_NAMES[EEG_MONTAGE_N] = {"AF7", "AF8"};
+
+// The bias tap mask, built from the ROWS above and NOT from N. It used to be
+// (1 << N) - 1, which silently assumes the fitted rows are 0..N-1 contiguous - so a
+// perfectly reasonable montage of {0, 1, 4, 5} (two frontal plus the orbital pair)
+// would have tapped rows 0-3 instead, two of which have nothing on them. Recursive
+// rather than a loop so it stays constexpr under C++11.
+constexpr uint8_t eeg_mask_from(uint8_t i) {
+  return i >= EEG_MONTAGE_N
+             ? (uint8_t)0u
+             : (uint8_t)((1u << EEG_MONTAGE_ROWS[i]) | eeg_mask_from((uint8_t)(i + 1)));
+}
+constexpr uint8_t EEG_MONTAGE_MASK = eeg_mask_from(0);
+// Full montage, restore when all four are fitted:
+//   constexpr uint8_t EEG_MONTAGE_N = 4;
+//   constexpr uint8_t EEG_MONTAGE_ROWS[EEG_MONTAGE_N] = {0, 1, 2, 3};
+//   constexpr const char *const EEG_MONTAGE_NAMES[EEG_MONTAGE_N] = {"AF7","AF8","TP9","TP10"};
+
+// The ADS1299's own rail, where config.yaml carries the Muse's 1000 uV. Full scale is
+// +/- 4.5 V / gain, so about +/- 1.125 V at gain 4 - a thousand times further out, which
+// is why the saturation level is a parameter of the quality check and not a constant.
+constexpr float ADS_SATURATION_UV = 4.5e6f / (float)ADS_CHANNEL_GAIN[0];
+
+// AVDD - AVSS, the analog supply span the LM27762 makes (+2.5 and -2.5 about GND_EEG).
+// The bias amplifier can only drive inside it, so it is what a BIASOUT reading is judged
+// against, and `self` derives it from the CH1 MVDD tap rather than assuming it.
+constexpr float ADS_ANALOG_SPAN_MV = 5000.0f;
+
+// The series resistance in a lead-off loop: one 100k electrode leg, plus the six 100k
+// reference legs in parallel (16.7k). Subtracted from a lead-off reading to leave the
+// contact impedance, so a result at or below it means the nominal 6 nA is wrong rather
+// than that the contact is negative. netlist section 5.
+constexpr float ADS_LOFF_SERIES_OHMS = 116700.0f;
+
+// How often the accelerometer is read while a reading runs. Movement is an RMS deviation
+// over a stretch, so it needs samples spread through the stretch, not one at the end.
+constexpr uint32_t IMU_SAMPLE_INTERVAL_MS = 50;  // 20 Hz
+
+// The wings (hardware/cad/wings/README.md), each {right, left}. The swing turns her turntable 157.5 deg 1:1, so
+// the swing servo's two ends are 158 apart (whole degrees round 90: 0.25 past each modelled end, inside the spare teeth); the fan turns her 16T pinion 85.94 deg for the 12 mm
+// of rack, centred on 90 (within 1 deg: the cam slot ends are hard stops 1 deg past). The left wing is the mirror
+// image, so its angles are mirrored about 90. Rest is folded at the side, which needs no holding: the turntable's
+// 16 deg lean puts the folded wing near its lowest point.
+// BENCH: the directions assume each pinion was meshed with its servo at the folded angle, as the assembly says. If
+// a servo turns the wrong way on the bench, swap that servo's two numbers.
+constexpr int16_t WING_SWING_FOLDED_DEG[2] = {11, 169};
+constexpr int16_t WING_SWING_IN_DEG[2] = {169, 11};
+constexpr int16_t WING_FAN_FOLDED_DEG[2] = {47, 133};
+constexpr int16_t WING_FAN_SPREAD_DEG[2] = {133, 47};
+constexpr int16_t EYE_REST_DEG[4] = {90, 90, 90, 90};
+constexpr int16_t EYE_REVEAL_DEG[4] = {120, 60, 120, 60};
+
+// How long the stones stay lit and the wings stay open after the card is up. The card
+// itself needs no power to stay on the panel, so this is only the lights and the pose -
+// and, with REVEAL_CLAIM_AFTER_CARD, how long the card has the panel to itself.
+constexpr uint32_t REVEAL_DWELL_MS = 20000;  // BENCH
+
+// Whether the reveal ends by replacing the card with what the reading actually measured.
+//
+// The card and the claim cannot share a frame: a 128 x 296 card fills a 128 x 296 panel.
+// So the reveal shows the card for REVEAL_DWELL_MS, closes the mechanism, and then puts
+// the claim up - which costs a second full refresh, about 33 s, and leaves the claim as
+// the resting screen rather than the card. The claim names the card at the top, so the
+// name is not lost. Without this a worn build shows a card and says nothing about where
+// it came from: there is no console on that build to ask. graphics/cards/STYLE.md, 'The reveal's
+// two screens'.
+constexpr bool REVEAL_CLAIM_AFTER_CARD = true;

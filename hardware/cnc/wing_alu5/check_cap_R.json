@@ -1,0 +1,687 @@
+{
+ "job": "cap_R",
+ "blank_mm": [
+  46.7,
+  83.8,
+  5.0
+ ],
+ "needs_at_least": [
+  46.7,
+  83.8
+ ],
+ "part": "hardware/cad/wings/step/cap.step",
+ "programs": {
+  "1": "hardware/cnc/wing_alu5/nc/cap_R/cap_R_1_UNDERSIDE_UP_nut_pockets_holes_lightening_T1.cnc",
+  "2a": "hardware/cnc/wing_alu5/nc/cap_R/cap_R_2a_TOP_UP_chamfer_T3.cnc",
+  "2b": "hardware/cnc/wing_alu5/nc/cap_R/cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+  "2c": "hardware/cnc/wing_alu5/nc/cap_R/cap_R_2c_TOP_UP_outline_LAST_T1.cnc"
+ },
+ "time_min": {
+  "1": {
+   "cutting": 23.4,
+   "tool_loads": 1
+  },
+  "2a": {
+   "cutting": 1.7,
+   "tool_loads": 1
+  },
+  "2b": {
+   "cutting": 2.3,
+   "tool_loads": 1
+  },
+  "2c": {
+   "cutting": 23.2,
+   "tool_loads": 1
+  }
+ },
+ "checks": {
+  "overcut_from_underside_cells": 0,
+  "overcut_from_underside_worst_mm": 0.0,
+  "overcut_from_top_cells": 0,
+  "overcut_from_top_worst_mm": 0.0,
+  "underside_left_T1_could_reach_cells": 0,
+  "underside_left_T1_could_reach_worst_mm": 0.0,
+  "underside_left_in_corners_tighter_than_T1": {
+   "cells": 6063,
+   "area_mm2": 15.16,
+   "volume_mm3": 30.2,
+   "grams": 0.08
+  },
+  "top_face_left_max_mm": 0.0,
+  "chamfer_left_max_mm": 0.024,
+  "chamfer_overcut_max_mm": 0.031,
+  "blind_holes": [
+   {
+    "at": [
+     28.5,
+     63.2
+    ],
+    "reached_mm_from_underside": 2.99,
+    "designed": 2.99,
+    "skin_over_mm": 1.56
+   },
+   {
+    "at": [
+     20.5,
+     43.7
+    ],
+    "reached_mm_from_underside": 2.99,
+    "designed": 2.99,
+    "skin_over_mm": 1.725
+   }
+  ],
+  "outline_not_through_cells": 0,
+  "engraving_deepest_mm": 0.55,
+  "engraving_vs_design": {
+   "deeper_than_design_max_mm": 0.0,
+   "shallower_than_design_max_mm": 0.0,
+   "cells_off_by_more_than_0_03": 0,
+   "mean_depth_error_mm": 0.0007,
+   "how": "the posted 2b against the json swept by an exact T2 (rays sampled 0.02, the star centre over its polygon), same 0.05 grid, one cell of give: a V flank falls 0.19 a cell, so a bare cell-by-cell difference is grid noise"
+  },
+  "engraving_least_skin_over_lightening_pocket_mm": 2.45,
+  "engraving_least_skin_over_nut_pockets_and_blind_holes_mm": 1.56,
+  "least_thickness_anywhere_mm": 1.56,
+  "engraving_nearest_to_outline_mm": 2.49,
+  "engraving_nearest_to_chamfer_edge_mm": 1.49,
+  "engraving_outside_the_top_face": 0,
+  "engraving_over_the_blind_holes": [
+   {
+    "hole_at": [
+     28.5,
+     63.2
+    ],
+    "nearest_cut_to_hole_axis_mm": 0.0,
+    "deepest_cut_over_the_hole_mm": 0.45,
+    "skin_left_over_the_hole_mm": 1.56
+   },
+   {
+    "hole_at": [
+     20.5,
+     43.7
+    ],
+    "nearest_cut_to_hole_axis_mm": 0.95,
+    "deepest_cut_over_the_hole_mm": 0.285,
+    "skin_left_over_the_hole_mm": 1.725
+   }
+  ],
+  "rapids": {
+   "setup1": {
+    "xy_below_Z2": 0,
+    "ending_below_Z1": 0
+   },
+   "s2a": {
+    "xy_below_Z2": 0,
+    "ending_below_Z1": 0
+   },
+   "s2b": {
+    "xy_below_Z2": 0,
+    "ending_below_Z1": 0
+   },
+   "s2c": {
+    "xy_below_Z2": 0,
+    "ending_below_Z1": 0
+   }
+  },
+  "deepest": {
+   "setup1": {
+    "T1": -2.99
+   },
+   "s2a": {
+    "T3": -1.0
+   },
+   "s2b": {
+    "T2": -0.55
+   },
+   "s2c": {
+    "T1": -5.15
+   }
+  },
+  "T3_shank_least_clearance_mm": 0.6,
+  "reach": {
+   "T1": "deepest 5.15 under the top in 2c (2.99 in setup 1); flute 12, sticks out 20: the collet nut stays 14.8 over the plate",
+   "T3": "the chamfer tip 1.00 deep (1.50 with a zero 0.5 low); cone 1.54: the shank stays over the plate",
+   "T2": "deepest 0.55; cone 5.4"
+  },
+  "cuts_in_clamp_bands": 0,
+  "cuts_closer_than_2_to_the_side_faces": 0,
+  "turn_least_underside_feature_to_outline_mm": 2.98,
+  "travel": "every move inside the blank plus 2.5 at the sides and 4.5 at the ends, Z +20 to -5.15 (holes_nc.check_travel refused nothing)",
+  "zero_offset_audit": {
+   "how": "each setup replayed on a flat blank with the zero off by each offset below (X, Y, Z; Z -0.5 = touched off 0.5 low), 0.1 grid; setup 2 as 2a, 2b, 2c in order",
+   "setup1": [
+    {
+     "offset": [
+      0.5,
+      0,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": null,
+     "worst": []
+    },
+    {
+     "offset": [
+      -0.5,
+      0,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": null,
+     "worst": []
+    },
+    {
+     "offset": [
+      0,
+      0.5,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": null,
+     "worst": []
+    },
+    {
+     "offset": [
+      0,
+      -0.5,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": null,
+     "worst": []
+    },
+    {
+     "offset": [
+      0,
+      0,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": null,
+     "worst": []
+    },
+    {
+     "offset": [
+      0.5,
+      0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": null,
+     "worst": []
+    },
+    {
+     "offset": [
+      -0.5,
+      -0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": null,
+     "worst": []
+    },
+    {
+     "offset": [
+      0.5,
+      -0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": null,
+     "worst": []
+    },
+    {
+     "offset": [
+      -0.5,
+      0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": null,
+     "worst": []
+    }
+   ],
+   "setup2": [
+    {
+     "offset": [
+      0.5,
+      0,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 72,
+     "T3_shank_least_mm": 0.6,
+     "worst": [
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        25.31,
+        57.73,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        26.16,
+        57.24,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        27.07,
+        56.89,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      }
+     ]
+    },
+    {
+     "offset": [
+      -0.5,
+      0,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 72,
+     "T3_shank_least_mm": 0.6,
+     "worst": [
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        24.31,
+        57.73,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        25.16,
+        57.24,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        26.07,
+        56.89,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      }
+     ]
+    },
+    {
+     "offset": [
+      0,
+      0.5,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 72,
+     "T3_shank_least_mm": 0.6,
+     "worst": [
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        24.81,
+        58.23,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        25.66,
+        57.74,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        26.57,
+        57.39,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      }
+     ]
+    },
+    {
+     "offset": [
+      0,
+      -0.5,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 72,
+     "T3_shank_least_mm": 0.6,
+     "worst": [
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        24.81,
+        57.23,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        25.66,
+        56.74,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        26.57,
+        56.39,
+        -0.2
+       ],
+       "metal_mm": 0.2,
+       "line": "G1 Z-0.2"
+      }
+     ]
+    },
+    {
+     "offset": [
+      0,
+      0,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 72,
+     "T3_shank_least_mm": 0.6,
+     "worst": [
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        24.81,
+        57.73,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        25.66,
+        57.24,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        26.57,
+        56.89,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      }
+     ]
+    },
+    {
+     "offset": [
+      0.5,
+      0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 72,
+     "T3_shank_least_mm": 0.6,
+     "worst": [
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        25.31,
+        58.23,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        26.16,
+        57.74,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        27.07,
+        57.39,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      }
+     ]
+    },
+    {
+     "offset": [
+      -0.5,
+      -0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 72,
+     "T3_shank_least_mm": 0.6,
+     "worst": [
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        24.31,
+        57.23,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        25.16,
+        56.74,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        26.07,
+        56.39,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      }
+     ]
+    },
+    {
+     "offset": [
+      0.5,
+      -0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 72,
+     "T3_shank_least_mm": 0.6,
+     "worst": [
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        25.31,
+        57.23,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        26.16,
+        56.74,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        27.07,
+        56.39,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      }
+     ]
+    },
+    {
+     "offset": [
+      -0.5,
+      0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 72,
+     "T3_shank_least_mm": 0.6,
+     "worst": [
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        24.31,
+        58.23,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        25.16,
+        57.74,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      },
+      {
+       "file": "cap_R_2b_TOP_UP_engraving_fan_T2_OPTIONAL.cnc",
+       "tool": 2,
+       "at": [
+        26.07,
+        57.39,
+        -0.7
+       ],
+       "metal_mm": 0.7,
+       "line": "G1 Z-0.2"
+      }
+     ]
+    }
+   ],
+   "problems": []
+  }
+ },
+ "problems": [],
+ "picture": "hardware/cnc/wing_alu5/sheet_cap_R.png",
+ "engraving_json": "hardware/cad/wings/engraving/cap_front.json",
+ "engraving_design": "a fan of 9 tapered rays from a four-point star on the pivot, T2 0.55 running out to 0.08",
+ "engraving_chosen": "Kai, 2026-12-11: \"i like b\"",
+ "engraving_json_says_deepest": 0.95
+}

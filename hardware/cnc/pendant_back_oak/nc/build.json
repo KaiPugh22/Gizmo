@@ -1,0 +1,206 @@
+{
+ "stock": [
+  86.0,
+  124.5,
+  21.5
+ ],
+ "faced": 21.0,
+ "face1": 0.5,
+ "at": [
+  8.0,
+  8.050000000000004
+ ],
+ "xc1": 30.85,
+ "xc2": 55.15,
+ "y0": 8.050000000000004,
+ "numbers": {
+  "case_w": 45.7,
+  "case_l": 108.39999999999999,
+  "corner_r": 6.0,
+  "edge": 1.2,
+  "z_out": -1.0,
+  "z_part": 1.5,
+  "z_standoff": 4.7,
+  "slab_t": 2.5,
+  "holes": [
+   [
+    -16.15,
+    6.699999999999999
+   ],
+   [
+    16.15,
+    6.699999999999999
+   ],
+   [
+    -16.15,
+    93.3
+   ],
+   [
+    16.15,
+    93.3
+   ]
+  ],
+  "clear_d": 2.4,
+  "head_d": 4.2,
+  "z_head": 2.2,
+  "standoff_r": 3.5,
+  "mouth": 0.3,
+  "keep": {
+   "w": 38.400000000000006,
+   "l": 101.1,
+   "r": 1.7,
+   "yc": 54.199999999999996
+  },
+  "pocket": {
+   "w": 38.7,
+   "y0": 3.5,
+   "y1": 104.89999999999999,
+   "r": 1.7
+  },
+  "screw": "M2 x 6 socket cap, ISO 4762",
+  "screw_tip": 8.2,
+  "thread_in_post": 1.9,
+  "z_pilot": 9.2,
+  "z_front": 12.3,
+  "volume_cm3": 12.3422
+ },
+ "z": {
+  "cb": -3.7,
+  "hole": -7.4,
+  "stand": -15.3,
+  "part": -18.5,
+  "thru": -21.3,
+  "chamfer": -1.9,
+  "relief": 2.5
+ },
+ "relief_x": 21.7125,
+ "relief_off": 10.5875,
+ "e_well": 4.0,
+ "clamp_x2": 19.5,
+ "touch1": [
+  30.85,
+  62.25
+ ],
+ "touch2": [
+  10.0,
+  62.25
+ ],
+ "files": {
+  "1": "pendant_back_oak_SIDE1_outer_face_ALL_IN_ONE.cnc",
+  "2": "pendant_back_oak_SIDE2_inner_face_ALL_IN_ONE.cnc"
+ },
+ "sections": {
+  "1": [
+   {
+    "name": "Face the top 0.50, rows along Y past every edge - T20",
+    "tool": 20,
+    "rpm": 12000
+   },
+   {
+    "name": "The 4 screw holes, T9, hole by hole: the counterbore 4.2 to Z-3.7, 3.20 below the faced face, then the clearance hole 2.4 from its floor to Z-7.4, helix 0.25 a turn, out every 2.0",
+    "tool": 9,
+    "rpm": 8000
+   },
+   {
+    "name": "T3: the 0.3 chamfer round each counterbore mouth, then the 1.2 chamfer round the outer face, point 0.25 outside the edge, two laps to Z-1.9",
+    "tool": 3,
+    "rpm": 12000
+   }
+  ],
+  "2": [
+   {
+    "name": "Skim 2.50 for the collet nut in 2 levels, from 10.59 past the outline to past the right face and both ends, rows along Y - T20",
+    "tool": 20,
+    "rpm": 12000
+   },
+   {
+    "name": "The well, 4.00 past the outline, to the standoff tops Z-15.3, 6 levels, loops 1.41 apart from the middle out - T20",
+    "tool": 20,
+    "rpm": 12000
+   },
+   {
+    "name": "Inside the well down to the parting face Z-18.5 in 2 levels, round the 4 standoffs, 0.2 left on their walls, loops 1.88 apart - T20",
+    "tool": 20,
+    "rpm": 12000
+   },
+   {
+    "name": "The 4 standoffs, one finishing pass each, full height, climb - T20",
+    "tool": 20,
+    "rpm": 12000
+   },
+   {
+    "name": "The outline LAST, climb, 3 laps down from the parting face Z-18.5 to Z-21.3, 0.30 past the outer face, then one flat lap: this frees the plate",
+    "tool": 20,
+    "rpm": 12000
+   }
+  ]
+ },
+ "bed": {
+  "corner": [
+   22.0,
+   22.0
+  ],
+  "spacer": 7.0,
+  "bar_h": 17.0,
+  "bracket_max": 22.0
+ },
+ "levels": {
+  "skim": 2,
+  "well": 6,
+  "part": 2
+ },
+ "cap": 0.4,
+ "pause_s": 60,
+ "step_over": {
+  "well": 1.41,
+  "part": 1.88
+ },
+ "hole_past": 1.2,
+ "mouth": 0.3,
+ "minutes_1": 7.695144299190024,
+ "restarts": [
+  {
+   "side": 1,
+   "section": 2,
+   "file": "restart/side1_from_section2.cnc",
+   "zero_shift": 0.5,
+   "minutes": 3.1464362666864942
+  },
+  {
+   "side": 1,
+   "section": 3,
+   "file": "restart/side1_from_section3.cnc",
+   "zero_shift": 0.5,
+   "minutes": 1.359299811753225
+  },
+  {
+   "side": 2,
+   "section": 2,
+   "file": "restart/side2_from_section2.cnc",
+   "zero_shift": 0.0,
+   "minutes": 35.208272406779784
+  },
+  {
+   "side": 2,
+   "section": 3,
+   "file": "restart/side2_from_section3.cnc",
+   "zero_shift": 0.0,
+   "minutes": 11.072221558920354
+  },
+  {
+   "side": 2,
+   "section": 4,
+   "file": "restart/side2_from_section4.cnc",
+   "zero_shift": 0.0,
+   "minutes": 1.5923556855709793
+  },
+  {
+   "side": 2,
+   "section": 5,
+   "file": "restart/side2_from_section5.cnc",
+   "zero_shift": 0.0,
+   "minutes": 1.1579157651914997
+  }
+ ],
+ "minutes_2": 41.871791462064124
+}

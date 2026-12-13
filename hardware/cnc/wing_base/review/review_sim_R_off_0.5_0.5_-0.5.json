@@ -1,0 +1,1225 @@
+{
+ "side": "R",
+ "blank": [
+  53.3,
+  79.4,
+  10.0
+ ],
+ "files": [
+  "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/wing_base/nc/base_R_A_face_counterbores_spots_T1_T2.cnc",
+  "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/wing_base/nc/base_R_B_holes_pocket_window_outline_T1.cnc"
+ ],
+ "zero_offset": [
+  0.5,
+  0.5,
+  -0.5
+ ],
+ "first_move_after_tool_change": [
+  {
+   "file": 0,
+   "line": 23,
+   "p1": [
+    null,
+    null,
+    20.0
+   ],
+   "kind": "G0"
+  },
+  {
+   "file": 0,
+   "line": 25,
+   "p1": [
+    -2.0875,
+    10.0875,
+    20.0
+   ],
+   "kind": "G0"
+  },
+  {
+   "file": 0,
+   "line": 26,
+   "p0": [
+    -2.0875,
+    10.0875,
+    20.0
+   ],
+   "p1": [
+    -2.0875,
+    10.0875,
+    1.0
+   ],
+   "kind": "G0"
+  },
+  {
+   "file": 0,
+   "line": 848,
+   "p1": [
+    null,
+    null,
+    20.0
+   ],
+   "kind": "G0"
+  },
+  {
+   "file": 0,
+   "line": 850,
+   "p1": [
+    37.975,
+    33.3218,
+    20.0
+   ],
+   "kind": "G0"
+  },
+  {
+   "file": 0,
+   "line": 851,
+   "p0": [
+    37.975,
+    33.3218,
+    20.0
+   ],
+   "p1": [
+    37.975,
+    33.3218,
+    1.0
+   ],
+   "kind": "G0"
+  },
+  {
+   "file": 1,
+   "line": 24,
+   "p1": [
+    null,
+    null,
+    20.0
+   ],
+   "kind": "G0"
+  },
+  {
+   "file": 1,
+   "line": 26,
+   "p1": [
+    35.3981,
+    20.6825,
+    20.0
+   ],
+   "kind": "G0"
+  },
+  {
+   "file": 1,
+   "line": 27,
+   "p0": [
+    35.3981,
+    20.6825,
+    20.0
+   ],
+   "p1": [
+    35.3981,
+    20.6825,
+    1.0
+   ],
+   "kind": "G0"
+  }
+ ],
+ "rapids_in_metal": [
+  {
+   "file": 0,
+   "line": 362,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, F690, 12000 rpm - lu",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 0,
+   "line": 701,
+   "sect": "Facing - heavy level 2 of 2 to Z-2.950: 167 rows along Y, 0.32 apart, F690, 12000 rpm",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 0,
+   "line": 761,
+   "sect": "Facing - skim to the plate top, Z-3.050: 27 rows along Y, 2.00 apart, F1200, 10000 rpm",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 0,
+   "line": 796,
+   "sect": "Counterbore 1 of 2 for an M2 head, 2.2 deep - 4.2, helix r 0.5125, 0.10 a turn at F300, Z-",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 0,
+   "line": 830,
+   "sect": "Counterbore 2 of 2 for an M2 head, 2.2 deep - 4.2, helix r 0.5125, 0.10 a turn at F300, Z-",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 0,
+   "line": 854,
+   "sect": "Mark for the 2.2, drilled by hand after this file",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 0,
+   "line": 860,
+   "sect": "Mark for the 2.2, drilled by hand after this file",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 45,
+   "sect": "3.4 hole 1 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 59,
+   "sect": "3.4 hole 1 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 73,
+   "sect": "3.4 hole 1 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 87,
+   "sect": "3.4 hole 1 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 101,
+   "sect": "3.4 hole 1 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 115,
+   "sect": "3.4 hole 1 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 129,
+   "sect": "3.4 hole 1 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 137,
+   "sect": "3.4 hole 1 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 158,
+   "sect": "3.4 hole 2 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 172,
+   "sect": "3.4 hole 2 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 186,
+   "sect": "3.4 hole 2 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 200,
+   "sect": "3.4 hole 2 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 214,
+   "sect": "3.4 hole 2 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 228,
+   "sect": "3.4 hole 2 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 242,
+   "sect": "3.4 hole 2 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 250,
+   "sect": "3.4 hole 2 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 271,
+   "sect": "3.4 hole 3 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 285,
+   "sect": "3.4 hole 3 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 299,
+   "sect": "3.4 hole 3 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 313,
+   "sect": "3.4 hole 3 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 327,
+   "sect": "3.4 hole 3 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 341,
+   "sect": "3.4 hole 3 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 355,
+   "sect": "3.4 hole 3 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 363,
+   "sect": "3.4 hole 3 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 384,
+   "sect": "3.4 hole 4 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 398,
+   "sect": "3.4 hole 4 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 412,
+   "sect": "3.4 hole 4 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 426,
+   "sect": "3.4 hole 4 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 440,
+   "sect": "3.4 hole 4 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 454,
+   "sect": "3.4 hole 4 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 468,
+   "sect": "3.4 hole 4 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 476,
+   "sect": "3.4 hole 4 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 497,
+   "sect": "3.4 hole 5 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 511,
+   "sect": "3.4 hole 5 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 525,
+   "sect": "3.4 hole 5 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 539,
+   "sect": "3.4 hole 5 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 553,
+   "sect": "3.4 hole 5 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 567,
+   "sect": "3.4 hole 5 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 581,
+   "sect": "3.4 hole 5 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 589,
+   "sect": "3.4 hole 5 of 5 - 3.4, helix r 0.1125, 0.10 a turn at F300, Z-3.050 to Z-10.300, out every",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 749,
+   "sect": "8.5 bore, pocketed - 15 levels of 0.50, a 0.6 helix then circles at r 1.80/2.51, F500; 0.1",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 784,
+   "sect": "Register pocket, 10.10 wide = mount 10.00 + 0.10, 0.90 deep, open through the plate's inbo",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 806,
+   "sect": "Register pocket, 10.10 wide = mount 10.00 + 0.10, 0.90 deep, open through the plate's inbo",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 1142,
+   "sect": "Servo window 24.3 x 13.7, R 1.65 corners, pocketed through - 15 levels of 0.50 to Z-10.300",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 1175,
+   "sect": "Servo window 24.3 x 13.7, R 1.65 corners, pocketed through - one finishing lap on its wall",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 5512,
+   "sect": "Outline channel, 4.4 wide, 12 levels of 0.50 to Z-9.000, 1.0 over the bed, F500, 0.15 left",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 5628,
+   "sect": "Outline finishing lap down to Z-9.000, climb, F500, F250 by inside corners, 12000 rpm, whi",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  },
+  {
+   "file": 1,
+   "line": 6392,
+   "sect": "Freeing LAST - 6 laps of 0.25 at the finished size to Z-10.300, F500",
+   "metal_over_tool": 0.0,
+   "vol": 0.0
+  }
+ ],
+ "straight_plunges_into_metal": [],
+ "z_speed_over_600": [],
+ "extents_tool_centre": {
+  "1": [
+   [
+    -1.5875,
+    10.587499999999999,
+    -10.8
+   ],
+   [
+    52.1345,
+    69.8093,
+    19.5
+   ]
+  ],
+  "2": [
+   [
+    10.675,
+    33.8218,
+    -7.25
+   ],
+   [
+    38.475,
+    33.8218,
+    19.5
+   ]
+  ]
+ },
+ "deepest_tip": {
+  "1": -10.8,
+  "2": -7.25
+ },
+ "worst_loads": [
+  {
+   "file": 1,
+   "line": 1156,
+   "tool": 1,
+   "sect": "Servo window 24.3 x 13.7, R 1.65 corners, pocketed through - one finis",
+   "F": 500.0,
+   "S": 12000.0,
+   "len": 0.02,
+   "vol": 0.2741,
+   "per_rev": 0.5843,
+   "depth": 7.25,
+   "xy": [
+    13.516,
+    28.102,
+    -10.3
+   ]
+  },
+  {
+   "file": 1,
+   "line": 1169,
+   "tool": 1,
+   "sect": "Servo window 24.3 x 13.7, R 1.65 corners, pocketed through - one finis",
+   "F": 500.0,
+   "S": 12000.0,
+   "len": 0.019,
+   "vol": 0.258,
+   "per_rev": 0.5513,
+   "depth": 7.25,
+   "xy": [
+    34.626,
+    38.559,
+    -10.3
+   ]
+  },
+  {
+   "file": 1,
+   "line": 1150,
+   "tool": 1,
+   "sect": "Servo window 24.3 x 13.7, R 1.65 corners, pocketed through - one finis",
+   "F": 500.0,
+   "S": 12000.0,
+   "len": 0.02,
+   "vol": 0.258,
+   "per_rev": 0.5499,
+   "depth": 7.25,
+   "xy": [
+    13.556,
+    38.581,
+    -10.3
+   ]
+  },
+  {
+   "file": 1,
+   "line": 1163,
+   "tool": 1,
+   "sect": "Servo window 24.3 x 13.7, R 1.65 corners, pocketed through - one finis",
+   "F": 500.0,
+   "S": 12000.0,
+   "len": 0.019,
+   "vol": 0.2535,
+   "per_rev": 0.5417,
+   "depth": 7.25,
+   "xy": [
+    34.612,
+    28.071,
+    -10.3
+   ]
+  },
+  {
+   "file": 1,
+   "line": 1162,
+   "tool": 1,
+   "sect": "Servo window 24.3 x 13.7, R 1.65 corners, pocketed through - one finis",
+   "F": 500.0,
+   "S": 12000.0,
+   "len": 0.02,
+   "vol": 0.2284,
+   "per_rev": 0.4868,
+   "depth": 7.25,
+   "xy": [
+    34.594,
+    28.062,
+    -10.3
+   ]
+  },
+  {
+   "file": 1,
+   "line": 1158,
+   "tool": 1,
+   "sect": "Servo window 24.3 x 13.7, R 1.65 corners, pocketed through - one finis",
+   "F": 500.0,
+   "S": 12000.0,
+   "len": 0.02,
+   "vol": 0.1774,
+   "per_rev": 0.376,
+   "depth": 7.25,
+   "xy": [
+    13.538,
+    28.071,
+    -10.3
+   ]
+  },
+  {
+   "file": 1,
+   "line": 1151,
+   "tool": 1,
+   "sect": "Servo window 24.3 x 13.7, R 1.65 corners, pocketed through - one finis",
+   "F": 500.0,
+   "S": 12000.0,
+   "len": 0.019,
+   "vol": 0.1451,
+   "per_rev": 0.3101,
+   "depth": 7.25,
+   "xy": [
+    13.538,
+    38.572,
+    -10.3
+   ]
+  },
+  {
+   "file": 1,
+   "line": 1157,
+   "tool": 1,
+   "sect": "Servo window 24.3 x 13.7, R 1.65 corners, pocketed through - one finis",
+   "F": 500.0,
+   "S": 12000.0,
+   "len": 0.019,
+   "vol": 0.1451,
+   "per_rev": 0.3101,
+   "depth": 7.25,
+   "xy": [
+    13.524,
+    28.085,
+    -10.3
+   ]
+  },
+  {
+   "file": 1,
+   "line": 1168,
+   "tool": 1,
+   "sect": "Servo window 24.3 x 13.7, R 1.65 corners, pocketed through - one finis",
+   "F": 500.0,
+   "S": 12000.0,
+   "len": 0.02,
+   "vol": 0.129,
+   "per_rev": 0.275,
+   "depth": 7.25,
+   "xy": [
+    34.634,
+    38.541,
+    -10.3
+   ]
+  },
+  {
+   "file": 1,
+   "line": 1164,
+   "tool": 1,
+   "sect": "Servo window 24.3 x 13.7, R 1.65 corners, pocketed through - one finis",
+   "F": 500.0,
+   "S": 12000.0,
+   "len": 0.02,
+   "vol": 0.129,
+   "per_rev": 0.2734,
+   "depth": 7.25,
+   "xy": [
+    34.626,
+    28.085,
+    -10.3
+   ]
+  },
+  {
+   "file": 0,
+   "line": 46,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4664,
+   "per_rev": 0.2635,
+   "depth": 1.975,
+   "xy": [
+    1.613,
+    69.309,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 66,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4664,
+   "per_rev": 0.2635,
+   "depth": 1.975,
+   "xy": [
+    4.812,
+    69.309,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 86,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4664,
+   "per_rev": 0.2635,
+   "depth": 1.975,
+   "xy": [
+    8.012,
+    69.309,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 106,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4664,
+   "per_rev": 0.2635,
+   "depth": 1.975,
+   "xy": [
+    11.213,
+    69.309,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 126,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4664,
+   "per_rev": 0.2635,
+   "depth": 1.975,
+   "xy": [
+    14.412,
+    69.309,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 146,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4664,
+   "per_rev": 0.2635,
+   "depth": 1.975,
+   "xy": [
+    17.613,
+    69.309,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 166,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4664,
+   "per_rev": 0.2635,
+   "depth": 1.975,
+   "xy": [
+    20.812,
+    69.309,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 186,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4664,
+   "per_rev": 0.2635,
+   "depth": 1.975,
+   "xy": [
+    24.012,
+    69.309,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 206,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4664,
+   "per_rev": 0.2635,
+   "depth": 1.975,
+   "xy": [
+    27.212,
+    69.309,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 226,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4664,
+   "per_rev": 0.2635,
+   "depth": 1.975,
+   "xy": [
+    30.413,
+    69.309,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 246,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4664,
+   "per_rev": 0.2635,
+   "depth": 1.975,
+   "xy": [
+    33.612,
+    69.309,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 266,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4664,
+   "per_rev": 0.2635,
+   "depth": 1.975,
+   "xy": [
+    36.812,
+    69.309,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 286,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4664,
+   "per_rev": 0.2635,
+   "depth": 1.975,
+   "xy": [
+    40.013,
+    69.309,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 306,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4664,
+   "per_rev": 0.2635,
+   "depth": 1.975,
+   "xy": [
+    43.212,
+    69.309,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 326,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4664,
+   "per_rev": 0.2635,
+   "depth": 1.975,
+   "xy": [
+    46.413,
+    69.309,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 346,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4664,
+   "per_rev": 0.2635,
+   "depth": 1.975,
+   "xy": [
+    49.612,
+    69.309,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 36,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4368,
+   "per_rev": 0.2582,
+   "depth": 1.975,
+   "xy": [
+    0.013,
+    10.088,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 56,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4368,
+   "per_rev": 0.2582,
+   "depth": 1.975,
+   "xy": [
+    3.212,
+    10.088,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 76,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4368,
+   "per_rev": 0.2582,
+   "depth": 1.975,
+   "xy": [
+    6.412,
+    10.088,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 96,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4368,
+   "per_rev": 0.2582,
+   "depth": 1.975,
+   "xy": [
+    9.613,
+    10.088,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 116,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4368,
+   "per_rev": 0.2582,
+   "depth": 1.975,
+   "xy": [
+    12.812,
+    10.088,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 136,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4368,
+   "per_rev": 0.2582,
+   "depth": 1.975,
+   "xy": [
+    16.012,
+    10.088,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 156,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4368,
+   "per_rev": 0.2582,
+   "depth": 1.975,
+   "xy": [
+    19.212,
+    10.088,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 176,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4368,
+   "per_rev": 0.2582,
+   "depth": 1.975,
+   "xy": [
+    22.413,
+    10.088,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 196,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4368,
+   "per_rev": 0.2582,
+   "depth": 1.975,
+   "xy": [
+    25.613,
+    10.088,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 216,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4368,
+   "per_rev": 0.2582,
+   "depth": 1.975,
+   "xy": [
+    28.812,
+    10.088,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 236,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4368,
+   "per_rev": 0.2582,
+   "depth": 1.975,
+   "xy": [
+    32.013,
+    10.088,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 256,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4368,
+   "per_rev": 0.2582,
+   "depth": 1.975,
+   "xy": [
+    35.212,
+    10.088,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 276,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4368,
+   "per_rev": 0.2582,
+   "depth": 1.975,
+   "xy": [
+    38.413,
+    10.088,
+    -1.475
+   ]
+  },
+  {
+   "file": 0,
+   "line": 296,
+   "tool": 1,
+   "sect": "Facing - heavy level 1 of 2 to Z-1.475: 167 rows along Y, 0.32 apart, ",
+   "F": 690.0,
+   "S": 12000.0,
+   "len": 0.32,
+   "vol": 1.4368,
+   "per_rev": 0.2582,
+   "depth": 1.975,
+   "xy": [
+    41.612,
+    10.088,
+    -1.475
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "gimbal ring": {
+  "kind": "pitch",
+  "least": 0.772,
+  "pose": {
+   "tl": -30.0,
+   "pitch": -20.0
+  },
+  "at_lid_x_rho_theta": [
+   -22.5,
+   4.63,
+   174.3
+  ]
+ },
+ "gimbal ring (v63 pitch end)": {
+  "kind": "pitch",
+  "least": 0.772,
+  "pose": {
+   "tl": -15.0,
+   "pitch": -5.0
+  },
+  "at_lid_x_rho_theta": [
+   -22.5,
+   4.63,
+   174.3
+  ]
+ }
+}

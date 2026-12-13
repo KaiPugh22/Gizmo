@@ -1,0 +1,143 @@
+{
+ "POS": {
+  "sector": [
+   5.0,
+   5.0
+  ],
+  "sector_L": [
+   45.0,
+   5.0
+  ],
+  "carriage": [
+   80.0,
+   0.0
+  ],
+  "carriage_L": [
+   111.0,
+   0.0
+  ],
+  "pinion16": [
+   80.0,
+   38.0
+  ],
+  "pinion16_L": [
+   112.0,
+   38.0
+  ],
+  "pinion24": [
+   0.0,
+   61.0
+  ],
+  "pinion24_L": [
+   40.0,
+   61.0
+  ],
+  "spacers": [
+   85.0,
+   75.0
+  ],
+  "spacers_2": [
+   85.0,
+   98.0
+  ]
+ },
+ "OVR": {
+  "sector": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "tree_support_auto_brim": "0",
+   "tree_support_brim_width": "0",
+   "support_object_first_layer_gap": "1.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "sector_L": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "tree_support_auto_brim": "0",
+   "tree_support_brim_width": "0",
+   "support_object_first_layer_gap": "1.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "carriage": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "carriage_L": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "pinion16": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "pinion16_L": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "pinion24": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "pinion24_L": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "spacers": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0"
+  },
+  "spacers_2": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0"
+  }
+ },
+ "title": "Wings 2026-12-09, precision parts, both wings: 2 carriages, 2 sectors, 2+2 pinions, 2 spacer sets (0.12 mm)",
+ "BLOCKERS": {
+  "sector": [
+   [
+    7.0,
+    12.5,
+    33.0,
+    48.0,
+    0.0,
+    12.6
+   ],
+   [
+    19.0,
+    24.5,
+    33.0,
+    48.0,
+    0.0,
+    12.6
+   ]
+  ],
+  "sector_L": [
+   [
+    1.5,
+    7.0,
+    33.0,
+    48.0,
+    0.0,
+    12.6
+   ],
+   [
+    13.5,
+    19.0,
+    33.0,
+    48.0,
+    0.0,
+    12.6
+   ]
+  ]
+ }
+}

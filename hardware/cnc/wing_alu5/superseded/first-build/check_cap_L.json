@@ -1,0 +1,147 @@
+{
+ "job": "cap_L",
+ "blank_mm": [
+  46.7,
+  83.8,
+  5.0
+ ],
+ "needs_at_least": [
+  46.7,
+  83.8
+ ],
+ "part": "hardware/cad/wings/step/left/cap_L.step",
+ "programs": {
+  "1": "hardware/cnc/wing_alu5/nc/cap_L/cap_L_1_UNDERSIDE_UP_nut_pockets_holes_lightening_T1.cnc",
+  "2a": "hardware/cnc/wing_alu5/nc/cap_L/cap_L_2a_TOP_UP_chamfer_T3.cnc",
+  "2b": "hardware/cnc/wing_alu5/nc/cap_L/cap_L_2b_TOP_UP_feather_T2_OPTIONAL.cnc",
+  "2c": "hardware/cnc/wing_alu5/nc/cap_L/cap_L_2c_TOP_UP_outline_LAST_T1.cnc"
+ },
+ "time_min": {
+  "1": {
+   "cutting": 10.0,
+   "tool_loads": 1
+  },
+  "2a": {
+   "cutting": 1.9,
+   "tool_loads": 1
+  },
+  "2b": {
+   "cutting": 1.6,
+   "tool_loads": 1
+  },
+  "2c": {
+   "cutting": 10.8,
+   "tool_loads": 1
+  }
+ },
+ "checks": {
+  "overcut_from_underside_cells": 0,
+  "overcut_from_underside_worst_mm": 0.0,
+  "overcut_from_top_cells": 0,
+  "overcut_from_top_worst_mm": 0.0,
+  "underside_left_T1_could_reach_cells": 0,
+  "underside_left_T1_could_reach_worst_mm": 0.0,
+  "underside_left_in_corners_tighter_than_T1": {
+   "cells": 6063,
+   "area_mm2": 15.16,
+   "volume_mm3": 30.2,
+   "grams": 0.08
+  },
+  "top_face_left_max_mm": 0.0,
+  "chamfer_left_max_mm": 0.024,
+  "chamfer_overcut_max_mm": 0.034,
+  "blind_holes": [
+   {
+    "at": [
+     28.5,
+     20.6
+    ],
+    "reached_mm_from_underside": 2.99,
+    "designed": 2.99,
+    "skin_over_mm": 2.01
+   },
+   {
+    "at": [
+     20.5,
+     40.1
+    ],
+    "reached_mm_from_underside": 2.99,
+    "designed": 2.99,
+    "skin_over_mm": 1.745
+   }
+  ],
+  "outline_not_through_cells": 0,
+  "feather_deepest_mm": 0.9,
+  "feather_least_skin_over_lightening_pocket_mm": 2.1,
+  "feather_least_skin_over_nut_pockets_and_blind_holes_mm": 1.74,
+  "least_thickness_anywhere_mm": 1.74,
+  "feather_nearest_to_outline_mm": 1.45,
+  "feather_nearest_to_chamfer_edge_mm": 0.45,
+  "feather_outside_the_top_face": 0,
+  "feather_over_the_columns": [
+   {
+    "hole_at": [
+     28.5,
+     20.6
+    ],
+    "feather_nearest_to_hole_axis_mm": 6.82,
+    "feather_depth_over_the_hole_mm": 0.0
+   },
+   {
+    "hole_at": [
+     20.5,
+     40.1
+    ],
+    "feather_nearest_to_hole_axis_mm": 0.29,
+    "feather_depth_over_the_hole_mm": 0.27
+   }
+  ],
+  "rapids": {
+   "setup1": {
+    "xy_below_Z2": 0,
+    "ending_below_Z1": 0
+   },
+   "s2a": {
+    "xy_below_Z2": 0,
+    "ending_below_Z1": 0
+   },
+   "s2b": {
+    "xy_below_Z2": 0,
+    "ending_below_Z1": 0
+   },
+   "s2c": {
+    "xy_below_Z2": 0,
+    "ending_below_Z1": 0
+   }
+  },
+  "deepest": {
+   "setup1": {
+    "T1": -2.99
+   },
+   "s2a": {
+    "T3": -1.3
+   },
+   "s2b": {
+    "T2": -0.9
+   },
+   "s2c": {
+    "T1": -5.15
+   }
+  },
+  "T3_shank_least_clearance_mm": 0.6,
+  "reach": {
+   "T1": "deepest 5.15 under the top in 2c (2.99 in setup 1); flute 12, sticks out 20: the collet nut stays 14.8 over the plate",
+   "T3": "the chamfer tip 1.30 deep; cone 1.54: the shank stays over the plate (nothing within 0.6)",
+   "T2": "deepest 0.90; cone 5.4"
+  },
+  "cuts_in_clamp_bands": 0,
+  "cuts_closer_than_2_to_the_side_faces": 0,
+  "turn_least_underside_feature_to_outline_mm": 2.98,
+  "travel": "every move inside the blank plus 2.5 at the sides and 4.5 at the ends, Z +20 to -5.15 (holes_nc.check_travel refused nothing)",
+  "zero_audit": "every XY rapid is at Z2 or higher and ends at Z1 or higher over a flat plate; a zero off by +-0.5 in X and Y and 0.5 low leaves every rapid 0.5 clear; every cut is 3.0 off the clamp bands and 2.0 inside the side faces"
+ },
+ "problems": [],
+ "picture": "hardware/cnc/wing_alu5/sheet_cap_L.png",
+ "engraving_json": "hardware/cad/wings/engraving/cap_front.json",
+ "engraving_json_says_deepest": 0.95
+}

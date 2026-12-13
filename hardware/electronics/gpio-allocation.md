@@ -267,7 +267,9 @@ Pads 65-78 are NC: solder them to isolated copper. Only `P0.00` and `P0.01` are 
 | `STONE_SWORDS_ON` | `LED7` | `Q2.G1` |
 | `STONE_PENTACLES_ON` | `LED8` | `Q2.G2` |
 | `SERVO_EYE_4` | `LED9` | `J22.12` |
-| spare | `LED10`-`LED15` | not brought out |
+| `SERVO_WING_R_FAN` | `LED10` | hand-wired from U22 pin 17 (not brought out on rev1): the right wing's fan servo, 2026-12-09 |
+| `SERVO_WING_L_FAN` | `LED11` | hand-wired from U22 pin 18 (not brought out on rev1): the left wing's fan servo |
+| spare | `LED12`-`LED15` | not brought out |
 
 `J22` is a 2x06 male header: 1 `WING_L`, 2 `WING_R`, 3 and 4 `VACT`, 5 and 6 `GND_MAIN`, 7 `EYE_1`,
 8 `EYE_2`, 9 `VACT`, 10 `EYE_3`, 11 `GND_MAIN`, 12 `EYE_4`. `J24` is a 1x06 male header: 1 `WANDS`, 2 `CUPS`,

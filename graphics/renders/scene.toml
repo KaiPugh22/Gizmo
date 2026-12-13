@@ -1,0 +1,426 @@
+# Crown renders: what each part is made of, and what each picture shows.
+#
+# This file is the whole look. render.py reads it and nothing else is hard-coded there, so to
+# change a colour, a camera angle or how far a view explodes, change it here and re-render.
+#
+# A part is matched by a key of the form  top/sub/body | appearance  (all lower case), where
+# `top` is the top-level name in the Fusion browser, `sub` the path beneath it (often empty),
+# `body` the body name, and `appearance` whatever Fusion had on it. Patterns are shell-style:
+# * matches anything. Rules are tried in order and the first match wins.
+
+[render]
+width = 2400
+height = 1600
+samples_draft = 40
+samples_final = 320
+transparent = true            # no backdrop: the pictures drop onto the portfolio page
+exposure = 0.0
+light = 1.0                   # brightens or dims every lamp together
+
+# -------------------------------------------------------------------------------- lighting
+# Four lamps ride with the camera: a key from upper left, a fill from the right, a rim from
+# behind and a soft top light. Each number is that lamp's strength; sizes are in subject
+# radii, and a smaller lamp gives harder shadows. `world` is how bright the surround is,
+# which is most of what metal reflects. A view can override any of these in its own
+# `lighting` table, as the overall view does. Also settable there: `exposure` (stops,
+# negative is darker), `look` (an AgX look), a colour per lamp such as key_color, and where
+# a lamp stands, such as key_at = [to the camera's right, up, toward the camera].
+
+[lighting]
+key = 1.0
+fill = 0.30
+rim = 0.85
+top = 0.45
+key_size = 1.6
+fill_size = 2.2
+rim_size = 1.4
+top_size = 3.0
+world = 0.32
+look = "AgX - Base Contrast"
+
+# ------------------------------------------------------------------------------ materials
+# Colours are sRGB hex, as you would pick them in any paint program. Sizes are real: mm.
+
+[materials.oak]
+type = "wood"
+light = "#c9a06c"
+dark = "#a57a4a"
+ring_mm = 1.7                 # spacing of the growth rings
+pith_mm = [90.0, 55.0]        # where the centre of the tree lies, off to one side of the part
+wander_mm = 3.5               # how far the rings stray from true
+stretch = 45.0                # how much slower the figure changes along the grain than across
+pore_mm = 0.35                # oak's open pores: short dark flecks
+roughness = 0.46              # Danish oil: a low sheen, not a varnish
+
+[materials.aluminium]
+type = "metal"
+color = "#d4d6d9"
+roughness = 0.30
+brush_mm = 0.12               # width of the brushing streaks
+brush_stretch = 60.0
+
+[materials.steel]
+type = "metal"
+color = "#8d9096"
+roughness = 0.27
+
+[materials.brass]
+type = "metal"
+color = "#d9a94f"
+roughness = 0.24
+
+# The wing gears are printed today. When the cut aluminium ones are fitted, change `type` to
+# "metal" and the colour to match [materials.aluminium].
+[materials.gear]
+type = "plastic"
+color = "#081030"
+roughness = 0.46
+layer_mm = 0.2
+
+# The stone cradles only. The build docs call them white, so they stay white while the
+# rest of the PLA is blue. To make them blue too, point their rule at "pla".
+[materials.pla_white]
+type = "plastic"
+color = "#e6e3da"
+roughness = 0.5
+layer_mm = 0.2
+
+# The straps: 20 mm webbing. The docs give no colour, so this one is a choice.
+[materials.webbing]
+type = "fabric"
+color = "#1d1d20"
+roughness = 0.85
+sheen = 0.06                  # more than a trace and black cloth turns grey under the key
+weave_mm = 1.2
+
+# Every printed PLA part. Dark blue, as asked 2026-12-12. Change the one colour here and
+# the lids, saddle, band, spacers, yaw rod and pendant back all follow.
+[materials.pla]
+type = "plastic"
+color = "#081030"
+roughness = 0.5
+layer_mm = 0.2                # FDM layer lines, drawn at their real height
+
+[materials.pla_grey]
+type = "plastic"
+color = "#3b3d42"
+roughness = 0.5
+layer_mm = 0.2
+
+[materials.petg]
+type = "plastic"
+color = "#24262b"
+roughness = 0.22              # PETG prints glossier than PLA
+layer_mm = 0.2
+transmission = 0.15
+
+[materials.servo_blue]
+type = "plastic"
+color = "#1f3f9c"
+roughness = 0.28
+transmission = 0.25           # the MG90S case is translucent blue
+
+[materials.servo_black]
+type = "plastic"
+color = "#101012"
+roughness = 0.35
+
+[materials.eye_white]
+type = "paint"
+color = "#ece8df"
+roughness = 0.18
+coat = 1.0
+
+[materials.eye_iris]
+type = "paint"
+color = "#1b3f9e"
+roughness = 0.2
+coat = 1.0
+
+[materials.eye_pupil]
+type = "paint"
+color = "#050506"
+roughness = 0.15
+coat = 1.0
+
+[materials.gem_green]
+type = "glass"
+color = "#2f9a5b"
+roughness = 0.06
+transmission = 0.82           # translucent, not clear: a tumbled stone
+
+[materials.gem_yellow]
+type = "glass"
+color = "#e3b53a"
+roughness = 0.06
+transmission = 0.82           # translucent, not clear: a tumbled stone
+
+[materials.gem_pink]
+type = "glass"
+color = "#d9799a"
+roughness = 0.06
+transmission = 0.82           # translucent, not clear: a tumbled stone
+
+[materials.gem_gray]
+type = "glass"
+color = "#8f959c"
+roughness = 0.08
+transmission = 0.82           # translucent, not clear: a tumbled stone
+
+[materials.gem_white]
+type = "glass"
+color = "#e9e6dc"
+roughness = 0.1
+transmission = 0.82           # translucent, not clear: a tumbled stone
+
+[materials.led]
+type = "glass"
+color = "#f4f1e6"
+roughness = 0.12
+
+[materials.ghost]
+type = "ghost"
+color = "#6f757d"
+alpha = 0.2
+
+# ---------------------------------------------------------------------------------- rules
+# First match wins, so the specific ones come first.
+
+[[rules]]
+match = "*/stone green*"
+material = "gem_green"
+[[rules]]
+match = "*/stone yellow*"
+material = "gem_yellow"
+[[rules]]
+match = "*/stone pink*"
+material = "gem_pink"
+[[rules]]
+match = "*/stone gray*"
+material = "gem_gray"
+[[rules]]
+match = "star_and_moons/*/moon_green*"
+material = "gem_green"
+[[rules]]
+match = "star_and_moons/*/moon_white*"
+material = "gem_white"
+[[rules]]
+match = "star_and_moons/*/star*"
+material = "gem_yellow"
+[[rules]]
+match = "*/led 5 mm*"
+material = "led"
+
+# The eyeball as shown: white dome, painted iris and pupil.
+[[rules]]
+match = "*| plastic - glossy (white)"
+material = "eye_white"
+[[rules]]
+match = "*| paint - enamel glossy (blue)"
+material = "eye_iris"
+[[rules]]
+match = "*| paint - enamel glossy (black)"
+material = "eye_pupil"
+
+# The yaw rod is printed. It has to come before the fastener rules: its name says
+# "bolted", and *bolt* would make it steel.
+[[rules]]
+match = "eye_yaw_rod_bolted*/yaw rod*"
+material = "pla"
+[[rules]]
+match = "*/cradle*"
+material = "pla_white"
+[[rules]]
+match = "strap_eye*"
+material = "steel"
+[[rules]]
+match = "strap_overhead*"
+material = "webbing"
+[[rules]]
+match = "strap_round*"
+material = "webbing"
+
+# Fasteners, wherever they are.
+[[rules]]
+match = "*screw*"
+material = "steel"
+[[rules]]
+match = "*bolt*"
+material = "steel"
+[[rules]]
+match = "*nut*"
+material = "steel"
+[[rules]]
+match = "*washer*"
+material = "steel"
+
+# Wings. Colours in the Fusion doc mark the material of each part.
+[[rules]]
+match = "wing*/*servo*| opaque(38,64,153)"
+material = "servo_blue"
+[[rules]]
+match = "wing*| opaque(204,158,102)"
+material = "oak"
+[[rules]]
+match = "wing*| opaque(217,179,89)"
+material = "brass"
+[[rules]]
+match = "wing*| opaque(140,76,51)"
+material = "gear"
+[[rules]]
+match = "wing*| opaque(64,64,71)"
+material = "pla"
+[[rules]]
+match = "wing*| opaque(209,214,224)"
+material = "aluminium"
+[[rules]]
+match = "wing*| opaque(140,143,153)"
+material = "steel"
+
+# Eye servos and their horns.
+[[rules]]
+match = "eye mechanism small/*/servo*"
+material = "servo_black"
+
+# Named materials in the top-level names.
+[[rules]]
+match = "*(oak)*"
+material = "oak"
+[[rules]]
+match = "eeg headband v1/wood_*"
+material = "oak"
+[[rules]]
+match = "*alu*"
+material = "aluminium"
+[[rules]]
+match = "*6061*"
+material = "aluminium"
+[[rules]]
+match = "strap_cross*"
+material = "aluminium"
+[[rules]]
+match = "hub_cover*"
+material = "oak"
+# Two different things are called arm_. At the top level, arm_straight and arm_diagonal are
+# the 2 mm aluminium sun rays. Inside the headband, arm_ and pod_ are the PETG spring arms.
+[[rules]]
+match = "arm_straight*"
+material = "aluminium"
+[[rules]]
+match = "arm_diagonal*"
+material = "aluminium"
+[[rules]]
+match = "*(petg)*"
+material = "petg"
+[[rules]]
+match = "eeg headband v1/arm_*"
+material = "petg"
+[[rules]]
+match = "eeg headband v1/pod_*"
+material = "petg"
+
+# Everything else is printed.
+[[rules]]
+match = "*"
+material = "pla"
+
+# ---------------------------------------------------------------------------------- views
+# show / hide / ghost take the same patterns as the rules. Bodies that were hidden in Fusion
+# stay out unless a view names them in `include_hidden`.
+#
+# width / height in a view override the [render] size for that picture alone.
+#
+# camera: azimuth swings round the crown from dead ahead (0), positive to the wearer's left;
+# elevation is degrees above level. The camera always backs off far enough to fit the view.
+# tilt_to_axis, on an exploded view, stands the camera square-on to the stack and then leans
+# that many degrees along it, so the stack runs across the picture.
+#
+# explode:
+#   mode = "levels"  parts are sorted along an axis and each distinct level steps `gap_mm`
+#                    further out, so the stack opens evenly however tightly it was packed
+#   mode = "clear"   as levels, but each layer is set down past the one before by its
+#                    real depth plus `gap_mm`: for parts that nest inside one another
+#   mode = "scale"   every part moves out in proportion to where it already sat
+#   axis             [x, y, z], or use one of:
+#   axis_between     two patterns: the axis runs from the first part's centre to the second's
+#   axis_from        patterns: the axis is the line the matching parts lie along (a shaft)
+#   radial           1.0 leaves the spread across the axis alone; more opens it sideways
+#   together         lists of patterns; the parts each list matches move as one piece
+#   sort_shift       queue a part further along the axis than its middle would put it
+#   moves            hand corrections, in mm, applied after everything else
+
+[views.overall]
+title = "Whole crown, assembled"
+show = ["*"]
+# The pendant hangs 330 mm below the band on a cord that is not modelled. Left in, the
+# camera backs off to fit it and the crown shrinks to a corner, so it is out of this view.
+hide = ["head (reference)*", "pendant_*"]
+# The left hub cover is a real oak part, switched off in Fusion to see behind it.
+include_hidden = ["hub_cover_l*"]
+layer_lines = false
+# fstop gives real depth of field, focused on the eye's front piece: the far strap goes
+# slightly soft, which is most of what makes a render read as a photograph.
+camera = { azimuth = 32, elevation = 10, lens = 85, margin = 1.06, fstop = 22, focus = "eye_front (oak)*" }
+# Low-key, as a product photograph in a dark room. One large softbox high on the left does
+# nearly all the work; there is almost no fill, so the blades throw real shadows across the
+# eye; a narrow cool strip behind picks out the edges; and the surround is close to black,
+# so the aluminium reflects darkness with a few bright highlights rather than going pale.
+# The wide, weak top lamp is there for the metal and the stones: with nothing bright
+# overhead to reflect or refract, the blades go black and the star goes dead.
+lighting = { key = 1.0, key_size = 1.5, key_color = "#fff0dc", key_at = [-1.5, 1.3, 0.7], fill = 0.06, rim = 0.75, rim_size = 0.55, rim_color = "#cfe0ff", rim_at = [1.0, 0.9, -1.2], top = 0.2, top_size = 3.5, world = 0.05, exposure = -0.25, look = "AgX - High Contrast" }
+
+[views.eye_mechanism]
+title = "Eye mechanism, exploded"
+# The four suit stones are not here: they sit round the band, not on the eye.
+show = [
+  "eye_front (oak)*",
+  "star_and_moons*",
+  "eye mechanism small/*/upper lid",
+  "eye mechanism small/*/lower lid",
+  "eye_shown*",
+  "eye_gimbal_print*",
+  "eye_pitch_seat*",
+  "eye_backplate_alu*",
+  "eye_saddle*",
+  "eye_back_wood (oak)*",
+  "eye_back_cup (oak)*",
+]
+layer_lines = true
+width = 2200
+height = 1800
+camera = { azimuth = 55, elevation = 18, lens = 85, margin = 1.08, tilt_to_axis = 32 }
+# The iris and pupil are paint on the eyeball, not parts: `together` keeps them on it.
+# "clear" rather than "levels": these parts nest, the eyeball inside its lids and both
+# inside the oak front, so each layer has to move by its own depth to come free.
+# sort_shift queues the front piece and its stones ahead of the eye. Its middle lies
+# behind the eyeball, but it is the housing, and it is what comes off first.
+explode = { mode = "clear", axis_between = ["eye_back_cup (oak)*", "eye_front (oak)*"], gap_mm = 6, level_mm = 3.5, together = [["eye_shown*"]], sort_shift = [{ match = "eye_front (oak)*", mm = 70 }, { match = "star_and_moons*", mm = 70 }] }
+
+[views.eye_actuation]
+title = "Eye actuation, exploded"
+show = [
+  "eye mechanism small/*/servo*",
+  "eye mechanism small/*drive*",
+  "eye_drive_alu*",
+  "eye_yaw_rod_bolted*",
+  "eye_click_pins*",
+  "eye mechanism small/*/upper lid",
+  "eye mechanism small/*/lower lid",
+  "eye_shown*",
+  "eye_gimbal_print*",
+  "eye_pitch_seat*",
+]
+layer_lines = true
+camera = { azimuth = 35, elevation = 28, lens = 85, margin = 1.08 }
+width = 2000
+height = 2000
+# Everything moves straight out from the middle by the same factor, so each chain of
+# servo, horn, link and the part it drives stays in a line and can be followed by eye.
+explode = { mode = "scale", axis_between = ["eye_backplate_alu*", "eye_shown*"], spread = 1.75, radial = 1.75, together = [["eye_shown*"]] }
+
+[views.wing_actuation]
+title = "Wing actuation, exploded"
+show = ["wing (spread)/*"]
+layer_lines = true
+camera = { azimuth = -50, elevation = 22, lens = 85, margin = 1.08, tilt_to_axis = 28 }
+explode = { mode = "levels", axis_from = ["*pivot_bearings*", "*pivot_washers*", "*pivot_spacers*"], gap_mm = 7, level_mm = 2.2, radial = 1.0 }

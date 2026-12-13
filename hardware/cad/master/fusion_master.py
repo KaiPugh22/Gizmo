@@ -38,7 +38,7 @@ RUN IT through the Fusion MCP, one stage per call - a call times out at ~80 s:
     import adsk.core
     def run(_context):
         g = {}
-        exec(open('/Users/kai/Documents/SideProjects/Gizmo/mechanical/master/fusion_master.py').read(), g)
+        exec(open('/Users/kai/Documents/SideProjects/Gizmo/hardware/cad/master/fusion_master.py').read(), g)
         g['stage']('saddle')
 
 Stages, in order:
@@ -55,6 +55,10 @@ Stages, in order:
     frontstep               writes the one-piece front as STEP; changes nothing
     ears L, then ears R     g['stage']('ears', 'L') - one cap per call, and
                             nothing else in that call
+    eyelinks 0, then 1      the eye's aluminium drive parts (STEP), then the PETG
+                            click pins (mesh) and the hide; docs/eye-links-alu.md
+    yawrod                  the yaw rod with M2 screws instead of snap heads (STEP),
+                            and the hide of v63's yaw link; docs/yaw-rod-bolted.md
     check  meshcheck        read-only; check takes an optional tuple of
                             component names when everything at once is too slow
     place                   re-seats the eye and the pendant after EYE_Z0,
@@ -76,10 +80,24 @@ import adsk.fusion
 
 MM = 0.1  # Fusion's internal unit is cm; everything below is mm
 LOG_PATH = "/tmp/crown_master_build.log"
-HERE = "/Users/kai/Documents/SideProjects/Gizmo/mechanical/master"
+HERE = "/Users/kai/Documents/SideProjects/Gizmo/hardware/cad/master"
 
 DOC_NAME = "Tarot Crown Master"
 MARK_GROUP, MARK_NAME = "TarotCrown", "master"
+# The adopted eye parts lost "(PROPOSAL)" in the 2026-12-10 clean-up (docs/handoff.md, "Clean-up, 2026-12-10").
+# A document saved before it still carries the old names, and older notes call stages with them, so drop(),
+# FOLLOW_EYE and stage_backsplit's `only` accept either.
+RENAMED_2026_12_10 = {  # new: old
+    "eye_front (oak)": "eye_front (PROPOSAL)",
+    "eye_back_wood (oak)": "eye_back_wood (PROPOSAL)",
+    "eye_back_cup (oak)": "eye_back_cup (PROPOSAL)",
+    "eye_pitch_seat (PLA)": "eye_pitch_seat (PROPOSAL)",
+    "eye_backplate_alu (2.0)": "eye_backplate_alu (PROPOSAL)",
+    "eye_gimbal_print (PLA)": "eye_gimbal_print (PROPOSAL)",
+    "eye_drive_alu (2.0)": "eye_drive_alu (PROPOSAL)",
+    "eye_click_pins (PETG)": "eye_click_pins (PROPOSAL)",
+}
+_OLD_TO_NEW = {v: k for k, v in RENAMED_2026_12_10.items()}
 
 SRC_HEADBAND = "EEG Headband v1"
 SRC_EYE = "Eye Mechanism Small"
@@ -138,13 +156,27 @@ BOLT_UNDER = 4.0       # a band bolt's countersunk head, its top face this far o
 RAMP_CLEAR = 0.5       # saddle to the eye cover's falling back
 
 # --- The joint between the arms, the saddle and the back plate -------------
-ARM_T = 4.0            # the aluminium. 2.0 until 2026-11-26: Kai asked for fairly thick arms
-TAB_RECESS = ARM_T     # nominal; print it 0.1 shallow if the ear must clamp
+ARM_T = 2.0            # the aluminium. Kai, 2026-12-09: "The plate that I'm using is 2 millimeters, not 4 millimeters".
+                       # (2.0 until 2026-11-26, then 4.0 when he asked for fairly thick arms.) docs/handoff.md, "Pick up here"
+ARM_T_AS_CUT = 4.0     # the arm the oak hub covers were milled round (2026-12-04): their hood pocket and relief keep it
+# 2026-12-09: the eye back plate is 2.0 aluminium (tools/eye_backplate_alu.py) with the eye left where it was, so the
+# saddle grows a LAND_T land under the plate; and each wing hangs from a 2.0 side plate between the ear and the
+# straight arm's tab, clamped by the ear's bolts (hardware/cad/wings, side_plate; docs/eye-back-split.md and
+# docs/metal-options.md). The straight arms sit (SIDE_T - LAND_T) further back to make room. PLATE_T above stays 3.0:
+# it places the eye's frame, which doesn't move.
+LAND_T = 1.0           # the saddle's land under the 2.0 plate's ring and ears
+SIDE_T = 2.0           # the wings' side plates
+SIDE_X = (31.2, 47.3)  # band x of the side plate (right side; mirrored left), as hardware/cad/wings SIDE_X
+SIDE_Z = (-24.5, -0.8) # band z, as SIDE_Z there (only the top, SIDE_Z[1], shapes the saddle)
+SIDE_CLEAR = 0.2       # round the side plate in the saddle's recess
+HEAD_POCKET = (2.75, 2.2)  # radius, depth from the land: the 2.0 plate's M2.5 button heads on ISO 7089 5.0 washers
+                           # (r 2.75 keeps a 0.79 web to the side plate's recess)
+TAB_RECESS = SIDE_T - LAND_T + ARM_T   # from the old mount plane: behind the side plate (4.0 from the land)
 TAB_X0 = 31.0          # straight arm: where its tab starts, from the midline
 TAB_L = 16.5           # ... and its length, out to the end of the lobe
 TAB_H = 9.6            # ... and its height
 TAB_ZC = -5.5          # ... centred this far from the band's centreline
-EAR_Y = (36.5, 43.5)   # the two M3 through ear + tab, from the midline
+EAR_Y = (36.5, 43.5)   # the two M3 through ear + side plate + tab, from the midline
 FACET_C = 10.5         # 45 degree facet for a diagonal arm: leg length
 FACET_Z0 = 0.1         # ... and where it starts, above the tab recess
 DTAB = (0.5, 15.5, 0.0, 11.0)        # diagonal tab on the facet: x0 x1 v0 v1
@@ -171,7 +203,7 @@ DIAG_START = (12.0, 7.0)  # diagonal arm: where its ray leaves the tab
 DIAG_LEN = 76.0           # ... and how far along it the stone is
 ENGRAVE_W, ENGRAVE_D = 0.35, 0.3   # the old generated pattern: the line a 30 degree V-bit leaves at this depth
 ENGRAVING = "A"        # Kai, 2026-11-27: "Bold (A)". "" falls back to engraving_polygons()
-DESIGN_FILE = os.path.join("..", "engravings", "design_A.json")   # written by engravings/vectors.py
+DESIGN_FILE = os.path.join("..", "..", "..", "graphics", "engravings", "design_A.json")   # written by graphics/engravings/vectors.py (moved 2026-12-06)
 ENGRAVE_S0 = 9.5       # the pattern starts here: the first of the ray is under the hub cover
 ENGRAVE_BORDER = 0.9   # the two border lines, in from each edge
 ENGRAVE_END = 4.0      # ... and it stops this short of the ray's end, clear of the cradle
@@ -182,7 +214,7 @@ HUB_XOUT = 55.0        # outer face, from the midline
 HUB_EYE_GAP = 0.6      # to the eye's housing
 EYE_SIDE_TOP = 34.1    # the housing's half width at the saddle's top edge (v63, measured)
 HUB_SPLIT_GAP = 0.3    # where the flat lower half ends, above the ear's top edge
-HUB_POCKET = ARM_T + 3.6   # hood's inner face off the facet: the tab, 3 of cap head, 0.6
+HUB_POCKET = ARM_T_AS_CUT + 3.6   # hood's inner face off the facet: the tab, 3 of cap head, 0.6 (as cut; a 2 mm arm has 2 to spare)
 HUB_MIN_WALL = 2.5     # the hood stops where it would feather out thinner than this
 HUB_CBORE = (6.5, 3.2)  # an M3 cap head let into the wood: dia x depth -> M3 x 16
 HUB_HIDDEN = (36.5,)   # which of EAR_Y's bolts stop under the wood, to leave its face clear
@@ -197,9 +229,10 @@ HUB_EDGE = "chamfer"   # Kai, 2026-12-01: "Chamfer the hubs instead of filleting
 HUB_CHAMFER_A = (1.5, 1.5, 1.5)   # shape A's chamfers: eye side, top edge, the rest; README, "Chamfered hubs"
 
 # --- Stones. The cup is the carriage Kai printed and tried, from stone_seats.json
-# (software/utilities/stone_seats.py, docs/stone-seats.md). Here: seat a x b, kept for the record,
-# and the stone's thickness. The LED cap and wooden cover are still stand-ins.
-# Which stone goes on which arm is a guess.
+# (tools/stone_seats.py, docs/stone-seats.md), as the printable cups of 2026-12-06 have it
+# (hardware/print/stones/, docs/stone-seats.md "Printable cups"). Here: seat a x b, kept for the
+# record, and the stone's thickness. The LED cap is the printed one; the wooden cover is still a
+# stand-in. Which stone goes on which arm is a guess.
 SEATS_FILE = "stone_seats.json"
 STONE_TAPER = 7.0      # degrees: the reference stone narrows upward, as a tumbled stone does, under the prongs
 STONE_STEP = 0.88      # ... or, where no taper will go on, its upper half is this much of the outline
@@ -210,17 +243,31 @@ STONES = {
     "pink": (20.2, 26.8, 13.6),
 }
 CUP_WALL, CUP_FLOOR, CUP_SEAT = 1.6, 2.5, 3.5
-LIGHT_D = 12.0         # white tube from the LED to the stone
-CRADLE_SCREW_R = 8.0   # two M2 x 12 on the stone's long axis: wood, cap, ring, cradle (x 16 before 2026-12-01)
+LED_BORE_D = 5.0       # the LED presses into the cradle through spigot and floor (the dia 12 tube before 2026-12-06)
+LED_TIP_BELOW = 0.3    # the LED's tip this far under the seat floor, off the stone
+CRADLE_SCREW_R = 6.8   # two M3 on the stone's long axis, into heat-set inserts in the spigot (M2 pilots at 8 before
+                       # 2026-12-06: an insert there breaks out of the spigot). docs/stone-seats.md, "Printable cups"
+INSERT_HOLE = (4.0, 5.5)   # M3 heat-set insert: dia x depth from the spigot's back
+M3_CLR_R = 1.7         # through the cap and the wooden cover
+M3_CSK = (3.0, 1.3)    # the cover's countersink: radius at its back face, depth (90 degrees, as the band bolts')
+LEG_SLOT = (4.0, 1.6)  # the LED's legs leave the cap's back through this, x by y
 LED_COVER_BACK = -9.0  # rear face of the wooden cover over the LED and its legs (-13 before 2026-12-01:
                        # Kai, "the wooden stone caps are like too thick"; README, "The LED covers")
-LED_COVER_POCKET = (11.0, -7.5)   # dia, and how far back: 3.5 behind the LED's base to fold the legs over
+LED_COVER_POCKET = (11.0, -7.5)   # dia, and how far back: 4.5 behind the cap to fold the legs over
 LED_COVER_WRAP = 0.2   # the cover runs forward round the printed cap: this much clear of its flange,
                        # and 0.05 off the arm's rear face (None: the old puck behind the cap)
 WIRE_SLOT = (4.0, 3.0)  # the LED's pair leaves toward the hub: width x depth
+# The stones' backs (Kai, 2026-12-09/10): a flat 2.0 6061 LED back in place of the printed led_cap and the oak cover,
+# and a 2.0 6061 spacer ring behind each 2 mm arm's ring, so arm + ring is the 4.0 the printed cradles were made for
+# ("Add spacer rings"). Made by the machining session: hardware/cnc/led_backs (led_back_2mm.step,
+# led_spacer_ring_2mm.step, README there); docs/metal-options.md, "Stone backs".
+STONE_RING_T = 2.0
+STONE_Z = -STONE_RING_T     # the rear face of arm + ring: the back bears here; the cradle's spigot ends 0.2 inside it
+LED_BACK = dict(d=24.0, t=2.0, hole_d=2.4, slot=(8.5, 6.0))   # M2 x 6 into the cradle's inserts; the slot along x
 CAP_FLANGE_D, CAP_FLANGE_T = 24.0, 3.0   # 26 before 2026-12-01: 24 leaves 1.8 of wood round it
 LED_D, LED_RIM_D, LED_LEN = 5.0, 5.3, 8.6   # standard 5 mm through-hole
-LED_BASE_Z = ARM_T - 8.0   # LED's base, behind the arm's rear face -> dome 1.9 off the stone
+LED_BASE_Z = ARM_T + CUP_FLOOR - LED_TIP_BELOW - LED_LEN   # -2.4: the rim sits inside the cap's flange
+                                                           # (ARM_T - 8.0, dome 1.9 off the stone, before 2026-12-06)
 
 ARMS = (
     ("arm_straight_R", "straight", +1, "green"),
@@ -233,7 +280,7 @@ ARMS = (
 CREST_FILE = "crest_layout.json"   # written by software/utilities/crest_layout.py; see README
 EYE_BLOCK_Z = 17.0     # native z of the frame's flat face over the block, as v63 has it
 CREST_GAP = 0.05       # a stone off its pocket floor: touching faces read as a clash
-FRONT_NAME = "eye_front (PROPOSAL)"    # one wooden piece: the ring the eye pivots in, the block, the plate
+FRONT_NAME = "eye_front (oak)"    # one wooden piece: the ring the eye pivots in, the block, the plate
 FRONT_CHAMFER = 1.5    # Kai, 2026-12-01: "chamfer the front plate of the eye"; as the hubs. README, "Chamfered front"
 FRONT_CHAMFER_LOW = 1.0   # the shoulders and the ring's outer edge: the most Fusion takes chained to the plate's
 FRONT_CHAMFER_LAND = 0.3  # flat face kept between a chamfer and a counterbore's rim (the ring's lower pair sit 1.08 in)
@@ -327,13 +374,57 @@ def find_open(name):
     return None
 
 
+def _master_copy(doc):
+    """(design, version, latest) if doc carries the master marker, else None. version and latest are None
+    for a document never saved."""
+    try:
+        des = _design(doc)
+    except RuntimeError:            # no design product (a drawing, say): itemByProductType raises
+        return None
+    if not des or not des.attributes.itemByName(MARK_GROUP, MARK_NAME):
+        return None
+    df = doc.dataFile
+    if not df:
+        return des, None, None
+    try:
+        latest = df.latestVersionNumber
+    except RuntimeError:
+        latest = None
+    return des, df.versionNumber, latest
+
+
 def find_master():
-    docs = _app().documents
+    """The one open master to build into, or (None, None) if none is open. Raises rather than guess.
+    A document that links the master puts a second copy of it in app.documents, at the linked version,
+    carrying the same marker (v13 beside the v14 tab, 2026-12-09). docs/handoff.md, "Which master a
+    stage builds into"."""
+    app = _app()
+    act = app.activeDocument
+    hit = act and _master_copy(act)
+    if hit and hit[1] is not None and hit[2] is not None and hit[1] >= hit[2]:
+        return act, hit[0]          # the usual case, without walking every document's products
+    found = []
+    docs = app.documents
     for i in range(docs.count):
-        des = _design(docs.item(i))
-        if des and des.attributes.itemByName(MARK_GROUP, MARK_NAME):
-            return docs.item(i), des
-    return None, None
+        doc = docs.item(i)
+        hit = _master_copy(doc)
+        if hit:
+            found.append((doc,) + hit)
+    if not found:
+        return None, None
+    newest = max([v for (_d, _des, v, _l) in found if v is not None] or [0])
+    live = [f for f in found
+            if f[2] is None or (f[2] >= newest and (f[3] is None or f[2] >= f[3]))]
+    if len(live) == 1 and "~recovered" not in live[0][0].name:
+        return live[0][0], live[0][1]
+    seen = "; ".join("'%s' v%s%s%s%s" % (d.name, v, "" if l is None else " of %s" % l,
+                                         " modified" if d.isModified else "",
+                                         " active" if act and d == act else "")
+                     for (d, _des, v, l) in found)
+    if not live:
+        raise RuntimeError("only older versions of %s are open (%s): open the latest" % (DOC_NAME, seen))
+    raise RuntimeError("can't tell which %s to build into (%s): activate it and run the stage again"
+                       % (DOC_NAME, seen))
 
 
 def need_master():
@@ -519,9 +610,10 @@ def tab_xn():
 # ===========================================================================
 
 def drop(root, name):
+    names = (name, RENAMED_2026_12_10.get(name))       # and its name from before the 2026-12-10 clean-up
     for i in reversed(range(root.occurrences.count)):
         o = root.occurrences.item(i)
-        if o.component.name == name:
+        if o.component.name in names:
             o.deleteMe()
 
 
@@ -632,7 +724,10 @@ def stage_links():
 
 
 FOLLOW_EYE = (FRONT_NAME, "eye_shown (copies)", "star_and_moons", "eye_cover_pilots front (PROPOSAL)",
-              "eye_pivot_block (PROPOSAL)", "eye_back (PROPOSAL)")   # fixed in the eye's frame and slow to rebuild: place carries them
+              "eye_pivot_block (PROPOSAL)", "eye_back (PROPOSAL)",
+              "eye_back_wood (oak)", "eye_back_cup (oak)", "eye_pitch_seat (PLA)",
+              "eye_backplate_alu (2.0)", "eye_gimbal_print (PLA)",
+              "eye_drive_alu (2.0)", "eye_click_pins (PETG)", "eye_yaw_rod_bolted (PLA + M2)") + tuple(RENAMED_2026_12_10.values())   # fixed in the eye's frame and slow to rebuild: place carries them
 
 
 def stage_place():
@@ -724,6 +819,20 @@ def saddle_body():
         sub(front, block(), "the pocket's block stays")
     sub(body, front, "front face")
 
+    # --- the land under the 2.0 eye back plate: its ring and ears, within the saddle ----------------------
+    xr = EYE_RAMP_XN - 0.4                       # the 2.0 plate's top edge, -7.8 (tools/eye_backplate_alu.py)
+    land = cyl(e.pt(0, 0, e.zm - 0.01), e.pt(0, 0, e.zm + LAND_T), EYE_DISC_R)
+    isect(land, e.box(-80, xr, -80, 80, e.zm - 1, e.zm + LAND_T + 1), "the land: below the plate's top edge")
+    sub(land, cyl(e.pt(0, 0, e.zm - 1), e.pt(0, 0, e.zm + LAND_T + 1), EYE_WINDOW_R), "the land: the window")
+    for sgn in (+1, -1):
+        add(land, e.box(tab_xn() - TAB_H / 2 - 0.9, xr, sgn * 26.0, sgn * SADDLE_XL, e.zm - 0.01, e.zm + LAND_T),
+            "the land: under the ear")
+    isect(land, box_axis(-SADDLE_XL, SADDLE_XL, 55.0, e.y_roof + 40.0, -hz, hz), "the land: within the saddle")
+    add(body, land, "the land")
+    for (px, py) in PLATE_SCREWS:                # the button heads behind the plate (the lower two miss the saddle)
+        sub(body, cyl(e.pt(px, py, e.zm + LAND_T + 1.0), e.pt(px, py, e.zm + LAND_T - HEAD_POCKET[1]),
+                      HEAD_POCKET[0]), "button head pocket")
+
     # --- the grip: a channel over the band's keystone plate -------------
     zone = box_axis(-SADDLE_XC, SADDLE_XC, 0, 250, -60, 60)
     t = cylz(0, cy, r_out - WOOD_FLANGE_D, -60, 60)
@@ -783,18 +892,22 @@ def saddle_body():
     # --- lower half of each lobe: the straight arm's tab, under the ear --
     xn = tab_xn()
     for sgn in (+1, -1):
+        # the wing's side plate, between the ear and the tab, out through the saddle's bottom
+        sub(body, e.box(-hz - 2.0 - EYE_Z0, SIDE_Z[1] + SIDE_CLEAR - EYE_Z0,
+                        sgn * (SIDE_X[0] - SIDE_CLEAR), sgn * (SADDLE_XL + 2),
+                        e.zm - (SIDE_T - LAND_T), e.zm + LAND_T + 1.0), "side plate recess")
         sub(body, e.box(xn - TAB_H / 2 - 0.1, xn + TAB_H / 2 + 0.1,
                         sgn * TAB_X0, sgn * (SADDLE_XL + 2),
-                        e.zm - TAB_RECESS, e.zm + 1.0), "tab recess")
+                        e.zm - TAB_RECESS, e.zm + LAND_T + 1.0), "tab recess")
         # The ray starts to swing 0.5 mm before the tab ends and stands 0.1 mm
         # above the recess there. At 2 mm thick that was under the check's
         # threshold; at 4 mm it is not. The last millimetre of the recess is
         # opened by 0.3 each way.
         sub(body, e.box(xn - TAB_H / 2 - 0.4, xn + TAB_H / 2 + 0.4,
                         sgn * (SADDLE_XL - 1.0), sgn * (SADDLE_XL + 2),
-                        e.zm - TAB_RECESS, e.zm + 1.0), "where the ray starts to swing")
+                        e.zm - TAB_RECESS, e.zm + LAND_T + 1.0), "where the ray starts to swing")
         for y in EAR_Y:
-            sub(body, cyl(e.pt(xn, sgn * y, e.zm - 11.0), e.pt(xn, sgn * y, e.zm + 1.0),
+            sub(body, cyl(e.pt(xn, sgn * y, e.zm - 11.0), e.pt(xn, sgn * y, e.zm + LAND_T + 1.0),
                           PILOT_D / 2), "ear pilot")
 
     # --- upper half of each lobe: a 45 degree facet for the diagonal arm -
@@ -905,7 +1018,7 @@ def arm_frame(kind, side):
     e = Eye()
     if kind == "straight":
         xa, za = vscale(e.a, side), e.f
-        o = e.pt(tab_xn(), side * TAB_X0, e.zm - ARM_T)
+        o = e.pt(tab_xn(), side * TAB_X0, e.zm - (SIDE_T - LAND_T) - ARM_T)   # behind the wing's side plate
     else:
         xa, za, o = facet_frame(e, side)
     return xa, za, o
@@ -1261,7 +1374,7 @@ def stage_arms(only=None):
 
 
 # ===========================================================================
-# STAGE: stones - PROVISIONAL cradle, LED cap, and reference LED and stone
+# STAGE: stones - the printed cradle and LED cap, a stand-in wooden cover, reference LED and stone
 # ===========================================================================
 
 def stone_bodies(colour, wire):
@@ -1275,38 +1388,29 @@ def stone_bodies(colour, wire):
     screws = ((0.0, CRADLE_SCREW_R), (0.0, -CRADLE_SCREW_R))   # on the stone's long axis
 
     # the spigot only: the cup is built on it from stone_seats.json, in _cup_features()
-    cradle = cyl((0, 0, 0.2), (0, 0, ARM_T + 0.5), RING_BORE / 2 - 0.2)
+    cradle = cyl((0, 0, STONE_Z + 0.2), (0, 0, ARM_T + 0.5), RING_BORE / 2 - 0.2)
 
-    cap = cyl((0, 0, -CAP_FLANGE_T), (0, 0, 0), CAP_FLANGE_D / 2)
-    add(cap, cyl((0, 0, LED_BASE_Z), (0, 0, -CAP_FLANGE_T + 0.5), 4.5), "LED tower")
-    sub(cap, cyl((0, 0, LED_BASE_Z - 1), (0, 0, 1), (LED_D + 0.2) / 2), "LED bore")
-    sub(cap, cyl((0, 0, LED_BASE_Z - 1), (0, 0, LED_BASE_Z + 1.1), (LED_RIM_D + 0.3) / 2), "LED rim seat")
-    for (sx, sy) in screws:
-        sub(cap, cyl((sx, sy, -CAP_FLANGE_T - 1), (sx, sy, 1), 1.1), "M2 clearance")
+    # the spacer ring (2.0 6061) behind the arm's ring
+    ring = cyl((0, 0, STONE_Z), (0, 0, 0), LED_BACK["d"] / 2)
+    sub(ring, cyl((0, 0, STONE_Z - 1), (0, 0, 1), RING_BORE / 2), "spacer ring's bore")
 
-    # The wooden cover: a puck the ring's own diameter, over the LED, its legs
-    # and the joint to the wire, which leaves through a slot toward the hub.
-    # With LED_COVER_WRAP it also runs forward round the printed cap to the arm.
-    front = -0.05 if LED_COVER_WRAP is not None else -CAP_FLANGE_T
-    cover = cyl((0, 0, LED_COVER_BACK), (0, 0, front), RING_OD / 2)
-    if LED_COVER_WRAP is not None:
-        sub(cover, cyl((0, 0, -CAP_FLANGE_T - LED_COVER_WRAP), (0, 0, 1), CAP_FLANGE_D / 2 + LED_COVER_WRAP),
-            "the cap's flange, wrapped")
-    sub(cover, cyl((0, 0, LED_COVER_POCKET[1]), (0, 0, -CAP_FLANGE_T + 1), LED_COVER_POCKET[0] / 2), "LED pocket")
-    wx, wy = wire
-    r0, r1 = 2.0, RING_OD / 2 + 2.0
-    sub(cover, box_o(((r0 + r1) / 2 * wx, (r0 + r1) / 2 * wy, -CAP_FLANGE_T - WIRE_SLOT[1] / 2 + 0.5),
-                     (wx, wy, 0.0), (-wy, wx, 0.0), r1 - r0, WIRE_SLOT[0], WIRE_SLOT[1] + 1.0), "wire slot")
+    # the flat LED back (2.0 6061): the LED and its legs pass through the slot; two M2 into the cradle's inserts
+    zb = STONE_Z - LED_BACK["t"]
+    back = cyl((0, 0, zb), (0, 0, STONE_Z), LED_BACK["d"] / 2)
+    sl, sw = LED_BACK["slot"]
+    half = (sl - sw) / 2
+    sub(back, box_axis(-half, half, -sw / 2, sw / 2, zb - 1, STONE_Z + 1), "LED slot")
+    for sx in (-half, half):
+        sub(back, cyl((sx, 0, zb - 1), (sx, 0, STONE_Z + 1), sw / 2), "LED slot end")
     for (sx, sy) in screws:
-        sub(cover, cyl((sx, sy, LED_COVER_BACK - 1), (sx, sy, 1), 1.1), "M2 clearance")
-        sub(cover, cyl((sx, sy, LED_COVER_BACK - 1), (sx, sy, LED_COVER_BACK + 2.2), 2.1), "M2 head")
+        sub(back, cyl((sx, sy, zb - 1), (sx, sy, STONE_Z + 1), LED_BACK["hole_d"] / 2), "M2 clearance")
 
     dome_z = LED_BASE_Z + LED_LEN - LED_D / 2
     led = cyl((0, 0, LED_BASE_Z + 1.0), (0, 0, dome_z), LED_D / 2)
     add(led, t.createSphere(P((0, 0, dome_z)), LED_D / 2 * MM), "LED dome")
     add(led, cyl((0, 0, LED_BASE_Z), (0, 0, LED_BASE_Z + 1.0), LED_RIM_D / 2), "LED rim")
 
-    return [cradle, cap, cover, led]
+    return [cradle, ring, back, led]
 
 
 def _seats():
@@ -1328,8 +1432,10 @@ def _loops_sketch(comp, name, loops, tol=0.02):
 
 
 def _cup_features(comp, seat, colour):
-    """The traced cup, on the spigot (body 0): wall and collar, seat, prongs as slabs, then
-    the light tube and the two pilots; and the reference stone. docs/stone-seats.md."""
+    """The traced cup, on the spigot (body 0): wall and collar, seat, prongs as 0.25 slabs, then
+    the LED's press bore and the two M3 insert holes; and the reference stone. docs/stone-seats.md.
+    The slabs stack face to face and join one by one: Fusion fuses them where OCCT left jaw tops
+    floating (hardware/print/stones/README.md), and the one-lump check below would catch it."""
     ops = adsk.fusion.FeatureOperations
     z_floor = ARM_T + CUP_FLOOR
     depth = seat["seat_depth"]
@@ -1346,17 +1452,19 @@ def _cup_features(comp, seat, colour):
         _extrude(comp, _all_profiles(sk), z1 - z0, ops.JoinFeatureOperation, start=z_floor + z0,
                  bodies=[comp.bRepBodies.item(0)])
     sk = comp.sketches.add(comp.xYConstructionPlane)
-    sk.name = "light tube"
-    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), LIGHT_D / 2 * MM)
+    sk.name = "LED bore"
+    sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, 0, 0), LED_BORE_D / 2 * MM)
     sk.isVisible = False
-    _extrude(comp, sk.profiles.item(0), z_floor + seat["prong_top"] + 3.0, ops.CutFeatureOperation, start=-1.0,
+    _extrude(comp, sk.profiles.item(0), z_floor + 2.0 - STONE_Z, ops.CutFeatureOperation, start=STONE_Z - 1.0,
              bodies=[comp.bRepBodies.item(0)])
     sk = comp.sketches.add(comp.xYConstructionPlane)
-    sk.name = "M2 pilots"
+    sk.name = "M3 insert holes"
     for sy in (CRADLE_SCREW_R, -CRADLE_SCREW_R):
-        sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, sy * MM, 0), 0.8 * MM)
+        sk.sketchCurves.sketchCircles.addByCenterRadius(adsk.core.Point3D.create(0, sy * MM, 0),
+                                                        INSERT_HOLE[0] / 2 * MM)
     sk.isVisible = False
-    _extrude(comp, _all_profiles(sk), z_floor - 0.4 + 1.0, ops.CutFeatureOperation, start=-1.0,
+    # from below the spigot's back (STONE_Z + 0.2) to INSERT_HOLE[1] deep, 0.8 under the seat floor
+    _extrude(comp, _all_profiles(sk), 1.0 + 0.2 + INSERT_HOLE[1], ops.CutFeatureOperation, start=STONE_Z - 1.0,
              bodies=[comp.bRepBodies.item(0)])
     cradle = comp.bRepBodies.item(0)
     if cradle.lumps.count != 1:
@@ -1404,7 +1512,8 @@ def _cup_features(comp, seat, colour):
         sk2.isVisible = False
         prism(sk2.profiles.item(0), z_floor + CREST_GAP + h1, seat["thick"] - h1, 0.0, ops.JoinFeatureOperation, onto=stone)
         stone = [comp.bRepBodies.item(i) for i in range(comp.bRepBodies.count)
-                 if comp.bRepBodies.item(i).name not in ("led_cap (PLA, provisional)", "led_cover (wood, provisional)",
+                 if comp.bRepBodies.item(i).name not in ("led_cap (PLA)", "led_cover (wood, provisional)",
+                                                         "spacer ring (2.0 6061)", "LED back (2.0 6061)",
                                                          "LED 5 mm (reference)")][-1]
         how = "steps in to %.2f of its outline above %.1f" % (STONE_STEP, h1)
     log("   stone_%s: reference stone %s" % (colour, how))
@@ -1412,7 +1521,7 @@ def _cup_features(comp, seat, colour):
 
 
 def stage_stones(only=None):
-    """only=('stone_green',) rebuilds one: a cup is about forty features."""
+    """only=('stone_green',) rebuilds one: a cup is about a hundred features (one per 0.25 jaw slab)."""
     doc, des = need_master()
     root = des.rootComponent
     seats = _seats()
@@ -1426,8 +1535,8 @@ def stage_stones(only=None):
         centre = vadd(vadd(o, xa, ring[0]), ya, -side * ring[1])
         wire = (-math.cos(ang), side * math.sin(ang))
         occ = new_part(root, "stone_%s" % colour, stone_bodies(colour, wire),
-                       ["cradle (PLA, traced seat)", "led_cap (PLA, provisional)",
-                        "led_cover (wood, provisional)", "LED 5 mm (reference)"],
+                       ["cradle (PLA, traced seat)", "spacer ring (2.0 6061)", "LED back (2.0 6061)",
+                        "LED 5 mm (reference)"],
                        frame_matrix(centre, xa, za))
         seat = seats[colour]
         cradle, stone = _cup_features(occ.component, seat, colour)
@@ -1436,8 +1545,8 @@ def stage_stones(only=None):
         stone.opacity = 0.55
         report(occ)
         tip = LED_BASE_Z + LED_LEN
-        log("   %s on %s: seat %s, prongs to %.2f over the floor; LED dome %.1f mm behind the stone's back" % (
-            colour, arm, seat["trace"], seat["prong_top"], ARM_T + CUP_FLOOR - tip))
+        log("   %s on %s: seat %s, prongs to %.2f over the floor in %d slabs; LED tip %.1f mm under the seat floor" % (
+            colour, arm, seat["trace"], seat["prong_top"], len(seat["prongs"]), ARM_T + CUP_FLOOR - tip))
     if des.snapshots.hasPendingSnapshot:
         des.snapshots.add()
 
@@ -1500,7 +1609,7 @@ def hub_cover_body(sgn):
         "the saddle's front")
     # ... and the straight arm's ray swings up under the hood's outer end
     sub(body, e.box(xn_split - 1, tab_xn() + RAY_W_ROOT / 2 + RAY_AMP + 0.5,
-                    sgn * 44.0, sgn * (y_out + 1), (zn_back - 1) if shaped else (e.zm - ARM_T - 0.6), e.zm + 0.6),
+                    sgn * 44.0, sgn * (y_out + 1), (zn_back - 1) if shaped else (e.zm - ARM_T_AS_CUT - 0.6), e.zm + 0.6),
         "straight arm relief")
 
     # the eye's housing (a shaped cover's outline makes this side itself)
@@ -1852,11 +1961,13 @@ def stage_hubcovers():
         if ENGRAVING:
             _hub_engrave(occ.component, e, _artwork()["hub_covers"]["hub_cover_%s" % suffix], suffix)
         report(occ)
-    stack = HUB_T - HUB_CBORE[1] + PLATE_T + ARM_T
-    log("   outer bolt, through the wood: %.1f of wood, %.1f of ear, %.1f of arm -> M3 x 16 has %.1f in the saddle" % (
-        HUB_T - HUB_CBORE[1], PLATE_T, ARM_T, 16.0 - stack))
-    log("   inner bolt, under the wood: %.1f of ear, %.1f of arm -> M3 x 12 has %.1f in the saddle; %.1f of wood over its head" % (
-        PLATE_T, ARM_T, 12.0 - PLATE_T - ARM_T, HUB_T - HUB_HEAD_H))
+    ear = PLATE_T - LAND_T                     # the 2.0 aluminium back plate's ear (tools/eye_backplate_alu.py)
+    mid = ear + SIDE_T + ARM_T                 # ear, the wing's side plate, the straight arm's tab
+    stack = HUB_T - HUB_CBORE[1] + mid
+    log("   outer bolt, through the wood: %.1f of wood, %.1f of ear, %.1f of side plate, %.1f of arm -> M3 x 16 has %.1f "
+        "in the saddle" % (HUB_T - HUB_CBORE[1], ear, SIDE_T, ARM_T, 16.0 - stack))
+    log("   inner bolt, under the wood: %.1f of ear, %.1f of side plate, %.1f of arm -> M3 x 12 has %.1f in the saddle; "
+        "%.1f of wood over its head" % (ear, SIDE_T, ARM_T, 12.0 - mid, HUB_T - HUB_HEAD_H))
 
 
 # ===========================================================================
@@ -3100,6 +3211,8 @@ LOOKS = (
     ("stone_", "cradle", "Plastic - Matte (White)"),
     ("stone_", "led_cap", "Plastic - Matte (White)"),
     ("stone_", "led_cover", WOOD_LOOK),
+    ("stone_", "spacer ring", "Aluminum - Satin"),
+    ("stone_", "LED back", "Aluminum - Satin"),
     ("hub_cover", "", WOOD_LOOK),
     ("star_and_moons", "star", "Plastic - Translucent Glossy (Yellow)"),
     ("star_and_moons", "moon_green", "Plastic - Translucent Glossy (Green)"),
@@ -3137,6 +3250,8 @@ MATERIALS = (
     ("ear_cap", "", "PLA"),
     ("stone_", "cradle", "PLA"),
     ("stone_", "led_cap", "PLA"),
+    ("stone_", "spacer ring", "Aluminum 6061"),
+    ("stone_", "LED back", "Aluminum 6061"),
 )
 
 
@@ -3337,7 +3452,510 @@ def stage_views():
     set_view("WORN three-quarter")
 
 
+SPLIT_DIR = "eye_back_split"           # tools/eye_back_split.py writes it; docs/eye-back-split.md
+SPLIT_PARTS = (                        # component, file, kind, body name
+    ("eye_back_wood (oak)", "eye_back_wood.step", "step", "plate (proposal, oak)"),
+    # the cup's mesh with its slivers flipped and collapsed away (tools/stl_clean.py): the raw one crashed Fusion
+    ("eye_back_cup (oak)", "eye_back_cup_fusion.stl", "mesh", "cup (proposal, oak)"),
+    ("eye_pitch_seat (PLA)", "eye_pitch_seat.stl", "mesh", "pitch seat (proposal, PLA)"),
+    # the back plate flat, for 3 mm 6061 or printed (Kai, 2026-12-07): tools/eye_backplate_alu.py
+    ("eye_backplate_alu (2.0)", "eye_backplate_alu.step", "step", "back plate (proposal, flat, 6061 or PLA)"),
+)
+SPLIT_REPLACES = (BACK_NAME, PIVOT_NAME, "eye_backplate")
+
+
+ALT_NAME = "Tarot Crown Eye Back Split"   # Kai, 2026-12-08: the split in its own document, not in the master
+ALT_MARK = "eye_back_split"
+
+
+def stage_altdoc(step):
+    """The split eye back in a document of its own, with the master linked in at identity (Kai, 2026-12-08:
+    "do this in [an] alternative rather than in the master"). Steps, one per call:
+      'new'   a new design, marked, saved beside the master as ALT_NAME (a reference can't go into an unsaved doc);
+      'link'  the master inserted as a reference at identity, so the eye's frame is the same;
+    then stage('backsplit', only=(...,), alt=True) once per part, and stage('backsplit', only=(), alt=True) to hide
+    the parts it replaces (body proxies only: the master itself is never edited). docs/eye-back-split.md."""
+    app = _app()
+    if step == "new":
+        master = find_open(DOC_NAME)
+        if not master:
+            raise RuntimeError("open '%s' first: the split is saved beside it" % DOC_NAME)
+        if find_open(ALT_NAME):
+            log("'%s' is already open" % ALT_NAME)
+            return
+        folder = master.dataFile.parentFolder
+        doc = app.documents.add(adsk.core.DocumentTypes.FusionDesignDocumentType)
+        des = _design(doc)
+        des.designType = adsk.fusion.DesignTypes.ParametricDesignType
+        des.attributes.add(MARK_GROUP, ALT_MARK, "1")
+        try:
+            ok = doc.saveAs(ALT_NAME, folder, "The eye back split in two (oak plate, oak cup, flat back plate, pitch "
+                            "seat), with the master linked in. hardware/cad/master/docs/eye-back-split.md", "")
+        except RuntimeError as exc:          # raises "failed to find product" and saves anyway (fusion-mcp-traps)
+            ok = doc.isSaved
+            if not ok:
+                raise
+            log("saveAs raised (%s) but the document is saved" % str(exc).strip())
+        log("created '%s' in %s: saveAs %s" % (ALT_NAME, folder.name, ok))
+    elif step == "link":
+        des = adsk.fusion.Design.cast(app.activeProduct)
+        if not des or not des.attributes.itemByName(MARK_GROUP, ALT_MARK):
+            raise RuntimeError("'%s' has to be the active document for this step" % ALT_NAME)
+        if not app.activeDocument.isSaved:
+            raise RuntimeError("save '%s' first: a reference can't go into an unsaved document" % ALT_NAME)
+        root = des.rootComponent
+        if DOC_NAME in _linked(root):
+            log("the master is already linked in (version %s)" % _linked(root)[DOC_NAME].documentReference.version)
+            return
+        master = find_open(DOC_NAME)
+        if not master:
+            raise RuntimeError("'%s' must be open to be inserted" % DOC_NAME)
+        occ = root.occurrences.addByInsert(master.dataFile, adsk.core.Matrix3D.create(), True)
+        if not occ:
+            raise RuntimeError("insert of the master failed")
+        log("master linked in at identity, version %s%s" % (occ.documentReference.version,
+            "  (it has UNSAVED edits that are not in this version)" if master.isModified else ""))
+        if des.snapshots.hasPendingSnapshot:
+            des.snapshots.add()
+    else:
+        raise RuntimeError("altdoc step is 'new' or 'link'")
+
+
+def stage_backsplit(only=None, hide=True, alt=False):
+    """The eye's back in two (Kai, 2026-12-06): the oak motor plate as a B-rep STEP, the printed cup and the pitch
+    seat as mesh bodies, all in the eye's frame; and the flat back plate (2026-12-07) as a STEP. The two proposals
+    and the arc-seated eye_backplate they replace are hidden, not deleted. Untested
+    in Fusion when written: run it, then `looks`, `check` and `meshcheck`. docs/eye-back-split.md.
+    Only the active document is looked at, as in stage_ears: need_master() walks every open document's products,
+    and the STEP import then raises "failed to find product" (2026-12-08).
+    alt=True: into ALT_NAME (stage_altdoc) instead, hiding the replaced parts' bodies through proxies of the linked
+    master."""
+    des = adsk.fusion.Design.cast(_app().activeProduct)
+    want = ALT_MARK if alt else MARK_NAME
+    if not des or not des.attributes.itemByName(MARK_GROUP, want):
+        raise RuntimeError("'%s' has to be the active document for this stage" % (ALT_NAME if alt else DOC_NAME))
+    root = des.rootComponent
+    e = Eye()
+    folder = os.path.join(HERE, SPLIT_DIR)
+    if only is not None:
+        only = tuple(_OLD_TO_NEW.get(n, n) for n in only)     # the names from before the 2026-12-10 clean-up still work
+    for name, fname, kind, body in SPLIT_PARTS:
+        if only is not None and name not in only:      # one STEP per call: a second import raises (fusion-mcp-traps)
+            continue
+        path = os.path.join(folder, fname)
+        if not os.path.exists(path):
+            raise RuntimeError("%s is missing: run tools/eye_back_split.py and eye_back_split_step.py" % path)
+        old = [root.occurrences.item(i) for i in range(root.occurrences.count)
+               if root.occurrences.item(i).component.name == name]
+        if kind == "step":
+            # import first, then delete the old one (the ear caps' trap: deleting first makes the import raise)
+            # no doEvents before the import: with it every import raised "failed to find product" (fusion-mcp-traps)
+            before = root.occurrences.count
+            opts = _app().importManager.createSTEPImportOptions(path)
+            try:
+                _app().importManager.importToTarget2(opts, root)
+            except RuntimeError as exc:
+                stl = os.path.splitext(path)[0] + ".stl"
+                if root.occurrences.count == before + 1:
+                    # in a document holding a linked reference it raises "failed to find product" and imports
+                    # anyway, as saveAs does (2026-12-08, fusion-mcp-traps); the body checks below still apply
+                    log("   STEP import of %s raised (%s) but brought the part in" % (fname, str(exc).strip()))
+                elif root.occurrences.count != before or not os.path.exists(stl):
+                    raise
+                else:
+                    # the 26 MB oak plate STEP refused once on its own (2026-12-08): its STL as a mesh body instead
+                    log("   STEP import of %s raised (%s): %s as a mesh instead"
+                        % (fname, str(exc).strip(), os.path.basename(stl)))
+                    kind, path, fname = "mesh", stl, os.path.basename(stl)
+        if kind == "step":
+            adsk.doEvents()
+            if root.occurrences.count != before + 1:
+                raise RuntimeError("STEP import of %s made %d occurrences" % (fname, root.occurrences.count - before))
+            occ = root.occurrences.item(root.occurrences.count - 1)
+            for o in old:
+                o.deleteMe()
+            occ.component.name = name
+            if occ.component.bRepBodies.count != 1:
+                raise RuntimeError("%s came in as %d bodies" % (fname, occ.component.bRepBodies.count))
+            occ.component.bRepBodies.item(0).name = body
+        else:
+            for o in old:
+                o.deleteMe()
+            occ = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())
+            comp = occ.component
+            comp.name = name
+            bf = comp.features.baseFeatures.add()
+            bf.startEdit()
+            meshes = comp.meshBodies.add(path, adsk.fusion.MeshUnits.MillimeterMeshUnit, bf)
+            bf.finishEdit()
+            if meshes.count != 1:
+                raise RuntimeError("%s came in as %d mesh bodies" % (fname, meshes.count))
+            meshes.item(0).name = body
+        occ.transform2 = e.matrix()
+        log("   %s from %s (%s)" % (name, fname, kind))
+    if hide and alt:
+        # inside the linked master: hide each replaced part's bodies through their proxies, a true override kept
+        # in this document; an occurrence's own light bulb inside a reference would edit the master (fusion-mcp-traps)
+        hidden = []
+        for o in root.allOccurrences:
+            if o.component.name in SPLIT_REPLACES:
+                # Occurrence.meshBodies is a plain list (MeshBodyVector, no .count), unlike bRepBodies
+                bodies = [o.bRepBodies.item(k) for k in range(o.bRepBodies.count)] + list(o.meshBodies)
+                for b in bodies:
+                    b.isLightBulbOn = False
+                hidden.append(o.component.name)
+                log("   hid %d bodies of %s (in the linked master; kept)" % (len(bodies), o.component.name))
+        # light bulbs alone leave the document unmodified and unsaveable: record them (docs/eye-back-split.md)
+        des.attributes.add(MARK_GROUP, ALT_MARK + "_hidden",
+                           "; ".join(hidden) + ": bodies hidden through proxies of the linked master")
+    for i in range(root.occurrences.count if hide and not alt else 0):
+        o = root.occurrences.item(i)
+        if o.component.name in SPLIT_REPLACES:
+            o.isLightBulbOn = False
+            log("   hid %s (kept)" % o.component.name)
+    if des.snapshots.hasPendingSnapshot:
+        des.snapshots.add()
+
+
+GIMBAL_PRINT = ("eye_gimbal_print (PLA)", "../../print/eye_fix/build_master/core_native.stl",
+                "gimbal ring + yaw member, print in place (2026-12-08)")
+GIMBAL_HIDES = ("Gimbal ring (pitch) :: Gimbal ring", "Gimbal ring (pitch) :: Fins (snap off)", "Yaw member")
+PENDANT_MILLED = (("pendant_front_milled (oak)", "../pendant/step/pendant_front_machinable.step", "front shell, milled oak"),
+                  ("pendant_back_milled_fit (PLA)", "../pendant/step/pendant_back_machinable.step",
+                   "back plate, printed, fits the milled shell"))
+
+
+def _active_master():
+    des = adsk.fusion.Design.cast(_app().activeProduct)
+    if not des or not des.attributes.itemByName(MARK_GROUP, MARK_NAME):
+        raise RuntimeError("'%s' has to be the active document for this stage" % DOC_NAME)
+    return des
+
+
+def _place(des, occ, m):
+    # a new occurrence's transform2 only holds after a snapshot (2026-12-09: without it the parts sat at the origin)
+    occ.transform2 = m
+    if des.snapshots.hasPendingSnapshot:
+        des.snapshots.add()
+
+
+def stage_gimbalprint():
+    """The print gimbal for the CNC eye (Kai, 2026-12-08, print/eye_fix/README.md) shown in place of v63's gimbal ring,
+    fins and yaw member, which are hidden through proxies of the linked eye. Kai, 2026-12-09: "the cnc eye version
+    needs to be master". docs/handoff.md, "Pick up here"."""
+    des = _active_master()
+    root = des.rootComponent
+    name, rel, body = GIMBAL_PRINT
+    for o in [root.occurrences.item(i) for i in range(root.occurrences.count)]:
+        if o.component.name == name:
+            o.deleteMe()
+    occ = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())
+    comp = occ.component
+    comp.name = name
+    bf = comp.features.baseFeatures.add()
+    bf.startEdit()
+    meshes = comp.meshBodies.add(os.path.normpath(os.path.join(HERE, rel)), adsk.fusion.MeshUnits.MillimeterMeshUnit, bf)
+    bf.finishEdit()
+    if meshes.count != 1:
+        raise RuntimeError("the gimbal came in as %d mesh bodies" % meshes.count)
+    meshes.item(0).name = body
+    _place(des, occ, Eye().matrix())
+    eye = _linked(root)[SRC_EYE]
+    hid = [b.name for b in eye.bRepBodies if b.name in GIMBAL_HIDES]
+    for b in eye.bRepBodies:
+        if b.name in GIMBAL_HIDES:
+            b.isLightBulbOn = False
+    if len(hid) != len(GIMBAL_HIDES):
+        raise RuntimeError("found only %s of v63's gimbal bodies" % hid)
+    des.attributes.add(MARK_GROUP, "eye_gimbal_print_hidden", "; ".join(hid) + ": hidden through proxies")
+    log("   %s in; hid %s in the linked eye" % (name, ", ".join(hid)))
+
+
+def stage_pendantmilled(which):
+    """The pendant as cut (Kai, 2026-12-09: "make pendant is cnced version"): the milled oak front and the printed
+    back plate that fits it, from pendant.py --machinable, on the linked pendant's placement; the linked printed
+    shell's bodies are hidden through proxies. One STEP per call: which = 0 (front) or 1 (back, then the hide)."""
+    des = _active_master()
+    root = des.rootComponent
+    name, rel, body = PENDANT_MILLED[which]
+    old = [root.occurrences.item(i) for i in range(root.occurrences.count) if root.occurrences.item(i).component.name == name]
+    before = root.occurrences.count
+    opts = _app().importManager.createSTEPImportOptions(os.path.normpath(os.path.join(HERE, rel)))
+    try:
+        _app().importManager.importToTarget2(opts, root)
+    except RuntimeError as exc:
+        if root.occurrences.count != before + 1:        # "failed to find product" with the part in (fusion-mcp-traps)
+            raise
+        log("   STEP import raised (%s) but brought the part in" % str(exc).strip())
+    adsk.doEvents()
+    if root.occurrences.count != before + 1:
+        raise RuntimeError("STEP import made %d occurrences" % (root.occurrences.count - before))
+    occ = root.occurrences.item(root.occurrences.count - 1)
+    for o in old:
+        o.deleteMe()
+    occ.component.name = name
+    if occ.component.bRepBodies.count != 1:
+        raise RuntimeError("%s came in as %d bodies" % (rel, occ.component.bRepBodies.count))
+    occ.component.bRepBodies.item(0).name = body
+    _place(des, occ, pendant_matrix())
+    log("   %s from %s" % (name, rel))
+    if which == 1:
+        pend = _linked(root)[SRC_PENDANT]
+        hid = []
+        for c in pend.childOccurrences:
+            if c.component.name in ("pendant_front", "pendant_back"):
+                for k in range(c.bRepBodies.count):
+                    c.bRepBodies.item(k).isLightBulbOn = False
+                hid.append(c.component.name)
+        des.attributes.add(MARK_GROUP, "pendant_milled_hidden", ", ".join(hid) + ": hidden through proxies")
+        log("   hid %s in the linked pendant" % ", ".join(hid))
+
+
+WINGS = (("wing (spread)", "../wings/step/wing_on_crown_spread.step", True),
+         ("wing (folded, hidden)", "../wings/step/wing_on_crown_folded.step", False),
+         ("wing L (spread)", "../wings/step/wing_L_on_crown_spread.step", True),
+         ("wing L (folded, hidden)", "../wings/step/wing_L_on_crown_folded.step", False))
+
+
+def stage_wings(which):
+    """The right wing (friend's 4646 Geared Swing, finished in ../wings/; README there), as a whole-wing STEP already in
+    crown frame, so it goes in at identity. Kai, 2026-12-09: "add the wings into the master as well. Everything should
+    just be in the master." which = 0 (spread, shown) or 1 (folded, hidden); 2 and 3 the same for the left wing (its
+    mirror, 21 mm forward: ../wings/README.md "Both wings"). One STEP per call. An earlier import of the same name is
+    replaced. Rebuild ../wings/ first, then re-run all four."""
+    des = _active_master()
+    root = des.rootComponent
+    name, rel, shown = WINGS[which]
+    path = os.path.normpath(os.path.join(HERE, rel))
+    if not os.path.exists(path):
+        raise RuntimeError("%s is missing: run ../wings/wings.py" % path)
+    old = [root.occurrences.item(i) for i in range(root.occurrences.count) if root.occurrences.item(i).component.name == name]
+    before = root.occurrences.count
+    opts = _app().importManager.createSTEPImportOptions(path)
+    try:
+        _app().importManager.importToTarget2(opts, root)
+    except RuntimeError as exc:
+        if root.occurrences.count != before + 1:        # "failed to find product" with the part in (fusion-mcp-traps)
+            raise
+        log("   STEP import raised (%s) but brought the wing in" % str(exc).strip())
+    adsk.doEvents()
+    if root.occurrences.count != before + 1:
+        raise RuntimeError("STEP import made %d occurrences" % (root.occurrences.count - before))
+    occ = root.occurrences.item(root.occurrences.count - 1)
+    for o in old:
+        o.deleteMe()
+    occ.component.name = name
+    _place(des, occ, adsk.core.Matrix3D.create())
+    occ.isLightBulbOn = shown
+    comp = occ.component
+    nb = comp.bRepBodies.count + comp.meshBodies.count + sum(
+        o.component.bRepBodies.count + o.component.meshBodies.count for o in comp.allOccurrences)
+    log("   %s from %s: %d bodies%s" % (name, rel, nb, "" if shown else ", hidden"))
+
+
+EYE_LINKS = (("eye_drive_alu (2.0)", "eye_links/eye_drive_alu.step", "step",
+              "2 mm 6061: lid links + M2x4 crank screws, horn sockets, yaw crank (2026-12-10)"),
+             ("eye_click_pins (PETG)", "eye_links/eye_click_pins.stl", "mesh",
+              "PETG click pins, glued into the aluminium sockets (2026-12-10)"))
+EYE_LINKS_BODIES = ("upper lid link (2 mm 6061)", "upper M2x4 crank screw", "lower lid link (2 mm 6061)",
+                    "lower M2x4 crank screw", "upper horn socket (2 mm 6061, horn epoxied)",
+                    "lower horn socket (2 mm 6061, horn epoxied)", "yaw crank (2 mm 6061, horn epoxied)")
+EYE_LINKS_OLD = ("eye_lid_links_alu (PROPOSAL)", "eye_lid_sockets_click (PROPOSAL)")   # the first pass, replaced
+EYE_LINKS_HIDES = ("Upper lid link :: Link (printed)", "Upper lid link :: M2x4 cap screw (stock)",
+                   "Lower lid link :: Link (printed)", "Lower lid link :: M2x4 cap screw (stock)",
+                   "Upper lid drive :: Horn socket (printed)", "Lower lid drive :: Horn socket (printed)",
+                   "Yaw drive :: Yaw crank (printed)")
+
+
+def stage_eyelinks(which):
+    """The eye's drive in 2 mm aluminium (Kai, 2026-12-04: "an aluminium version of the linkages"; 2026-12-10: "I don't
+    mind epoxying the horns into a cap"): both lid links with their M2x4 crank screws, both horn sockets and the yaw
+    crank (STEP), and the PETG click pins glued into the sockets (mesh), from tools/eye_links_alu.py, on the eye's
+    frame. Replaces the first pass's components. v63's printed links, screws, sockets and yaw crank are hidden through
+    proxies of the linked eye. One file per call: which = 0 (the metal, STEP) or 1 (the pins, mesh, then the hide).
+    docs/eye-links-alu.md."""
+    des = _active_master()
+    root = des.rootComponent
+    name, rel, kind, body = EYE_LINKS[which]
+    path = os.path.normpath(os.path.join(HERE, rel))
+    if not os.path.exists(path):
+        raise RuntimeError("%s is missing: run tools/eye_links_alu.py" % path)
+    old = [root.occurrences.item(i) for i in range(root.occurrences.count)
+           if root.occurrences.item(i).component.name in (name,) + EYE_LINKS_OLD]
+    if kind == "step":
+        before = root.occurrences.count
+        opts = _app().importManager.createSTEPImportOptions(path)
+        try:
+            _app().importManager.importToTarget2(opts, root)
+        except RuntimeError as exc:
+            if root.occurrences.count != before + 1:    # "failed to find product" with the part in (fusion-mcp-traps)
+                raise
+            log("   STEP import raised (%s) but brought the part in" % str(exc).strip())
+        adsk.doEvents()
+        if root.occurrences.count != before + 1:
+            raise RuntimeError("STEP import made %d occurrences" % (root.occurrences.count - before))
+        occ = root.occurrences.item(root.occurrences.count - 1)
+        for o in old:
+            o.deleteMe()
+        occ.component.name = name
+        comp = occ.component
+        bodies = [comp.bRepBodies.item(k) for k in range(comp.bRepBodies.count)]
+        for o in comp.allOccurrences:
+            bodies += [o.component.bRepBodies.item(k) for k in range(o.component.bRepBodies.count)]
+        lumps = sum(b.lumps.count for b in bodies)
+        if lumps != len(EYE_LINKS_BODIES):
+            raise RuntimeError("%s came in as %d solids, not %d" % (rel, lumps, len(EYE_LINKS_BODIES)))
+        if len(bodies) == len(EYE_LINKS_BODIES):        # eye_links_alu.py writes them in this order
+            for b, nm in zip(bodies, EYE_LINKS_BODIES):
+                b.name = nm
+    else:
+        for o in old:
+            o.deleteMe()
+        occ = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())
+        comp = occ.component
+        comp.name = name
+        bf = comp.features.baseFeatures.add()
+        bf.startEdit()
+        meshes = comp.meshBodies.add(path, adsk.fusion.MeshUnits.MillimeterMeshUnit, bf)
+        bf.finishEdit()
+        if meshes.count != 1:
+            raise RuntimeError("the click pins came in as %d mesh bodies" % meshes.count)
+        meshes.item(0).name = body
+    _place(des, occ, Eye().matrix())
+    log("   %s from %s (%s)" % (name, rel, kind))
+    if which == 1:
+        eye = _linked(root)[SRC_EYE]
+        hid = [b.name for b in eye.bRepBodies if b.name in EYE_LINKS_HIDES]
+        for b in eye.bRepBodies:
+            if b.name in EYE_LINKS_HIDES:
+                b.isLightBulbOn = False
+        if len(hid) != len(EYE_LINKS_HIDES):
+            raise RuntimeError("found only %s of v63's link, socket and crank bodies" % hid)
+        des.attributes.add(MARK_GROUP, "eye_links_alu_hidden", "; ".join(hid) + ": hidden through proxies")
+        log("   hid %s in the linked eye" % ", ".join(hid))
+
+
+YAW_ROD_BOLTED = ("eye_yaw_rod_bolted (PLA + M2)", "eye_links/yaw_rod_bolted.step")
+YAW_ROD_BOLTED_BODIES = ("yaw rod (PLA, bolted)", "lever M2 washer", "lever M2x8 screw", "lever M2 nut",
+                         "crank M2 washer", "crank M2x6 screw", "crank M2 nut")
+YAW_ROD_HIDES = ("Yaw link",)
+
+
+def stage_yawrod():
+    """The yaw rod with an M2 screw, washer and pressed-in nut at each end instead of the snap heads (Kai, 2026-12-12:
+    "a version of ... the long link, which makes it look across ... that uses bolts instead of snap pins"), from
+    tools/yaw_rod_bolted.py, on the eye's frame. v63's printed "Yaw link" is hidden through a proxy of the linked eye.
+    Replaces an earlier import of the same name. docs/yaw-rod-bolted.md."""
+    des = _active_master()
+    root = des.rootComponent
+    name, rel = YAW_ROD_BOLTED
+    path = os.path.normpath(os.path.join(HERE, rel))
+    if not os.path.exists(path):
+        raise RuntimeError("%s is missing: run tools/yaw_rod_bolted.py" % path)
+    old = [root.occurrences.item(i) for i in range(root.occurrences.count) if root.occurrences.item(i).component.name == name]
+    before = root.occurrences.count
+    opts = _app().importManager.createSTEPImportOptions(path)
+    try:
+        _app().importManager.importToTarget2(opts, root)
+    except RuntimeError as exc:
+        if root.occurrences.count != before + 1:        # "failed to find product" with the part in (fusion-mcp-traps)
+            raise
+        log("   STEP import raised (%s) but brought the part in" % str(exc).strip())
+    adsk.doEvents()
+    if root.occurrences.count != before + 1:
+        raise RuntimeError("STEP import made %d occurrences" % (root.occurrences.count - before))
+    occ = root.occurrences.item(root.occurrences.count - 1)
+    for o in old:
+        o.deleteMe()
+    occ.component.name = name
+    comp = occ.component
+    bodies = [comp.bRepBodies.item(k) for k in range(comp.bRepBodies.count)]
+    for o in comp.allOccurrences:
+        bodies += [o.component.bRepBodies.item(k) for k in range(o.component.bRepBodies.count)]
+    lumps = sum(b.lumps.count for b in bodies)
+    if lumps != len(YAW_ROD_BOLTED_BODIES):
+        raise RuntimeError("%s came in as %d solids, not %d" % (rel, lumps, len(YAW_ROD_BOLTED_BODIES)))
+    if len(bodies) == len(YAW_ROD_BOLTED_BODIES):       # yaw_rod_bolted.py writes them in this order
+        for b, nm in zip(bodies, YAW_ROD_BOLTED_BODIES):
+            b.name = nm
+    _place(des, occ, Eye().matrix())
+    eye = _linked(root)[SRC_EYE]
+    hid = [b.name for b in eye.bRepBodies if b.name in YAW_ROD_HIDES]
+    for b in eye.bRepBodies:
+        if b.name in YAW_ROD_HIDES:
+            b.isLightBulbOn = False
+    if len(hid) != len(YAW_ROD_HIDES):
+        raise RuntimeError("found only %s of v63's yaw link" % hid)
+    des.attributes.add(MARK_GROUP, "eye_yaw_rod_bolted_hidden", "; ".join(hid) + ": hidden through proxies")
+    log("   %s from %s; hid %s in the linked eye" % (name, rel, ", ".join(hid)))
+
+
+STRAPS = (("strap_cross (2.0)", "../straps/placed/strap_cross_v2_placed.step", "step", True,
+           "strap cross v2, 2 mm 6061 (2026-12-11)"),
+          ("strap_eye_2 (fishing eye)", "../straps/placed/fishing_eye_2_placed.stl", "mesh", True,
+           "second fishing eye on the cross, for the pendant's wires"),
+          ("strap_overhead (reference)", "../straps/placed/strap_overhead_ref.stl", "mesh", True,
+           "overhead strap, cross to the eye cup's fishing eye (reference ribbon)"),
+          ("strap_round (reference)", "../straps/placed/strap_round_ref.stl", "mesh", True,
+           "elastic round the head, band ends to the cross (reference ribbon)"))
+
+
+def stage_straps(which):
+    """The strap cross at the back of the head, its second fishing eye, and both straps as reference ribbons (Kai,
+    2026-12-11: "add it to master and make sure that it's all good"; docs/kai-dictated-2026-12-11.md, lines 6 and 7).
+    Every file is written by ../straps/ already in master frame, so each goes in at identity. One file per call:
+    which = 0 (the cross, STEP), 1 (the eye, mesh), 2 (overhead ribbon, mesh), 3 (round ribbon, mesh). An earlier
+    import of the same name is replaced."""
+    des = _active_master()
+    root = des.rootComponent
+    name, rel, kind, shown, body = STRAPS[which]
+    path = os.path.normpath(os.path.join(HERE, rel))
+    if not os.path.exists(path):
+        raise RuntimeError("%s is missing: see ../straps/README.md" % path)
+    old = [root.occurrences.item(i) for i in range(root.occurrences.count) if root.occurrences.item(i).component.name == name]
+    if kind == "step":
+        before = root.occurrences.count
+        opts = _app().importManager.createSTEPImportOptions(path)
+        try:
+            _app().importManager.importToTarget2(opts, root)
+        except RuntimeError as exc:
+            if root.occurrences.count != before + 1:    # "failed to find product" with the part in (fusion-mcp-traps)
+                raise
+            log("   STEP import raised (%s) but brought the part in" % str(exc).strip())
+        adsk.doEvents()
+        if root.occurrences.count != before + 1:
+            raise RuntimeError("STEP import made %d occurrences" % (root.occurrences.count - before))
+        occ = root.occurrences.item(root.occurrences.count - 1)
+        for o in old:
+            o.deleteMe()
+        occ.component.name = name
+        comp = occ.component
+        bodies = [comp.bRepBodies.item(k) for k in range(comp.bRepBodies.count)]
+        for o in comp.allOccurrences:
+            bodies += [o.component.bRepBodies.item(k) for k in range(o.component.bRepBodies.count)]
+        if len(bodies) != 1:
+            raise RuntimeError("%s came in as %d bodies" % (rel, len(bodies)))
+        bodies[0].name = body
+    else:
+        for o in old:
+            o.deleteMe()
+        occ = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())
+        comp = occ.component
+        comp.name = name
+        bf = comp.features.baseFeatures.add()
+        bf.startEdit()
+        meshes = comp.meshBodies.add(path, adsk.fusion.MeshUnits.MillimeterMeshUnit, bf)
+        bf.finishEdit()
+        if meshes.count != 1:
+            raise RuntimeError("%s came in as %d mesh bodies" % (rel, meshes.count))
+        meshes.item(0).name = body
+    _place(des, occ, adsk.core.Matrix3D.create())
+    occ.isLightBulbOn = shown
+    log("   %s from %s (%s)" % (name, rel, kind))
+
+
 STAGES = {
+    "eyelinks": stage_eyelinks,
     "new": stage_new, "links": stage_links, "place": stage_place, "head": stage_head,
     "saddle": stage_saddle, "backplate": stage_backplate, "arms": stage_arms,
     "stones": stage_stones, "ears": stage_ears, "finish": stage_finish, "check": stage_check,
@@ -3345,7 +3963,9 @@ STAGES = {
     "looks": stage_looks, "hubcovers": stage_hubcovers, "crest": stage_crest,
     "framemesh": stage_framemesh, "frontplate": stage_frontplate, "eyeshown": stage_eyeshown,
     "eyemesh": stage_eyemesh, "frontmesh": stage_frontmesh, "pivot": stage_pivot, "frontstep": stage_frontstep,
-    "backcover": stage_backcover,
+    "backcover": stage_backcover, "backsplit": stage_backsplit, "altdoc": stage_altdoc,
+    "gimbalprint": stage_gimbalprint, "pendantmilled": stage_pendantmilled, "wings": stage_wings,
+    "straps": stage_straps, "yawrod": stage_yawrod,
 }
 
 

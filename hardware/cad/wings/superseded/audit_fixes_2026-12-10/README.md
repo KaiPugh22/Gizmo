@@ -1,0 +1,733 @@
+# The wings
+
+Her "4646 Geared Swing", finished and fitted to the crown, one on each side. Each wing folds out at the side of the
+head. Her turntable spins it in, forward and across the front of the eye. Then the blades go up and fan out over it
+(Kai, 2026-12-09: "the turntable's meant to be spinning in from the side, and then the arms go up and fan out").
+
+**v3 (2026-12-09, Kai's second round)** keeps her mechanism and rebuilds what holds it, for the Z1:
+- **6061 plates** for the blades and cam plates.
+- **Oak** for the housing and caps.
+- **M3 bolts and spacers** in place of pins.
+- **A solid frame** in place of v2's thin strut: printed at first, aluminium since Kai's list (2026-12-10).
+- **A mirrored left wing**, 21 mm further forward.
+
+v2 (her printed frame and cassette) is kept in `superseded/v2_printed_frame/`, and v1 in `superseded/v1_hinge_across/`.
+
+**Polish (2026-12-10).** Kai asked to shorten and restructure "sector 3" (the riser) "in a more logical way", to sit
+"a little bit closer", to remove the block's "step that doesn't need to be there", for a rack "machined downwards"
+with tapered bits from his 10 mm aluminium, a "stronger" metal mount from the plate to the wing, to smooth the angle
+between the fin and the block "where the gears sit, the plate on that", and "overall some polish". Four design lenses
+each prototyped one change, a skeptic reviewed each, and all four went in as one change:
+- **The turntable arm** replaces the riser: her half gear and one flat arm in its own plane. The head sits 10 nearer
+  the turntable axis (32 behind the blades, not her 42), so across the eye the wing is 10 closer; the base doesn't move
+  ("The head").
+- **The block's step is gone:** the plate and cap run out flush with the servo boss's end ("The head").
+- **The rack is a 5.0 6061 plate** in the cam stack, cut from the top with a tapered ball, and her 16T is drafted to
+  match ("Rack").
+- **The mount is one piece of 10 mm 6061:** the side plate and the rail block in one, cut from the front in one setup
+  ("Base frame").
+- **The fin is blended** into its block on R 4, its foot runs down to the block's underside, and its top runs into the
+  mount's faces ("Base frame").
+
+Before and after: `docs/polish-2026-12-10.png`. The files as they were: `superseded/polish_2026-12-10/`.
+
+**Kai's wing list (2026-12-10, later the same day).** His words, dictated:
+
+> "Also, I don't own a set of tabs for the this blind holes that are in the pinion, not pinion, the gear that moves
+> it. On the turntable. Um, the spaces look like, yeah, that's best printed, and but part of the thing, the rack's
+> aluminium, and the other thing isn't. Is it? Um, is it worth making I guess that works. That's probably fine. What's
+> the gap between the cam things? Also, do you think it's possible to swap the actually, no, just leave it. The boat
+> caps needs to be engraved as well, and also the kind of back cap. I want it to. So right now you've got the block
+> that sticks out where the motor goes, but could you make that so that it's a bit kind of it like follows from the
+> bottom. The block that follows the motor follows the the rest of the like mounting plate stuff. I think that would be
+> good. And same with the motor blocks that are on the turntable. Can you make that follow the other mountain plate
+> thing? Can you break up the wing? The wing spread it's the base frame. Can you design that in a way that it could be
+> machined out of metal? And make sure that it mounts strongly enough to the rest of it."
+
+Each line, as read and built:
+1. **No taps.** Kai has no M3 tap, and the M3 thread mill (T17) has a 4 mm shank the Z1's 1/8" collet can't hold. So
+   nothing in the wing is threaded now:
+   - **The turntable's gear (the sector):** its three blind holes are M3 **heat-set insert** seats (4.0), not tapped
+     holes. They stay inserts (he has M2–M6).
+   - **The mount's lock** (a blind M3 tapped 6.5 into the rail) is gone, with the dovetail: the base now bolts to the
+     mount with through bolts and nuts ("Base frame").
+   - **Cam plate 0's two stack-bolt threads** are gone. Drill its two T2 marks **3.0** by hand (not 2.5, and no tap):
+     the stack bolts thread into two M3 heat-set inserts in the printed cassette spacer, and their shanks run on
+     through plate 0 and drive it ("The head", item 3).
+2. **No change** to the printed spacers, or to the aluminium rack and its printed pinion.
+3. **The gap between the cam plates** is 5.0 (2.0 plates at a 7.0 pitch). In each gap a 2.0 blade sits 0.5 above the
+   plate below and 2.5 under the plate above; behind the blades the printed spacer fills the gap between plates 0
+   and 1, and the rack plate the one between 1 and 2. Each follower runs with 0.25 each side in its 3.5 slot, and the
+   plates slide on the column spacers with 0.125 a side (6.15 in 6.4).
+4. **The caps are engraved:** the front cap, the servo cap and the back cap (the oak block's back, its boss's floor).
+   Depth maps first: `docs/engraving-caps.png` ("Engraving on the caps").
+5. **The servo housings follow the plates.** The base's oak servo cap now has the base plate's own outline, meets its
+   underside all round, and its underside ramps up to the plate inboard of the servo ("Base frame"). The head's boss
+   under the fan servo (the "motor block on the turntable") rises out of the plate's edge and tapers to a bevelled
+   floor ("The head").
+6. **The base frame is metal, and mounts strongly:** the printed fin is now the mount's own hanger, one piece of 10 mm
+   6061 from the ear bolts down to the base; the printed block under the leaf is a 7.0 6061 base plate, bolted to the
+   hanger by two M3 ("Base frame"). The oak fin panel is retired: the hanger is aluminium like the arms.
+
+Before: `superseded/list_2026-12-10/` (every script, doc, STEP and STL as they were after the polish).
+
+
+Start with these pictures:
+- `docs/wing-sequence.png`: folded, spinning in, across the eye, spread.
+- `docs/both-spread-front.png` and `docs/both-in-top.png`: both wings together.
+- `docs/head-folded-cap-off.png`: the head with its cap off.
+- `docs/base-frame-in.png`: the base frame.
+- `docs/plate-nest-R.png` and `docs/engraving-feather.png`: the aluminium sheet and the engraving.
+
+The four views of each pose are in `docs/`. The numbers are in `check.json`. What her file held and lacked is in
+[docs/her-design.md](docs/her-design.md).
+
+**Cut so far:** the right and left lower blades, in 2.0 (Kai, 2026-12-09), so the blade geometry is frozen. The rest
+of the blades and the cam plates have programs in `hardware/cnc/wing_blades/`. Nothing is printed or committed.
+
+## How it moves
+
+1. **Folded (rest).** The wing lies out at the side of the head, its blades folded together.
+2. **Spin in.** Her turntable turns 157.5°. Her 24T pinion turns her half gear 1:1, so that is 157.5° of servo. The
+   wing swings forward and round until it lies across the front of the eye. The turntable leans out 16°, so the wing
+   also rises as it comes in.
+3. **Up and fan out.** Her 16T pinion runs her rack 12 mm, which is 85.94° of servo. The cam plates slide, her three
+   slots turn the blades on their followers, and the fan opens: the leading blade rises 47.6°, the middle 26.9°, and
+   the lower one drops 8.8°.
+
+Folding reverses it: fan closed first, then spin out.
+
+| Stage | Servo | Gearing | Travel |
+|---|---|---|---|
+| Spin in (turntable) | MG90S under her leaf | her 24T module 1 pinion on her 180° half gear, **1:1** | 157.5° of servo. 7.5° of teeth spare at the in end, 15° at the folded end. |
+| Fan out | MG90S in the oak block | her 16T module 1 pinion (7 thick) on her rack, now a 5.0 6061 plate cut with T4 | **85.94° of servo = 12 mm** = folded to spread |
+
+**Firmware (2026-12-09)** (`software/firmware/bc_eye`; it compiles, and isn't flashed):
+- **Channels:** each wing has two servos now. The swings stay on the old wing channels, LED3 for the left
+  (`J22.1`) and LED4 for the right (`J22.2`). The fans go on **LED10, the right, and LED11, the left**. Rev1 doesn't
+  bring those out: each needs a hand-soldered wire from U22's pin 17 or 18 (TSSOP-28) to the fan servo's signal,
+  with power from `J22` (VACT, GND_MAIN). `hardware/electronics/gpio-allocation.md` has the table.
+- **The moves:** `actuators_wings()` runs the four stages in the only safe orders.
+  - **Opening:** swing in, right first and the left 30 ms behind; then both fans spread.
+  - **Closing:** both fans fold; then swing out, the left (front) wing first.
+  - **Where it's used:** the reveal, boot homing (fans fold, then swing out), and the console commands
+    `wings in|spread|fold|out` and `wing <rs> <ls> [<rf> <lf>]`.
+- **The angles** (`config.h`): the swing 11 to 169 (158 apart: whole degrees round 90, 0.25° past each modelled end, inside the spare teeth), the fan 47 to 133 (86, within 1° of 85.94), the
+  left mirrored about 90. The directions assume each pinion was meshed with its servo at the folded angle; if one
+  turns the wrong way on the bench, swap its two numbers.
+- **Builds:** the 2026-12-06 restructure had broken the build's pre-scripts. Their paths are fixed in
+  `platformio.ini`, `tools/gen_pins.py` and `tools/gen_dsp.py`. The build now stops at a real guard instead:
+  `config.yaml` (the EEG tuning) has changed since `lib/crown_dsp/src/dsp_params.h` was generated. Regenerating
+  it (`tools/gen_dsp.py`) changes the reading's thresholds, so that's Kai's call, not wing work. With the
+  pre-scripts skipped, all three builds compile with the wing changes.
+
+**Drive: the followers roll.** Near full spread her slots drive the leading follower at only 6.8° to its own path,
+and the middle one at 13.4°. A sliding follower there locks once friction passes tan 6.8° = 0.12 for the leading,
+0.24 for the middle; on the lower slot friction helps instead. A steel thread crest on 6061 runs at about 0.15 greased
+and 0.5 dry. With grub followers, the leading blade would stall near 28–30° greased instead of 33.6°, and dry the fan
+barely opens (the cam-plate check, 2026-12-09, each number re-measured by two skeptics).
+- **Why bearings came in (2026-12-09):** that check found a sliding pin locks near full spread, so the followers
+  were made to roll on a 681ZZ (1 × 3 × 1.5) on a 1 × 5 dowel. Kai has neither, and didn't know bearings were in the
+  design.
+- **The follower now (Kai, 2026-12-10: "Can you prepare the M2 one, please?"):**
+  - **Screw:** an **M2 × 5 cap screw** comes up from under the cam plate, its head ground from 2.0 to 1.6 tall.
+  - **Sleeve:** it carries a free **sleeve, 3.0 OD × 2.1 bore × 2.95 long**, that rolls in her 3.5 slot. Brass tube
+    3.0 × 0.45 is best; the fallback is printed PETG, reamed 2.1, from `hardware/print/wings_1209/`.
+  - **Mounting:** its shank is glued (Loctite 638) into a **2.0 hole drilled by hand at the blade's T2 pilot**, the
+    tip 0.1 under the visible face. Nothing is threaded, and nothing stands on the blade's face.
+  - **Clearances:** the sleeve spans the whole cam plate at both ends of the ±0.5 float. The head runs under the plate,
+    0.1 from it at its lowest float, 0.3 over the blade below, and 0.4 from the next head. The leading blade's head
+    dips below the oak block's top, so the block has a groove along its path (`head_relief`), clearing it by 0.3.
+- **Does it reach full spread?** The sleeve turns on the screw, so its drag at the slot is the bore's friction scaled
+  by 1.0 / 1.5 (the screw's radius over the sleeve's). The leading blade locks above μ 0.119, the middle above 0.238
+  (`mech.drive`).
+
+  | follower | μ at the slot | leading blade | middle |
+  |---|---|---|---|
+  | brass sleeve, greased (bore μ 0.12–0.15) | 0.08–0.10 | **33.6°, full spread** (a thin margin) | full |
+  | PETG sleeve, greased (bore μ 0.2–0.25) | 0.13–0.17 | stalls at **about 30–33°** | full |
+  | either sleeve, dry (bore μ ~0.35) | ~0.23 | stalls at about 22° | full |
+  | a plain sliding pin, greased (μ 0.15) | 0.15 | stalls at 30.6° | full |
+  | the 681ZZ (for reference) | ~0.01 | full | full |
+
+  So grease it, and use brass for the full 33.6°. M2 cap screws are threaded to the head, so the sleeve turns on
+  thread crests: a smooth 2.0 pin would do a little better. If the leading blade still stops short, 681ZZ bearings
+  and 1 × 5 dowels (six of each, roughly £10–15 together) are the fix. The 2.0 hole would then need a 1.0 sleeve, so
+  that's a last resort.
+- **The numbers:** `check.json` → `mech.drive` holds the angle and the locking μ at every 0.25 mm of travel. The slot
+  ends still stop each sleeve 0.14–0.30 past each end of the travel.
+
+**The cam profile is hers, unchanged.** Each slot is the path of its follower under her linear law. Her slot
+outlines are copied into the new plates exactly. The followers ride on the slot centrelines with 0.25 mm each side
+over the whole travel (`check.json`, `mech.follower_paths`).
+
+## The head (what changed, and why)
+
+Her solids kept as she drew them: the cam slots, the follower positions, the blade outlines' root, both pinions'
+tooth profiles, the rack's teeth, the half gear, the leaf, the turntable's 24 along the wing, and both ratios. Her
+turntable sat 42 behind the blades; at Kai's request (2026-12-10, "a little bit closer") it is now 32 ("The turntable
+arm", below).
+
+| Kai's item | What it is now |
+|---|---|
+| **1. Caps and a better housing; fix the fan servo** | **Oak block** (20 thick, from 21.5 stock so both faces are milled; two setups). The fan servo drops into a pocket from the front, and its tabs screw onto the block's face with two M2 × 8 into 1.6 pilots. The servo lead leaves through a slot cut from the back, in the boss under the pocket's far end. **The step is gone (2026-12-10):** the 20-deep boss under the servo stood 2.5 proud of the 6-thick plate and the cap at its servo end, and the plate's wall beside the pocket there was only 0.5 (Kai: "the step that doesn't need to be there"). The plate and cap now run out to the boss's end, 2.0 from the pocket (`BOSS_WALL`), so the three are flush there and no wall is under 2.0. The boss's other walls stay 3.0 at the pocket's floor; taking its y ends out to the servo tabs all the way down would have cost 1.85 of the green stone's clearance. **It follows the plate (Kai's list, 2026-12-10: the "motor blocks that are on the turntable" should "follow the other mounting plate thing"):** it is the convex hull of its floor, its own plan at the servo pocket's floor, and the head's outline at the plate's back face (`boss_solid`). So its walls lean out to the plate's edge (2.2 each side in y, 1.2 toward the turntable arm, `BOSS_FLARE_X`) and a 45° bevel runs round its floor (`BOSS_BEVEL`, 4.0), which also does the old 4 × 45° chamfer's job on the outer back edge, where the folded block passes the base closest. Its floor, the "back cap", is engraved ("Engraving on the caps"). **Oak front cap** (7 thick) over the whole head, with a 1.0 chamfer round its face. The column nuts are **epoxied** into pockets underneath, exactly a nut deep. Tightening the bolts then pulls the cap down onto the top spacers through them, and the nuts can't drop out while it goes on (the pockets alone would leave the cap held only by friction). |
+| **2. M3 bolts instead of pins** | The blade pivot and the rear guide are each **one M3 × 30 countersunk bolt**, up from the block's back into a nut in the cap. The **followers roll**: an M2 × 5 cap screw glued into a 2.0 hole hand-drilled at the blade's T2 pilot, its ground head under the cam plate, carrying a 3.0 × 2.1 sleeve (brass, or printed PETG) that rolls in the slot (see "Drive" under "How it moves": a sliding pin would lock near spread). Through holes let every plate be cut in one setup. The hole is on the blade's tail, and the cap's outline is grown to cover every follower end through the whole travel. The cam plates and the rack stack are held by **two M3 × 20 countersunk down from the clamp's top, threaded into cam plate 0** (thread-milled). Grind 1.0 off each tip, to 19, so it ends flush with plate 0's underside and can never reach the oak. There's no insert or nut, because the clamp over plate 2 is only 3.0. Tighten them only to about 0.1–0.2 N·m, with Loctite 243: the PLA under the heads, not the thread, is the limit (it creeps at 0.3 N·m). |
+| **3. The cam cassette: machinable or much stronger** | Three **2.0 6061 cam plates**, each carrying her slot exactly. They slide on the two columns' spacers in 6.4 slots: the pivot column at the front and the rear guide at (−19.5, 8), clear of the blade tails. Behind the blades **the rack stack** joins the three plates (2026-12-10, "Rack"): a printed 5.0 spacer on cam plate 0's tab, cam plate 1's tab, **a 5.0 6061 rack plate** with her rack's teeth **along its whole length**, cam plate 2's tab and a printed 3.0 clamp, all on the two bolts. **Nothing is threaded (Kai's list, 2026-12-10: no taps):** the bolts thread into two M3 heat-set inserts pressed into the cassette spacer from its top, and their shanks run on through cam plate 0, drilled 3.0 at its T2 marks, which is how plate 0 is driven. Plate 0 needn't be clamped: it is held between the spacer feet's stop and the leading blade, ±0.5 like the whole cassette. The spacer's wall beside the insert at the rear bolt is 1.0 (the rear column's spacer stops the spacer growing there): use the slimmest M3 insert in the kit, 4.0 hole. Her rack's seven teeth sat on the wrong end for the direction her slots force the cassette to travel. Trimmed to the stack, only four were left, and the pinion ran off them past 8 mm (found by the 2 mm review). The rack repeats her tooth at her pitch and phase from end to end. Her 16T pinion is 7 thick, drafted over the rack plate. Her spine, T-slot and printed plates are gone, and so is v3's printed carriage with its comb. |
+| **4. The slots on the right need far more wall** | Her plates left 0.4 mm behind the slot, on the pivot side. Each plate's outline is now **4.5 mm round its slot** and 4 round each guide slot, in 6061 instead of PLA. |
+| **5. Three holes: spacers and a bolt all the way through** | Read as the blade pivot (the three blades' holes). The column from the block to the cap is a spacer, a steel M3 washer, a brass bearing tube carrying a blade, a washer, a spacer, and so on, then a top spacer up to the cap, all on one M3 bolt. The column is clamped hard, and each blade turns freely on its tube with 0.1 end float. **Each tube ends on steel washers** (DIN 433, 6.0 × 3.2 × 0.5, which fit the 6.4 guide slots): on the printed spacers alone the tube's thin end would carry about 125 MPa at a light 0.3 N·m and sink into the PLA until the spacers clamped the blade. The spacers are printed at the lengths the column needs: 3.45, 3.9, 3.9, a 1.0 top spacer up to the cap, and 21.55 for the rear column. They are modelled **Ø6.15**, about 6.3 as printed, a close slide in the 6.4 guide slots. At 6.0 the cassette could yaw about ±2.8° on its two guides, which sit only 8 mm apart along the slide, and that turned every blade with it. Measure a cut guide slot and a printed spacer: the spacer should be 0.05–0.1 under the slot and slide freely. Sand it if it binds. The tubes are 2.1 long: cut each to its blade's measured thickness + 0.1. The first pivot spacer and the rear spacer each have a **Ø9 × 1.0 foot**, wider than the guide slots and 0.5 under cam plate 0. That foot is the cassette's lower stop, so the cassette floats ±0.5 between it and the blades, and each follower stays 2.0 into its plate at both ends. |
+| **6. Keep her design's essence** | Same mechanism, same law, same slots, same layout, same gears. Only the material and what holds it changed. |
+| **7. Blades about 100 long** | All three are now **100.0 mm** (hers were 127, 90 and 77). Beyond 10 mm from the pivot each one's feather is stretched along its length (×0.74, ×1.15, ×1.43) and widened (×1.20, ×1.35, ×1.45). Her root, pivot and follower positions stay. Every inside corner is R ≥ 1.65 for the 3.175 bit. |
+| **8. Build all the caps** | The oak front cap; the oak block; the oak **servo cap** under the swing servo, reshaped to the base plate's outline ("the big cap"); and (until Kai's list, 2026-12-10, which retired it) the oak **fin panel** on the fin's outer face. |
+| **9. The open issues** | See "Open". |
+
+**The layer stack** (her frame: blades pivot on +Z, so from the face outward):
+
+| | z (her frame) |
+|---|---|
+| oak block (back face 22 deep at the servo, 6 elsewhere) | −22 / −8 … −2 |
+| cam plate 0 | −0.5 … 1.5 |
+| leading blade | 2 … 4 |
+| cam plate 1 | 6.5 … 8.5 |
+| middle blade | 9 … 11 |
+| cam plate 2 | 13.5 … 15.5 |
+| lower blade | 16 … 18 |
+| washer, then the top spacer | 18.05 … 18.55, 18.55 … 19.55 |
+| oak cap | 19.55 … 26.55 |
+
+Behind the blades, the rack stack: the printed spacer 1.5 … 6.5 (on cam plate 0's tab), the rack plate 8.5 … 13.5
+(between cam plates 1 and 2's tabs), the printed clamp 15.5 … 18.5 (over plate 2's tab).
+
+**The turntable arm (2026-12-10; Kai's "sector 3": shorten it and restructure it "in a more logical way").** It was a
+30 mm printed post on her half gear. Her turntable axis sat 42 behind the blades, right under her fan servo; when v3
+moved that servo up into the oak block, the post filled the space it left. It stood 4.5 off the gear's plane, joined
+to her hub by a 3 mm overlap, 57.5 mm² at its thinnest, and printed on tree supports.
+- **Now:** her half gear and one flat arm in the gear's own plane (W y −11 to 1.5, so 12.5 thick), straight from her
+  hub to the oak block: the hull of a R 7 root round the axis and a 20 × 6 top under the block (`ARM_*`). It is at
+  least 193 mm² everywhere, and 12.5 deep along the weight. It prints flat on its underside, teeth and arm on the bed,
+  with no supports. Her teeth, the 1:1 mesh with her 24T and the 157.5° swing are untouched.
+- **Three inserts:** two M3 at the block screws (M3 × 10 countersunk down from the block's face, as before), and the
+  turntable screw's, in the arm's top face over the axis. The turntable screw is now an M3 × 16 socket head, 3.9 into
+  its 5.0 insert. The arm's top sits on whatever face the block puts under it (`block_back_z`): the thin plate's, z −8.
+- **The axis is 10 nearer the head:** 32 behind the blades. The base stays exactly where it was: `PIVOT_IN` y drops by
+  the same 10 (176 → 166), so the axis point on the crown is still (75.07, 134.0, −42.62) and every base part's box is
+  unchanged. The rule: moving the axis d toward the head is `TURNTABLE` z + d, `HB_T` z + d, `PIVOT_IN` y − d.
+- **What it gives:** across the eye the wing sits 10 closer (the cap's front, crown y 202.6 → 192.6; spread, the blades'
+  front 194 → 184). Folded, the blade tips come in 3.7 (x 184.2 → 180.5); folded is still mostly sideways, which only a
+  different fold (`TILT`, or the swing's folded end) could change.
+- **What it costs:** folded, the block passes the base closer (the 24T pinion 3.29, was 15.1; the fin panel 4.67 and
+  the base frame 4.78 thanks to the boss's chamfer, 2.35 without it). The swing servo must stay within about 6° of the folded end: the block meets the 24T 8° past it
+  ("Checks"). A little more of the wearer's view is blocked across the eye. The "closer" lens also offered 9 mm back
+  with a cranked fin; that wasn't taken, because the drop gives all the folded gain and half the in-pose gain with the
+  base untouched.
+
+**Plates are 2.0** (Kai's 6061 plate, 2026-12-09; the design started at 3.0). Her pitch was 6.8, now 7.0, and it was
+kept when the plates went to 2.0, so the block, cap, rack and servos didn't move. Each cam plate moved up
+1.0 to stay 0.5 under its blade. The spread servo and rack moved 3 mm further out
+than hers to fit the rack stack between the blade tails and the pinion.
+
+## Rack (Kai, 2026-12-10: "machined downwards" from his 10 mm aluminium; cut with T4 since his go-ahead)
+
+The rack is a **5.0 6061 plate** in the 5.0 gap between cam plates 1 and 2 (W z 8.5 to 13.5), faced from his 10 mm
+stock. It carries her module 1 teeth at her pitch and phase along the stack's whole length, and two Ø3.2 holes for the
+same two M3 bolts. A printed 5.0 spacer under plate 1 (with the bolts' two inserts) and a printed 3.0 countersunk clamp
+over plate 2 complete the stack.
+
+**Cut with T4, the 0.8 corn cob** (Kai, 2026-12-10: "I've got my more 0.8 corn mills now, so the gears can be cut").
+It replaces the tapered ball, which was never measured.
+- **Straight flanks:** T4 cuts the toothed edge straight down, adaptively. Use its aluminium adaptive preset: 12000 rpm,
+  F260, 0.48 a level, 0.08 wide, never a full-width slot. Cut 5.3 deep, 0.3 into the spoilboard; its flute is 5.5.
+- **What the 0.8 leaves:** her root land is 0.83 wide, so the tool reaches her full depth, leaving R 0.4 in the root
+  corners. `rack_plate` models exactly that: her profile closed by the tool's radius.
+- **The 16T is straight again,** 7 thick. Its 2° draft only matched the tapered ball's cone.
+- **Mesh** (`check.json` → `mech`): 0.144 at every height over the whole travel (51 poses, 2D), truly in mesh both ways
+  at all three heights, and 0.084 with the rack 0.14 toward the pinion. In 3D, 0.144–0.148.
+
+**Making it:**
+- The stock's own face goes down, with tape and clamps.
+- Face the top to 5.0 ±0.03, and print the spacer to 5.0 ±0.05; measure both.
+- T4 the toothed edge, then T1 the two holes (plunge; Ø3.2 locates the rack within ±0.12) and the rest of the outline,
+  freeing cut last, no tabs.
+- Deburr the teeth.
+- **Left rack:** the mirrored profile, cut the same way.
+- **Tighten with the rack plate pushed +x,** away from the pinion: the most backlash.
+
+**Metal gears, now that T4 is here?** No: the pinions and the sector stay printed.
+- **The 16T:** a 0.8 can't clear its roots (0.68 mm² left over the 16 gaps), and the pinions sit on the MG90S's
+  spline, which the Z1 can't cut.
+- **PLA on aluminium:** a printed pinion on an aluminium rack wears the pinion, not the rack, and a pinion is a
+  20-minute reprint. Kai's own line stands: "probably fine".
+- **The sector:** it carries the turntable arm and three inserts; its 24T mesh is PLA on PLA at a light load.
+
+## Base frame (Kai's list, 2026-12-10: "machined out of metal", "make sure that it mounts strongly enough")
+
+The base is the leaf, the swing servo and the 24T pinion. Since Kai's list it is **all aluminium and oak**, in three
+made parts and no thread anywhere:
+- **The mount and hanger:** one piece of 10 mm 6061, from the eye back plate's ear down to the base (`mount`).
+- **The base plate:** 7.0 6061 under the leaf (`base_frame`; it keeps the old part's name).
+- **The oak servo cap** under the servo (`cap_servo`), which now follows the plate.
+
+Before (2026-12-09 to the polish): a printed block and fin slid onto a dovetail on the aluminium mount and were locked
+by a screw into a tapped hole (Kai, in Fusion: "that thin tube is not gonna hold the whole thing"). The fin was
+printed because no screw could reach it from below. Now the fin is metal and part of the mount, so the joint moves
+down to the plate, where the bolts are reachable from below.
+
+**The mount and hanger** (`mount`, `MOUNT_*`, `HANGER_*`). One profile in crown (x, z), cut through the stock's 10 along
+y, in one setup from the front face (the stock's own rear face on the bed):
+- **The web** is the old side plate: 2.0 thick, crown x 31.2–47.3, up to z −0.8, right behind the eye back plate's ear,
+  clamped by the ear's own two bolts between the ear and the straight arm's tab. The stack at each ear bolt, front to
+  back: the hub cover (the outer bolt only), the ear, the web, the arm's tab, then the PLA saddle. The saddle's recess
+  for it is open out of its bottom, and the straight arms sit 1.0 further back (`hardware/cad/master`: `SIDE_*`,
+  `saddle_body`, `arm_frame`).
+- **The rail block** below the web is solid, out to the stock's front face (y 106.65–114.65). Its top steps up from the
+  web to 0.3 under the hub cover, following the cover's underside (read from the master's mesh by vertical rays, each
+  side's cover separately; `check.json` → `pad_seat`), and stops at z −14 inboard.
+- **The hanger** carries the same 10 straight on down from z −24.5 to the base plate's top. Its outer face runs from
+  the mount's edge (47.3) out to x 50 by z −30 and then straight down, the old fin's envelope. Its inner face steps out
+  of the wearer's line of sight wherever the nut windows leave 2.0 of wall: from the mount's inner corner (31.2,
+  −24.5) out to x 36 at z −29, then in to 33.9 at −34.5 and 31.7 at −41.5, then down to the foot (`HANGER_INNER`).
+  With the inner face straight down at 31.2 (or the joint further inboard) the base blocked 56–67% of the eye's
+  forward window folded, against the printed fin's 45%; this profile brings it to 53% ("Checks"). The plate is tilted 16° only about crown y, so the hanger's foot is a straight line in (x, z)
+  and bears flat on the plate over its whole 10 × 18.3.
+- **The joint to the plate:** a **T-slot** through the hanger's 10, along the plate's normal: a 3.4 neck up from the
+  foot and two nut windows, 6.2 wide, their floors 3.0 and 9.4 above the plate. Two **M3 socket heads** come up
+  through the plate (M3 × 14 into window A, at crown y 107.4; M3 × 20 into window B, at y 111.9) into plain M3 nuts
+  slid into the windows from the hanger's front. The windows are 6.2 against the nut's 5.5 across flats, so a nut
+  can't turn. The heads sit under the plate 0.64 outboard of the oak servo cap's end, so a 2.5 key reaches both
+  from below with the wing on the crown. The T-slot's axis meets the plate's top at crown x 36.5 (`HANGER_BOLT_X`). Each window's floor is flat full width (T1 reliefs in its corners); its roof has
+  R 1.65 corners.
+- **Taking the wing off:** the two bolts out from below, and the whole wing (plate, leaf, turntable, head) drops off
+  the hanger; the mount stays on the crown. Taking the eye or a hub cover off still needs the wing off first: the ear
+  bolts are all that hold the mount.
+- **Strength** (2026-12-10; the wing without its mount is 145 g, its centre of mass about 40 in front of and 26
+  outboard of the joint with the wing across the eye; three times its weight for a jolt):
+  - the plate's two M3: about 21 N of tension if the plate tipped forward about the foot's front edge, and 7 N
+    outboard, against the 1–2 kN a lightly tightened M3 clamps with;
+  - the web, 2.0 × 16.1 just under the clamp: about 18 MPa bending (6061-T6 yields at 275);
+  - the ear bolts: they clamp the web on the line between them, so the forward moment (0.19 N·m) prys against the
+    clamp's own faces, which hold several N·m at that preload; in its own plane the web turns only if 12 N per bolt
+    beats about 200 N of clamp friction;
+  - the hanger's legs beside the windows (two × about 5 × 10) and the left plate's tongue (7.0 × 23, 24 long) are
+    each under 1 MPa.
+- **Making it:** T1 throughout: the step down to the web (set the floor from the measured stock, 2.0 ±0.05), the ear's
+  two Ø3.4 on a helix, then the outline, which now includes the hanger and its T-slot (both are part of the one
+  through-profile), freeing cut last. Deburr the windows' edges so the nuts slide.
+
+**The base plate** (`base_frame`, `base_plate_local`). The old printed block's plan and thickness (6.95, between the
+servo's tabs and the leaf), grown at its servo end to take the hanger's foot, in 6061 faced from the 10 mm stock.
+Every hole is through and every feature is cut from its top, so it is one setup:
+- the turntable screw's head (Ø8.5);
+- the servo's window: the servo's body rises 4.4 into the plate, so the window is its outline + 0.75 with R 1.65
+  corners, through;
+- the leaf's three Ø3.4: the M3 × 20 countersunk go down through the leaf and the plate into pilots in the oak cap's
+  ramp (the plate's metal takes no thread);
+- the servo tabs' two Ø2.2, with Ø4.2 × 2.2 counterbores for the M2 × 16 heads;
+- the hanger's two Ø3.4.
+The left plate is its own part: the right's mirror with a **tongue** 21 back to its hanger ("Both wings").
+
+**The oak servo cap** (`cap_servo`; Kai: the block "where the motor goes" should follow "the rest of the like mounting
+plate stuff"). It was a box under the plate's servo end, 2.7 below the plate, the servo's tabs showing in the gap. Now:
+- its outline is the plate's own, from the servo end out to x 4 (`cap_servo_outline`, `RAMP_X`), except that its outer
+  end wall is 4.4 (it was 6.9), so the hanger's two bolt heads sit beside it, 0.64 clear, without the joint moving
+  inboard into the wearer's view;
+- its top meets the plate's underside all round, the servo's tabs pinched in recesses 2.45 deep (open through the end
+  walls) between the plate and the recess floor;
+- inboard of the servo its underside rises in a straight ramp to 3.0 under the plate at its thin end (`RAMP_END_T`), so
+  the base reads as one oak body flowing up into the plate;
+- the leaf's three M3 go into 2.5 pilots, 9 deep, in that ramp; a Ø8.5 hole through it at the axis lets the turntable
+  screw in from below.
+It is two setups: from the top, the servo pocket, the tab recesses and the pilots; from the bottom, the flat floor, the
+ramp (a 3D pass), the lead slot out through the end wall and the turntable screw's hole. Its flat underside is engraved
+("Engraving on the caps").
+
+The head's **turntable axle** is unchanged: her sector turns on a 4 × 0.45 brass sleeve in her leaf's bore, 4.1 long,
+clamped between the sector's hub and an M3 washer under the leaf by an M3 × 16 socket head into an insert in the arm's
+top face. That leaves 0.5 of axial play.
+
+**Closer (2026-12-10, the polish).** Only the head moved: 10 nearer the turntable axis ("The turntable arm"). The base
+and the mount stayed where they were. Moving the whole wing back is limited by the base's oak servo cap reaching the
+worn under-eye arm and the head model (12 back gives 2.5); moving it inward by the mount (3 in gives 0.27).
+
+## Both wings (Kai: "symmetric on both sides ... their placement might have to just be a little bit different")
+
+The left wing is the right's **mirror image, 21 mm further forward** (three layer pitches), so the two fans pass one
+behind the other over the eye. Its base moves forward with it, but its **mount and hanger are the right's mirror, where
+they are** (the crown's outer parts are mirror-symmetric to within 0.4 mm; its rail block reads the left cover's own
+underside). So the left **base plate is its own part:** the right's mirror with a **tongue** from its back corner 21
+back to the hanger's foot, at the plate's own height (`base_plate_outline(left=True)`), its two bolts under the tongue,
+clear of its servo cap. A metal hanger cut along y can't run diagonally forward the way the left's printed fin did,
+and the space behind the left base is the mirror of where the right base sits, so the tongue costs nothing. Its rack
+plate is the mirrored profile, far face down ("Rack").
+
+**The firmware rule: the right (back) wing leads in, or moves with the left; the left never arrives ahead of it.
+Folding is the reverse.** From `check.json`, `left.orders_point_cloud`:
+
+| Order | Least gap |
+|---|---|
+| Together | 4.88 at t 0.9 by point cloud (5.0 before the head moved 10 closer); 5.0 in B-rep across the eye (the right's lower blade behind the left's leading blade, one layer apart, `left.pair_brep`) |
+| The left lagging 0.1 | 5.0 |
+| Right first, then left | 5.01 |
+| Left 0.1 ahead of the right, or left first | **0.06 and 0.09: they touch**, within the point cloud's 1 mm sampling (the right's head passing behind the left fan) |
+
+At 24.5 mm forward the gap would be 8.5 mm, but the left wing would stick out further. Files for the left wing:
+`step/left/*_L.step` and `stl/left/*_L.stl` (mirror images of the right's parts), plus `step/wing_L_on_crown_{folded,in,spread}.step`.
+
+## Engraving on the blades (Kai chose the feather: "bit thicker, bit deeper, bit more obvious")
+
+`docs/engraving-feather.png` is the depth map. On each blade's visible face it has:
+- **a shaft** down the blade, tapering from the root to the tip;
+- **tapered barbs** either side, deepest where they leave the shaft and running out to nothing, about 2.5–3.0 apart;
+- the odd split in the vane, as real feathers have.
+
+**Depths.** The picture and the stroke data hold the design depths, drawn for 3.0 plate: the shaft 1.0 at the root to
+0.35 at the tip, the barbs 0.65. On Kai's 2.0 plate the CAM cuts 0.65 of each (`blades_nc.py`, `ENG_SCALE`), so as
+cut the shaft is **0.65 deep at the root to about 0.23**, and the barbs **about 0.42**. The 30° V-bit (T2) leaves
+0.65 deep about 0.65 wide (0.35 + the 0.3 tip). Every stroke is clipped where its groove's edge would come within 0.6
+of the outline, in the stroke data itself (measured: 0.600 least). Shallower cuts are narrower, so the margin only
+grows. It starts 9 mm out from the pivot, beyond the cap.
+
+The strokes are data for the CAM: `engraving/feather_<blade>.json`, polylines of (x, y, depth) in each blade's own
+frame, and `*_L.json` for the left wing's mirrored blades. They come from `engraving.py`.
+
+**One setup.** The engraving, the follower spots, the 4.1 bore and the outline are all cut from the visible face (see
+"Plates"). The 1.0 follower holes are then hand drilled at the spots.
+
+The other two ideas, `docs/engraving-stars.png` (star-chart sparkles) and `docs/engraving-flow.png` (lines following
+the edge), are kept as pictures only. No borders on any of them. The engraving isn't in the STEP files yet; the CAM
+reads the strokes.
+
+## Engraving on the caps (Kai's list, 2026-12-10: "The boat caps needs to be engraved as well, and also the kind of back cap")
+
+Read as both caps, the front cap and the servo cap, and the back cap, the oak block's back (its servo boss's floor).
+Depth maps first, as for every engraving on the crown: `docs/engraving-caps.png`, with the 16-bit maps, masks and the
+strokes or fills in `engraving/cap_{front,servo,back}.{png,json}` (`engraving_caps.py`; the convention is
+`graphics/engravings/README.md`, "Depth maps"). **Nothing is in the STEPs or the CAM yet: Kai looks first.** All
+borderless.
+- **Front cap:** one feather along the cap, drawn like the blades' (a shaft 0.9 deep at its quill by the pivot to 0.3
+  at its tip, barbs 0.55 to 0.1 leaning toward the tip, the odd split), T2. The head then reads as the root of the
+  three feathers it fans. The columns' blind holes stop 1.5 under the face; the shaft stays over 6 from both.
+- **Servo cap:** its flat underside (not the ramp) carries the hub covers' crescent and star, design A, filled, T14
+  0.40 deep, at 1.41 × their size: the base belongs to the hub cover above it. The lead slot is kept 0.8 clear.
+- **Back cap:** the boss's floor (10 × 22 inside the bevel) carries three four-point stars from the band covers' star
+  chart, T2 filled 0.45. The lead slot breaks into its end; the stars stay 2.8 off it.
+- Every cut stays at least 0.8 inside its face (oak edges chip) and 0.8 off a hole; the deepest is 0.9 (the shaft's
+  quill).
+
+## Plates (Kai: "What size stock ... are the plates built at? What's the length of each one? And are the cams set up for them?")
+
+**Stock.** All six plates of one wing go on one sheet of **2.0 mm 6061**: 150 × 145 for the right, 150 × 150 for the
+left (its mirrored parts nest a little differently). A 150 × 150 offcut per wing does it, or a 300 × 150 cut in two for both wings. The layout is
+`docs/plate-nest-R.png` and `-L.png`, with the parts as laid out in `step/plates_{R,L}.step` and the numbers in
+`wings.json` → `plates`, all written by `plates.py`.
+- **Gaps:** 9.2 between parts. That is each part's own 3.175 channel, twice, plus a 2.85 web left standing, so the
+  waste stays joined to the frame for the last freeing cut. Measured exactly on the finished layout, the least gap is
+  9.2.
+- **Edges:** 10 to the sheet's edge, for tape and clamps.
+- **Range:** the program spans up to 132 × 129, inside the Z1's travel (about 175).
+
+**One setup, face up, no flip.** No plate has a feature on its underside:
+- **Blades:** visible face up. The feather engraving, a T2 spot at the follower and the 4.1 pivot bore all come from
+  the top, then the outline. The 1.0 follower hole is hand drilled at the spot afterwards: there's no 1.0 bit for the
+  Z1 since T5 snapped.
+- **Cam plates:** her slot, the two 6.4 guide slots and the bolt holes, all through. Cam plate 0's two bolt holes are
+  T2 marks, drilled 3.0 by hand: no thread (Kai's list, 2026-12-10; "The head", item 3).
+
+| Plate | Length × width, mm |
+|---|---|
+| Leading, middle, lower blade | **100 × 17**, **100 × 19**, **100 × 17** (hers: 127, 90, 77 long) |
+| Cam plate 0 (leading), 1, 2 | 39.5 × 35.5, 36.2 × 34.4, 36.2 × 34.4 |
+
+**The cams drive the shortened blades unchanged.** A cam only ever sees its blade's follower and pivot. Both stay
+exactly where she put them: her follower centres at (−8.09, 8.31), (−9.24, 3.82), (−9.08, −2.00) in each blade's
+frame, and the pivot at the origin. The blade changes only beyond 10 mm from the pivot, on the far side from the
+follower. So her slots, copied exactly, still give her angles:
+- folded at 12 mm: −14.0°, −23.0°, −33.0°;
+- spread at 0 mm: +33.6°, +3.9°, −41.8°.
+
+`check.json` → `mech.follower_paths` shows each follower's centre on its slot's centreline (0.25 each side) over the
+whole travel. The shorter blades are lighter, so the fan servo has less to do.
+
+## Parts (each wing)
+
+| Part | Material | File (`step/`, `stl/`) | Size, mm |
+|---|---|---|---|
+| Leading, middle, lower blade | 6061, 2.0 plate | `blade_*` | 100 × 17–19 |
+| Three cam plates | 6061, 2.0 plate | `cam_*` | 36–40 × 34–36 |
+| Rack plate (her teeth, cut with T4, the 0.8 corn cob) | 6061, faced from 10 to 5.0 | `rack_plate` | 12 × 24 × 5 |
+| Rack stack: spacer under cam plate 1 (two M3 heat-set inserts from its top), clamp over plate 2 | PLA, printed flat | `cassette_spacer`, `cassette_clamp` | 9.25 × 24 × 5, × 3 |
+| Housing block (the boss under the fan servo blended into its plate; its floor is the engraved "back cap") | oak, 20 (from 21.5 stock) | `block` | 58.6 × 34 × 20 |
+| Front cap | oak, 7 (resawn, or faced down from thicker stock) | `cap` | 58.6 × 34 × 7 |
+| Spacers (3.45, 3.9, 3.9, 1.0 top, and 21.55; Ø6/Ø3.3; the 3.45 and the 21.55 have a Ø9 × 1.0 foot) | PLA | `spacers` | |
+| Assembly shim (a fork, two per wing; used only while assembling) | PLA | `assembly_shim` | 20 × 14 × 2.4 |
+| Turntable: her half gear and the flat arm to the block, one part; hub bored M3; three inserts (two for the block, one for the turntable screw in the arm's top face) | PLA, printed flat on its underside, no supports | `sector` | 26 × 37 × 12.5 |
+| Her 24T and 16T pinions (the 16T now 7 thick, straight) | PLA | `pinion24`, `pinion16` | |
+| Her leaf | PLA | `leaf` | 41 × 16 × 3.6 |
+| Base plate (the old printed block; keeps the name), under the leaf, everything through, from its top; the left's has a tongue back to its hanger | 6061, the 10 plate faced to 6.95, one setup | `base_frame` | 57.7 × 39.5 × 6.95 (left 60.4 × 60.3) |
+| Mount and hanger: the 2.0 web (the old side plate), the rail block and the hanger down to the base plate, with the T-slot, one piece (as cut: front face up) | 6061, 10 plate, one setup from the front | `mount` | 21.4 × 50.3 × 10 |
+| Servo cap ("the big cap"): the base plate's outline out to x 4, its underside ramping up to the plate | oak, a 25 offcut, two setups (the ramp a 3D pass) | `cap_servo` | 41.5 × 35 × 21.1 |
+| Whole wing on the crown, each body named and coloured by material | | `wing_on_crown_*.step`, `wing_L_on_crown_*.step` | |
+
+One 2.0 6061 sheet takes six plates per wing. Volumes and sizes: `wings.json`.
+
+**Machining** (the blade programs are in `hardware/cnc/wing_blades/`, README there; a separate machining session, "Wing metal parts: Z1 machining helper", writes the cam plates' CAM and helps at the machine):
+- **The 10 mm aluminium** (the mount and hanger, the base plate faced to 6.95, and the rack plate faced to 5.0): **T1**
+  for the outlines, the step, the T-slot and the holes; the rack's teeth with **T4**, the 0.8 corn cob ("Rack"). Nothing
+  is threaded (Kai has no taps, and T17 needs a 4 mm collet).
+- **The 2.0 aluminium** (blades and cam plates): **T1**, the single-flute O 3.175, for every outline, bore and slot;
+  **T2**, the 30° V-bit, for the engraving and the spots; cam plate 0's two bolt holes are T2 marks, drilled 3.0 by
+  hand (no thread). The blades' 1.0 follower holes are hand drilled. Never T20 on the metal: every pass in 2.0 is shallower than its ~3 mm up-cut zone, which packs
+  chips and snaps it. The programs and their limits are in `hardware/cnc/wing_blades/README.md`.
+- **The oak** (block, caps): **T20, the 3.175 compression bit**, for the outlines, holes and pockets, in passes of 6 or
+  more; **T3, the 90° chamfer**, for the countersinks; **T9, the 2.0 corn bit**, for the R 1.0 corners of the nut
+  pockets in the cap. The block's blended boss and the servo cap's ramp are 3D surfaces (a 3D pass, the
+  `opencamlib-cam` skill). Engraving: T2 and T14 ("Engraving on the caps"). Programs in `hardware/cnc/wing_oak/`, out
+  of date for the block, both caps and the retired fin panel; **CAM waits until Kai has looked at the CAD**
+  (2026-12-10).
+- **T2 spot, then a hand drill:** the four Ø1.6 M2 pilots in the oak (block and servo cap). There is no bit for them.
+
+The gears stay printed. Cutting the pinions' module 1 teeth would need a **0.8 mm** end mill (the rack's gap is
+0.84 at working depth) and still couldn't clear the 16T's roots; the rack itself is cut with T4 ("Rack").
+
+### Fasteners and bought parts (each wing)
+
+| | Qty | Where |
+|---|---|---|
+| MG90S | 2 | swing (under the leaf) and fan (in the oak block) |
+| M3 × 30 countersunk + M3 nut | 2 | pivot column and rear column, up from the block's back into nuts in the cap |
+| 4 × 0.45 brass tube | 3 × 2.1, 1 × 4.1 | blade bearings; turntable sleeve |
+| M3 washer | 1 | under the leaf on the turntable axle |
+| M3 washer, DIN 433 (6.0 × 3.2 × 0.5) | 6 | both ends of each blade's bearing tube |
+| Epoxy | | the two column nuts into the cap |
+| M2 × 5 cap screw, head ground to 1.6 | 3 (+1 spare) | the followers: up from under the cam plate, glued into the blade's 2.0 hole |
+| Follower sleeve, 3.0 OD × 2.1 bore × 2.95 | 3 (+1 spare) | brass tube 3.0 × 0.45 cut to length (to buy, about £3 for 300 mm), or the printed PETG sleeves |
+| Loctite 638 (retaining) | | the follower screws into the blades |
+| M3 × 20 countersunk, 1.0 ground off the tip (19) | 2 | the rack stack: down through the clamp, plate 2, the rack plate and plate 1 into the inserts in the cassette spacer; the shank runs on through plate 0's 3.0 holes |
+| M3 heat-set insert (slim: 4.0 hole, 4 long or less) | 2 | in the cassette spacer, from its top |
+| M3 × 10 countersunk + heat-set insert | 2 | block onto the turntable arm |
+| M3 × 16 socket head + heat-set insert | 1 | turntable axle into the insert in the arm's top face (not in the parts on hand; a countersunk on the washer works) |
+| M3 × 20 countersunk | 3 | her leaf: down through the leaf and the base plate into 2.5 pilots, 9 deep, in the oak servo cap's ramp |
+| M3 × 14 and M3 × 20 socket head + M3 nut | 1 + 1 | the base plate to the hanger: up from under the plate into nuts in the hanger's two windows (not on hand: socket heads, like the turntable screw's) |
+| M2 × 8 | 2 | fan servo's tabs into the oak block (1.6 pilots, 6 deep) |
+| M2 × 16 | 2 | swing servo: down through the base plate and its tabs into the oak cap's recess floors (1.6 pilots, 9.5 deep) |
+| M2 horn screws (with the servos) | 2 | pinions onto the splines |
+
+M3 lengths assume the countersunk M3s on hand come in these lengths. Check before cutting the block and cap.
+
+## Assembly (each wing)
+
+The head is stacked on its two column bolts, standing up from the block. The cam plates' guide slots are closed, so
+each plate has to come down over the columns, with its blade in between.
+
+1. **Blades:** drill each follower's T2 pilot 2.0 by hand, square to the blade, and deburr. File each M2 × 5 cap
+   screw's head down to 1.6 tall. Grease the sleeve's bore and outside, slide it onto the screw, and push the screw
+   up through the hole from the blade's underside with Loctite 638 on its thread. Its tip ends 0.1 under the visible
+   face; file it flush if it stands proud. Keep the 638 off the sleeve, and check the sleeve spins and slides
+   freely, with 0.1 of end play.
+2. **Block:** press the arm's three inserts first (two in its top for the block, one in its top face over the axis for
+   the turntable screw). Screw the arm on (two M3 × 10 down from the block's face). Do this first: cam plate 0 covers
+   those screws from now on. Drop the fan servo into its pocket and screw its tabs down (M2 × 8)
+   before the pinion goes on, because one tab screw is under the pinion.
+3. **Columns:** push both M3 × 30 up through the block from its back, so they stand as posts. Slide the 21.55 spacer
+   onto the rear post.
+4. **Stack, from the block up:**
+   - the 3.45 spacer on the pivot post, foot down (the 21.55 on the rear post went on foot down in step 3);
+   - cam plate 0, down over both posts;
+   - a washer, a bearing tube, then the leading blade, its follower into cam plate 0's slot, then a washer;
+   - an **assembly shim** on the leading blade, its slot round the pivot post, pointing away from the follower;
+   - the 3.9 spacer, and the **cassette spacer** (its two inserts pressed in beforehand) on cam plate 0's tab, its
+     holes over plate 0's two 3.0 holes;
+   - cam plate 1, which rests on the shim at its working height and on the cassette spacer at its tab;
+   - a washer, a tube, the middle blade (follower into cam plate 1's slot), a washer;
+   - the **rack plate** on cam plate 1's tab, teeth toward the fan servo, far face (her profile) down;
+   - the second shim on the middle blade, the 3.9 spacer, cam plate 2, a washer, a tube, the lower blade, a washer;
+   - the 1.0 top spacer, and the **clamp** on cam plate 2's tab.
+
+   The shims are there because at 2.0 each cam plate sits 2.5 over the blade below it. The spacer and the rack plate
+   hold each plate's tab end, but its centroid is about 11 mm inboard (x −12), so without the shims the pivot end
+   drops the 2.5 onto the blade below and the followers can't reach their slots.
+5. **Bolts:** two M3 × 20 (ground to 19) down through the clamp, rack plate and plate 1 into the spacer's inserts; their
+   shanks run on into cam plate 0's 3.0 holes.
+   Push the rack plate +x, away from the pinion, while tightening (0.1–0.2 N·m). Pull both shims out sideways.
+6. **Pinion:** her 16T pinion onto the fan servo's spline, meshed with the rack: fan
+   folded, servo at its folded end. Horn screw in.
+7. **Cap:** epoxy the two nuts into its pockets the day before. Cap on, M3 × 30s tightened from the block's back. Run the fan servo through its
+   travel.
+8. **Turntable:** sleeve through the leaf, washer under it, M3 × 16 up through the hub into the insert in the arm's
+   top face (pressed in step 2).
+9. **Base:** swing servo into the oak cap, its tabs in the cap's recesses. The base plate on top, two M2 × 16 down
+   through it and the tabs into the recess floors. Leaf onto the plate, three M3 × 20 down through both into the cap's
+   ramp, with the 24T pinion on the spline, meshed with the wing folded and the servo at its folded end. (The turntable
+   screw of step 8 goes in from below through the cap's Ø8.5 hole.)
+10. **On the crown:**
+    - When the crown's front goes together, each mount's web goes over its straight arm's tab, in the saddle's
+      recess, under the eye back plate's ear. The ear bolts clamp it: the inner M3 × 12, then the outer M3 × 16
+      through the hub cover.
+    - Slide the two M3 nuts into the hanger's windows from its front (window A's to the back, y 107.4; window B's to
+      the front). Offer the wing's base plate up under the hanger's foot and put the two socket heads in from below
+      (M3 × 14 at the back, M3 × 20 at the front), holding each nut in its window. Loctite 243. Nothing is drilled
+      into the hub covers.
+11. **Leads:** the fan servo rides on the turntable. Leave a loop round the axle for the 157.5°.
+
+## Checks (`check.json`; `wings_check.py all`)
+
+Numbers as of Kai's wing list (2026-12-10, `wings_check.py all`) where they changed, marked **(list)**; the rest are
+from the polish (2026-12-10), with the 2026-12-09 figures in brackets.
+
+- **(list) The new base, against itself and everything that swings:** no clash; 201 pairs (191). The base plate
+  bears on the hanger's foot (0, flat over 10 × 18.3) and the oak servo cap meets the plate's underside (0); the servo's
+  tabs are pinched 0.05 in the cap's recesses (by design, `press_fits`). The hanger bolts' heads are 0.64 from the oak
+  cap's end; the bolts are 0.19 from the T-slot's walls; the hanger is 2.55 from the swing servo. Folded, the head passes the base: the block 3.66 from the 24T
+  pinion (3.29), 4.66 from the base plate (4.78 from the printed frame), 6.80 from the leaf (4.19); the oak cap is
+  6.95 from the hanger. Both gears truly in mesh at every pose; the sector–24T at 0.161, the rack–16T 0.127–0.130.
+- **(list) Against the crown** (the stale scene, as below): the rail block 0.369 under the hub cover (`pad_seat`
+  0.333 B-rep, no overlap, both sides); the hanger 2.57 / 2.80 / 3.84 from the (stale) saddle, back plate and straight
+  arm and 3.96 from the headband assembly; the base plate 7.9 from the head model (the printed base 11.15); the left
+  wing's plate 4.73 from its own block folded. The left wing's pair and orders are unchanged.
+- **(list) View:** folded, each base blocks 52.7% of its eye's forward window (45.3% with the printed fin); across the
+  eye 67.2% right, 64.0% left; spread 70.4% and 66.8%, both wings spread 82.1% and 78.6% ("Open").
+- **(list) Fusion:** the master with these wings: `check` 0 interfering pairs among 284 solids, `meshcheck` 0; saved
+  as version 22.
+- **(list) Nothing threaded:** the stack bolts' shanks fill cam plate 0's 3.0 holes (0 clearance, the drive); the
+  inserts' holes clear the bolts.
+
+- **The mechanism against itself**, over the full cam travel: no clash. The followers run 0.25 in their slots, and
+  the cam plates 0.2 on the column spacers. 191 pairs (167).
+- **Everything that swings against the base**, over the whole motion: no clash. The base frame is 0.75 from the
+  turntable washer, 1.43 from the 24T pinion and 4.05 from the sector. The turntable has 0.1 at the washer and 0.4
+  under the hub (its axial play). The only overlaps are the intended spline press fits and threads (`press_fits`).
+  The fin sits 0.1 under the mount's rail block (the dovetail fit) and 0.15 from its web.
+- **Folded, the head passes the base closer** (the turntable arm): the block is 3.29 from the 24T pinion (15.1), 4.19
+  from the leaf at t 0.42 (11.8), 4.78 from the base frame (6.12), 4.67 from the fin panel (6.2) and 10.7 from the
+  mount (6.66 from the old printed rail block, which reached out to x 55). The chamfer on the boss's outer back edge
+  and the boss's end moving 1.0 in are what keep the fin panel and base frame above 4.
+- **Fold overshoot: keep the swing servo within about 6° of the folded end.** Past it the block meets the 24T pinion:
+  2.61 at 2° past, 1.69 at 4°, 0.80 at 6°, 0.03 at 8°, and a 1.24 mm³ clash at 10° (before the
+  polish it was still 1.5 clear at 10°). Her teeth run 15° past folded, so nothing else stops it there. The
+  firmware's 0.25° past each modelled end is well inside.
+- **Gears:** both mesh without overlap at every pose, and both are truly in mesh: turned off phase at every step,
+  each pinion hits a tooth both ways (±3° for the 24T over the whole swing). The turntable runs at 0.161.
+  - **The rack**, B-rep in 3D on the 10-slab model: 0.126–0.130 at the 9 mech poses. The slabs keep the least
+    set-back over each 0.5, so the model has up to 0.017 more metal than the real cut.
+  - **In 2D sections** at 51 poses, s −0.25 to 12.25 (`mech.rack_2d`), between the rack plate and the 16T (before T4: the tapered-ball rack and a drafted 16T):
+    0.142 at the far face, 0.149 in the middle, 0.135 at the near face (0.144 before, at the far face only: the plain
+    16T would bear only there). **±2° off phase hits a tooth at all three heights at every pose**, so the whole face
+    bears. With the rack 0.14 toward the pinion (a Ø3.2 hole's slop) the least is 0.078.
+  - An overlap check alone had passed a pinion with no tooth in reach, which is how the 4-tooth rack got through. The
+    sliced rack and the drafted pinion are too slow for B-rep at 51 poses, so the in-mesh test is in 2D sections
+    (`wings_check.rack_in_mesh`).
+- **End stops:** the fan's stops are her slot ends. A follower reaches its slot end 0.14–0.3 mm past each end of the
+  12 mm (the leading one first: 0.14 mm, 1.0° of servo), so set the fan servo's end points within 1° of 0 and 85.94°.
+  Past that, the slot ends become hard stops and the servo stalls against them. The turntable stops at the servo's end
+  points, inside her teeth (7.5° spare at the in end, 15° at the folded end). The folded end is short of her 180°
+  because the longer v3 head would reach the band there.
+- **Drive:** the least μ that would lock a sliding follower is still 0.119 (leading) and 0.238 (middle); they roll.
+- **Against the crown**, 108 poses, right wing: the eye, the oak front, the CNC eye back, the sun-rays and stones,
+  both hub covers, the saddle, the band, every electrode arm and the head model. **The cached scene is stale**
+  (`docs/.scene.npz`, 2026-12-09 11:51): it has the old saddle, the 4 mm straight arms, the 3.0 eye back plate and an
+  old θ 74 hook arm. So the web's pairs with the saddle, straight arm and back plate are skipped (Fusion's check
+  covers them), and the rail block's numbers against those three are indicative only. Least clearances:
+  - the mount's rail block: 0.386 under the hub cover (0.311); the web 1.20 from the diagonal arm and 2.05 from the
+    oak eye back; the rail block 2.59 / 2.80 / 3.84 from the (stale) saddle, back plate and straight arm;
+  - the block: 4.11 to the green stone's cradle at t 0.2 (5.96), the closest any swinging part comes;
+  - the folded cap: 6.28 to the band and 6.81 to the cached under-eye arm (3.76 to both);
+  - the head model: 11.85 for the swinging parts (11.17), 11.15 for the base.
+
+  **Against the current headband** (the worn under-eye arm `arm_infraorbital_*_formed`, the band without the flat
+  as-printed arms, 0.6 point clouds, 68 poses; a scratch check, not in `check.json`): right wing, folded cap 6.28 to
+  the band (7.11 before) and 13.1 to the worn under-eye arm (10.7); head model 11.85 (11.17). The left wing's
+  swinging parts stay over 15 from both.
+
+  The mount's rail block seats 0.333 under the hub cover, with no overlap (`pad_seat`: B-rep, both sides; designed
+  0.3).
+- **The left wing:** the same against the master on its side (`left.least_by_master`: the rail block 0.383 under its
+  cover, the web 1.20 from the diagonal arm; the cap 5.68 from the yellow stone's cradle at t 0.08, was 6.11), its
+  own fin against its sweep (`left.frame`: the block 4.78 from it folded, was 6.12), and the pair (`left.pair_brep`:
+  5.0 together at the eye, 5.008 with the right spread first, 12.8 at t 0.8 (17.9);
+  `left.orders_point_cloud`, below).
+- **Coverage and view** (`coverage`): spread, the blades cover 28.1% of the eye opening (unchanged; 42% with v2's
+  blades). Across the eye, both wings block 65.3% of the right eye's forward window and 65.1% of the left's (64.0 and
+  63.5); spread, 79.6% and 76.1% (77.8 and 76.1). Folded: 45.3% right, 47.1% left (46.2). Sitting closer costs about
+  1.5 points.
+- **The mount, the lock and the fin's top** (scratch checks): the mount is one valid solid, 2284 mm³, and every one of
+  1676 rays along y meets one run of metal from the rear face (one setup from the front, no undercut). A Ø3 × 60
+  driver straight out from the lock is clear of everything at t 0, 0.25, 0.5 and 0.75 on both wings (nearest: its own
+  counterbore wall, 1.27); at t 1 the right wing's middle blade is in the way, the left's is clear. The fin's top:
+  0 ledge outboard, 1.45 in front (1.53 left).
+- **The left rack's face:** on the crown, both racks have the larger section (her profile) next to cam plate 1, and
+  the exported left part is the right's mirror with that face down at z 0.
+- **Independent review** (2026-12-09): four read-only reviewers, each checked by a skeptic: machining, assembly,
+  mechanism and docs. What they confirmed is fixed here: the carriage inserts, the sealed pad screws, the leaf screws,
+  the two lead slots, the turntable's float, the engraving's edge margin, the nest's web, both-wing view numbers,
+  screw lengths, the panel's bevel, the spacer lengths and the assembly order.
+- **Second review, after the change to 2.0** (2026-12-09 evening; mechanism, assembly, docs, each checked by a
+  skeptic). Fixed:
+  - the bearing tubes sinking into the PLA spacers (now steel washers);
+  - cam plates 1 and 2 dropping during assembly (now the shims);
+  - the loose cap nuts (now epoxied);
+  - **the rack had only 4 teeth, so the fan couldn't fold fully or spread from rest** (now toothed end to end);
+  - the cassette had no lower stop but the carriage-bolt tips (now the spacer feet, with the bolts ground to 19);
+  - the blank plate-nest pictures;
+  - the STEP colours of the column parts;
+  - every 3.0 number left in the text.
+- **The cam-plate check** (2026-12-09, before Kai cut the left set): four lenses (tolerances, the fixes still needed,
+  the programs against the STEPs, and function), each claim checked by two skeptics.
+  - **Verdict: the cam plates are final as cut.** The left set is the right set turned over (symmetric difference
+    0.0000 mm³), and the programs cut the STEP shapes.
+  - **Found and fixed elsewhere:**
+    - the sliding followers lock near spread → rolling followers ("Drive");
+    - the cassette yawed on loose spacers → Ø6.15 spacers;
+    - the shimmed plates met the comb mouths 0.1 low → a 0.5 lead-in on each comb slot;
+    - over-tightening the carriage bolts creeps the PLA → 0.1–0.2 N·m.
+
+## Open, and what it costs
+
+- **The metal base costs a little view (Kai's list, 2026-12-10).** Folded, the base now blocks about 53% of its
+  eye's forward window, against 45% with the printed fin: the hanger is wider at eye level than the fin was, because
+  its nut windows need metal round them, and its bolts and the plate's extension sit near the eye's line. A fin
+  further outboard would need the joint's bolts under the oak servo cap, so taking the wing off would mean taking the
+  base apart.
+- **Each base sits in front of its own eye.** Each base takes about 45% of its eye's forward window (az ±35°,
+  el −15…35°), folded or not: 45.3% right, 46.2% left. With both wings spread, 78% of the right eye's window and 76%
+  of the left's is covered (`coverage.view_blocked`). That is her base layout: the only side of the turntable the swinging head
+  leaves free is inboard, under the eye. Turning the swing servo to point forward doesn't help (46%), because the
+  block still has to reach back to the fin. Fixing it means a different base layout, for example the leaf and swing
+  servo under the folded position, with a new pinion position on the half gear.
+- **Spread, the lower blade crosses in front of the right eye.** At 100 mm the lower blade is longer than hers.
+- **Coverage fell to 28%** with the shorter blades (Kai asked for about 100).
+- **The fans need two hand-soldered wires** on rev1 (LED10 and LED11, above). The firmware's movement rule is done.
+- The turntable teeth leave 7.5° and 15°. If you want more swing, the half gear needs more teeth.
+- **The rack's bit:** settled, T4 (the 0.8 corn cob), since Kai's go-ahead on 2026-12-10 ("Rack").
+- **Kai's go-ahead (2026-12-10, evening):** "Can you finish off any of the building of the wings now, including
+  like the racks? ... the gears can be cut."
+  - **Print: done.** One plate, `hardware/print/wings_1209/Wings_precision_A1_PLA_bbs.gcode.3mf`, 2 h 58 m, 29.8 g.
+  - **CAM: on hold** (Kai, 2026-12-10, later: "Please don't build the cam for the wings. They've already been
+    done"). The blades and cam plates are cut. None was written here, and nothing went to the machining session.
+    The old mount program is in `hardware/cnc/wing_mount/superseded/`; the brief in the shared notes is out of date.
+- **The 2.0 side plates** may already have been cut from the 2026-12-09 22:45 program; they are obsolete now.
+- **The engravings are depth maps only** (`docs/engraving-caps.png`): into the CAM once Kai approves them.
+- **To buy (both wings), now:**
+  - the hanger joints: two M3 × 14 and two M3 × 20 socket heads, and four M3 nuts;
+  - the cassette spacers: four slim M3 heat-set inserts, if the kit's need more than a 4.0 hole;
+  - the leaves: six M3 × 20 countersunk;
+  - the followers: 300 mm of 3.0 × 0.45 brass tube (or print the PETG sleeves); the M2 × 5 cap screws are on hand.
+  - No M3 tap, no bearings, no dowels.
+- The head model has no nose or brow. The parts in front of the face are checked against it only.
+
+## Making it
+
+Print files for both wings' printed parts: `hardware/print/wings_1209/`. Metal and oak CAM: `hardware/cnc/wing_blades/` and the machining session.
+
+
+```bash
+~/.local/share/crown-cad/bin/python -I wings.py
+~/.local/share/crown-cad/bin/python -I plates.py
+~/.local/share/crown-cad/bin/python -I engraving.py
+~/.local/share/crown-cad/bin/python -I wings_check.py all      # about 15 min
+~/.local/share/crown-cad/bin/python -I wings_render.py
+```
+
+`wings_render.py` and the checks cache the master's meshes in `docs/.scene.npz`. When the master or the headband
+changes, move the old cache aside and rebuild it with `~/.local/share/crown-cad/bin/python -I tools/scene.py
+docs/.scene.npz`. The cache is stale now ("Checks"); before rebuilding it, point `wings_check.master_trees` at the
+worn `arm_infraorbital_*_formed` arms and strip the flat as-printed arms out of `assembly_v4`, or the scene holds both
+and the check reports false contacts (1.4 to the base frame). `tools/` holds the renderer, the mesh reader and the
+scene loader. Rationale lives here; the code keeps pointers to these sections.

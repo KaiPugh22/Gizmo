@@ -1,0 +1,91 @@
+{
+ "title": "A3 swing arm half gear 2026-12-13: both wings plus one spare each, PLA, 100%, 5 walls",
+ "POS": {
+  "gear_R_1": [
+   5.0,
+   5.0
+  ],
+  "gear_R_1_ring": [
+   0.0,
+   0.0
+  ],
+  "gear_L_1": [
+   48.57,
+   5.0
+  ],
+  "gear_L_1_ring": [
+   43.57,
+   0.0
+  ],
+  "gear_R_2": [
+   5.0,
+   48.57
+  ],
+  "gear_R_2_ring": [
+   0.0,
+   43.57
+  ],
+  "gear_L_2": [
+   48.57,
+   48.57
+  ],
+  "gear_L_2_ring": [
+   43.57,
+   43.57
+  ]
+ },
+ "OVR": {
+  "gear_R_1": {
+   "brim_type": "no_brim",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "support_on_build_plate_only": "0",
+   "wall_loops": "5",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "gear_L_1": {
+   "brim_type": "no_brim",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "support_on_build_plate_only": "0",
+   "wall_loops": "5",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "gear_R_2": {
+   "brim_type": "no_brim",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "support_on_build_plate_only": "0",
+   "wall_loops": "5",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "gear_L_2": {
+   "brim_type": "no_brim",
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "support_on_build_plate_only": "0",
+   "wall_loops": "5",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "gear_R_1_ring": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "gear_L_1_ring": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "gear_R_2_ring": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "gear_L_2_ring": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  }
+ }
+}

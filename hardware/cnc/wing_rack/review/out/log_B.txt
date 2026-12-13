@@ -1,0 +1,44 @@
+{
+ "sides_left_right": {
+  "T1 F500": [
+   17,
+   18,
+   [
+    32,
+    36,
+    40,
+    44,
+    48,
+    52,
+    56,
+    60
+   ]
+  ]
+ },
+ "stats": {
+  "T1": {
+   "zmin": -0.1,
+   "xmin": -2.0875,
+   "xmax": 25.1875,
+   "ymin": 13.6125,
+   "ymax": 81.4875,
+   "max_wall_contact": 0.1,
+   "max_axial_new": 0.0,
+   "shank_hits": 0,
+   "min_collet_z": 1000000000.0,
+   "full_slot_depth_max": 0.1,
+   "full_slot_moves": 1,
+   "feeds": {
+    "500": 36
+   },
+   "cut_len": 0.0,
+   "slot_depths": {
+    "0.10": [
+     30
+    ]
+   }
+  }
+ },
+ "n_issues": 0,
+ "first": []
+}

@@ -1,0 +1,263 @@
+{
+ "title": "PETG 2026-12-13: 8 bearing tubes 2.1 + 4 turntable sleeves 4.1 (4.0 x 3.1), forehead arm pair pod_forehead_L/R_petg_dry",
+ "POS": {
+  "bearing_tube_1": [
+   100.0,
+   100.0
+  ],
+  "bearing_tube_2": [
+   117.0,
+   100.0
+  ],
+  "bearing_tube_3": [
+   134.0,
+   100.0
+  ],
+  "bearing_tube_4": [
+   151.0,
+   100.0
+  ],
+  "bearing_tube_5": [
+   100.0,
+   117.0
+  ],
+  "bearing_tube_6": [
+   117.0,
+   117.0
+  ],
+  "bearing_tube_7": [
+   134.0,
+   117.0
+  ],
+  "bearing_tube_8": [
+   151.0,
+   117.0
+  ],
+  "turntable_sleeve_1": [
+   100.0,
+   134.0
+  ],
+  "turntable_sleeve_2": [
+   117.0,
+   134.0
+  ],
+  "turntable_sleeve_3": [
+   134.0,
+   134.0
+  ],
+  "turntable_sleeve_4": [
+   151.0,
+   134.0
+  ],
+  "pod_forehead_L_petg_dry": [
+   170.0,
+   100.0
+  ],
+  "pod_forehead_R_petg_dry": [
+   215.0,
+   100.0
+  ]
+ },
+ "OVR": {
+  "bearing_tube_1": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "bearing_tube_2": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "bearing_tube_3": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "bearing_tube_4": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "bearing_tube_5": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "bearing_tube_6": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "bearing_tube_7": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "bearing_tube_8": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "turntable_sleeve_1": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "turntable_sleeve_2": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "turntable_sleeve_3": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "turntable_sleeve_4": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "pod_forehead_L_petg_dry": {
+   "layer_height": "0.2",
+   "wall_loops": "5",
+   "wall_generator": "classic",
+   "bottom_shell_layers": "3",
+   "top_shell_thickness": "1",
+   "sparse_infill_pattern": "crosshatch",
+   "brim_type": "no_brim",
+   "brim_width": "0",
+   "brim_object_gap": "0",
+   "enable_support": "0",
+   "bridge_no_support": "0",
+   "max_bridge_length": "0",
+   "only_one_wall_top": "0",
+   "seam_position": "aligned",
+   "seam_slope_type": "none",
+   "seam_slope_conditional": "0",
+   "staggered_inner_seams": "0",
+   "overhang_reverse": "0",
+   "overhang_reverse_internal_only": "0",
+   "slowdown_for_curled_perimeters": "0",
+   "outer_wall_speed": "200",
+   "inner_wall_speed": "300",
+   "sparse_infill_speed": "270",
+   "internal_solid_infill_speed": "250",
+   "gap_infill_speed": "250",
+   "top_surface_speed": "200",
+   "initial_layer_speed": "20",
+   "initial_layer_infill_speed": "40",
+   "outer_wall_acceleration": "5000",
+   "overhang_1_4_speed": "0",
+   "overhang_2_4_speed": "50",
+   "overhang_3_4_speed": "30"
+  },
+  "pod_forehead_R_petg_dry": {
+   "layer_height": "0.2",
+   "wall_loops": "5",
+   "wall_generator": "classic",
+   "bottom_shell_layers": "3",
+   "top_shell_thickness": "1",
+   "sparse_infill_pattern": "crosshatch",
+   "brim_type": "no_brim",
+   "brim_width": "0",
+   "brim_object_gap": "0",
+   "enable_support": "0",
+   "bridge_no_support": "0",
+   "max_bridge_length": "0",
+   "only_one_wall_top": "0",
+   "seam_position": "aligned",
+   "seam_slope_type": "none",
+   "seam_slope_conditional": "0",
+   "staggered_inner_seams": "0",
+   "overhang_reverse": "0",
+   "overhang_reverse_internal_only": "0",
+   "slowdown_for_curled_perimeters": "0",
+   "outer_wall_speed": "200",
+   "inner_wall_speed": "300",
+   "sparse_infill_speed": "270",
+   "internal_solid_infill_speed": "250",
+   "gap_infill_speed": "250",
+   "top_surface_speed": "200",
+   "initial_layer_speed": "20",
+   "initial_layer_infill_speed": "40",
+   "outer_wall_acceleration": "5000",
+   "overhang_1_4_speed": "0",
+   "overhang_2_4_speed": "50",
+   "overhang_3_4_speed": "30"
+  }
+ }
+}

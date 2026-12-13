@@ -1,0 +1,182 @@
+{
+ "job": "leaves",
+ "blank_mm": [
+  57.2,
+  67.2,
+  5.0
+ ],
+ "needs_at_least": [
+  57.2,
+  67.2
+ ],
+ "parts": [
+  "hardware/cad/wings/step/leaf_alu.step",
+  "hardware/cad/wings/step/left/leaf_alu_L.step"
+ ],
+ "facing_zones": [
+  {
+   "x": [
+    0.0,
+    57.2
+   ],
+   "z_from": 0.0,
+   "z_to": -1.4,
+   "open": "both"
+  }
+ ],
+ "programs": {
+  "A": "hardware/cnc/wing_alu5/nc/leaves/leaves_A_face_bores_window_holes_csk_T1_T3.cnc",
+  "A2": "hardware/cnc/wing_alu5/nc/leaves/leaves_A2_OPTIONAL_open_bores_to_4.14_T1.cnc",
+  "B": "hardware/cnc/wing_alu5/nc/leaves/leaves_B_outlines_LAST_T1.cnc"
+ },
+ "time_min": {
+  "A": {
+   "cutting": 16.6,
+   "tool_loads": 2
+  },
+  "A2": {
+   "cutting": 1.1,
+   "tool_loads": 1
+  },
+  "B": {
+   "cutting": 13.2,
+   "tool_loads": 1
+  }
+ },
+ "countersink_passes": {
+  "right leaf": [
+   [
+    0.2,
+    3.15
+   ],
+   [
+    0.4,
+    2.95
+   ],
+   [
+    0.6,
+    2.75
+   ],
+   [
+    0.8,
+    2.55
+   ],
+   [
+    1.0,
+    2.35
+   ],
+   [
+    1.2,
+    2.15
+   ],
+   [
+    1.4,
+    1.95
+   ],
+   [
+    1.498,
+    1.853
+   ],
+   [
+    1.7,
+    1.55
+   ]
+  ],
+  "left leaf": [
+   [
+    0.2,
+    3.15
+   ],
+   [
+    0.4,
+    2.95
+   ],
+   [
+    0.6,
+    2.75
+   ],
+   [
+    0.8,
+    2.55
+   ],
+   [
+    1.0,
+    2.35
+   ],
+   [
+    1.2,
+    2.15
+   ],
+   [
+    1.4,
+    1.95
+   ],
+   [
+    1.498,
+    1.853
+   ],
+   [
+    1.7,
+    1.55
+   ]
+  ]
+ },
+ "checks": {
+  "overcut_cells": 0,
+  "overcut_worst_mm": 0.0,
+  "flat_left_cells": 0,
+  "flat_left_worst_mm": 0.0,
+  "faced_top_left_max_mm": 0.0,
+  "faced_top_left_p99_mm": 0.0,
+  "countersink_left_max_mm": 0.107,
+  "countersink_overcut_max_mm": 0.039,
+  "outline_not_through_cells": 0,
+  "openings_not_through_cells": 0,
+  "openings_checked": "2 bores, 2 windows, 6 holes",
+  "sleeve_bores": [
+   {
+    "part": "right leaf",
+    "designed": 4.1,
+    "simulated_least_dia": 4.1
+   },
+   {
+    "part": "left leaf",
+    "designed": 4.1,
+    "simulated_least_dia": 4.1
+   }
+  ],
+  "A2_optional_bores_after": {
+   "simulated_least_dia": [
+    4.137,
+    4.137
+   ],
+   "cuts_anywhere_else_cells": 0
+  },
+  "rapids": {
+   "A": {
+    "xy_below_Z2": 0,
+    "ending_below_Z1": 0
+   },
+   "B": {
+    "xy_below_Z2": 0,
+    "ending_below_Z1": 0
+   }
+  },
+  "deepest": {
+   "T1": -5.15,
+   "T3": -3.1
+  },
+  "T1_deepest_vs_flute": "5.15 under the plate top, flute 12, stick-out 20: the collet nut stays 14.8 over the plate",
+  "T3_deepest_tip": -3.1,
+  "T3_shank_least_clearance_mm": 0.093,
+  "reach": {
+   "T1": "deepest 5.15 under the raw top; flute 12, sticks out 20",
+   "T3": "deepest tip 1.70 under its own face (the faced top); cone 1.54 long, then the plain 3.175 shank, which the simulation keeps 0.09 clear of metal (0.6 = nothing within 0.6)"
+  },
+  "cuts_in_clamp_bands": 0,
+  "travel": "every move inside the blank plus 2.5 at the sides and 4.5 at the ends, Z +20 to -5.15 (holes_nc.check_travel refused nothing); the blank 57.2 x 67.2 fits the 200 x 200 bed",
+  "zero_audit": "every XY rapid is at Z2 or higher and ends at Z1 or higher over a plate whose top is Z0: a zero off by +-0.5 in X and Y and 0.5 low leaves every rapid 0.5 clear of metal; every cut is 3.0 off the clamp bands"
+ },
+ "problems": [],
+ "picture": "hardware/cnc/wing_alu5/sheet_leaves.png"
+}

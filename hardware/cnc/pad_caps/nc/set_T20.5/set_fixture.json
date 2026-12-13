@@ -1,0 +1,211 @@
+{
+ "placement": [
+  {
+   "side": "1_TOP",
+   "corner": [
+    22.0,
+    22.0
+   ],
+   "thickness": 20.5,
+   "board": 0.2,
+   "zero_off_z": 0.0,
+   "clamp_zones": [
+    "S",
+    "S"
+   ],
+   "bracket_height": "assumed by fixture_check",
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    19.913,
+    18.0,
+    52.087,
+    177.0
+   ],
+   "svg": "nc/set_T20.5/set_1_TOP_bed.svg"
+  },
+  {
+   "side": "2_BOTTOM",
+   "corner": [
+    22.0,
+    22.0
+   ],
+   "thickness": 20.0,
+   "board": 0.2,
+   "zero_off_z": 0.0,
+   "clamp_zones": [
+    "S",
+    "S"
+   ],
+   "bracket_height": "assumed by fixture_check",
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    19.913,
+    18.0,
+    52.087,
+    177.0
+   ],
+   "svg": "nc/set_T20.5/set_2_BOTTOM_bed.svg"
+  }
+ ],
+ "bracket_at_its_most": [
+  {
+   "side": "1_TOP",
+   "corner": [
+    22.0,
+    22.0
+   ],
+   "thickness": 20.5,
+   "board": 0.2,
+   "zero_off_z": 0.0,
+   "clamp_zones": [
+    "S",
+    "S"
+   ],
+   "bracket_height": 22.0,
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    19.913,
+    18.0,
+    52.087,
+    177.0
+   ],
+   "svg": ""
+  },
+  {
+   "side": "2_BOTTOM",
+   "corner": [
+    22.0,
+    22.0
+   ],
+   "thickness": 20.0,
+   "board": 0.2,
+   "zero_off_z": 0.0,
+   "clamp_zones": [
+    "S",
+    "S"
+   ],
+   "bracket_height": 22.0,
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    19.913,
+    18.0,
+    52.087,
+    177.0
+   ],
+   "svg": ""
+  }
+ ],
+ "zero_half_low": [
+  {
+   "side": "1_TOP",
+   "corner": [
+    22.0,
+    22.0
+   ],
+   "thickness": 20.5,
+   "board": 0.2,
+   "zero_off_z": -0.5,
+   "clamp_zones": [
+    "S",
+    "S"
+   ],
+   "bracket_height": "assumed by fixture_check",
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    19.913,
+    18.0,
+    52.087,
+    177.0
+   ],
+   "svg": ""
+  },
+  {
+   "side": "2_BOTTOM",
+   "corner": [
+    22.0,
+    22.0
+   ],
+   "thickness": 20.0,
+   "board": 0.2,
+   "zero_off_z": -0.5,
+   "clamp_zones": [
+    "S",
+    "S"
+   ],
+   "bracket_height": "assumed by fixture_check",
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    19.913,
+    18.0,
+    52.087,
+    177.0
+   ],
+   "svg": ""
+  }
+ ],
+ "in_the_bracket_corner": [
+  {
+   "side": "1_TOP",
+   "corner": [
+    15.0,
+    15.0
+   ],
+   "thickness": 20.5,
+   "board": 0.2,
+   "zero_off_z": 0.0,
+   "bracket_height": "assumed by fixture_check",
+   "ok": true,
+   "issues": [],
+   "bbox_bed": [
+    12.913,
+    11.0,
+    45.087,
+    170.0
+   ],
+   "svg": ""
+  },
+  {
+   "side": "2_BOTTOM",
+   "corner": [
+    15.0,
+    15.0
+   ],
+   "thickness": 20.0,
+   "board": 0.2,
+   "zero_off_z": 0.0,
+   "bracket_height": "assumed by fixture_check",
+   "ok": false,
+   "issues": [
+    {
+     "kind": "bracket",
+     "line": 483,
+     "what": "the bit (r1.59, cutting) runs 1.59 into the L-bracket's front arm (bed X0-100 Y0-15) with the tip at Z-8.52, 0.32 below its top Z-8.2; lines 483-950 (348 lines)"
+    },
+    {
+     "kind": "bracket",
+     "line": 483,
+     "what": "the bit (r1.59, cutting) runs 1.59 into the L-bracket's left arm (bed X0-15 Y0-100) with the tip at Z-8.52, 0.32 below its top Z-8.2; lines 483-492 (8 lines); the same again at line 887"
+    },
+    {
+     "kind": "bracket",
+     "line": 589,
+     "what": "the bit (r1.59, cutting) runs 0.08 into the L-bracket's left arm (bed X0-15 Y0-100) with the tip at Z-9.80, 1.60 below its top Z-8.2; lines 589-606 (14 lines); worst at line 593: 1.59 into it, tip Z-9.80; the same again at lines 703, 817"
+    }
+   ],
+   "bbox_bed": [
+    12.913,
+    11.0,
+    45.087,
+    170.0
+   ],
+   "svg": ""
+  }
+ ],
+ "note": "placement: the clamp zones and the spacer bars as clamps, the bracket as measured or assumed; bracket_at_its_most: the same with the bracket at BRACKET_MAX (the headers allow it with the bars in); zero_half_low: the same with each side touched off 0.5 under its face; in_the_bracket_corner is for the record: it is why the headers say not to use that corner"
+}

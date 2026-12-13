@@ -1,0 +1,462 @@
+{
+ "job": "set",
+ "stock": [
+  151.3,
+  86.0,
+  21.0
+ ],
+ "faced_after_top": 20.0,
+ "grid": 0.05,
+ "programs": [
+  "nc/set_on_oak_blocks/pad_caps_set_1_TOP.cnc",
+  "nc/set_on_oak_blocks/pad_caps_set_2_BOTTOM.cnc"
+ ],
+ "minutes": {
+  "top": 20.98,
+  "bottom": 49.09,
+  "top_cutting": 20.05,
+  "bottom_cutting": 46.6,
+  "with_tool_loads": 74.1,
+  "bottom_if_faced_round_the_caps": 82.38,
+  "note": "side 2 pockets each cap; facing the whole area round the caps to the centre cap underside instead (same skim area, same free cut) would take bottom_if_faced_round_the_caps"
+ },
+ "tool_loads": {
+  "top": [
+   20,
+   3,
+   20
+  ],
+  "bottom": [
+   20
+  ]
+ },
+ "caps_vs_step": {
+  "caps": [
+   {
+    "cap": 1,
+    "t": 4.3,
+    "overcut_face": 0.0009,
+    "overcut_underside": 0.0,
+    "left_on_face": -0.0,
+    "left_on_rim": 0.0251,
+    "left_on_rim_vertical": 0.0413,
+    "left_in_csk": 0.0043,
+    "left_underside": 0.0,
+    "thickness": 4.3,
+    "csk_mouth_d": 6.379,
+    "hole_through": true,
+    "ring_through": true,
+    "step_vs_formula": 0.001
+   },
+   {
+    "cap": 2,
+    "t": 4.3,
+    "overcut_face": 0.0009,
+    "overcut_underside": 0.0,
+    "left_on_face": -0.0,
+    "left_on_rim": 0.0251,
+    "left_on_rim_vertical": 0.0413,
+    "left_in_csk": 0.0043,
+    "left_underside": 0.0,
+    "thickness": 4.3,
+    "csk_mouth_d": 6.379,
+    "hole_through": true,
+    "ring_through": true,
+    "step_vs_formula": 0.001
+   },
+   {
+    "cap": 3,
+    "t": 4.3,
+    "overcut_face": 0.0009,
+    "overcut_underside": 0.0,
+    "left_on_face": -0.0,
+    "left_on_rim": 0.0251,
+    "left_on_rim_vertical": 0.0413,
+    "left_in_csk": 0.0043,
+    "left_underside": 0.0,
+    "thickness": 4.3,
+    "csk_mouth_d": 6.379,
+    "hole_through": true,
+    "ring_through": true,
+    "step_vs_formula": 0.001
+   },
+   {
+    "cap": 4,
+    "t": 4.3,
+    "overcut_face": 0.0009,
+    "overcut_underside": 0.0,
+    "left_on_face": -0.0,
+    "left_on_rim": 0.0251,
+    "left_on_rim_vertical": 0.0413,
+    "left_in_csk": 0.0043,
+    "left_underside": 0.0,
+    "thickness": 4.3,
+    "csk_mouth_d": 6.379,
+    "hole_through": true,
+    "ring_through": true,
+    "step_vs_formula": 0.001
+   },
+   {
+    "cap": 5,
+    "t": 4.3,
+    "overcut_face": 0.0009,
+    "overcut_underside": 0.0,
+    "left_on_face": -0.0,
+    "left_on_rim": 0.0253,
+    "left_on_rim_vertical": 0.0413,
+    "left_in_csk": 0.0043,
+    "left_underside": 0.0,
+    "thickness": 4.3,
+    "csk_mouth_d": 6.377,
+    "hole_through": true,
+    "ring_through": true,
+    "step_vs_formula": 0.001
+   },
+   {
+    "cap": 6,
+    "t": 4.3,
+    "overcut_face": 0.0009,
+    "overcut_underside": 0.0,
+    "left_on_face": -0.0,
+    "left_on_rim": 0.0253,
+    "left_on_rim_vertical": 0.0413,
+    "left_in_csk": 0.0043,
+    "left_underside": 0.0,
+    "thickness": 4.3,
+    "csk_mouth_d": 6.377,
+    "hole_through": true,
+    "ring_through": true,
+    "step_vs_formula": 0.001
+   },
+   {
+    "cap": 7,
+    "t": 5.3,
+    "overcut_face": 0.0009,
+    "overcut_underside": 0.0,
+    "left_on_face": -0.0,
+    "left_on_rim": 0.0253,
+    "left_on_rim_vertical": 0.0414,
+    "left_in_csk": 0.0043,
+    "left_underside": 0.0,
+    "thickness": 5.3,
+    "csk_mouth_d": 6.375,
+    "hole_through": true,
+    "ring_through": true,
+    "step_vs_formula": 0.001
+   }
+  ],
+  "worst": {
+   "over_top": 0.0009,
+   "over_bot": 0.0,
+   "left_flat": 0.0,
+   "left_rim": 0.0253,
+   "left_csk": 0.0043,
+   "left_bot": 0.0,
+   "step_vs_formula": 0.001
+  }
+ },
+ "rapids": {
+  "side1_least_clearance": 3.0,
+  "side1_at_line": 141,
+  "side2_least_clearance": 2.6,
+  "side2_at_line": 90,
+  "within_0_3": 0,
+  "that_cut": 0,
+  "note": "straight lifts are not counted; every other rapid is measured against the wood as it is"
+ },
+ "load": {
+  "side1_max_mm3_a_turn": 0.11,
+  "side1_at": 33,
+  "side2_max_mm3_a_turn": 0.252,
+  "side2_at": 998,
+  "cap": 0.8
+ },
+ "shank": {
+  "side1": [],
+  "side2": []
+ },
+ "collet_nut_least_gap": {
+  "side1": Infinity,
+  "side2": 2.2
+ },
+ "deepest": {
+  "side1_from_the_raw_underside": 14.0,
+  "side2_above_the_tape": 1.6
+ },
+ "freeing": [
+  {
+   "at": "free level 1 of 3, 0.60 up from each cap underside, 2 turns",
+   "joined": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "free": [],
+   "loose_mm2": 0.0
+  },
+  {
+   "at": "free level 2 of 3, 1.20 up from each cap underside, 2 turns",
+   "joined": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "free": [],
+   "loose_mm2": 0.0
+  },
+  {
+   "at": "free level 3 of 3, 2.70 up from each cap underside, 4 turns",
+   "joined": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "free": [],
+   "loose_mm2": 0.0
+  },
+  {
+   "at": "end",
+   "joined": [],
+   "free": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "loose_mm2": 0.0
+  }
+ ],
+ "zero_off_audit": [
+  {
+   "side": "top",
+   "zero": "X+0.5",
+   "blank_off": 0.0,
+   "rapid_least_clearance": 2.6,
+   "holes_shut": [],
+   "rapid_meets_wood": false,
+   "wall_step_round_a_cap": 0.495,
+   "caps_thinner_by": 0.0,
+   "caps_free_at_end": true,
+   "loose_mm2": 0.0,
+   "joined_before_last_level": true,
+   "into_the_tape": 0.0
+  },
+  {
+   "side": "top",
+   "zero": "X-0.5",
+   "blank_off": 0.0,
+   "rapid_least_clearance": 2.6,
+   "holes_shut": [],
+   "rapid_meets_wood": false,
+   "wall_step_round_a_cap": 0.498,
+   "caps_thinner_by": 0.0,
+   "caps_free_at_end": true,
+   "loose_mm2": 0.0,
+   "joined_before_last_level": true,
+   "into_the_tape": 0.0
+  },
+  {
+   "side": "top",
+   "zero": "Y+0.5",
+   "blank_off": 0.0,
+   "rapid_least_clearance": 2.6,
+   "holes_shut": [],
+   "rapid_meets_wood": false,
+   "wall_step_round_a_cap": 0.498,
+   "caps_thinner_by": 0.0,
+   "caps_free_at_end": true,
+   "loose_mm2": 0.0,
+   "joined_before_last_level": true,
+   "into_the_tape": 0.0
+  },
+  {
+   "side": "top",
+   "zero": "Y-0.5",
+   "blank_off": 0.0,
+   "rapid_least_clearance": 2.6,
+   "holes_shut": [],
+   "rapid_meets_wood": false,
+   "wall_step_round_a_cap": 0.499,
+   "caps_thinner_by": 0.0,
+   "caps_free_at_end": true,
+   "loose_mm2": 0.0,
+   "joined_before_last_level": true,
+   "into_the_tape": 0.0
+  },
+  {
+   "side": "top",
+   "zero": "Z 0.5 low",
+   "blank_off": 0.0,
+   "rapid_least_clearance": 2.6,
+   "holes_shut": [],
+   "rapid_meets_wood": false,
+   "wall_step_round_a_cap": 0.0,
+   "caps_thinner_by": 0.5,
+   "caps_free_at_end": true,
+   "loose_mm2": 0.0,
+   "joined_before_last_level": true,
+   "into_the_tape": 0.0
+  },
+  {
+   "side": "top",
+   "zero": "Z 0.5 high",
+   "blank_off": 0.0,
+   "rapid_least_clearance": 2.6,
+   "holes_shut": [],
+   "rapid_meets_wood": false,
+   "wall_step_round_a_cap": 0.0,
+   "caps_thinner_by": 0.0,
+   "caps_free_at_end": true,
+   "loose_mm2": 0.0,
+   "joined_before_last_level": true,
+   "into_the_tape": 0.0
+  },
+  {
+   "side": "bottom",
+   "zero": "X+0.5",
+   "blank_off": 0.0,
+   "rapid_least_clearance": 2.6,
+   "holes_shut": [],
+   "rapid_meets_wood": false,
+   "wall_step_round_a_cap": 0.495,
+   "caps_thinner_by": 0.0,
+   "caps_free_at_end": true,
+   "loose_mm2": 0.0,
+   "joined_before_last_level": true,
+   "into_the_tape": 0.0
+  },
+  {
+   "side": "bottom",
+   "zero": "X-0.5",
+   "blank_off": 0.0,
+   "rapid_least_clearance": 2.6,
+   "holes_shut": [],
+   "rapid_meets_wood": false,
+   "wall_step_round_a_cap": 0.498,
+   "caps_thinner_by": 0.0,
+   "caps_free_at_end": true,
+   "loose_mm2": 0.0,
+   "joined_before_last_level": true,
+   "into_the_tape": 0.0
+  },
+  {
+   "side": "bottom",
+   "zero": "Y+0.5",
+   "blank_off": 0.0,
+   "rapid_least_clearance": 2.6,
+   "holes_shut": [],
+   "rapid_meets_wood": false,
+   "wall_step_round_a_cap": 0.499,
+   "caps_thinner_by": 0.0,
+   "caps_free_at_end": true,
+   "loose_mm2": 0.0,
+   "joined_before_last_level": true,
+   "into_the_tape": 0.0
+  },
+  {
+   "side": "bottom",
+   "zero": "Y-0.5",
+   "blank_off": 0.0,
+   "rapid_least_clearance": 2.6,
+   "holes_shut": [],
+   "rapid_meets_wood": false,
+   "wall_step_round_a_cap": 0.498,
+   "caps_thinner_by": 0.0,
+   "caps_free_at_end": true,
+   "loose_mm2": 0.0,
+   "joined_before_last_level": true,
+   "into_the_tape": 0.0
+  },
+  {
+   "side": "bottom",
+   "zero": "Z 0.5 low",
+   "blank_off": 0.0,
+   "rapid_least_clearance": 2.6,
+   "holes_shut": [],
+   "rapid_meets_wood": false,
+   "wall_step_round_a_cap": 0.0,
+   "caps_thinner_by": 0.5,
+   "caps_free_at_end": true,
+   "loose_mm2": 0.0,
+   "joined_before_last_level": true,
+   "into_the_tape": 0.0
+  },
+  {
+   "side": "bottom",
+   "zero": "Z 0.5 high",
+   "blank_off": 0.0,
+   "rapid_least_clearance": 2.6,
+   "holes_shut": [],
+   "rapid_meets_wood": false,
+   "wall_step_round_a_cap": 0.0,
+   "caps_thinner_by": 0.0,
+   "caps_free_at_end": true,
+   "loose_mm2": 0.0,
+   "joined_before_last_level": true,
+   "into_the_tape": 0.0
+  },
+  {
+   "side": "bottom",
+   "zero": "Z 0.5 low, blank 0.1 thin",
+   "blank_off": -0.1,
+   "rapid_least_clearance": 2.6,
+   "holes_shut": [],
+   "rapid_meets_wood": false,
+   "wall_step_round_a_cap": 0.0,
+   "caps_thinner_by": 0.6,
+   "caps_free_at_end": true,
+   "loose_mm2": 0.0,
+   "joined_before_last_level": true,
+   "into_the_tape": 0.0
+  },
+  {
+   "side": "bottom",
+   "zero": "blank 0.1 thick",
+   "blank_off": 0.1,
+   "rapid_least_clearance": 2.6,
+   "holes_shut": [],
+   "rapid_meets_wood": false,
+   "wall_step_round_a_cap": 0.0,
+   "caps_thinner_by": 0.0,
+   "caps_free_at_end": true,
+   "loose_mm2": 0.0,
+   "joined_before_last_level": true,
+   "into_the_tape": 0.0
+  },
+  {
+   "side": "bottom",
+   "zero": "Z 0.5 high, blank 0.1 thick",
+   "blank_off": 0.1,
+   "rapid_least_clearance": 2.6,
+   "holes_shut": [],
+   "rapid_meets_wood": false,
+   "wall_step_round_a_cap": 0.0,
+   "caps_thinner_by": 0.0,
+   "caps_free_at_end": true,
+   "loose_mm2": 0.0,
+   "joined_before_last_level": true,
+   "into_the_tape": 0.0
+  }
+ ],
+ "z1_text_rules": {
+  "faults": [],
+  "travel_off": []
+ },
+ "problems": [],
+ "ok": true
+}

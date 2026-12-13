@@ -1,0 +1,31 @@
+{
+ "program": "cnc/eye_back/stock_110.8x88/nc/cup/eye_back_cup_BOTTOM_2_vbit_cross_and_marks_T2.cnc",
+ "stretches": 603,
+ "points": 66749,
+ "marks": [
+  [
+   76.66,
+   53.57,
+   -4.68
+  ],
+  [
+   34.16,
+   53.57,
+   -4.68
+  ]
+ ],
+ "faced_bottom": 2.77,
+ "gouge_worst_mm": 0.002,
+ "points_over_0_05": 0,
+ "time": "eye_back_cup_BOTTOM_2_vbit_cross_and_marks_T2.cnc: 28.0 min",
+ "xy_range": [
+  13.6,
+  97.0,
+  14.2,
+  74.1
+ ],
+ "z_range": [
+  -15.17,
+  -0.77
+ ]
+}

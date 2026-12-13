@@ -1,0 +1,633 @@
+{
+ "version": "v3 (2026-12-09), polished 2026-12-10, Kai's wing list 2026-12-10 (metal base, blended servo housings, no taps), 8 mm out 2026-12-11, overnight list 2026-12-11 (5 mm alu cap, alu leaf and clamp, smoother hanger), parallel to eye 2026-12-11 (turns out to BETA_OUT: axis 9 out and 3 back, base turned 6, 25T on 23T), rack cut with T2 on its side + printed stand-in 2026-12-11, printed lower base layer option 2026-12-11, swing pinion hub grown 2026-12-13 (PINION_HUB: r 3.2 -> 5.3, fillet 0.5)",
+ "blades": [
+  {
+   "name": "leading",
+   "length_hers": 127.1,
+   "length": 100.0,
+   "width_hers": 16.5,
+   "width": 16.9,
+   "length_factor": 0.744,
+   "width_factor": 1.2,
+   "area_hers": 897.4,
+   "area": 820.5,
+   "mass_g": 4.34
+  },
+  {
+   "name": "middle",
+   "length_hers": 90.0,
+   "length": 100.0,
+   "width_hers": 14.6,
+   "width": 19.3,
+   "length_factor": 1.148,
+   "width_factor": 1.35,
+   "area_hers": 613.7,
+   "area": 802.0,
+   "mass_g": 4.24
+  },
+  {
+   "name": "lower",
+   "length_hers": 76.6,
+   "length": 100.0,
+   "width_hers": 13.0,
+   "width": 16.6,
+   "length_factor": 1.429,
+   "width_factor": 1.45,
+   "area_hers": 456.2,
+   "area": 708.3,
+   "mass_g": 3.74
+  }
+ ],
+ "parts": {
+  "blade_leading": {
+   "material": "6061 aluminium, 2.0 plate (Carvera Z1: T1 single-flute O 3.175; 1.0 follower pin hole, hand drilled at the T2 spot)",
+   "volume_mm3": 1608.3,
+   "size": [
+    100.0,
+    16.9,
+    2.0
+   ]
+  },
+  "blade_middle": {
+   "material": "6061 aluminium, 2.0 plate",
+   "volume_mm3": 1571.3,
+   "size": [
+    100.0,
+    19.3,
+    2.0
+   ]
+  },
+  "blade_lower": {
+   "material": "6061 aluminium, 2.0 plate",
+   "volume_mm3": 1384.0,
+   "size": [
+    100.0,
+    16.6,
+    2.0
+   ]
+  },
+  "cam_leading": {
+   "material": "6061 aluminium, 2.0 plate",
+   "volume_mm3": 1825.8,
+   "size": [
+    39.5,
+    35.5,
+    2.0
+   ]
+  },
+  "cam_middle": {
+   "material": "6061 aluminium, 2.0 plate",
+   "volume_mm3": 1568.7,
+   "size": [
+    36.2,
+    34.4,
+    2.0
+   ]
+  },
+  "cam_lower": {
+   "material": "6061 aluminium, 2.0 plate",
+   "volume_mm3": 1532.7,
+   "size": [
+    36.2,
+    34.4,
+    2.0
+   ]
+  },
+  "rack_plate": {
+   "material": "6061 aluminium, from the 10 mm plate offcut, cut on its side (README \"Rack\"): 1, stock face down: T1 skims the top (the tip line), T2 (30 deg V, 0.3 tip) cuts her gaps across the bar, overrunning both sides and both ends. 2, flipped: T1 the two notches (3.3 x 2.9, open at the back), the 5.0 faces and ends, freeing cut last, no tabs; deburr. Left: the same part, turned over",
+   "volume_mm3": 967.3,
+   "size": [
+    10.0,
+    24.0,
+    5.0
+   ]
+  },
+  "rack_print": {
+   "material": "PLA, printed flat, the stand-in for the metal rack (2026-12-11): its outline is the old 12 deep plate, flanks thinned 0.05, slotted bolt holes; set it against the 16T with paper (README \"Rack\"). Left: the same part, turned over",
+   "volume_mm3": 1166.9,
+   "size": [
+    11.9,
+    23.9,
+    5.0
+   ]
+  },
+  "cassette_spacer": {
+   "material": "PLA, printed flat; 5.0 +-0.05, measure it; two M3 heat-set inserts pressed in from its top",
+   "volume_mm3": 987.0,
+   "size": [
+    9.2,
+    24.0,
+    5.0
+   ]
+  },
+  "cassette_clamp": {
+   "material": "6061 aluminium, 5 plate faced to 3.0, one setup from the top (Kai, 2026-12-11: \"as many things as possible ... on the CNC\"): T1 the two 3.4 holes (peck plunges), T3 their 90 deg countersinks, T1 the outline, freeing cut last. The printed one is the same shape, a drop-in",
+   "volume_mm3": 580.2,
+   "size": [
+    9.2,
+    24.0,
+    3.0
+   ]
+  },
+  "block": {
+   "material": "oak, milled (Z1), 20 thick",
+   "volume_mm3": 11046.6,
+   "size": [
+    58.6,
+    33.5,
+    20.0
+   ]
+  },
+  "leaf_alu": {
+   "material": "6061 aluminium, 5 plate faced to 3.6, one setup from the top (Kai, 2026-12-11): T1 the 4.1 sleeve bore (helical, the brass sleeve must turn freely in it) and the 12.4 window over the servo, the three 3.4 holes and T3 their 90 deg countersinks, the 41 x 16 outline last, freeing cut last",
+   "volume_mm3": 1719.8,
+   "size": [
+    41.0,
+    16.0,
+    3.6
+   ]
+  },
+  "cap": {
+   "material": "6061 aluminium, 5 plate, its own faces (Kai, 2026-12-11: \"maybe 5mm aluminium instead\"): two setups. 1, top face down: T1 the two square nut pockets 6.5 x 1.9 and their blind 3.4 holes 3.0 deep, the 2.0 lightening pocket. 2, flipped: T3 the 1.0 top chamfer, T2 the fan engraving (optional), T1 the outline, freeing cut last. Two DIN 562 M3 nuts set in the pockets with Loctite 638",
+   "volume_mm3": 5629.8,
+   "size": [
+    58.6,
+    33.5,
+    5.0
+   ]
+  },
+  "cap_oak": {
+   "material": "oak, milled (Z1), 7 thick: the old front cap, a drop-in fallback for the aluminium one",
+   "volume_mm3": 10619.1,
+   "size": [
+    58.6,
+    33.5,
+    7.0
+   ]
+  },
+  "sector": {
+   "material": "PLA, printed flat on its underside (teeth and arm on the bed), no supports; its three blind holes are M3 heat-set insert seats (4.0), not tapped",
+   "volume_mm3": 7629.4,
+   "size": [
+    34.4,
+    12.5,
+    39.4
+   ]
+  },
+  "pinion24": {
+   "material": "PLA, printed gear face down, 100% infill, 5 walls (the hub grown 2026-12-13 after one snapped, README \"Swing pinion hub\")",
+   "volume_mm3": 2148.5,
+   "size": [
+    26.8,
+    26.9,
+    7.8
+   ]
+  },
+  "follower_sleeve": {
+   "material": "PETG, printed and reamed 2.1 (the design, Kai 2026-12-11: \"an M2 bolt with a printed thing on\"; brass tube 3.0 x 0.45 cut to 2.95 is the alternative); three per wing on M2 x 5 cap screws, heads ground to 1.6, the crests polished, shanks glued into the blades (Loctite 638); grease them",
+   "volume_mm3": 10.6,
+   "size": [
+    3.0,
+    3.0,
+    2.9
+   ]
+  },
+  "pinion16": {
+   "material": "PLA, printed; straight, 7 thick",
+   "volume_mm3": 1229.1,
+   "size": [
+    18.0,
+    18.0,
+    7.0
+   ]
+  },
+  "leaf": {
+   "material": "PLA, printed (posed as her leaf): the fallback for leaf_alu, the same shape",
+   "volume_mm3": 1719.8,
+   "size": [
+    42.4,
+    3.6,
+    20.2
+   ]
+  },
+  "base_frame": {
+   "material": "(the solid plate, kept as the assembly model and as a fallback if 10 mm turns up; it is made as the three-layer stack base_plate_top3 / mid2 / bot2 since 2026-12-11) 6061-T6 aluminium, the 10 plate faced to 6.95, one setup from the top (the stock's own face on the bed): T1 the two M2 counterbores, then T2 spots the two 2.2 holes and they are hand drilled with the plate still taped and clamped, BEFORE T1 cuts the servo window; T1 peck-plunges the 3.4 holes; the register pocket 0.90 deep, its width the measured mount + 0.10; the outline last. Nothing tapped. Left: its own part (the tongue back to its hanger), mirrored",
+   "volume_mm3": 9086.6,
+   "size": [
+    59.4,
+    38.9,
+    7.0
+   ]
+  },
+  "base_plate_top3": {
+   "material": "6061 aluminium, 3.0 sheet: the base plate stack's top layer (README \"Base plate stack\"); one setup from the top: T1 the two M2 counterbores 2.2 deep, the register pocket 0.90 deep (its width the measured mount + 0.10), T1 peck-plunges the five 3.4 and the 8.5, T2 spots the two 2.2, the servo window, the outline, freeing cut last",
+   "volume_mm3": 3839.9,
+   "size": [
+    59.4,
+    38.9,
+    3.0
+   ]
+  },
+  "base_plate_mid2": {
+   "material": "6061 aluminium, 2.0 sheet: the base plate stack's middle layer; one setup, every feature through: the five 3.4 and the 8.5, T2 spots the two 2.2, the servo window, the outline",
+   "volume_mm3": 2656.6,
+   "size": [
+    59.4,
+    38.9,
+    2.0
+   ]
+  },
+  "base_plate_bot2": {
+   "material": "6061 aluminium, 2.0 sheet: the base plate stack's bottom layer, the same cuts as the middle",
+   "volume_mm3": 2656.6,
+   "size": [
+    59.4,
+    38.9,
+    2.0
+   ]
+  },
+  "mount": {
+   "material": "6061-T6 aluminium, 10 plate, one setup from the front (rear face, the stock's own, on the bed); T1: the web step, the ear holes (peck plunges), the outline channel, then the T-slot entered from the foot at 0.2 a level with lubricant and a blow every 2, the windows, the freeing laps last. Nothing tapped",
+   "volume_mm3": 5280.7,
+   "size": [
+    31.5,
+    51.5,
+    10.0
+   ]
+  },
+  "cap_servo": {
+   "material": "oak, milled (Z1), 18.4 thick (a 20 offcut)",
+   "volume_mm3": 11741.9,
+   "size": [
+    37.3,
+    35.0,
+    19.5
+   ]
+  },
+  "spacers": {
+   "material": "PLA, printed",
+   "volume_mm3": 782.8,
+   "size": [
+    57.0,
+    9.0,
+    21.6
+   ]
+  },
+  "assembly_shim": {
+   "material": "PLA, printed flat; two, used only while assembling (README step 4), then pulled out",
+   "volume_mm3": 472.5,
+   "size": [
+    20.0,
+    14.0,
+    2.4
+   ]
+  },
+  "base_lower_print": {
+   "material": "PLA, 100% infill, printed flat: the plan (Kai, 2026-12-11: printed now, metal later) in place of base_plate_mid2 + bot2 under the 3.0 aluminium top (Kai, 2026-12-11); 3.95 thick so the stack is 6.95; holes and window 0.2 over, outline 0.1 in; washers under the hanger bolt heads, re-tighten after a day (README \"Base plate stack\"). Left: its own part, mirrored",
+   "volume_mm3": 5113.8,
+   "size": [
+    59.2,
+    38.7,
+    4.0
+   ]
+  }
+ },
+ "placement": {
+  "tilt_deg": 16.0,
+  "pivot_in": [
+   60.0,
+   166.0,
+   -36.0
+  ],
+  "turntable_axis_point": [
+   91.72,
+   131.0,
+   -45.1
+  ],
+  "turntable_axis_dir": [
+   0.2756,
+   0.0,
+   0.9613
+  ],
+  "beta_in": 172.5,
+  "swing": 157.5,
+  "mesh": {
+   "pinion24": 0.0,
+   "pinion16": 0.0
+  },
+  "beta_out": -7.5,
+  "beta_folded": 15.0,
+  "turntable_w": [
+   -33.0,
+   -35.0
+  ],
+  "base_turn": -6.0,
+  "swing_gear": {
+   "pinion": 25,
+   "sector": 23,
+   "module": 1.0,
+   "backlash": 0.15,
+   "tip_trim": 0.05,
+   "face": [
+    -1.0,
+    3.0
+   ],
+   "sector_teeth_deg": [
+    -12.0,
+    210.0
+   ]
+  },
+  "pinion_hub": {
+   "r_in": 3.0,
+   "r": 5.3,
+   "z0": -4.6,
+   "fillet": 0.5
+  },
+  "swing_servo_deg": {
+   "out": {
+    "beta": -7.5,
+    "right": 7.2,
+    "left": 172.8
+   },
+   "folded": {
+    "beta": 15.0,
+    "right": 27.9,
+    "left": 152.1
+   },
+   "in": {
+    "beta": 172.5,
+    "right": 172.8,
+    "left": 7.2
+   }
+  },
+  "servo_heading": 90.0,
+  "mount": {
+   "y": [
+    104.65,
+    114.65
+   ],
+   "x": [
+    31.2,
+    47.3
+   ],
+   "z": [
+    -51.08,
+    -0.8
+   ],
+   "web_y": [
+    104.65,
+    106.65
+   ],
+   "ear_bolts": [
+    [
+     36.5,
+     -5.5
+    ],
+    [
+     43.5,
+     -5.5
+    ]
+   ],
+   "hanger_foot_x": [
+    39.7,
+    58.0
+   ],
+   "hanger_bolts": {
+    "points": [
+     [
+      46.1,
+      106.65,
+      -47.67
+     ],
+     [
+      46.1,
+      112.65,
+      -47.67
+     ]
+    ],
+    "screws": [
+     "M3 x 14 socket head",
+     "M3 x 20 socket head"
+    ],
+    "tslot": {
+     "neck": 3.6,
+     "win_w": 7.0,
+     "win_h": 4.0,
+     "floors": [
+      3.0,
+      9.4
+     ],
+     "corner_r": 1.65
+    }
+   }
+  }
+ },
+ "drives": {
+  "swing": "MG90S under her leaf, a 25T m1 pinion on a 23T-equivalent half gear (24 centre distance, as hers): the turntable turns 25/23 of the servo; out (-7.5) to in (172.5) is 180 deg of turntable = 165.6 deg of servo, 7.2 spare at each end",
+  "spread": "MG90S in the oak block, her 16T m1 pinion (7 thick, straight) on her m1 rack (a 5.0 6061 bar in the cam stack, cut on its side with T2, the 30 deg V-bit): 85.94 deg of servo = 12 mm = folded to spread",
+  "rack_tool": {
+   "name": "T2",
+   "kind": "30 deg V-bit, 0.3 tip, single flute",
+   "tip": 0.3,
+   "half_angle": 15.0,
+   "cone": 5.36
+  },
+  "rack_v_margin": {
+   "root_land": 0.83,
+   "depth": 2.25,
+   "room_beside_cone": 0.53
+  },
+  "rack_print": {
+   "flank_thinned": 0.05,
+   "slot": {
+    "width": 3.4,
+    "plus_x": 0.25,
+    "minus_x": 0.4
+   }
+  }
+ },
+ "plates": {
+  "R": {
+   "side": "R",
+   "sheet_mm": [
+    150.0,
+    145.0,
+    2.0
+   ],
+   "parts_envelope_mm": [
+    129.3,
+    120.8
+   ],
+   "program_range_mm": [
+    132.5,
+    124.0
+   ],
+   "fits_z1_travel": true,
+   "least_gap_mm": 9.2,
+   "gap": 9.2,
+   "edge": 10.0,
+   "layout": {
+    "blade_leading": {
+     "rot_deg": 0,
+     "at": [
+      10.0,
+      10.0
+     ],
+     "size": [
+      100.0,
+      16.9
+     ]
+    },
+    "blade_middle": {
+     "rot_deg": 180,
+     "at": [
+      10.0,
+      29.73
+     ],
+     "size": [
+      100.0,
+      19.3
+     ]
+    },
+    "blade_lower": {
+     "rot_deg": 0,
+     "at": [
+      10.0,
+      49.81
+     ],
+     "size": [
+      100.0,
+      16.6
+     ]
+    },
+    "cam_leading": {
+     "rot_deg": 0,
+     "at": [
+      10.0,
+      73.81
+     ],
+     "size": [
+      39.5,
+      35.5
+     ]
+    },
+    "cam_middle": {
+     "rot_deg": 0,
+     "at": [
+      57.68,
+      96.44
+     ],
+     "size": [
+      36.2,
+      34.4
+     ]
+    },
+    "cam_lower": {
+     "rot_deg": 0,
+     "at": [
+      103.08,
+      67.75
+     ],
+     "size": [
+      36.2,
+      34.4
+     ]
+    }
+   },
+   "picture": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cad/wings/docs/plate-nest-R.png"
+  },
+  "L": {
+   "side": "L",
+   "sheet_mm": [
+    150.0,
+    150.0,
+    2.0
+   ],
+   "parts_envelope_mm": [
+    129.2,
+    125.6
+   ],
+   "program_range_mm": [
+    132.3,
+    128.7
+   ],
+   "fits_z1_travel": true,
+   "least_gap_mm": 9.2,
+   "gap": 9.2,
+   "edge": 10.0,
+   "layout": {
+    "blade_leading": {
+     "rot_deg": 180,
+     "at": [
+      10.0,
+      10.0
+     ],
+     "size": [
+      100.0,
+      16.9
+     ]
+    },
+    "blade_middle": {
+     "rot_deg": 0,
+     "at": [
+      10.0,
+      32.32
+     ],
+     "size": [
+      100.0,
+      19.3
+     ]
+    },
+    "blade_lower": {
+     "rot_deg": 0,
+     "at": [
+      10.0,
+      54.54
+     ],
+     "size": [
+      100.0,
+      16.6
+     ]
+    },
+    "cam_leading": {
+     "rot_deg": 0,
+     "at": [
+      10.0,
+      78.24
+     ],
+     "size": [
+      39.5,
+      35.5
+     ]
+    },
+    "cam_middle": {
+     "rot_deg": 0,
+     "at": [
+      57.55,
+      101.17
+     ],
+     "size": [
+      36.2,
+      34.4
+     ]
+    },
+    "cam_lower": {
+     "rot_deg": 0,
+     "at": [
+      102.95,
+      70.9
+     ],
+     "size": [
+      36.2,
+      34.4
+     ]
+    }
+   },
+   "picture": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cad/wings/docs/plate-nest-L.png"
+  }
+ },
+ "base_print": {
+  "t": 3.95,
+  "allow": 0.1
+ }
+}

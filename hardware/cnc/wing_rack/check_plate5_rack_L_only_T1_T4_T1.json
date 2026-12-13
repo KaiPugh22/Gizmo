@@ -1,0 +1,417 @@
+{
+ "program": "hardware/cnc/wing_rack/nc/plate5/rack_L_only_T1_T4_T1.cnc",
+ "route": "plate5",
+ "step": "rack",
+ "blank_mm": [
+  25.1,
+  61.1,
+  5.0
+ ],
+ "cut_zone": [
+  0.025,
+  12.025,
+  25.075,
+  49.075
+ ],
+ "estimate": "85 min of moves + 3 tool loads, about 1 min each; the Carvera's own estimate runs longer",
+ "coarse": {
+  "rapid_in_material": 0,
+  "rapid_down_below_Z1": 0,
+  "xy_rapid_below_Z2": 0,
+  "outside_cut_zone": 0,
+  "outside_blank_plus_facing": 0,
+  "deepest_Z": {
+   "T1": -5.3,
+   "T4": -5.3
+  },
+  "deepest_material_over_the_tip": {
+   "T1": 5.3,
+   "T4": 0.4417
+  },
+  "flute": {
+   "T1": 12.0,
+   "T4": 5.5
+  },
+  "collet_lowest_Z": 14.7,
+  "T1_full_slot_depth_max": [
+   0.2,
+   37355
+  ],
+  "T1_plunge_depth_max": 0.5,
+  "overcut_cells_0.02": 0,
+  "not_through_cells": 0,
+  "parts_free": true,
+  "loose_waste_pieces": 0
+ },
+ "fine_T4_per_gap": [
+  {
+   "gap": "left rack gap 1",
+   "y": 20.842,
+   "steps": 59172,
+   "width_max": 0.3658,
+   "width_max_at": [
+    8.385,
+    20.717,
+    -0.442
+   ],
+   "width_max_away_from_root_corners": 0.0695,
+   "width_max_away_at": [
+    7.936,
+    20.725,
+    -0.442
+   ],
+   "steps_over_0p08": 216,
+   "steps_over_0p08_away_from_root_corners": 0,
+   "feed_at_wide_steps": [
+    52,
+    95
+   ],
+   "material_per_mm_at_wide_steps_max": 0.338,
+   "material_per_mm_max_mm2": 0.338,
+   "load_max_width_x_feed_over_260": 0.0763,
+   "load_max_removal_per_mm_x_feed_over_260": 0.0738,
+   "load_max_removal_per_mm_x_feed_over_260_unaveraged": 0.082,
+   "steps_real_cut": 49056,
+   "steps_conventional": 0,
+   "conventional_fraction": 0.0,
+   "axial_depth_max": 0.4417,
+   "deepest_Z": -5.3,
+   "rapid_in_material": 0,
+   "overcut_cells": 137,
+   "overcut_max_mm": 0.005,
+   "left_cells": 57,
+   "left_max_mm": 0.005,
+   "hist": [
+    16716,
+    20844,
+    17112,
+    4260,
+    24,
+    0,
+    0,
+    84,
+    132,
+    0
+   ]
+  },
+  {
+   "gap": "left rack gap 2",
+   "y": 23.984,
+   "steps": 59184,
+   "width_max": 0.3658,
+   "width_max_at": [
+    8.385,
+    23.859,
+    -0.442
+   ],
+   "width_max_away_from_root_corners": 0.0695,
+   "width_max_away_at": [
+    7.936,
+    23.866,
+    -0.442
+   ],
+   "steps_over_0p08": 216,
+   "steps_over_0p08_away_from_root_corners": 0,
+   "feed_at_wide_steps": [
+    52,
+    95
+   ],
+   "material_per_mm_at_wide_steps_max": 0.338,
+   "material_per_mm_max_mm2": 0.338,
+   "load_max_width_x_feed_over_260": 0.0763,
+   "load_max_removal_per_mm_x_feed_over_260": 0.0738,
+   "load_max_removal_per_mm_x_feed_over_260_unaveraged": 0.082,
+   "steps_real_cut": 49044,
+   "steps_conventional": 0,
+   "conventional_fraction": 0.0,
+   "axial_depth_max": 0.4417,
+   "deepest_Z": -5.3,
+   "rapid_in_material": 0,
+   "overcut_cells": 136,
+   "overcut_max_mm": 0.005,
+   "left_cells": 58,
+   "left_max_mm": 0.005,
+   "hist": [
+    16740,
+    20820,
+    17124,
+    4260,
+    24,
+    0,
+    0,
+    84,
+    132,
+    0
+   ]
+  },
+  {
+   "gap": "left rack gap 3",
+   "y": 27.125,
+   "steps": 59196,
+   "width_max": 0.3658,
+   "width_max_at": [
+    8.385,
+    27.0,
+    -0.442
+   ],
+   "width_max_away_from_root_corners": 0.0695,
+   "width_max_away_at": [
+    7.936,
+    27.008,
+    -0.442
+   ],
+   "steps_over_0p08": 216,
+   "steps_over_0p08_away_from_root_corners": 0,
+   "feed_at_wide_steps": [
+    52,
+    95
+   ],
+   "material_per_mm_at_wide_steps_max": 0.339,
+   "material_per_mm_max_mm2": 0.339,
+   "load_max_width_x_feed_over_260": 0.0763,
+   "load_max_removal_per_mm_x_feed_over_260": 0.0738,
+   "load_max_removal_per_mm_x_feed_over_260_unaveraged": 0.082,
+   "steps_real_cut": 49056,
+   "steps_conventional": 0,
+   "conventional_fraction": 0.0,
+   "axial_depth_max": 0.4417,
+   "deepest_Z": -5.3,
+   "rapid_in_material": 0,
+   "overcut_cells": 138,
+   "overcut_max_mm": 0.005,
+   "left_cells": 57,
+   "left_max_mm": 0.005,
+   "hist": [
+    16752,
+    20844,
+    17100,
+    4260,
+    24,
+    0,
+    0,
+    84,
+    132,
+    0
+   ]
+  },
+  {
+   "gap": "left rack gap 4",
+   "y": 30.267,
+   "steps": 59184,
+   "width_max": 0.3658,
+   "width_max_at": [
+    8.385,
+    30.142,
+    -0.442
+   ],
+   "width_max_away_from_root_corners": 0.0695,
+   "width_max_away_at": [
+    7.936,
+    30.15,
+    -0.442
+   ],
+   "steps_over_0p08": 216,
+   "steps_over_0p08_away_from_root_corners": 0,
+   "feed_at_wide_steps": [
+    52,
+    95
+   ],
+   "material_per_mm_at_wide_steps_max": 0.339,
+   "material_per_mm_max_mm2": 0.339,
+   "load_max_width_x_feed_over_260": 0.0763,
+   "load_max_removal_per_mm_x_feed_over_260": 0.0732,
+   "load_max_removal_per_mm_x_feed_over_260_unaveraged": 0.082,
+   "steps_real_cut": 49068,
+   "steps_conventional": 0,
+   "conventional_fraction": 0.0,
+   "axial_depth_max": 0.4417,
+   "deepest_Z": -5.3,
+   "rapid_in_material": 0,
+   "overcut_cells": 138,
+   "overcut_max_mm": 0.005,
+   "left_cells": 57,
+   "left_max_mm": 0.005,
+   "hist": [
+    16716,
+    20856,
+    17112,
+    4260,
+    24,
+    0,
+    0,
+    84,
+    132,
+    0
+   ]
+  },
+  {
+   "gap": "left rack gap 5",
+   "y": 33.408,
+   "steps": 59184,
+   "width_max": 0.3658,
+   "width_max_at": [
+    8.385,
+    33.284,
+    -0.442
+   ],
+   "width_max_away_from_root_corners": 0.0695,
+   "width_max_away_at": [
+    7.936,
+    33.291,
+    -0.442
+   ],
+   "steps_over_0p08": 216,
+   "steps_over_0p08_away_from_root_corners": 0,
+   "feed_at_wide_steps": [
+    52,
+    95
+   ],
+   "material_per_mm_at_wide_steps_max": 0.339,
+   "material_per_mm_max_mm2": 0.339,
+   "load_max_width_x_feed_over_260": 0.0763,
+   "load_max_removal_per_mm_x_feed_over_260": 0.0732,
+   "load_max_removal_per_mm_x_feed_over_260_unaveraged": 0.082,
+   "steps_real_cut": 49056,
+   "steps_conventional": 0,
+   "conventional_fraction": 0.0,
+   "axial_depth_max": 0.4417,
+   "deepest_Z": -5.3,
+   "rapid_in_material": 0,
+   "overcut_cells": 138,
+   "overcut_max_mm": 0.005,
+   "left_cells": 58,
+   "left_max_mm": 0.005,
+   "hist": [
+    16716,
+    20868,
+    17088,
+    4272,
+    24,
+    0,
+    0,
+    84,
+    132,
+    0
+   ]
+  },
+  {
+   "gap": "left rack gap 6",
+   "y": 36.55,
+   "steps": 59184,
+   "width_max": 0.3658,
+   "width_max_at": [
+    8.385,
+    36.425,
+    -0.442
+   ],
+   "width_max_away_from_root_corners": 0.0695,
+   "width_max_away_at": [
+    7.936,
+    36.433,
+    -0.442
+   ],
+   "steps_over_0p08": 216,
+   "steps_over_0p08_away_from_root_corners": 0,
+   "feed_at_wide_steps": [
+    52,
+    95
+   ],
+   "material_per_mm_at_wide_steps_max": 0.338,
+   "material_per_mm_max_mm2": 0.338,
+   "load_max_width_x_feed_over_260": 0.0763,
+   "load_max_removal_per_mm_x_feed_over_260": 0.0734,
+   "load_max_removal_per_mm_x_feed_over_260_unaveraged": 0.082,
+   "steps_real_cut": 49080,
+   "steps_conventional": 0,
+   "conventional_fraction": 0.0,
+   "axial_depth_max": 0.4417,
+   "deepest_Z": -5.3,
+   "rapid_in_material": 0,
+   "overcut_cells": 138,
+   "overcut_max_mm": 0.005,
+   "left_cells": 54,
+   "left_max_mm": 0.005,
+   "hist": [
+    16716,
+    20700,
+    17232,
+    4296,
+    12,
+    12,
+    0,
+    84,
+    132,
+    0
+   ]
+  },
+  {
+   "gap": "left rack gap 7",
+   "y": 39.692,
+   "steps": 59172,
+   "width_max": 0.3665,
+   "width_max_at": [
+    8.385,
+    39.567,
+    -0.442
+   ],
+   "width_max_away_from_root_corners": 0.0695,
+   "width_max_away_at": [
+    7.936,
+    39.574,
+    -0.442
+   ],
+   "steps_over_0p08": 216,
+   "steps_over_0p08_away_from_root_corners": 0,
+   "feed_at_wide_steps": [
+    52,
+    95
+   ],
+   "material_per_mm_at_wide_steps_max": 0.3398,
+   "material_per_mm_max_mm2": 0.3398,
+   "load_max_width_x_feed_over_260": 0.0763,
+   "load_max_removal_per_mm_x_feed_over_260": 0.0731,
+   "load_max_removal_per_mm_x_feed_over_260_unaveraged": 0.082,
+   "steps_real_cut": 49056,
+   "steps_conventional": 0,
+   "conventional_fraction": 0.0,
+   "axial_depth_max": 0.4417,
+   "deepest_Z": -5.3,
+   "rapid_in_material": 0,
+   "overcut_cells": 138,
+   "overcut_max_mm": 0.005,
+   "left_cells": 58,
+   "left_max_mm": 0.005,
+   "hist": [
+    16740,
+    20832,
+    17088,
+    4272,
+    24,
+    0,
+    0,
+    84,
+    132,
+    0
+   ]
+  }
+ ],
+ "fine_T4": {
+  "gaps": 7,
+  "width_max": 0.3665,
+  "width_max_away_from_root_corners": 0.0695,
+  "steps": 414276,
+  "steps_over_0p08": 1512,
+  "steps_over_0p08_away_from_root_corners": 0,
+  "load_max": 0.0763,
+  "load_max_removal": 0.0738,
+  "load_max_removal_unaveraged": 0.082,
+  "conventional_fraction_max": 0.0,
+  "axial_depth_max": 0.4417,
+  "deepest_Z": -5.3,
+  "rapid_in_material": 0,
+  "overcut_max_mm": 0.005,
+  "left_max_mm": 0.005
+ },
+ "problems": [],
+ "picture": "hardware/cnc/wing_rack/sheet_plate5_rack_L_only_T1_T4_T1.png"
+}

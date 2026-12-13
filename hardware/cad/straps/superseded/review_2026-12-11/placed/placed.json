@@ -1,0 +1,304 @@
+{
+ "frame": "master band frame: x across the head (+ the wearer's right), y forward, z up, 0 on the band's centre line (48 above the canthus line); millimetres. The same frame as fusion_master.py and hardware/cad/wings/tools/scene.py",
+ "head": {
+  "A": 78.0,
+  "B": 99.0,
+  "C": 130.0,
+  "N": 3.0,
+  "band_z": 48.0
+ },
+ "band_ends": {
+  "source": "headband.py v3_plan (end_s 183.08 mm of arc from the forehead centre each way)",
+  "end_theta_deg": 115.55,
+  "slot_theta_deg": 111.95,
+  "slot_centre_R": [
+   74.25,
+   -37.61,
+   5.75
+  ],
+  "end_mid_R": [
+   72.24,
+   -43.4,
+   5.75
+  ],
+  "check_rearmost_band_point_in_assembly_v4": [
+   -74.13,
+   -44.06,
+   -7.5
+  ],
+  "check_expected_outer_corner": [
+   74.12,
+   -44.11
+  ]
+ },
+ "cross_pose": {
+  "rotation_columns": "plate x -> band, plate y -> band, plate z -> band (the columns of R)",
+  "R": [
+   [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   [
+    0.0,
+    0.141225,
+    0.989977
+   ],
+   [
+    0.0,
+    0.989977,
+    -0.141225
+   ]
+  ],
+  "origin": [
+   0.0,
+   -100.814,
+   5.75
+  ],
+  "matrix_4x4_plate_to_band": [
+   [
+    -1.0,
+    0.0,
+    -0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.141225,
+    0.989977,
+    -100.814416
+   ],
+   [
+    0.0,
+    0.989977,
+    -0.141225,
+    5.75
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "plate_frame": "strap_cross_v2.step as written: x across, y up the head, z 0..2.0 with z 2.0 the head side; origin = the middle of the elastic slots",
+  "touches_at_plate_point": [
+   0.0,
+   1.0
+  ],
+  "touches_at_band_height": 6.39,
+  "leans_forward_from_vertical_deg": 8.12,
+  "why": "tangent to the head 0.5 off it, its bar (the elastic) level with the band's elastic slots at z 5.75, and touching where the largest gap under the plate is least",
+  "placed_bbox_step": [
+   [
+    -27.25,
+    -104.27,
+    -18.79
+   ],
+   [
+    27.25,
+    -93.19,
+    45.35
+   ]
+  ],
+  "placed_bbox_from_R": [
+   [
+    -27.25,
+    -104.27,
+    -18.79
+   ],
+   [
+    27.25,
+    -93.19,
+    45.35
+   ]
+  ]
+ },
+ "plate_on_head": {
+  "head_side_gap_min": 0.51,
+  "head_side_gap_max": 7.11,
+  "note": "gaps of the head side to the head model, the plate touching 0.5 off at one point",
+  "points": {
+   "bar end, left": {
+    "gap_mm": 3.93,
+    "off_the_contact_mm": 21.0,
+    "rocks_before_it_touches_deg": 9.3
+   },
+   "bar end, right": {
+    "gap_mm": 3.93,
+    "off_the_contact_mm": 21.0,
+    "rocks_before_it_touches_deg": 9.3
+   },
+   "lobe corner, low left": {
+    "gap_mm": 6.82,
+    "off_the_contact_mm": 35.4,
+    "rocks_before_it_touches_deg": 10.1
+   },
+   "lobe corner, low right": {
+    "gap_mm": 6.82,
+    "off_the_contact_mm": 35.4,
+    "rocks_before_it_touches_deg": 10.1
+   },
+   "bottom edge, middle": {
+    "gap_mm": 1.96,
+    "off_the_contact_mm": 25.5,
+    "rocks_before_it_touches_deg": 3.3
+   },
+   "upright top corner": {
+    "gap_mm": 7.32,
+    "off_the_contact_mm": 40.9,
+    "rocks_before_it_touches_deg": 9.5
+   },
+   "upright top, middle": {
+    "gap_mm": 5.96,
+    "off_the_contact_mm": 39.0,
+    "rocks_before_it_touches_deg": 8.0
+   },
+   "eye hole": {
+    "gap_mm": 4.82,
+    "off_the_contact_mm": 28.8,
+    "rocks_before_it_touches_deg": 8.5
+   }
+  }
+ },
+ "fishing_eye_2": {
+  "model": "simple: feet 10 x 10 x 2.0 at the holes, posts, a bridge 2.0 thick standing 8.0 off the plate: opening 28.5 wide x 6.0 high (ASSUMED, measure the real eye)",
+  "loop_centre": [
+   0.0,
+   -106.4,
+   -12.14
+  ],
+  "cables_run_along": [
+   0.0,
+   0.1412,
+   0.99
+  ],
+  "hole_centres": [
+   [
+    21.25,
+    -103.43,
+    -12.56
+   ],
+   [
+    -21.25,
+    -103.43,
+    -12.56
+   ]
+  ]
+ },
+ "lengths": {
+  "overhead": {
+   "ribbon_plate_top_to_eye1": 203.5,
+   "cross_upper_slot_to_plate_top": 8.0,
+   "cross_upper_slot_to_eye1_loop": 211.5,
+   "eye1_loop": [
+    0.0,
+    92.22,
+    54.0
+   ],
+   "note": "worn length, centre line; add about 60 for the fold through the eye and the weave tail"
+  },
+  "round": {
+   "sides": {
+    "right": {
+     "ribbon": 75.4,
+     "band_slot_to_ribbon": 6.5,
+     "plate_edge_to_cross_slot": 16.5,
+     "band_slot_to_cross_slot": 98.4
+    },
+    "left": {
+     "ribbon": 75.4,
+     "band_slot_to_ribbon": 6.5,
+     "plate_edge_to_cross_slot": 16.5,
+     "band_slot_to_cross_slot": 98.4
+    }
+   },
+   "total_band_slot_to_band_slot": 206.8,
+   "note": "worn length, centre line, through the cross's two slots; the elastic is cut shorter by its stretch, plus a loop through each band slot"
+  }
+ },
+ "clearance_to_head": {
+  "cross_min": 0.84,
+  "fishing_eye_2_min": 4.55,
+  "overhead_ribbon_min": 0.34,
+  "round_ribbon_min": 0.44
+ },
+ "clearance_to_crown_parts": {
+  "cross": "no crown part within 40 mm",
+  "fishing_eye_2": "no crown part within 40 mm",
+  "overhead_ribbon": [
+   {
+    "part": "master/eye_back_cup (oak)",
+    "gap_mm": 0.36,
+    "at": [
+     5.0,
+     92.6,
+     54.6
+    ]
+   },
+   {
+    "part": "master/eye_back_wood (oak, CNC)",
+    "gap_mm": 13.93,
+    "at": [
+     10.0,
+     92.6,
+     54.6
+    ]
+   },
+   {
+    "part": "eye/Servo - upper lid",
+    "gap_mm": 16.75,
+    "at": [
+     10.0,
+     92.6,
+     54.6
+    ]
+   },
+   {
+    "part": "eye/Servo - pitch",
+    "gap_mm": 16.81,
+    "at": [
+     -4.0,
+     92.6,
+     54.6
+    ]
+   },
+   {
+    "part": "eye/Yaw drive :: Yaw crank (printed)",
+    "gap_mm": 17.67,
+    "at": [
+     -10.0,
+     92.6,
+     54.6
+    ]
+   },
+   {
+    "part": "eye/Yaw drive :: Horn (stock single-blade)",
+    "gap_mm": 18.62,
+    "at": [
+     -10.0,
+     92.6,
+     54.6
+    ]
+   }
+  ],
+  "round_ribbon": [
+   {
+    "part": "headband/assembly_v4 (no keystone, no flat under-eye arms)",
+    "gap_mm": 0.26,
+    "at": [
+     -70.4,
+     -43.0,
+     15.6
+    ]
+   }
+  ]
+ },
+ "files": {
+  "strap_cross_v2_placed.step": "the strap cross v2 solid (2.0 6061), placed on the back of the head",
+  "fishing_eye_2_placed.stl": "a simple model of the second fishing eye on the cross's outside face (sizes assumed)",
+  "strap_overhead_ref.stl": "reference ribbon 20 x 1.5: the overhead strap, from just above the cross over the crown to the first fishing eye on the eye cup",
+  "strap_round_ref.stl": "reference ribbon 20 x 1.5: the elastic round the head, both sides, from just past each band end to just past the cross's bar ends",
+  "frame": "all four in the master band frame, millimetres: insert at identity"
+ }
+}

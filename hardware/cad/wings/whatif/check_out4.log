@@ -1,0 +1,609 @@
+drive: least mu to lock {'leading': 0.119, 'middle': 0.238, 'lower': None}
+gears not truly in mesh at 0 poses
+rack, 2D over s [-0.25, 12.25]: {"poses": 51, "least_by_height": {"8.55": [0.1439, 0.25], "9.5": [0.1439, 0.25], "10.5": [0.1439, 0.25], "11.5": [0.1439, 0.25], "12.5": [0.1439, 0.25], "13.45": [0.1439, 0.25]}, "least_rack_0p14_toward_pinion": 0.0842, "in_mesh_heights": [8.55, 11.5, 13.45], "not_in_mesh": []}
+mech: 217 pairs, 0 clashing, 188 s
+  blade_leading        follower_leading        0.000  clash    0.000  fixed s=0.0
+  blade_lower          follower_lower          0.000  clash    0.000   s=0.0
+  blade_middle         follower_middle         0.000  clash    0.000   s=0.0
+  block                head_screws             0.000  clash   12.441  fixed s=0.0
+  block                pivot_spacers           0.000  clash    0.000  fixed s=0.0
+  block                rear_spacer             0.000  clash    0.000  fixed s=0.0
+  block                sector                  0.000  clash    0.000  fixed s=0.0
+  block                spread_servo            0.000  clash    0.000  fixed s=0.0
+  cam_leading          carriage_bolts          0.000  clash    0.000  fixed s=0.0
+  cam_leading          cassette_spacer         0.000  clash    0.000  fixed s=0.0
+  cam_lower            cassette_clamp          0.000  clash    0.000  fixed s=0.0
+  cam_lower            rack_plate              0.000  clash    0.000  fixed s=0.0
+  cam_middle           cassette_spacer         0.000  clash    0.000  fixed s=0.0
+  cam_middle           rack_plate              0.000  clash    0.000  fixed s=0.0
+  cap                  column_nuts             0.000  clash    0.000  fixed s=0.0
+  cap                  pivot_top_spacer        0.000  clash    0.000  fixed s=0.0
+  cap                  rear_spacer             0.000  clash    0.000  fixed s=0.0
+  column_nuts          column_screws           0.000  clash    0.000  fixed s=0.0
+  column_nuts          pivot_top_spacer        0.000  clash    0.000  fixed s=0.0
+  column_nuts          rear_spacer             0.000  clash    0.000   s=0.0
+  head_screws          spread_servo            0.000  clash    0.000  fixed s=0.0
+  pinion16             spread_servo            0.000  clash    2.388  slides s=0.0
+  pivot_bearings       pivot_washers           0.000  clash    0.000  fixed s=0.0
+  pivot_spacers        pivot_washers           0.000  clash    0.000  fixed s=0.0
+  pivot_top_spacer     pivot_washers           0.000  clash    0.000  fixed s=0.0
+  base_frame           cap_servo               0.000  clash    0.000  fixed t=0.0
+  base_frame           hanger_bolt_a           0.000  clash    0.000  fixed t=0.0
+  base_frame           hanger_bolt_b           0.000  clash    0.000  fixed t=0.0
+  base_frame           pad_plate               0.000  clash    0.000  fixed t=0.0
+  base_frame           side_plate              0.000  clash    0.000  fixed t=0.0
+  base_frame           swing_servo             0.000  clash    0.000  fixed t=0.0
+  cap_servo            leaf_screws             0.000  clash   75.280  fixed t=0.0
+  cap_servo            swing_servo             0.000  clash    4.780  fixed t=0.0
+  hanger_bolt_a        hanger_nut_a            0.000  clash    0.000  fixed t=0.0
+  hanger_bolt_b        hanger_nut_b            0.000  clash    0.000  fixed t=0.0
+  hanger_nut_a         pad_plate               0.000  clash    0.000  fixed t=0.0
+  hanger_nut_a         side_plate              0.000  clash    0.000  fixed t=0.0
+  hanger_nut_b         pad_plate               0.000  clash    0.000  fixed t=0.0
+  leaf                 leaf_screws             0.000  clash    0.000  fixed t=0.0
+  pad_plate            side_plate              0.000  clash    0.000  fixed t=0.0
+  pinion24             swing_servo             0.000  clash    0.992  fixed t=0.0
+  turntable_sleeve     leaf                    0.050  clash    0.000  turns on t=0.0
+  base_frame           leaf                    0.050  clash    0.000  fixed t=0.0
+  turntable_washer     leaf                    0.100  clash    0.000  turns on t=0.0
+  sector               pinion24                0.161  clash    0.000  turns on t=0.0
+  base_frame           leaf_screws             0.200  clash    0.000  fixed t=0.0
+  hanger_bolt_a        pad_plate               0.300  clash    0.000   t=0.0
+  hanger_bolt_a        side_plate              0.300  clash    0.000   t=0.0
+  hanger_bolt_b        pad_plate               0.300  clash    0.000   t=0.0
+  leaf                 swing_servo             0.316  clash    0.000  fixed t=0.0
+  sector               leaf                    0.400  clash    0.000  turns on t=0.0
+  leaf                 pinion24                0.400  clash    0.000  fixed t=0.0
+  hanger_bolt_a        hanger_bolt_b           0.500  clash    0.000   t=0.0
+  turntable_screw      leaf                    0.550  clash    0.000  turns on t=0.0
+  cap_servo            hanger_bolt_b           0.589  clash    0.000   t=0.0
+  turntable_washer     base_frame              0.750  clash    0.000  turns on t=0.0
+  sector               leaf_screws             0.800  clash    0.000   t=0.0
+  leaf_screws          pinion24                0.800  clash    0.000   t=0.0
+  turntable_screw      base_frame              1.500  clash    0.000  turns on t=0.0
+  hanger_bolt_b        hanger_nut_a            1.750  clash    0.000   t=0.0
+  cap_servo            hanger_bolt_a           1.873  clash    0.000   t=0.0
+  turntable_sleeve     base_frame              2.250  clash    0.000   t=0.0
+  turntable_sleeve     leaf_screws             2.433  clash    0.000   t=0.0
+  turntable_washer     leaf_screws             2.433  clash    0.000   t=0.0
+  pad_plate            swing_servo             2.600  clash    0.000   t=0.0
+  gears {'t': np.float64(0.0), 'sector_pinion24': (0.161, 0.0), 'rack_pinion16': (0.148, 0.0), 'in_mesh_24': True, 'in_mesh_16': True}
+  gears {'t': np.float64(0.25), 'sector_pinion24': (0.162, 0.0), 'rack_pinion16': (0.148, 0.0), 'in_mesh_24': True, 'in_mesh_16': True}
+  gears {'t': np.float64(0.5), 'sector_pinion24': (0.162, 0.0), 'rack_pinion16': (0.148, 0.0), 'in_mesh_24': True, 'in_mesh_16': True}
+  gears {'t': np.float64(0.75), 'sector_pinion24': (0.162, 0.0), 'rack_pinion16': (0.148, 0.0), 'in_mesh_24': True, 'in_mesh_16': True}
+  gears {'t': np.float64(1.0), 'sector_pinion24': (0.161, 0.0), 'rack_pinion16': (0.148, 0.0), 'in_mesh_24': True, 'in_mesh_16': True}
+  gears {'t': np.float64(1.25), 'sector_pinion24': (0.161, 0.0), 'rack_pinion16': (0.145, 0.0), 'in_mesh_24': True, 'in_mesh_16': True}
+  gears {'t': np.float64(1.5), 'sector_pinion24': (0.161, 0.0), 'rack_pinion16': (0.144, 0.0), 'in_mesh_24': True, 'in_mesh_16': True}
+  gears {'t': np.float64(1.75), 'sector_pinion24': (0.161, 0.0), 'rack_pinion16': (0.145, 0.0), 'in_mesh_24': True, 'in_mesh_16': True}
+  gears {'t': np.float64(2.0), 'sector_pinion24': (0.161, 0.0), 'rack_pinion16': (0.147, 0.0), 'in_mesh_24': True, 'in_mesh_16': True}
+{
+ "01 Leading": {
+  "min_wall_distance_of_centre": 1.75,
+  "max": 1.768,
+  "slot_half_width": 1.75,
+  "follower_radius": 1.5,
+  "note": "681ZZ (3.0) rolling in her 3.5 slot",
+  "end_arc_centres": [
+   [
+    -5.839,
+    22.023
+   ],
+   [
+    -11.337,
+    2.456
+   ]
+  ]
+ },
+ "02 Middle": {
+  "min_wall_distance_of_centre": 1.75,
+  "max": 1.759,
+  "slot_half_width": 1.75,
+  "follower_radius": 1.5,
+  "note": "681ZZ (3.0) rolling in her 3.5 slot",
+  "end_arc_centres": [
+   [
+    -7.017,
+    19.125
+   ],
+   [
+    -9.48,
+    3.184
+   ]
+  ]
+ },
+ "03 Lower": {
+  "min_wall_distance_of_centre": 1.75,
+  "max": 1.752,
+  "slot_half_width": 1.75,
+  "follower_radius": 1.5,
+  "note": "681ZZ (3.0) rolling in her 3.5 slot",
+  "end_arc_centres": [
+   [
+    -8.706,
+    15.27
+   ],
+   [
+    -8.101,
+    4.567
+   ]
+  ]
+ }
+}
+crown: 108 poses, 56 s
+  master/eye_backplate_alu (2.0)                                    0.000  (side_plate at t 0.0)
+  master/arm_straight_R (2.0, as cut)                               0.013  (side_plate at t 0.0)
+  master/eye_saddle (master v20)                                    0.041  (side_plate at t 0.0)
+  master/hub_cover_R :: hub_cover_R (wood)                          0.367  (pad_plate at t 0.0)
+  master/arm_diagonal_R (2.0, as cut)                               1.200  (side_plate at t 0.0)
+  master/eye_back_wood (oak, CNC)                                   2.051  (side_plate at t 0.0)
+  master/stone_green :: cradle (PLA, traced seat)                   3.003  (block at t 0.145)
+  headband/assembly_v4 (no keystone, no flat under-eye arms)        3.959  (side_plate at t 0.0)
+  master/stone_green :: led_cover (wood, provisional)               4.885  (block at t 0.181)
+  master/stone_green :: stone green (reference)                     5.439  (block at t 0.157)
+  master/stone_green :: led_cap (PLA, provisional)                  5.855  (block at t 0.193)
+  master/eye_front (oak)                                            9.240  (pad_plate at t 0.0)
+  eye/Upper lid                                                    10.479  (side_plate at t 0.0)
+  head model                                                       10.851  (base_frame at t 0.0)
+  master/eye_back_cup (oak)                                        11.100  (side_plate at t 0.0)
+{
+ "joint": {
+  "R": {
+   "pairs": {
+    "hanger_bolt_a / hanger_bolt_b": [
+     0.5,
+     0.0
+    ],
+    "hanger_bolt_a / hanger_nut_a": [
+     0.0,
+     0
+    ],
+    "hanger_bolt_a / hanger_nut_b": [
+     3.058,
+     0.0
+    ],
+    "hanger_bolt_a / mount": [
+     0.3,
+     0.0
+    ],
+    "hanger_bolt_a / base plate": [
+     0.0,
+     0
+    ],
+    "hanger_bolt_b / hanger_nut_a": [
+     1.75,
+     0.0
+    ],
+    "hanger_bolt_b / hanger_nut_b": [
+     0.0,
+     0
+    ],
+    "hanger_bolt_b / mount": [
+     0.3,
+     0.0
+    ],
+    "hanger_bolt_b / base plate": [
+     0.0,
+     0
+    ],
+    "hanger_nut_a / hanger_nut_b": [
+     4.627,
+     0.0
+    ],
+    "hanger_nut_a / mount": [
+     0.0,
+     0.0
+    ],
+    "hanger_nut_a / base plate": [
+     3.158,
+     0.0
+    ],
+    "hanger_nut_b / mount": [
+     0.0,
+     0.0
+    ],
+    "hanger_nut_b / base plate": [
+     9.558,
+     0.0
+    ]
+   },
+   "nut_seat": {
+    "a": {
+     "height_above_floor": 0.156,
+     "contact_angle_deg": 25.1,
+     "sides_touching_when_pushed_0p03": 2,
+     "seated_on_both_fillets": true
+    },
+    "b": {
+     "height_above_floor": 0.156,
+     "contact_angle_deg": 25.1,
+     "sides_touching_when_pushed_0p03": 2,
+     "seated_on_both_fillets": true
+    }
+   },
+   "nut_cannot_turn": {
+    "a": true,
+    "b": true
+   },
+   "nut": "square M3, DIN 562, 5.5 x 1.8",
+   "window_w": 7.0,
+   "nut_diagonal": 7.78,
+   "tongue_seat": [
+    0.0,
+    0.0
+   ]
+  },
+  "L": {
+   "pairs": {
+    "hanger_bolt_a / hanger_bolt_b": [
+     0.5,
+     0.0
+    ],
+    "hanger_bolt_a / hanger_nut_a": [
+     0.0,
+     0
+    ],
+    "hanger_bolt_a / hanger_nut_b": [
+     3.058,
+     0.0
+    ],
+    "hanger_bolt_a / mount": [
+     0.3,
+     0.0
+    ],
+    "hanger_bolt_a / base plate": [
+     0.0,
+     0
+    ],
+    "hanger_bolt_b / hanger_nut_a": [
+     1.75,
+     0.0
+    ],
+    "hanger_bolt_b / hanger_nut_b": [
+     0.0,
+     0
+    ],
+    "hanger_bolt_b / mount": [
+     0.3,
+     0.0
+    ],
+    "hanger_bolt_b / base plate": [
+     0.0,
+     0
+    ],
+    "hanger_nut_a / hanger_nut_b": [
+     4.627,
+     0.0
+    ],
+    "hanger_nut_a / mount": [
+     0.0,
+     0.0
+    ],
+    "hanger_nut_a / base plate": [
+     3.158,
+     0.0
+    ],
+    "hanger_nut_b / mount": [
+     0.0,
+     0.0
+    ],
+    "hanger_nut_b / base plate": [
+     9.558,
+     0.0
+    ]
+   },
+   "nut_seat": {
+    "a": {
+     "height_above_floor": 0.156,
+     "contact_angle_deg": 25.1,
+     "sides_touching_when_pushed_0p03": 2,
+     "seated_on_both_fillets": true
+    },
+    "b": {
+     "height_above_floor": 0.156,
+     "contact_angle_deg": 25.1,
+     "sides_touching_when_pushed_0p03": 2,
+     "seated_on_both_fillets": true
+    }
+   },
+   "nut_cannot_turn": {
+    "a": true,
+    "b": true
+   },
+   "nut": "square M3, DIN 562, 5.5 x 1.8",
+   "window_w": 7.0,
+   "nut_diagonal": 7.78,
+   "tongue_seat": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "head_through_slot": {
+  "leading": {
+   "head_d": 3.3,
+   "slot_width": 3.5,
+   "area_outside_slot_mm2": 0,
+   "at_s": 0.0,
+   "passes": true
+  },
+  "middle": {
+   "head_d": 3.3,
+   "slot_width": 3.5,
+   "area_outside_slot_mm2": 0,
+   "at_s": 0.0,
+   "passes": true
+  },
+  "lower": {
+   "head_d": 3.3,
+   "slot_width": 3.5,
+   "area_outside_slot_mm2": 0,
+   "at_s": 0.0,
+   "passes": true
+  }
+ }
+}
+  past folded  0 deg:  5.74 to the crown (block / master/stone_green :: cradle (PLA, traced seat)), block-24T  3.66
+  past folded  1 deg:  5.89 to the crown (block / master/stone_green :: cradle (PLA, traced seat)), block-24T  3.35
+  past folded  2 deg:  6.03 to the crown (block / master/stone_green :: cradle (PLA, traced seat)), block-24T  3.06
+  past folded  3 deg:  6.19 to the crown (block / master/stone_green :: cradle (PLA, traced seat)), block-24T  2.79
+  past folded  4 deg:  6.18 to the crown (block / master/arm_straight_R (2.0, as cut)), block-24T  2.53
+  past folded  5 deg:  5.37 to the crown (cap / headband/assembly_v4 (no keystone, no flat under-eye arms)), block-24T  2.13
+  past folded  6 deg:  4.60 to the crown (cap / headband/assembly_v4 (no keystone, no flat under-eye arms)), block-24T  1.76
+  past folded  7 deg:  3.85 to the crown (cap / headband/assembly_v4 (no keystone, no flat under-eye arms)), block-24T  1.46
+  past folded  8 deg:  2.85 to the crown (cap / headband/assembly_v4 (no keystone, no flat under-eye arms)), block-24T  1.16
+  past folded 10 deg:  0.89 to the crown (cap / headband/assembly_v4 (no keystone, no flat under-eye arms)), block-24T  0.67
+{
+ "R": {
+  "hub_solid_valid": true,
+  "hub_volume_mm3": 6116.4,
+  "least_distance": 0.333,
+  "common_volume_mm3": 0.0,
+  "designed_gap": 0.3,
+  "underside_z": [
+   -9.8,
+   -10.36,
+   -10.93,
+   -11.49,
+   -12.06,
+   -12.62,
+   -13.19,
+   -13.76,
+   -14.32,
+   -14.89,
+   -15.45,
+   -16.02,
+   -16.59,
+   -17.15,
+   -17.72,
+   -18.28,
+   -18.79
+  ]
+ },
+ "L": {
+  "hub_solid_valid": true,
+  "hub_volume_mm3": 6116.4,
+  "least_distance": 0.333,
+  "common_volume_mm3": 0.0,
+  "designed_gap": 0.3,
+  "underside_z": [
+   -9.8,
+   -10.36,
+   -10.93,
+   -11.49,
+   -12.06,
+   -12.62,
+   -13.19,
+   -13.76,
+   -14.32,
+   -14.89,
+   -15.45,
+   -16.02,
+   -16.59,
+   -17.15,
+   -17.72,
+   -18.28,
+   -18.79
+  ]
+ }
+}
+{
+ "least_by_master": {
+  "master/eye_backplate_alu (2.0)": {
+   "part": "side_plate",
+   "t": 0.0,
+   "dist": 0.0
+  },
+  "master/arm_straight_L (2.0, as cut)": {
+   "part": "side_plate",
+   "t": 0.0,
+   "dist": 0.007
+  },
+  "master/eye_saddle (master v20)": {
+   "part": "side_plate",
+   "t": 0.0,
+   "dist": 0.039
+  },
+  "master/hub_cover_L :: hub_cover_L (wood)": {
+   "part": "pad_plate",
+   "t": 0.0,
+   "dist": 0.385
+  },
+  "master/arm_diagonal_L (2.0, as cut)": {
+   "part": "side_plate",
+   "t": 0.0,
+   "dist": 1.2
+  },
+  "master/eye_back_wood (oak, CNC)": {
+   "part": "side_plate",
+   "t": 0.0,
+   "dist": 2.051
+  },
+  "headband/assembly_v4 (no keystone, no flat under-eye arms)": {
+   "part": "side_plate",
+   "t": 0.0,
+   "dist": 3.954
+  },
+  "master/stone_yellow :: cradle (PLA, traced seat)": {
+   "part": "cap",
+   "t": 0.051,
+   "dist": 4.689
+  },
+  "master/stone_yellow :: led_cover (wood, provisional)": {
+   "part": "cap",
+   "t": 0.026,
+   "dist": 4.847
+  },
+  "master/stone_yellow :: led_cap (PLA, provisional)": {
+   "part": "cap",
+   "t": 0.026,
+   "dist": 5.856
+  },
+  "master/stone_yellow :: stone yellow (reference)": {
+   "part": "cap",
+   "t": 0.051,
+   "dist": 7.854
+  },
+  "master/eye_front (oak)": {
+   "part": "pad_plate",
+   "t": 0.0,
+   "dist": 9.24
+  },
+  "head model": {
+   "part": "base_frame",
+   "t": 0.0,
+   "dist": 10.851
+  },
+  "master/eye_back_cup (oak)": {
+   "part": "side_plate",
+   "t": 0.0,
+   "dist": 11.1
+  }
+ },
+ "pair_brep": [
+  {
+   "right_t": 1.0,
+   "left_t": 1.0,
+   "dist": 5.0,
+   "clash": 0.0,
+   "right": "blade_lower",
+   "left": "blade_leading"
+  },
+  {
+   "right_t": 1.5,
+   "left_t": 1.5,
+   "dist": 32.178,
+   "clash": 0.0,
+   "right": "blade_lower",
+   "left": "blade_leading"
+  },
+  {
+   "right_t": 2.0,
+   "left_t": 2.0,
+   "dist": 42.822,
+   "clash": 0.0,
+   "right": "blade_lower",
+   "left": "blade_leading"
+  },
+  {
+   "right_t": 2.0,
+   "left_t": 1.0,
+   "dist": 5.633,
+   "clash": 0.0,
+   "right": "blade_lower",
+   "left": "blade_leading"
+  },
+  {
+   "right_t": 2.0,
+   "left_t": 0.6,
+   "dist": 99.0
+  },
+  {
+   "right_t": 0.8,
+   "left_t": 0.8,
+   "dist": 16.881,
+   "clash": 0.0,
+   "right": "blade_leading",
+   "left": "blade_leading"
+  }
+ ],
+ "orders_point_cloud": {
+  "together": {
+   "least": 5.0,
+   "right_t": 1.0,
+   "left_t": 1.0
+  },
+  "left 0.1 behind the right": {
+   "least": 5.0,
+   "right_t": 1.1,
+   "left_t": 1.0
+  },
+  "right first, then left": {
+   "least": 5.63,
+   "right_t": 2.0,
+   "left_t": 1.0
+  },
+  "left 0.1 ahead of the right (not allowed)": {
+   "least": 0.06,
+   "right_t": 0.9,
+   "left_t": 1.0
+  },
+  "left first, then right (not allowed)": {
+   "least": 0.04,
+   "right_t": 0.9,
+   "left_t": 2.0
+  }
+ },
+ "offset": [
+  0.0,
+  21.0,
+  0.0
+ ],
+ "seconds": 376.6
+}
+{
+ "eye_opening_covered_spread": 0.254,
+ "view_blocked": {
+  "folded": {
+   "right wing": {
+    "right eye": 0.381,
+    "left eye": 0.0
+   },
+   "left wing": {
+    "right eye": 0.0,
+    "left eye": 0.401
+   },
+   "both wings": {
+    "right eye": 0.381,
+    "left eye": 0.401
+   }
+  },
+  "in": {
+   "right wing": {
+    "right eye": 0.56,
+    "left eye": 0.156
+   },
+   "left wing": {
+    "right eye": 0.135,
+    "left eye": 0.537
+   },
+   "both wings": {
+    "right eye": 0.59,
+    "left eye": 0.593
+   }
+  },
+  "spread": {
+   "right wing": {
+    "right eye": 0.615,
+    "left eye": 0.146
+   },
+   "left wing": {
+    "right eye": 0.168,
+    "left eye": 0.582
+   },
+   "both wings": {
+    "right eye": 0.738,
+    "left eye": 0.698
+   }
+  }
+ }
+}

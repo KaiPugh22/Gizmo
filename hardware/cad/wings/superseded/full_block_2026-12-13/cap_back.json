@@ -1,0 +1,135 @@
+{
+ "design": "three four-point stars from the band covers' star chart, T2 filled 0.45 deep",
+ "tool": "T2 30 degree V-bit, 0.3 tip",
+ "part_file": "step/block.step (as made: the boss floor at z 0)",
+ "view": "the boss floor seen from behind the head (her -z): canvas x = -(W x) - origin x, y = W y",
+ "points_inside": true,
+ "fills": [
+  [
+   [
+    41.9,
+    11.4
+   ],
+   [
+    41.107,
+    8.893
+   ],
+   [
+    38.6,
+    8.1
+   ],
+   [
+    41.107,
+    7.307
+   ],
+   [
+    41.9,
+    4.8
+   ],
+   [
+    42.693,
+    7.307
+   ],
+   [
+    45.2,
+    8.1
+   ],
+   [
+    42.693,
+    8.893
+   ]
+  ],
+  [
+   [
+    40.495,
+    3.922
+   ],
+   [
+    39.509,
+    2.377
+   ],
+   [
+    37.678,
+    2.295
+   ],
+   [
+    39.223,
+    1.309
+   ],
+   [
+    39.305,
+    -0.522
+   ],
+   [
+    40.291,
+    1.023
+   ],
+   [
+    42.122,
+    1.105
+   ],
+   [
+    40.577,
+    2.091
+   ]
+  ],
+  [
+   [
+    43.005,
+    -1.026
+   ],
+   [
+    42.827,
+    -2.368
+   ],
+   [
+    41.626,
+    -2.995
+   ],
+   [
+    42.968,
+    -3.173
+   ],
+   [
+    43.595,
+    -4.374
+   ],
+   [
+    43.773,
+    -3.032
+   ],
+   [
+    44.974,
+    -2.405
+   ],
+   [
+    43.632,
+    -2.227
+   ]
+  ]
+ ],
+ "part": "cap_back",
+ "mm_per_pixel": 0.05,
+ "pixels": [
+  244,
+  476
+ ],
+ "size_mm": [
+  12.2,
+  23.8
+ ],
+ "origin_in_part_frame": [
+  35.4,
+  -6.4
+ ],
+ "black_means_depth_mm": 1.0,
+ "white_means": "untouched surface (and everything outside the part)",
+ "mask_file": "cap_back_mask.png (255 = material, 0 = outside or a hole)",
+ "checks": {
+  "nearest_cut_to_edge_mm": 0.8,
+  "nearest_cut_to_hole_mm": 2.8,
+  "required_mm": 0.8,
+  "deepest_mm": 0.45,
+  "cut_area_mm2": 31.6
+ }
+}

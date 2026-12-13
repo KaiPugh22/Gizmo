@@ -1,0 +1,209 @@
+[
+ {
+  "lens": "Can it be put together and will it stay put? (assembly order, nuts, screw lengths, key access, register play, M2 follower)",
+  "verdict": "ok_with_notes",
+  "findings": [
+   {
+    "severity": "major",
+    "title": "The register pocket runs under the bolts and under the foot's inner end, so the hanger seats on a line outboard of the bolts and rocks inboard",
+    "evidence": "foot_pocket_face (wings.py:1267-1281) spans crown x FOOT_TONGUE[0]-end to FOOT_TONGUE[1]+end = 32.9-1.8 to 41.0+1.8 = 31.1..42.8 (wings.py:1000-1003), and the foot is x 31.7..50.0 (HANGER_FOOT_X, wings.py:996). The tongue is 0.9 deep in a 1.0 pocket, leaving 0.1 under it. I built mount('R') and base_frame_part() and moved the mount 0.02 down the plate normal (scratch contact.py). The overlap with the plate is 60.3 mm2, all at x 41.60..49.99, plus two slivers of about 0.1 mm2 each at x 31.69..32.30 where the pocket's R 1.65 corners leave metal under the foot's inner corners. At 0.12 down the tongue's bottom also touches (x 32.62..36.19 and 39.45..40.72; the neck splits it). The left wing (left.py) is the same: 75.9 mm2 outboard, the same two slivers. README.md:293 (140.7 mm2), README.md:616 and handoff line 106 ('flat over 10 x 18.3') are stale: they predate the pocket.",
+    "numbers": "bolts at x 38.1, 3.5 inboard of the bearing patch's inner edge (41.6). The inner support is about 0.2 mm2 in total and takes roughly 56% of the preload by moments (patch centroid about 45.8, slivers about 32.0). At 2 x 830 N (0.5 N\u00b7m each) that is about 900 N on 0.2 mm2, so the slivers crush. The hanger then tips about the 41.6 edge until the tongue's inner pad bottoms: 0.1 / 9.36 = 0.61 deg. Estimated about 1.1 mm at the wing (102 mm, the largest lateral distance from the joint, measured on step/wing_on_crown_*.step).",
+    "fix": "Make the tongue the seat: FOOT_TONGUE_DEPTH = 1.1 with FOOT_POCKET depth 1.0. The tongue's two pads (about 50 mm2, x 32.6..40.7) then straddle the bolts, and the outboard foot stands 0.1 clear. The window floors move 0.1 up with the hanger, and both screws still pass through their nuts by 1.15 or more. Then update README:293/616 and the handoff."
+   },
+   {
+    "severity": "major",
+    "title": "The tongue fit (0.05 a side) assumes the 10 mm stock is exactly 10.00; the hanger's y faces are the raw plate faces",
+    "evidence": "MOUNT_Y = (SIDE_Y[0], SIDE_Y[0] + MOUNT_STOCK) with MOUNT_STOCK 10.0 (wings.py:984-985). The pocket is MOUNT_Y +- FOOT_POCKET['clear'] 0.05 (wings.py:1002, 1275), so it is fixed at 10.10. The mount is cut with its rear face as the stock's own face (wings.py:985 comment). README:335 faces only the web step ('set the floor from the measured stock'), so the front face is raw too. I measured play by moving the mount in y: no overlap at +-0.05, contact at +-0.06 (contact.py).",
+    "numbers": "design clearance 0.05 a side, 0.10 in total. Rolled 6061 plate at 10 mm commonly runs +0.1 to +0.2 over nominal (general mill tolerance, not measured here). At 10.15 the tongue will not enter the 10.10 pocket. At 9.95 the y play doubles.",
+    "fix": "Cut the mount first, measure its thickness at the foot, and set the pocket width to that measured thickness + 0.10 when writing the base-plate CAM. Say so in README 'Making it' and in the base-plate notes."
+   },
+   {
+    "severity": "major",
+    "title": "M2 follower: fine in normal running, but a blade blocked while the fan servo stalls can load one follower past what the 1.9 mm glued shank and the M2 can carry (estimate)",
+    "evidence": "FOL_SCREW (2.0, 5.0), FOL_HEAD_TOP -3.1, FOL_SLEEVE z -3.05..-0.1 (wings.py:101-107), so the shank is in the 2.0 blade for 1.9 mm. Drive: MG90S, 16T m1 pinion, pitch radius 8 (wings.py:649, 1702). Rack force at stall: 0.216 N\u00b7m / 8 mm = 27 N at 6 V (22 N at 4.8 V; MG90S datasheet torque, not in the repo). The slot normal against the travel direction, from Wg.rib_angle and PEG (scratch load.py, same maths as wings_check.drive at wings_check.py:223-247): |n.y| = 0.095 for the leading at s 0, 0.090 for the middle, 0.047-0.065 for the lower. So with no friction, one blocked blade takes N = F/|n.y|.",
+    "numbers": "normal load on one follower with the servo stalled: leading 61-285 N, middle 126-299 N, lower 414-572 N (frictionless; leading at full spread with mu 0.1 is about 139 N). Capacity, lever from the sleeve's contact to the blade's underside about 1.6 (cam plate band -3.05..-0.1, +-0.5 float). M2 root area modulus 0.378 mm3. The screw bends at 151 N (8.8), about 236 N (12.9), about 106 N (A2 stainless). The 6061 hole wall: p_max = F/(d t) x (4 + 6a/t) = 9.05 F/3.8, which reaches about 400 MPa bearing yield at about 168 N (about 115 N if deburring leaves 1.5 of the 2.0). In normal running the blade drag is a few N: margin above 20x.",
+    "fix": "Use 12.9 alloy-steel M2 x 5, not A2. Deburr the 2.0 hole with no more than a light 0.1 chamfer. In firmware, detach or cut the fan servo's PWM shortly after each move, so a blocked fan does not hold stall torque on one follower. Accept that a hard jam may bend a follower, and that replacing one means heating the blade to break the 638."
+   },
+   {
+    "severity": "minor",
+    "title": "Nut seat: a real chamfered M3 nut bears on about 2.5-4 mm2 of the ledges, not 7.9; the README's '1-2 kN' preload would coin the ledges",
+    "evidence": "Neck 3.4 (TSLOT, wings.py:1008), so each ledge runs from u 1.7 to the nut flat at 2.75. check.json joint.nut_seat 7.88 mm2 models a sharp hex (wings_check.py:590-596). ISO 4032 M3 nuts are chamfered to a bearing face of dw >= 4.6 (typically about 5.0). The circular segments beyond u = 1.7 come to 1.27 mm2 a side at r 2.3 and 2.03 a side at r 2.5. README.md:326 assumes 1-2 kN of clamp.",
+    "numbers": "real bearing about 2.5-4.1 mm2. At 0.5 N\u00b7m (about 830 N): 200-330 MPa. At 1 kN or more it is above 6061-T6 compressive yield (about 275), so the ledges indent and the preload relaxes. Service tension is only about 21 N a bolt (README:325).",
+    "fix": "State a tightening torque of about 0.3 N\u00b7m in assembly step 10 (about 500 N, 120-200 MPa, still more than 20x the service load) and correct README:326. If square nuts are bought (DIN 562 M3, 5.5 square), they fit the 5.8 window and bear on about 3x the area."
+   },
+   {
+    "severity": "minor",
+    "title": "Nothing locates the nuts along y: 'the windows hold the nuts' is true only across the slot",
+    "evidence": "tslot_faces() cuts the windows through the whole 10 in y (wings.py:1131-1157, extruded in mount_part, wings.py:1192-1193). README.md:607 says 'The windows hold the nuts.' The screw tip catches the nut's countersink only within about +-0.4-0.5 of its axis. Order is forced: nut A must be in before bolt B, because bolt B's shank crosses window A at y 112.65 (gaps of 1.4 either side of the 3.0 shank). A screw already poking into a window blocks its nut from sliding in. README step 10 does nuts first, so it is right.",
+    "numbers": "nut A centred at y 106.65, 2.0 from the rear face. Nut B at 112.65, 2.0 from the front face. The centred nut's corners stand 1.0-1.18 proud of the face (built nut bb y 103.47 / 115.83, crownkey.py). Across the slot the nut has 5.8 - 5.5 = +-0.15.",
+    "fix": "Add one line to step 10: push nut A in until its back corner stands about 1 mm proud of the hanger's back face, and nut B until its front corner stands about 1 mm proud of the front face. Run M3 x 14 (A) first."
+   },
+   {
+    "severity": "minor",
+    "title": "Follower end play is set by hand, and M2 x 5 length tolerance can clamp the sleeve if the tip is set to the face as the README implies",
+    "evidence": "README.md:557-561 says push the screw up until 'its tip ends 0.1 under the visible face ... with 0.1 of end play'. The model has head top -3.1 to blade underside 0 = 3.1 against a 2.95 sleeve (wings.py:105-107), so 0.15 of end play, not 0.1. A glued, unthreaded screw has no stop, and ISO 4762 length tolerance at L 5 is +-0.24.",
+    "numbers": "with the tip set 0.1 under the face: end play = L - 1.9 - 2.95, from -0.09 (L 4.76, sleeve clamped and glued solid) to +0.39 (L 5.24).",
+    "fix": "Set end play, not tip position. Put a 0.1 shim (paper) between the sleeve and the blade, push up until the stack is snug, and let it cure. File the tip flush afterwards if it stands proud. Better still, fit the screw and sleeve dry and wick a small drop of 638 in from the visible face, so that squeeze-out from the hole's underside does not land on the sleeve's top end, 0.1 away."
+   },
+   {
+    "severity": "note",
+    "title": "Follower head spec is one-sided; +-0.1 is tighter than needed and achievable anyway",
+    "evidence": "FOL_HEAD 3.3 x 1.6 (wings.py:102-104). check.json head_through_slot passes at 3.3 in the 3.5 slot. Sleeve bore 2.1 (wings.py:105). Head-to-head 0.4 and block groove 0.3 (README:139-141, head_relief wings.py:479-492).",
+    "numbers": "working window about 2.8-3.4 mm diameter: under 3.5 to pass the slot with a little margin, and comfortably over the 2.1 bore so the sleeve has an end face to bear on. Filing the top 0.4 off a 2.0 head leaves the 1.5 hex socket about 0.6-1.0 deep, enough to turn it but not to torque it. Hand drill plus file plus calipers gets +-0.05-0.1 with care.",
+    "fix": "Write the spec as '\u00d83.0-3.4, check that it drops through a cut slot'. Hold the screw by a nut jammed on its thread, not by the thread in the chuck."
+   },
+   {
+    "severity": "note",
+    "title": "M3 socket head screws are a purchase, not on hand",
+    "evidence": "The joint uses 'M3 x %g socket head' (wings.py:1700, HANGER_SCREWS wings.py:1013). The fasteners memory lists only M3 countersunk plus M2/M2.5 caps. docs/handoff.md:163 already lists two M3 x 14, two M3 x 20 socket heads and four nuts to buy.",
+    "numbers": "2 x M3x14 + 2 x M3x20 socket heads, 4 x M3 nuts (both wings)",
+    "fix": "None needed beyond the buy list. A countersunk M3 cannot substitute: there is no countersink in the plate."
+   }
+  ],
+  "checked_ok": [
+   "Nut entry: window 5.8 wide x 4.4 tall (wings.py:1008) against a nut of 5.5 AF x 2.4. The roof's R 1.65 corners start at floor + 2.75, above the nut's 2.4, so the nut slides in from the face with its flats on the walls. Through-slot, deburr the edges (README:342).",
+   "Floor flat under the nut: the relief circles r 1.65 are centred at u +-4.32, v floor + 0.75 (wings.py:1152-1156). They cross the floor plane at u = +-2.85, outside the nut flats at +-2.75, so the nut sits flat. At the wall they cut only 0.09 below the floor and up to floor + 1.59.",
+   "Anti-rotation: across-flats at 5.8, the nut meets the walls after 6.0 deg (sharp 6.35 AC) to 15.2 deg (6.01 AC). It cannot spin under Loctite breakaway or tightening.",
+   "Screw lengths (v from the plate top; plate 6.95, FRAME_BLOCK z wings.py:989; head on the plate bottom at v -6.95): M3x14 tip at v 7.05, through nut A (3.0..5.4) by 1.65. M3x20 tip at v 13.05, through nut B (9.4..11.8) by 1.25. With the +-0.35/0.42 length tolerance, still 0.83 or more past. The tips sit in the 3.4 neck, which runs to v 15.8 (wings.py:1141), so neither bottoms. Bolt B crosses window A with 1.32 to nut A (check.json joint).",
+   "Hex key access with the whole wing built and the mount on the crown (access.py, crownkey.py): along each bolt axis, nothing comes within 3.34 (bolt B, the oak servo cap) or 4.62 (bolt A) for 0-15 mm below the head. Crown parts are 13 mm or more off the axis (infraorbital arm 13.3; head model 12-14.6). An L-key's long leg has 200 deg (B) and 260 deg (A) of free swing 3-15 below the head, more than the 60 deg needed per re-index. A 1/4-inch-hex bit holder (AC about 7.3) would hit the cap at bolt B, so use an L-key or a slim driver.",
+   "Assembly order agrees: README step 10 (README:600-607), 'Reaching the bolts' (README:313-314) and the handoff all make the joint last, from below, with the wing complete. The leaf screws being reachable only with the turntable off (README:320-322) is consistent with steps 8-9.",
+   "Taking it apart: two bolts out from below and the wing drops off. The nuts come out of the open windows. The joint is fully reversible. The only semi-permanent items in this lens are the 638 followers (heat about 250 C to release).",
+   "Y register: measured +-0.05 (no overlap at 0.05, contact at 0.06). Yaw about the plate normal through the tongue centre: contact between 0.6 and 0.7 deg, so +-0.65 deg, about +-1.2 mm at a 102 mm lever. That play applies only if the clamp friction slips.",
+   "X along the slope: the pocket ends (+-1.8) do not register. The real limit before friction is the bolt in the plate's \u00d83.4 hole (+-0.2, wings.py:1307) plus the nut in its window (+-0.15): +-0.35, a translation that does not grow at the tip.",
+   "Nuts proud of the faces by 1.0-1.18 stay 14 mm or more from every crown part in the current scene (crownkey.py). The joint pairs in check.json show no clashes.",
+   "Follower capture: if the 638 lets go, the screw can drop only about 0.3 before its head meets the blade below or the oak groove (README:139-141, wings.py:479-492), where those lie under the head. That last point is not verified at every fan angle."
+  ]
+ },
+ {
+  "lens": "CAN IT BE CUT on the Carvera Z1 with T1/T2/T4/T9/T12, at most two setups per part (mount 10, base plate 6.95, rack plate 5.0)",
+  "verdict": "ok_with_notes",
+  "findings": [
+   {
+    "severity": "major",
+    "title": "The four floor-corner reliefs can't be reached by a contour, and even plunged they leave a ridge under each nut",
+    "evidence": "Geometry from wings.py:1008 (TSLOT) and tslot_faces() wings.py:1131-1157. Relief centre at u = \u00b1(2.9 + 1.42) = \u00b14.32, v = floor + 0.75, R 1.65. I rasterised the slot at 0.005 mm in its own (u, v) plane and computed where the tool centre can go (scipy distance transform plus component labelling). Script: /private/tmp/claude-501/s/983004606397/scratchpad/joint_review/machining/m3.py. For T1, T12 and T9 the tool-centre space splits into 5 separate pieces: the neck and both windows form one, and each relief is its own. Each relief opens into its window only through a gap 1.59 tall at the wall line u = 2.9, which is narrower than every tool on hand except T4. T4's 5.5 flute can't reach the 10.3 depth. A T1 contour on the slot cuts only 1% of each relief. Uncut slot area with T1: 35.1 mm\u00b2 in total.",
+    "numbers": "Material left on window A's floor, height above the floor at distance u from the slot axis. The nut's bearing strip is u 1.7 to 2.75. (1) T1 contour only: 0.10 at u 2.0, 0.48 at 2.5, 0.86 at 2.75. (2) T1 contour plus the four reliefs plunged separately (\u00d83.3 x 10.3 each, on a 0.06 orbit): 0.10 at 2.0, 0.48 at 2.5, peak 0.60 at 2.6, 0.43 at 2.7. (3) Adding a T9 corner pass (relief plunges still needed): peak 0.19 at 2.7. Window B is the same. The flat floor and 7.88 mm\u00b2 of nut bearing that check.json (joint.nut_seat) and README:299-301 describe are not what the tools leave: the nut sits up to 0.6\u20130.86 high on two line contacts.",
+    "fix": "Smallest change: remove the reliefs from TSLOT. They can't be cut as part of the contour, and they are what makes the 1.63 and 1.73 walls thin. Model each floor corner as the R 1.5875 fillet T1 actually leaves, then re-run joint.nut_seat. The nut still slides in: lifted 0.86, its top is at 3.26 against the roof arc's 3.44 at u 2.75. If more seat is needed, add a T9 corner-clean pass to 10.3 deep. Measure T9's flute first: it is listed at 10.5 but that is a published figure, not measured (carvera-z1/docs/handoff.md:39,93). If the reliefs stay, program them as four separate peck-plunge holes, cut before the outline channel. They still leave the 0.60 ridge."
+   },
+   {
+    "severity": "major",
+    "title": "The T-slot neck and windows are a full-width slot 10.3 deep in 6061: the tool reaches, but chip packing could break T1",
+    "evidence": "Neck 3.4 (wings.py:1008) against T1's 3.175: 0.1125 clearance each side. The windows are 5.8 wide, so the tool centre has only 2.625 of travel and they are cut at more than 80% engagement too. The slot goes through the 10 stock (MOUNT_STOCK, wings.py:984) plus about 0.3 overcut = 10.3. T1's flute is 12 and it sticks out 20 (carvera-z1/docs/handoff.md:30, SKILL.md:37). The neck runs from v -2 to 15.8 (wings.py:1141-1143). Slot perimeter 78 mm, in-plane area 115.6 mm\u00b2 (m2.py).",
+    "numbers": "Cut 10.3 against 12 of flute, so 1.7 of flute stays above the stock and the collet nut clears it by 9.7. Engaged length over diameter 3.2; whole stick-out 6.3. At Makera's aluminium slot preset (12000 rpm, F500, 0.2 per level; feeds-and-speeds.md:57) that is about 52 levels, roughly 6 min (estimate). Chips have to climb 10 mm through a 0.11 gap. The cut is reachable; packed chips, not reach, are the failure mode.",
+    "fix": "Keep the README:336-339 plan: open the foot with the outline channel first and enter the neck sideways from it at each level. Add mist or lubricant on top of the air blast, at most 0.2 per level in the windows, and a retract with a blow every 2 mm or so of depth. If the nut seat allows it, widening the neck to 3.6 (0.21 per side) would ease chip escape. Don't split the slot across two setups: with no probe, a flip mismatch eats the window's 0.105-per-side margin against the nut's corners (5.8 window against at least 6.01 across corners, wings.py:1009)."
+   },
+   {
+    "severity": "minor",
+    "title": "The register pocket leaves a 0.57 lip at its inner end (0.68 on the left plate)",
+    "evidence": "foot_pocket_face() (wings.py:1267-1281) runs FOOT_POCKET end = 1.8 (wings.py:1002) past FOOT_TONGUE[0] = 32.9, which puts the pocket's inner end at crown x 31.10. That is 0.6 beyond the hanger's foot end at x 31.7. The plate's outline is the hull of the foot grown by 1.2 (wings.py:1236-1243, 1258). Measured in m5.py.",
+    "numbers": "Pocket wall to plate edge: 0.566 at crown x 31.10, y 106.25\u2013112.5 on the right; 0.677 on the left. The lip is 1.0 tall. It can be cut if the pocket goes in before the outline, but it is a fragile edge that will burr. Along the pocket's y sides the wall is 1.14.",
+    "fix": "Run the pocket's inner end out through the plate's edge. That end registers nothing (the hanger's y faces do the registering), and the T1 residue at the tongue's inner corner already reaches the inner face (next finding)."
+   },
+   {
+    "severity": "minor",
+    "title": "The register fit is 0.05 per side against the mount's own, unfaced stock thickness",
+    "evidence": "The pocket is 10.0 + 2 x 0.05 = 10.1 wide in y (FOOT_POCKET clear, wings.py:1002; wings.py:1275). The tongue's y faces are both of the mount stock's own faces: the rear face goes on the bed and the front face is never faced (wings.py:985; MATERIALS mount, wings.py:1567).",
+    "numbers": "0.10 total clearance. Commercial 10 mm 6061 plate commonly varies by \u00b10.1 or more (estimate, not measured), so a thick blank won't go in and a thin one doubles the yaw play.",
+    "fix": "Measure the mount blank before cutting the base plate, and cut the pocket to the measured thickness + 0.10. Make it a CAM parameter."
+   },
+   {
+    "severity": "minor",
+    "title": "The tongue's inside corners come out as R 1.59 fillets; harmless and no third setup needed",
+    "evidence": "The tongue is part of the hanger's in-plane profile (hanger_outline_pts, wings.py:1108-1114), so the freeing contour cuts it in the mount's single setup. Its two inside corners at x 32.9 and 41.0 are drawn sharp. At the inner end, the foot from x 31.7 to 32.9 is only 1.2/0.961 = 1.25 long along the plate, less than T1's 3.175 diameter.",
+    "numbers": "Inner end: T1 leaves a chamfer-like web from the foot's inner corner to the tongue's bottom corner, sagging about 0.2. It sits inside the pocket, which starts 0.6 crown-x before the foot's end and is 1.0 deep against the tongue's 0.9. Outer end: the fillet runs 1.59 along the plate against a pocket end 1.8/0.961 = 1.87 away, a 0.28 margin. The right tongue finger beside the neck is 1.32 x 0.9 x 10 and stiff.",
+    "fix": "None needed. Model the two R 1.5875 fillets so the checks see what gets cut."
+   },
+   {
+    "severity": "minor",
+    "title": "The \u00d82.2 servo-tab holes need T2 plus a hand drill, and the drilling has to happen on the bed",
+    "evidence": "tab_screws_local holes are \u00d82.2 through with a \u00d84.2 x 2.2 counterbore (wings.py:1300-1302). MATERIALS base_frame (wings.py:1565) says T1 cuts the holes, but T1 (3.175) can't cut \u00d82.2. T4: orbit 0.7 + shank radius 1.5875 = 2.29, which exceeds the counterbore's 2.1, and the flute top is only 0.45 above the counterbore floor at full depth, so the shank rubs the counterbore wall. T9 would be plunging a corn bit, which SKILL.md:168-172 rules out. README:351-352 has the right plan: counterbores, T2 spot, hand drill, all before the window is cut.",
+    "numbers": "Hole edge is 0.65 from the servo window; the counterbore breaks 0.35 into it. Taking the plate off the bed to hand-drill would make a second setup that has to be re-zeroed without a probe.",
+    "fix": "Correct the MATERIALS string. Drill the two \u00d82.2 by hand with the plate still taped and clamped (bit through into the spoilboard), then run the window. That keeps it one setup."
+   },
+   {
+    "severity": "note",
+    "title": "\u00d83.4 and \u00d83.2 holes milled with T1 are really plunges",
+    "evidence": "\u00d83.4 against T1 3.175 is a 0.11 orbit; \u00d83.2 on the rack plate is 0.0125 (RACK_HOLE_D, wings.py:137, which already says 'T1 plunge'). Both assume T1 is centre-cutting; I couldn't confirm that from the docs.",
+    "numbers": "The base-plate hanger bolt holes are 1.49 from the plate edge (both plates) and 0.35 from the pocket's y wall. The mount's ear holes are 2.1 and 3.0 from the web's edges, cut 8\u201310.3 down, where the step above is open. The rack holes are 1.4 from its y ends.",
+    "fix": "Peck-plunge with T1. Don't hand-drill the 1.49-edge holes: a wandering drill could break out of the edge."
+   },
+   {
+    "severity": "note",
+    "title": "The rack's T4 reach has a 0.2 margin on an unmeasured flute; facing to 5.0 \u00b10.03 has no probe",
+    "evidence": "Toothed edge cut 5.0 + 0.3 overcut = 5.3 deep against a listed 5.5 flute (wings.py:129, 593-594; carvera-z1/docs/handoff.md:32). A 3.175 shank 0.2 below the top would wipe ~1 wide tooth gaps. MATERIALS rack_plate (wings.py:1554) faces 10 down to 5.0 \u00b10.03.",
+    "numbers": "Margin 0.2. Holding \u00b10.03 thickness with tape under the part and a hand-set Z0 needs a measure-and-skim step (estimate).",
+    "fix": "Make README:250's 'measure T4's flute' a hard gate. Face 0.1 heavy, measure with calipers, then take a final skim."
+   }
+  ],
+  "checked_ok": [
+   "Setups. Mount: 1 setup, front up, rear stock face on tape (mount_flat, wings.py:1214-1218). Every feature is an in-plane profile or the 8.0 step down to the 2.0 web, so the tongue needs no third setup. Base plate: 1 setup from the top, stock face down: face 10 to 6.95 (FRAME_BLOCK z, wings.py:989, which is 6.95, not 7.0), then holes, window, 1.0 pocket, outline. Rack plate: 1 setup from the top: face to 5.0, T1 channel, T4 teeth, T1 holes, outline.",
+   "T1's reach in the mount: the deepest cut is 10.3 (through 10 + 0.3) against a 12 flute (carvera-z1/docs/handoff.md:30). The shank stays above the work and the collet nut passes 9.7 over the stock, matching README:342's clamp limit of 9 tall within 12 of a path.",
+   "Inside corners against T1's radius of 1.5875: KNEE_R 1.65 (wings.py:999), roof corners 1.65 (TSLOT relief, wings.py:1008), pocket and servo-window corners CORNER_R 1.65 (wings.py:84, 1280, 1305). Each leaves 0.0625, enough if the real tool is no bigger than 3.175 and runout is under 0.06. The hanger's outer face meets the rail block's side at a 154\u00b0 inside corner that is drawn sharp: T1 deviates from it by only 0.04.",
+   "The window's anti-rotation wall: the T1 contour leaves a straight wall at u 2.9 from floor + 1.59 to floor + 2.81, covering the drawn 1.59\u20132.75 band (m3.py).",
+   "Thin walls (m2.py): relief A- to the inner face 1.631, relief B- to the inner face 1.733, relief A+ to the foot 2.10, window A to window B 2.00, window A to relief B 2.07, neck to the tongue's right flank 1.32. The 1.63 and 1.73 walls are lens-shaped: under 2.0 only over about 2.2 mm (t \u2248 1.63 + s\u00b2/3.3), 10 tall and continuous with thicker metal at both ends. At 0.2 per level the side load is small, so I don't expect chatter or bending (estimate), provided the reliefs are plunged before the outline channel strips the outside. Without the reliefs, the windows sit at least 3.0 from any outside face.",
+   "Mount step: web region 678.9 mm\u00b2 against rail block 442.5 mm\u00b2, so about 236 mm\u00b2 is cleared 8.0 deep: roughly 1900 mm\u00b3, about 5 min of T1 adaptive (1.9 deep, 0.32 wide, F690; estimate).",
+   "Base plate holes by tool (m4.py): T1 gets the \u00d88.5 turntable hole (4.75 from the edge), the three \u00d83.4 leaf holes (4.2\u20139.8 from the edge, 3.45 or more from the window), the two \u00d83.4 hanger holes (1.49 from the edge, 6.0 apart, 0.35 inside the pocket), the \u00d84.2 x 2.2 counterbores, the servo window (4.78 from the edge, 0.875 from the pocket) and the 1.0 pocket (12.98 x 11.2 in plate-local x and y, R 1.65 corners). T2 spot plus hand drill: only the two \u00d82.2.",
+   "Rack plate: 12 x 24 x 5.0 (step/rack_plate.step). Tooth roots are R 0.4, as T4 leaves them. Two \u00d83.2 holes, 1.4 from the y ends and 3.0 from the back. The source's assert (wings.py:594) holds the cut within T4's listed flute.",
+   "No tool the owner lacks: nothing threaded (wings.py:110-113), no 1.0 bit required (the blades' 1.0 note in MATERIALS, wings.py:1549, is outside this joint), and the M3 thread mill (4 mm shank) isn't needed.",
+   "Workholding: all three parts are freed last, the through cuts go 0.3 into tape and spoilboard, and no tabs or nests are needed. The mount's tape footprint is 679 mm\u00b2 (the web outline)."
+  ]
+ },
+ {
+  "lens": "Is the redrawn hanger-to-base-plate joint strong and stiff enough? Measured from the built STEP/STL and wings.py geometry, with a 2D plane-stress FE of the hanger profile. Scratch scripts are in /private/tmp/claude-501/s/983004606397/scratchpad/joint_review/strength/: mass.py, com.py, contact2.py, sect.py, fe2.py, fe3.py, fe4.py, beams.py, stiff.py, nutarea.py.",
+  "verdict": "ok_with_notes",
+  "findings": [
+   {
+    "severity": "major",
+    "title": "The register pocket runs under the whole inner leg, so the inner leg never bears on the plate and the tightened joint cocks by 0.56 deg",
+    "evidence": "wings.py:1000-1002 sets FOOT_TONGUE (32.9, 41.0), FOOT_TONGUE_DEPTH 0.9 and FOOT_POCKET depth 1.0, end 1.8. wings.py:1272-1280 builds the pocket from crown x 31.1 to 42.8, but the foot spans x 31.7 to 50 (wings.py:995). I probed base_frame and mount in step/wing_on_crown_in.step 0.05 mm either side of the plate top (contact2.py). Plate material under the foot exists only from x 42.8 to 50: 61 mm2 on the right (the servo window takes 15 mm2 of it), 76 mm2 on the left. Everything from x 31.7 to 42.8 is over the pocket, and the tongue bottom is 0.1 above the pocket floor at x 33.5, 36 and 40. When the bolts (axis at u 0) are tightened, the plate turns until the inner end of the tongue (u -5.41) touches the pocket floor; the pivot is the strip's inner edge (u +4.89). The clamp then rests on one 10 mm line plus the outer strip. In fe2.py, with that line frictionless (S1, h 0.05), the inner leg acts as a lever: 988 MPa per kN of bolt tension at relief B (u -5.97, v 10.5), and the inner face moves 0.36 mm per kN. If the line sticks (S2/S3), this drops to 121-173 MPa per kN, which needs a friction coefficient of 0.22-0.26 (fine for dry Al on Al, not if greased).",
+    "numbers": "Cock = 0.1 / 10.3 = 0.0097 rad = 0.56 deg. Static tip offset 1.0 mm (in/spread tip 107 mm from the joint), 1.5 mm (folded tip 154 mm). Contact line reaction 0.39-0.45 of the total clamp. Inner-wall peak per kN of bolt tension: 988 MPa (slipping, nuts tilting), 188 MPa (slipping, rigid nuts), 121-173 MPa (sticking).",
+    "fix": "Make one face the defined seat. For example, pocket 0.90 deep with FOOT_TONGUE_DEPTH 0.95, so the tongue pads bottom right under the nuts and the outer strip stands 0.05 proud (fe4.py S6: no cock, all 2000 N on the tongue pads). Wall stress in the walls stays similar (190-330 MPa per kN), so this fixes the rocking and the dependence on a line contact, not the wall bending. If the geometry is left as drawn, keep the foot and pocket dry and degreased, and accept the 0.56 deg."
+   },
+   {
+    "severity": "major",
+    "title": "The 7.9 mm2 nut seat is 2-3 times smaller in practice, and a rigid nut puts 60-80% of its load on the outer ledge. That, not the walls, sets the torque.",
+    "evidence": "check.json joint.nut_seat a/b bearing 7.88 mm2 (wings_check.py:590-596) uses the sharp hex from nut() at wings.py:403, and README.md:300 repeats 7.9. An ISO 4032 / DIN 934 M3 nut has a chamfered bearing face, minimum bearing diameter 4.6 mm. nutarea.py intersects the hex, the bearing circle and the floor outside the 3.4 neck: 2.55 mm2 at dw 4.6, 4.06 at dw 5.0, 6.33 at dw 5.5, 7.94 for a sharp hex. In fe2.py, modelling the nuts as rigid (S3/S3b) splits each nut's load 60-80% to the outer ledge, because the inner ledge is about 10x more compliant: floor A in/out moves 220 / 19 um per kN under an equal split.",
+    "numbers": "Bolt tension at compressive yield on the outer ledge, worst case (dw 4.6, 1.28 mm2 per side, 0.8 share): 6061-T6 at 240 MPa min gives 384 N; 6061-O (55 MPa) 88 N; 1050-H14 (85-100 MPa) 136-160 N; 1050-O (about 30 MPa) 48 N. Torque T = K F d with K 0.2 and d 3 mm: T6 0.23 N.m, O 0.05 N.m, 1050-H14 0.08-0.10 N.m, 1050-O 0.03 N.m. With a flat-faced nut (7.94 mm2), T6 would allow 1.19 kN (0.71 N.m).",
+    "fix": "Tell the owner: at most 0.2 N.m for 6061-T6 (about 330 N per bolt nominal, 220-440 N over K 0.15-0.3; never above 0.25 N.m), with medium threadlocker because the preload is low. Confirm the stock is T6/T651 before cutting; on O-temper or 1050 the limit is finger tight (0.05 N.m or less) and a snag will dent the seat and the tongue. Square M3 nuts (DIN 562, 5.5 square) would raise the seat to 11.6 mm2 if bought. A 0.8-1.0 steel plate under the nut also fits: nut plus 1.0 still clears the roof corners, 5.53 wide at floor + 3.4. Change the check to model the chamfer."
+   },
+   {
+    "severity": "minor",
+    "title": "The outer leg beside window B is 3.44, not '6.9 or more', so the window-B net section is only 5.2 x 10",
+    "evidence": "sect.py cuts the built outline (mount_outline_xz('block'), wings.py:1160) square to the slot axis. Window B (v 10.25-10.5): inner leg [-7.69, -5.96] = 1.73, outer leg [5.93, 9.37] = 3.44. Window A (v 3.25-3.75): inner 1.70, outer 5.34. Over the slot (v 16.75): solid 14.9. The outer face is vertical at x 50 (wings.py:1003) while the slot axis leans 16 deg outboard, so the outer leg narrows going up. README.md:331 says 'the outer 6.9 or more'. wings.py:996-997 says the windows 'leave 2.0 of wall', but the walls measure 1.70 / 1.73. The task's 1.63 is not what the built geometry gives.",
+    "numbers": "Window B section: A 52.1 mm2, in-plane I 2481 mm4, out-of-plane I 434 mm4, torsion J 125 mm4. Window A: A 72.6, I 3235 / 605, J 388. Von Mises from external load at window B (beams.py, no Kt): 1 g 1.0 MPa, 3 g in any direction 9.2 MPa, 10 N snag at the tip in any direction 49 MPa (in) and 74 MPa (folded). Window B yields under about a 33 N tip snag folded, before Kt and preload.",
+    "fix": "Correct README.md:331 and the wings.py:996 comment to 1.70 / 1.73 (inner) and 3.44 / 5.34 (outer). No geometry change is needed for wearable loads."
+   },
+   {
+    "severity": "minor",
+    "title": "Preload bends the thin walls; it does not spread them noticeably, except when the inner leg slides",
+    "evidence": "fe2.py at h 0.05, plane stress, E 69 GPa, thickness 10, 1 kN per bolt. The peak is at the relief bulges: inner wall A 121-173 MPa per kN, outer wall A 134-188 MPa per kN (S2, S3, S3b), and up to 988 MPa per kN at inner wall B in the slipping, tilting-nut case S1. Each nut covers only about 5.2 of the 10 depth, and a thickness-5.2 run roughly doubles these figures, so the true local peak is about 1.0-1.9 times the t=10 figure. Window A widening is 3.5 um per kN when the foot sticks, 55 um per kN with rigid nuts and slipping, and 286 um per kN in S1.",
+    "numbers": "At the recommended 330 N per bolt: expected wall peak 40-60 MPa (55-110 with the depth factor); window widening 1-18 um, at most 0.09 mm in S1, still under the nut's 6.01 across corners (window 5.8 grows to 5.89). Only S1 at more than about 250 N per bolt reaches the 240 MPa yield, at relief B.",
+    "fix": "The torque limit above covers this. If more margin is wanted, cut the floor reliefs with T9 (2.0, R 1.0) instead of T1. The walls grow from about 1.7 to about 2.9, so bending stress falls about 3x. T9's reach through 10 mm needs checking, or cut it from both faces in the two allowed setups."
+   },
+   {
+    "severity": "note",
+    "title": "The 0.9 tongue under the full yaw moment: bearing is the limit, shear is not",
+    "evidence": "The tongue is split by the 3.4 neck. Pads at v -0.5 are [-5.40, -1.69] (3.71 long) and [1.71, 3.02] (only 1.31 long), each the full 10 deep (sect.py). Pocket clearance 0.05 in y (wings.py:1002). With a linear bearing pressure about the pad-length centroid (u0 -2.0, integral of (u - u0)^2 = 38.3 mm3), p_max = 5.02 T / (0.9 x 38.3) = 0.146 T (MPa, T in N.mm). Yaw about the plate normal (beams.py): 3 g at the CoM 155-190 N.mm; 10 N at the tip 1020 N.mm (in), 1537 N.mm (folded). Friction at 330 N per bolt with mu 0.3 holds about 1550 N.mm.",
+    "numbers": "Tongue taking the whole yaw: 3 g gives 28 MPa bearing; 10 N folded snag gives 224 MPa at h 0.9, about 290 MPa if edge breaks leave 0.7 of contact. Each pad carries 229 N; outer-pad root shear 229 / 13.1 = 17.5 MPa, inner pad 6 MPa. Yaw play if friction slips: 2 x 0.05 / 8.42 = 0.0119 rad = 0.68 deg total, so plus or minus 0.64 mm at the 107 mm tip and 0.92 mm at the 154 mm folded tip.",
+    "fix": "None needed on T6. At normal wearable loads the clamp friction carries the yaw; the tongue only takes over for a snag of about 10 N or more. Do not deburr the tongue edges by more than about 0.1."
+   },
+   {
+    "severity": "note",
+    "title": "Outside this joint, the bare 2.0 web under the ear is the weakest and most flexible section of the load path",
+    "evidence": "SIDE_T 2.0 (wings.py:977). The web is bare between the ear clamp (bolts at z -5.5, wings.py:983) and the rail block top (z -14 or lower, wings.py:991), section 16.1 x 2. Wing mass from the STEP solids and densities (com.py): 136.5 g (README says 145 g). CoM relative to the joint: 23 outboard, 41.8 forward (in pose); 38.3 outboard (folded). Stress (beams.py): 1 g 6.1 MPa, 3 g 21-24 MPa, 10 N tip snag 82-151 MPa. Tip stiffness (stiff.py, bare length 5.5 assumed, an estimate) per 1 N at the tip: 0.03-0.07 mm (in), up to 0.21 mm (folded, push in y). 75-80% of that is the web; the window sections give 0.03 mm or less. Under its own weight the tip moves 0.04 mm.",
+    "numbers": "The web yields (240 MPa) at about 16 N at the folded tip and about 24 N in pose; the joint sections take about twice that.",
+    "fix": "If one section is thickened, make it this web (2.0 to 3.0 cuts its stress about 2.25x). This only matters for snags; 3 g is 10x under yield."
+   }
+  ],
+  "checked_ok": [
+   "Wing mass and lever arms from the built geometry (com.py on step/wing_on_crown_*.step): 136.5 g with PLA as solid and 13.4 g per servo. 1 g moment about the joint is 55.9 N.mm forward plus 30.8 N.mm outboard (in pose), 51.3 N.mm (folded). Tip 107 mm from the joint (in/spread), 154 mm (folded).",
+   "Loads assumed: 3 g in any direction for a jolt or a sharp head turn. A 100 rad/s2, 10 rad/s yaw at about 0.16 m radius gives about 2.3 g, and the wing's own rotary inertia adds about 12 N.mm. For a doorway knock: 10 N at the tip in any direction, roughly a 1 kg-force brush; I also give the force that yields each section.",
+   "Joint clamp at 0.2 N.m (about 330 N per bolt): separation moment about 10F = 3.3 N.m out of plane; in plane, 2.6 N.m lifts the tongue line and 5.7 N.m lifts the strip. 3 g gives at most 0.19 N.m (more than 13x margin); a 10 N folded snag gives at most 1.54 N.m (holds). So the joint is held by clamp, not by the tongue, except for yaw from snags of about 10 N or more.",
+   "Bolts: 330 N on 5.03 mm2 is 66 MPa, trivial for 8.8/12.9. Socket head on the plate underside: 14.7 mm2 gives 22 MPa. Plate outer bearing strip about 6.5 MPa. The bolts shear only after 0.2 radial slip, and the tongue (0.05) bears first.",
+   "Bridge between window A's roof and floor B: cantilever ledge stress at most 80 MPa per kN when the ledges share load equally (fe2.py bridge_AB, away from the rigid-punch edge). The hanger over the slot (v 16.75, 14.9 x 10) is 1.2 MPa at 3 g and 9.4 MPa at a 10 N snag. The knee region is 15-18.6 wide (sect.py v 16-24) and carries no significant stress.",
+   "FE mesh convergence: h 0.1 to 0.05 changed wall peaks by 2-14% (fe2.py runs). The 'all'/'bridge_AB' maxima in the rigid-nut cases sit at the ledge edges (rigid-punch singularities) and are excluded.",
+   "The nut cannot turn: even the worst preload widening (0.09 mm) keeps the window at 5.89, under the 6.01 across corners.",
+   "Every number above is plane-stress FE or beam theory on the built profile. Kt at the reliefs is included only in the FE. The web's bare length (5.5 mm) and the friction cases are estimates, and are flagged as such where they appear."
+  ]
+ }
+]

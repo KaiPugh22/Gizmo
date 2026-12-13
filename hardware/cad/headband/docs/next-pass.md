@@ -1157,8 +1157,8 @@ sewn to the clamp plate, and the rib holes hold it along the arm. Nothing touche
 | constant | value | what |
 |---|---|---|
 | `ARM_SEW_HOLES` | `True` | `False` for the arms of 2026-12-01 without holes |
-| `ARM_SEW_D` | 1.4 | drawn. This printer makes holes about 0.2 small (the snap coupon: 4.2 / 4.5 / 4.8 drawn, 4.03 / 4.26 / 4.63 measured), so about 1.2, which a sewing needle with doubled thread wants |
-| `ARM_SEW_EDGE` | 1.2 | plastic kept round every hole, at the full 3.0 thickness, to any edge, step or other hole: three 0.4 perimeters |
+| `ARM_SEW_D` | 1.4 (**2.0 since 2026-12-10**, below) | drawn. This printer makes holes about 0.2 small (the snap coupon: 4.2 / 4.5 / 4.8 drawn, 4.03 / 4.26 / 4.63 measured), so about 1.2, which a sewing needle with doubled thread wants |
+| `ARM_SEW_EDGE` | 1.2 (**1.0 since 2026-12-10**) | plastic kept round every hole, at the full 3.0 thickness, to any edge, step or other hole: three 0.4 perimeters |
 | `ARM_SEW_PAD_V` | 4.0 | the clamp plate's pair, either side of the lash hole |
 | `ARM_SEW_PITCH` | 8.0 | the rib's stations, centred on the rib |
 
@@ -1236,6 +1236,73 @@ the hole cylinders, and every hole stands in 3.0 plastic.
   hole down the arm, not up under the pad.
 - The sleeve itself (fabric, pattern, the dome's and the snap's windows) is 3c, option A, and is not
   made or tried. Form the bend zones before the sleeve goes on.
+
+## Built 2026-12-10: bigger sewing holes
+
+Kai, 2026-12-10: "on the pet G arms, can you make the holes bigger? Because I don't think I could fit a
+sewing needle through there." The holes of 2026-12-01 (above) were Ø1.4 drawn, about 1.2 printed.
+
+**Now `ARM_SEW_D` = 2.0 drawn (about 1.8 printed, by the same 0.2 shrink as the snap coupon) and
+`ARM_SEW_EDGE` = 1.0** (was 1.4 and 1.2). The holes stay where they were (clamp plate pair, rib pairs),
+never in a spring, bend zone or land: the same solid-disc test, now r 2.0 (1.0 + 1.0) where it was r 1.9.
+
+### How the size was picked
+
+The aim was 2.2 drawn (about 2.0 printed), with the rule: keep 2.2 with the 1.2 edge if no arm loses a hole
+it has today; else drop the edge to 1.0 (not lower); if arms still lose holes, 2.0 drawn with the 1.0 edge.
+Every arm in every set, counted by `SEW_REPORT` (clamp plate / rib; no candidate was ever skipped by the
+solid test, the losses are all in the plan, where a rib too narrow for a pair takes one centre hole):
+
+| arm | set | 1.4 / 1.2 (was) | 2.2 / 1.2 | 2.2 / 1.0 | **2.0 / 1.0 (built)** |
+|---|---|---|---|---|---|
+| `pod_forehead` | `_petg` | 2 / 2 | 2 / 1 | 2 / 2 | **2 / 2** |
+| `pod_forehead` | `_pla` | 2 / 0 | 2 / 0 | 2 / 0 | **2 / 0** |
+| `pod_forehead` | `_petg_dry` | 2 / 2 | 2 / 1 | 2 / 1 | **2 / 1** |
+| `arm_rim` | all three | 2 / 2, 2 / 2, 2 / 4 | same | same | **same** |
+| `arm_infraorbital` | all three | 2 / 24 | 2 / 23 | 2 / 23 | **2 / 23** |
+| `pod_bias` | all three | 2 / 0 | 2 / 0 | 2 / 0 | **2 / 0** |
+| `arm_mastoid` | `_petg` / `_pla` | 2 / 6, 2 / 4 | same | same | **same** |
+| `arm_mastoid` | `_petg_dry` | 2 / 8 | 2 / 5 | 2 / 8 | **2 / 8** |
+
+2.2 / 1.2 lost holes on three arms, so the edge went to 1.0; 2.2 / 1.0 still lost two, and 2.0 / 1.0 loses
+the same two, so by the rule it is **2.0 / 1.0**. What is lost, each a pair that becomes one centre hole:
+
+- **`pod_forehead_{R,L}_petg_dry`** (the PETG plate): the one rib station's 2 rib holes
+  become 1. The arm is 9.9 mm wide there, which leaves the pair 1.45 off the centreline where it needs
+  1.5 (`_rib_sew`: r + edge / 2). The arm has 3 holes where it had 4 (the clamp pair plus one on the
+  rib's centreline).
+- **`arm_infraorbital_{R,L}`, every set**: the one station on the tip-end rib (the short one, s 127.5 to
+  138.2), where the arm is 9.8 mm wide: the pair would sit 1.38 off the centreline, needs 1.5, and becomes
+  one hole. 25 holes where it had 26.
+
+Nothing else moved. 2.2 / 1.0 would have given the same counts with a bigger hole; the rule asked for 2.0.
+
+### Files
+
+- `headband.py`: the two constants, with a pointer here. Before: `superseded/headband_before_sew_2mm.py`.
+- **STLs changed: the 27 arms** (`pod_forehead`, `arm_rim`, `arm_infraorbital`, `arm_mastoid` R and L,
+  and `pod_bias`, in `_petg`, `_pla` and `_petg_dry`) **and `assembly_preview`**. The other 18 STLs and
+  `v4_params.json` came out byte-identical. The old ones are in `stl/superseded/before_sew_2mm_2026-12-10/`.
+- `stl/placed_for_fusion/`: rebuilt by `next-pass/placed_for_fusion.py petg_dry` (the seven arms, the
+  under-eye pair and `assembly_v4`; `band_v4_long_display` byte-identical) and
+  `next-pass/formed_arm.py arm_infraorbital --mesh` (the two `_formed` meshes). Old ones in
+  `stl/placed_for_fusion/superseded/before_sew_2mm_2026-12-10/`. **In Fusion since 2026-12-11, unsaved on `EEG Headband v1` v13:** ten components swapped in place with `next-pass/fusion_reimport.py` (`pod_forehead_{R,L}`, `pod_bias`, `arm_rim_{R,L}`, `arm_mastoid_{R,L}`, `arm_infraorbital_{R,L}`, `assembly_v4`), every box 0.0000 off its file, timeline still 153 items, nothing unhealthy, visibility as before. The `_formed` pair is not in the document and never was, so it was left out. Kai said "Yes, save both" (2026-12-11, 02:24); the headband save was sent at 02:25:01, Fusion logged only "Workflow start: save", and seconds later he said "Stop. Just make changes to the master. You don't need to." Read as: leave the headband document alone and work in the master only. So nothing was saved or re-linked: `EEG Headband v1` is still v13 with the re-import unsaved in the open document, and the master (v23) links v13. Do not save the headband or move the link unless he asks again.
+- `under_eye_arms.py` still reports 148.9 mm, the electrode at (33, 87.7, −22), 0.80 N.
+
+### Plates, re-sliced the same day
+
+Same profiles as before (`a1_process_arms_nobrim`, `petg`, Textured PEI, flow 13, no brim, no support,
+no ironing). Every part's first layer is at z 0.2 over its whole footprint. The `_bbs` file is the one to print.
+
+| plate | was | now |
+|---|---|---|
+| `v4_arms_dry_petg_a1_bbs.gcode.3mf` (six `_petg_dry` arms, `pod_bias_petg`, 2 clips) | 1 h 22 m 27 s, 18.70 g | **1 h 22 m 15 s, 18.52 g** |
+| `v4_undereye_pair_petg_a1_bbs.gcode.3mf` (the two under-eye arms) | 50 m 10 s, 10.67 g | **50 m 44 s, 10.60 g** |
+| `v4_undereye_bias_petg_a1_bbs.gcode.3mf` (the pair and `pod_bias_petg`) | 54 m 48 s, 11.90 g | **55 m 22 s, 11.81 g** |
+| `v4_arms_dry_undereye_petg_a1_bbs.gcode.3mf` (the full set plus the pair) | 2 h 5 m 7 s, 29.27 g | **2 h 5 m 43 s, 29.01 g** |
+
+The old plates are in `print/superseded/*.PRE-SEW-2MM.*`. `v4_arms_dry_pla_a1` (the `_petg` arms in PLA)
+was not re-sliced: it was already stale, from 2026-12-04.
 
 ## Built 2026-12-01: band covers A, the hub covers' style
 

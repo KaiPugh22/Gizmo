@@ -1,0 +1,96 @@
+{
+ "T": 2.0,
+ "SLOT_W": 3.3,
+ "SEAT_D": 3.55,
+ "PIN_D": 3.45,
+ "FORK": [
+  3.4,
+  3.4,
+  2.45
+ ],
+ "INSIDE_R": 1.7,
+ "MID": {
+  "upper": 28.05,
+  "lower": 37.3
+ },
+ "HY": {
+  "upper": 14.5,
+  "lower": 23.0
+ },
+ "CRANK_R": 9.0,
+ "BOLT": {
+  "clr_d": 2.2,
+  "head_r": 1.9,
+  "head_h": 2.0,
+  "L": 4.0
+ },
+ "SOCK_PLATE_X": {
+  "upper": [
+   30.75,
+   32.75
+  ],
+  "lower": [
+   40.0,
+   42.0
+  ]
+ },
+ "YAW_C": [
+  36.0,
+  -12.0
+ ],
+ "YAW_CRANK_R": 9.2,
+ "YAW_PSI": 88.0,
+ "CRANK_Z": [
+  -12.4,
+  -10.4
+ ],
+ "WIN": {
+  "hub_r": 2.55,
+  "hw": 1.65,
+  "sock_end": 7.15,
+  "crank_end": -9.59,
+  "blade_trim": 6.0
+ },
+ "PIN_HOLE_D": 2.2,
+ "CRANK_BALL_D": 3.3,
+ "parts": {
+  "link_upper": {
+   "volume_mm3": 125.6,
+   "mass_g": 0.339,
+   "bridge_over_seat": 0.675,
+   "click_per_side": 0.075
+  },
+  "link_lower": {
+   "volume_mm3": 180.0,
+   "mass_g": 0.486,
+   "bridge_over_seat": 0.675,
+   "click_per_side": 0.075
+  },
+  "socket_upper": {
+   "volume_mm3": 80.82,
+   "mass_g": 0.218
+  },
+  "socket_lower": {
+   "volume_mm3": 80.82,
+   "mass_g": 0.218
+  },
+  "yaw_crank": {
+   "volume_mm3": 158.01,
+   "mass_g": 0.427
+  },
+  "click_pin_upper": {
+   "length": 6.75,
+   "slit_root_x": 31.25,
+   "click_from_root": 2.7,
+   "volume_mm3": 49.16,
+   "mass_g": 0.062
+  },
+  "click_pin_lower": {
+   "length": 6.75,
+   "slit_root_x": 40.5,
+   "click_from_root": 2.7,
+   "volume_mm3": 49.16,
+   "mass_g": 0.062
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "POS": {
+  "sector": [
+   60,
+   60
+  ],
+  "pinion24": [
+   100,
+   60
+  ],
+  "pinion16": [
+   140,
+   60
+  ],
+  "leaf": [
+   60,
+   112
+  ],
+  "cassette_spacer": [
+   115,
+   112
+  ],
+  "cassette_clamp": [
+   138,
+   112
+  ],
+  "assembly_shim_1": [
+   60,
+   150
+  ],
+  "assembly_shim_2": [
+   90,
+   150
+  ],
+  "spacers": [
+   125,
+   155
+  ]
+ },
+ "OVR": {
+  "sector": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "pinion24": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "pinion16": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "leaf": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid"
+  },
+  "cassette_spacer": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "cassette_clamp": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "assembly_shim_1": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "assembly_shim_2": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "spacers": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0"
+  }
+ },
+ "AT": [
+  121.0,
+  112.0
+ ],
+ "title": "Short plate 2026-12-10: right wing printed parts"
+}

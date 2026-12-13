@@ -1,0 +1,170 @@
+{
+ "POS": {
+  "back_cover": [
+   0,
+   0
+  ],
+  "core_pip": [
+   118,
+   0
+  ],
+  "eyeball": [
+   202,
+   0
+  ],
+  "board_hatch": [
+   118,
+   58
+  ],
+  "upper_lid": [
+   174,
+   58
+  ],
+  "lower_lid": [
+   174,
+   103
+  ],
+  "yaw_rod": [
+   0,
+   100
+  ],
+  "link_lower": [
+   56,
+   100
+  ],
+  "link_upper": [
+   70,
+   100
+  ],
+  "socket_upper": [
+   84,
+   100
+  ],
+  "socket_lower": [
+   84,
+   114
+  ],
+  "yaw_crank": [
+   0,
+   118
+  ],
+  "eyeball_pin_1": [
+   22,
+   124
+  ],
+  "eyeball_pin_2": [
+   22,
+   132
+  ],
+  "eyeball_pin_3": [
+   38,
+   124
+  ],
+  "eyeball_pin_4": [
+   38,
+   132
+  ],
+  "pivot_block": [
+   72,
+   128
+  ]
+ },
+ "OVR": {
+  "back_cover": {
+   "enable_support": "1",
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "sparse_infill_density": "25%",
+   "wall_loops": "3",
+   "sparse_infill_pattern": "gyroid",
+   "support_type": "tree(auto)",
+   "support_critical_regions_only": "1",
+   "top_shell_layers": "8"
+  },
+  "core_pip": {
+   "enable_support": "0",
+   "brim_type": "outer_only",
+   "brim_width": "5"
+  },
+  "eyeball": {
+   "enable_support": "0",
+   "brim_type": "outer_only",
+   "brim_width": "5"
+  },
+  "board_hatch": {
+   "enable_support": "0",
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "wall_loops": "3"
+  },
+  "upper_lid": {
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "brim_type": "outer_only",
+   "brim_width": "5"
+  },
+  "lower_lid": {
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "brim_type": "outer_only",
+   "brim_width": "5"
+  },
+  "yaw_rod": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "support_critical_regions_only": "1",
+   "support_type": "tree(auto)"
+  },
+  "link_lower": {
+   "enable_support": "0",
+   "brim_type": "outer_only",
+   "brim_width": "3"
+  },
+  "link_upper": {
+   "enable_support": "0",
+   "brim_type": "outer_only",
+   "brim_width": "3"
+  },
+  "socket_upper": {
+   "enable_support": "0",
+   "brim_type": "outer_only",
+   "brim_width": "3"
+  },
+  "socket_lower": {
+   "enable_support": "0",
+   "brim_type": "outer_only",
+   "brim_width": "3"
+  },
+  "yaw_crank": {
+   "enable_support": "0",
+   "brim_type": "outer_only",
+   "brim_width": "3"
+  },
+  "eyeball_pin_1": {
+   "enable_support": "0",
+   "brim_type": "outer_only",
+   "brim_width": "3"
+  },
+  "eyeball_pin_2": {
+   "enable_support": "0",
+   "brim_type": "outer_only",
+   "brim_width": "3"
+  },
+  "eyeball_pin_3": {
+   "enable_support": "0",
+   "brim_type": "outer_only",
+   "brim_width": "3"
+  },
+  "eyeball_pin_4": {
+   "enable_support": "0",
+   "brim_type": "outer_only",
+   "brim_width": "3"
+  },
+  "pivot_block": {
+   "enable_support": "0",
+   "brim_type": "outer_only",
+   "brim_width": "5"
+  }
+ },
+ "title": "Third Eye Small - printed parts for the CNC oak front (2026-12-06)"
+}

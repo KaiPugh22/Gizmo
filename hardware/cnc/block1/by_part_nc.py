@@ -238,7 +238,7 @@ def main():
         fa = os.path.join(OUT, "%02d_%s_TOP.cnc" % (k, n)); fb = os.path.join(OUT, "%02d_%s_BOTTOM.cnc" % (k, n))
         H.write_program(fa, A); H.write_program(fb, B)
         r = dict(part=n, top=os.path.basename(fa), bottom=os.path.basename(fb),
-                 safe_entries=[len([q for q in plA if q != "_patch"]), len([q for q in plB if q != "_patch"])],
+                 safe_entries=[len([q for q in plA if isinstance(q, int)]), len([q for q in plB if isinstance(q, int)])],
                  slowed=[len(slA), len(slB)], other_rapids_into_wood=[len(otA), len(otB)], air_passes_dropped=[airA, airB])
         report.append(r); print(r)
     json.dump(dict(order=order, block=[W, L, T], programs=report), open(os.path.join(OUT, "by_part.json"), "w"), indent=1)

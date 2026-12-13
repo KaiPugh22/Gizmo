@@ -1,0 +1,15 @@
+{
+ "upper socket (printed)": {
+  "kind": "sockU",
+  "least": 0.25,
+  "pose": {
+   "tl": -47.5,
+   "tu": 30.0
+  },
+  "at_lid_x_rho_theta": [
+   34.05,
+   11.13,
+   5.2
+  ]
+ }
+}

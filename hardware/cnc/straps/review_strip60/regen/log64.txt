@@ -1,0 +1,69 @@
+{
+ "program": "hardware/cnc/straps/review_strip60/regen/nc/strap_cross_v2_blank64x74_T3_T1.cnc",
+ "blank_mm": [
+  64.0,
+  74.0,
+  2.0
+ ],
+ "part_origin_on_blank": [
+  32.0,
+  29.25
+ ],
+ "holes_on_blank": [
+  [
+   10.75,
+   10.75
+  ],
+  [
+   53.25,
+   10.75
+  ]
+ ],
+ "time": "strap_cross_v2_blank64x74_T3_T1.cnc: 6.6 min",
+ "time_detail": "strap_cross_v2_blank64x74_T3_T1.cnc: 6.6 min\n  cut          6.2 min    94%      3360 mm     432 moves\n  plunge       0.0 min     1%         7 mm      15 moves\n  lift         0.1 min     2%        72 mm      11 moves\n  traverse     0.2 min     3%       211 mm       8 moves\n  descend      0.1 min     1%        45 mm      10 moves\n  not cutting: 0.4 min (6%)\n  per section (min: cut / everything else, lifts):\n      0.3    0.2 /   0.0      1  Countersink at X10.75 Y10.75 - in on a helix, then 8 circles, tip down 0.2 a circle to -1.\n      0.3    0.2 /   0.1      2  Countersink at X53.25 Y10.75 - in on a helix, then 8 circles, tip down 0.2 a circle to -1.\n      0.3    0.1 /   0.1      2  Holes - 2 x 3.4 bored through: helix r 0.1125, 0.10 a turn at F300, one full turn at the b\n      0.6    0.6 /   0.0      1  elastic slot, right, 24.6 x 4.0: ramps round it, 5 laps at F500, 0.15 left, then one climb\n      0.6    0.6 /   0.0      1  elastic slot, left, 24.6 x 4.0: ramps round it, 5 laps at F500, 0.15 left, then one climb \n      0.6    0.6 /   0.0      1  overhead slot, lower, 24.6 x 4.0: ramps round it, 5 laps at F500, 0.15 left, then one clim\n      0.6    0.6 /   0.0      1  overhead slot, upper, 24.6 x 4.0: ramps round it, 5 laps at F500, 0.15 left, then one clim\n      1.4    1.4 /   0.0      0  Outline - roughing to -1.5, 0.5 a lap, F500\n      0.5    0.5 /   0.0      0  Outline - freeing, lap down to -1.75\n      0.5    0.5 /   0.0      0  Outline - freeing, lap down to -2.00\n      0.9    0.9 /   0.0      0  Outline - freeing, lap down to -2.15\n      0.2    0.2 /   0.0      2  Outline - finishing lap, full depth, F1200, 10000 rpm\n",
+ "checks": {
+  "overcut_on_the_flat_plate_max_mm": 0.0,
+  "through_in_every_slot_hole_and_round_the_outline": true,
+  "metal_left_where_it_should_be_cut_max_mm": -0.15,
+  "pieces_left_on_the_tape": 2,
+  "piece_areas_mm2": [
+   2183.1,
+   1401.6
+  ],
+  "frame_touches_all_four_edges": true,
+  "frame_narrowest_web_mm_about": 1.5,
+  "clamp_zones": "X 0-11 and X 53-64, Y 50-74",
+  "clamp_zone_to_cutter_edge_min": 2.3,
+  "countersink_vs_design": {
+   "max_metal_left": 0.015,
+   "max_overcut": 0.063,
+   "note": "on a 0.1 grid a 45 deg cone reads up to about 0.07 either way"
+  },
+  "countersink_rim_dia_as_cut": [
+   6.51,
+   6.51
+  ],
+  "rapids_that_cut": 0,
+  "t3_shank_meets_metal": 0,
+  "deepest_cut": -2.15,
+  "zero_0_5_low_rapids_that_cut": 0,
+  "cutting_moves_span_x": [
+   3.01,
+   60.99
+  ],
+  "cutting_moves_span_y": [
+   3.01,
+   70.99
+  ],
+  "cutter_edge_span_x": [
+   1.42,
+   62.58
+  ],
+  "cutter_edge_span_y": [
+   1.42,
+   72.58
+  ]
+ },
+ "problems": [],
+ "picture": "hardware/cnc/straps/sim_strap_cross_v2.png"
+}

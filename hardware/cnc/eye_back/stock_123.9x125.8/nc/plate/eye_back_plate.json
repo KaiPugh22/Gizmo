@@ -1,0 +1,153 @@
+{
+ "block": [
+  123.9,
+  125.8,
+  21.5
+ ],
+ "faced_top": 0.5,
+ "faced_bottom": 0.5,
+ "top_inside": [
+  3.22,
+  5.94,
+  8.66,
+  11.38,
+  14.1
+ ],
+ "bottom_inside": [
+  2.867,
+  5.733,
+  7.35,
+  8.25,
+  8.6
+ ],
+ "tab": [
+  11.744999885559082,
+  12.744999885559082
+ ],
+ "outer_slot_top": 10.744999885559082,
+ "skin": 8.745,
+ "free": [
+  9.745,
+  10.745,
+  11.745
+ ],
+ "tabs": [
+  [
+   [
+    9.9,
+    64.05
+   ],
+   12.744999885559082
+  ],
+  [
+   [
+    110.2,
+    28.85
+   ],
+   12.744999885559082
+  ],
+  [
+   [
+    82.15,
+    105.10000000000001
+   ],
+   12.744999885559082
+  ],
+  [
+   [
+    55.300000000000004,
+    28.150000000000002
+   ],
+   12.744999885559082
+  ],
+  [
+   [
+    113.7,
+    75.45
+   ],
+   12.744999885559082
+  ],
+  [
+   [
+    37.5,
+    96.05000000000001
+   ],
+   12.744999885559082
+  ]
+ ],
+ "tool_loads": [
+  4,
+  3
+ ],
+ "drill_by_hand": [
+  {
+   "what": "front M2.5 x 20 pilot",
+   "d": 2.1,
+   "depth": 5.5,
+   "side": "top"
+  },
+  {
+   "what": "front M2.5 x 20 pilot",
+   "d": 2.1,
+   "depth": 5.5,
+   "side": "top"
+  },
+  {
+   "what": "front M2.5 x 20 pilot",
+   "d": 2.1,
+   "depth": 6.8,
+   "side": "top"
+  },
+  {
+   "what": "front M2.5 x 20 pilot",
+   "d": 2.1,
+   "depth": 6.8,
+   "side": "top"
+  },
+  {
+   "what": "front M2.5 x 10 pilot",
+   "d": 2.1,
+   "depth": 5.7,
+   "side": "top"
+  },
+  {
+   "what": "front M2.5 x 10 pilot",
+   "d": 2.1,
+   "depth": 5.7,
+   "side": "top"
+  },
+  {
+   "what": "back plate M2.5 x 8 countersunk pilot",
+   "d": 2.1,
+   "depth": 6.8,
+   "side": "bottom"
+  },
+  {
+   "what": "back plate M2.5 x 8 countersunk pilot",
+   "d": 2.1,
+   "depth": 6.8,
+   "side": "bottom"
+  },
+  {
+   "what": "back plate M2.5 x 8 countersunk pilot",
+   "d": 2.1,
+   "depth": 6.8,
+   "side": "bottom"
+  },
+  {
+   "what": "back plate M2.5 x 8 countersunk pilot",
+   "d": 2.1,
+   "depth": 6.8,
+   "side": "bottom"
+  }
+ ],
+ "safe_entries": [
+  184,
+  201
+ ],
+ "other_rapids_into_wood": [
+  0,
+  0
+ ],
+ "zero": "top of the stock, both sides"
+}

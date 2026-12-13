@@ -3,7 +3,7 @@
     ~/.local/share/crown-gaze-venv/bin/python -I hardware/cad/master/tools/stone_seats.py
 
 Runs the eye project's own stones.py carriage() (read, never edited) and, for yellow, the squeeze
-from test_plate/yellow_carriage.py, then writes stone_seats.json and stone-seats.png beside
+from hardware/print/test_plate/yellow_carriage.py, then writes stone_seats.json and stone-seats.png beside
 fusion_master.py. Why each choice: docs/stone-seats.md.
 """
 import ast
@@ -21,17 +21,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MASTER = os.path.dirname(HERE)
 STONES_DIR = os.path.expanduser('~/Downloads/ThirdEye_v6_STL/claude_code/stones')
 STL_DIR = os.path.expanduser('~/Downloads/ThirdEye_v6_STL/c2/stones')
-YELLOW_PY = os.path.join(MASTER, '..', 'test_plate', 'yellow_carriage.py')
-YELLOW_STL = os.path.join(MASTER, '..', 'test_plate', 'stl', 'carriage_yellow_v2.stl')
+YELLOW_PY = os.path.join(MASTER, '..', '..', 'print', 'test_plate', 'yellow_carriage.py')
+YELLOW_STL = os.path.join(MASTER, '..', '..', 'print', 'test_plate', 'stl', 'carriage_yellow_v2.stl')
 sys.path.insert(0, STONES_DIR)
 import stones as S  # noqa: E402
 
 # the master's cradle interface (fusion_master.py), only to check against
 RING_OD, RING_BORE = 28.0, 20.0
 SPIGOT_D = RING_BORE - 0.4
-LIGHT_D = 12.0
-SCREW_R, PILOT_R = 8.0, 0.8
-PRONG_STEP = 1.0      # prong slabs are at most this tall (docs/stone-seats.md, "Prongs")
+LED_BORE_D = 5.0      # the LED presses into the cradle (2026-12-06; the dia 12 light tube before)
+SCREW_R, INSERT_R = 6.8, 2.0   # two M3 heat-set inserts on the long axis (M2 pilots at 8, r 0.8, before)
+PRONG_STEP = 0.25     # prong slabs are at most this tall: smooth jaws (1.0 before). docs/stone-seats.md, "Printable cups"
 
 ORDER = ('green', 'gray', 'yellow', 'pink')
 THICK = dict(S.TUMBLED)
@@ -39,8 +39,8 @@ BASE = 2.0            # carriage() default: the seat floor's height in its own m
 RIM = 1.0             # carriage() default: the collar's height between prongs
 LIP = 1.0             # carriage() default, times S.PRONG_CURL at a prong's top
 LEDGE = 3.0           # carriage() default seat_lip: its LED aperture is the seat shrunk this much
-PRONG_EXTRA = 2.0     # Kai, 2026-12-01: "make the jaws of the stones a bit bigger? So I can like kind of bend
-                      # them inwards". Each prong stands this much taller; docs/stone-seats.md, "Taller jaws"
+PRONG_EXTRA = 3.0     # each prong stands this much taller than carriage()'s: 2.0 from 2026-12-01 ("Taller jaws"),
+                      # 3.0 from 2026-12-06 ("Printable cups"), both in docs/stone-seats.md
 
 
 def stretch_prongs(height):
@@ -305,16 +305,16 @@ def main():
         # against the interface
         origin = np.zeros((1, 2))
         screws = np.array([[0.0, SCREW_R], [0.0, -SCREW_R]])
-        tube_in_stone = float(seg_dist(origin, stone)[0]) - LIGHT_D / 2
-        tube_in_seat = float(seg_dist(origin, seat)[0]) - LIGHT_D / 2
-        pilot_to_seat = float(seg_dist(screws, seat).min()) - PILOT_R
-        pilot_in_seat = bool(inside(seat, screws).all())
-        pilot_to_tube = SCREW_R - PILOT_R - LIGHT_D / 2
-        pilot_in_spigot = SPIGOT_D / 2 - (SCREW_R + PILOT_R)
+        bore_in_stone = float(seg_dist(origin, stone)[0]) - LED_BORE_D / 2
+        bore_in_seat = float(seg_dist(origin, seat)[0]) - LED_BORE_D / 2
+        insert_to_seat = float(seg_dist(screws, seat).min()) - INSERT_R
+        insert_in_seat = bool(inside(seat, screws).all())
+        insert_to_bore = SCREW_R - INSERT_R - LED_BORE_D / 2
+        insert_in_spigot = SPIGOT_D / 2 - (SCREW_R + INSERT_R)
         rad = np.linalg.norm(outer, axis=1)
         prong_plan = np.vstack([sl['loop'] for sl in slabs])
-        prong_to_pilot = float(min(np.linalg.norm(prong_plan - s, axis=1).min() for s in screws)) - PILOT_R
-        ledge = float(seg_dist(np.array([[6.0 * math.cos(a), 6.0 * math.sin(a)]
+        prong_to_insert = float(min(np.linalg.norm(prong_plan - s, axis=1).min() for s in screws)) - INSERT_R
+        ledge = float(seg_dist(np.array([[LED_BORE_D / 2 * math.cos(a), LED_BORE_D / 2 * math.sin(a)]
                                          for a in np.linspace(0, 2 * math.pi, 360, endpoint=False)]),
                                seat).min())
         cen = stone.mean(0)
@@ -329,13 +329,13 @@ def main():
 
         peak = float(b['height'].max())
         chk = dict(
-            tube_inside_stone_by=round(tube_in_stone, 2), tube_inside_seat_by=round(tube_in_seat, 2),
-            pilots_inside_seat=pilot_in_seat, pilot_edge_to_seat_wall=round(pilot_to_seat, 2),
-            pilot_web_to_tube=round(pilot_to_tube, 2), pilot_inside_spigot_by=round(pilot_in_spigot, 2),
+            led_bore_inside_stone_by=round(bore_in_stone, 2), led_bore_inside_seat_by=round(bore_in_seat, 2),
+            inserts_inside_seat=insert_in_seat, insert_edge_to_seat_wall=round(insert_to_seat, 2),
+            insert_web_to_led_bore=round(insert_to_bore, 2), insert_inside_spigot_by=round(insert_in_spigot, 2),
             cup_radius_min=round(float(rad.min()), 2), cup_radius_max=round(float(rad.max()), 2),
             overhang_past_ring_max=round(float(rad.max()) - RING_OD / 2, 2),
             ring_shows_past_cup_max=round(RING_OD / 2 - float(rad.min()), 2),
-            prong_to_pilot_plan=round(prong_to_pilot, 2), ledge_seat_to_tube_min=round(ledge, 2),
+            prong_to_insert_plan=round(prong_to_insert, 2), ledge_seat_to_led_bore_min=round(ledge, 2),
             stone_area_centroid=[round(cx, 2), round(cy, 2)],
             seat_box=list(S.dims(seat)), outer_box=list(S.dims(outer)), stone_box=list(S.dims(stone)),
             printed_stl=b['stl'], max_dev_from_printed_stl=None if b['stl_err'] is None else round(b['stl_err'], 4),
@@ -350,7 +350,7 @@ def main():
                  '(stones.offset), wall %.1f; collar %.1f over the floor between prongs, four prongs at '
                  '45/135/225/315 deg, each %.0f deg half-wide, tops %.2f over the floor, curling in %.1f; '
                  'prongs given as slabs at most %.1f tall, cut at each slab\'s mid-height.'
-                 % ('on the trace squeezed to %.2f across, as test_plate/yellow_carriage.py' % width
+                 % ('on the trace squeezed to %.2f across, as print/test_plate/yellow_carriage.py' % width
                     if name == 'yellow' else 'as printed on the v12 plate',
                     S.FIT, 1.6, RIM, S.PRONG_HALF, peak, LIP * S.PRONG_CURL, PRONG_STEP))
         data[name] = dict(
@@ -365,12 +365,12 @@ def main():
                    'prong top %.2f  %d slabs  printed-STL dev %s'
                    % (name, b['turn'], b['det'], chk['stone_box'], chk['seat_box'], chk['outer_box'],
                       clear_min, peak, len(slabs), chk['max_dev_from_printed_stl']))
-        rep.append('       tube in stone by %.2f, in seat by %.2f | pilots in seat %s, edge to wall %.2f, '
-                   'web to tube %.2f, in spigot by %.2f | cup r %.2f..%.2f, past ring %.2f, ring shows %.2f '
-                   '| prong to pilot %.2f | ledge %.2f | centroid %s | fit photo %+.2f%s'
-                   % (tube_in_stone, tube_in_seat, pilot_in_seat, pilot_to_seat, pilot_to_tube,
-                      pilot_in_spigot, rad.min(), rad.max(), chk['overhang_past_ring_max'],
-                      chk['ring_shows_past_cup_max'], prong_to_pilot, ledge, chk['stone_area_centroid'],
+        rep.append('       LED bore in stone by %.2f, in seat by %.2f | inserts in seat %s, edge to wall %.2f, '
+                   'web to LED bore %.2f, in spigot by %.2f | cup r %.2f..%.2f, past ring %.2f, ring shows %.2f '
+                   '| prong to insert %.2f | ledge %.2f | centroid %s | fit photo %+.2f%s'
+                   % (bore_in_stone, bore_in_seat, insert_in_seat, insert_to_seat, insert_to_bore,
+                      insert_in_spigot, rad.min(), rad.max(), chk['overhang_past_ring_max'],
+                      chk['ring_shows_past_cup_max'], prong_to_insert, ledge, chk['stone_area_centroid'],
                       fit_real, ('  fit squeezed %+.2f' % fit_used) if name == 'yellow' else ''))
         data[name]['_draw'] = (stone, seat, outer, slabs, b['led'])
 
@@ -412,12 +412,12 @@ def draw(shapes, data):
             fill(sl['loop'], color=cmap(0.25 + 0.7 * sl['z1'] / top), lw=0, zorder=4)
         fill(stone, color='#7b6fb0', alpha=0.35, zorder=5)
         line(stone, color='#4c3f8f', lw=1, zorder=5, label='stone (as carriage() starts)')
-        ax.plot(LIGHT_D / 2 * np.cos(th), LIGHT_D / 2 * np.sin(th), color='#d69e2e', lw=1.4, zorder=6,
-                label='light tube Ø12')
+        ax.plot(LED_BORE_D / 2 * np.cos(th), LED_BORE_D / 2 * np.sin(th), color='#d69e2e', lw=1.4, zorder=6,
+                label='LED bore Ø5')
         for sy in (SCREW_R, -SCREW_R):
-            ax.add_patch(plt.Circle((0, sy), PILOT_R, color='#c53030', zorder=7))
+            ax.add_patch(plt.Circle((0, sy), INSERT_R, color='#c53030', zorder=7))
         ax.plot([], [], 's', color=cmap(0.8), label='prongs (darker = taller)')
-        ax.plot([], [], 'o', color='#c53030', label='M2 pilots (0, ±8)')
+        ax.plot([], [], 'o', color='#c53030', label='M3 inserts Ø4 (0, ±6.8)')
         c = d['checks']
         ax.set_title('%s (%s)  turned %+.1f°\nseat %.2f × %.2f, clear %.2f, prongs %.2f tall\n'
                      'cup past ring %.2f, ring shows %.2f' % (
@@ -435,7 +435,7 @@ def draw(shapes, data):
     h, lab = axs[0].get_legend_handles_labels()
     fig.legend(h, lab, loc='lower center', ncol=7, fontsize=8, frameon=False)
     fig.suptitle('Stone seats in the cradle frame, seen from the front: carriage() of stones.py '
-                 '(yellow: test_plate/yellow_carriage.py)', fontsize=11)
+                 '(yellow: print/test_plate/yellow_carriage.py)', fontsize=11)
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     fig.savefig(os.path.join(MASTER, 'stone-seats.png'), dpi=120)
     plt.close(fig)

@@ -58,7 +58,8 @@ def hw_at(prof, s, land_s, land_r, tip=None, travel=0.0, ribbon_hw=0.0):
             if s0 <= s <= s1:
                 f = 0 if s1 - s0 < 1e-9 else (s - s0) / (s1 - s0)
                 return w0 + f * (w1 - w0)
-        return prof[-1][1]
+        # no fork at all (a spring too short to fork, like the 2026-12-06 pod_bias stub): the plain ribbon
+        return prof[-1][1] if prof else ribbon_hw
     a = tip - travel / 2.0
     x = s - a
     stad = math.sqrt(max(0.0, land_r ** 2 - x ** 2)) if x < 0 else land_r

@@ -1,0 +1,1034 @@
+{
+ "mech": {
+  "internal": [
+   {
+    "s": 0.0,
+    "a": "blade_leading",
+    "b": "pivot_spacers",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_lower",
+    "b": "pivot_nut",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_lower",
+    "b": "pivot_spacers",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_middle",
+    "b": "pivot_spacers",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "frame",
+    "b": "pivot_spacers",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "frame",
+    "b": "sector",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "pinion16",
+    "b": "spread_servo",
+    "dist": 0.0,
+    "clash": 0.9295,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "pivot_nut",
+    "b": "pivot_screw",
+    "dist": 0.0,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "turntable_screw",
+    "b": "turntable_sleeve",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_leading",
+    "b": "follower_leading",
+    "dist": 0.1,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_lower",
+    "b": "follower_lower",
+    "dist": 0.1,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_middle",
+    "b": "follower_middle",
+    "dist": 0.1,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "pivot_screw",
+    "b": "pivot_spacers",
+    "dist": 0.1,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "frame",
+    "b": "pivot_screw",
+    "dist": 0.1061,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.25,
+    "a": "cassette",
+    "b": "pinion16",
+    "dist": 0.1439,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_leading",
+    "b": "pivot_screw",
+    "dist": 0.15,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_lower",
+    "b": "pivot_screw",
+    "dist": 0.15,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_middle",
+    "b": "pivot_screw",
+    "dist": 0.15,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 12.0,
+    "a": "cassette",
+    "b": "frame",
+    "dist": 0.2,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "sector",
+    "b": "turntable_sleeve",
+    "dist": 0.2062,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "cassette",
+    "b": "follower_leading",
+    "dist": 0.2493,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 12.0,
+    "a": "cassette",
+    "b": "follower_lower",
+    "dist": 0.2493,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "cassette",
+    "b": "follower_middle",
+    "dist": 0.2497,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "frame",
+    "b": "spread_servo",
+    "dist": 0.3,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "sector",
+    "b": "turntable_screw",
+    "dist": 0.55,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_leading",
+    "b": "cassette",
+    "dist": 0.7,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_lower",
+    "b": "cassette",
+    "dist": 0.7,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_middle",
+    "b": "cassette",
+    "dist": 0.7,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_leading",
+    "b": "follower_middle",
+    "dist": 0.8,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_middle",
+    "b": "follower_lower",
+    "dist": 0.8,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "follower_leading",
+    "b": "follower_middle",
+    "dist": 0.8,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "follower_lower",
+    "b": "follower_middle",
+    "dist": 0.8,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cassette",
+    "b": "pivot_spacers",
+    "dist": 1.1894,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cassette",
+    "b": "pivot_screw",
+    "dist": 2.1894,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "sector",
+    "b": "spread_servo",
+    "dist": 2.3679,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 5.0,
+    "a": "cassette",
+    "b": "spread_servo",
+    "dist": 3.1016,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "follower_leading",
+    "b": "frame",
+    "dist": 3.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 2.0,
+    "a": "cassette",
+    "b": "pivot_nut",
+    "dist": 4.6108,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.25,
+    "a": "frame",
+    "b": "pinion16",
+    "dist": 6.0001,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_leading",
+    "b": "frame",
+    "dist": 6.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_middle",
+    "b": "frame",
+    "dist": 8.6274,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 12.0,
+    "a": "blade_lower",
+    "b": "frame",
+    "dist": 9.4172,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "follower_middle",
+    "b": "frame",
+    "dist": 10.2202,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 12.0,
+    "a": "follower_lower",
+    "b": "frame",
+    "dist": 10.9942,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "frame",
+    "b": "pivot_nut",
+    "dist": 18.0,
+    "clash": 0.0,
+    "kind": ""
+   }
+  ],
+  "vs_base": [
+   {
+    "t": 0.0,
+    "a": "leaf",
+    "b": "mount",
+    "dist": 0.0,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.0,
+    "a": "mount",
+    "b": "swing_servo",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.0,
+    "a": "pinion24",
+    "b": "swing_servo",
+    "dist": 0.0,
+    "clash": 0.9915,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.0,
+    "a": "turntable_sleeve",
+    "b": "leaf",
+    "dist": 0.05,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "t": 0.0,
+    "a": "sector",
+    "b": "pinion24",
+    "dist": 0.161,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "t": 0.0,
+    "a": "cap_servo",
+    "b": "swing_servo",
+    "dist": 0.2,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.0,
+    "a": "leaf",
+    "b": "swing_servo",
+    "dist": 0.3162,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.0,
+    "a": "sector",
+    "b": "leaf",
+    "dist": 0.4,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "t": 0.0,
+    "a": "leaf",
+    "b": "pinion24",
+    "dist": 0.4,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.0,
+    "a": "turntable_screw",
+    "b": "leaf",
+    "dist": 0.55,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "t": 0.0,
+    "a": "turntable_screw",
+    "b": "mount",
+    "dist": 0.55,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "t": 0.0,
+    "a": "spread_servo",
+    "b": "pinion24",
+    "dist": 1.1,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "turntable_sleeve",
+    "b": "mount",
+    "dist": 1.3,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "frame",
+    "b": "pinion24",
+    "dist": 1.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "cap_servo",
+    "b": "mount",
+    "dist": 1.7758,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.03,
+    "a": "mount",
+    "b": "pinion24",
+    "dist": 1.7777,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "spread_servo",
+    "b": "mount",
+    "dist": 1.877,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.485,
+    "a": "sector",
+    "b": "mount",
+    "dist": 2.5402,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.061,
+    "a": "frame",
+    "b": "mount",
+    "dist": 3.9738,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "spread_servo",
+    "b": "leaf",
+    "dist": 5.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "frame",
+    "b": "leaf",
+    "dist": 5.9,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "spread_servo",
+    "b": "swing_servo",
+    "dist": 7.4256,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "cap_servo",
+    "b": "leaf",
+    "dist": 9.7,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "frame",
+    "b": "swing_servo",
+    "dist": 9.9138,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "pinion16",
+    "b": "mount",
+    "dist": 11.8363,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "cassette",
+    "b": "mount",
+    "dist": 13.9303,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.091,
+    "a": "frame",
+    "b": "cap_servo",
+    "dist": 19.2,
+    "clash": 0.0,
+    "kind": ""
+   }
+  ],
+  "gears": [
+   {
+    "t": 0.0,
+    "sector_pinion24": [
+     0.161,
+     0.0
+    ],
+    "rack_pinion16": [
+     0.259,
+     0.0
+    ]
+   },
+   {
+    "t": 0.25,
+    "sector_pinion24": [
+     0.162,
+     0.0
+    ],
+    "rack_pinion16": [
+     0.259,
+     0.0
+    ]
+   },
+   {
+    "t": 0.5,
+    "sector_pinion24": [
+     0.161,
+     0.0
+    ],
+    "rack_pinion16": [
+     0.259,
+     0.0
+    ]
+   },
+   {
+    "t": 0.75,
+    "sector_pinion24": [
+     0.162,
+     0.0
+    ],
+    "rack_pinion16": [
+     0.259,
+     0.0
+    ]
+   },
+   {
+    "t": 1.0,
+    "sector_pinion24": [
+     0.161,
+     0.0
+    ],
+    "rack_pinion16": [
+     0.259,
+     0.0
+    ]
+   },
+   {
+    "t": 1.25,
+    "sector_pinion24": [
+     0.161,
+     0.0
+    ],
+    "rack_pinion16": [
+     0.206,
+     0.0
+    ]
+   },
+   {
+    "t": 1.5,
+    "sector_pinion24": [
+     0.161,
+     0.0
+    ],
+    "rack_pinion16": [
+     0.157,
+     0.0
+    ]
+   },
+   {
+    "t": 1.75,
+    "sector_pinion24": [
+     0.161,
+     0.0
+    ],
+    "rack_pinion16": [
+     0.145,
+     0.0
+    ]
+   },
+   {
+    "t": 2.0,
+    "sector_pinion24": [
+     0.161,
+     0.0
+    ],
+    "rack_pinion16": [
+     0.147,
+     0.0
+    ]
+   }
+  ],
+  "follower_paths": {
+   "01 Leading": {
+    "min_wall_distance_of_centre": 1.75,
+    "max": 1.768,
+    "slot_half_width": 1.75,
+    "follower_radius": 1.5,
+    "end_arc_centres": [
+     [
+      -5.839,
+      22.023
+     ],
+     [
+      -11.337,
+      2.456
+     ]
+    ]
+   },
+   "02 Middle": {
+    "min_wall_distance_of_centre": 1.75,
+    "max": 1.759,
+    "slot_half_width": 1.75,
+    "follower_radius": 1.5,
+    "end_arc_centres": [
+     [
+      -7.017,
+      19.125
+     ],
+     [
+      -9.48,
+      3.184
+     ]
+    ]
+   },
+   "03 Lower": {
+    "min_wall_distance_of_centre": 1.75,
+    "max": 1.752,
+    "slot_half_width": 1.75,
+    "follower_radius": 1.5,
+    "end_arc_centres": [
+     [
+      -8.706,
+      15.27
+     ],
+     [
+      -8.101,
+      4.567
+     ]
+    ]
+   }
+  },
+  "seconds": 99.5,
+  "press_fits": [
+   {
+    "s": 0.0,
+    "a": "pinion16",
+    "b": "spread_servo",
+    "dist": 0.0,
+    "clash": 0.9295,
+    "kind": "slides"
+   },
+   {
+    "t": 0.0,
+    "a": "pinion24",
+    "b": "swing_servo",
+    "dist": 0.0,
+    "clash": 0.9915,
+    "kind": "fixed"
+   }
+  ],
+  "clashes": []
+ },
+ "crown": {
+  "least_by_master": {
+   "master/hub_cover_R :: hub_cover_R (wood)": {
+    "t": 0.0,
+    "part": "mount",
+    "master": "master/hub_cover_R :: hub_cover_R (wood)",
+    "dist": 0.03
+   },
+   "master/eye_saddle": {
+    "t": 0.0,
+    "part": "mount",
+    "master": "master/eye_saddle",
+    "dist": 4.175
+   },
+   "master/eye_backplate_alu": {
+    "t": 0.0,
+    "part": "mount",
+    "master": "master/eye_backplate_alu",
+    "dist": 4.312
+   },
+   "master/stone_green :: cradle (PLA, traced seat)": {
+    "t": 0.301,
+    "part": "spread_servo",
+    "master": "master/stone_green :: cradle (PLA, traced seat)",
+    "dist": 5.105
+   },
+   "master/arm_straight_R :: arm_straight_R (4 mm aluminium)": {
+    "t": 0.0,
+    "part": "mount",
+    "master": "master/arm_straight_R :: arm_straight_R (4 mm aluminium)",
+    "dist": 5.425
+   },
+   "headband/assembly_v4": {
+    "t": 0.0,
+    "part": "mount",
+    "master": "headband/assembly_v4",
+    "dist": 6.548
+   },
+   "headband/arm_infraorbital_R": {
+    "t": 0.0,
+    "part": "cap_servo",
+    "master": "headband/arm_infraorbital_R",
+    "dist": 6.702
+   },
+   "master/stone_green :: stone green (reference)": {
+    "t": 0.349,
+    "part": "spread_servo",
+    "master": "master/stone_green :: stone green (reference)",
+    "dist": 7.539
+   },
+   "master/stone_green :: led_cap (PLA, provisional)": {
+    "t": 0.301,
+    "part": "spread_servo",
+    "master": "master/stone_green :: led_cap (PLA, provisional)",
+    "dist": 9.141
+   },
+   "master/stone_green :: led_cover (wood, provisional)": {
+    "t": 0.277,
+    "part": "spread_servo",
+    "master": "master/stone_green :: led_cover (wood, provisional)",
+    "dist": 9.942
+   },
+   "head model": {
+    "t": 0.0,
+    "part": "mount",
+    "master": "head model",
+    "dist": 16.632
+   }
+  },
+  "least_by_pair": [
+   {
+    "t": 0.0,
+    "part": "mount",
+    "master": "master/hub_cover_R :: hub_cover_R (wood)",
+    "dist": 0.03
+   },
+   {
+    "t": 0.0,
+    "part": "mount",
+    "master": "master/eye_saddle",
+    "dist": 4.175
+   },
+   {
+    "t": 0.0,
+    "part": "mount",
+    "master": "master/eye_backplate_alu",
+    "dist": 4.312
+   },
+   {
+    "t": 0.301,
+    "part": "spread_servo",
+    "master": "master/stone_green :: cradle (PLA, traced seat)",
+    "dist": 5.105
+   },
+   {
+    "t": 0.0,
+    "part": "mount",
+    "master": "master/arm_straight_R :: arm_straight_R (4 mm aluminium)",
+    "dist": 5.425
+   },
+   {
+    "t": 0.0,
+    "part": "mount",
+    "master": "headband/assembly_v4",
+    "dist": 6.548
+   },
+   {
+    "t": 0.0,
+    "part": "spread_servo",
+    "master": "master/arm_straight_R :: arm_straight_R (4 mm aluminium)",
+    "dist": 6.597
+   },
+   {
+    "t": 0.0,
+    "part": "cap_servo",
+    "master": "headband/arm_infraorbital_R",
+    "dist": 6.702
+   },
+   {
+    "t": 0.349,
+    "part": "spread_servo",
+    "master": "master/stone_green :: stone green (reference)",
+    "dist": 7.539
+   },
+   {
+    "t": 0.0,
+    "part": "swing_servo",
+    "master": "headband/arm_infraorbital_R",
+    "dist": 7.818
+   },
+   {
+    "t": 0.301,
+    "part": "spread_servo",
+    "master": "master/stone_green :: led_cap (PLA, provisional)",
+    "dist": 9.141
+   },
+   {
+    "t": 0.0,
+    "part": "mount",
+    "master": "headband/arm_infraorbital_R",
+    "dist": 9.352
+   },
+   {
+    "t": 0.277,
+    "part": "spread_servo",
+    "master": "master/stone_green :: led_cover (wood, provisional)",
+    "dist": 9.942
+   },
+   {
+    "t": 0.0,
+    "part": "mount",
+    "master": "head model",
+    "dist": 16.632
+   },
+   {
+    "t": 0.0,
+    "part": "cap_servo",
+    "master": "head model",
+    "dist": 18.243
+   },
+   {
+    "t": 0.0,
+    "part": "swing_servo",
+    "master": "head model",
+    "dist": 19.74
+   },
+   {
+    "t": 0.0,
+    "part": "pinion16",
+    "master": "head model",
+    "dist": 20.176
+   },
+   {
+    "t": 0.0,
+    "part": "frame",
+    "master": "head model",
+    "dist": 23.671
+   },
+   {
+    "t": 0.0,
+    "part": "spread_servo",
+    "master": "head model",
+    "dist": 25.728
+   },
+   {
+    "t": 0.0,
+    "part": "cassette",
+    "master": "head model",
+    "dist": 28.811
+   },
+   {
+    "t": 0.205,
+    "part": "pinion24",
+    "master": "head model",
+    "dist": 29.674
+   },
+   {
+    "t": 0.0,
+    "part": "leaf",
+    "master": "head model",
+    "dist": 29.993
+   },
+   {
+    "t": 0.0,
+    "part": "blade_lower",
+    "master": "head model",
+    "dist": 43.403
+   },
+   {
+    "t": 0.976,
+    "part": "sector",
+    "master": "head model",
+    "dist": 44.719
+   },
+   {
+    "t": 0.0,
+    "part": "follower_lower",
+    "master": "head model",
+    "dist": 44.943
+   },
+   {
+    "t": 0.0,
+    "part": "blade_middle",
+    "master": "head model",
+    "dist": 47.796
+   },
+   {
+    "t": 0.0,
+    "part": "follower_middle",
+    "master": "head model",
+    "dist": 49.34
+   },
+   {
+    "t": 0.0,
+    "part": "pivot_nut",
+    "master": "head model",
+    "dist": 49.757
+   },
+   {
+    "t": 0.0,
+    "part": "blade_leading",
+    "master": "head model",
+    "dist": 51.745
+   },
+   {
+    "t": 0.0,
+    "part": "pivot_spacers",
+    "master": "head model",
+    "dist": 52.186
+   },
+   {
+    "t": 0.0,
+    "part": "pivot_screw",
+    "master": "head model",
+    "dist": 52.379
+   },
+   {
+    "t": 0.0,
+    "part": "follower_leading",
+    "master": "head model",
+    "dist": 53.243
+   },
+   {
+    "t": 0.301,
+    "part": "turntable_screw",
+    "master": "head model",
+    "dist": 53.356
+   },
+   {
+    "t": 0.301,
+    "part": "turntable_sleeve",
+    "master": "head model",
+    "dist": 54.567
+   }
+  ],
+  "poses": 108,
+  "spacing": 0.6,
+  "seconds": 38.2
+ }
+}

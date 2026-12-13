@@ -1,0 +1,64 @@
+{
+ "sheet_mm": [
+  160.0,
+  70.0,
+  3.0
+ ],
+ "needs_at_least": [
+  145,
+  54
+ ],
+ "clamps": "x",
+ "blades": [
+  "right lower",
+  "left lower"
+ ],
+ "parts_extent": [
+  100.0,
+  37.3
+ ],
+ "least_gap": 9.2,
+ "programs": {
+  "A": "hardware/cnc/wing_blades/nc/pair_lower/pair_lower_A_engrave_spots_bores_T2_T1.cnc",
+  "B": "hardware/cnc/wing_blades/nc/pair_lower/pair_lower_B_OPTIONAL_pilots_threads_T9_T17.cnc",
+  "C": "hardware/cnc/wing_blades/nc/pair_lower/pair_lower_C_outlines_LAST_T1.cnc"
+ },
+ "time": {
+  "A": "7 min + 2 tool changes",
+  "B": "2 min + 2 tool changes",
+  "C": "10 min + 1 tool change"
+ },
+ "checks": {
+  "A": {
+   "rapid_xy_below_2": 0,
+   "rapid_end_below_1": 0,
+   "clamp_or_edge": 0,
+   "T2_deepest": -1.0,
+   "T2_least_edge_clearance": 0.45,
+   "T2_outside_a_blade": 0,
+   "T1_deepest": -3.15,
+   "T1_into_a_blade": 0
+  },
+  "B": {
+   "rapid_xy_below_2": 0,
+   "rapid_end_below_1": 0,
+   "clamp_or_edge": 0,
+   "T9_off_its_hole": 0,
+   "T9_deepest": -3.15,
+   "T17_off_its_hole": 0,
+   "T17_deepest": -3.15
+  },
+  "C": {
+   "rapid_xy_below_2": 0,
+   "rapid_end_below_1": 0,
+   "clamp_or_edge": 0,
+   "T1_deepest": -3.15,
+   "T1_least_wall_clearance": -0.0001,
+   "T1_into_a_blade": 0
+  },
+  "outline_through_all_round": "yes",
+  "offset_audit": "the sheet is flat and every rapid is at Z1 or higher over its top, so a zero off by +-0.5 in X and Y and -0.5 in Z leaves every rapid 0.5+ clear of metal"
+ },
+ "problems": [],
+ "picture": "hardware/cnc/wing_blades/sheet_pair_lower.png"
+}

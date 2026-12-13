@@ -1,0 +1,354 @@
+{
+ "allowed_tilt_deg": {
+  "crank": {
+   "neck in the hole": 19.1,
+   "washer to the crank": 18.12620396055673,
+   "disc to the crank": 17.639701394236045
+  },
+  "lever": {
+   "neck in the hole": 21.4,
+   "washer to the lever": 18.12620396055673,
+   "disc to the lever": 23.199843182906527
+  }
+ },
+ "rod_length_between_joints": 36.496,
+ "bolted, servo 62-118": {
+  "nearest (mm, [servo, pitch(, lid)])": {
+   "crank M2 washer x yaw crank (2 mm 6061)": [
+    0.112,
+    [
+     62,
+     25
+    ]
+   ],
+   "lever M2 washer x gimbal: yaw member + lever": [
+    0.125,
+    [
+     62,
+     25
+    ]
+   ],
+   "rod body x yaw crank (2 mm 6061)": [
+    0.146,
+    [
+     62,
+     25
+    ]
+   ],
+   "rod body x oak/alu back: eye_back_wood": [
+    0.307,
+    [
+     98,
+     -25
+    ]
+   ],
+   "rod body x Servo - pitch": [
+    0.352,
+    [
+     66,
+     0
+    ]
+   ],
+   "lever M2x8 screw x gimbal: yaw member + lever": [
+    0.356,
+    [
+     62,
+     25
+    ]
+   ],
+   "crank M2x6 screw x yaw crank (2 mm 6061)": [
+    0.36,
+    [
+     62,
+     25
+    ]
+   ],
+   "crank M2x6 screw x BC-EYE board + 4.5 parts envelope": [
+    0.429,
+    [
+     90,
+     25
+    ]
+   ],
+   "rod body x gimbal: yaw member + lever": [
+    0.445,
+    [
+     62,
+     25
+    ]
+   ],
+   "crank M2x6 screw x oak/alu back: eye_back_cup": [
+    0.469,
+    [
+     118,
+     -5
+    ]
+   ],
+   "rod body x Servo - yaw": [
+    0.76,
+    [
+     86,
+     25
+    ]
+   ],
+   "rod body x pitch horn": [
+    0.84,
+    [
+     86,
+     10
+    ]
+   ],
+   "crank M2 nut x yaw crank (2 mm 6061)": [
+    0.997,
+    [
+     62,
+     25
+    ]
+   ]
+  },
+  "pin tilt needed (deg)": {
+   "crank": [
+    13.97,
+    [
+     62,
+     25
+    ]
+   ],
+   "lever": [
+    13.97,
+    [
+     62,
+     25
+    ]
+   ]
+  }
+ },
+ "bolted, servo 54 and 126": {
+  "nearest (mm, [servo, pitch(, lid)])": {
+   "rod body x oak/alu back: eye_back_wood": [
+    0.003,
+    [
+     54,
+     20
+    ]
+   ],
+   "rod body x Servo - pitch": [
+    0.004,
+    [
+     54,
+     -15
+    ]
+   ],
+   "crank M2x6 screw x oak/alu back: eye_back_cup": [
+    0.005,
+    [
+     126,
+     -25
+    ]
+   ],
+   "crank M2 washer x yaw crank (2 mm 6061)": [
+    0.091,
+    [
+     54,
+     25
+    ]
+   ],
+   "lever M2 washer x gimbal: yaw member + lever": [
+    0.107,
+    [
+     54,
+     25
+    ]
+   ],
+   "rod body x yaw crank (2 mm 6061)": [
+    0.118,
+    [
+     54,
+     25
+    ]
+   ],
+   "lever M2x8 screw x gimbal: yaw member + lever": [
+    0.347,
+    [
+     54,
+     25
+    ]
+   ],
+   "crank M2x6 screw x yaw crank (2 mm 6061)": [
+    0.351,
+    [
+     54,
+     25
+    ]
+   ],
+   "rod body x gimbal: yaw member + lever": [
+    0.414,
+    [
+     54,
+     25
+    ]
+   ],
+   "crank M2x6 screw x BC-EYE board + 4.5 parts envelope": [
+    0.422,
+    [
+     126,
+     25
+    ]
+   ],
+   "rod body x gimbal: ring": [
+    0.509,
+    [
+     54,
+     25
+    ]
+   ],
+   "rod body x Servo - yaw": [
+    0.578,
+    [
+     54,
+     25
+    ]
+   ],
+   "crank M2 nut x oak/alu back: eye_back_wood": [
+    0.739,
+    [
+     54,
+     5
+    ]
+   ],
+   "crank M2 nut x Servo - pitch": [
+    0.848,
+    [
+     54,
+     -25
+    ]
+   ],
+   "crank pin x oak/alu back: eye_back_wood": [
+    0.952,
+    [
+     54,
+     0
+    ]
+   ],
+   "crank M2 nut x yaw crank (2 mm 6061)": [
+    0.961,
+    [
+     54,
+     25
+    ]
+   ]
+  },
+  "pin tilt needed (deg)": {
+   "crank": [
+    14.4,
+    [
+     54,
+     25
+    ]
+   ],
+   "lever": [
+    14.4,
+    [
+     54,
+     25
+    ]
+   ]
+  }
+ },
+ "original v3 (baseline), servo 62-118": {
+  "nearest (mm, [servo, pitch(, lid)])": {
+   "rod body x yaw crank (2 mm 6061)": [
+    0.002,
+    [
+     98,
+     -5
+    ]
+   ],
+   "rod body x oak/alu back: eye_back_wood": [
+    0.066,
+    [
+     90,
+     -25
+    ]
+   ],
+   "rod body x gimbal: yaw member + lever": [
+    0.445,
+    [
+     62,
+     25
+    ]
+   ]
+  },
+  "pin tilt needed (deg)": {
+   "crank": [
+    13.97,
+    [
+     62,
+     25
+    ]
+   ],
+   "lever": [
+    13.97,
+    [
+     62,
+     25
+    ]
+   ]
+  }
+ },
+ "original v3 (baseline), servo 54 and 126": {
+  "nearest (mm, [servo, pitch(, lid)])": {
+   "rod body x oak/alu back: eye_back_wood": [
+    0.002,
+    [
+     54,
+     15
+    ]
+   ],
+   "rod body x yaw crank (2 mm 6061)": [
+    0.004,
+    [
+     126,
+     25
+    ]
+   ],
+   "rod body x Servo - pitch": [
+    0.006,
+    [
+     54,
+     -20
+    ]
+   ],
+   "rod body x gimbal: yaw member + lever": [
+    0.414,
+    [
+     54,
+     25
+    ]
+   ],
+   "rod body x gimbal: ring": [
+    0.958,
+    [
+     54,
+     25
+    ]
+   ]
+  },
+  "pin tilt needed (deg)": {
+   "crank": [
+    14.4,
+    [
+     54,
+     25
+    ]
+   ],
+   "lever": [
+    14.4,
+    [
+     54,
+     25
+    ]
+   ]
+  }
+ }
+}

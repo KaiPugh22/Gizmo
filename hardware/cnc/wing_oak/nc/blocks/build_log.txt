@@ -1,0 +1,368 @@
+{
+ "job": "blocks",
+ "blank": [
+  45.0,
+  138.0,
+  21.5
+ ],
+ "faced": [
+  0.5,
+  1.0
+ ],
+ "parts": [
+  "wing_block_R",
+  "wing_block_L"
+ ],
+ "thick": 20.000000200000002,
+ "top_deepest": 16.4,
+ "top_deepest_cut": 16.5,
+ "touch_top": [
+  22.5,
+  69.0
+ ],
+ "top_reach_note": null,
+ "top_inside": [
+  3.7,
+  6.9,
+  10.1,
+  13.3,
+  16.5
+ ],
+ "top_outline": [
+  3.5,
+  6.5
+ ],
+ "top_floors": [
+  1.495,
+  16.395,
+  1.495,
+  16.395
+ ],
+ "open_slots_top": [
+  {
+   "x": 22.5,
+   "y": 14.4,
+   "depth": 16.395,
+   "mm2": 300.6
+  },
+  {
+   "x": 22.5,
+   "y": 123.5,
+   "depth": 16.395,
+   "mm2": 300.6
+  }
+ ],
+ "open_bores": [],
+ "rest_islands_top": [],
+ "rest_islands_skipped_top": [],
+ "slope_rows_top": [
+  {
+   "part": "wing_block_R",
+   "side": "top",
+   "mm2": 83.2,
+   "rows": 586,
+   "points": 7844
+  },
+  {
+   "part": "wing_block_L",
+   "side": "top",
+   "mm2": 83.3,
+   "rows": 577,
+   "points": 7689
+  }
+ ],
+ "tool_loads_top": 4,
+ "rapids_into_wood_top": 0,
+ "air_dropped_top": [
+  891,
+  984
+ ],
+ "rapids_into_wood_engrave": 0,
+ "air_dropped_engrave": [
+  0,
+  0
+ ],
+ "thin_floor_watch": [],
+ "rapids_into_wood_outline_if_engraving_skipped": 0,
+ "faced_bottom": 1.0,
+ "bottom_deepest_from_raw": 15.01,
+ "open_slots_bottom": [
+  {
+   "x": 26.2,
+   "y": 32.0,
+   "depth": 1.295,
+   "mm2": 797.9
+  },
+  {
+   "x": 26.2,
+   "y": 105.9,
+   "depth": 1.295,
+   "mm2": 797.8
+  }
+ ],
+ "rest_islands_bottom": [],
+ "rest_islands_skipped_bottom": [
+  {
+   "x": 26.4,
+   "y": 20.6,
+   "mm2": 0.1
+  },
+  {
+   "x": 26.4,
+   "y": 24.2,
+   "mm2": 0.1
+  },
+  {
+   "x": 26.4,
+   "y": 45.4,
+   "mm2": 0.1
+  },
+  {
+   "x": 26.4,
+   "y": 92.7,
+   "mm2": 0.1
+  },
+  {
+   "x": 26.4,
+   "y": 113.9,
+   "mm2": 0.1
+  },
+  {
+   "x": 26.4,
+   "y": 117.5,
+   "mm2": 0.1
+  }
+ ],
+ "bottom_inside": [
+  3.822,
+  6.644,
+  9.466,
+  12.288,
+  15.11
+ ],
+ "bottom_outline": [
+  5.0,
+  9.0,
+  13.0
+ ],
+ "free": [
+  14.0,
+  15.0,
+  16.0,
+  17.0
+ ],
+ "meet_model_z": 17.0,
+ "bottom_floors": [
+  4.395,
+  14.995,
+  4.395,
+  14.995
+ ],
+ "slope_rows_bottom": [
+  {
+   "part": "wing_block_R",
+   "side": "bottom",
+   "mm2": 485.0,
+   "rows": 533,
+   "points": 12187
+  },
+  {
+   "part": "wing_block_L",
+   "side": "bottom",
+   "mm2": 485.0,
+   "rows": 516,
+   "points": 11955
+  }
+ ],
+ "skin": {
+  "skin_mm": 2.0,
+  "moves_held": 1232,
+  "stretches": 131,
+  "held_mm": 750.5,
+  "deepest_held": 2.0
+ },
+ "skin_replay_levels": [
+  13.8,
+  14.8,
+  15.0
+ ],
+ "tool_loads_bottom": 2,
+ "rapids_into_wood_bottom": 0,
+ "rapids_into_wood_outline": 0,
+ "air_dropped_bottom": [
+  373,
+  978
+ ],
+ "engraving": [
+  {
+   "what": "wing_block_R engraving: seven four-point stars from the band covers' star chart, T2 filled 0.45 deep",
+   "depth": 0.45,
+   "shapes": 7,
+   "hatch_segments": 138
+  },
+  {
+   "what": "wing_block_L engraving: seven four-point stars from the band covers' star chart, T2 filled 0.45 deep",
+   "depth": 0.45,
+   "shapes": 7,
+   "hatch_segments": 138
+  }
+ ],
+ "z_feed_capped_blocks_TOP.cnc": 51,
+ "z_feed_capped_blocks_BOTTOM_page.cnc": 4576,
+ "z_feed_capped_blocks_BOTTOM_engrave.cnc": 289,
+ "z_feed_capped_blocks_BOTTOM_outline.cnc": 294,
+ "rapids_made_feeds_for_the_zero_off_audit": 0,
+ "f_added_after_m6": 1,
+ "time_blocks_TOP.cnc": "24.5 min",
+ "time_blocks_BOTTOM_page.cnc": "54.3 min",
+ "time_blocks_BOTTOM_engrave.cnc": "4.9 min",
+ "time_blocks_BOTTOM_outline.cnc": "14.6 min",
+ "drill_by_hand": [],
+ "pilot_bores": [
+  {
+   "what": "wing_block_R M2 pilot",
+   "x": 8.25,
+   "y": 14.46,
+   "d": 1.6,
+   "depth": 5.0,
+   "design_depth": 6.0,
+   "mouth_z": -0.5,
+   "to_z": -5.5
+  },
+  {
+   "what": "wing_block_R M2 pilot",
+   "x": 36.05,
+   "y": 14.46,
+   "d": 1.6,
+   "depth": 5.0,
+   "design_depth": 6.0,
+   "mouth_z": -0.5,
+   "to_z": -5.5
+  },
+  {
+   "what": "wing_block_L M2 pilot",
+   "x": 8.25,
+   "y": 123.54,
+   "d": 1.6,
+   "depth": 5.0,
+   "design_depth": 6.0,
+   "mouth_z": -0.5,
+   "to_z": -5.5
+  },
+  {
+   "what": "wing_block_L M2 pilot",
+   "x": 36.05,
+   "y": 123.54,
+   "d": 1.6,
+   "depth": 5.0,
+   "design_depth": 6.0,
+   "mouth_z": -0.5,
+   "to_z": -5.5
+  }
+ ],
+ "counterbore_countersinks": [
+  {
+   "what": "wing_block_R M3 clear, counterbored 6.4",
+   "x": 27.65,
+   "y": 56.46,
+   "orbit_r": 1.5125,
+   "tip_below_floor": 1.5875,
+   "deepest_z": -16.587,
+   "shank_off_wall": 0.1,
+   "cone_left_r": [
+    3.103,
+    3.15
+   ],
+   "floor_z": -15.0,
+   "mouth_z": -1.0
+  },
+  {
+   "what": "wing_block_R M3 clear, counterbored 6.4",
+   "x": 19.65,
+   "y": 36.96,
+   "orbit_r": 1.5125,
+   "tip_below_floor": 1.5875,
+   "deepest_z": -16.587,
+   "shank_off_wall": 0.1,
+   "cone_left_r": [
+    3.103,
+    3.15
+   ],
+   "floor_z": -15.0,
+   "mouth_z": -1.0
+  },
+  {
+   "what": "wing_block_L M3 clear, counterbored 6.4",
+   "x": 27.65,
+   "y": 81.54,
+   "orbit_r": 1.5125,
+   "tip_below_floor": 1.5875,
+   "deepest_z": -16.587,
+   "shank_off_wall": 0.1,
+   "cone_left_r": [
+    3.103,
+    3.15
+   ],
+   "floor_z": -15.0,
+   "mouth_z": -1.0
+  },
+  {
+   "what": "wing_block_L M3 clear, counterbored 6.4",
+   "x": 19.65,
+   "y": 101.04,
+   "orbit_r": 1.5125,
+   "tip_below_floor": 1.5875,
+   "deepest_z": -16.587,
+   "shank_off_wall": 0.1,
+   "cone_left_r": [
+    3.103,
+    3.15
+   ],
+   "floor_z": -15.0,
+   "mouth_z": -1.0
+  }
+ ],
+ "t20_bores": {
+  "top": [
+   {
+    "part": "wing_block_R M3 clear, counterbored 6.4",
+    "x": 27.65,
+    "y": 56.46,
+    "d": 3.4,
+    "start": 21.0,
+    "stop": 14.5,
+    "bored_to": 14.5
+   },
+   {
+    "part": "wing_block_R M3 clear, counterbored 6.4",
+    "x": 19.65,
+    "y": 36.96,
+    "d": 3.4,
+    "start": 21.0,
+    "stop": 14.5,
+    "bored_to": 14.5
+   },
+   {
+    "part": "wing_block_R M3 clear",
+    "x": 30.65,
+    "y": 29.46,
+    "d": 3.4,
+    "start": 21.0,
+    "stop": 14.5,
+    "bored_to": 14.5
+   },
+   {
+    "part": "wing_block_R M3 clear",
+    "x": 30.65,
+    "y": 41.46,
+    "d": 3.4,
+    "start": 21.0,
+    "stop": 14.5,
+    "bored_to": 14.5
+   },
+   {
+    "part": "wing_block_L M3 clear, counterbored 6.4",
+    "x": 27.65,
+    "y": 81.54,
+    "d": 3.4,
+    "st

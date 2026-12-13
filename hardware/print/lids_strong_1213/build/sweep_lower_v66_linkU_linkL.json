@@ -1,0 +1,76 @@
+{
+ "upper link (alu)": {
+  "kind": "linkU",
+  "least": 0.185,
+  "pose": {
+   "tl": -12.5,
+   "tu": 50.0
+  },
+  "at_lid_x_rho_theta": [
+   27.3,
+   4.0,
+   -12.1
+  ]
+ },
+ "lower link (alu)": {
+  "kind": "linkL",
+  "least": 0.25,
+  "pose": {
+   "tl": -45.0
+  },
+  "at_lid_x_rho_theta": [
+   36.05,
+   8.05,
+   10.2
+  ]
+ },
+ "lower M2 screw (alu set)": {
+  "kind": "linkL",
+  "least": -0.152,
+  "pose": {
+   "tl": -32.5
+  },
+  "at_lid_x_rho_theta": [
+   35.22,
+   9.72,
+   2.7
+  ]
+ },
+ "upper link (printed)": {
+  "kind": "linkU",
+  "least": 0.185,
+  "pose": {
+   "tl": 5.0,
+   "tu": 50.0
+  },
+  "at_lid_x_rho_theta": [
+   27.25,
+   4.0,
+   5.0
+  ]
+ },
+ "lower link (printed)": {
+  "kind": "linkL",
+  "least": 0.45,
+  "pose": {
+   "tl": -47.5
+  },
+  "at_lid_x_rho_theta": [
+   36.05,
+   10.48,
+   7.1
+  ]
+ },
+ "lower M2 screw": {
+  "kind": "linkL",
+  "least": -0.161,
+  "pose": {
+   "tl": -50.0
+  },
+  "at_lid_x_rho_theta": [
+   36.05,
+   9.3,
+   -5.9
+  ]
+ }
+}

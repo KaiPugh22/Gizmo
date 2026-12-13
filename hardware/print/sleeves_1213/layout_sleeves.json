@@ -1,0 +1,187 @@
+{
+ "title": "PETG 2026-12-13: 4.0 x 3.1 tube stand-ins: 8 bearing tubes 2.1 (6 + 2 spare), 4 turntable sleeves 4.1 (2 + 2 spare)",
+ "POS": {
+  "bearing_tube_1": [
+   100.0,
+   100.0
+  ],
+  "bearing_tube_2": [
+   117.0,
+   100.0
+  ],
+  "bearing_tube_3": [
+   134.0,
+   100.0
+  ],
+  "bearing_tube_4": [
+   151.0,
+   100.0
+  ],
+  "bearing_tube_5": [
+   100.0,
+   117.0
+  ],
+  "bearing_tube_6": [
+   117.0,
+   117.0
+  ],
+  "bearing_tube_7": [
+   134.0,
+   117.0
+  ],
+  "bearing_tube_8": [
+   151.0,
+   117.0
+  ],
+  "turntable_sleeve_1": [
+   100.0,
+   134.0
+  ],
+  "turntable_sleeve_2": [
+   117.0,
+   134.0
+  ],
+  "turntable_sleeve_3": [
+   134.0,
+   134.0
+  ],
+  "turntable_sleeve_4": [
+   151.0,
+   134.0
+  ]
+ },
+ "OVR": {
+  "bearing_tube_1": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "bearing_tube_2": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "bearing_tube_3": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "bearing_tube_4": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "bearing_tube_5": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "bearing_tube_6": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "bearing_tube_7": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "bearing_tube_8": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "turntable_sleeve_1": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "turntable_sleeve_2": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "turntable_sleeve_3": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "turntable_sleeve_4": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  }
+ }
+}

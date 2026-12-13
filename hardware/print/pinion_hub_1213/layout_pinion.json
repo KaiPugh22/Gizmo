@@ -1,0 +1,83 @@
+{
+ "title": "Swing pinions 2026-12-13, the bigger hub: both wings plus one spare each, PLA, 100%, 5 walls",
+ "POS": {
+  "pinion24_R_1": [
+   5.0,
+   5.0
+  ],
+  "pinion24_R_1_ring": [
+   0.0,
+   0.0
+  ],
+  "pinion24_L_1": [
+   46.882,
+   5.0
+  ],
+  "pinion24_L_1_ring": [
+   41.882,
+   0.0
+  ],
+  "pinion24_R_2": [
+   5.0,
+   46.882
+  ],
+  "pinion24_R_2_ring": [
+   0.0,
+   41.882
+  ],
+  "pinion24_L_2": [
+   46.882,
+   46.882
+  ],
+  "pinion24_L_2_ring": [
+   41.882,
+   41.882
+  ]
+ },
+ "OVR": {
+  "pinion24_R_1": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "5",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "pinion24_L_1": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "5",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "pinion24_R_2": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "5",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "pinion24_L_2": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_loops": "5",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "pinion24_R_1_ring": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "pinion24_L_1_ring": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "pinion24_R_2_ring": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  },
+  "pinion24_L_2_ring": {
+   "brim_type": "no_brim",
+   "enable_support": "0"
+  }
+ }
+}

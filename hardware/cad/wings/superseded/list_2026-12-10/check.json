@@ -1,0 +1,3674 @@
+{
+ "mech": {
+  "internal": [
+   {
+    "s": 0.0,
+    "a": "blade_leading",
+    "b": "follower_leading",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_lower",
+    "b": "follower_lower",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_middle",
+    "b": "follower_middle",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "block",
+    "b": "head_screws",
+    "dist": 0.0,
+    "clash": 12.4407,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "block",
+    "b": "pivot_spacers",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "block",
+    "b": "rear_spacer",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "block",
+    "b": "sector",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "block",
+    "b": "spread_servo",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "cam_leading",
+    "b": "carriage_bolts",
+    "dist": 0.0,
+    "clash": 8.6394,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "cam_leading",
+    "b": "cassette_spacer",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "cam_lower",
+    "b": "cassette_clamp",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "cam_lower",
+    "b": "rack_plate",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "cam_middle",
+    "b": "cassette_spacer",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "cam_middle",
+    "b": "rack_plate",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "cap",
+    "b": "column_nuts",
+    "dist": 0.0,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "cap",
+    "b": "pivot_top_spacer",
+    "dist": 0.0,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "cap",
+    "b": "rear_spacer",
+    "dist": 0.0,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "column_nuts",
+    "b": "column_screws",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "column_nuts",
+    "b": "pivot_top_spacer",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "column_nuts",
+    "b": "rear_spacer",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "head_screws",
+    "b": "spread_servo",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "pinion16",
+    "b": "spread_servo",
+    "dist": 0.0,
+    "clash": 2.3876,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "pivot_bearings",
+    "b": "pivot_washers",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "pivot_spacers",
+    "b": "pivot_washers",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "pivot_top_spacer",
+    "b": "pivot_washers",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "sector",
+    "b": "turntable_sleeve",
+    "dist": 0.0,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "turntable_screw",
+    "b": "turntable_washer",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "turntable_sleeve",
+    "b": "turntable_washer",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_leading",
+    "b": "pivot_bearings",
+    "dist": 0.05,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_leading",
+    "b": "pivot_washers",
+    "dist": 0.05,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_lower",
+    "b": "pivot_bearings",
+    "dist": 0.05,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_lower",
+    "b": "pivot_washers",
+    "dist": 0.05,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_middle",
+    "b": "pivot_bearings",
+    "dist": 0.05,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_middle",
+    "b": "pivot_washers",
+    "dist": 0.05,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "column_screws",
+    "b": "pivot_bearings",
+    "dist": 0.05,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "turntable_screw",
+    "b": "turntable_sleeve",
+    "dist": 0.05,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "carriage_bolts",
+    "b": "rack_plate",
+    "dist": 0.1,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "column_screws",
+    "b": "pivot_washers",
+    "dist": 0.1,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "block",
+    "b": "column_screws",
+    "dist": 0.1061,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "carriage_bolts",
+    "b": "cassette_clamp",
+    "dist": 0.1061,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "cam_leading",
+    "b": "pivot_spacers",
+    "dist": 0.1181,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "cam_leading",
+    "b": "rear_spacer",
+    "dist": 0.1181,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "cam_lower",
+    "b": "pivot_spacers",
+    "dist": 0.1181,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "cam_lower",
+    "b": "rear_spacer",
+    "dist": 0.1181,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "cam_middle",
+    "b": "pivot_spacers",
+    "dist": 0.1181,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "cam_middle",
+    "b": "rear_spacer",
+    "dist": 0.1181,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 6.0,
+    "a": "pinion16",
+    "b": "rack_plate",
+    "dist": 0.1263,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "column_screws",
+    "b": "pivot_spacers",
+    "dist": 0.15,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "column_screws",
+    "b": "pivot_top_spacer",
+    "dist": 0.15,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "column_screws",
+    "b": "rear_spacer",
+    "dist": 0.15,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "cam_leading",
+    "b": "pivot_washers",
+    "dist": 0.1931,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "cam_lower",
+    "b": "pivot_washers",
+    "dist": 0.1931,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "cam_middle",
+    "b": "pivot_washers",
+    "dist": 0.1931,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "cam_lower",
+    "b": "carriage_bolts",
+    "dist": 0.2,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "cam_middle",
+    "b": "carriage_bolts",
+    "dist": 0.2,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "cap",
+    "b": "column_screws",
+    "dist": 0.2,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "carriage_bolts",
+    "b": "cassette_spacer",
+    "dist": 0.2,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "sector",
+    "b": "turntable_screw",
+    "dist": 0.2,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "cam_leading",
+    "b": "follower_leading",
+    "dist": 0.2493,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 12.0,
+    "a": "cam_lower",
+    "b": "follower_lower",
+    "dist": 0.2493,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "cam_middle",
+    "b": "follower_middle",
+    "dist": 0.2497,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 7.0,
+    "a": "carriage_bolts",
+    "b": "rear_spacer",
+    "dist": 0.425,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cassette_clamp",
+    "b": "rear_spacer",
+    "dist": 0.425,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "cassette_spacer",
+    "b": "rear_spacer",
+    "dist": 0.425,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "rack_plate",
+    "b": "rear_spacer",
+    "dist": 0.425,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_leading",
+    "b": "cam_leading",
+    "dist": 0.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_lower",
+    "b": "cam_lower",
+    "dist": 0.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_middle",
+    "b": "cam_middle",
+    "dist": 0.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "head_screws",
+    "b": "sector",
+    "dist": 0.5,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "pivot_bearings",
+    "b": "pivot_spacers",
+    "dist": 0.5,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "pivot_bearings",
+    "b": "pivot_top_spacer",
+    "dist": 0.5,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_leading",
+    "b": "column_screws",
+    "dist": 0.55,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_leading",
+    "b": "pivot_spacers",
+    "dist": 0.55,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_lower",
+    "b": "column_screws",
+    "dist": 0.55,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_lower",
+    "b": "pivot_spacers",
+    "dist": 0.55,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_lower",
+    "b": "pivot_top_spacer",
+    "dist": 0.55,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_middle",
+    "b": "column_screws",
+    "dist": 0.55,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_middle",
+    "b": "pivot_spacers",
+    "dist": 0.55,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 6.0,
+    "a": "cassette_clamp",
+    "b": "pinion16",
+    "dist": 0.9836,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "block",
+    "b": "follower_leading",
+    "dist": 1.0,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cap",
+    "b": "pivot_washers",
+    "dist": 1.0,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "column_nuts",
+    "b": "pivot_washers",
+    "dist": 1.0,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cap",
+    "b": "carriage_bolts",
+    "dist": 1.05,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cap",
+    "b": "cassette_clamp",
+    "dist": 1.05,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "cam_leading",
+    "b": "pivot_bearings",
+    "dist": 1.2752,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cam_lower",
+    "b": "pivot_bearings",
+    "dist": 1.2752,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cam_middle",
+    "b": "pivot_bearings",
+    "dist": 1.2752,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 6.0,
+    "a": "carriage_bolts",
+    "b": "column_nuts",
+    "dist": 1.2903,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cassette_clamp",
+    "b": "column_nuts",
+    "dist": 1.2903,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.25,
+    "a": "cassette_spacer",
+    "b": "pinion16",
+    "dist": 1.4152,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "block",
+    "b": "cam_leading",
+    "dist": 1.5,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "block",
+    "b": "carriage_bolts",
+    "dist": 1.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cam_leading",
+    "b": "head_screws",
+    "dist": 1.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "carriage_bolts",
+    "b": "head_screws",
+    "dist": 1.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "column_nuts",
+    "b": "pivot_bearings",
+    "dist": 1.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_lower",
+    "b": "cap",
+    "dist": 1.55,
+    "clash": 0.0,
+    "kind": "slides"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_lower",
+    "b": "column_nuts",
+    "dist": 1.55,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cap",
+    "b": "follower_lower",
+    "dist": 1.55,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 5.0,
+    "a": "rack_plate",
+    "b": "spread_servo",
+    "dist": 1.5556,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cam_leading",
+    "b": "column_screws",
+    "dist": 1.6931,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cam_lower",
+    "b": "column_screws",
+    "dist": 1.6931,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cam_middle",
+    "b": "column_screws",
+    "dist": 1.6931,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cap",
+    "b": "pivot_bearings",
+    "dist": 1.7755,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_leading",
+    "b": "follower_middle",
+    "dist": 2.0,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_middle",
+    "b": "follower_lower",
+    "dist": 2.0,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 7.0,
+    "a": "carriage_bolts",
+    "b": "column_screws",
+    "dist": 2.0,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cassette_clamp",
+    "b": "column_screws",
+    "dist": 2.0,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cassette_clamp",
+    "b": "rack_plate",
+    "dist": 2.0,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "cassette_spacer",
+    "b": "column_screws",
+    "dist": 2.0,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cassette_spacer",
+    "b": "rack_plate",
+    "dist": 2.0,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "column_screws",
+    "b": "rack_plate",
+    "dist": 2.0,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 3.0,
+    "a": "follower_lower",
+    "b": "follower_middle",
+    "dist": 2.0,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 4.0,
+    "a": "follower_leading",
+    "b": "follower_middle",
+    "dist": 2.089,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_leading",
+    "b": "cam_middle",
+    "dist": 2.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_middle",
+    "b": "cam_lower",
+    "dist": 2.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cam_lower",
+    "b": "follower_middle",
+    "dist": 2.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cam_middle",
+    "b": "follower_leading",
+    "dist": 2.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "follower_leading",
+    "b": "head_screws",
+    "dist": 2.7115,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 3.0,
+    "a": "blade_leading",
+    "b": "rear_spacer",
+    "dist": 3.3172,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "cassette_spacer",
+    "b": "head_screws",
+    "dist": 3.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "column_screws",
+    "b": "sector",
+    "dist": 3.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 3.0,
+    "a": "follower_leading",
+    "b": "rear_spacer",
+    "dist": 3.5697,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_leading",
+    "b": "head_screws",
+    "dist": 4.0283,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "head_screws",
+    "b": "rear_spacer",
+    "dist": 4.3849,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "follower_lower",
+    "b": "pivot_spacers",
+    "dist": 4.725,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "sector",
+    "b": "spread_servo",
+    "dist": 4.9,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 2.0,
+    "a": "blade_middle",
+    "b": "rear_spacer",
+    "dist": 4.9045,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 4.0,
+    "a": "follower_middle",
+    "b": "pivot_spacers",
+    "dist": 5.425,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "column_nuts",
+    "b": "follower_lower",
+    "dist": 5.8345,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "column_screws",
+    "b": "follower_lower",
+    "dist": 6.3,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 3.0,
+    "a": "column_screws",
+    "b": "follower_leading",
+    "dist": 6.49,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "column_screws",
+    "b": "follower_middle",
+    "dist": 7.0,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "column_screws",
+    "b": "head_screws",
+    "dist": 7.3849,
+    "clash": 0.0,
+    "kind": ""
+   }
+  ],
+  "vs_base": [
+   {
+    "t": 0.0,
+    "a": "base_frame",
+    "b": "fin_panel",
+    "dist": 0.0,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.0,
+    "a": "base_frame",
+    "b": "swing_servo",
+    "dist": 0.0,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.0,
+    "a": "leaf",
+    "b": "leaf_screws",
+    "dist": 0.0,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.0,
+    "a": "pad_plate",
+    "b": "side_plate",
+    "dist": 0.0,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.0,
+    "a": "pinion24",
+    "b": "swing_servo",
+    "dist": 0.0,
+    "clash": 0.9915,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.0,
+    "a": "cap_servo",
+    "b": "swing_servo",
+    "dist": 0.0235,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.0,
+    "a": "turntable_sleeve",
+    "b": "leaf",
+    "dist": 0.05,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "t": 0.0,
+    "a": "base_frame",
+    "b": "leaf",
+    "dist": 0.05,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.0,
+    "a": "turntable_washer",
+    "b": "leaf",
+    "dist": 0.1,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "t": 0.0,
+    "a": "base_frame",
+    "b": "pad_plate",
+    "dist": 0.1,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.0,
+    "a": "base_frame",
+    "b": "side_plate",
+    "dist": 0.1522,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.0,
+    "a": "sector",
+    "b": "pinion24",
+    "dist": 0.161,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "t": 0.0,
+    "a": "leaf",
+    "b": "swing_servo",
+    "dist": 0.3162,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.0,
+    "a": "sector",
+    "b": "leaf",
+    "dist": 0.4,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "t": 0.0,
+    "a": "leaf",
+    "b": "pinion24",
+    "dist": 0.4,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.0,
+    "a": "base_frame",
+    "b": "leaf_screws",
+    "dist": 0.5,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.0,
+    "a": "fin_panel",
+    "b": "pad_plate",
+    "dist": 0.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "fin_panel",
+    "b": "side_plate",
+    "dist": 0.5,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "turntable_screw",
+    "b": "leaf",
+    "dist": 0.55,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "t": 0.0,
+    "a": "turntable_washer",
+    "b": "base_frame",
+    "dist": 0.75,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "t": 0.0,
+    "a": "sector",
+    "b": "leaf_screws",
+    "dist": 0.8,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "leaf_screws",
+    "b": "pinion24",
+    "dist": 0.8,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.091,
+    "a": "base_frame",
+    "b": "pinion24",
+    "dist": 1.4289,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.182,
+    "a": "fin_panel",
+    "b": "pinion24",
+    "dist": 1.4567,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "turntable_screw",
+    "b": "base_frame",
+    "dist": 1.5,
+    "clash": 0.0,
+    "kind": "turns on"
+   },
+   {
+    "t": 0.0,
+    "a": "turntable_sleeve",
+    "b": "base_frame",
+    "dist": 2.25,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "turntable_sleeve",
+    "b": "leaf_screws",
+    "dist": 2.433,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "turntable_washer",
+    "b": "leaf_screws",
+    "dist": 2.433,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "base_frame",
+    "b": "cap_servo",
+    "dist": 2.7,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.0,
+    "a": "turntable_screw",
+    "b": "leaf_screws",
+    "dist": 2.933,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "block",
+    "b": "pinion24",
+    "dist": 3.2909,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "sector",
+    "b": "base_frame",
+    "dist": 4.05,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.424,
+    "a": "block",
+    "b": "leaf",
+    "dist": 4.1922,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "leaf_screws",
+    "b": "swing_servo",
+    "dist": 4.4,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "block",
+    "b": "base_frame",
+    "dist": 4.7833,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "cap_servo",
+    "b": "leaf_screws",
+    "dist": 4.9254,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "block",
+    "b": "leaf_screws",
+    "dist": 5.1916,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "fin_panel",
+    "b": "swing_servo",
+    "dist": 5.8529,
+    "clash": 0.0,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.0,
+    "a": "fin_panel",
+    "b": "leaf",
+    "dist": 5.9311,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "spread_servo",
+    "b": "pinion24",
+    "dist": 7.7692,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "spread_servo",
+    "b": "base_frame",
+    "dist": 7.8656,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "block",
+    "b": "swing_servo",
+    "dist": 8.2,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "head_screws",
+    "b": "base_frame",
+    "dist": 9.4679,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "cap_servo",
+    "b": "leaf",
+    "dist": 9.7,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.212,
+    "a": "head_screws",
+    "b": "leaf",
+    "dist": 11.8013,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "spread_servo",
+    "b": "swing_servo",
+    "dist": 12.0095,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.485,
+    "a": "sector",
+    "b": "cap_servo",
+    "dist": 13.7365,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "block",
+    "b": "cap_servo",
+    "dist": 14.4428,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "cam_leading",
+    "b": "base_frame",
+    "dist": 16.7074,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.061,
+    "a": "head_screws",
+    "b": "leaf_screws",
+    "dist": 16.8038,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "carriage_bolts",
+    "b": "base_frame",
+    "dist": 17.8117,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "head_screws",
+    "b": "pinion24",
+    "dist": 17.9975,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "spread_servo",
+    "b": "cap_servo",
+    "dist": 18.568,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "cassette_spacer",
+    "b": "base_frame",
+    "dist": 18.6526,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.091,
+    "a": "cam_leading",
+    "b": "leaf",
+    "dist": 21.0971,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "cam_middle",
+    "b": "base_frame",
+    "dist": 24.2711,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "cam_lower",
+    "b": "base_frame",
+    "dist": 31.0794,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.03,
+    "a": "cap",
+    "b": "base_frame",
+    "dist": 36.0205,
+    "clash": 0.0,
+    "kind": ""
+   }
+  ],
+  "gears": [
+   {
+    "t": 0.0,
+    "sector_pinion24": [
+     0.161,
+     0.0
+    ],
+    "rack_pinion16": [
+     0.13,
+     0.0
+    ],
+    "in_mesh_24": true,
+    "in_mesh_16": true
+   },
+   {
+    "t": 0.25,
+    "sector_pinion24": [
+     0.162,
+     0.0
+    ],
+    "rack_pinion16": [
+     0.13,
+     0.0
+    ],
+    "in_mesh_24": true,
+    "in_mesh_16": true
+   },
+   {
+    "t": 0.5,
+    "sector_pinion24": [
+     0.162,
+     0.0
+    ],
+    "rack_pinion16": [
+     0.13,
+     0.0
+    ],
+    "in_mesh_24": true,
+    "in_mesh_16": true
+   },
+   {
+    "t": 0.75,
+    "sector_pinion24": [
+     0.162,
+     0.0
+    ],
+    "rack_pinion16": [
+     0.13,
+     0.0
+    ],
+    "in_mesh_24": true,
+    "in_mesh_16": true
+   },
+   {
+    "t": 1.0,
+    "sector_pinion24": [
+     0.161,
+     0.0
+    ],
+    "rack_pinion16": [
+     0.13,
+     0.0
+    ],
+    "in_mesh_24": true,
+    "in_mesh_16": true
+   },
+   {
+    "t": 1.25,
+    "sector_pinion24": [
+     0.161,
+     0.0
+    ],
+    "rack_pinion16": [
+     0.127,
+     0.0
+    ],
+    "in_mesh_24": true,
+    "in_mesh_16": true
+   },
+   {
+    "t": 1.5,
+    "sector_pinion24": [
+     0.161,
+     0.0
+    ],
+    "rack_pinion16": [
+     0.126,
+     0.0
+    ],
+    "in_mesh_24": true,
+    "in_mesh_16": true
+   },
+   {
+    "t": 1.75,
+    "sector_pinion24": [
+     0.161,
+     0.0
+    ],
+    "rack_pinion16": [
+     0.127,
+     0.0
+    ],
+    "in_mesh_24": true,
+    "in_mesh_16": true
+   },
+   {
+    "t": 2.0,
+    "sector_pinion24": [
+     0.161,
+     0.0
+    ],
+    "rack_pinion16": [
+     0.13,
+     0.0
+    ],
+    "in_mesh_24": true,
+    "in_mesh_16": true
+   }
+  ],
+  "rack_2d": {
+   "poses": 51,
+   "s_range": [
+    -0.25,
+    12.25
+   ],
+   "least_by_height": {
+    "8.55": [
+     0.1418,
+     0.25
+    ],
+    "9.5": [
+     0.1453,
+     -0.25
+    ],
+    "10.5": [
+     0.1471,
+     -0.25
+    ],
+    "11.5": [
+     0.1487,
+     9.25
+    ],
+    "12.5": [
+     0.1503,
+     9.25
+    ],
+    "13.45": [
+     0.1353,
+     3.25
+    ]
+   },
+   "least_rack_0p14_toward_pinion": 0.0777,
+   "in_mesh_heights": [
+    8.55,
+    11.5,
+    13.45
+   ],
+   "not_in_mesh": []
+  },
+  "follower_paths": {
+   "01 Leading": {
+    "min_wall_distance_of_centre": 1.75,
+    "max": 1.768,
+    "slot_half_width": 1.75,
+    "follower_radius": 1.5,
+    "note": "681ZZ (3.0) rolling in her 3.5 slot",
+    "end_arc_centres": [
+     [
+      -5.839,
+      22.023
+     ],
+     [
+      -11.337,
+      2.456
+     ]
+    ]
+   },
+   "02 Middle": {
+    "min_wall_distance_of_centre": 1.75,
+    "max": 1.759,
+    "slot_half_width": 1.75,
+    "follower_radius": 1.5,
+    "note": "681ZZ (3.0) rolling in her 3.5 slot",
+    "end_arc_centres": [
+     [
+      -7.017,
+      19.125
+     ],
+     [
+      -9.48,
+      3.184
+     ]
+    ]
+   },
+   "03 Lower": {
+    "min_wall_distance_of_centre": 1.75,
+    "max": 1.752,
+    "slot_half_width": 1.75,
+    "follower_radius": 1.5,
+    "note": "681ZZ (3.0) rolling in her 3.5 slot",
+    "end_arc_centres": [
+     [
+      -8.706,
+      15.27
+     ],
+     [
+      -8.101,
+      4.567
+     ]
+    ]
+   }
+  },
+  "drive": {
+   "leading": {
+    "least_mu_lock": 0.119,
+    "rows": [
+     {
+      "s": 0.0,
+      "gamma_deg": 6.78,
+      "friction": "opposes",
+      "mu_lock": 0.119
+     },
+     {
+      "s": 0.25,
+      "gamma_deg": 7.33,
+      "friction": "opposes",
+      "mu_lock": 0.129
+     },
+     {
+      "s": 0.5,
+      "gamma_deg": 7.88,
+      "friction": "opposes",
+      "mu_lock": 0.138
+     },
+     {
+      "s": 0.75,
+      "gamma_deg": 8.44,
+      "friction": "opposes",
+      "mu_lock": 0.148
+     },
+     {
+      "s": 1.0,
+      "gamma_deg": 8.99,
+      "friction": "opposes",
+      "mu_lock": 0.158
+     },
+     {
+      "s": 1.25,
+      "gamma_deg": 9.54,
+      "friction": "opposes",
+      "mu_lock": 0.168
+     },
+     {
+      "s": 1.5,
+      "gamma_deg": 10.09,
+      "friction": "opposes",
+      "mu_lock": 0.178
+     },
+     {
+      "s": 1.75,
+      "gamma_deg": 10.64,
+      "friction": "opposes",
+      "mu_lock": 0.188
+     },
+     {
+      "s": 2.0,
+      "gamma_deg": 11.19,
+      "friction": "opposes",
+      "mu_lock": 0.198
+     },
+     {
+      "s": 2.25,
+      "gamma_deg": 11.74,
+      "friction": "opposes",
+      "mu_lock": 0.208
+     },
+     {
+      "s": 2.5,
+      "gamma_deg": 12.29,
+      "friction": "opposes",
+      "mu_lock": 0.218
+     },
+     {
+      "s": 2.75,
+      "gamma_deg": 12.84,
+      "friction": "opposes",
+      "mu_lock": 0.228
+     },
+     {
+      "s": 3.0,
+      "gamma_deg": 13.4,
+      "friction": "opposes",
+      "mu_lock": 0.238
+     },
+     {
+      "s": 3.25,
+      "gamma_deg": 13.95,
+      "friction": "opposes",
+      "mu_lock": 0.248
+     },
+     {
+      "s": 3.5,
+      "gamma_deg": 14.5,
+      "friction": "opposes",
+      "mu_lock": 0.259
+     },
+     {
+      "s": 3.75,
+      "gamma_deg": 15.05,
+      "friction": "opposes",
+      "mu_lock": 0.269
+     },
+     {
+      "s": 4.0,
+      "gamma_deg": 15.61,
+      "friction": "opposes",
+      "mu_lock": 0.279
+     },
+     {
+      "s": 4.25,
+      "gamma_deg": 16.16,
+      "friction": "opposes",
+      "mu_lock": 0.29
+     },
+     {
+      "s": 4.5,
+      "gamma_deg": 16.71,
+      "friction": "opposes",
+      "mu_lock": 0.3
+     },
+     {
+      "s": 4.75,
+      "gamma_deg": 17.27,
+      "friction": "opposes",
+      "mu_lock": 0.311
+     },
+     {
+      "s": 5.0,
+      "gamma_deg": 17.82,
+      "friction": "opposes",
+      "mu_lock": 0.321
+     },
+     {
+      "s": 5.25,
+      "gamma_deg": 18.38,
+      "friction": "opposes",
+      "mu_lock": 0.332
+     },
+     {
+      "s": 5.5,
+      "gamma_deg": 18.93,
+      "friction": "opposes",
+      "mu_lock": 0.343
+     },
+     {
+      "s": 5.75,
+      "gamma_deg": 19.48,
+      "friction": "opposes",
+      "mu_lock": 0.354
+     },
+     {
+      "s": 6.0,
+      "gamma_deg": 20.04,
+      "friction": "opposes",
+      "mu_lock": 0.365
+     },
+     {
+      "s": 6.25,
+      "gamma_deg": 20.6,
+      "friction": "opposes",
+      "mu_lock": 0.376
+     },
+     {
+      "s": 6.5,
+      "gamma_deg": 21.15,
+      "friction": "opposes",
+      "mu_lock": 0.387
+     },
+     {
+      "s": 6.75,
+      "gamma_deg": 21.71,
+      "friction": "opposes",
+      "mu_lock": 0.398
+     },
+     {
+      "s": 7.0,
+      "gamma_deg": 22.26,
+      "friction": "opposes",
+      "mu_lock": 0.409
+     },
+     {
+      "s": 7.25,
+      "gamma_deg": 22.82,
+      "friction": "opposes",
+      "mu_lock": 0.421
+     },
+     {
+      "s": 7.5,
+      "gamma_deg": 23.38,
+      "friction": "opposes",
+      "mu_lock": 0.432
+     },
+     {
+      "s": 7.75,
+      "gamma_deg": 23.94,
+      "friction": "opposes",
+      "mu_lock": 0.444
+     },
+     {
+      "s": 8.0,
+      "gamma_deg": 24.49,
+      "friction": "opposes",
+      "mu_lock": 0.456
+     },
+     {
+      "s": 8.25,
+      "gamma_deg": 25.05,
+      "friction": "opposes",
+      "mu_lock": 0.467
+     },
+     {
+      "s": 8.5,
+      "gamma_deg": 25.61,
+      "friction": "opposes",
+      "mu_lock": 0.479
+     },
+     {
+      "s": 8.75,
+      "gamma_deg": 26.17,
+      "friction": "opposes",
+      "mu_lock": 0.491
+     },
+     {
+      "s": 9.0,
+      "gamma_deg": 26.73,
+      "friction": "opposes",
+      "mu_lock": 0.504
+     },
+     {
+      "s": 9.25,
+      "gamma_deg": 27.29,
+      "friction": "opposes",
+      "mu_lock": 0.516
+     },
+     {
+      "s": 9.5,
+      "gamma_deg": 27.85,
+      "friction": "opposes",
+      "mu_lock": 0.528
+     },
+     {
+      "s": 9.75,
+      "gamma_deg": 28.41,
+      "friction": "opposes",
+      "mu_lock": 0.541
+     },
+     {
+      "s": 10.0,
+      "gamma_deg": 28.98,
+      "friction": "opposes",
+      "mu_lock": 0.554
+     },
+     {
+      "s": 10.25,
+      "gamma_deg": 29.54,
+      "friction": "opposes",
+      "mu_lock": 0.567
+     },
+     {
+      "s": 10.5,
+      "gamma_deg": 30.1,
+      "friction": "opposes",
+      "mu_lock": 0.58
+     },
+     {
+      "s": 10.75,
+      "gamma_deg": 30.67,
+      "friction": "opposes",
+      "mu_lock": 0.593
+     },
+     {
+      "s": 11.0,
+      "gamma_deg": 31.23,
+      "friction": "opposes",
+      "mu_lock": 0.606
+     },
+     {
+      "s": 11.25,
+      "gamma_deg": 31.8,
+      "friction": "opposes",
+      "mu_lock": 0.62
+     },
+     {
+      "s": 11.5,
+      "gamma_deg": 32.36,
+      "friction": "opposes",
+      "mu_lock": 0.634
+     },
+     {
+      "s": 11.75,
+      "gamma_deg": 32.93,
+      "friction": "opposes",
+      "mu_lock": 0.648
+     },
+     {
+      "s": 12.0,
+      "gamma_deg": 33.49,
+      "friction": "opposes",
+      "mu_lock": 0.662
+     }
+    ]
+   },
+   "middle": {
+    "least_mu_lock": 0.238,
+    "rows": [
+     {
+      "s": 0.0,
+      "gamma_deg": 13.38,
+      "friction": "opposes",
+      "mu_lock": 0.238
+     },
+     {
+      "s": 0.25,
+      "gamma_deg": 13.78,
+      "friction": "opposes",
+      "mu_lock": 0.245
+     },
+     {
+      "s": 0.5,
+      "gamma_deg": 14.19,
+      "friction": "opposes",
+      "mu_lock": 0.253
+     },
+     {
+      "s": 0.75,
+      "gamma_deg": 14.59,
+      "friction": "opposes",
+      "mu_lock": 0.26
+     },
+     {
+      "s": 1.0,
+      "gamma_deg": 15.0,
+      "friction": "opposes",
+      "mu_lock": 0.268
+     },
+     {
+      "s": 1.25,
+      "gamma_deg": 15.4,
+      "friction": "opposes",
+      "mu_lock": 0.276
+     },
+     {
+      "s": 1.5,
+      "gamma_deg": 15.81,
+      "friction": "opposes",
+      "mu_lock": 0.283
+     },
+     {
+      "s": 1.75,
+      "gamma_deg": 16.22,
+      "friction": "opposes",
+      "mu_lock": 0.291
+     },
+     {
+      "s": 2.0,
+      "gamma_deg": 16.62,
+      "friction": "opposes",
+      "mu_lock": 0.299
+     },
+     {
+      "s": 2.25,
+      "gamma_deg": 17.03,
+      "friction": "opposes",
+      "mu_lock": 0.306
+     },
+     {
+      "s": 2.5,
+      "gamma_deg": 17.44,
+      "friction": "opposes",
+      "mu_lock": 0.314
+     },
+     {
+      "s": 2.75,
+      "gamma_deg": 17.84,
+      "friction": "opposes",
+      "mu_lock": 0.322
+     },
+     {
+      "s": 3.0,
+      "gamma_deg": 18.25,
+      "friction": "opposes",
+      "mu_lock": 0.33
+     },
+     {
+      "s": 3.25,
+      "gamma_deg": 18.66,
+      "friction": "opposes",
+      "mu_lock": 0.338
+     },
+     {
+      "s": 3.5,
+      "gamma_deg": 19.07,
+      "friction": "opposes",
+      "mu_lock": 0.346
+     },
+     {
+      "s": 3.75,
+      "gamma_deg": 19.47,
+      "friction": "opposes",
+      "mu_lock": 0.354
+     },
+     {
+      "s": 4.0,
+      "gamma_deg": 19.88,
+      "friction": "opposes",
+      "mu_lock": 0.362
+     },
+     {
+      "s": 4.25,
+      "gamma_deg": 20.29,
+      "friction": "opposes",
+      "mu_lock": 0.37
+     },
+     {
+      "s": 4.5,
+      "gamma_deg": 20.7,
+      "friction": "opposes",
+      "mu_lock": 0.378
+     },
+     {
+      "s": 4.75,
+      "gamma_deg": 21.11,
+      "friction": "opposes",
+      "mu_lock": 0.386
+     },
+     {
+      "s": 5.0,
+      "gamma_deg": 21.52,
+      "friction": "opposes",
+      "mu_lock": 0.394
+     },
+     {
+      "s": 5.25,
+      "gamma_deg": 21.93,
+      "friction": "opposes",
+      "mu_lock": 0.403
+     },
+     {
+      "s": 5.5,
+      "gamma_deg": 22.34,
+      "friction": "opposes",
+      "mu_lock": 0.411
+     },
+     {
+      "s": 5.75,
+      "gamma_deg": 22.75,
+      "friction": "opposes",
+      "mu_lock": 0.419
+     },
+     {
+      "s": 6.0,
+      "gamma_deg": 23.16,
+      "friction": "opposes",
+      "mu_lock": 0.428
+     },
+     {
+      "s": 6.25,
+      "gamma_deg": 23.57,
+      "friction": "opposes",
+      "mu_lock": 0.436
+     },
+     {
+      "s": 6.5,
+      "gamma_deg": 23.98,
+      "friction": "opposes",
+      "mu_lock": 0.445
+     },
+     {
+      "s": 6.75,
+      "gamma_deg": 24.39,
+      "friction": "opposes",
+      "mu_lock": 0.453
+     },
+     {
+      "s": 7.0,
+      "gamma_deg": 24.8,
+      "friction": "opposes",
+      "mu_lock": 0.462
+     },
+     {
+      "s": 7.25,
+      "gamma_deg": 25.21,
+      "friction": "opposes",
+      "mu_lock": 0.471
+     },
+     {
+      "s": 7.5,
+      "gamma_deg": 25.63,
+      "friction": "opposes",
+      "mu_lock": 0.48
+     },
+     {
+      "s": 7.75,
+      "gamma_deg": 26.04,
+      "friction": "opposes",
+      "mu_lock": 0.489
+     },
+     {
+      "s": 8.0,
+      "gamma_deg": 26.45,
+      "friction": "opposes",
+      "mu_lock": 0.498
+     },
+     {
+      "s": 8.25,
+      "gamma_deg": 26.86,
+      "friction": "opposes",
+      "mu_lock": 0.507
+     },
+     {
+      "s": 8.5,
+      "gamma_deg": 27.28,
+      "friction": "opposes",
+      "mu_lock": 0.516
+     },
+     {
+      "s": 8.75,
+      "gamma_deg": 27.69,
+      "friction": "opposes",
+      "mu_lock": 0.525
+     },
+     {
+      "s": 9.0,
+      "gamma_deg": 28.11,
+      "friction": "opposes",
+      "mu_lock": 0.534
+     },
+     {
+      "s": 9.25,
+      "gamma_deg": 28.52,
+      "friction": "opposes",
+      "mu_lock": 0.543
+     },
+     {
+      "s": 9.5,
+      "gamma_deg": 28.94,
+      "friction": "opposes",
+      "mu_lock": 0.553
+     },
+     {
+      "s": 9.75,
+      "gamma_deg": 29.35,
+      "friction": "opposes",
+      "mu_lock": 0.562
+     },
+     {
+      "s": 10.0,
+      "gamma_deg": 29.77,
+      "friction": "opposes",
+      "mu_lock": 0.572
+     },
+     {
+      "s": 10.25,
+      "gamma_deg": 30.18,
+      "friction": "opposes",
+      "mu_lock": 0.582
+     },
+     {
+      "s": 10.5,
+      "gamma_deg": 30.6,
+      "friction": "opposes",
+      "mu_lock": 0.591
+     },
+     {
+      "s": 10.75,
+      "gamma_deg": 31.02,
+      "friction": "opposes",
+      "mu_lock": 0.601
+     },
+     {
+      "s": 11.0,
+      "gamma_deg": 31.43,
+      "friction": "opposes",
+      "mu_lock": 0.611
+     },
+     {
+      "s": 11.25,
+      "gamma_deg": 31.85,
+      "friction": "opposes",
+      "mu_lock": 0.621
+     },
+     {
+      "s": 11.5,
+      "gamma_deg": 32.27,
+      "friction": "opposes",
+      "mu_lock": 0.631
+     },
+     {
+      "s": 11.75,
+      "gamma_deg": 32.69,
+      "friction": "opposes",
+      "mu_lock": 0.642
+     },
+     {
+      "s": 12.0,
+      "gamma_deg": 33.11,
+      "friction": "opposes",
+      "mu_lock": 0.652
+     }
+    ]
+   },
+   "lower": {
+    "least_mu_lock": null,
+    "rows": [
+     {
+      "s": 0.0,
+      "gamma_deg": 33.16,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 0.25,
+      "gamma_deg": 32.96,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 0.5,
+      "gamma_deg": 32.75,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 0.75,
+      "gamma_deg": 32.55,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 1.0,
+      "gamma_deg": 32.34,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 1.25,
+      "gamma_deg": 32.14,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 1.5,
+      "gamma_deg": 31.93,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 1.75,
+      "gamma_deg": 31.73,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 2.0,
+      "gamma_deg": 31.52,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 2.25,
+      "gamma_deg": 31.32,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 2.5,
+      "gamma_deg": 31.11,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 2.75,
+      "gamma_deg": 30.91,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 3.0,
+      "gamma_deg": 30.7,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 3.25,
+      "gamma_deg": 30.5,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 3.5,
+      "gamma_deg": 30.29,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 3.75,
+      "gamma_deg": 30.09,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 4.0,
+      "gamma_deg": 29.88,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 4.25,
+      "gamma_deg": 29.68,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 4.5,
+      "gamma_deg": 29.47,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 4.75,
+      "gamma_deg": 29.27,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 5.0,
+      "gamma_deg": 29.06,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 5.25,
+      "gamma_deg": 28.86,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 5.5,
+      "gamma_deg": 28.65,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 5.75,
+      "gamma_deg": 28.45,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 6.0,
+      "gamma_deg": 28.24,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 6.25,
+      "gamma_deg": 28.04,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 6.5,
+      "gamma_deg": 27.83,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 6.75,
+      "gamma_deg": 27.63,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 7.0,
+      "gamma_deg": 27.42,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 7.25,
+      "gamma_deg": 27.21,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 7.5,
+      "gamma_deg": 27.01,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 7.75,
+      "gamma_deg": 26.8,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 8.0,
+      "gamma_deg": 26.6,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 8.25,
+      "gamma_deg": 26.39,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 8.5,
+      "gamma_deg": 26.18,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 8.75,
+      "gamma_deg": 25.98,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 9.0,
+      "gamma_deg": 25.77,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 9.25,
+      "gamma_deg": 25.57,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 9.5,
+      "gamma_deg": 25.36,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 9.75,
+      "gamma_deg": 25.15,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 10.0,
+      "gamma_deg": 24.95,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 10.25,
+      "gamma_deg": 24.74,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 10.5,
+      "gamma_deg": 24.54,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 10.75,
+      "gamma_deg": 24.33,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 11.0,
+      "gamma_deg": 24.12,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 11.25,
+      "gamma_deg": 23.92,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 11.5,
+      "gamma_deg": 23.71,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 11.75,
+      "gamma_deg": 23.5,
+      "friction": "helps",
+      "mu_lock": null
+     },
+     {
+      "s": 12.0,
+      "gamma_deg": 23.3,
+      "friction": "helps",
+      "mu_lock": null
+     }
+    ]
+   }
+  },
+  "seconds": 358.2,
+  "press_fits": [
+   {
+    "s": 0.0,
+    "a": "blade_leading",
+    "b": "follower_leading",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "blade_lower",
+    "b": "follower_lower",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "blade_middle",
+    "b": "follower_middle",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
+    "a": "block",
+    "b": "head_screws",
+    "dist": 0.0,
+    "clash": 12.4407,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "cam_leading",
+    "b": "carriage_bolts",
+    "dist": 0.0,
+    "clash": 8.6394,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "pinion16",
+    "b": "spread_servo",
+    "dist": 0.0,
+    "clash": 2.3876,
+    "kind": "slides"
+   },
+   {
+    "t": 0.0,
+    "a": "pinion24",
+    "b": "swing_servo",
+    "dist": 0.0,
+    "clash": 0.9915,
+    "kind": "fixed"
+   }
+  ],
+  "clashes": [],
+  "gears_not_in_mesh": []
+ },
+ "crown": {
+  "least_by_master": {
+   "master/hub_cover_R :: hub_cover_R (wood)": {
+    "t": 0.0,
+    "part": "pad_plate",
+    "master": "master/hub_cover_R :: hub_cover_R (wood)",
+    "dist": 0.386
+   },
+   "master/arm_diagonal_R :: arm_diagonal_R (4 mm aluminium)": {
+    "t": 0.0,
+    "part": "side_plate",
+    "master": "master/arm_diagonal_R :: arm_diagonal_R (4 mm aluminium)",
+    "dist": 1.2
+   },
+   "master/eye_back_wood (oak, CNC)": {
+    "t": 0.0,
+    "part": "side_plate",
+    "master": "master/eye_back_wood (oak, CNC)",
+    "dist": 2.051
+   },
+   "master/eye_saddle": {
+    "t": 0.0,
+    "part": "pad_plate",
+    "master": "master/eye_saddle",
+    "dist": 2.591
+   },
+   "master/eye_backplate_alu": {
+    "t": 0.0,
+    "part": "pad_plate",
+    "master": "master/eye_backplate_alu",
+    "dist": 2.801
+   },
+   "master/arm_straight_R :: arm_straight_R (4 mm aluminium)": {
+    "t": 0.0,
+    "part": "pad_plate",
+    "master": "master/arm_straight_R :: arm_straight_R (4 mm aluminium)",
+    "dist": 3.838
+   },
+   "headband/assembly_v4": {
+    "t": 0.0,
+    "part": "side_plate",
+    "master": "headband/assembly_v4",
+    "dist": 3.952
+   },
+   "master/stone_green :: cradle (PLA, traced seat)": {
+    "t": 0.205,
+    "part": "block",
+    "master": "master/stone_green :: cradle (PLA, traced seat)",
+    "dist": 4.105
+   },
+   "master/stone_green :: led_cover (wood, provisional)": {
+    "t": 0.217,
+    "part": "block",
+    "master": "master/stone_green :: led_cover (wood, provisional)",
+    "dist": 6.013
+   },
+   "master/stone_green :: stone green (reference)": {
+    "t": 0.217,
+    "part": "block",
+    "master": "master/stone_green :: stone green (reference)",
+    "dist": 6.539
+   },
+   "headband/arm_infraorbital_R": {
+    "t": 0.0,
+    "part": "cap",
+    "master": "headband/arm_infraorbital_R",
+    "dist": 6.808
+   },
+   "master/stone_green :: led_cap (PLA, provisional)": {
+    "t": 0.229,
+    "part": "block",
+    "master": "master/stone_green :: led_cap (PLA, provisional)",
+    "dist": 6.957
+   },
+   "master/eye_front (oak)": {
+    "t": 0.0,
+    "part": "pad_plate",
+    "master": "master/eye_front (oak)",
+    "dist": 9.24
+   },
+   "eye/Upper lid": {
+    "t": 0.0,
+    "part": "side_plate",
+    "master": "eye/Upper lid",
+    "dist": 10.479
+   },
+   "head model": {
+    "t": 0.0,
+    "part": "side_plate",
+    "master": "head model",
+    "dist": 11.152
+   },
+   "master/eye_back_cup (printed)": {
+    "t": 0.0,
+    "part": "side_plate",
+    "master": "master/eye_back_cup (printed)",
+    "dist": 11.178
+   }
+  },
+  "least_by_pair": [
+   {
+    "t": 0.0,
+    "part": "pad_plate",
+    "master": "master/hub_cover_R :: hub_cover_R (wood)",
+    "dist": 0.386
+   },
+   {
+    "t": 0.0,
+    "part": "side_plate",
+    "master": "master/hub_cover_R :: hub_cover_R (wood)",
+    "dist": 0.701
+   },
+   {
+    "t": 0.0,
+    "part": "side_plate",
+    "master": "master/arm_diagonal_R :: arm_diagonal_R (4 mm aluminium)",
+    "dist": 1.2
+   },
+   {
+    "t": 0.0,
+    "part": "side_plate",
+    "master": "master/eye_back_wood (oak, CNC)",
+    "dist": 2.051
+   },
+   {
+    "t": 0.0,
+    "part": "pad_plate",
+    "master": "master/eye_saddle",
+    "dist": 2.591
+   },
+   {
+    "t": 0.0,
+    "part": "pad_plate",
+    "master": "master/eye_backplate_alu",
+    "dist": 2.801
+   },
+   {
+    "t": 0.0,
+    "part": "pad_plate",
+    "master": "master/arm_straight_R :: arm_straight_R (4 mm aluminium)",
+    "dist": 3.838
+   },
+   {
+    "t": 0.0,
+    "part": "side_plate",
+    "master": "headband/assembly_v4",
+    "dist": 3.952
+   },
+   {
+    "t": 0.205,
+    "part": "block",
+    "master": "master/stone_green :: cradle (PLA, traced seat)",
+    "dist": 4.105
+   },
+   {
+    "t": 0.0,
+    "part": "pad_plate",
+    "master": "master/eye_back_wood (oak, CNC)",
+    "dist": 4.488
+   },
+   {
+    "t": 0.169,
+    "part": "spread_servo",
+    "master": "master/stone_green :: cradle (PLA, traced seat)",
+    "dist": 5.277
+   },
+   {
+    "t": 0.0,
+    "part": "pad_plate",
+    "master": "headband/assembly_v4",
+    "dist": 5.961
+   },
+   {
+    "t": 0.0,
+    "part": "base_frame",
+    "master": "master/hub_cover_R :: hub_cover_R (wood)",
+    "dist": 5.967
+   },
+   {
+    "t": 0.205,
+    "part": "block",
+    "master": "master/arm_straight_R :: arm_straight_R (4 mm aluminium)",
+    "dist": 5.977
+   },
+   {
+    "t": 0.217,
+    "part": "block",
+    "master": "master/stone_green :: led_cover (wood, provisional)",
+    "dist": 6.013
+   },
+   {
+    "t": 0.0,
+    "part": "cap",
+    "master": "headband/assembly_v4",
+    "dist": 6.277
+   },
+   {
+    "t": 0.229,
+    "part": "head_screws",
+    "master": "master/stone_green :: cradle (PLA, traced seat)",
+    "dist": 6.328
+   },
+   {
+    "t": 0.217,
+    "part": "block",
+    "master": "master/stone_green :: stone green (reference)",
+    "dist": 6.539
+   },
+   {
+    "t": 0.0,
+    "part": "cap",
+    "master": "headband/arm_infraorbital_R",
+    "dist": 6.808
+   },
+   {
+    "t": 0.217,
+    "part": "spread_servo",
+    "master": "master/stone_green :: led_cover (wood, provisional)",
+    "dist": 6.953
+   },
+   {
+    "t": 0.229,
+    "part": "block",
+    "master": "master/stone_green :: led_cap (PLA, provisional)",
+    "dist": 6.957
+   },
+   {
+    "t": 0.0,
+    "part": "base_frame",
+    "master": "headband/assembly_v4",
+    "dist": 6.961
+   },
+   {
+    "t": 0.181,
+    "part": "spread_servo",
+    "master": "master/arm_straight_R :: arm_straight_R (4 mm aluminium)",
+    "dist": 6.977
+   },
+   {
+    "t": 0.169,
+    "part": "head_screws",
+    "master": "master/stone_green :: led_cover (wood, provisional)",
+    "dist": 7.268
+   },
+   {
+    "t": 0.193,
+    "part": "head_screws",
+    "master": "master/arm_straight_R :: arm_straight_R (4 mm aluminium)",
+    "dist": 7.454
+   },
+   {
+    "t": 0.0,
+    "part": "pinion16",
+    "master": "headband/assembly_v4",
+    "dist": 7.468
+   },
+   {
+    "t": 0.169,
+    "part": "spread_servo",
+    "master": "master/stone_green :: led_cap (PLA, provisional)",
+    "dist": 7.957
+   },
+   {
+    "t": 0.084,
+    "part": "cap",
+    "master": "master/stone_green :: led_cover (wood, provisional)",
+    "dist": 8.029
+   },
+   {
+    "t": 0.193,
+    "part": "spread_servo",
+    "master": "master/stone_green :: stone green (reference)",
+    "dist": 8.134
+   },
+   {
+    "t": 0.169,
+    "part": "head_screws",
+    "master": "master/stone_green :: led_cap (PLA, provisional)",
+    "dist": 8.265
+   },
+   {
+    "t": 0.253,
+    "part": "head_screws",
+    "master": "master/stone_green :: stone green (reference)",
+    "dist": 8.9
+   },
+   {
+    "t": 0.0,
+    "part": "cap_servo",
+    "master": "headband/arm_infraorbital_R",
+    "dist": 9.114
+   },
+   {
+    "t": 0.0,
+    "part": "cap_servo",
+    "master": "headband/assembly_v4",
+    "dist": 9.114
+   },
+   {
+    "t": 0.0,
+    "part": "pad_plate",
+    "master": "master/eye_front (oak)",
+    "dist": 9.24
+   },
+   {
+    "t": 0.0,
+    "part": "block",
+    "master": "master/hub_cover_R :: hub_cover_R (wood)",
+    "dist": 9.671
+   },
+   {
+    "t": 0.0,
+    "part": "fin_panel",
+    "master": "headband/assembly_v4",
+    "dist": 9.799
+   },
+   {
+    "t": 0.0,
+    "part": "rack_plate",
+    "master": "headband/arm_infraorbital_R",
+    "dist": 10.382
+   },
+   {
+    "t": 0.0,
+    "part": "rack_plate",
+    "master": "headband/assembly_v4",
+    "dist": 10.382
+   },
+   {
+    "t": 0.0,
+    "part": "side_plate",
+    "master": "eye/Upper lid",
+    "dist": 10.479
+   },
+   {
+    "t": 0.0,
+    "part": "pinion16",
+    "master": "headband/arm_infraorbital_R",
+    "dist": 10.532
+   },
+   {
+    "t": 0.0,
+    "part": "base_frame",
+    "master": "headband/arm_infraorbital_R",
+    "dist": 10.958
+   },
+   {
+    "t": 0.048,
+    "part": "block",
+    "master": "headband/assembly_v4",
+    "dist": 11.073
+   },
+   {
+    "t": 0.0,
+    "part": "side_plate",
+    "master": "head model",
+    "dist": 11.152
+   },
+   {
+    "t": 0.0,
+    "part": "side_plate",
+    "master": "master/eye_back_cup (printed)",
+    "dist": 11.178
+   },
+   {
+    "t": 0.036,
+    "part": "block",
+    "master": "headband/arm_infraorbital_R",
+    "dist": 11.203
+   },
+   {
+    "t": 0.0,
+    "part": "cam_leading",
+    "master": "headband/arm_infraorbital_R",
+    "dist": 11.607
+   },
+   {
+    "t": 0.0,
+    "part": "cam_leading",
+    "master": "headband/assembly_v4",
+    "dist": 11.607
+   },
+   {
+    "t": 0.06,
+    "part": "spread_servo",
+    "master": "headband/assembly_v4",
+    "dist": 11.642
+   },
+   {
+    "t": 0.06,
+    "part": "spread_servo",
+    "master": "headband/arm_infraorbital_R",
+    "dist": 11.642
+   },
+   {
+    "t": 0.0,
+    "part": "cam_leading",
+    "master": "master/stone_green :: cradle (PLA, traced seat)",
+    "dist": 11.745
+   },
+   {
+    "t": 0.0,
+    "part": "cassette_spacer",
+    "master": "headband/arm_infraorbital_R",
+    "dist": 11.811
+   },
+   {
+    "t": 0.0,
+    "part": "cassette_spacer",
+    "master": "headband/assembly_v4",
+    "dist": 11.811
+   },
+   {
+    "t": 0.0,
+    "part": "cap",
+    "master": "head model",
+    "dist": 11.854
+   },
+   {
+    "t": 0.0,
+    "part": "swing_servo",
+    "master": "headband/arm_infraorbital_R",
+    "dist": 11.884
+   },
+   {
+    "t": 0.0,
+    "part": "swing_servo",
+    "master": "headband/assembly_v4",
+    "dist": 11.884
+   },
+   {
+    "t": 0.0,
+    "part": "base_frame",
+    "master": "head model",
+    "dist": 12.915
+   },
+   {
+    "t": 0.0,
+    "part": "pad_plate",
+    "master": "head model",
+    "dist": 12.99
+   },
+   {
+    "t": 0.0,
+    "part": "cap_servo",
+    "master": "head model",
+    "dist": 13.479
+   },
+   {
+    "t": 0.0,
+    "part": "pinion16",
+    "master": "head model",
+    "dist": 15.347
+   },
+   {
+    "t": 0.0,
+    "part": "fin_panel",
+    "master": "head model",
+    "dist": 18.97
+   },
+   {
+    "t": 0.0,
+    "part": "swing_servo",
+    "master": "head model",
+    "dist": 19.74
+   },
+   {
+    "t": 0.0,
+    "part": "spread_servo",
+    "master": "head model",
+    "dist": 20.369
+   },
+   {
+    "t": 0.0,
+    "part": "block",
+    "master": "head model",
+    "dist": 20.678
+   },
+   {
+    "t": 0.0,
+    "part": "head_screws",
+    "master": "head model",
+    "dist": 24.603
+   },
+   {
+    "t": 0.0,
+    "part": "rack_plate",
+    "master": "head model",
+    "dist": 27.697
+   },
+   {
+    "t": 0.0,
+    "part": "cassette_clamp",
+    "master": "head model",
+    "dist": 28.813
+   },
+   {
+    "t": 0.639,
+    "part": "pinion24",
+    "master": "head model",
+    "dist": 29.674
+   },
+   {
+    "t": 0.0,
+    "part": "leaf",
+    "master": "head model",
+    "dist": 29.993
+   },
+   {
+    "t": 0.0,
+    "part": "cassette_spacer",
+    "master": "head model",
+    "dist": 32.28
+   },
+   {
+    "t": 0.0,
+    "part": "carriage_bolts",
+    "master": "head model",
+    "dist": 32.332
+   },
+   {
+    "t": 0.0,
+    "part": "cam_lower",
+    "master": "head model",
+    "dist": 32.689
+   },
+   {
+    "t": 0.0,
+    "part": "cam_leading",
+    "master": "head model",
+    "dist": 34.026
+   },
+   {
+    "t": 0.0,
+    "part": "cam_middle",
+    "master": "head model",
+    "dist": 34.694
+   },
+   {
+    "t": 0.0,
+    "part": "sector",
+    "master": "head model",
+    "dist": 40.09
+   },
+   {
+    "t": 0.0,
+    "part": "column_nuts",
+    "master": "head model",
+    "dist": 43.11
+   },
+   {
+    "t": 0.0,
+    "part": "rear_spacer",
+    "master": "head model",
+    "dist": 43.551
+   },
+   {
+    "t": 0.0,
+    "part": "column_screws",
+    "master": "head model",
+    "dist": 44.643
+   },
+   {
+    "t": 0.0,
+    "part": "leaf_screws",
+    "master": "head model",
+    "dist": 46.746
+   },
+   {
+    "t": 0.0,
+    "part": "blade_lower",
+    "master": "head model",
+    "dist": 53.137
+   },
+   {
+    "t": 0.205,
+    "part": "turntable_washer",
+    "master": "head model",
+    "dist": 53.45
+   }
+  ],
+  "poses": 108,
+  "spacing": 0.6,
+  "seconds": 72.2
+ },
+ "coverage": {
+  "eye_opening_covered_spread": 0.281,
+  "view_blocked": {
+   "folded": {
+    "right wing": {
+     "right eye": 0.453,
+     "left eye": 0.0
+    },
+    "left wing": {
+     "right eye": 0.0,
+     "left eye": 0.471
+    },
+    "both wings": {
+     "right eye": 0.453,
+     "left eye": 0.471
+    }
+   },
+   "in": {
+    "right wing": {
+     "right eye": 0.622,
+     "left eye": 0.166
+    },
+    "left wing": {
+     "right eye": 0.146,
+     "left eye": 0.599
+    },
+    "both wings": {
+     "right eye": 0.653,
+     "left eye": 0.651
+    }
+   },
+   "spread": {
+    "right wing": {
+     "right eye": 0.672,
+     "left eye": 0.168
+    },
+    "left wing": {
+     "right eye": 0.18,
+     "left eye": 0.637
+    },
+    "both wings": {
+     "right eye": 0.796,
+     "left eye": 0.761
+    }
+   }
+  }
+ },
+ "left": {
+  "frame": [
+   {
+    "a": "base_frame",
+    "b": "turntable_washer",
+    "t": 2.0,
+    "dist": 0.75,
+    "clash": 0.0
+   },
+   {
+    "a": "base_frame",
+    "b": "turntable_screw",
+    "t": 2.0,
+    "dist": 1.5,
+    "clash": 0.0
+   },
+   {
+    "a": "base_frame",
+    "b": "turntable_sleeve",
+    "t": 2.0,
+    "dist": 2.25,
+    "clash": 0.0
+   },
+   {
+    "a": "base_frame",
+    "b": "sector",
+    "t": 2.0,
+    "dist": 4.05,
+    "clash": 0.0
+   },
+   {
+    "a": "base_frame",
+    "b": "block",
+    "t": 0.0,
+    "dist": 4.783,
+    "clash": 0.0
+   },
+   {
+    "a": "base_frame",
+    "b": "spread_servo",
+    "t": 0.0,
+    "dist": 7.866,
+    "clash": 0.0
+   },
+   {
+    "a": "base_frame",
+    "b": "head_screws",
+    "t": 0.0,
+    "dist": 9.468,
+    "clash": 0.0
+   },
+   {
+    "a": "base_frame",
+    "b": "cam_leading",
+    "t": 0.0,
+    "dist": 16.707,
+    "clash": 0.0
+   },
+   {
+    "a": "base_frame",
+    "b": "carriage_bolts",
+    "t": 0.0,
+    "dist": 17.812,
+    "clash": 0.0
+   },
+   {
+    "a": "base_frame",
+    "b": "pinion16",
+    "t": 0.0,
+    "dist": 18.123,
+    "clash": 0.0
+   },
+   {
+    "a": "base_frame",
+    "b": "cassette_spacer",
+    "t": 0.0,
+    "dist": 18.653,
+    "clash": 0.0
+   },
+   {
+    "a": "base_frame",
+    "b": "column_screws",
+    "t": 0.636,
+    "dist": 23.684,
+    "clash": 0.0
+   },
+   {
+    "a": "base_frame",
+    "b": "cam_middle",
+    "t": 0.0,
+    "dist": 24.271,
+    "clash": 0.0
+   },
+   {
+    "a": "base_frame",
+    "b": "rack_plate",
+    "t": 0.0,
+    "dist": 24.821,
+    "clash": 0.0
+   },
+   {
+    "a": "base_frame",
+    "b": "cap",
+    "t": 0.0,
+    "dist": 26.088,
+    "clash": 0.0
+   },
+   {
+    "a": "base_frame",
+    "b": "cam_lower",
+    "t": 0.0,
+    "dist": 31.079,
+    "clash": 0.0
+   },
+   {
+    "a": "base_frame",
+    "b": "cassette_clamp",
+    "t": 0.0,
+    "dist": 32.269,
+    "clash": 0.0
+   }
+  ],
+  "least_by_master": {
+   "master/hub_cover_L :: hub_cover_L (wood)": {
+    "part": "pad_plate",
+    "t": 0.0,
+    "dist": 0.383
+   },
+   "master/arm_diagonal_L :: arm_diagonal_L (4 mm aluminium)": {
+    "part": "side_plate",
+    "t": 0.0,
+    "dist": 1.202
+   },
+   "master/eye_back_wood (oak, CNC)": {
+    "part": "side_plate",
+    "t": 0.0,
+    "dist": 2.05
+   },
+   "master/eye_saddle": {
+    "part": "pad_plate",
+    "t": 0.0,
+    "dist": 2.643
+   },
+   "master/eye_backplate_alu": {
+    "part": "pad_plate",
+    "t": 0.0,
+    "dist": 2.8
+   },
+   "master/arm_straight_L :: arm_straight_L (4 mm aluminium)": {
+    "part": "pad_plate",
+    "t": 0.0,
+    "dist": 3.838
+   },
+   "headband/assembly_v4": {
+    "part": "side_plate",
+    "t": 0.0,
+    "dist": 3.952
+   },
+   "master/stone_yellow :: cradle (PLA, traced seat)": {
+    "part": "cap",
+    "t": 0.077,
+    "dist": 5.68
+   },
+   "master/stone_yellow :: led_cover (wood, provisional)": {
+    "part": "cap",
+    "t": 0.077,
+    "dist": 5.951
+   },
+   "master/stone_yellow :: led_cap (PLA, provisional)": {
+    "part": "cap",
+    "t": 0.051,
+    "dist": 6.958
+   },
+   "master/stone_yellow :: stone yellow (reference)": {
+    "part": "cap",
+    "t": 0.077,
+    "dist": 8.745
+   },
+   "master/eye_front (oak)": {
+    "part": "pad_plate",
+    "t": 0.0,
+    "dist": 9.24
+   },
+   "head model": {
+    "part": "side_plate",
+    "t": 0.0,
+    "dist": 11.152
+   },
+   "master/eye_back_cup (printed)": {
+    "part": "side_plate",
+    "t": 0.0,
+    "dist": 11.178
+   },
+   "headband/arm_infraorbital_L": {
+    "part": "cap",
+    "t": 0.0,
+    "dist": 11.647
+   }
+  },
+  "pair_brep": [
+   {
+    "right_t": 1.0,
+    "left_t": 1.0,
+    "dist": 5.0,
+    "clash": 0.0,
+    "right": "blade_lower",
+    "left": "blade_leading"
+   },
+   {
+    "right_t": 1.5,
+    "left_t": 1.5,
+    "dist": 28.256,
+    "clash": 0.0,
+    "right": "blade_lower",
+    "left": "blade_leading"
+   },
+   {
+    "right_t": 2.0,
+    "left_t": 2.0,
+    "dist": 37.634,
+    "clash": 0.0,
+    "right": "blade_lower",
+    "left": "blade_leading"
+   },
+   {
+    "right_t": 2.0,
+    "left_t": 1.0,
+    "dist": 5.008,
+    "clash": 0.0,
+    "right": "blade_lower",
+    "left": "blade_leading"
+   },
+   {
+    "right_t": 2.0,
+    "left_t": 0.6,
+    "dist": 99.0
+   },
+   {
+    "right_t": 0.8,
+    "left_t": 0.8,
+    "dist": 12.827,
+    "clash": 0.0,
+    "right": "blade_leading",
+    "left": "blade_leading"
+   }
+  ],
+  "orders_point_cloud": {
+   "together": {
+    "least": 4.88,
+    "right_t": 0.9,
+    "left_t": 0.9
+   },
+   "left 0.1 behind the right": {
+    "least": 5.0,
+    "right_t": 1.1,
+    "left_t": 1.0
+   },
+   "right first, then left": {
+    "least": 5.01,
+    "right_t": 2.0,
+    "left_t": 1.0
+   },
+   "left 0.1 ahead of the right (not allowed)": {
+    "least": 0.06,
+    "right_t": 0.8,
+    "left_t": 0.9
+   },
+   "left first, then right (not allowed)": {
+    "least": 0.09,
+    "right_t": 0.9,
+    "left_t": 2.0
+   }
+  },
+  "offset": [
+   0.0,
+   21.0,
+   0.0
+  ],
+  "seconds": 473.1
+ },
+ "pad_seat": {
+  "R": {
+   "hub_solid_valid": true,
+   "hub_volume_mm3": 6116.4,
+   "least_distance": 0.333,
+   "common_volume_mm3": 0.0,
+   "designed_gap": 0.3,
+   "underside_z": [
+    -9.8,
+    -10.36,
+    -10.93,
+    -11.49,
+    -12.06,
+    -12.62,
+    -13.19,
+    -13.76,
+    -14.32,
+    -14.89,
+    -15.45,
+    -16.02,
+    -16.59,
+    -17.15,
+    -17.72,
+    -18.28,
+    -18.79
+   ]
+  },
+  "L": {
+   "hub_solid_valid": true,
+   "hub_volume_mm3": 6116.4,
+   "least_distance": 0.333,
+   "common_volume_mm3": 0.0,
+   "designed_gap": 0.3,
+   "underside_z": [
+    -9.8,
+    -10.36,
+    -10.93,
+    -11.49,
+    -12.06,
+    -12.62,
+    -13.19,
+    -13.76,
+    -14.32,
+    -14.89,
+    -15.45,
+    -16.02,
+    -16.59,
+    -17.15,
+    -17.72,
+    -18.28,
+    -18.79
+   ]
+  }
+ }
+}

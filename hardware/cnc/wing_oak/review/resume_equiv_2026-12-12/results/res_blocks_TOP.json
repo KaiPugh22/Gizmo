@@ -1,0 +1,1808 @@
+{
+ "job": "blocks",
+ "prog": "TOP",
+ "md5": "aaa3f55687d923a2e4a031888e673e55",
+ "n_lines": 6245,
+ "size": 139103,
+ "orig": {
+  "main": {
+   "rapid_min_clear": -0.19499999999999984,
+   "n_rapids_under_0_3": 6,
+   "n_rapids_into_wood": 4,
+   "rapid_clear_by_line": [
+    [
+     2621,
+     -0.195,
+     [
+      21.95,
+      44.25,
+      0.007,
+      0.02,
+      0.007,
+      0.02,
+      [
+       22.75,
+       45.613,
+       1.0,
+       22.75,
+       45.613,
+       -0.695
+      ]
+     ]
+    ],
+    [
+     3015,
+     -0.195,
+     [
+      25.95,
+      94.75,
+      0.017,
+      0.02,
+      0.017,
+      0.02,
+      [
+       25.55,
+       93.231,
+       1.0,
+       25.55,
+       93.231,
+       -0.695
+      ]
+     ]
+    ],
+    [
+     3108,
+     -0.195,
+     [
+      18.95,
+      46.15,
+      0.057,
+      0.03,
+      0.057,
+      0.03,
+      [
+       19.913,
+       47.34,
+       0.3,
+       19.913,
+       47.34,
+       -0.695
+      ]
+     ]
+    ],
+    [
+     3118,
+     0.205,
+     [
+      20.55,
+      44.95,
+      0.042,
+      0.03,
+      null,
+      0.0,
+      [
+       21.566,
+       46.163,
+       1.0,
+       21.566,
+       46.163,
+       -0.695
+      ]
+     ]
+    ],
+    [
+     3670,
+     -0.195,
+     [
+      19.85,
+      92.55,
+      0.028,
+      0.04,
+      0.028,
+      0.04,
+      [
+       21.021,
+       91.494,
+       0.3,
+       21.021,
+       91.494,
+       -0.695
+      ]
+     ]
+    ],
+    [
+     3680,
+     0.205,
+     [
+      18.15,
+      91.15,
+      0.029,
+      0.04,
+      null,
+      0.0,
+      [
+       19.387,
+       90.184,
+       1.0,
+       19.387,
+       90.184,
+       -0.695
+      ]
+     ]
+    ]
+   ],
+   "total_vol": 20470.2
+  }
+ },
+ "restarts": [
+  {
+   "file": "blocks_TOP_from_72_bores.cnc",
+   "N_name": 72,
+   "N_hdr": 72,
+   "dz": 0.5,
+   "touch": [
+    22.4,
+    22.4
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    20,
+    3,
+    2,
+    20
+   ],
+   "sections": {
+    "n_orig": 33,
+    "n_restart": 33,
+    "labels_match": true,
+    "worst_vol_diff": 2.2737367544323206e-13,
+    "total_orig": 17365.16,
+    "total_restart": 17365.16,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": -0.195,
+      "line": 2578,
+      "at": [
+       21.95,
+       44.25,
+       0.007,
+       0.02,
+       0.007,
+       0.02,
+       [
+        22.75,
+        45.613,
+        1.0,
+        22.75,
+        45.613,
+        -0.695
+       ]
+      ]
+     },
+     "rapids_under_0.3": [
+      [
+       2578,
+       -0.195,
+       [
+        21.95,
+        44.25,
+        0.007,
+        0.02,
+        0.007,
+        0.02,
+        [
+         22.75,
+         45.613,
+         1.0,
+         22.75,
+         45.613,
+         -0.695
+        ]
+       ]
+      ],
+      [
+       2972,
+       -0.195,
+       [
+        25.95,
+        94.75,
+        0.017,
+        0.02,
+        0.017,
+        0.02,
+        [
+         25.55,
+         93.231,
+         1.0,
+         25.55,
+         93.231,
+         -0.695
+        ]
+       ]
+      ],
+      [
+       3065,
+       -0.195,
+       [
+        18.95,
+        46.15,
+        0.057,
+        0.03,
+        0.057,
+        0.03,
+        [
+         19.913,
+         47.34,
+         0.3,
+         19.913,
+         47.34,
+         -0.695
+        ]
+       ]
+      ],
+      [
+       3627,
+       -0.195,
+       [
+        19.85,
+        92.55,
+        0.028,
+        0.04,
+        0.028,
+        0.04,
+        [
+         21.021,
+         91.494,
+         0.3,
+         21.021,
+         91.494,
+         -0.695
+        ]
+       ]
+      ]
+     ],
+     "n_rapids_under_0.3": 4,
+     "n_rapids_into_wood": 4,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 600.0,
+   "z_rate_line": 3212,
+   "feed_max": 1200.0,
+   "time_min": 14.67,
+   "secs": 8.9
+  },
+  {
+   "file": "blocks_TOP_from_314_inside_R.cnc",
+   "N_name": 314,
+   "N_hdr": 314,
+   "dz": 0.5,
+   "touch": [
+    16.9,
+    16.9
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    20,
+    3,
+    2,
+    20
+   ],
+   "sections": {
+    "n_orig": 24,
+    "n_restart": 24,
+    "labels_match": true,
+    "worst_vol_diff": 2.2737367544323206e-13,
+    "total_orig": 16897.68,
+    "total_restart": 16897.68,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": -0.195,
+      "line": 2336,
+      "at": [
+       21.95,
+       44.25,
+       0.007,
+       0.02,
+       0.007,
+       0.02,
+       [
+        22.75,
+        45.613,
+        1.0,
+        22.75,
+        45.613,
+        -0.695
+       ]
+      ]
+     },
+     "rapids_under_0.3": [
+      [
+       2336,
+       -0.195,
+       [
+        21.95,
+        44.25,
+        0.007,
+        0.02,
+        0.007,
+        0.02,
+        [
+         22.75,
+         45.613,
+         1.0,
+         22.75,
+         45.613,
+         -0.695
+        ]
+       ]
+      ],
+      [
+       2730,
+       -0.195,
+       [
+        25.95,
+        94.75,
+        0.017,
+        0.02,
+        0.017,
+        0.02,
+        [
+         25.55,
+         93.231,
+         1.0,
+         25.55,
+         93.231,
+         -0.695
+        ]
+       ]
+      ],
+      [
+       2823,
+       -0.195,
+       [
+        18.95,
+        46.15,
+        0.057,
+        0.03,
+        0.057,
+        0.03,
+        [
+         19.913,
+         47.34,
+         0.3,
+         19.913,
+         47.34,
+         -0.695
+        ]
+       ]
+      ],
+      [
+       3385,
+       -0.195,
+       [
+        19.85,
+        92.55,
+        0.028,
+        0.04,
+        0.028,
+        0.04,
+        [
+         21.021,
+         91.494,
+         0.3,
+         21.021,
+         91.494,
+         -0.695
+        ]
+       ]
+      ]
+     ],
+     "n_rapids_under_0.3": 4,
+     "n_rapids_into_wood": 4,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 600.0,
+   "z_rate_line": 2970,
+   "feed_max": 1200.0,
+   "time_min": 13.41,
+   "secs": 9.0
+  },
+  {
+   "file": "blocks_TOP_from_899_inside_L.cnc",
+   "N_name": 899,
+   "N_hdr": 899,
+   "dz": 0.5,
+   "touch": [
+    16.9,
+    121.0
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    20,
+    3,
+    2,
+    20
+   ],
+   "sections": {
+    "n_orig": 23,
+    "n_restart": 23,
+    "labels_match": true,
+    "worst_vol_diff": 2.2737367544323206e-13,
+    "total_orig": 13136.15,
+    "total_restart": 13136.15,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": -0.195,
+      "line": 1751,
+      "at": [
+       21.95,
+       44.25,
+       0.007,
+       0.02,
+       0.007,
+       0.02,
+       [
+        22.75,
+        45.613,
+        1.0,
+        22.75,
+        45.613,
+        -0.695
+       ]
+      ]
+     },
+     "rapids_under_0.3": [
+      [
+       1751,
+       -0.195,
+       [
+        21.95,
+        44.25,
+        0.007,
+        0.02,
+        0.007,
+        0.02,
+        [
+         22.75,
+         45.613,
+         1.0,
+         22.75,
+         45.613,
+         -0.695
+        ]
+       ]
+      ],
+      [
+       2145,
+       -0.195,
+       [
+        25.95,
+        94.75,
+        0.017,
+        0.02,
+        0.017,
+        0.02,
+        [
+         25.55,
+         93.231,
+         1.0,
+         25.55,
+         93.231,
+         -0.695
+        ]
+       ]
+      ],
+      [
+       2238,
+       -0.195,
+       [
+        18.95,
+        46.15,
+        0.057,
+        0.03,
+        0.057,
+        0.03,
+        [
+         19.913,
+         47.34,
+         0.3,
+         19.913,
+         47.34,
+         -0.695
+        ]
+       ]
+      ],
+      [
+       2800,
+       -0.195,
+       [
+        19.85,
+        92.55,
+        0.028,
+        0.04,
+        0.028,
+        0.04,
+        [
+         21.021,
+         91.494,
+         0.3,
+         21.021,
+         91.494,
+         -0.695
+        ]
+       ]
+      ]
+     ],
+     "n_rapids_under_0.3": 4,
+     "n_rapids_into_wood": 4,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 600.0,
+   "z_rate_line": 2385,
+   "feed_max": 1200.0,
+   "time_min": 11.63,
+   "secs": 8.8
+  },
+  {
+   "file": "blocks_TOP_from_1480_slot_R.cnc",
+   "N_name": 1480,
+   "N_hdr": 1480,
+   "dz": 0.5,
+   "touch": [
+    15.6,
+    68.9
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    20,
+    3,
+    2,
+    20
+   ],
+   "sections": {
+    "n_orig": 22,
+    "n_restart": 22,
+    "labels_match": true,
+    "worst_vol_diff": 2.2737367544323206e-13,
+    "total_orig": 9374.61,
+    "total_restart": 9374.61,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": -0.195,
+      "line": 1170,
+      "at": [
+       21.95,
+       44.25,
+       0.007,
+       0.02,
+       0.007,
+       0.02,
+       [
+        22.75,
+        45.613,
+        1.0,
+        22.75,
+        45.613,
+        -0.695
+       ]
+      ]
+     },
+     "rapids_under_0.3": [
+      [
+       1170,
+       -0.195,
+       [
+        21.95,
+        44.25,
+        0.007,
+        0.02,
+        0.007,
+        0.02,
+        [
+         22.75,
+         45.613,
+         1.0,
+         22.75,
+         45.613,
+         -0.695
+        ]
+       ]
+      ],
+      [
+       1564,
+       -0.195,
+       [
+        25.95,
+        94.75,
+        0.017,
+        0.02,
+        0.017,
+        0.02,
+        [
+         25.55,
+         93.231,
+         1.0,
+         25.55,
+         93.231,
+         -0.695
+        ]
+       ]
+      ],
+      [
+       1657,
+       -0.195,
+       [
+        18.95,
+        46.15,
+        0.057,
+        0.03,
+        0.057,
+        0.03,
+        [
+         19.913,
+         47.34,
+         0.3,
+         19.913,
+         47.34,
+         -0.695
+        ]
+       ]
+      ],
+      [
+       2219,
+       -0.195,
+       [
+        19.85,
+        92.55,
+        0.028,
+        0.04,
+        0.028,
+        0.04,
+        [
+         21.021,
+         91.494,
+         0.3,
+         21.021,
+         91.494,
+         -0.695
+        ]
+       ]
+      ]
+     ],
+     "n_rapids_under_0.3": 4,
+     "n_rapids_into_wood": 4,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 600.0,
+   "z_rate_line": 1804,
+   "feed_max": 1200.0,
+   "time_min": 9.83,
+   "secs": 8.7
+  },
+  {
+   "file": "blocks_TOP_from_1838_slot_L.cnc",
+   "N_name": 1838,
+   "N_hdr": 1838,
+   "dz": 0.5,
+   "touch": [
+    15.6,
+    68.9
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    20,
+    3,
+    2,
+    20
+   ],
+   "sections": {
+    "n_orig": 21,
+    "n_restart": 21,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 8202.98,
+    "total_restart": 8202.98,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": -0.195,
+      "line": 812,
+      "at": [
+       21.95,
+       44.25,
+       0.007,
+       0.02,
+       0.007,
+       0.02,
+       [
+        22.75,
+        45.613,
+        1.0,
+        22.75,
+        45.613,
+        -0.695
+       ]
+      ]
+     },
+     "rapids_under_0.3": [
+      [
+       812,
+       -0.195,
+       [
+        21.95,
+        44.25,
+        0.007,
+        0.02,
+        0.007,
+        0.02,
+        [
+         22.75,
+         45.613,
+         1.0,
+         22.75,
+         45.613,
+         -0.695
+        ]
+       ]
+      ],
+      [
+       1206,
+       -0.195,
+       [
+        25.95,
+        94.75,
+        0.017,
+        0.02,
+        0.017,
+        0.02,
+        [
+         25.55,
+         93.231,
+         1.0,
+         25.55,
+         93.231,
+         -0.695
+        ]
+       ]
+      ],
+      [
+       1299,
+       -0.195,
+       [
+        18.95,
+        46.15,
+        0.057,
+        0.03,
+        0.057,
+        0.03,
+        [
+         19.913,
+         47.34,
+         0.3,
+         19.913,
+         47.34,
+         -0.695
+        ]
+       ]
+      ],
+      [
+       1861,
+       -0.195,
+       [
+        19.85,
+        92.55,
+        0.028,
+        0.04,
+        0.028,
+        0.04,
+        [
+         21.021,
+         91.494,
+         0.3,
+         21.021,
+         91.494,
+         -0.695
+        ]
+       ]
+      ]
+     ],
+     "n_rapids_under_0.3": 4,
+     "n_rapids_into_wood": 4,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 600.0,
+   "z_rate_line": 1446,
+   "feed_max": 1200.0,
+   "time_min": 7.64,
+   "secs": 8.5
+  },
+  {
+   "file": "blocks_TOP_from_2205_floor2_R.cnc",
+   "N_name": 2205,
+   "N_hdr": 2205,
+   "dz": 0.5,
+   "touch": [
+    15.6,
+    68.9
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    20,
+    3,
+    2,
+    20
+   ],
+   "sections": {
+    "n_orig": 20,
+    "n_restart": 20,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 7031.34,
+    "total_restart": 7031.34,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": -0.195,
+      "line": 445,
+      "at": [
+       21.95,
+       44.25,
+       0.007,
+       0.02,
+       0.007,
+       0.02,
+       [
+        22.75,
+        45.613,
+        1.0,
+        22.75,
+        45.613,
+        -0.695
+       ]
+      ]
+     },
+     "rapids_under_0.3": [
+      [
+       445,
+       -0.195,
+       [
+        21.95,
+        44.25,
+        0.007,
+        0.02,
+        0.007,
+        0.02,
+        [
+         22.75,
+         45.613,
+         1.0,
+         22.75,
+         45.613,
+         -0.695
+        ]
+       ]
+      ],
+      [
+       839,
+       -0.195,
+       [
+        25.95,
+        94.75,
+        0.017,
+        0.02,
+        0.017,
+        0.02,
+        [
+         25.55,
+         93.231,
+         1.0,
+         25.55,
+         93.231,
+         -0.695
+        ]
+       ]
+      ],
+      [
+       932,
+       -0.195,
+       [
+        18.95,
+        46.15,
+        0.057,
+        0.03,
+        0.057,
+        0.03,
+        [
+         19.913,
+         47.34,
+         0.3,
+         19.913,
+         47.34,
+         -0.695
+        ]
+       ]
+      ],
+      [
+       1494,
+       -0.195,
+       [
+        19.85,
+        92.55,
+        0.028,
+        0.04,
+        0.028,
+        0.04,
+        [
+         21.021,
+         91.494,
+         0.3,
+         21.021,
+         91.494,
+         -0.695
+        ]
+       ]
+      ]
+     ],
+     "n_rapids_under_0.3": 4,
+     "n_rapids_into_wood": 4,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 600.0,
+   "z_rate_line": 1079,
+   "feed_max": 1200.0,
+   "time_min": 5.44,
+   "secs": 8.4
+  },
+  {
+   "file": "blocks_TOP_from_2702_floor2_L.cnc",
+   "N_name": 2702,
+   "N_hdr": 2702,
+   "dz": 0.5,
+   "touch": [
+    13.5,
+    87.1
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    20,
+    3,
+    2,
+    20
+   ],
+   "sections": {
+    "n_orig": 17,
+    "n_restart": 17,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 6446.57,
+    "total_restart": 6446.57,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": -0.195,
+      "line": 342,
+      "at": [
+       25.95,
+       94.75,
+       0.017,
+       0.02,
+       0.017,
+       0.02,
+       [
+        25.55,
+        93.231,
+        1.0,
+        25.55,
+        93.231,
+        -0.695
+       ]
+      ]
+     },
+     "rapids_under_0.3": [
+      [
+       342,
+       -0.195,
+       [
+        25.95,
+        94.75,
+        0.017,
+        0.02,
+        0.017,
+        0.02,
+        [
+         25.55,
+         93.231,
+         1.0,
+         25.55,
+         93.231,
+         -0.695
+        ]
+       ]
+      ],
+      [
+       997,
+       -0.195,
+       [
+        19.85,
+        92.55,
+        0.028,
+        0.04,
+        0.028,
+        0.04,
+        [
+         21.021,
+         91.494,
+         0.3,
+         21.021,
+         91.494,
+         -0.695
+        ]
+       ]
+      ]
+     ],
+     "n_rapids_under_0.3": 2,
+     "n_rapids_into_wood": 2,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 600.0,
+   "z_rate_line": 582,
+   "feed_max": 1200.0,
+   "time_min": 4.9,
+   "secs": 8.3
+  },
+  {
+   "file": "blocks_TOP_from_3094_walls_R.cnc",
+   "N_name": 3094,
+   "N_hdr": 3094,
+   "dz": 0.5,
+   "touch": [
+    10.2,
+    68.9
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    20,
+    3,
+    2,
+    20
+   ],
+   "sections": {
+    "n_orig": 14,
+    "n_restart": 14,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 5861.76,
+    "total_restart": 5861.76,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.5,
+      "line": 34,
+      "at": [
+       20.45,
+       49.95
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 600.0,
+   "z_rate_line": 190,
+   "feed_max": 1200.0,
+   "time_min": 4.37,
+   "secs": 8.3
+  },
+  {
+   "file": "blocks_TOP_from_3169_slopes_R.cnc",
+   "N_name": 3169,
+   "N_hdr": 3169,
+   "dz": 0.5,
+   "touch": [
+    10.2,
+    68.9
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    20,
+    3,
+    2,
+    20
+   ],
+   "sections": {
+    "n_orig": 13,
+    "n_restart": 13,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 5860.26,
+    "total_restart": 5860.26,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.5,
+      "line": 34,
+      "at": [
+       7.55,
+       11.75
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 600.0,
+   "z_rate_line": 115,
+   "feed_max": 1200.0,
+   "time_min": 4.23,
+   "secs": 8.3
+  },
+  {
+   "file": "blocks_TOP_from_3656_walls_L.cnc",
+   "N_name": 3656,
+   "N_hdr": 3656,
+   "dz": 0.5,
+   "touch": [
+    10.2,
+    68.9
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    20,
+    3,
+    2,
+    20
+   ],
+   "sections": {
+    "n_orig": 12,
+    "n_restart": 12,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 5857.22,
+    "total_restart": 5857.22,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.5,
+      "line": 34,
+      "at": [
+       20.45,
+       88.05
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 600.0,
+   "z_rate_line": 273,
+   "feed_max": 1200.0,
+   "time_min": 3.97,
+   "secs": 8.3
+  },
+  {
+   "file": "blocks_TOP_from_3821_slopes_L.cnc",
+   "N_name": 3821,
+   "N_hdr": 3821,
+   "dz": 0.5,
+   "touch": [
+    10.2,
+    68.9
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    20,
+    3,
+    2,
+    20
+   ],
+   "sections": {
+    "n_orig": 11,
+    "n_restart": 11,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 5855.77,
+    "total_restart": 5855.77,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.8,
+      "line": 58,
+      "at": [
+       12.45,
+       122.65
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 600.0,
+   "z_rate_line": 108,
+   "feed_max": 1200.0,
+   "time_min": 3.84,
+   "secs": 6.2
+  },
+  {
+   "file": "blocks_TOP_from_4301_T3_countersinks.cnc",
+   "N_name": 4301,
+   "N_hdr": 4301,
+   "dz": 0.5,
+   "touch": [
+    10.2,
+    68.9
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    3,
+    2,
+    20
+   ],
+   "sections": {
+    "n_orig": 9,
+    "n_restart": 9,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 5850.86,
+    "total_restart": 5850.86,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.501,
+      "line": 32,
+      "at": [
+       33.25,
+       29.45
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 154,
+   "feed_max": 1200.0,
+   "time_min": 3.51,
+   "secs": 6.2
+  },
+  {
+   "file": "blocks_TOP_from_4384_T2_marks.cnc",
+   "N_name": 4384,
+   "N_hdr": 4384,
+   "dz": 0.5,
+   "touch": [
+    10.2,
+    68.9
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    2,
+    20
+   ],
+   "sections": {
+    "n_orig": 4,
+    "n_restart": 4,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 5788.21,
+    "total_restart": 5788.21,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.5,
+      "line": 29,
+      "at": [
+       8.15,
+       14.35
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 71,
+   "feed_max": 1200.0,
+   "time_min": 2.75,
+   "secs": 0.2
+  },
+  {
+   "file": "blocks_TOP_from_4423_outline_R.cnc",
+   "N_name": 4423,
+   "N_hdr": 4423,
+   "dz": 0.5,
+   "touch": [
+    10.2,
+    68.9
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    20
+   ],
+   "sections": {
+    "n_orig": 2,
+    "n_restart": 2,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 5785.63,
+    "total_restart": 5785.63,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.5,
+      "line": 30,
+      "at": [
+       2.35,
+       10.25
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 346,
+   "feed_max": 1200.0,
+   "time_min": 2.32,
+   "secs": 0.2
+  },
+  {
+   "file": "blocks_TOP_from_4738_outline_R_level2.cnc",
+   "N_name": 4738,
+   "N_hdr": 4738,
+   "dz": 0.5,
+   "touch": [
+    10.1,
+    69.0
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    20
+   ],
+   "sections": {
+    "n_orig": 2,
+    "n_restart": 2,
+    "labels_match": true,
+    "worst_vol_diff": 4.547473508864641e-13,
+    "total_orig": 4665.61,
+    "total_restart": 4665.61,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.8,
+      "line": 931,
+      "at": [
+       8.15,
+       133.45
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 31,
+   "feed_max": 1200.0,
+   "time_min": 1.86,
+   "secs": 0.1
+  },
+  {
+   "file": "blocks_TOP_from_5338_outline_L.cnc",
+   "N_name": 5338,
+   "N_hdr": 5338,
+   "dz": 0.5,
+   "touch": [
+    10.1,
+    69.0
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    20
+   ],
+   "sections": {
+    "n_orig": 2,
+    "n_restart": 2,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 2892.6,
+    "total_restart": 2892.6,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.5,
+      "line": 33,
+      "at": [
+       2.35,
+       119.25
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 332,
+   "feed_max": 1200.0,
+   "time_min": 1.16,
+   "secs": 0.1
+  },
+  {
+   "file": "blocks_TOP_from_5639_outline_L_level2.cnc",
+   "N_name": 5639,
+   "N_hdr": 5639,
+   "dz": 0.5,
+   "touch": [
+    10.1,
+    68.9
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    20
+   ],
+   "sections": {
+    "n_orig": 1,
+    "n_restart": 1,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 1772.92,
+    "total_restart": 1772.92,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 1.795,
+      "line": 312,
+      "at": [
+       34.25,
+       132.25
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -0.5,
+      -0.5
+     ],
+     "touch_r3.0": [
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 31,
+   "feed_max": 1200.0,
+   "time_min": 0.71,
+   "secs": 0.1
+  }
+ ],
+ "orig_unknown_xy_plunges": [],
+ "orig_time_min": 17.46
+}

@@ -1,0 +1,9684 @@
+{
+ "job": "servo_caps",
+ "programs": [
+  {
+   "name": "servo_caps_TOP",
+   "n_lines": 20462,
+   "md5": "af479cfcc9af4cc3b5667e136a9f58bc",
+   "t_orig": 30.3,
+   "fbl_orig": 0,
+   "touch": {
+    "x": 48.1,
+    "y": 113.9,
+    "dz": 0.5,
+    "r": 23.3
+   },
+   "low_rapids": 0
+  },
+  {
+   "name": "servo_caps_BOTTOM_page",
+   "n_lines": 45770,
+   "md5": "ffc852635b224a2d01264ef5c784f565",
+   "t_orig": 39.8,
+   "fbl_orig": 0,
+   "touch": {
+    "x": 47.2,
+    "y": 102.7,
+    "dz": 0.0,
+    "r": 5.6
+   },
+   "low_rapids": 0
+  },
+  {
+   "name": "servo_caps_BOTTOM_engrave",
+   "n_lines": 1812,
+   "md5": "f7c091f317cef80c68071ca293a6adc8",
+   "t_orig": 3.8,
+   "fbl_orig": 0,
+   "touch": {
+    "x": 47.2,
+    "y": 102.7,
+    "dz": 0.0,
+    "r": 5.6
+   },
+   "low_rapids": 0
+  },
+  {
+   "name": "servo_caps_BOTTOM_outline",
+   "n_lines": 27088,
+   "md5": "4325781e1ed5e365ae5df741acc49770",
+   "t_orig": 30.5,
+   "fbl_orig": 0,
+   "touch": {
+    "x": 47.2,
+    "y": 102.7,
+    "dz": 0.0,
+    "r": 5.6
+   },
+   "low_rapids": 0
+  }
+ ],
+ "restarts": [
+  {
+   "file": "servo_caps_BOTTOM_engrave_from_22_engrave_R.cnc",
+   "program": "servo_caps_BOTTOM_engrave",
+   "restart_line": 22,
+   "kind": "stage",
+   "stage": "The engraving - wing_cap_servo_R",
+   "extra": "",
+   "tool": 2,
+   "tools": [
+    "T2"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 3.7,
+   "saved": 0.1,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1000.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 2,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": -0.85,
+    "feed": 100.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 1779,
+   "moves_changed": [],
+   "feed_moves_matched": 1133,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 5.9,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_engrave_from_198_engrave_R_at11pct.cnc",
+   "program": "servo_caps_BOTTOM_engrave",
+   "restart_line": 198,
+   "kind": "mid",
+   "stage": "The engraving - wing_cap_servo_R",
+   "extra": "",
+   "tool": 2,
+   "tools": [
+    "T2"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 3.2,
+   "saved": 0.6,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1000.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 2,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 1605,
+   "moves_changed": [],
+   "feed_moves_matched": 1047,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 5.6,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_engrave_from_378_engrave_R_at21pct.cnc",
+   "program": "servo_caps_BOTTOM_engrave",
+   "restart_line": 378,
+   "kind": "mid",
+   "stage": "The engraving - wing_cap_servo_R",
+   "extra": "",
+   "tool": 2,
+   "tools": [
+    "T2"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 2.7,
+   "saved": 1.1,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1000.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 2,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 1425,
+   "moves_changed": [],
+   "feed_moves_matched": 957,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 5.0,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_engrave_from_492_engrave_R_at27pct.cnc",
+   "program": "servo_caps_BOTTOM_engrave",
+   "restart_line": 492,
+   "kind": "mid",
+   "stage": "The engraving - wing_cap_servo_R",
+   "extra": "",
+   "tool": 2,
+   "tools": [
+    "T2"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 2.4,
+   "saved": 1.4,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1000.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 2,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 1311,
+   "moves_changed": [],
+   "feed_moves_matched": 900,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 4.8,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_engrave_from_773_engrave_R_at43pct.cnc",
+   "program": "servo_caps_BOTTOM_engrave",
+   "restart_line": 773,
+   "kind": "mid",
+   "stage": "The engraving - wing_cap_servo_R",
+   "extra": "",
+   "tool": 2,
+   "tools": [
+    "T2"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 2.3,
+   "saved": 1.5,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1000.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 2,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 1030,
+   "moves_changed": [],
+   "feed_moves_matched": 640,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 4.5,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_engrave_from_913_engrave_L.cnc",
+   "program": "servo_caps_BOTTOM_engrave",
+   "restart_line": 913,
+   "kind": "stage",
+   "stage": "The engraving - wing_cap_servo_L",
+   "extra": "",
+   "tool": 2,
+   "tools": [
+    "T2"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 1.9,
+   "saved": 1.9,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1000.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 2,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 30,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 890,
+   "moves_changed": [],
+   "feed_moves_matched": 567,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 4.3,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_engrave_from_1089_engrave_L_at60pct.cnc",
+   "program": "servo_caps_BOTTOM_engrave",
+   "restart_line": 1089,
+   "kind": "mid",
+   "stage": "The engraving - wing_cap_servo_L",
+   "extra": "",
+   "tool": 2,
+   "tools": [
+    "T2"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 1.3,
+   "saved": 2.5,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1000.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 2,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 716,
+   "moves_changed": [],
+   "feed_moves_matched": 480,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 4.0,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_engrave_from_1269_engrave_L_at70pct.cnc",
+   "program": "servo_caps_BOTTOM_engrave",
+   "restart_line": 1269,
+   "kind": "mid",
+   "stage": "The engraving - wing_cap_servo_L",
+   "extra": "",
+   "tool": 2,
+   "tools": [
+    "T2"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 0.8,
+   "saved": 3.0,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1000.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 2,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 536,
+   "moves_changed": [],
+   "feed_moves_matched": 390,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 3.3,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_engrave_from_1383_engrave_L_at76pct.cnc",
+   "program": "servo_caps_BOTTOM_engrave",
+   "restart_line": 1383,
+   "kind": "mid",
+   "stage": "The engraving - wing_cap_servo_L",
+   "extra": "",
+   "tool": 2,
+   "tools": [
+    "T2"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 0.5,
+   "saved": 3.3,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1000.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 2,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 422,
+   "moves_changed": [],
+   "feed_moves_matched": 333,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 3.0,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_engrave_from_1634_engrave_L_at90pct.cnc",
+   "program": "servo_caps_BOTTOM_engrave",
+   "restart_line": 1634,
+   "kind": "mid",
+   "stage": "The engraving - wing_cap_servo_L",
+   "extra": "",
+   "tool": 2,
+   "tools": [
+    "T2"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 0.4,
+   "saved": 3.4,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1000.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 2,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 171,
+   "moves_changed": [],
+   "feed_moves_matched": 88,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 2.4,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_outline_from_24_outline_R.cnc",
+   "program": "servo_caps_BOTTOM_outline",
+   "restart_line": 24,
+   "kind": "tool",
+   "stage": "The outline, part by part, down to the skin - wing_cap_servo_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 30.5,
+   "saved": 0.0,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 3.43
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 27,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 26874,
+   "moves_changed": [],
+   "feed_moves_matched": 26324,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 46.4,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_outline_from_330_outline_R_level2.cnc",
+   "program": "servo_caps_BOTTOM_outline",
+   "restart_line": 330,
+   "kind": "level",
+   "stage": "The outline, part by part, down to the skin - wing_cap_servo_R",
+   "extra": "level 2, 7.25 deep from the raw face",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 30.2,
+   "saved": 0.3,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 3.43
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 26569,
+   "moves_changed": [],
+   "feed_moves_matched": 26022,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 47.1,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_outline_from_1119_outline_L.cnc",
+   "program": "servo_caps_BOTTOM_outline",
+   "restart_line": 1119,
+   "kind": "stage",
+   "stage": "The outline, part by part, down to the skin - wing_cap_servo_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 29.4,
+   "saved": 1.1,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 3.43
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 25782,
+   "moves_changed": [],
+   "feed_moves_matched": 25243,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 46.3,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_outline_from_1448_outline_L_level2.cnc",
+   "program": "servo_caps_BOTTOM_outline",
+   "restart_line": 1448,
+   "kind": "level",
+   "stage": "The outline, part by part, down to the skin - wing_cap_servo_L",
+   "extra": "level 2, 7.25 deep from the raw face",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 29.0,
+   "saved": 1.5,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 3.43
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 25456,
+   "moves_changed": [],
+   "feed_moves_matched": 24921,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 45.2,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_outline_from_2189_heldback.cnc",
+   "program": "servo_caps_BOTTOM_outline",
+   "restart_line": 2189,
+   "kind": "stage",
+   "stage": "The cuts the page held back for the skin",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 28.2,
+   "saved": 2.3,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 3.43
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": -6.45,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 24717,
+   "moves_changed": [],
+   "feed_moves_matched": 24190,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 43.7,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_outline_from_4779_heldback_at18pct.cnc",
+   "program": "servo_caps_BOTTOM_outline",
+   "restart_line": 4779,
+   "kind": "mid",
+   "stage": "The cuts the page held back for the skin",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 26.0,
+   "saved": 4.5,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 3.43
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 22148,
+   "moves_changed": [],
+   "feed_moves_matched": 21656,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 40.5,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_outline_from_6896_heldback_at25pct.cnc",
+   "program": "servo_caps_BOTTOM_outline",
+   "restart_line": 6896,
+   "kind": "mid",
+   "stage": "The cuts the page held back for the skin",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 22.9,
+   "saved": 7.6,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 3.43
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 27,
+    "from_z": 0.5,
+    "to_z": -6.856,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 20073,
+   "moves_changed": [],
+   "feed_moves_matched": 19634,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 35.3,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_outline_from_9864_heldback_at36pct.cnc",
+   "program": "servo_caps_BOTTOM_outline",
+   "restart_line": 9864,
+   "kind": "mid",
+   "stage": "The cuts the page held back for the skin",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 20.5,
+   "saved": 10.0,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 3.43
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 26,
+    "from_z": 0.5,
+    "to_z": -7.469,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 17110,
+   "moves_changed": [],
+   "feed_moves_matched": 16709,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 28.8,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_outline_from_12265_heldback_at45pct.cnc",
+   "program": "servo_caps_BOTTOM_outline",
+   "restart_line": 12265,
+   "kind": "mid",
+   "stage": "The cuts the page held back for the skin",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 18.0,
+   "saved": 12.5,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 3.43
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 14717,
+   "moves_changed": [],
+   "feed_moves_matched": 14346,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 25.6,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_outline_from_14845_heldback_at55pct.cnc",
+   "program": "servo_caps_BOTTOM_outline",
+   "restart_line": 14845,
+   "kind": "mid",
+   "stage": "The cuts the page held back for the skin",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 14.5,
+   "saved": 16.0,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 3.43
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 26,
+    "from_z": 0.5,
+    "to_z": -6.45,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 12155,
+   "moves_changed": [],
+   "feed_moves_matched": 11886,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 22.7,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_outline_from_17681_heldback_at65pct.cnc",
+   "program": "servo_caps_BOTTOM_outline",
+   "restart_line": 17681,
+   "kind": "mid",
+   "stage": "The cuts the page held back for the skin",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 11.2,
+   "saved": 19.3,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 3.43
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 26,
+    "from_z": 0.5,
+    "to_z": -6.45,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 9334,
+   "moves_changed": [],
+   "feed_moves_matched": 9098,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 19.0,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_outline_from_19727_heldback_at73pct.cnc",
+   "program": "servo_caps_BOTTOM_outline",
+   "restart_line": 19727,
+   "kind": "mid",
+   "stage": "The cuts the page held back for the skin",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 9.2,
+   "saved": 21.3,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 3.43
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 26,
+    "from_z": 0.5,
+    "to_z": -6.931,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 7303,
+   "moves_changed": [],
+   "feed_moves_matched": 7110,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 16.2,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_outline_from_21380_heldback_at79pct.cnc",
+   "program": "servo_caps_BOTTOM_outline",
+   "restart_line": 21380,
+   "kind": "mid",
+   "stage": "The cuts the page held back for the skin",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 7.8,
+   "saved": 22.7,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 3.43
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 27,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 5658,
+   "moves_changed": [],
+   "feed_moves_matched": 5484,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 14.7,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_outline_from_23054_heldback_at85pct.cnc",
+   "program": "servo_caps_BOTTOM_outline",
+   "restart_line": 23054,
+   "kind": "mid",
+   "stage": "The cuts the page held back for the skin",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 4.9,
+   "saved": 25.6,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 27,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 3998,
+   "moves_changed": [],
+   "feed_moves_matched": 3924,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 12.3,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_outline_from_25664_free.cnc",
+   "program": "servo_caps_BOTTOM_outline",
+   "restart_line": 25664,
+   "kind": "stage",
+   "stage": "Free the parts, 1 mm steps",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 2.5,
+   "saved": 28.0,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 9.25,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 32,
+    "from_z": 0.5,
+    "to_z": -6.45,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 1398,
+   "moves_changed": [],
+   "feed_moves_matched": 1359,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 8.9,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_outline_from_25972_free_level2.cnc",
+   "program": "servo_caps_BOTTOM_outline",
+   "restart_line": 25972,
+   "kind": "level",
+   "stage": "Free the parts, 1 mm steps",
+   "extra": "level 2, 9.25 deep from the raw face",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 1.9,
+   "saved": 28.6,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 10.25,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 30,
+    "from_z": 0.5,
+    "to_z": -7.95,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 1096,
+   "moves_changed": [],
+   "feed_moves_matched": 1062,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 8.3,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_outline_from_26192_free_level3.cnc",
+   "program": "servo_caps_BOTTOM_outline",
+   "restart_line": 26192,
+   "kind": "level",
+   "stage": "Free the parts, 1 mm steps",
+   "extra": "level 3, 10.25 deep from the raw face",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 1.5,
+   "saved": 29.0,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 11.25,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 30,
+    "from_z": 0.5,
+    "to_z": -8.95,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 880,
+   "moves_changed": [],
+   "feed_moves_matched": 854,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 6.8,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_outline_from_26473_free_level4.cnc",
+   "program": "servo_caps_BOTTOM_outline",
+   "restart_line": 26473,
+   "kind": "level",
+   "stage": "Free the parts, 1 mm steps",
+   "extra": "level 4, 11.25 deep from the raw face",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 1.0,
+   "saved": 29.5,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 12.25,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 30,
+    "from_z": 0.5,
+    "to_z": -9.95,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 603,
+   "moves_changed": [],
+   "feed_moves_matched": 585,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 6.0,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_page_from_71_inside_R.cnc",
+   "program": "servo_caps_BOTTOM_page",
+   "restart_line": 71,
+   "kind": "stage",
+   "stage": "Inside the outline, 17.07 deep - wing_cap_servo_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 37.8,
+   "saved": 2.0,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 45375,
+   "moves_changed": [],
+   "feed_moves_matched": 44402,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 55.9,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_page_from_4737_inside_L.cnc",
+   "program": "servo_caps_BOTTOM_page",
+   "restart_line": 4737,
+   "kind": "stage",
+   "stage": "Inside the outline, 17.07 deep - wing_cap_servo_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 33.7,
+   "saved": 6.1,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 40727,
+   "moves_changed": [],
+   "feed_moves_matched": 39807,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 51.5,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_page_from_9822_opening_R.cnc",
+   "program": "servo_caps_BOTTOM_page",
+   "restart_line": 9822,
+   "kind": "stage",
+   "stage": "Opening at 32.6 14.8, 22 mm2 - wing_cap_servo_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 29.1,
+   "saved": 10.7,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 35662,
+   "moves_changed": [],
+   "feed_moves_matched": 34799,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 46.2,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_page_from_12638_opening_L.cnc",
+   "program": "servo_caps_BOTTOM_page",
+   "restart_line": 12638,
+   "kind": "stage",
+   "stage": "Opening at 32.6 79.9, 22 mm2 - wing_cap_servo_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 28.7,
+   "saved": 11.1,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 32852,
+   "moves_changed": [],
+   "feed_moves_matched": 32003,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 44.3,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_page_from_15458_slot_R.cnc",
+   "program": "servo_caps_BOTTOM_page",
+   "restart_line": 15458,
+   "kind": "stage",
+   "stage": "Open slot at 20.2 32.3, 392 mm2 - wing_cap_servo_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 28.2,
+   "saved": 11.6,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 30038,
+   "moves_changed": [],
+   "feed_moves_matched": 29203,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 41.3,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_page_from_15842_slot_L.cnc",
+   "program": "servo_caps_BOTTOM_page",
+   "restart_line": 15842,
+   "kind": "stage",
+   "stage": "Open slot at 20.3 62.4, 394 mm2 - wing_cap_servo_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 27.7,
+   "saved": 12.1,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 29657,
+   "moves_changed": [],
+   "feed_moves_matched": 28833,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 40.5,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_page_from_16248_slot_R.cnc",
+   "program": "servo_caps_BOTTOM_page",
+   "restart_line": 16248,
+   "kind": "stage",
+   "stage": "Open slot at 37.7 14.8, 28 mm2 - wing_cap_servo_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 27.2,
+   "saved": 12.6,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 29254,
+   "moves_changed": [],
+   "feed_moves_matched": 28444,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 40.3,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_page_from_18056_slot_L.cnc",
+   "program": "servo_caps_BOTTOM_page",
+   "restart_line": 18056,
+   "kind": "stage",
+   "stage": "Open slot at 37.7 79.9, 28 mm2 - wing_cap_servo_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 26.4,
+   "saved": 13.4,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 27453,
+   "moves_changed": [],
+   "feed_moves_matched": 26659,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 37.3,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_page_from_19874_floor9_R.cnc",
+   "program": "servo_caps_BOTTOM_page",
+   "restart_line": 19874,
+   "kind": "stage",
+   "stage": "The floor at 8.70, exact - wing_cap_servo_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 25.5,
+   "saved": 14.3,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 25642,
+   "moves_changed": [],
+   "feed_moves_matched": 24864,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 35.3,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_page_from_22632_floor9_L.cnc",
+   "program": "servo_caps_BOTTOM_page",
+   "restart_line": 22632,
+   "kind": "stage",
+   "stage": "The floor at 8.70, exact - wing_cap_servo_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 23.1,
+   "saved": 16.7,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 22887,
+   "moves_changed": [],
+   "feed_moves_matched": 22132,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 32.7,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_page_from_25388_bore8p5_R.cnc",
+   "program": "servo_caps_BOTTOM_page",
+   "restart_line": 25388,
+   "kind": "stage",
+   "stage": "The 8.5 bore through the end - wing_cap_servo_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 20.7,
+   "saved": 19.1,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 29,
+    "from_z": 0.5,
+    "to_z": -0.5,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 20134,
+   "moves_changed": [],
+   "feed_moves_matched": 19402,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 30.0,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_page_from_25920_bore8p5_L.cnc",
+   "program": "servo_caps_BOTTOM_page",
+   "restart_line": 25920,
+   "kind": "stage",
+   "stage": "The 8.5 bore through the end - wing_cap_servo_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 19.7,
+   "saved": 20.1,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 29,
+    "from_z": 0.5,
+    "to_z": -0.5,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 19604,
+   "moves_changed": [],
+   "feed_moves_matched": 18877,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 27.5,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_page_from_26452_edges_R.cnc",
+   "program": "servo_caps_BOTTOM_page",
+   "restart_line": 26452,
+   "kind": "stage",
+   "stage": "The openings' edges, inner contours - wing_cap_servo_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 18.7,
+   "saved": 21.1,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": -8.485,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 19074,
+   "moves_changed": [],
+   "feed_moves_matched": 18352,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 26.7,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_page_from_28162_edges_L.cnc",
+   "program": "servo_caps_BOTTOM_page",
+   "restart_line": 28162,
+   "kind": "stage",
+   "stage": "The openings' edges, inner contours - wing_cap_servo_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 17.5,
+   "saved": 22.3,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 17370,
+   "moves_changed": [],
+   "feed_moves_matched": 16661,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 25.3,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_page_from_30401_walls_R.cnc",
+   "program": "servo_caps_BOTTOM_page",
+   "restart_line": 30401,
+   "kind": "stage",
+   "stage": "3D finish of the walls, contours - wing_cap_servo_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 16.0,
+   "saved": 23.8,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": -1.7,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 15137,
+   "moves_changed": [],
+   "feed_moves_matched": 14451,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 20.5,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_page_from_32533_slopes_R.cnc",
+   "program": "servo_caps_BOTTOM_page",
+   "restart_line": 32533,
+   "kind": "stage",
+   "stage": "3D finish of the slopes, in rows - wing_cap_servo_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 10.8,
+   "saved": 29.0,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 32,
+    "from_z": 0.5,
+    "to_z": -7.895,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 13100,
+   "moves_changed": [],
+   "feed_moves_matched": 12619,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 16.7,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_page_from_35247_slopes_R_at77pct.cnc",
+   "program": "servo_caps_BOTTOM_page",
+   "restart_line": 35247,
+   "kind": "mid",
+   "stage": "3D finish of the slopes, in rows - wing_cap_servo_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 9.2,
+   "saved": 30.6,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 27,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 10401,
+   "moves_changed": [],
+   "feed_moves_matched": 9978,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 15.2,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_page_from_38196_walls_L.cnc",
+   "program": "servo_caps_BOTTOM_page",
+   "restart_line": 38196,
+   "kind": "stage",
+   "stage": "3D finish of the walls, contours - wing_cap_servo_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 7.6,
+   "saved": 32.2,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 32,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 7452,
+   "moves_changed": [],
+   "feed_moves_matched": 7106,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 13.2,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_BOTTOM_page_from_40376_slopes_L.cnc",
+   "program": "servo_caps_BOTTOM_page",
+   "restart_line": 40376,
+   "kind": "stage",
+   "stage": "3D finish of the slopes, in rows - wing_cap_servo_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.0,
+   "touch_off": [
+    47.2,
+    102.7
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the stock top, where it is still uncut - the same zero as before",
+   "minutes": 2.6,
+   "saved": 37.2,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 5.6
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.55..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 5376,
+   "moves_changed": [],
+   "feed_moves_matched": 5258,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 9.4,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_95_bore8p5_R.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 95,
+   "kind": "stage",
+   "stage": "The 8.5 bore through the end - wing_cap_servo_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T2",
+    "T20 again"
+   ],
+   "tool_loads": 3,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 26.1,
+   "saved": 4.2,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 1.6
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 32,
+    "from_z": 0.5,
+    "to_z": 0.0,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 20181,
+   "moves_changed": [
+    {
+     "x": 18.54,
+     "y": 38.84,
+     "z": 0.5,
+     "rapid": true
+    }
+   ],
+   "feed_moves_matched": 19496,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 36.7,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_162_bore8p5_L.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 162,
+   "kind": "stage",
+   "stage": "The 8.5 bore through the end - wing_cap_servo_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T2",
+    "T20 again"
+   ],
+   "tool_loads": 3,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 25.0,
+   "saved": 5.3,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 1.6
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 32,
+    "from_z": 0.5,
+    "to_z": 0.0,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 20116,
+   "moves_changed": [
+    {
+     "x": 18.54,
+     "y": 55.91,
+     "z": 0.5,
+     "rapid": true
+    }
+   ],
+   "feed_moves_matched": 19436,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 36.4,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_229_inside_R.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 229,
+   "kind": "stage",
+   "stage": "Inside the outline, 18.90 deep - wing_cap_servo_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T2",
+    "T20 again"
+   ],
+   "tool_loads": 3,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 23.9,
+   "saved": 6.4,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 1.6
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 35,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 20051,
+   "moves_changed": [],
+   "feed_moves_matched": 19376,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 36.1,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_1673_inside_L.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 1673,
+   "kind": "stage",
+   "stage": "Inside the outline, 18.90 deep - wing_cap_servo_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T2",
+    "T20 again"
+   ],
+   "tool_loads": 3,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 21.6,
+   "saved": 8.7,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 1.6
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 35,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 18620,
+   "moves_changed": [],
+   "feed_moves_matched": 17978,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 31.8,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_3070_opening_R.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 3070,
+   "kind": "stage",
+   "stage": "Opening at 32.6 14.8, 22 mm2 - wing_cap_servo_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T2",
+    "T20 again"
+   ],
+   "tool_loads": 3,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 19.2,
+   "saved": 11.1,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 1.6
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 35,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 17236,
+   "moves_changed": [],
+   "feed_moves_matched": 16627,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 29.5,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_4469_opening_R_at22pct.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 4469,
+   "kind": "mid",
+   "stage": "Opening at 32.6 14.8, 22 mm2 - wing_cap_servo_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T2",
+    "T20 again"
+   ],
+   "tool_loads": 3,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 19.0,
+   "saved": 11.3,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 1.6
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 32,
+    "from_z": 0.5,
+    "to_z": -4.575,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 15841,
+   "moves_changed": [],
+   "feed_moves_matched": 15240,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 26.7,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_5886_opening_L.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 5886,
+   "kind": "stage",
+   "stage": "Opening at 32.6 79.9, 22 mm2 - wing_cap_servo_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T2",
+    "T20 again"
+   ],
+   "tool_loads": 3,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 18.8,
+   "saved": 11.5,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 1.6
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 35,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 14426,
+   "moves_changed": [],
+   "feed_moves_matched": 13831,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 25.8,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_7289_opening_L_at36pct.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 7289,
+   "kind": "mid",
+   "stage": "Opening at 32.6 79.9, 22 mm2 - wing_cap_servo_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T2",
+    "T20 again"
+   ],
+   "tool_loads": 3,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 18.6,
+   "saved": 11.7,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 1.6
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 32,
+    "from_z": 0.5,
+    "to_z": -4.575,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 13027,
+   "moves_changed": [],
+   "feed_moves_matched": 12440,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 24.6,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_8704_slot_R.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 8704,
+   "kind": "stage",
+   "stage": "Open slot at 22.5 14.7, 440 mm2 - wing_cap_servo_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T2",
+    "T20 again"
+   ],
+   "tool_loads": 3,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 18.3,
+   "saved": 12.0,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 1.6
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 35,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 11614,
+   "moves_changed": [],
+   "feed_moves_matched": 11033,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 23.6,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_8901_slot_L.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 8901,
+   "kind": "stage",
+   "stage": "Open slot at 22.5 79.8, 440 mm2 - wing_cap_servo_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T2",
+    "T20 again"
+   ],
+   "tool_loads": 3,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 17.4,
+   "saved": 12.9,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 1.6
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 35,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 11420,
+   "moves_changed": [],
+   "feed_moves_matched": 10856,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 22.3,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_9094_floor3_R.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 9094,
+   "kind": "stage",
+   "stage": "The floor at 2.94, exact - wing_cap_servo_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T2",
+    "T20 again"
+   ],
+   "tool_loads": 3,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 16.4,
+   "saved": 13.9,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 1.6
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 35,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 11230,
+   "moves_changed": [],
+   "feed_moves_matched": 10683,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 21.6,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_9739_floor19_R.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 9739,
+   "kind": "stage",
+   "stage": "The floor at 18.80, exact - wing_cap_servo_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T2",
+    "T20 again"
+   ],
+   "tool_loads": 3,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 15.7,
+   "saved": 14.6,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 1.6
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 35,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 10590,
+   "moves_changed": [],
+   "feed_moves_matched": 10081,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 20.7,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_10529_edges_R.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 10529,
+   "kind": "stage",
+   "stage": "The openings' edges, inner contours - wing_cap_servo_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T2",
+    "T20 again"
+   ],
+   "tool_loads": 3,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 14.2,
+   "saved": 16.1,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 1.6
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": -8.9,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 9803,
+   "moves_changed": [],
+   "feed_moves_matched": 9304,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 19.4,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_12187_floor3_L.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 12187,
+   "kind": "stage",
+   "stage": "The floor at 2.94, exact - wing_cap_servo_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T2",
+    "T20 again"
+   ],
+   "tool_loads": 3,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 13.4,
+   "saved": 16.9,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 1.6
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 35,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 8151,
+   "moves_changed": [],
+   "feed_moves_matched": 7665,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 17.6,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_12739_floor19_L.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 12739,
+   "kind": "stage",
+   "stage": "The floor at 18.80, exact - wing_cap_servo_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T2",
+    "T20 again"
+   ],
+   "tool_loads": 3,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 12.7,
+   "saved": 17.6,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 1.6
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 35,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 7604,
+   "moves_changed": [],
+   "feed_moves_matched": 7156,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 16.6,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_13557_edges_L.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 13557,
+   "kind": "stage",
+   "stage": "The openings' edges, inner contours - wing_cap_servo_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T2",
+    "T20 again"
+   ],
+   "tool_loads": 3,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 11.3,
+   "saved": 19.0,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 1.6
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": -8.9,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 6789,
+   "moves_changed": [],
+   "feed_moves_matched": 6351,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 14.5,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_15155_walls_R.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 15155,
+   "kind": "stage",
+   "stage": "3D finish of the walls, contours - wing_cap_servo_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T2",
+    "T20 again"
+   ],
+   "tool_loads": 3,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 10.5,
+   "saved": 19.8,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 1.6
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 35,
+    "from_z": 0.5,
+    "to_z": -17.495,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 5197,
+   "moves_changed": [],
+   "feed_moves_matched": 4772,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 12.8,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_15385_slopes_R.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 15385,
+   "kind": "stage",
+   "stage": "3D finish of the slopes, in rows - wing_cap_servo_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T2",
+    "T20 again"
+   ],
+   "tool_loads": 3,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 8.2,
+   "saved": 22.1,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 1.6
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 35,
+    "from_z": 0.5,
+    "to_z": 0.0,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 4974,
+   "moves_changed": [],
+   "feed_moves_matched": 4628,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 11.8,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_16317_walls_L.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 16317,
+   "kind": "stage",
+   "stage": "3D finish of the walls, contours - wing_cap_servo_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T2",
+    "T20 again"
+   ],
+   "tool_loads": 3,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 7.5,
+   "saved": 22.8,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 1.6
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": -4.8,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 4056,
+   "moves_changed": [],
+   "feed_moves_matched": 3857,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 10.9,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_16700_slopes_L.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 16700,
+   "kind": "stage",
+   "stage": "3D finish of the slopes, in rows - wing_cap_servo_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T2",
+    "T20 again"
+   ],
+   "tool_loads": 3,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 4.9,
+   "saved": 25.4,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 1.7
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 35,
+    "from_z": 0.5,
+    "to_z": 0.0,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 3688,
+   "moves_changed": [],
+   "feed_moves_matched": 3594,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 9.9,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_18033_T2_marks.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 18033,
+   "kind": "tool",
+   "stage": "T2 centre marks for the pilots",
+   "extra": "",
+   "tool": 2,
+   "tools": [
+    "T2",
+    "T20"
+   ],
+   "tool_loads": 2,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 3.9,
+   "saved": 26.4,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 2,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 29,
+    "from_z": 0.5,
+    "to_z": -1.45,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 2387,
+   "moves_changed": [],
+   "feed_moves_matched": 2329,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 8.5,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_18102_outline_R.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 18102,
+   "kind": "tool",
+   "stage": "The outline, 11.25 deep - wing_cap_servo_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 2.8,
+   "saved": 27.5,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 2345,
+   "moves_changed": [],
+   "feed_moves_matched": 2315,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 8.2,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_18511_outline_R_level2.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 18511,
+   "kind": "level",
+   "stage": "The outline, 11.25 deep - wing_cap_servo_R",
+   "extra": "level 2, 11.25 deep from the raw face",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 2.3,
+   "saved": 28.0,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": -4.575,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 1937,
+   "moves_changed": [],
+   "feed_moves_matched": 1910,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 7.4,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_19330_outline_L.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 19330,
+   "kind": "stage",
+   "stage": "The outline, 11.25 deep - wing_cap_servo_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 1.4,
+   "saved": 28.9,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 1120,
+   "moves_changed": [],
+   "feed_moves_matched": 1103,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 6.3,
+   "written": "written"
+  },
+  {
+   "file": "servo_caps_TOP_from_19700_outline_L_level2.cnc",
+   "program": "servo_caps_TOP",
+   "restart_line": 19700,
+   "kind": "level",
+   "stage": "The outline, 11.25 deep - wing_cap_servo_L",
+   "extra": "level 2, 11.25 deep from the raw face",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.5,
+   "touch_off": [
+    48.1,
+    113.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 0.9,
+   "saved": 29.4,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 3.245,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": -4.575,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.95..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 753,
+   "moves_changed": [],
+   "feed_moves_matched": 740,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 5.4,
+   "written": "written"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "block": [
+  123.9,
+  125.8,
+  21.5
+ ],
+ "parts": {
+  "eye_back_plate": {
+   "box": [
+    9.870347991943362,
+    20.335501129150387,
+    114.12889672851563,
+    105.46359866333009
+   ],
+   "z_bottom": 3.489999771118164,
+   "z_top": 21.0,
+   "moved_from_native": [
+    43.566,
+    62.907,
+    20.0
+   ],
+   "provisional": false
+  }
+ },
+ "parts_dir": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/eye_back/stock_123.9x125.8/plate/parts",
+ "holes_file": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/eye_back/stock_123.9x125.8/plate/holes_unused.json",
+ "flip": "x",
+ "ring": 1.95,
+ "eye_near": [
+  43.566,
+  62.907
+ ],
+ "shift_x": 0.0,
+ "fusion_block_w": 123.9,
+ "moved": [
+  43.566,
+  62.907,
+  20.0
+ ],
+ "frame": "the eye's native frame moved into the block: native x along X, native z up (the split face up first); bottom side turned like a page",
+ "reblocked": {
+  "from_block": [
+   118.0,
+   100.0,
+   21.5
+  ],
+  "dx": 3.0,
+  "dy": 12.9,
+  "by": "stock_123.9x125.8/run.py"
+ }
+}

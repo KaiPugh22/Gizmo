@@ -1,0 +1,68 @@
+{
+ "upper_lid": {
+  "support points": 174897,
+  "outer": {
+   "n_within_0p6": 0,
+   "min_mm": null
+  },
+  "lead": {
+   "n_within_0p6": 99,
+   "min_mm": 0.364
+  },
+  "trail": {
+   "n_within_0p6": 37,
+   "min_mm": 0.411
+  },
+  "inner": {
+   "n_within_0p6": 11590,
+   "min_mm": 0.148
+  },
+  "ear": {
+   "n_within_0p6": 2208,
+   "min_mm": 0.162
+  },
+  "foot": {
+   "n_within_0p6": 356,
+   "min_mm": 0.402
+  },
+  "nearest support to a visible face, mm": 0.345,
+  "support points within 0.6 mm of a visible face": 177
+ },
+ "lower_lid": {
+  "support points": 155203,
+  "outer": {
+   "n_within_0p6": 0,
+   "min_mm": null
+  },
+  "lead": {
+   "n_within_0p6": 408,
+   "min_mm": 0.262
+  },
+  "trail": {
+   "n_within_0p6": 4,
+   "min_mm": 0.313
+  },
+  "inner": {
+   "n_within_0p6": 7649,
+   "min_mm": 0.158
+  },
+  "ear": {
+   "n_within_0p6": 3752,
+   "min_mm": 0.169
+  },
+  "foot": {
+   "n_within_0p6": 310,
+   "min_mm": 0.331
+  },
+  "nearest support to a visible face, mm": 0.261,
+  "support points within 0.6 mm of a visible face": 698
+ }
+}
+[('model printing time', '1h 27m 21s'), ('total estimated time', '1h 34m 9s'), ('total layer number', '387'), ('max_z_height', '30.36')] grams ['11.73']
+layers 904 first z [np.float64(0.2), np.float64(0.28), np.float64(0.36), np.float64(0.44)]
+features {np.str_('Overhang wall'): 1314, np.str_('Sparse infill'): 1237, np.str_('Bottom surface'): 3310, np.str_('Internal Bridge'): 328, np.str_('Support interface'): 42031, np.str_('Bridge'): 1713, np.str_('Inner wall'): 258397, np.str_('Outer wall'): 222216, np.str_('Support'): 288069, np.str_('Internal solid infill'): 67317, np.str_('Top surface'): 313}
+ironing lines: 0
+
+support straight under a face (first face above the support line within 0.6 mm):
+  upper_lid {"outer": {"under_0p6": 0, "touching": 0, "min_gap": null}, "lead": {"under_0p6": 52, "touching": 0, "min_gap": 0.5}, "trail": {"under_0p6": 0, "touching": 0, "min_gap": null}, "inner": {"under_0p6": 9789, "touching": 1541, "min_gap": 0.15}, "ear": {"under_0p6": 187, "touching": 30, "min_gap": 0.21}, "foot": {"under_0p6": 0, "touching": 0, "min_gap": null}}
+  lower_lid {"outer": {"under_0p6": 0, "touching": 0, "min_gap": null}, "lead": {"under_0p6": 21, "touching": 0, "min_gap": 0.39}, "trail": {"under_0p6": 0, "touching": 0, "min_gap": null}, "inner": {"under_0p6": 6890, "touching": 1154, "min_gap": 0.16}, "ear": {"under_0p6": 1016, "touching": 197, "min_gap": 0.18}, "foot": {"under_0p6": 0, "touching": 0, "min_gap": null}}

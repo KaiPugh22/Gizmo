@@ -1,0 +1,24 @@
+{
+ "frame": "eye native, mm",
+ "rear_z": -15.89,
+ "front_z": -12.89,
+ "thickness": 3.0,
+ "oak_seat_z": -12.84,
+ "seat_x_max": -7.25,
+ "hole_d": 3.4,
+ "corner_r": 1.65,
+ "tool_d": 3.175,
+ "cuts": {
+  "from rear": [
+   "outline, through",
+   "window less the four bosses, through",
+   "8 holes \u00d83.4, through",
+   "ring relief 1.5 deep, |y| < 9.5, x < -19.7",
+   "4 countersinks, 90 deg, \u00d85.5 at the face"
+  ],
+  "from front": [
+   "window \u00d853.0, 1.5 deep",
+   "each ear beyond |y| 29.0: a plane, z -12.945 at x -19.2 to -13.279 at x -7.8 (one 3D parallel pass)"
+  ]
+ }
+}

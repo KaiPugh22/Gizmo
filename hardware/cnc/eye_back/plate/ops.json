@@ -1,0 +1,416 @@
+{
+ "part": "eye_back_plate",
+ "moved": [
+  40.566,
+  50.007,
+  20.0
+ ],
+ "ops": [
+  {
+   "kind": "spot",
+   "x": 102.566,
+   "y": 82.007,
+   "d": 2.1,
+   "side": "top",
+   "depth": 5.5,
+   "what": "front M2.5 x 20 pilot",
+   "ring": 1.6,
+   "plug": 1.15,
+   "native": [
+    62.0,
+    32.0
+   ],
+   "void": [
+    [
+     14.54,
+     19.99
+    ]
+   ],
+   "z_top_mouth": 19.99,
+   "z_bot_mouth": 14.54,
+   "solid_runs": [
+    [
+     5.0,
+     14.5
+    ]
+   ]
+  },
+  {
+   "kind": "spot",
+   "x": 102.566,
+   "y": 18.007,
+   "d": 2.1,
+   "side": "top",
+   "depth": 5.5,
+   "what": "front M2.5 x 20 pilot",
+   "ring": 1.6,
+   "plug": 1.15,
+   "native": [
+    62.0,
+    -32.0
+   ],
+   "void": [
+    [
+     14.54,
+     19.99
+    ]
+   ],
+   "z_top_mouth": 19.99,
+   "z_bot_mouth": 14.54,
+   "solid_runs": [
+    [
+     5.0,
+     14.5
+    ]
+   ]
+  },
+  {
+   "kind": "spot",
+   "x": 60.066,
+   "y": 78.507,
+   "d": 2.1,
+   "side": "top",
+   "depth": 6.8,
+   "what": "front M2.5 x 20 pilot",
+   "ring": 1.6,
+   "plug": 1.15,
+   "native": [
+    19.5,
+    28.5
+   ],
+   "void": [
+    [
+     13.24,
+     19.99
+    ]
+   ],
+   "z_top_mouth": 19.99,
+   "z_bot_mouth": 13.24,
+   "solid_runs": [
+    [
+     5.0,
+     13.2
+    ]
+   ]
+  },
+  {
+   "kind": "spot",
+   "x": 60.066,
+   "y": 21.507,
+   "d": 2.1,
+   "side": "top",
+   "depth": 6.8,
+   "what": "front M2.5 x 20 pilot",
+   "ring": 1.6,
+   "plug": 1.15,
+   "native": [
+    19.5,
+    -28.5
+   ],
+   "void": [
+    [
+     13.24,
+     19.99
+    ]
+   ],
+   "z_top_mouth": 19.99,
+   "z_bot_mouth": 13.24,
+   "solid_runs": [
+    [
+     5.0,
+     13.2
+    ]
+   ]
+  },
+  {
+   "kind": "spot",
+   "x": 21.266,
+   "y": 73.007,
+   "d": 2.1,
+   "side": "top",
+   "depth": 5.7,
+   "what": "front M2.5 x 10 pilot",
+   "ring": 1.6,
+   "plug": 1.15,
+   "native": [
+    -19.3,
+    23.0
+   ],
+   "void": [
+    [
+     14.34,
+     19.99
+    ]
+   ],
+   "z_top_mouth": 19.99,
+   "z_bot_mouth": 14.34,
+   "solid_runs": [
+    [
+     7.16,
+     14.3
+    ]
+   ]
+  },
+  {
+   "kind": "spot",
+   "x": 21.266,
+   "y": 27.007,
+   "d": 2.1,
+   "side": "top",
+   "depth": 5.7,
+   "what": "front M2.5 x 10 pilot",
+   "ring": 1.6,
+   "plug": 1.15,
+   "native": [
+    -19.3,
+    -23.0
+   ],
+   "void": [
+    [
+     14.34,
+     19.99
+    ]
+   ],
+   "z_top_mouth": 19.99,
+   "z_bot_mouth": 14.34,
+   "solid_runs": [
+    [
+     7.16,
+     14.3
+    ]
+   ]
+  },
+  {
+   "kind": "spot",
+   "x": 15.746,
+   "y": 67.387,
+   "d": 2.1,
+   "side": "bottom",
+   "depth": 6.8,
+   "what": "back plate M2.5 x 8 countersunk pilot",
+   "ring": 1.6,
+   "plug": 1.15,
+   "native": [
+    -24.82,
+    17.38
+   ],
+   "void": [
+    [
+     7.19,
+     13.94
+    ]
+   ],
+   "z_top_mouth": 13.94,
+   "z_bot_mouth": 7.19,
+   "solid_runs": [
+    [
+     13.96,
+     20.0
+    ]
+   ]
+  },
+  {
+   "kind": "spot",
+   "x": 15.746,
+   "y": 32.627,
+   "d": 2.1,
+   "side": "bottom",
+   "depth": 6.8,
+   "what": "back plate M2.5 x 8 countersunk pilot",
+   "ring": 1.6,
+   "plug": 1.15,
+   "native": [
+    -24.82,
+    -17.38
+   ],
+   "void": [
+    [
+     7.19,
+     13.94
+    ]
+   ],
+   "z_top_mouth": 13.94,
+   "z_bot_mouth": 7.19,
+   "solid_runs": [
+    [
+     13.96,
+     20.0
+    ]
+   ]
+  },
+  {
+   "kind": "spot",
+   "x": 27.756,
+   "y": 77.467,
+   "d": 2.1,
+   "side": "bottom",
+   "depth": 6.8,
+   "what": "back plate M2.5 x 8 countersunk pilot",
+   "ring": 1.6,
+   "plug": 1.15,
+   "native": [
+    -12.81,
+    27.46
+   ],
+   "void": [
+    [
+     7.19,
+     13.94
+    ]
+   ],
+   "z_top_mouth": 13.94,
+   "z_bot_mouth": 7.19,
+   "solid_runs": [
+    [
+     13.96,
+     20.0
+    ]
+   ]
+  },
+  {
+   "kind": "spot",
+   "x": 27.756,
+   "y": 22.547,
+   "d": 2.1,
+   "side": "bottom",
+   "depth": 6.8,
+   "what": "back plate M2.5 x 8 countersunk pilot",
+   "ring": 1.6,
+   "plug": 1.15,
+   "native": [
+    -12.81,
+    -27.46
+   ],
+   "void": [
+    [
+     7.19,
+     13.94
+    ]
+   ],
+   "z_top_mouth": 13.94,
+   "z_bot_mouth": 7.19,
+   "solid_runs": [
+    [
+     13.96,
+     20.0
+    ]
+   ]
+  },
+  {
+   "kind": "through",
+   "x": 63.566,
+   "y": 73.007,
+   "d": 3.4,
+   "csk": 6.6,
+   "csk_side": "top",
+   "cb_r": 3.8,
+   "cb_depth": 0.35,
+   "lip_clear_r": 4.7,
+   "face_native": 0.0,
+   "what": "M3 x 20 countersunk, plate to cup",
+   "ring": 4.1,
+   "plug": 3.9,
+   "native": [
+    23.0,
+    23.0
+   ],
+   "void": [
+    [
+     5.04,
+     19.99
+    ]
+   ],
+   "z_top_mouth": 19.99,
+   "z_face": 20.0,
+   "z_bot_mouth": 5.04,
+   "solid_runs": []
+  },
+  {
+   "kind": "through",
+   "x": 96.566,
+   "y": 85.007,
+   "d": 3.4,
+   "csk": 6.6,
+   "csk_side": "top",
+   "cb_r": 3.8,
+   "cb_depth": 0.35,
+   "lip_clear_r": 4.7,
+   "face_native": 0.0,
+   "what": "M3 x 20 countersunk, plate to cup",
+   "ring": 4.1,
+   "plug": 3.9,
+   "native": [
+    56.0,
+    35.0
+   ],
+   "void": [
+    [
+     5.04,
+     19.99
+    ]
+   ],
+   "z_top_mouth": 19.99,
+   "z_face": 20.0,
+   "z_bot_mouth": 5.04,
+   "solid_runs": []
+  },
+  {
+   "kind": "through",
+   "x": 65.566,
+   "y": 18.007,
+   "d": 3.4,
+   "csk": 6.6,
+   "csk_side": "top",
+   "cb_r": 3.8,
+   "cb_depth": 0.35,
+   "lip_clear_r": 4.7,
+   "face_native": 0.0,
+   "what": "M3 x 20 countersunk, plate to cup",
+   "ring": 4.1,
+   "plug": 3.9,
+   "native": [
+    25.0,
+    -32.0
+   ],
+   "void": [
+    [
+     5.04,
+     19.99
+    ]
+   ],
+   "z_top_mouth": 19.99,
+   "z_face": 20.0,
+   "z_bot_mouth": 5.04,
+   "solid_runs": []
+  },
+  {
+   "kind": "through",
+   "x": 97.566,
+   "y": 22.007,
+   "d": 3.4,
+   "csk": 6.6,
+   "csk_side": "top",
+   "cb_r": 3.8,
+   "cb_depth": 0.35,
+   "lip_clear_r": 4.7,
+   "face_native": 0.0,
+   "what": "M3 x 20 countersunk, plate to cup",
+   "ring": 4.1,
+   "plug": 3.9,
+   "native": [
+    57.0,
+    -28.0
+   ],
+   "void": [
+    [
+     5.04,
+     19.99
+    ]
+   ],
+   "z_top_mouth": 19.99,
+   "z_face": 20.0,
+   "z_bot_mouth": 5.04,
+   "solid_runs": []
+  }
+ ]
+}

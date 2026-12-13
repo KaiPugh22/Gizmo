@@ -1,0 +1,301 @@
+{
+ "job": "servo_caps",
+ "blank": [
+  47,
+  95,
+  20.5
+ ],
+ "faced": [
+  0.5,
+  0.5
+ ],
+ "parts": [
+  "wing_cap_servo_R",
+  "wing_cap_servo_L"
+ ],
+ "thick": 19.5,
+ "top_deepest": 18.799999999999997,
+ "top_reach_note": "the deepest cut from this side is 18.80 below Z0, 1.80 past T20's 17 flutes: the plain shank (the same 3.175) runs in the slot its flutes cut, and the collet nut passes 1.20 over Z0 (HOLDING above says how low clamps must be)",
+ "top_inside": [
+  3.567,
+  6.633,
+  9.7,
+  12.767,
+  15.833,
+  18.9
+ ],
+ "top_outline": [
+  5.875,
+  11.25
+ ],
+ "top_floors": [
+  2.945,
+  18.795,
+  2.945,
+  18.795
+ ],
+ "open_slots_top": [
+  {
+   "x": 23.0,
+   "y": 15.0,
+   "depth": 2.945,
+   "mm2": 439.5
+  },
+  {
+   "x": 23.0,
+   "y": 79.9,
+   "depth": 2.945,
+   "mm2": 439.5
+  }
+ ],
+ "open_bores": [
+  {
+   "what": "wing_cap_servo_R 8.5 hole, breaking out of the end",
+   "side": "top",
+   "d": 8.5,
+   "from_z": -0.5,
+   "to_z": -11.562,
+   "deepest_below_z0": 11.562
+  },
+  {
+   "what": "wing_cap_servo_L 8.5 hole, breaking out of the end",
+   "side": "top",
+   "d": 8.5,
+   "from_z": -0.5,
+   "to_z": -11.562,
+   "deepest_below_z0": 11.562
+  },
+  {
+   "what": "wing_cap_servo_R 8.5 hole, breaking out of the end",
+   "side": "bottom",
+   "d": 8.5,
+   "from_z": -0.5,
+   "to_z": -9.438,
+   "deepest_below_z0": 9.438
+  },
+  {
+   "what": "wing_cap_servo_L 8.5 hole, breaking out of the end",
+   "side": "bottom",
+   "d": 8.5,
+   "from_z": -0.5,
+   "to_z": -9.438,
+   "deepest_below_z0": 9.438
+  }
+ ],
+ "rest_islands_top": [],
+ "rest_islands_skipped_top": [],
+ "slope_rows_top": [
+  {
+   "part": "wing_cap_servo_R",
+   "side": "top",
+   "mm2": 82.6,
+   "rows": 504,
+   "points": 7273
+  },
+  {
+   "part": "wing_cap_servo_L",
+   "side": "top",
+   "mm2": 82.6,
+   "rows": 504,
+   "points": 7204
+  }
+ ],
+ "tool_loads_top": 3,
+ "rapids_into_wood_top": 0,
+ "air_dropped_top": [
+  593,
+  772
+ ],
+ "rapids_into_wood_engrave": 0,
+ "air_dropped_engrave": [
+  0,
+  0
+ ],
+ "rapids_into_wood_outline_if_engraving_skipped": 0,
+ "faced_bottom": 0.5,
+ "bottom_deepest_from_raw": 16.99,
+ "open_slots_bottom": [
+  {
+   "x": 20.7,
+   "y": 32.4,
+   "depth": 0.851,
+   "mm2": 393.4
+  },
+  {
+   "x": 20.7,
+   "y": 62.5,
+   "depth": 0.851,
+   "mm2": 393.4
+  },
+  {
+   "x": 38.2,
+   "y": 15.0,
+   "depth": 8.695,
+   "mm2": 27.7
+  },
+  {
+   "x": 38.2,
+   "y": 79.9,
+   "depth": 8.695,
+   "mm2": 27.7
+  }
+ ],
+ "rest_islands_bottom": [],
+ "rest_islands_skipped_bottom": [],
+ "bottom_inside": [
+  3.265,
+  6.03,
+  8.795,
+  11.56,
+  14.325,
+  17.09
+ ],
+ "bottom_outline": [
+  3.875,
+  7.25
+ ],
+ "free": [
+  8.25,
+  9.25,
+  10.25,
+  11.25
+ ],
+ "meet_model_z": 11.25,
+ "bottom_floors": [
+  8.695,
+  8.695
+ ],
+ "slope_rows_bottom": [
+  {
+   "part": "wing_cap_servo_R",
+   "side": "bottom",
+   "mm2": 426.6,
+   "rows": 256,
+   "points": 9323
+  },
+  {
+   "part": "wing_cap_servo_L",
+   "side": "bottom",
+   "mm2": 426.6,
+   "rows": 257,
+   "points": 9249
+  }
+ ],
+ "skin": {
+  "skin_mm": 2.0,
+  "moves_held": 10072,
+  "stretches": 303,
+  "held_mm": 4068.5,
+  "deepest_held": 9.925
+ },
+ "skin_replay_levels": [
+  7.856,
+  8.856,
+  9.856,
+  12.356,
+  14.856,
+  17.09
+ ],
+ "tool_loads_bottom": 1,
+ "rapids_into_wood_bottom": 0,
+ "rapids_into_wood_outline": 0,
+ "air_dropped_bottom": [
+  275,
+  623
+ ],
+ "engraving": [
+  {
+   "what": "wing_cap_servo_R engraving: the hub covers' crescent and star (design A), filled, T2 0.35 deep, scale 1.39 of theirs",
+   "depth": 0.35,
+   "shapes": 2,
+   "hatch_segments": 105
+  },
+  {
+   "what": "wing_cap_servo_L engraving: the hub covers' crescent and star (design A), filled, T2 0.35 deep, scale 1.39 of theirs",
+   "depth": 0.35,
+   "shapes": 2,
+   "hatch_segments": 105
+  }
+ ],
+ "feed_by_load_servo_caps_TOP.cnc": "servo_caps_TOP.cnc: 448 moves slowed; worst bite was 7.17 mm3 a turn at line 14722; 22.8 min -> 22.8 min",
+ "feed_by_load_servo_caps_BOTTOM_page.cnc": "servo_caps_BOTTOM_page.cnc: 90 moves slowed; worst bite was 1.84 mm3 a turn at line 38637; 35.3 min -> 35.3 min",
+ "feed_by_load_servo_caps_BOTTOM_engrave.cnc": "servo_caps_BOTTOM_engrave.cnc: 0 moves slowed; worst bite was 0.00 mm3 a turn at line 0; 3.5 min -> 3.5 min",
+ "feed_by_load_servo_caps_BOTTOM_outline.cnc": "servo_caps_BOTTOM_outline.cnc: 61 moves slowed; worst bite was 2.04 mm3 a turn at line 14508; 24.4 min -> 24.4 min",
+ "z_feed_capped_servo_caps_TOP.cnc": 206,
+ "z_feed_capped_servo_caps_BOTTOM_page.cnc": 2977,
+ "z_feed_capped_servo_caps_BOTTOM_engrave.cnc": 213,
+ "z_feed_capped_servo_caps_BOTTOM_outline.cnc": 1083,
+ "rapids_made_feeds_for_the_zero_off_audit": 0,
+ "time_servo_caps_TOP.cnc": "27.0 min",
+ "time_servo_caps_BOTTOM_page.cnc": "39.0 min",
+ "time_servo_caps_BOTTOM_engrave.cnc": "3.8 min",
+ "time_servo_caps_BOTTOM_outline.cnc": "27.9 min",
+ "drill_by_hand": [
+  {
+   "what": "wing_cap_servo_R M2 pilot",
+   "d": 1.6,
+   "depth": 9.5,
+   "side": "top"
+  },
+  {
+   "what": "wing_cap_servo_R M3 pilot",
+   "d": 2.5,
+   "depth": 9.0,
+   "side": "top"
+  },
+  {
+   "what": "wing_cap_servo_R M3 pilot",
+   "d": 2.5,
+   "depth": 9.0,
+   "side": "top"
+  },
+  {
+   "what": "wing_cap_servo_R M3 pilot",
+   "d": 2.5,
+   "depth": 9.0,
+   "side": "top"
+  },
+  {
+   "what": "wing_cap_servo_R M2 pilot",
+   "d": 1.6,
+   "depth": 8.85,
+   "side": "top"
+  },
+  {
+   "what": "wing_cap_servo_L M2 pilot",
+   "d": 1.6,
+   "depth": 9.5,
+   "side": "top"
+  },
+  {
+   "what": "wing_cap_servo_L M3 pilot",
+   "d": 2.5,
+   "depth": 9.0,
+   "side": "top"
+  },
+  {
+   "what": "wing_cap_servo_L M3 pilot",
+   "d": 2.5,
+   "depth": 9.0,
+   "side": "top"
+  },
+  {
+   "what": "wing_cap_servo_L M3 pilot",
+   "d": 2.5,
+   "depth": 9.0,
+   "side": "top"
+  },
+  {
+   "what": "wing_cap_servo_L M2 pilot",
+   "d": 1.6,
+   "depth": 8.85,
+   "side": "top"
+  }
+ ],
+ "files": [
+  "nc/servo_caps/servo_caps_TOP.cnc",
+  "nc/servo_caps/servo_caps_BOTTOM_page.cnc",
+  "nc/servo_caps/servo_caps_BOTTOM_engrave.cnc",
+  "nc/servo_caps/servo_caps_BOTTOM_outline.cnc"
+ ]
+}

@@ -991,7 +991,7 @@ BIAS_ELECTRODE
 
 REFERENCE FAN-OUT        (SRB1 is off, so every N input needs its own leg)
 REF_BUS
-  J6.3                   (left earlobe clip)
+  J6.3                   (the reference electrode: the LEFT MASTOID since 2026-12-11, was a left earlobe clip)
   U25.IO2                (ESD clamp)
   R41.1, R42.1, R43.1, R44.1, R45.1, R46.1
   Each leg's own 100k is the single-fault limiter (2.5 V / 100k = 25 uA).
@@ -1032,12 +1032,12 @@ CHANNEL MAP              (positions per design-decisions.md section 2)
 
   CH1  IN1P <- R16 <- E_AF7      frontal EEG + blink      referential  G4
   CH2  IN2P <- R17 <- E_AF8      frontal EEG + blink      referential  G4
-  CH3  IN3P <- R18 <- E_TP9      alpha                    referential  G4
-  CH4  IN4P <- R19 <- E_TP10     alpha                    referential  G4
+  CH3  IN3P <- R18 <- E_TP9      NO ELECTRODE since 2026-12-11: the left mastoid is the reference
+  CH4  IN4P <- R19 <- E_TP10     alpha, right mastoid     referential  G4
   CH5  IN5P <- R20 <- E_LOR_L    left orbital rim, solo   referential  G4
   CH6  IN6P <- R21 <- E_LOR_R    right orbital rim, solo  referential  G4
   CH7  IN7P <- R22 <- E_LOR_R    THE GAZE CHANNEL         TRUE BIPOLAR G8
-       IN7N <- R23 <- E_LOR_L      reference-free; survives an ear clip lifting
+       IN7N <- R23 <- E_LOR_L      reference-free; survives the reference lifting
   CH8  unused, powered down, inputs tied to AVDD
 
   CH5/CH6 exist so a dead rim electrode shows up as a single-ended diagnostic -
@@ -1198,14 +1198,21 @@ stone plug (female) cannot go into an electrode socket. Keep it that way at asse
 CMRR rejects - this is what replaces the guard traces the flex used to give.
 
   Socket J6, signal pin / shield pin:
-  1 / 2     BIAS_ELECTRODE  right earlobe clip
-  3 / 4     REF_BUS         left earlobe clip
+  1 / 2     BIAS_ELECTRODE  centre forehead, pod_bias on the band (drawn as a right earlobe clip)
+  3 / 4     REF_BUS         LEFT MASTOID electrode (was a left earlobe clip)
   5 / 6     E_LOR_L         left lateral orbital rim    <- gaze
   7 / 8     E_LOR_R         right lateral orbital rim   <- gaze
   9 / 10    E_TP10          behind right ear
-  11 / 12   E_TP9           behind left ear
+  11 / 12   E_TP9           EMPTY: the left mastoid lead is on pins 3 / 4
   13 / 14   E_AF8           right forehead
   15 / 16   E_AF7           left forehead
+
+  CHANGED 2026-12-11 (user decision: no ear clip). The left mastoid electrode is the
+  reference, so its lead goes in pins 3 / 4 and pins 11 / 12 stay empty. No copper changes:
+  the reference is whichever electrode is plugged into pin 3. Channel 3 then has no
+  electrode, channel 4 reads right mastoid minus left mastoid, and channels 1, 2, 5 and 6
+  read against the left mastoid. What it costs and what the firmware does about it:
+  software/firmware/bc_eye/README.md, "The reference is the left mastoid".
 
   ESD CLAMPS (ADDED 2026-10-31 after the OpenBCI and Cerelog comparison): every signal
   pin gets one channel of a TPD4E1B06 array, placed right behind the socket on the

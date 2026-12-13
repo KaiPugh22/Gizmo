@@ -1,0 +1,272 @@
+[
+ {
+  "name": "block_R",
+  "file": "block_R.stl",
+  "src": "hardware/cad/wings/stl/block.stl",
+  "design_step": "hardware/cad/wings/step/block.step",
+  "md5": "408d102c72b5f93c9ff3597191bbcd8b",
+  "design_src_md5": "b3d58ca41ddd34f23b12cba58d9c4473",
+  "design_step_md5": "5a9687fc51fa5de382a6eaa317bd635b",
+  "design_src_mtime": "2026-12-11T15:22:07",
+  "design_step_mtime": "2026-12-11T15:22:07",
+  "qty": 1,
+  "spare": 1,
+  "tier": "1 (spare: tier 2, if it fits)",
+  "footprint_xy": [
+   58.6,
+   33.5
+  ],
+  "footprint_with_orca_brim_xy": [
+   68.6,
+   43.5
+  ],
+  "height": 20.0,
+  "tris": 6784,
+  "health": {
+   "finite": true,
+   "closed": true,
+   "bad_edges": 0,
+   "degenerate": 0,
+   "zmin": 0.0,
+   "volume_mm3": 11046.8,
+   "bed_face_mm2": 1108.0
+  },
+  "pose": "turned over about x (x, y, z) -> (x, -y, -z), then moved to the origin: the front face (servo tabs, arm countersinks, tab pilots) on the bed, the back cap (the boss floor) on top",
+  "ovr": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "brim_object_gap": "0",
+   "enable_support": "1",
+   "support_type": "normal(auto)",
+   "support_style": "snug",
+   "support_on_build_plate_only": "1",
+   "support_threshold_angle": "25",
+   "support_top_z_distance": "0.2",
+   "support_bottom_z_distance": "0.2",
+   "support_interface_top_layers": "3",
+   "support_interface_spacing": "0.2",
+   "support_interface_pattern": "rectilinear",
+   "support_object_xy_distance": "0.5",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid",
+   "ironing_type": "no ironing",
+   "seam_position": "back"
+  },
+  "blockers": [
+   [
+    7.2,
+    10.0,
+    28.9,
+    31.7,
+    -0.2,
+    6.6
+   ],
+   [
+    7.2,
+    10.0,
+    1.1,
+    3.9,
+    -0.2,
+    6.6
+   ],
+   [
+    46.85,
+    54.35,
+    18.15,
+    25.65,
+    -0.2,
+    6.6
+   ],
+   [
+    27.35,
+    34.85,
+    10.15,
+    17.65,
+    -0.2,
+    6.6
+   ],
+   [
+    19.85,
+    27.35,
+    21.15,
+    28.65,
+    -0.2,
+    6.6
+   ],
+   [
+    31.85,
+    39.35,
+    21.15,
+    28.65,
+    -0.2,
+    6.6
+   ],
+   [
+    36.65,
+    47.59,
+    9.17,
+    22.31,
+    -0.2,
+    1.6
+   ]
+  ],
+  "blocker_names": [
+   "tab_pilot_1",
+   "tab_pilot_2",
+   "column_hole_1",
+   "column_hole_2",
+   "arm_hole_1",
+   "arm_hole_2",
+   "head_relief_groove"
+  ],
+  "support_note": "supports only inside the servo pocket, from the bed up to its ceiling (the pocket's floor as designed, 15.9 up, 13.2 x 23.8); every hole and the follower-head groove is under a blocker",
+  "layer_height": "0.20 (process_a1_0.20_grip, functional)",
+  "hand_work": [
+   "snap the brim off; deburr the bed-face edges, the servo pocket mouth and the groove edges (the first layer lips into the pocket's 0.5 side clearance and the groove's 0.3)",
+   "pull the support out of the servo pocket (one patch at the lead-slot end, bed to the pocket floor)",
+   "run a 1.6 drill down both tab pilots to 6.0 (printed 1.6 holes come out under size; the M2 x 8 self-taps into the PLA); drive the M2 gently, the +y pilot has 1.7 of wall to the end face",
+   "M3 holes (\u00d83.4 drawn): no drilling; check an M3 passes all four, clean with a 3.0 drill only if one binds",
+   "countersinks: printed as drawn (90 deg, \u00d86.3); the column pair is stepped by the layers on the top face, the arm pair has the first-layer lip on the bed face: trim it so the heads sit flush",
+   "servo seat: the pocket floor is mostly bridged and may sag up to about 0.3, the servo's whole clearance under it: check the tabs sit flat on the face; if the servo bottoms, scrape or sand the floor",
+   "no heat-set inserts in the block: its holes are all clearance or M2 pilots (the arm's inserts are in the sector, the column nuts in the cap)"
+  ],
+  "test_slice": "scratch test slice, both blocks alone, OrcaSlicer 2.4.1 CLI, profiles_a1 machine + process_a1_0.20_grip + filament_a1_pla_grip, these overrides and blockers: 1 h 19 m 43 s, 22.54 g for the pair (1 h 13 m model time); check_plate.py OK (no ironing, G29, Textured PEI, flow cap 21); support extrusion only inside the two servo pockets (z 0.2-15.8); without the blockers Orca also fills the follower-head groove (z 0.2-0.8)",
+  "note": "PLA instead of the oak block (Kai 2026-12-13). Design unchanged: the posed STL is the design STL turned over. Hand work in README.md"
+ },
+ {
+  "name": "block_L",
+  "file": "block_L.stl",
+  "src": "hardware/cad/wings/stl/left/block_L.stl",
+  "design_step": "hardware/cad/wings/step/left/block_L.step",
+  "md5": "c8f2c5efbb106a522e5371104d8cc109",
+  "design_src_md5": "62125c3e529e6e3f245c1f09b604f9eb",
+  "design_step_md5": "b0e80b8f706d22bc383d2b188afb2842",
+  "design_src_mtime": "2026-12-11T15:22:16",
+  "design_step_mtime": "2026-12-11T15:22:16",
+  "qty": 1,
+  "spare": 1,
+  "tier": "1 (spare: tier 2, if it fits)",
+  "footprint_xy": [
+   58.6,
+   33.5
+  ],
+  "footprint_with_orca_brim_xy": [
+   68.6,
+   43.5
+  ],
+  "height": 20.0,
+  "tris": 6784,
+  "health": {
+   "finite": true,
+   "closed": true,
+   "bad_edges": 0,
+   "degenerate": 0,
+   "zmin": 0.0,
+   "volume_mm3": 11046.8,
+   "bed_face_mm2": 1108.0
+  },
+  "pose": "turned over about x (x, y, z) -> (x, -y, -z), then moved to the origin: the front face (servo tabs, arm countersinks, tab pilots) on the bed, the back cap (the boss floor) on top",
+  "ovr": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "brim_object_gap": "0",
+   "enable_support": "1",
+   "support_type": "normal(auto)",
+   "support_style": "snug",
+   "support_on_build_plate_only": "1",
+   "support_threshold_angle": "25",
+   "support_top_z_distance": "0.2",
+   "support_bottom_z_distance": "0.2",
+   "support_interface_top_layers": "3",
+   "support_interface_spacing": "0.2",
+   "support_interface_pattern": "rectilinear",
+   "support_object_xy_distance": "0.5",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "sparse_infill_pattern": "gyroid",
+   "ironing_type": "no ironing",
+   "seam_position": "back"
+  },
+  "blockers": [
+   [
+    48.6,
+    51.4,
+    28.9,
+    31.7,
+    -0.2,
+    6.6
+   ],
+   [
+    48.6,
+    51.4,
+    1.1,
+    3.9,
+    -0.2,
+    6.6
+   ],
+   [
+    4.25,
+    11.75,
+    18.15,
+    25.65,
+    -0.2,
+    6.6
+   ],
+   [
+    23.75,
+    31.25,
+    10.15,
+    17.65,
+    -0.2,
+    6.6
+   ],
+   [
+    31.25,
+    38.75,
+    21.15,
+    28.65,
+    -0.2,
+    6.6
+   ],
+   [
+    19.25,
+    26.75,
+    21.15,
+    28.65,
+    -0.2,
+    6.6
+   ],
+   [
+    11.01,
+    21.95,
+    9.17,
+    22.31,
+    -0.2,
+    1.6
+   ]
+  ],
+  "blocker_names": [
+   "tab_pilot_1",
+   "tab_pilot_2",
+   "column_hole_1",
+   "column_hole_2",
+   "arm_hole_1",
+   "arm_hole_2",
+   "head_relief_groove"
+  ],
+  "support_note": "supports only inside the servo pocket, from the bed up to its ceiling (the pocket's floor as designed, 15.9 up, 13.2 x 23.8); every hole and the follower-head groove is under a blocker",
+  "layer_height": "0.20 (process_a1_0.20_grip, functional)",
+  "hand_work": [
+   "snap the brim off; deburr the bed-face edges, the servo pocket mouth and the groove edges (the first layer lips into the pocket's 0.5 side clearance and the groove's 0.3)",
+   "pull the support out of the servo pocket (one patch at the lead-slot end, bed to the pocket floor)",
+   "run a 1.6 drill down both tab pilots to 6.0 (printed 1.6 holes come out under size; the M2 x 8 self-taps into the PLA); drive the M2 gently, the +y pilot has 1.7 of wall to the end face",
+   "M3 holes (\u00d83.4 drawn): no drilling; check an M3 passes all four, clean with a 3.0 drill only if one binds",
+   "countersinks: printed as drawn (90 deg, \u00d86.3); the column pair is stepped by the layers on the top face, the arm pair has the first-layer lip on the bed face: trim it so the heads sit flush",
+   "servo seat: the pocket floor is mostly bridged and may sag up to about 0.3, the servo's whole clearance under it: check the tabs sit flat on the face; if the servo bottoms, scrape or sand the floor",
+   "no heat-set inserts in the block: its holes are all clearance or M2 pilots (the arm's inserts are in the sector, the column nuts in the cap)"
+  ],
+  "test_slice": "scratch test slice, both blocks alone, OrcaSlicer 2.4.1 CLI, profiles_a1 machine + process_a1_0.20_grip + filament_a1_pla_grip, these overrides and blockers: 1 h 19 m 43 s, 22.54 g for the pair (1 h 13 m model time); check_plate.py OK (no ironing, G29, Textured PEI, flow cap 21); support extrusion only inside the two servo pockets (z 0.2-15.8); without the blockers Orca also fills the follower-head groove (z 0.2-0.8)",
+  "note": "PLA instead of the oak block (Kai 2026-12-13). Design unchanged: the posed STL is the design STL turned over. Hand work in README.md"
+ }
+]

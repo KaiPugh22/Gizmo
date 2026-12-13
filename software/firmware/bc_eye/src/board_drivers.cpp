@@ -32,7 +32,7 @@ const Ads1299Reg ADS_TABLE[] = {
     {0x0B, 0x40},  // CH7SET: gain 8, the bipolar gaze pair
     {0x0C, 0x81},  // CH8SET: powered down, input shorted
     // Boot value of the bias tap set, sized to the fitted montage for the same reason as
-    // bias_channels above. ads_bias_supervise() may narrow it further at run time.
+    // bias_allowed below. ads_bias_supervise() may narrow it further at run time.
     {0x0D, EEG_MONTAGE_MASK},  // BIAS_SENSP
     {0x0E, EEG_MONTAGE_MASK},  // BIAS_SENSN
     {0x0F, 0x00},  // LOFF_SENSP: off during readings
@@ -67,11 +67,15 @@ Ads1299Config board_ads1299_config() {
   config.table_len = (uint8_t)(sizeof(ADS_TABLE) / sizeof(ADS_TABLE[0]));
   config.gain = ADS_CHANNEL_GAIN;
   // Follows the fitted montage, not a constant. With EEG_MONTAGE_N = 1 and this left at
-  // 4 the supervisor taps CH1-CH4, sees the three empty ones as off-range, bounces
+  // CH1-CH4 the supervisor taps all four, sees the three empty ones as off-range, bounces
   // PD_BIAS in a loop, and eventually drops the ONE real electrode in favour of three
   // dead ones. Observed 2026-12-03. The bias can only sense through channels that have
   // electrodes on them, which is exactly what the montage declares.
-  config.bias_channels = EEG_MONTAGE_N;
+  //
+  // The montage's own mask, not its count: the full montage is CH1, CH2 and CH4, because
+  // CH3's electrode is the reference now, and a count of three would tap the empty CH3
+  // and never CH4. README.md, "The reference is the left mastoid".
+  config.bias_allowed = EEG_MONTAGE_MASK;
   // CH1 to CH6: every scalp and rim electrode once. Nothing on CH7 or CH8, because the
   // rim leads feed two pins each.
   config.lead_off_sensp = 0x3F;

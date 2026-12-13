@@ -1,0 +1,159 @@
+{
+ "program": [
+  "eye_back_cup_TOP.cnc",
+  "eye_back_cup_BOTTOM_page.cnc"
+ ],
+ "overcut_from_top": {
+  "cells": 0,
+  "worst": 0.0,
+  "spots": []
+ },
+ "planned_past_model_from_top": 2.776,
+ "overcut_from_bottom": {
+  "cells": 0,
+  "worst": 0.0,
+  "spots": []
+ },
+ "planned_past_model_from_bottom": 0.0,
+ "left_on_top_p95": 0.353,
+ "left_below_p95": 0.268,
+ "left_over_0.5_top": [
+  {
+   "mm2": 77.48,
+   "worst": 5.476,
+   "x": 61.8,
+   "y": 72.4
+  },
+  {
+   "mm2": 13.92,
+   "worst": 14.28,
+   "x": 27.4,
+   "y": 72.0
+  },
+  {
+   "mm2": 4.89,
+   "worst": 6.8,
+   "x": 20.3,
+   "y": 63.5
+  },
+  {
+   "mm2": 4.89,
+   "worst": 6.8,
+   "x": 32.3,
+   "y": 30.5
+  },
+  {
+   "mm2": 4.89,
+   "worst": 6.8,
+   "x": 83.3,
+   "y": 64.5
+  },
+  {
+   "mm2": 4.89,
+   "worst": 6.8,
+   "x": 87.3,
+   "y": 32.5
+  },
+  {
+   "mm2": 4.78,
+   "worst": 1.782,
+   "x": 55.4,
+   "y": 75.2
+  },
+  {
+   "mm2": 1.99,
+   "worst": 5.0,
+   "x": 56.7,
+   "y": 44.8
+  }
+ ],
+ "left_over_0.5_below": [
+  {
+   "mm2": 3.57,
+   "worst": 0.64,
+   "x": 85.8,
+   "y": 10.2
+  },
+  {
+   "mm2": 3.55,
+   "worst": 0.64,
+   "x": 24.9,
+   "y": 10.2
+  },
+  {
+   "mm2": 0.08,
+   "worst": 0.549,
+   "x": 59.8,
+   "y": 34.2
+  },
+  {
+   "mm2": 0.06,
+   "worst": 0.521,
+   "x": 51.0,
+   "y": 34.2
+  }
+ ],
+ "outline_band_cut_through_pct": 94.2,
+ "outline_band_bridges": 6,
+ "cut_through_inside_part_cells": 68,
+ "openings_not_through_mm2": 0.0,
+ "openings_not_through": [],
+ "rapids_into_wood": [
+  0,
+  0
+ ],
+ "t3_shank_rubs": [
+  0,
+  0
+ ],
+ "collet_nut_least_clearance": [
+  99.0,
+  3.28
+ ],
+ "collet_nut_moves_under_1mm": [
+  0,
+  0
+ ],
+ "zero_off_audit": {
+  "X+0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "X-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "Y+0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "Y-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "Z-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  }
+ },
+ "time_eye_back_cup_TOP.cnc": [
+  "  traverse     3.6 min     6%      4349 mm     371 moves",
+  "  descend      1.6 min     3%       938 mm     241 moves",
+  "  not cutting: 10.7 min (19%)"
+ ],
+ "time_eye_back_cup_BOTTOM_page.cnc": [
+  "  traverse     3.0 min     8%      3561 mm     305 moves",
+  "  descend      1.3 min     3%       758 mm     238 moves",
+  "  not cutting: 6.9 min (18%)"
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "footprint_mm": [
+  24.9,
+  66.4,
+  2.0
+ ],
+ "plates": [
+  {
+   "name": "right side plate",
+   "centre": [
+    12.45,
+    16.48
+   ],
+   "source": "hardware/cad/wings/step/side_plate.step"
+  },
+  {
+   "name": "left side plate",
+   "centre": [
+    12.45,
+    49.88
+   ],
+   "source": "hardware/cad/wings/step/left/side_plate_L.step"
+  }
+ ],
+ "program": "hardware/cnc/wing_blades/nc/side_plates/side_plates_ONE_FILE_holes_csk_outline_T1_T3_T1.cnc",
+ "time": "side_plates_ONE_FILE_holes_csk_outline_T1_T3_T1.cnc: 5.0 min",
+ "checks": {
+  "rapid_xy_below_2": 0,
+  "rapid_end_below_1": 0,
+  "outside_edge": 0,
+  "T1_into_a_plate": 0,
+  "T1_least_wall_clearance": -0.0001,
+  "T1_deepest": -2.15,
+  "through_all_round_worst_mm": {
+   "outline": 0.0002,
+   "hole": 0.003
+  },
+  "T3_off_its_orbit": 0,
+  "T3_deepest": -1.45,
+  "csk_at_face_dia": 6.3,
+  "offset_audit": "the plate is flat and every rapid is at Z1 or higher over it, so a zero off by +-0.5 in X and Y and -0.5 in Z leaves every rapid 0.5+ clear of metal"
+ },
+ "problems": [],
+ "picture": "hardware/cnc/wing_blades/sheet_side_plates.png"
+}

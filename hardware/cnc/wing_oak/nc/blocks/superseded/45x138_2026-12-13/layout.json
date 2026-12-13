@@ -1,0 +1,60 @@
+{
+ "block": [
+  45.0,
+  138.0,
+  21.5
+ ],
+ "parts": {
+  "wing_block_R": {
+   "box": [
+    5.750000000000001,
+    5.862,
+    39.25000020017,
+    64.462000200085
+   ],
+   "z_bottom": 1.000000000000001,
+   "z_top": 21.000000200000002,
+   "seam": 16.0,
+   "moved_from_native": [
+    5.75,
+    5.862,
+    1.0
+   ],
+   "provisional": false
+  },
+  "wing_block_L": {
+   "box": [
+    5.750000000000001,
+    73.53700000000002,
+    39.25000020017,
+    132.137000200085
+   ],
+   "z_bottom": 1.000000000000001,
+   "z_top": 21.000000200000002,
+   "seam": 16.0,
+   "moved_from_native": [
+    5.75,
+    73.537,
+    1.0
+   ],
+   "provisional": false
+  }
+ },
+ "parts_dir": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/wing_oak/blocks/parts",
+ "holes_file": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/wing_oak/blocks/holes_unused.json",
+ "flip": "x",
+ "ring": 1.95,
+ "shift_x": 0.0,
+ "fusion_block_w": 45.0,
+ "sides": 2,
+ "part": "block",
+ "what": "oak block",
+ "face_top": 0.5,
+ "face_bottom": 1.0,
+ "face_min": 0.5,
+ "faces": [
+  "the FRONT face (servo pocket, arm countersinks, tab pilots) UP",
+  "the BACK (the arm pocket, the bevel, the column counterbores; the star engraving is its own file) UP"
+ ],
+ "frame": "each part turned first side up, its long side along Y, the right wing's in front, the left's behind; the bottom side turned like a page (X -> W - X)"
+}

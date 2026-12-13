@@ -1,0 +1,170 @@
+{
+ "blank": [
+  37,
+  66,
+  21.5
+ ],
+ "part_z": [
+  4.5705,
+  21.0
+ ],
+ "middle": 12.785,
+ "top_floor": 11.785,
+ "lowest_inside_beside_outline": 9.87,
+ "skin": 2.0,
+ "top_inside": [
+  3.106,
+  5.712,
+  8.318,
+  10.924,
+  13.53
+ ],
+ "top_outline": [
+  5.107,
+  9.715
+ ],
+ "bottom_inside": [
+  2.381,
+  4.262,
+  6.143,
+  8.023,
+  9.904,
+  11.785
+ ],
+ "bottom_outline": [
+  4.185,
+  7.87
+ ],
+ "free": [
+  8.856,
+  9.842,
+  10.828,
+  11.813,
+  12.799,
+  13.785
+ ],
+ "meet": 13.785,
+ "faced": [
+  0.5,
+  0.5
+ ],
+ "built_for_thickness_after_side1_facing": 21.0,
+ "touch_off": [
+  18.5,
+  33.0
+ ],
+ "bores": {
+  "top": [
+   {
+    "part": "keystone",
+    "x": 22.6,
+    "y": 33.0,
+    "d": 3.4,
+    "start": 9.8703,
+    "stop": 6.7204,
+    "bored_to": 6.7204
+   }
+  ],
+  "bottom": [
+   {
+    "part": "keystone",
+    "x": 22.6,
+    "y": 33.0,
+    "d": 3.4,
+    "start": 4.5705,
+    "stop": 7.7204,
+    "bored_to": 7.7204
+   }
+  ]
+ },
+ "countersink": {
+  "tips_below_face": [
+   0.5,
+   1.0,
+   1.5
+  ],
+  "orbit": [
+   2.65,
+   2.15,
+   1.65
+  ]
+ },
+ "rapids_into_wood_block1": [
+  0,
+  0
+ ],
+ "air_dropped": [
+  [
+   0,
+   309
+  ],
+  [
+   0,
+   188
+  ]
+ ],
+ "links_lowered": [
+  309,
+  853
+ ],
+ "post_m6_merged": [
+  1,
+  4
+ ],
+ "tools": {
+  "side1": [
+   "T20"
+  ],
+  "side2_with": [
+   "T20",
+   "T3",
+   "T2",
+   "T20"
+  ],
+  "side2_without": [
+   "T20",
+   "T3",
+   "T20"
+  ]
+ },
+ "engraving": {
+  "paths": 679,
+  "points": 7180,
+  "deeper": 0.3,
+  "deepest_machine_z": -9.285
+ },
+ "feed_by_load": {
+  "keystone_1_TOP_inside_up.cnc": "keystone_1_TOP_inside_up.cnc: 194 moves slowed; worst bite was 5.48 mm3 a turn at line 6929; 13.6 min -> 13.6 min",
+  "keystone_2_BOTTOM_face_up_with_star_chart.cnc": "keystone_2_BOTTOM_face_up_with_star_chart.cnc: 48 moves slowed; worst bite was 1.00 mm3 a turn at line 17231; 23.9 min -> 24.0 min",
+  "keystone_2_BOTTOM_face_up_no_star_chart.cnc": "keystone_2_BOTTOM_face_up_no_star_chart.cnc: 48 moves slowed; worst bite was 1.00 mm3 a turn at line 8226; 12.2 min -> 12.2 min"
+ },
+ "keystone_1_TOP_inside_up.cnc": {
+  "rapids_made_feeds_low": 344,
+  "first_moves_down_made_feeds": 0,
+  "z_feed_capped": 215,
+  "rapids_made_feeds_for_the_zero_off_audit": 0,
+  "minutes": 17.1,
+  "tool_loads": 1,
+  "lines": 10194
+ },
+ "keystone_2_BOTTOM_face_up_with_star_chart.cnc": {
+  "rapids_made_feeds_low": 1196,
+  "first_moves_down_made_feeds": 1,
+  "z_feed_capped": 108,
+  "rapids_made_feeds_for_the_zero_off_audit": 0,
+  "minutes": 28.5,
+  "tool_loads": 4,
+  "lines": 18786
+ },
+ "keystone_2_BOTTOM_face_up_no_star_chart.cnc": {
+  "rapids_made_feeds_low": 156,
+  "first_moves_down_made_feeds": 1,
+  "z_feed_capped": 34,
+  "rapids_made_feeds_for_the_zero_off_audit": 0,
+  "minutes": 15.1,
+  "tool_loads": 3,
+  "lines": 9781
+ },
+ "build_minutes": 25.5,
+ "scratch": "/private/tmp/claude-501/s/983004606397/scratchpad/wood_next/keystone/build"
+}

@@ -1,0 +1,15 @@
+{
+ "other lid": {
+  "kind": "lidL",
+  "least": 0.2,
+  "pose": {
+   "tu": 35.0,
+   "tl": -50.0
+  },
+  "at_lid_x_rho_theta": [
+   24.3,
+   4.19,
+   125.8
+  ]
+ }
+}

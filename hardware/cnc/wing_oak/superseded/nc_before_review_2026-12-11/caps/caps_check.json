@@ -1,0 +1,151 @@
+{
+ "job": "caps",
+ "programs": [
+  "caps_TOP.cnc",
+  "caps_BOTTOM_page.cnc",
+  "caps_BOTTOM_outline.cnc"
+ ],
+ "blank": [
+  45,
+  138,
+  8.0
+ ],
+ "faced": [
+  0.5,
+  0.5
+ ],
+ "overcut_from_top": {
+  "cells": 0,
+  "worst": 0.0,
+  "spots": []
+ },
+ "overcut_from_bottom": {
+  "cells": 0,
+  "worst": 0.0,
+  "spots": []
+ },
+ "left_on_top_p95": 0.0,
+ "left_on_top_over_0.3": [],
+ "left_below_p95": 0.0,
+ "left_below_over_0.3": [],
+ "slopes_top": {
+  "mm2": 147.9,
+  "left_p95": 0.016,
+  "left_max": 0.049,
+  "over_0_3": []
+ },
+ "outline_band_cut_through_pct": 100.0,
+ "outline_band_bridges": 0,
+ "cut_through_inside_part_cells": 0,
+ "openings_not_through_mm2": 0.0,
+ "open_bores": [],
+ "t2_marks": [],
+ "rapids_into_wood": {
+  "top": 0,
+  "page": 0,
+  "engrave": 0,
+  "outline": 0,
+  "outline_if_engraving_skipped": 0
+ },
+ "t3_shank_rubs": {
+  "top": 0,
+  "page": 0,
+  "engrave": 0,
+  "outline": 0
+ },
+ "collet_nut_least_clearance": {
+  "top": 99.0,
+  "page": 99.0,
+  "outline": 99.0
+ },
+ "collet_nut_moves_under_1mm": {
+  "top": 0,
+  "page": 0,
+  "outline": 0
+ },
+ "reach": {
+  "top": {
+   "T20": {
+    "deepest_z": -0.5,
+    "below_faced_surface": 0.0,
+    "flute": 17.0,
+    "past_flute": 0.0,
+    "collet_nut_over_z0": 19.5
+   },
+   "T3": {
+    "deepest_z": -1.45,
+    "below_faced_surface": 0.95,
+    "flute": 1.54,
+    "past_flute": 0.0,
+    "collet_nut_over_z0": 18.55
+   }
+  },
+  "page": {
+   "T20": {
+    "deepest_z": -6.0,
+    "below_faced_surface": 5.5,
+    "flute": 17.0,
+    "past_flute": 0.0,
+    "collet_nut_over_z0": 14.0
+   },
+   "T9": {
+    "deepest_z": -2.9,
+    "below_faced_surface": 2.4,
+    "flute": 10.5,
+    "past_flute": 0.0,
+    "collet_nut_over_z0": 17.1
+   }
+  },
+  "outline": {
+   "T20": {
+    "deepest_z": -7.65,
+    "below_faced_surface": 7.15,
+    "flute": 17.0,
+    "past_flute": 0.0,
+    "collet_nut_over_z0": 12.35
+   }
+  }
+ },
+ "travel": {
+  "top": "inside the blank plus the facing margin (2.5 in X, 4.5 in Y)",
+  "page": "inside the blank plus the facing margin (2.5 in X, 4.5 in Y)",
+  "outline": "inside the blank plus the facing margin (2.5 in X, 4.5 in Y)"
+ },
+ "machine": "blank 45 x 138 x 8 inside the Z1's 200 x 200 x 100: True",
+ "zero_off_audit": {
+  "X+0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "X-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "Y+0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "Y-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  },
+  "Z-0.5": {
+   "rapids_over_0_1": 0,
+   "worst_rapid": 0,
+   "t3_rubs": 0,
+   "worst": []
+  }
+ },
+ "time_caps_TOP.cnc": "caps_TOP.cnc: 3.7 min",
+ "time_caps_BOTTOM_page.cnc": "caps_BOTTOM_page.cnc: 5.2 min",
+ "time_caps_BOTTOM_outline.cnc": "caps_BOTTOM_outline.cnc: 2.0 min",
+ "problems": []
+}

@@ -1,0 +1,638 @@
+{
+ "job": "blocks",
+ "prog": "BOTTOM_engrave",
+ "md5": "37f62840ae77f25800f4cfc4b0edd77e",
+ "n_lines": 798,
+ "size": 14717,
+ "orig": {
+  "main": {
+   "rapid_min_clear": 0.8,
+   "n_rapids_under_0_3": 0,
+   "n_rapids_into_wood": 0,
+   "rapid_clear_by_line": [],
+   "total_vol": 25.7
+  }
+ },
+ "restarts": [
+  {
+   "file": "blocks_BOTTOM_engrave_from_22_engrave_R.cnc",
+   "N_name": 22,
+   "N_hdr": 22,
+   "dz": 1.0,
+   "touch": [
+    34.7,
+    68.9
+   ],
+   "unknown_xy_plunges": [
+    26
+   ],
+   "unknownG": [],
+   "tools": [
+    2
+   ],
+   "sections": {
+    "n_orig": 3,
+    "n_restart": 3,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 25.67,
+    "total_restart": 25.67,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.5,
+      "line": 30,
+      "at": [
+       25.35,
+       11.35
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -1.0,
+      -1.0
+     ],
+     "touch_r3.0": [
+      -1.0,
+      -1.0
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 36,
+   "feed_max": 1000.0,
+   "time_min": 2.01,
+   "secs": 1.8
+  },
+  {
+   "file": "blocks_BOTTOM_engrave_from_96_engrave_R_at12pct.cnc",
+   "N_name": 96,
+   "N_hdr": 96,
+   "dz": 1.0,
+   "touch": [
+    34.7,
+    68.9
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    2
+   ],
+   "sections": {
+    "n_orig": 2,
+    "n_restart": 2,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 23.27,
+    "total_restart": 23.27,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.8,
+      "line": 32,
+      "at": [
+       22.25,
+       14.65
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -1.0,
+      -1.0
+     ],
+     "touch_r3.0": [
+      -1.0,
+      -1.0
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 28,
+   "feed_max": 1000.0,
+   "time_min": 1.84,
+   "secs": 1.7
+  },
+  {
+   "file": "blocks_BOTTOM_engrave_from_174_engrave_R_at22pct.cnc",
+   "N_name": 174,
+   "N_hdr": 174,
+   "dz": 1.0,
+   "touch": [
+    34.7,
+    68.9
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    2
+   ],
+   "sections": {
+    "n_orig": 2,
+    "n_restart": 2,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 19.49,
+    "total_restart": 19.49,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.8,
+      "line": 32,
+      "at": [
+       25.95,
+       17.15
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -1.0,
+      -1.0
+     ],
+     "touch_r3.0": [
+      -1.0,
+      -1.0
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 28,
+   "feed_max": 1000.0,
+   "time_min": 1.65,
+   "secs": 1.5
+  },
+  {
+   "file": "blocks_BOTTOM_engrave_from_253_engrave_R_at32pct.cnc",
+   "N_name": 253,
+   "N_hdr": 253,
+   "dz": 1.0,
+   "touch": [
+    34.7,
+    68.9
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    2
+   ],
+   "sections": {
+    "n_orig": 2,
+    "n_restart": 2,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 16.65,
+    "total_restart": 16.65,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.8,
+      "line": 32,
+      "at": [
+       17.65,
+       17.25
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -1.0,
+      -1.0
+     ],
+     "touch_r3.0": [
+      -1.0,
+      -1.0
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 28,
+   "feed_max": 1000.0,
+   "time_min": 1.45,
+   "secs": 1.3
+  },
+  {
+   "file": "blocks_BOTTOM_engrave_from_326_engrave_R_at41pct.cnc",
+   "N_name": 326,
+   "N_hdr": 326,
+   "dz": 1.0,
+   "touch": [
+    34.7,
+    68.9
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    2
+   ],
+   "sections": {
+    "n_orig": 2,
+    "n_restart": 2,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 15.01,
+    "total_restart": 15.01,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.8,
+      "line": 32,
+      "at": [
+       14.35,
+       12.35
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -1.0,
+      -1.0
+     ],
+     "touch_r3.0": [
+      -1.0,
+      -1.0
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 28,
+   "feed_max": 1000.0,
+   "time_min": 1.28,
+   "secs": 1.1
+  },
+  {
+   "file": "blocks_BOTTOM_engrave_from_406_engrave_L.cnc",
+   "N_name": 406,
+   "N_hdr": 406,
+   "dz": 1.0,
+   "touch": [
+    34.7,
+    68.9
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    2
+   ],
+   "sections": {
+    "n_orig": 2,
+    "n_restart": 2,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 12.83,
+    "total_restart": 12.83,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.8,
+      "line": 34,
+      "at": [
+       25.25,
+       120.55
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -1.0,
+      -1.0
+     ],
+     "touch_r3.0": [
+      -1.0,
+      -1.0
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 30,
+   "feed_max": 1000.0,
+   "time_min": 1.05,
+   "secs": 0.9
+  },
+  {
+   "file": "blocks_BOTTOM_engrave_from_480_engrave_L_at60pct.cnc",
+   "N_name": 480,
+   "N_hdr": 480,
+   "dz": 1.0,
+   "touch": [
+    34.7,
+    68.9
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    2
+   ],
+   "sections": {
+    "n_orig": 1,
+    "n_restart": 1,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 10.43,
+    "total_restart": 10.43,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.8,
+      "line": 32,
+      "at": [
+       22.25,
+       123.55
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -1.0,
+      -1.0
+     ],
+     "touch_r3.0": [
+      -1.0,
+      -1.0
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 28,
+   "feed_max": 1000.0,
+   "time_min": 0.8,
+   "secs": 0.8
+  },
+  {
+   "file": "blocks_BOTTOM_engrave_from_564_engrave_L_at71pct.cnc",
+   "N_name": 564,
+   "N_hdr": 564,
+   "dz": 1.0,
+   "touch": [
+    34.7,
+    68.9
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    2
+   ],
+   "sections": {
+    "n_orig": 1,
+    "n_restart": 1,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 6.6,
+    "total_restart": 6.6,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.2,
+      "n_over": 86,
+      "bbox": [
+       26.25,
+       124.15,
+       28.25,
+       126.05
+      ],
+      "worst_at": [
+       26.35,
+       125.75,
+       0.0,
+       -0.2
+      ],
+      "restart_leaves_more": 86,
+      "restart_cuts_deeper": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.8,
+      "line": 39,
+      "at": [
+       21.05,
+       121.85
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -1.0,
+      -1.0
+     ],
+     "touch_r3.0": [
+      -1.0,
+      -1.0
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 28,
+   "feed_max": 1000.0,
+   "time_min": 0.59,
+   "secs": 0.6
+  },
+  {
+   "file": "blocks_BOTTOM_engrave_from_637_engrave_L_at80pct.cnc",
+   "N_name": 637,
+   "N_hdr": 637,
+   "dz": 1.0,
+   "touch": [
+    34.7,
+    68.9
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    2
+   ],
+   "sections": {
+    "n_orig": 1,
+    "n_restart": 1,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 3.82,
+    "total_restart": 3.82,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.8,
+      "line": 32,
+      "at": [
+       18.25,
+       122.35
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -1.0,
+      -1.0
+     ],
+     "touch_r3.0": [
+      -1.0,
+      -1.0
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 28,
+   "feed_max": 1000.0,
+   "time_min": 0.4,
+   "secs": 0.4
+  },
+  {
+   "file": "blocks_BOTTOM_engrave_from_716_engrave_L_at90pct.cnc",
+   "N_name": 716,
+   "N_hdr": 716,
+   "dz": 1.0,
+   "touch": [
+    34.7,
+    68.9
+   ],
+   "unknown_xy_plunges": [],
+   "unknownG": [],
+   "tools": [
+    2
+   ],
+   "sections": {
+    "n_orig": 1,
+    "n_restart": 1,
+    "labels_match": true,
+    "worst_vol_diff": 0.0,
+    "total_orig": 2.08,
+    "total_restart": 2.08,
+    "diffs": []
+   },
+   "tags": {
+    "main": {
+     "realistic": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "strict": {
+      "max_abs": 0.0,
+      "n_over": 0
+     },
+     "rapid_min_clear": {
+      "clear": 0.8,
+      "line": 32,
+      "at": [
+       14.85,
+       124.35
+      ]
+     },
+     "rapids_under_0.3": [],
+     "n_rapids_under_0.3": 0,
+     "n_rapids_into_wood": 0,
+     "touch_r1.6": [
+      -1.0,
+      -1.0
+     ],
+     "touch_r3.0": [
+      -1.0,
+      -1.0
+     ]
+    }
+   },
+   "z_rate_max": 360.0,
+   "z_rate_line": 28,
+   "feed_max": 1000.0,
+   "time_min": 0.22,
+   "secs": 0.2
+  }
+ ],
+ "orig_unknown_xy_plunges": [
+  23
+ ],
+ "orig_time_min": 2.14
+}

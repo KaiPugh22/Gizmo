@@ -39,7 +39,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 FIRMWARE = HERE.parent
 REPO = FIRMWARE.parent.parent
-CONFIG = REPO / "config.yaml"
+CONFIG = REPO.parent / "config.yaml"   # at the repo root since the 2026-12-06 restructure
 BLINKS = REPO / "crown" / "processing" / "blinks.py"
 OUT_H = FIRMWARE / "lib" / "crown_dsp" / "src" / "dsp_params.h"
 

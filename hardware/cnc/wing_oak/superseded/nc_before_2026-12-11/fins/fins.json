@@ -1,0 +1,32 @@
+{
+ "job": "fins",
+ "blank": [
+  27,
+  64,
+  4.5
+ ],
+ "parts": [
+  "wing_fin_panel_R",
+  "wing_fin_panel_L"
+ ],
+ "thick": 4.000000000000008,
+ "top_inside": [],
+ "top_outline": [
+  4.65
+ ],
+ "top_floors": [],
+ "open_slots_top": [],
+ "rest_islands_top": [],
+ "rest_islands_skipped_top": [],
+ "tool_loads_top": 3,
+ "rapids_into_wood_top": 0,
+ "air_dropped_top": [
+  0,
+  4
+ ],
+ "feed_by_load_top": "fins_TOP.cnc: 109 moves slowed; worst bite was 1.35 mm3 a turn at line 346; 2.7 min -> 2.7 min",
+ "drill_by_hand": [],
+ "files": [
+  "nc/fins/fins_TOP.cnc"
+ ]
+}

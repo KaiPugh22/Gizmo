@@ -1,0 +1,58 @@
+{
+ "sheet": [
+  137.5,
+  180.0
+ ],
+ "plate_t": 2.0,
+ "used_y": 148.32492970069745,
+ "used_x": 111.13709801433608,
+ "place": {
+  "arm_diagonal_R": {
+   "angle": 0.8228906258018713,
+   "dx": 7.897447554495668,
+   "dy": 19.4395963918038
+  },
+  "arm_diagonal_L": {
+   "angle": 2.318702027787922,
+   "dx": 111.4771504598404,
+   "dy": 55.439590542965206
+  },
+  "arm_straight_R": {
+   "angle": 3.141592653589793,
+   "dx": 91.2374856522839,
+   "dy": 98.32496948398375
+  },
+  "arm_straight_L": {
+   "angle": 3.141592653589793,
+   "dx": 91.2374856522839,
+   "dy": 134.3249485190365
+  }
+ },
+ "jobs": {
+  "arm_diagonal_R": [
+   "arm_diagonal_R"
+  ],
+  "arm_diagonal_L": [
+   "arm_diagonal_L"
+  ],
+  "arm_straight_R": [
+   "arm_straight_R"
+  ],
+  "arm_straight_L": [
+   "arm_straight_L"
+  ],
+  "pair_diagonals": [
+   "arm_diagonal_R",
+   "arm_diagonal_L"
+  ],
+  "pair_straights": [
+   "arm_straight_R",
+   "arm_straight_L"
+  ],
+  "three_after_diagonal_R": [
+   "arm_diagonal_L",
+   "arm_straight_R",
+   "arm_straight_L"
+  ]
+ }
+}

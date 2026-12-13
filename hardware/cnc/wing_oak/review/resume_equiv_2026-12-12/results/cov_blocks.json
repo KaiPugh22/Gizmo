@@ -1,0 +1,3073 @@
+{
+ "TOP": {
+  "n_lines": 6245,
+  "md5": "aaa3f55687d923a2e4a031888e673e55",
+  "index_md5": [
+   6245,
+   "aaa3f55687d923a2e4a031888e673e55"
+  ],
+  "restarts": [
+   72,
+   314,
+   899,
+   1480,
+   1838,
+   2205,
+   2702,
+   3094,
+   3169,
+   3656,
+   3821,
+   4301,
+   4384,
+   4423,
+   4738,
+   5338,
+   5639
+  ],
+  "stages": [
+   {
+    "line": 22,
+    "title": "(Face the top 0.50, passes along Y past every edge)",
+    "stage_vol": 3105.0,
+    "first_cut_line": 30,
+    "restart": 1,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 73,
+    "title": "(Holes bored with T20, already in: helix 0.3 a turn at F300)",
+    "stage_vol": 0.0,
+    "first_cut_line": 78,
+    "restart": 72,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 74,
+    "title": "(wing_block_R M3 clear, hole 3.4 bored, 6.50 deep)",
+    "stage_vol": 58.44,
+    "first_cut_line": 78,
+    "restart": 72,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 104,
+    "title": "(wing_block_R M3 clear, hole 3.4 bored, 6.50 deep)",
+    "stage_vol": 58.44,
+    "first_cut_line": 108,
+    "restart": 72,
+    "recut_before_stage_mm3": 58.44,
+    "own_restart": false
+   },
+   {
+    "line": 134,
+    "title": "(wing_block_R M3 clear, hole 3.4 bored, 6.50 deep)",
+    "stage_vol": 58.44,
+    "first_cut_line": 138,
+    "restart": 72,
+    "recut_before_stage_mm3": 116.87,
+    "own_restart": false
+   },
+   {
+    "line": 164,
+    "title": "(wing_block_R M3 clear, hole 3.4 bored, 6.50 deep)",
+    "stage_vol": 58.44,
+    "first_cut_line": 168,
+    "restart": 72,
+    "recut_before_stage_mm3": 175.31,
+    "own_restart": false
+   },
+   {
+    "line": 194,
+    "title": "(wing_block_L M3 clear, hole 3.4 bored, 6.50 deep)",
+    "stage_vol": 58.44,
+    "first_cut_line": 198,
+    "restart": 72,
+    "recut_before_stage_mm3": 233.74,
+    "own_restart": false
+   },
+   {
+    "line": 224,
+    "title": "(wing_block_L M3 clear, hole 3.4 bored, 6.50 deep)",
+    "stage_vol": 58.44,
+    "first_cut_line": 228,
+    "restart": 72,
+    "recut_before_stage_mm3": 292.18,
+    "own_restart": false
+   },
+   {
+    "line": 254,
+    "title": "(wing_block_L M3 clear, hole 3.4 bored, 6.50 deep)",
+    "stage_vol": 58.44,
+    "first_cut_line": 258,
+    "restart": 72,
+    "recut_before_stage_mm3": 350.61,
+    "own_restart": false
+   },
+   {
+    "line": 284,
+    "title": "(wing_block_L M3 clear, hole 3.4 bored, 6.50 deep)",
+    "stage_vol": 58.44,
+    "first_cut_line": 288,
+    "restart": 72,
+    "recut_before_stage_mm3": 409.05,
+    "own_restart": false
+   },
+   {
+    "line": 315,
+    "title": "(Inside the outline, 16.50 deep - wing_block_R)",
+    "stage_vol": 3761.54,
+    "first_cut_line": 324,
+    "restart": 314,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 900,
+    "title": "(Inside the outline, 16.50 deep - wing_block_L)",
+    "stage_vol": 3761.54,
+    "first_cut_line": 909,
+    "restart": 899,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 1481,
+    "title": "(Open slot at 22.5 14.4, 301 mm2: cleared from this side to 16.40 deep",
+    "stage_vol": 1171.64,
+    "first_cut_line": 1488,
+    "restart": 1480,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 1839,
+    "title": "(Open slot at 22.5 123.5, 301 mm2: cleared from this side to 16.40 dee",
+    "stage_vol": 1171.64,
+    "first_cut_line": 1854,
+    "restart": 1838,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 2206,
+    "title": "(Top: floor at 1.50, exact - wing_block_R)",
+    "stage_vol": 584.77,
+    "first_cut_line": 2236,
+    "restart": 2205,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 2686,
+    "title": "(Top: floor at 16.39, exact - wing_block_R)",
+    "stage_vol": 0.0,
+    "first_cut_line": 2724,
+    "restart": 2702,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 2697,
+    "title": "(The openings' edges [early: inner contours] - wing_block_R)",
+    "stage_vol": 0.0,
+    "first_cut_line": 2724,
+    "restart": 2702,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 2703,
+    "title": "(Top: floor at 1.50, exact - wing_block_L)",
+    "stage_vol": 584.81,
+    "first_cut_line": 2724,
+    "restart": 2702,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 3078,
+    "title": "(Top: floor at 16.39, exact - wing_block_L)",
+    "stage_vol": 0.0,
+    "first_cut_line": 3100,
+    "restart": 3094,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 3089,
+    "title": "(The openings' edges [early: inner contours] - wing_block_L)",
+    "stage_vol": 0.0,
+    "first_cut_line": 3100,
+    "restart": 3094,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 3095,
+    "title": "(3D finish - wing_block_R - OpenCAMLib: contours every 0.4, then rows ",
+    "stage_vol": 1.5,
+    "first_cut_line": 3100,
+    "restart": 3094,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 3170,
+    "title": "(3D finish of the slopes - wing_block_R - rows 0.6 apart along each su",
+    "stage_vol": 3.03,
+    "first_cut_line": 3189,
+    "restart": 3169,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 3657,
+    "title": "(3D finish - wing_block_L - OpenCAMLib: contours every 0.4, then rows ",
+    "stage_vol": 1.46,
+    "first_cut_line": 3662,
+    "restart": 3656,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 3822,
+    "title": "(3D finish of the slopes - wing_block_L - rows 0.6 apart along each su",
+    "stage_vol": 4.9,
+    "first_cut_line": 3828,
+    "restart": 3821,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 4290,
+    "title": "(T3, the 90 deg chamfer: countersinks)",
+    "stage_vol": 0.0,
+    "first_cut_line": 4305,
+    "restart": 4301,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 4301,
+    "title": "(wing_block_R M3 clear)",
+    "stage_vol": 15.66,
+    "first_cut_line": 4305,
+    "restart": 4301,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 4317,
+    "title": "(wing_block_R M3 clear)",
+    "stage_vol": 15.66,
+    "first_cut_line": 4321,
+    "restart": 4301,
+    "recut_before_stage_mm3": 15.66,
+    "own_restart": false
+   },
+   {
+    "line": 4333,
+    "title": "(wing_block_L M3 clear)",
+    "stage_vol": 15.66,
+    "first_cut_line": 4337,
+    "restart": 4301,
+    "recut_before_stage_mm3": 31.33,
+    "own_restart": false
+   },
+   {
+    "line": 4349,
+    "title": "(wing_block_L M3 clear)",
+    "stage_vol": 15.66,
+    "first_cut_line": 4353,
+    "restart": 4301,
+    "recut_before_stage_mm3": 46.99,
+    "own_restart": false
+   },
+   {
+    "line": 4372,
+    "title": "(T2, the 30 deg V-bit: centre marks for the pilots drilled by hand)",
+    "stage_vol": 2.58,
+    "first_cut_line": 4386,
+    "restart": 4384,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 4410,
+    "title": "(The outline last - T20, 6.50 deep)",
+    "stage_vol": 0.0,
+    "first_cut_line": 4442,
+    "restart": 4423,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 4421,
+    "title": "(The outline, 6.50 deep - wing_block_R)",
+    "stage_vol": 2893.03,
+    "first_cut_line": 4442,
+    "restart": 4423,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 5339,
+    "title": "(The outline, 6.50 deep - wing_block_L)",
+    "stage_vol": 2892.6,
+    "first_cut_line": 5360,
+    "restart": 5338,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 14,
+    "title": "M6 T20",
+    "stage_vol": 20470.16,
+    "first_cut_line": 30,
+    "restart": 1,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 4293,
+    "title": "M6 T3",
+    "stage_vol": 5850.86,
+    "first_cut_line": 4305,
+    "restart": 4301,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 4375,
+    "title": "M6 T2",
+    "stage_vol": 5788.21,
+    "first_cut_line": 4386,
+    "restart": 4384,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 4413,
+    "title": "M6 T20",
+    "stage_vol": 5785.63,
+    "first_cut_line": 4442,
+    "restart": 4423,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   }
+  ],
+  "gaps": [
+   {
+    "start": 1,
+    "end": 71,
+    "pct_lines": 1.1,
+    "pct_bytes": 1.6,
+    "minutes": 2.77,
+    "pct_time": 15.9,
+    "pct_vol": 15.2
+   },
+   {
+    "start": 72,
+    "end": 313,
+    "pct_lines": 3.9,
+    "pct_bytes": 6.1,
+    "minutes": 1.27,
+    "pct_time": 7.3,
+    "pct_vol": 2.3
+   },
+   {
+    "start": 314,
+    "end": 898,
+    "pct_lines": 9.4,
+    "pct_bytes": 10.2,
+    "minutes": 1.79,
+    "pct_time": 10.2,
+    "pct_vol": 18.4
+   },
+   {
+    "start": 899,
+    "end": 1479,
+    "pct_lines": 9.3,
+    "pct_bytes": 10.5,
+    "minutes": 1.81,
+    "pct_time": 10.3,
+    "pct_vol": 18.4
+   },
+   {
+    "start": 1480,
+    "end": 1837,
+    "pct_lines": 5.7,
+    "pct_bytes": 6.3,
+    "minutes": 2.19,
+    "pct_time": 12.5,
+    "pct_vol": 5.7
+   },
+   {
+    "start": 1838,
+    "end": 2204,
+    "pct_lines": 5.9,
+    "pct_bytes": 6.7,
+    "minutes": 2.2,
+    "pct_time": 12.6,
+    "pct_vol": 5.7
+   },
+   {
+    "start": 2205,
+    "end": 2701,
+    "pct_lines": 8.0,
+    "pct_bytes": 7.7,
+    "minutes": 0.54,
+    "pct_time": 3.1,
+    "pct_vol": 2.9
+   },
+   {
+    "start": 2702,
+    "end": 3093,
+    "pct_lines": 6.3,
+    "pct_bytes": 5.8,
+    "minutes": 0.52,
+    "pct_time": 3.0,
+    "pct_vol": 2.9
+   },
+   {
+    "start": 3094,
+    "end": 3168,
+    "pct_lines": 1.2,
+    "pct_bytes": 1.1,
+    "minutes": 0.14,
+    "pct_time": 0.8,
+    "pct_vol": 0.0
+   },
+   {
+    "start": 3169,
+    "end": 3655,
+    "pct_lines": 7.8,
+    "pct_bytes": 4.6,
+    "minutes": 0.25,
+    "pct_time": 1.4,
+    "pct_vol": 0.0
+   },
+   {
+    "start": 3656,
+    "end": 3820,
+    "pct_lines": 2.6,
+    "pct_bytes": 1.7,
+    "minutes": 0.17,
+    "pct_time": 1.0,
+    "pct_vol": 0.0
+   },
+   {
+    "start": 3821,
+    "end": 4300,
+    "pct_lines": 7.7,
+    "pct_bytes": 6.2,
+    "minutes": 0.38,
+    "pct_time": 2.2,
+    "pct_vol": 0.0
+   },
+   {
+    "start": 4301,
+    "end": 4383,
+    "pct_lines": 1.3,
+    "pct_bytes": 1.1,
+    "minutes": 0.75,
+    "pct_time": 4.3,
+    "pct_vol": 0.3
+   },
+   {
+    "start": 4384,
+    "end": 4422,
+    "pct_lines": 0.6,
+    "pct_bytes": 0.4,
+    "minutes": 0.46,
+    "pct_time": 2.6,
+    "pct_vol": 0.0
+   },
+   {
+    "start": 4423,
+    "end": 4737,
+    "pct_lines": 5.0,
+    "pct_bytes": 5.1,
+    "minutes": 0.39,
+    "pct_time": 2.2,
+    "pct_vol": 5.5
+   },
+   {
+    "start": 4738,
+    "end": 5337,
+    "pct_lines": 9.6,
+    "pct_bytes": 9.9,
+    "minutes": 0.67,
+    "pct_time": 3.8,
+    "pct_vol": 8.7
+   },
+   {
+    "start": 5338,
+    "end": 5638,
+    "pct_lines": 4.8,
+    "pct_bytes": 5.0,
+    "minutes": 0.49,
+    "pct_time": 2.8,
+    "pct_vol": 5.5
+   },
+   {
+    "start": 5639,
+    "end": 6245,
+    "pct_lines": 9.7,
+    "pct_bytes": 10.0,
+    "minutes": 0.68,
+    "pct_time": 3.9,
+    "pct_vol": 8.7
+   }
+  ],
+  "total_minutes_model": 17.46,
+  "index_rows": [
+   {
+    "row": 0,
+    "a": 1,
+    "b": 71,
+    "N": null,
+    "pl": [
+     0.0,
+     1.1
+    ],
+    "pb": [
+     0.0,
+     1.6
+    ],
+    "exp_pl": [
+     0.0,
+     1.1
+    ],
+    "exp_pb": [
+     0.0,
+     1.6
+    ],
+    "line_at_lo_pct_lines": 1,
+    "line_at_lo_pct_bytes": 1,
+    "line_at_lo_plus_0_1_lines": 7,
+    "line_at_lo_plus_0_1_bytes": 1,
+    "issues": [],
+    "lines_50_as_pct": 0.8
+   },
+   {
+    "row": 1,
+    "a": 72,
+    "b": 313,
+    "N": 72,
+    "pl": [
+     1.1,
+     5.0
+    ],
+    "pb": [
+     1.6,
+     7.7
+    ],
+    "exp_pl": [
+     1.1,
+     5.0
+    ],
+    "exp_pb": [
+     1.6,
+     7.7
+    ],
+    "line_at_lo_pct_lines": 69,
+    "line_at_lo_pct_bytes": 70,
+    "line_at_lo_plus_0_1_lines": 75,
+    "line_at_lo_plus_0_1_bytes": 75,
+    "issues": [],
+    "lines_50_as_pct": 0.8
+   },
+   {
+    "row": 2,
+    "a": 314,
+    "b": 898,
+    "N": 314,
+    "pl": [
+     5.0,
+     14.4
+    ],
+    "pb": [
+     7.7,
+     17.8
+    ],
+    "exp_pl": [
+     5.0,
+     14.4
+    ],
+    "exp_pb": [
+     7.7,
+     17.8
+    ],
+    "line_at_lo_pct_lines": 313,
+    "line_at_lo_pct_bytes": 315,
+    "line_at_lo_plus_0_1_lines": 319,
+    "line_at_lo_plus_0_1_bytes": 322,
+    "issues": [],
+    "lines_50_as_pct": 0.8
+   },
+   {
+    "row": 3,
+    "a": 899,
+    "b": 1479,
+    "N": 899,
+    "pl": [
+     14.4,
+     23.7
+    ],
+    "pb": [
+     17.8,
+     28.3
+    ],
+    "exp_pl": [
+     14.4,
+     23.7
+    ],
+    "exp_pb": [
+     17.8,
+     28.3
+    ],
+    "line_at_lo_pct_lines": 900,
+    "line_at_lo_pct_bytes": 894,
+    "line_at_lo_plus_0_1_lines": 906,
+    "line_at_lo_plus_0_1_bytes": 903,
+    "issues": [],
+    "lines_50_as_pct": 0.8
+   },
+   {
+    "row": 4,
+    "a": 1480,
+    "b": 1837,
+    "N": 1480,
+    "pl": [
+     23.7,
+     29.4
+    ],
+    "pb": [
+     28.3,
+     34.6
+    ],
+    "exp_pl": [
+     23.7,
+     29.4
+    ],
+    "exp_pb": [
+     28.3,
+     34.6
+    ],
+    "line_at_lo_pct_lines": 1481,
+    "line_at_lo_pct_bytes": 1475,
+    "line_at_lo_plus_0_1_lines": 1487,
+    "line_at_lo_plus_0_1_bytes": 1481,
+    "issues": [],
+    "lines_50_as_pct": 0.8
+   },
+   {
+    "row": 5,
+    "a": 1838,
+    "b": 2204,
+    "N": 1838,
+    "pl": [
+     29.4,
+     35.3
+    ],
+    "pb": [
+     34.6,
+     41.4
+    ],
+    "exp_pl": [
+     29.4,
+     35.3
+    ],
+    "exp_pb": [
+     34.6,
+     41.4
+    ],
+    "line_at_lo_pct_lines": 1837,
+    "line_at_lo_pct_bytes": 1834,
+    "line_at_lo_plus_0_1_lines": 1843,
+    "line_at_lo_plus_0_1_bytes": 1839,
+    "issues": [],
+    "lines_50_as_pct": 0.8
+   },
+   {
+    "row": 6,
+    "a": 2205,
+    "b": 2701,
+    "N": 2205,
+    "pl": [
+     35.3,
+     43.3
+    ],
+    "pb": [
+     41.4,
+     49.1
+    ],
+    "exp_pl": [
+     35.3,
+     43.3
+    ],
+    "exp_pb": [
+     41.4,
+     49.1
+    ],
+    "line_at_lo_pct_lines": 2205,
+    "line_at_lo_pct_bytes": 2206,
+    "line_at_lo_plus_0_1_lines": 2211,
+    "line_at_lo_plus_0_1_bytes": 2214,
+    "issues": [],
+    "lines_50_as_pct": 0.8
+   },
+   {
+    "row": 7,
+    "a": 2702,
+    "b": 3093,
+    "N": 2702,
+    "pl": [
+     43.3,
+     49.5
+    ],
+    "pb": [
+     49.1,
+     54.9
+    ],
+    "exp_pl": [
+     43.3,
+     49.5
+    ],
+    "exp_pb": [
+     49.1,
+     54.9
+    ],
+    "line_at_lo_pct_lines": 2705,
+    "line_at_lo_pct_bytes": 2703,
+    "line_at_lo_plus_0_1_lines": 2711,
+    "line_at_lo_plus_0_1_bytes": 2710,
+    "issues": [],
+    "lines_50_as_pct": 0.8
+   },
+   {
+    "row": 8,
+    "a": 3094,
+    "b": 3168,
+    "N": 3094,
+    "pl": [
+     49.5,
+     50.7
+    ],
+    "pb": [
+     54.9,
+     56.1
+    ],
+    "exp_pl": [
+     49.5,
+     50.7
+    ],
+    "exp_pb": [
+     54.9,
+     56.1
+    ],
+    "line_at_lo_pct_lines": 3092,
+    "line_at_lo_pct_bytes": 3091,
+    "line_at_lo_plus_0_1_lines": 3098,
+    "line_at_lo_plus_0_1_bytes": 3098,
+    "issues": [],
+    "lines_50_as_pct": 0.8
+   },
+   {
+    "row": 9,
+    "a": 3169,
+    "b": 3655,
+    "N": 3169,
+    "pl": [
+     50.7,
+     58.5
+    ],
+    "pb": [
+     56.1,
+     60.7
+    ],
+    "exp_pl": [
+     50.7,
+     58.5
+    ],
+    "exp_pb": [
+     56.1,
+     60.7
+    ],
+    "line_at_lo_pct_lines": 3167,
+    "line_at_lo_pct_bytes": 3170,
+    "line_at_lo_plus_0_1_lines": 3173,
+    "line_at_lo_plus_0_1_bytes": 3176,
+    "issues": [],
+    "lines_50_as_pct": 0.8
+   },
+   {
+    "row": 10,
+    "a": 3656,
+    "b": 3820,
+    "N": 3656,
+    "pl": [
+     58.5,
+     61.2
+    ],
+    "pb": [
+     60.7,
+     62.4
+    ],
+    "exp_pl": [
+     58.5,
+     61.2
+    ],
+    "exp_pb": [
+     60.7,
+     62.4
+    ],
+    "line_at_lo_pct_lines": 3654,
+    "line_at_lo_pct_bytes": 3657,
+    "line_at_lo_plus_0_1_lines": 3660,
+    "line_at_lo_plus_0_1_bytes": 3661,
+    "issues": [],
+    "lines_50_as_pct": 0.8
+   },
+   {
+    "row": 11,
+    "a": 3821,
+    "b": 4300,
+    "N": 3821,
+    "pl": [
+     61.2,
+     68.9
+    ],
+    "pb": [
+     62.4,
+     68.5
+    ],
+    "exp_pl": [
+     61.2,
+     68.9
+    ],
+    "exp_pb": [
+     62.4,
+     68.5
+    ],
+    "line_at_lo_pct_lines": 3822,
+    "line_at_lo_pct_bytes": 3822,
+    "line_at_lo_plus_0_1_lines": 3829,
+    "line_at_lo_plus_0_1_bytes": 3826,
+    "issues": [],
+    "lines_50_as_pct": 0.8
+   },
+   {
+    "row": 12,
+    "a": 4301,
+    "b": 4383,
+    "N": 4301,
+    "pl": [
+     68.9,
+     70.2
+    ],
+    "pb": [
+     68.5,
+     69.6
+    ],
+    "exp_pl": [
+     68.9,
+     70.2
+    ],
+    "exp_pb": [
+     68.5,
+     69.6
+    ],
+    "line_at_lo_pct_lines": 4303,
+    "line_at_lo_pct_bytes": 4298,
+    "line_at_lo_plus_0_1_lines": 4310,
+    "line_at_lo_plus_0_1_bytes": 4306,
+    "issues": [],
+    "lines_50_as_pct": 0.8
+   },
+   {
+    "row": 13,
+    "a": 4384,
+    "b": 4422,
+    "N": 4384,
+    "pl": [
+     70.2,
+     70.8
+    ],
+    "pb": [
+     69.6,
+     70.1
+    ],
+    "exp_pl": [
+     70.2,
+     70.8
+    ],
+    "exp_pb": [
+     69.6,
+     70.1
+    ],
+    "line_at_lo_pct_lines": 4384,
+    "line_at_lo_pct_bytes": 4382,
+    "line_at_lo_plus_0_1_lines": 4391,
+    "line_at_lo_plus_0_1_bytes": 4388,
+    "issues": [],
+    "lines_50_as_pct": 0.8
+   },
+   {
+    "row": 14,
+    "a": 4423,
+    "b": 4737,
+    "N": 4423,
+    "pl": [
+     70.8,
+     75.9
+    ],
+    "pb": [
+     70.1,
+     75.2
+    ],
+    "exp_pl": [
+     70.8,
+     75.9
+    ],
+    "exp_pb": [
+     70.1,
+     75.2
+    ],
+    "line_at_lo_pct_lines": 4422,
+    "line_at_lo_pct_bytes": 4425,
+    "line_at_lo_plus_0_1_lines": 4428,
+    "line_at_lo_plus_0_1_bytes": 4431,
+    "issues": [],
+    "lines_50_as_pct": 0.8
+   },
+   {
+    "row": 15,
+    "a": 4738,
+    "b": 5337,
+    "N": 4738,
+    "pl": [
+     75.9,
+     85.5
+    ],
+    "pb": [
+     75.2,
+     85.0
+    ],
+    "exp_pl": [
+     75.9,
+     85.5
+    ],
+    "exp_pb": [
+     75.2,
+     85.0
+    ],
+    "line_at_lo_pct_lines": 4740,
+    "line_at_lo_pct_bytes": 4739,
+    "line_at_lo_plus_0_1_lines": 4747,
+    "line_at_lo_plus_0_1_bytes": 4743,
+    "issues": [],
+    "lines_50_as_pct": 0.8
+   },
+   {
+    "row": 16,
+    "a": 5338,
+    "b": 5638,
+    "N": 5338,
+    "pl": [
+     85.5,
+     90.3
+    ],
+    "pb": [
+     85.0,
+     90.0
+    ],
+    "exp_pl": [
+     85.5,
+     90.3
+    ],
+    "exp_pb": [
+     85.0,
+     90.0
+    ],
+    "line_at_lo_pct_lines": 5340,
+    "line_at_lo_pct_bytes": 5333,
+    "line_at_lo_plus_0_1_lines": 5346,
+    "line_at_lo_plus_0_1_bytes": 5344,
+    "issues": [],
+    "lines_50_as_pct": 0.8
+   },
+   {
+    "row": 17,
+    "a": 5639,
+    "b": 6245,
+    "N": 5639,
+    "pl": [
+     90.3,
+     100.0
+    ],
+    "pb": [
+     90.0,
+     100.0
+    ],
+    "exp_pl": [
+     90.3,
+     100.0
+    ],
+    "exp_pb": [
+     90.0,
+     100.0
+    ],
+    "line_at_lo_pct_lines": 5640,
+    "line_at_lo_pct_bytes": 5636,
+    "line_at_lo_plus_0_1_lines": 5646,
+    "line_at_lo_plus_0_1_bytes": 5642,
+    "issues": [],
+    "lines_50_as_pct": 0.8
+   }
+  ],
+  "index_files_exist": true
+ },
+ "BOTTOM_page": {
+  "n_lines": 64318,
+  "md5": "6af05c09ccdf47ad74bd2dd95bf32de4",
+  "index_md5": [
+   64318,
+   "6af05c09ccdf47ad74bd2dd95bf32de4"
+  ],
+  "restarts": [
+   71,
+   7737,
+   14341,
+   14932,
+   15446,
+   20190,
+   24754,
+   28621,
+   33834,
+   39095,
+   44361,
+   48145,
+   53256,
+   58821,
+   64246
+  ],
+  "stages": [
+   {
+    "line": 21,
+    "title": "(Face this side 1.00, passes along Y past every edge)",
+    "stage_vol": 6210.0,
+    "first_cut_line": 29,
+    "restart": 1,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 72,
+    "title": "(Inside the outline, 16.30 deep - wing_block_R)",
+    "stage_vol": 14144.13,
+    "first_cut_line": 81,
+    "restart": 71,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 7738,
+    "title": "(Inside the outline, 16.30 deep - wing_block_L)",
+    "stage_vol": 14144.04,
+    "first_cut_line": 7751,
+    "restart": 7737,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 14342,
+    "title": "(Open slot at 24.7 34.2, 1313 mm2: cleared from this side to 1.30 deep",
+    "stage_vol": 160.85,
+    "first_cut_line": 14397,
+    "restart": 14341,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 14933,
+    "title": "(Open slot at 24.7 103.7, 1313 mm2: cleared from this side to 1.30 dee",
+    "stage_vol": 160.83,
+    "first_cut_line": 14947,
+    "restart": 14932,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 15447,
+    "title": "(Bottom: floor at 14.99, exact - wing_block_R)",
+    "stage_vol": 1374.4,
+    "first_cut_line": 15658,
+    "restart": 15446,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 20191,
+    "title": "(Bottom: floor at 14.99, exact - wing_block_L)",
+    "stage_vol": 1377.33,
+    "first_cut_line": 20372,
+    "restart": 20190,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 24743,
+    "title": "(The openings' edges [early: inner contours] - wing_block_R)",
+    "stage_vol": 0.0,
+    "first_cut_line": 24762,
+    "restart": 24754,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 24749,
+    "title": "(The openings' edges [early: inner contours] - wing_block_L)",
+    "stage_vol": 0.0,
+    "first_cut_line": 24762,
+    "restart": 24754,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 24755,
+    "title": "(3D finish - wing_block_R - OpenCAMLib: contours every 0.4, then rows ",
+    "stage_vol": 3152.86,
+    "first_cut_line": 24762,
+    "restart": 24754,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 28622,
+    "title": "(3D finish of the slopes - wing_block_R - rows 0.6 apart along each su",
+    "stage_vol": 1939.16,
+    "first_cut_line": 28626,
+    "restart": 28621,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 44362,
+    "title": "(3D finish - wing_block_L - OpenCAMLib: contours every 0.4, then rows ",
+    "stage_vol": 3151.85,
+    "first_cut_line": 44368,
+    "restart": 44361,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 48146,
+    "title": "(3D finish of the slopes - wing_block_L - rows 0.6 apart along each su",
+    "stage_vol": 1948.82,
+    "first_cut_line": 48166,
+    "restart": 48145,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 64235,
+    "title": "(Countersinks - T3 90 deg, from the counterbore floor, circles stepped",
+    "stage_vol": 0.0,
+    "first_cut_line": 64250,
+    "restart": 64246,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 64246,
+    "title": "(wing_block_R M3 clear)",
+    "stage_vol": 25.73,
+    "first_cut_line": 64250,
+    "restart": 64246,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 64262,
+    "title": "(wing_block_R M3 clear)",
+    "stage_vol": 25.73,
+    "first_cut_line": 64266,
+    "restart": 64246,
+    "recut_before_stage_mm3": 25.73,
+    "own_restart": false
+   },
+   {
+    "line": 64278,
+    "title": "(wing_block_L M3 clear)",
+    "stage_vol": 25.73,
+    "first_cut_line": 64282,
+    "restart": 64246,
+    "recut_before_stage_mm3": 51.46,
+    "own_restart": false
+   },
+   {
+    "line": 64294,
+    "title": "(wing_block_L M3 clear)",
+    "stage_vol": 25.73,
+    "first_cut_line": 64298,
+    "restart": 64246,
+    "recut_before_stage_mm3": 77.19,
+    "own_restart": false
+   },
+   {
+    "line": 13,
+    "title": "M6 T20",
+    "stage_vol": 47867.19,
+    "first_cut_line": 29,
+    "restart": 1,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 64238,
+    "title": "M6 T3",
+    "stage_vol": 102.92,
+    "first_cut_line": 64250,
+    "restart": 64246,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   }
+  ],
+  "gaps": [
+   {
+    "start": 1,
+    "end": 70,
+    "pct_lines": 0.1,
+    "pct_bytes": 0.1,
+    "minutes": 2.77,
+    "pct_time": 3.9,
+    "pct_vol": 13.0
+   },
+   {
+    "start": 71,
+    "end": 7736,
+    "pct_lines": 11.9,
+    "pct_bytes": 11.1,
+    "minutes": 5.95,
+    "pct_time": 8.5,
+    "pct_vol": 29.5
+   },
+   {
+    "start": 7737,
+    "end": 14340,
+    "pct_lines": 10.3,
+    "pct_bytes": 9.5,
+    "minutes": 5.93,
+    "pct_time": 8.4,
+    "pct_vol": 29.5
+   },
+   {
+    "start": 14341,
+    "end": 14931,
+    "pct_lines": 0.9,
+    "pct_bytes": 0.7,
+    "minutes": 0.95,
+    "pct_time": 1.3,
+    "pct_vol": 0.3
+   },
+   {
+    "start": 14932,
+    "end": 15445,
+    "pct_lines": 0.8,
+    "pct_bytes": 0.6,
+    "minutes": 0.97,
+    "pct_time": 1.4,
+    "pct_vol": 0.3
+   },
+   {
+    "start": 15446,
+    "end": 20189,
+    "pct_lines": 7.4,
+    "pct_bytes": 7.6,
+    "minutes": 4.64,
+    "pct_time": 6.6,
+    "pct_vol": 2.9
+   },
+   {
+    "start": 20190,
+    "end": 24753,
+    "pct_lines": 7.1,
+    "pct_bytes": 7.3,
+    "minutes": 4.58,
+    "pct_time": 6.5,
+    "pct_vol": 2.9
+   },
+   {
+    "start": 24754,
+    "end": 28620,
+    "pct_lines": 6.0,
+    "pct_bytes": 5.2,
+    "minutes": 8.44,
+    "pct_time": 12.0,
+    "pct_vol": 6.6
+   },
+   {
+    "start": 28621,
+    "end": 33833,
+    "pct_lines": 8.1,
+    "pct_bytes": 8.5,
+    "minutes": 3.93,
+    "pct_time": 5.6,
+    "pct_vol": 1.7
+   },
+   {
+    "start": 33834,
+    "end": 39094,
+    "pct_lines": 8.2,
+    "pct_bytes": 8.6,
+    "minutes": 4.59,
+    "pct_time": 6.5,
+    "pct_vol": 2.3
+   },
+   {
+    "start": 39095,
+    "end": 44360,
+    "pct_lines": 8.2,
+    "pct_bytes": 8.4,
+    "minutes": 4.84,
+    "pct_time": 6.9,
+    "pct_vol": 0.1
+   },
+   {
+    "start": 44361,
+    "end": 48144,
+    "pct_lines": 5.9,
+    "pct_bytes": 5.4,
+    "minutes": 8.27,
+    "pct_time": 11.8,
+    "pct_vol": 6.6
+   },
+   {
+    "start": 48145,
+    "end": 53255,
+    "pct_lines": 7.9,
+    "pct_bytes": 8.6,
+    "minutes": 3.99,
+    "pct_time": 5.7,
+    "pct_vol": 3.3
+   },
+   {
+    "start": 53256,
+    "end": 58820,
+    "pct_lines": 8.7,
+    "pct_bytes": 9.4,
+    "minutes": 4.66,
+    "pct_time": 6.6,
+    "pct_vol": 0.6
+   },
+   {
+    "start": 58821,
+    "end": 64245,
+    "pct_lines": 8.4,
+    "pct_bytes": 8.9,
+    "minutes": 4.89,
+    "pct_time": 7.0,
+    "pct_vol": 0.1
+   },
+   {
+    "start": 64246,
+    "end": 64318,
+    "pct_lines": 0.1,
+    "pct_bytes": 0.1,
+    "minutes": 0.94,
+    "pct_time": 1.3,
+    "pct_vol": 0.2
+   }
+  ],
+  "total_minutes_model": 70.33,
+  "index_rows": [
+   {
+    "row": 0,
+    "a": 1,
+    "b": 70,
+    "N": null,
+    "pl": [
+     0.0,
+     0.1
+    ],
+    "pb": [
+     0.0,
+     0.1
+    ],
+    "exp_pl": [
+     0.0,
+     0.1
+    ],
+    "exp_pb": [
+     0.0,
+     0.1
+    ],
+    "line_at_lo_pct_lines": 1,
+    "line_at_lo_pct_bytes": 1,
+    "line_at_lo_plus_0_1_lines": 65,
+    "line_at_lo_plus_0_1_bytes": 26,
+    "issues": [],
+    "lines_50_as_pct": 0.08
+   },
+   {
+    "row": 1,
+    "a": 71,
+    "b": 7736,
+    "N": 71,
+    "pl": [
+     0.1,
+     12.0
+    ],
+    "pb": [
+     0.1,
+     11.3
+    ],
+    "exp_pl": [
+     0.1,
+     12.0
+    ],
+    "exp_pb": [
+     0.1,
+     11.3
+    ],
+    "line_at_lo_pct_lines": 65,
+    "line_at_lo_pct_bytes": 26,
+    "line_at_lo_plus_0_1_lines": 129,
+    "line_at_lo_plus_0_1_bytes": 118,
+    "issues": [],
+    "lines_50_as_pct": 0.08
+   },
+   {
+    "row": 2,
+    "a": 7737,
+    "b": 14340,
+    "N": 7737,
+    "pl": [
+     12.0,
+     22.3
+    ],
+    "pb": [
+     11.3,
+     20.8
+    ],
+    "exp_pl": [
+     12.0,
+     22.3
+    ],
+    "exp_pb": [
+     11.3,
+     20.8
+    ],
+    "line_at_lo_pct_lines": 7719,
+    "line_at_lo_pct_bytes": 7769,
+    "line_at_lo_plus_0_1_lines": 7783,
+    "line_at_lo_plus_0_1_bytes": 7837,
+    "issues": [],
+    "lines_50_as_pct": 0.08
+   },
+   {
+    "row": 3,
+    "a": 14341,
+    "b": 14931,
+    "N": 14341,
+    "pl": [
+     22.3,
+     23.2
+    ],
+    "pb": [
+     20.8,
+     21.5
+    ],
+    "exp_pl": [
+     22.3,
+     23.2
+    ],
+    "exp_pb": [
+     20.8,
+     21.5
+    ],
+    "line_at_lo_pct_lines": 14343,
+    "line_at_lo_pct_bytes": 14345,
+    "line_at_lo_plus_0_1_lines": 14408,
+    "line_at_lo_plus_0_1_bytes": 14433,
+    "issues": [],
+    "lines_50_as_pct": 0.08
+   },
+   {
+    "row": 4,
+    "a": 14932,
+    "b": 15445,
+    "N": 14932,
+    "pl": [
+     23.2,
+     24.0
+    ],
+    "pb": [
+     21.5,
+     22.1
+    ],
+    "exp_pl": [
+     23.2,
+     24.0
+    ],
+    "exp_pb": [
+     21.5,
+     22.1
+    ],
+    "line_at_lo_pct_lines": 14922,
+    "line_at_lo_pct_bytes": 14922,
+    "line_at_lo_plus_0_1_lines": 14987,
+    "line_at_lo_plus_0_1_bytes": 15002,
+    "issues": [],
+    "lines_50_as_pct": 0.08
+   },
+   {
+    "row": 5,
+    "a": 15446,
+    "b": 20189,
+    "N": 15446,
+    "pl": [
+     24.0,
+     31.4
+    ],
+    "pb": [
+     22.1,
+     29.7
+    ],
+    "exp_pl": [
+     24.0,
+     31.4
+    ],
+    "exp_pb": [
+     22.1,
+     29.7
+    ],
+    "line_at_lo_pct_lines": 15437,
+    "line_at_lo_pct_bytes": 15423,
+    "line_at_lo_plus_0_1_lines": 15501,
+    "line_at_lo_plus_0_1_bytes": 15495,
+    "issues": [],
+    "lines_50_as_pct": 0.08
+   },
+   {
+    "row": 6,
+    "a": 20190,
+    "b": 24753,
+    "N": 20190,
+    "pl": [
+     31.4,
+     38.5
+    ],
+    "pb": [
+     29.7,
+     37.0
+    ],
+    "exp_pl": [
+     31.4,
+     38.5
+    ],
+    "exp_pb": [
+     29.7,
+     37.0
+    ],
+    "line_at_lo_pct_lines": 20196,
+    "line_at_lo_pct_bytes": 20195,
+    "line_at_lo_plus_0_1_lines": 20261,
+    "line_at_lo_plus_0_1_bytes": 20258,
+    "issues": [],
+    "lines_50_as_pct": 0.08
+   },
+   {
+    "row": 7,
+    "a": 24754,
+    "b": 28620,
+    "N": 24754,
+    "pl": [
+     38.5,
+     44.5
+    ],
+    "pb": [
+     37.0,
+     42.2
+    ],
+    "exp_pl": [
+     38.5,
+     44.5
+    ],
+    "exp_pb": [
+     37.0,
+     42.2
+    ],
+    "line_at_lo_pct_lines": 24763,
+    "line_at_lo_pct_bytes": 24726,
+    "line_at_lo_plus_0_1_lines": 24827,
+    "line_at_lo_plus_0_1_bytes": 24801,
+    "issues": [],
+    "lines_50_as_pct": 0.08
+   },
+   {
+    "row": 8,
+    "a": 28621,
+    "b": 33833,
+    "N": 28621,
+    "pl": [
+     44.5,
+     52.6
+    ],
+    "pb": [
+     42.2,
+     50.7
+    ],
+    "exp_pl": [
+     44.5,
+     52.6
+    ],
+    "exp_pb": [
+     42.2,
+     50.7
+    ],
+    "line_at_lo_pct_lines": 28622,
+    "line_at_lo_pct_bytes": 28599,
+    "line_at_lo_plus_0_1_lines": 28686,
+    "line_at_lo_plus_0_1_bytes": 28664,
+    "issues": [],
+    "lines_50_as_pct": 0.08
+   },
+   {
+    "row": 9,
+    "a": 33834,
+    "b": 39094,
+    "N": 33834,
+    "pl": [
+     52.6,
+     60.8
+    ],
+    "pb": [
+     50.7,
+     59.4
+    ],
+    "exp_pl": [
+     52.6,
+     60.8
+    ],
+    "exp_pb": [
+     50.7,
+     59.4
+    ],
+    "line_at_lo_pct_lines": 33832,
+    "line_at_lo_pct_bytes": 33827,
+    "line_at_lo_plus_0_1_lines": 33896,
+    "line_at_lo_plus_0_1_bytes": 33886,
+    "issues": [],
+    "lines_50_as_pct": 0.08
+   },
+   {
+    "row": 10,
+    "a": 39095,
+    "b": 44360,
+    "N": 39095,
+    "pl": [
+     60.8,
+     69.0
+    ],
+    "pb": [
+     59.4,
+     67.7
+    ],
+    "exp_pl": [
+     60.8,
+     69.0
+    ],
+    "exp_pb": [
+     59.4,
+     67.7
+    ],
+    "line_at_lo_pct_lines": 39106,
+    "line_at_lo_pct_bytes": 39118,
+    "line_at_lo_plus_0_1_lines": 39170,
+    "line_at_lo_plus_0_1_bytes": 39180,
+    "issues": [],
+    "lines_50_as_pct": 0.08
+   },
+   {
+    "row": 11,
+    "a": 44361,
+    "b": 48144,
+    "N": 44361,
+    "pl": [
+     69.0,
+     74.9
+    ],
+    "pb": [
+     67.7,
+     73.1
+    ],
+    "exp_pl": [
+     69.0,
+     74.9
+    ],
+    "exp_pb": [
+     67.7,
+     73.1
+    ],
+    "line_at_lo_pct_lines": 44380,
+    "line_at_lo_pct_bytes": 44344,
+    "line_at_lo_plus_0_1_lines": 44444,
+    "line_at_lo_plus_0_1_bytes": 44412,
+    "issues": [],
+    "lines_50_as_pct": 0.08
+   },
+   {
+    "row": 12,
+    "a": 48145,
+    "b": 53255,
+    "N": 48145,
+    "pl": [
+     74.9,
+     82.8
+    ],
+    "pb": [
+     73.1,
+     81.7
+    ],
+    "exp_pl": [
+     74.9,
+     82.8
+    ],
+    "exp_pb": [
+     73.1,
+     81.7
+    ],
+    "line_at_lo_pct_lines": 48175,
+    "line_at_lo_pct_bytes": 48128,
+    "line_at_lo_plus_0_1_lines": 48239,
+    "line_at_lo_plus_0_1_bytes": 48190,
+    "issues": [],
+    "lines_50_as_pct": 0.08
+   },
+   {
+    "row": 13,
+    "a": 53256,
+    "b": 58820,
+    "N": 53256,
+    "pl": [
+     82.8,
+     91.5
+    ],
+    "pb": [
+     81.7,
+     91.0
+    ],
+    "exp_pl": [
+     82.8,
+     91.5
+    ],
+    "exp_pb": [
+     81.7,
+     91.0
+    ],
+    "line_at_lo_pct_lines": 53256,
+    "line_at_lo_pct_bytes": 53270,
+    "line_at_lo_plus_0_1_lines": 53320,
+    "line_at_lo_plus_0_1_bytes": 53329,
+    "issues": [],
+    "lines_50_as_pct": 0.08
+   },
+   {
+    "row": 14,
+    "a": 58821,
+    "b": 64245,
+    "N": 58821,
+    "pl": [
+     91.5,
+     99.9
+    ],
+    "pb": [
+     91.0,
+     99.9
+    ],
+    "exp_pl": [
+     91.5,
+     99.9
+    ],
+    "exp_pb": [
+     91.0,
+     99.9
+    ],
+    "line_at_lo_pct_lines": 58851,
+    "line_at_lo_pct_bytes": 58792,
+    "line_at_lo_plus_0_1_lines": 58916,
+    "line_at_lo_plus_0_1_bytes": 58854,
+    "issues": [],
+    "lines_50_as_pct": 0.08
+   },
+   {
+    "row": 15,
+    "a": 64246,
+    "b": 64318,
+    "N": 64246,
+    "pl": [
+     99.9,
+     100.0
+    ],
+    "pb": [
+     99.9,
+     100.0
+    ],
+    "exp_pl": [
+     99.9,
+     100.0
+    ],
+    "exp_pb": [
+     99.9,
+     100.0
+    ],
+    "line_at_lo_pct_lines": 64254,
+    "line_at_lo_pct_bytes": 64221,
+    "line_at_lo_plus_0_1_lines": 64319,
+    "line_at_lo_plus_0_1_bytes": 64319,
+    "issues": [],
+    "lines_50_as_pct": 0.08
+   }
+  ],
+  "index_files_exist": true
+ },
+ "BOTTOM_engrave": {
+  "n_lines": 798,
+  "md5": "37f62840ae77f25800f4cfc4b0edd77e",
+  "index_md5": [
+   798,
+   "37f62840ae77f25800f4cfc4b0edd77e"
+  ],
+  "restarts": [
+   22,
+   96,
+   174,
+   253,
+   326,
+   406,
+   480,
+   564,
+   637,
+   716
+  ],
+  "stages": [
+   {
+    "line": 23,
+    "title": "(wing_block_R engraving: three four-point stars from the band covers' ",
+    "stage_vol": 12.83,
+    "first_cut_line": 27,
+    "restart": 22,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 407,
+    "title": "(wing_block_L engraving: three four-point stars from the band covers' ",
+    "stage_vol": 12.83,
+    "first_cut_line": 411,
+    "restart": 406,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 14,
+    "title": "M6 T2",
+    "stage_vol": 25.67,
+    "first_cut_line": 27,
+    "restart": 22,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   }
+  ],
+  "gaps": [
+   {
+    "start": 1,
+    "end": 21,
+    "pct_lines": 2.6,
+    "pct_bytes": 9.5,
+    "minutes": 0.0,
+    "pct_time": 0.0,
+    "pct_vol": 0.0
+   },
+   {
+    "start": 22,
+    "end": 95,
+    "pct_lines": 9.3,
+    "pct_bytes": 9.9,
+    "minutes": 0.32,
+    "pct_time": 15.0,
+    "pct_vol": 9.3
+   },
+   {
+    "start": 96,
+    "end": 173,
+    "pct_lines": 9.8,
+    "pct_bytes": 8.7,
+    "minutes": 0.19,
+    "pct_time": 9.1,
+    "pct_vol": 14.7
+   },
+   {
+    "start": 174,
+    "end": 252,
+    "pct_lines": 9.9,
+    "pct_bytes": 8.9,
+    "minutes": 0.2,
+    "pct_time": 9.3,
+    "pct_vol": 11.1
+   },
+   {
+    "start": 253,
+    "end": 325,
+    "pct_lines": 9.1,
+    "pct_bytes": 8.2,
+    "minutes": 0.17,
+    "pct_time": 8.0,
+    "pct_vol": 6.4
+   },
+   {
+    "start": 326,
+    "end": 405,
+    "pct_lines": 10.0,
+    "pct_bytes": 9.0,
+    "minutes": 0.2,
+    "pct_time": 9.5,
+    "pct_vol": 8.5
+   },
+   {
+    "start": 406,
+    "end": 479,
+    "pct_lines": 9.3,
+    "pct_bytes": 10.1,
+    "minutes": 0.28,
+    "pct_time": 13.1,
+    "pct_vol": 9.4
+   },
+   {
+    "start": 480,
+    "end": 563,
+    "pct_lines": 10.5,
+    "pct_bytes": 9.5,
+    "minutes": 0.21,
+    "pct_time": 9.7,
+    "pct_vol": 14.9
+   },
+   {
+    "start": 564,
+    "end": 636,
+    "pct_lines": 9.1,
+    "pct_bytes": 8.4,
+    "minutes": 0.19,
+    "pct_time": 8.7,
+    "pct_vol": 10.9
+   },
+   {
+    "start": 637,
+    "end": 715,
+    "pct_lines": 9.9,
+    "pct_bytes": 9.1,
+    "minutes": 0.18,
+    "pct_time": 8.6,
+    "pct_vol": 6.8
+   },
+   {
+    "start": 716,
+    "end": 798,
+    "pct_lines": 10.4,
+    "pct_bytes": 8.8,
+    "minutes": 0.2,
+    "pct_time": 9.2,
+    "pct_vol": 8.1
+   }
+  ],
+  "total_minutes_model": 2.14,
+  "index_rows": [
+   {
+    "row": 0,
+    "a": 1,
+    "b": 95,
+    "N": 22,
+    "pl": [
+     0.0,
+     11.9
+    ],
+    "pb": [
+     0.0,
+     19.4
+    ],
+    "exp_pl": [
+     0.0,
+     11.9
+    ],
+    "exp_pb": [
+     0.0,
+     19.4
+    ],
+    "line_at_lo_pct_lines": 1,
+    "line_at_lo_pct_bytes": 1,
+    "line_at_lo_plus_0_1_lines": 1,
+    "line_at_lo_plus_0_1_bytes": 1,
+    "issues": [
+     "file starts at 22 after the range start 1"
+    ],
+    "lines_50_as_pct": 6.27
+   },
+   {
+    "row": 1,
+    "a": 96,
+    "b": 173,
+    "N": 96,
+    "pl": [
+     11.9,
+     21.7
+    ],
+    "pb": [
+     19.4,
+     28.0
+    ],
+    "exp_pl": [
+     11.9,
+     21.7
+    ],
+    "exp_pb": [
+     19.4,
+     28.0
+    ],
+    "line_at_lo_pct_lines": 95,
+    "line_at_lo_pct_bytes": 96,
+    "line_at_lo_plus_0_1_lines": 96,
+    "line_at_lo_plus_0_1_bytes": 96,
+    "issues": [],
+    "lines_50_as_pct": 6.27
+   },
+   {
+    "row": 2,
+    "a": 174,
+    "b": 252,
+    "N": 174,
+    "pl": [
+     21.7,
+     31.6
+    ],
+    "pb": [
+     28.0,
+     36.9
+    ],
+    "exp_pl": [
+     21.7,
+     31.6
+    ],
+    "exp_pb": [
+     28.0,
+     36.9
+    ],
+    "line_at_lo_pct_lines": 174,
+    "line_at_lo_pct_bytes": 173,
+    "line_at_lo_plus_0_1_lines": 174,
+    "line_at_lo_plus_0_1_bytes": 174,
+    "issues": [],
+    "lines_50_as_pct": 6.27
+   },
+   {
+    "row": 3,
+    "a": 253,
+    "b": 325,
+    "N": 253,
+    "pl": [
+     31.6,
+     40.7
+    ],
+    "pb": [
+     36.9,
+     45.2
+    ],
+    "exp_pl": [
+     31.6,
+     40.7
+    ],
+    "exp_pb": [
+     36.9,
+     45.2
+    ],
+    "line_at_lo_pct_lines": 253,
+    "line_at_lo_pct_bytes": 252,
+    "line_at_lo_plus_0_1_lines": 253,
+    "line_at_lo_plus_0_1_bytes": 253,
+    "issues": [],
+    "lines_50_as_pct": 6.27
+   },
+   {
+    "row": 4,
+    "a": 326,
+    "b": 405,
+    "N": 326,
+    "pl": [
+     40.7,
+     50.8
+    ],
+    "pb": [
+     45.2,
+     54.1
+    ],
+    "exp_pl": [
+     40.7,
+     50.8
+    ],
+    "exp_pb": [
+     45.2,
+     54.1
+    ],
+    "line_at_lo_pct_lines": 325,
+    "line_at_lo_pct_bytes": 326,
+    "line_at_lo_plus_0_1_lines": 326,
+    "line_at_lo_plus_0_1_bytes": 327,
+    "issues": [],
+    "lines_50_as_pct": 6.27
+   },
+   {
+    "row": 5,
+    "a": 406,
+    "b": 479,
+    "N": 406,
+    "pl": [
+     50.8,
+     60.0
+    ],
+    "pb": [
+     54.1,
+     64.2
+    ],
+    "exp_pl": [
+     50.8,
+     60.0
+    ],
+    "exp_pb": [
+     54.1,
+     64.2
+    ],
+    "line_at_lo_pct_lines": 406,
+    "line_at_lo_pct_bytes": 405,
+    "line_at_lo_plus_0_1_lines": 407,
+    "line_at_lo_plus_0_1_bytes": 407,
+    "issues": [],
+    "lines_50_as_pct": 6.27
+   },
+   {
+    "row": 6,
+    "a": 480,
+    "b": 563,
+    "N": 480,
+    "pl": [
+     60.0,
+     70.6
+    ],
+    "pb": [
+     64.2,
+     73.7
+    ],
+    "exp_pl": [
+     60.0,
+     70.6
+    ],
+    "exp_pb": [
+     64.2,
+     73.7
+    ],
+    "line_at_lo_pct_lines": 479,
+    "line_at_lo_pct_bytes": 479,
+    "line_at_lo_plus_0_1_lines": 480,
+    "line_at_lo_plus_0_1_bytes": 480,
+    "issues": [],
+    "lines_50_as_pct": 6.27
+   },
+   {
+    "row": 7,
+    "a": 564,
+    "b": 636,
+    "N": 564,
+    "pl": [
+     70.6,
+     79.7
+    ],
+    "pb": [
+     73.7,
+     82.1
+    ],
+    "exp_pl": [
+     70.6,
+     79.7
+    ],
+    "exp_pb": [
+     73.7,
+     82.1
+    ],
+    "line_at_lo_pct_lines": 564,
+    "line_at_lo_pct_bytes": 563,
+    "line_at_lo_plus_0_1_lines": 565,
+    "line_at_lo_plus_0_1_bytes": 564,
+    "issues": [],
+    "lines_50_as_pct": 6.27
+   },
+   {
+    "row": 8,
+    "a": 637,
+    "b": 715,
+    "N": 637,
+    "pl": [
+     79.7,
+     89.6
+    ],
+    "pb": [
+     82.1,
+     91.2
+    ],
+    "exp_pl": [
+     79.7,
+     89.6
+    ],
+    "exp_pb": [
+     82.1,
+     91.2
+    ],
+    "line_at_lo_pct_lines": 637,
+    "line_at_lo_pct_bytes": 636,
+    "line_at_lo_plus_0_1_lines": 637,
+    "line_at_lo_plus_0_1_bytes": 637,
+    "issues": [],
+    "lines_50_as_pct": 6.27
+   },
+   {
+    "row": 9,
+    "a": 716,
+    "b": 798,
+    "N": 716,
+    "pl": [
+     89.6,
+     100.0
+    ],
+    "pb": [
+     91.2,
+     100.0
+    ],
+    "exp_pl": [
+     89.6,
+     100.0
+    ],
+    "exp_pb": [
+     91.2,
+     100.0
+    ],
+    "line_at_lo_pct_lines": 716,
+    "line_at_lo_pct_bytes": 715,
+    "line_at_lo_plus_0_1_lines": 716,
+    "line_at_lo_plus_0_1_bytes": 716,
+    "issues": [],
+    "lines_50_as_pct": 6.27
+   }
+  ],
+  "index_files_exist": true
+ },
+ "BOTTOM_outline": {
+  "n_lines": 19515,
+  "md5": "e861a9b919bf95eeb9ed35e57ec7794b",
+  "index_md5": [
+   19515,
+   "e861a9b919bf95eeb9ed35e57ec7794b"
+  ],
+  "restarts": [
+   24,
+   357,
+   753,
+   1319,
+   1698,
+   2007,
+   2600,
+   4500,
+   6385,
+   8276,
+   10191,
+   12096,
+   13998,
+   14993,
+   16322,
+   17811,
+   18023,
+   18380,
+   18729
+  ],
+  "stages": [
+   {
+    "line": 22,
+    "title": "(The outline, part by part, down to the skin - wing_block_R)",
+    "stage_vol": 646.51,
+    "first_cut_line": 40,
+    "restart": 24,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 1320,
+    "title": "(The outline, part by part, down to the skin - wing_block_L)",
+    "stage_vol": 636.99,
+    "first_cut_line": 1349,
+    "restart": 1319,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 2601,
+    "title": "(The cuts the page file held back to keep the skin: the same moves aga",
+    "stage_vol": 2798.4,
+    "first_cut_line": 2608,
+    "restart": 2600,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 17812,
+    "title": "(Free the parts - the very last cut, 1 mm steps through the skin until",
+    "stage_vol": 2526.97,
+    "first_cut_line": 17821,
+    "restart": 17811,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   },
+   {
+    "line": 14,
+    "title": "M6 T20",
+    "stage_vol": 6608.87,
+    "first_cut_line": 40,
+    "restart": 24,
+    "recut_before_stage_mm3": 0.0,
+    "own_restart": true
+   }
+  ],
+  "gaps": [
+   {
+    "start": 1,
+    "end": 23,
+    "pct_lines": 0.1,
+    "pct_bytes": 0.3,
+    "minutes": 0.0,
+    "pct_time": 0.0,
+    "pct_vol": 0.0
+   },
+   {
+    "start": 24,
+    "end": 356,
+    "pct_lines": 1.7,
+    "pct_bytes": 1.4,
+    "minutes": 0.45,
+    "pct_time": 1.8,
+    "pct_vol": 3.2
+   },
+   {
+    "start": 357,
+    "end": 752,
+    "pct_lines": 2.0,
+    "pct_bytes": 1.8,
+    "minutes": 0.44,
+    "pct_time": 1.8,
+    "pct_vol": 3.3
+   },
+   {
+    "start": 753,
+    "end": 1318,
+    "pct_lines": 2.9,
+    "pct_bytes": 2.5,
+    "minutes": 0.83,
+    "pct_time": 3.4,
+    "pct_vol": 3.3
+   },
+   {
+    "start": 1319,
+    "end": 1697,
+    "pct_lines": 1.9,
+    "pct_bytes": 1.7,
+    "minutes": 0.53,
+    "pct_time": 2.2,
+    "pct_vol": 3.2
+   },
+   {
+    "start": 1698,
+    "end": 2006,
+    "pct_lines": 1.6,
+    "pct_bytes": 1.4,
+    "minutes": 0.44,
+    "pct_time": 1.8,
+    "pct_vol": 3.2
+   },
+   {
+    "start": 2007,
+    "end": 2599,
+    "pct_lines": 3.0,
+    "pct_bytes": 2.8,
+    "minutes": 0.83,
+    "pct_time": 3.4,
+    "pct_vol": 3.2
+   },
+   {
+    "start": 2600,
+    "end": 4499,
+    "pct_lines": 9.7,
+    "pct_bytes": 10.3,
+    "minutes": 2.95,
+    "pct_time": 11.9,
+    "pct_vol": 9.7
+   },
+   {
+    "start": 4500,
+    "end": 6384,
+    "pct_lines": 9.7,
+    "pct_bytes": 10.2,
+    "minutes": 3.39,
+    "pct_time": 13.7,
+    "pct_vol": 10.5
+   },
+   {
+    "start": 6385,
+    "end": 8275,
+    "pct_lines": 9.7,
+    "pct_bytes": 10.0,
+    "minutes": 2.29,
+    "pct_time": 9.2,
+    "pct_vol": 0.9
+   },
+   {
+    "start": 8276,
+    "end": 10190,
+    "pct_lines": 9.8,
+    "pct_bytes": 10.3,
+    "minutes": 2.34,
+    "pct_time": 9.4,
+    "pct_vol": 8.7
+   },
+   {
+    "start": 10191,
+    "end": 12095,
+    "pct_lines": 9.8,
+    "pct_bytes": 10.5,
+    "minutes": 4.33,
+    "pct_time": 17.4,
+    "pct_vol": 9.4
+   },
+   {
+    "start": 12096,
+    "end": 13997,
+    "pct_lines": 9.7,
+    "pct_bytes": 10.2,
+    "minutes": 1.42,
+    "pct_time": 5.7,
+    "pct_vol": 2.4
+   },
+   {
+    "start": 13998,
+    "end": 14992,
+    "pct_lines": 5.1,
+    "pct_bytes": 5.3,
+    "minutes": 0.58,
+    "pct_time": 2.4,
+    "pct_vol": 0.6
+   },
+   {
+    "start": 14993,
+    "end": 16321,
+    "pct_lines": 6.8,
+    "pct_bytes": 7.0,
+    "minutes": 0.77,
+    "pct_time": 3.1,
+    "pct_vol": 0.0
+   },
+   {
+    "start": 16322,
+    "end": 17810,
+    "pct_lines": 7.6,
+    "pct_bytes": 7.8,
+    "minutes": 0.41,
+    "pct_time": 1.7,
+    "pct_vol": 0.0
+   },
+   {
+    "start": 17811,
+    "end": 18022,
+    "pct_lines": 1.1,
+    "pct_bytes": 0.8,
+    "minutes": 0.53,
+    "pct_time": 2.2,
+    "pct_vol": 0.4
+   },
+   {
+    "start": 18023,
+    "end": 18379,
+    "pct_lines": 1.8,
+    "pct_bytes": 1.4,
+    "minutes": 0.58,
+    "pct_time": 2.3,
+    "pct_vol": 4.4
+   },
+   {
+    "start": 18380,
+    "end": 18728,
+    "pct_lines": 1.8,
+    "pct_bytes": 1.4,
+    "minutes": 0.56,
+    "pct_time": 2.3,
+    "pct_vol": 15.3
+   },
+   {
+    "start": 18729,
+    "end": 19515,
+    "pct_lines": 4.0,
+    "pct_bytes": 3.0,
+    "minutes": 1.09,
+    "pct_time": 4.4,
+    "pct_vol": 18.1
+   }
+  ],
+  "total_minutes_model": 24.8,
+  "index_rows": [
+   {
+    "row": 0,
+    "a": 1,
+    "b": 356,
+    "N": 24,
+    "pl": [
+     0.0,
+     1.8
+    ],
+    "pb": [
+     0.0,
+     1.7
+    ],
+    "exp_pl": [
+     0.0,
+     1.8
+    ],
+    "exp_pb": [
+     0.0,
+     1.7
+    ],
+    "line_at_lo_pct_lines": 1,
+    "line_at_lo_pct_bytes": 1,
+    "line_at_lo_plus_0_1_lines": 20,
+    "line_at_lo_plus_0_1_bytes": 3,
+    "issues": [
+     "file starts at 24 after the range start 1"
+    ],
+    "lines_50_as_pct": 0.26
+   },
+   {
+    "row": 1,
+    "a": 357,
+    "b": 752,
+    "N": 357,
+    "pl": [
+     1.8,
+     3.9
+    ],
+    "pb": [
+     1.7,
+     3.5
+    ],
+    "exp_pl": [
+     1.8,
+     3.9
+    ],
+    "exp_pb": [
+     1.7,
+     3.5
+    ],
+    "line_at_lo_pct_lines": 352,
+    "line_at_lo_pct_bytes": 359,
+    "line_at_lo_plus_0_1_lines": 371,
+    "line_at_lo_plus_0_1_bytes": 379,
+    "issues": [],
+    "lines_50_as_pct": 0.26
+   },
+   {
+    "row": 2,
+    "a": 753,
+    "b": 1318,
+    "N": 753,
+    "pl": [
+     3.9,
+     6.8
+    ],
+    "pb": [
+     3.5,
+     6.0
+    ],
+    "exp_pl": [
+     3.9,
+     6.8
+    ],
+    "exp_pb": [
+     3.5,
+     6.0
+    ],
+    "line_at_lo_pct_lines": 762,
+    "line_at_lo_pct_bytes": 761,
+    "line_at_lo_plus_0_1_lines": 781,
+    "line_at_lo_plus_0_1_bytes": 781,
+    "issues": [],
+    "lines_50_as_pct": 0.26
+   },
+   {
+    "row": 3,
+    "a": 1319,
+    "b": 1697,
+    "N": 1319,
+    "pl": [
+     6.8,
+     8.7
+    ],
+    "pb": [
+     6.0,
+     7.7
+    ],
+    "exp_pl": [
+     6.8,
+     8.7
+    ],
+    "exp_pb": [
+     6.0,
+     7.7
+    ],
+    "line_at_lo_pct_lines": 1328,
+    "line_at_lo_pct_bytes": 1326,
+    "line_at_lo_plus_0_1_lines": 1347,
+    "line_at_lo_plus_0_1_bytes": 1344,
+    "issues": [],
+    "lines_50_as_pct": 0.26
+   },
+   {
+    "row": 4,
+    "a": 1698,
+    "b": 2006,
+    "N": 1698,
+    "pl": [
+     8.7,
+     10.3
+    ],
+    "pb": [
+     7.7,
+     9.1
+    ],
+    "exp_pl": [
+     8.7,
+     10.3
+    ],
+    "exp_pb": [
+     7.7,
+     9.1
+    ],
+    "line_at_lo_pct_lines": 1698,
+    "line_at_lo_pct_bytes": 1698,
+    "line_at_lo_plus_0_1_lines": 1718,
+    "line_at_lo_plus_0_1_bytes": 1717,
+    "issues": [],
+    "lines_50_as_pct": 0.26
+   },
+   {
+    "row": 5,
+    "a": 2007,
+    "b": 2599,
+    "N": 2007,
+    "pl": [
+     10.3,
+     13.3
+    ],
+    "pb": [
+     9.1,
+     11.9
+    ],
+    "exp_pl": [
+     10.3,
+     13.3
+    ],
+    "exp_pb": [
+     9.1,
+     11.9
+    ],
+    "line_at_lo_pct_lines": 2011,
+    "line_at_lo_pct_bytes": 2011,
+    "line_at_lo_plus_0_1_lines": 2030,
+    "line_at_lo_plus_0_1_bytes": 2030,
+    "issues": [],
+    "lines_50_as_pct": 0.26
+   },
+   {
+    "row": 6,
+    "a": 2600,
+    "b": 4499,
+    "N": 2600,
+    "pl": [
+     13.3,
+     23.1
+    ],
+    "pb": [
+     11.9,
+     22.2
+    ],
+    "exp_pl": [
+     13.3,
+     23.1
+    ],
+    "exp_pb": [
+     11.9,
+     22.2
+    ],
+    "line_at_lo_pct_lines": 2596,
+    "line_at_lo_pct_bytes": 2601,
+    "line_at_lo_plus_0_1_lines": 2616,
+    "line_at_lo_plus_0_1_bytes": 2620,
+    "issues": [],
+    "lines_50_as_pct": 0.26
+   },
+   {
+    "row": 7,
+    "a": 4500,
+    "b": 6384,
+    "N": 4500,
+    "pl": [
+     23.1,
+     32.7
+    ],
+    "pb": [
+     22.2,
+     32.4
+    ],
+    "exp_pl": [
+     23.1,
+     32.7
+    ],
+    "exp_pb": [
+     22.2,
+     32.4
+    ],
+    "line_at_lo_pct_lines": 4508,
+    "line_at_lo_pct_bytes": 4503,
+    "line_at_lo_plus_0_1_lines": 4528,
+    "line_at_lo_plus_0_1_bytes": 4522,
+    "issues": [],
+    "lines_50_as_pct": 0.26
+   },
+   {
+    "row": 8,
+    "a": 6385,
+    "b": 8275,
+    "N": 6385,
+    "pl": [
+     32.7,
+     42.4
+    ],
+    "pb": [
+     32.4,
+     42.3
+    ],
+    "exp_pl": [
+     32.7,
+     42.4
+    ],
+    "exp_pb": [
+     32.4,
+     42.3
+    ],
+    "line_at_lo_pct_lines": 6382,
+    "line_at_lo_pct_bytes": 6392,
+    "line_at_lo_plus_0_1_lines": 6401,
+    "line_at_lo_plus_0_1_bytes": 6411,
+    "issues": [],
+    "lines_50_as_pct": 0.26
+   },
+   {
+    "row": 9,
+    "a": 8276,
+    "b": 10190,
+    "N": 8276,
+    "pl": [
+     42.4,
+     52.2
+    ],
+    "pb": [
+     42.3,
+     52.6
+    ],
+    "exp_pl": [
+     42.4,
+     52.2
+    ],
+    "exp_pb": [
+     42.3,
+     52.6
+    ],
+    "line_at_lo_pct_lines": 8275,
+    "line_at_lo_pct_bytes": 8266,
+    "line_at_lo_plus_0_1_lines": 8294,
+    "line_at_lo_plus_0_1_bytes": 8286,
+    "issues": [],
+    "lines_50_as_pct": 0.26
+   },
+   {
+    "row": 10,
+    "a": 10191,
+    "b": 12095,
+    "N": 10191,
+    "pl": [
+     52.2,
+     62.0
+    ],
+    "pb": [
+     52.6,
+     63.1
+    ],
+    "exp_pl": [
+     52.2,
+     62.0
+    ],
+    "exp_pb": [
+     52.6,
+     63.1
+    ],
+    "line_at_lo_pct_lines": 10187,
+    "line_at_lo_pct_bytes": 10185,
+    "line_at_lo_plus_0_1_lines": 10207,
+    "line_at_lo_plus_0_1_bytes": 10203,
+    "issues": [],
+    "lines_50_as_pct": 0.26
+   },
+   {
+    "row": 11,
+    "a": 12096,
+    "b": 13997,
+    "N": 12096,
+    "pl": [
+     62.0,
+     71.7
+    ],
+    "pb": [
+     63.1,
+     73.3
+    ],
+    "exp_pl": [
+     62.0,
+     71.7
+    ],
+    "exp_pb": [
+     63.1,
+     73.3
+    ],
+    "line_at_lo_pct_lines": 12100,
+    "line_at_lo_pct_bytes": 12094,
+    "line_at_lo_plus_0_1_lines": 12119,
+    "line_at_lo_plus_0_1_bytes": 12113,
+    "issues": [],
+    "lines_50_as_pct": 0.26
+   },
+   {
+    "row": 12,
+    "a": 13998,
+    "b": 14992,
+    "N": 13998,
+    "pl": [
+     71.7,
+     76.8
+    ],
+    "pb": [
+     73.3,
+     78.6
+    ],
+    "exp_pl": [
+     71.7,
+     76.8
+    ],
+    "exp_pb": [
+     73.3,
+     78.6
+    ],
+    "line_at_lo_pct_lines": 13993,
+    "line_at_lo_pct_bytes": 13994,
+    "line_at_lo_plus_0_1_lines": 14012,
+    "line_at_lo_plus_0_1_bytes": 14012,
+    "issues": [],
+    "lines_50_as_pct": 0.26
+   },
+   {
+    "row": 13,
+    "a": 14993,
+    "b": 16321,
+    "N": 14993,
+    "pl": [
+     76.8,
+     83.6
+    ],
+    "pb": [
+     78.6,
+     85.6
+    ],
+    "exp_pl": [
+     76.8,
+     83.6
+    ],
+    "exp_pb": [
+     78.6,
+     85.6
+    ],
+    "line_at_lo_pct_lines": 14988,
+    "line_at_lo_pct_bytes": 14996,
+    "line_at_lo_plus_0_1_lines": 15008,
+    "line_at_lo_plus_0_1_bytes": 15016,
+    "issues": [],
+    "lines_50_as_pct": 0.26
+   },
+   {
+    "row": 14,
+    "a": 16322,
+    "b": 17810,
+    "N": 16322,
+    "pl": [
+     83.6,
+     91.3
+    ],
+    "pb": [
+     85.6,
+     93.4
+    ],
+    "exp_pl": [
+     83.6,
+     91.3
+    ],
+    "exp_pb": [
+     85.6,
+     93.4
+    ],
+    "line_at_lo_pct_lines": 16315,
+    "line_at_lo_pct_bytes": 16331,
+    "line_at_lo_plus_0_1_lines": 16335,
+    "line_at_lo_plus_0_1_bytes": 16349,
+    "issues": [],
+    "lines_50_as_pct": 0.26
+   },
+   {
+    "row": 15,
+    "a": 17811,
+    "b": 18022,
+    "N": 17811,
+    "pl": [
+     91.3,
+     92.3
+    ],
+    "pb": [
+     93.4,
+     94.2
+    ],
+    "exp_pl": [
+     91.3,
+     92.3
+    ],
+    "exp_pb": [
+     93.4,
+     94.2
+    ],
+    "line_at_lo_pct_lines": 17818,
+    "line_at_lo_pct_bytes": 17817,
+    "line_at_lo_plus_0_1_lines": 17837,
+    "line_at_lo_plus_0_1_bytes": 17843,
+    "issues": [],
+    "lines_50_as_pct": 0.26
+   },
+   {
+    "row": 16,
+    "a": 18023,
+    "b": 18379,
+    "N": 18023,
+    "pl": [
+     92.3,
+     94.2
+    ],
+    "pb": [
+     94.2,
+     95.6
+    ],
+    "exp_pl": [
+     92.3,
+     94.2
+    ],
+    "exp_pb": [
+     94.2,
+     95.6
+    ],
+    "line_at_lo_pct_lines": 18013,
+    "line_at_lo_pct_bytes": 18026,
+    "line_at_lo_plus_0_1_lines": 18032,
+    "line_at_lo_plus_0_1_bytes": 18044,
+    "issues": [],
+    "lines_50_as_pct": 0.26
+   },
+   {
+    "row": 17,
+    "a": 18380,
+    "b": 18728,
+    "N": 18380,
+    "pl": [
+     94.2,
+     96.0
+    ],
+    "pb": [
+     95.6,
+     97.0
+    ],
+    "exp_pl": [
+     94.2,
+     96.0
+    ],
+    "exp_pb": [
+     95.6,
+     97.0
+    ],
+    "line_at_lo_pct_lines": 18384,
+    "line_at_lo_pct_bytes": 18374,
+    "line_at_lo_plus_0_1_lines": 18403,
+    "line_at_lo_plus_0_1_bytes": 18396,
+    "issues": [],
+    "lines_50_as_pct": 0.26
+   },
+   {
+    "row": 18,
+    "a": 18729,
+    "b": 19515,
+    "N": 18729,
+    "pl": [
+     96.0,
+     100.0
+    ],
+    "pb": [
+     97.0,
+     100.0
+    ],
+    "exp_pl": [
+     96.0,
+     100.0
+    ],
+    "exp_pb": [
+     97.0,
+     100.0
+    ],
+    "line_at_lo_pct_lines": 18735,
+    "line_at_lo_pct_bytes": 18732,
+    "line_at_lo_plus_0_1_lines": 18754,
+    "line_at_lo_plus_0_1_bytes": 18751,
+    "issues": [],
+    "lines_50_as_pct": 0.26
+   }
+  ],
+  "index_files_exist": true
+ }
+}

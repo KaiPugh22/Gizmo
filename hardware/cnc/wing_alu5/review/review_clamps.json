@@ -1,0 +1,209 @@
+{
+ "job": "clamps",
+ "blank": [
+  43.7,
+  50.2,
+  5.0
+ ],
+ "files": [
+  {
+   "file": "clamps_ONE_FILE_face_holes_csk_outlines_T1_T3_T1.cnc",
+   "issues": [],
+   "stats": {
+    "first_xy_after_m6_z": [
+     20.0,
+     20.0,
+     20.0
+    ]
+   },
+   "travel": {
+    "lo": [
+     -1.887,
+     0.0,
+     -5.15
+    ],
+    "hi": [
+     42.188,
+     40.612,
+     20.0
+    ]
+   },
+   "by_tool": {
+    "1": {
+     "maxdepth_cut": 2.0,
+     "min_z": -5.15,
+     "max_f": 1200.0,
+     "shank": -9,
+     "slot_depth_max": 0.5,
+     "worst": [
+      [
+       2.0,
+       2.294,
+       690.0,
+       42
+      ],
+      [
+       2.0,
+       2.294,
+       690.0,
+       92
+      ],
+      [
+       2.0,
+       2.294,
+       690.0,
+       142
+      ],
+      [
+       2.0,
+       2.294,
+       690.0,
+       192
+      ],
+      [
+       2.0,
+       2.294,
+       690.0,
+       242
+      ]
+     ]
+    },
+    "3": {
+     "maxdepth_cut": 1.4500000000000002,
+     "min_z": -3.45,
+     "max_f": 600.0,
+     "shank": -9,
+     "slot_depth_max": 0,
+     "worst": [
+      [
+       0.6,
+       0.12,
+       600.0,
+       511
+      ],
+      [
+       0.6,
+       0.12,
+       600.0,
+       547
+      ],
+      [
+       0.6,
+       0.12,
+       600.0,
+       583
+      ],
+      [
+       0.6,
+       0.12,
+       600.0,
+       619
+      ],
+      [
+       0.8,
+       0.085,
+       600.0,
+       515
+      ]
+     ]
+    }
+   },
+   "n_issues": 0
+  }
+ ],
+ "parts": [
+  {
+   "overcut_top_cells": 58,
+   "overcut_top_max_xy_mm": 0.05,
+   "overcut_top_beyond_grid_cells": 0,
+   "overcut_top_beyond_grid_max_z": 0.0,
+   "overcut_bot_cells": 0,
+   "overcut_bot_beyond_grid_cells": 0,
+   "overcut_bot_beyond_grid_max_z": 0.0,
+   "material_where_none_cells": 74,
+   "material_where_none_max_xy_mm": 0.05,
+   "leftover_blobs": [],
+   "top_left_above_design_max": 0.022,
+   "top_left_above_design_p99": 0.021,
+   "bot_material_below_design_min": 0.0,
+   "holes_not_through_cells": 0,
+   "outline_ring_material_cells": 0,
+   "outline_ring_cells": 4074,
+   "kind": "clamp",
+   "matched": "R",
+   "rotk": 0,
+   "tx": 38.806,
+   "ty": 19.1,
+   "xor_cells": 132,
+   "runner_up": [
+    [
+     132,
+     "L",
+     2
+    ],
+    [
+     20254,
+     "R",
+     2
+    ]
+   ],
+   "centroid": [
+    11.03,
+    25.1
+   ],
+   "area_mm2": 203.03
+  },
+  {
+   "overcut_top_cells": 10,
+   "overcut_top_max_xy_mm": 0.05,
+   "overcut_top_beyond_grid_cells": 0,
+   "overcut_top_beyond_grid_max_z": 0.0,
+   "overcut_bot_cells": 0,
+   "overcut_bot_beyond_grid_cells": 0,
+   "overcut_bot_beyond_grid_max_z": 0.0,
+   "material_where_none_cells": 36,
+   "material_where_none_max_xy_mm": 0.05,
+   "leftover_blobs": [],
+   "top_left_above_design_max": 0.009,
+   "top_left_above_design_p99": 0.008,
+   "bot_material_below_design_min": 0.0,
+   "holes_not_through_cells": 0,
+   "outline_ring_material_cells": 0,
+   "outline_ring_cells": 4074,
+   "kind": "clamp",
+   "matched": "R",
+   "rotk": 2,
+   "tx": 4.819,
+   "ty": 31.1,
+   "xor_cells": 46,
+   "runner_up": [
+    [
+     220,
+     "L",
+     0
+    ],
+    [
+     20174,
+     "R",
+     0
+    ]
+   ],
+   "centroid": [
+    32.57,
+    25.1
+   ],
+   "area_mm2": 203.03
+  }
+ ],
+ "islands": [
+  {
+   "label": 2,
+   "mm2": 203.03
+  },
+  {
+   "label": 3,
+   "mm2": 203.03
+  }
+ ],
+ "seconds": 62.6
+}

@@ -1,0 +1,245 @@
+{
+ "job": "clamp_3mm_one",
+ "blank_mm": [
+  29.0,
+  46.0,
+  3.0
+ ],
+ "needs_at_least": [
+  22.4,
+  46.0
+ ],
+ "sheet_thickness_accepted": [
+  2.85,
+  3.25
+ ],
+ "parts": [
+  "hardware/cad/wings/step/cassette_clamp.step"
+ ],
+ "facing_zones": [],
+ "left_is_right_turned_180": {
+  "how": "the hardware/cad/wings/step/left/cassette_clamp_L.step STEP turned 180 deg flat about its box centre, against the hardware/cad/wings/step/cassette_clamp.step STEP, both rastered at 0.05",
+  "cells_in_one_only": 0,
+  "top_differs_max_mm": 0.0021,
+  "bottom_differs_max_mm": 0.0,
+  "bbox_size": [
+   9.25,
+   24.0
+  ],
+  "bbox_size_other": [
+   9.25,
+   24.0
+  ],
+  "problems": []
+ },
+ "programs": {
+  "ONE": "hardware/cnc/wing_alu5/nc/clamp_3mm_one/clamp_3mm_one_ONE_FILE_holes_csk_outlines_T1_T3_T1.cnc"
+ },
+ "time_min": {
+  "ONE": {
+   "cutting": 7.0,
+   "tool_loads": 3
+  }
+ },
+ "countersink_passes": {
+  "clamp L or R": [
+   [
+    0.2,
+    2.9
+   ],
+   [
+    0.4,
+    2.7
+   ],
+   [
+    0.6,
+    2.5
+   ],
+   [
+    0.8,
+    2.3
+   ],
+   [
+    1.0,
+    2.1
+   ],
+   [
+    1.2,
+    1.9
+   ],
+   [
+    1.4,
+    1.7
+   ],
+   [
+    1.45,
+    1.65
+   ]
+  ]
+ },
+ "checks": {
+  "overcut_cells": 0,
+  "overcut_worst_mm": 0.0,
+  "flat_left_cells": 0,
+  "flat_left_worst_mm": 0.0,
+  "faced_top_left_max_mm": 0.0,
+  "faced_top_left_p99_mm": 0.0,
+  "countersink_left_max_mm": 0.025,
+  "countersink_overcut_max_mm": 0.034,
+  "outline_not_through_cells": 0,
+  "openings_not_through_cells": 0,
+  "openings_checked": "0 bores, 0 windows, 2 holes",
+  "sleeve_bores": [],
+  "rapids": {
+   "ONE": {
+    "xy_below_Z2": 0,
+    "ending_below_Z1": 0
+   }
+  },
+  "deepest": {
+   "T1": -3.15,
+   "T3": -1.45
+  },
+  "T1_deepest_vs_flute": "3.15 under the plate top, flute 12, stick-out 20: the collet nut stays 16.9 over the plate",
+  "T3_deepest_tip": -1.45,
+  "T3_shank_least_clearance_mm": 0.6,
+  "reach": {
+   "T1": "deepest 3.15 under the raw top; flute 12, sticks out 20",
+   "T3": "deepest tip 1.45 under its own face (the faced top); cone 1.54 long, then the plain 3.175 shank, which the simulation keeps 0.60 clear of metal (0.6 = nothing within 0.6)"
+  },
+  "cuts_in_clamp_bands": 0,
+  "travel": "every move inside the blank plus 2.5 at the sides and 4.5 at the ends, Z +20 to -3.15 (holes_nc.check_travel refused nothing); the blank 29.0 x 46.0 fits the 200 x 200 bed",
+  "zero_offset_audit": {
+   "how": "the posted files replayed in order (A, A2, B) on a flat blank with the zero off by each offset below (X, Y, Z; Z -0.5 = touched off 0.5 low), 0.1 grid",
+   "runs": [
+    {
+     "offset": [
+      0.5,
+      0,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": 0.6,
+     "worst": []
+    },
+    {
+     "offset": [
+      -0.5,
+      0,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": 0.6,
+     "worst": []
+    },
+    {
+     "offset": [
+      0,
+      0.5,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": 0.6,
+     "worst": []
+    },
+    {
+     "offset": [
+      0,
+      -0.5,
+      0
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": 0.6,
+     "worst": []
+    },
+    {
+     "offset": [
+      0,
+      0,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": -0.006,
+     "worst": []
+    },
+    {
+     "offset": [
+      0.5,
+      0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": -0.006,
+     "worst": []
+    },
+    {
+     "offset": [
+      -0.5,
+      -0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": -0.006,
+     "worst": []
+    },
+    {
+     "offset": [
+      0.5,
+      -0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": -0.006,
+     "worst": []
+    },
+    {
+     "offset": [
+      -0.5,
+      0.5,
+      -0.5
+     ],
+     "rapids_into_metal": 0,
+     "feed_plunges_into_metal_T1_T3": 0,
+     "T2_entry_plunges": 0,
+     "T3_shank_least_mm": -0.006,
+     "worst": []
+    }
+   ],
+   "problems": [
+    "offset [0, 0, -0.5]: T3 shank into metal",
+    "offset [0.5, 0.5, -0.5]: T3 shank into metal",
+    "offset [-0.5, -0.5, -0.5]: T3 shank into metal",
+    "offset [0.5, -0.5, -0.5]: T3 shank into metal",
+    "offset [-0.5, 0.5, -0.5]: T3 shank into metal"
+   ]
+  },
+  "accepted": {
+   "items": [
+    "offset [0, 0, -0.5]: T3 shank into metal",
+    "offset [0.5, 0.5, -0.5]: T3 shank into metal",
+    "offset [-0.5, -0.5, -0.5]: T3 shank into metal",
+    "offset [0.5, -0.5, -0.5]: T3 shank into metal",
+    "offset [-0.5, 0.5, -0.5]: T3 shank into metal"
+   ],
+   "why": "Z0 touched off 0.5 low: the countersinks go 0.5 deeper (unfaced sheet) and T3's shank touches the rim by 0.006 at worst. Touch Z0 off on the sheet with paper"
+  }
+ },
+ "problems": [],
+ "picture": "hardware/cnc/wing_alu5/sheet_clamp_3mm_one.png"
+}

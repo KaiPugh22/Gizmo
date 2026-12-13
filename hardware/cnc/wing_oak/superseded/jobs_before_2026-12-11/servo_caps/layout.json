@@ -1,0 +1,51 @@
+{
+ "block": [
+  35,
+  91,
+  20.0
+ ],
+ "parts": {
+  "wing_cap_servo_R": {
+   "box": [
+    5.75,
+    5.962,
+    29.25000000000171,
+    40.96200000000006
+   ],
+   "z_bottom": 1.1000000000000014,
+   "z_top": 19.500000000000004,
+   "moved_from_native": [
+    5.75,
+    5.962,
+    1.1
+   ],
+   "provisional": true
+  },
+  "wing_cap_servo_L": {
+   "box": [
+    5.75,
+    50.038,
+    29.25,
+    85.038
+   ],
+   "z_bottom": 1.1000000000000014,
+   "z_top": 19.500000000000004,
+   "moved_from_native": [
+    5.75,
+    50.038,
+    1.1
+   ],
+   "provisional": true
+  }
+ },
+ "parts_dir": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/wing_oak/servo_caps/parts",
+ "holes_file": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cnc/wing_oak/servo_caps/holes_unused.json",
+ "flip": "x",
+ "ring": 1.95,
+ "shift_x": 0.0,
+ "fusion_block_w": 35,
+ "sides": 2,
+ "part": "cap_servo",
+ "what": "oak servo cap",
+ "frame": "each part turned first side up, its long side along Y, the right wing's in front, the left's behind; the bottom side turned like a page (X -> W - X)"
+}

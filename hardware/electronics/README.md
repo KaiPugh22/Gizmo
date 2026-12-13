@@ -18,6 +18,7 @@
 | `netlist-review.md` | multi-lens design review, pass 1 (September, of an earlier netlist — its line numbers no longer match) |
 | `netlist-review-pass2.md` | pass 2, with datasheets available (same caveat) |
 | `tentacle-bom-check.md` | the 2026-10-26 check of this netlist against the finished Tentacle (sunstone panel) BOMs, which drove the latest sync |
+| `front-end-trade-study.md` | why the ADS1299 and not the Muse 2 or an AD8232 + ESP32 ADC: the requirements each one fails, the specs that decide it, and what is still unproven (added 2026-12-12) |
 | `archive/pre-tentacle-sync-2026-10-26/` | the netlist, scripts, generated files and allocation docs as they stood before that sync |
 | `build/` | **superseded** — output of the 2026-09-27 three-board (v1) run, including `boards.py`'s split. The pipeline no longer writes here |
 

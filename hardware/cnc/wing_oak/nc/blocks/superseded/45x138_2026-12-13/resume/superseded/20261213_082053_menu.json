@@ -1,0 +1,8546 @@
+{
+ "job": "blocks",
+ "programs": [
+  {
+   "name": "blocks_TOP",
+   "n_lines": 6723,
+   "md5": "e1bcaec2d35c114b185a2dd1079f6ac5",
+   "t_orig": 24.9,
+   "fbl_orig": 0,
+   "touch": {
+    "x": 10.1,
+    "y": 68.9,
+    "dz": 0.5,
+    "r": 10.0
+   },
+   "low_rapids": 0
+  },
+  {
+   "name": "blocks_BOTTOM_page",
+   "n_lines": 33218,
+   "md5": "7c47b803858e956b648ce190b6c97994",
+   "t_orig": 57.3,
+   "fbl_orig": 0,
+   "touch": {
+    "x": 34.9,
+    "y": 68.9,
+    "dz": 1.0,
+    "r": 10.0
+   },
+   "low_rapids": 0
+  },
+  {
+   "name": "blocks_BOTTOM_engrave",
+   "n_lines": 1871,
+   "md5": "958d16f2c4c9338045d3c1aeadc13f46",
+   "t_orig": 4.9,
+   "fbl_orig": 0,
+   "touch": {
+    "x": 34.9,
+    "y": 68.9,
+    "dz": 1.0,
+    "r": 10.0
+   },
+   "low_rapids": 0
+  },
+  {
+   "name": "blocks_BOTTOM_outline",
+   "n_lines": 7851,
+   "md5": "a72bc49744fa090f52f00c3005e24c9c",
+   "t_orig": 16.6,
+   "fbl_orig": 0,
+   "touch": {
+    "x": 34.9,
+    "y": 68.9,
+    "dz": 1.0,
+    "r": 10.0
+   },
+   "low_rapids": 0
+  }
+ ],
+ "restarts": [
+  {
+   "file": "blocks_BOTTOM_engrave_from_24_engrave_R.cnc",
+   "program": "blocks_BOTTOM_engrave",
+   "restart_line": 24,
+   "kind": "tool",
+   "stage": "The engraving - wing_block_R",
+   "extra": "",
+   "tool": 2,
+   "tools": [
+    "T2"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 4.7,
+   "saved": 0.2,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1000.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 2,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 26,
+    "from_z": 0.5,
+    "to_z": -0.45,
+    "feed": 100.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 1838,
+   "moves_changed": [],
+   "feed_moves_matched": 967,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 13.6,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_engrave_from_207_engrave_R_at11pct.cnc",
+   "program": "blocks_BOTTOM_engrave",
+   "restart_line": 207,
+   "kind": "mid",
+   "stage": "The engraving - wing_block_R",
+   "extra": "",
+   "tool": 2,
+   "tools": [
+    "T2"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 4.3,
+   "saved": 0.6,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1000.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 2,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": -0.45,
+    "feed": 100.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 1655,
+   "moves_changed": [],
+   "feed_moves_matched": 875,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 13.3,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_engrave_from_388_engrave_R_at21pct.cnc",
+   "program": "blocks_BOTTOM_engrave",
+   "restart_line": 388,
+   "kind": "mid",
+   "stage": "The engraving - wing_block_R",
+   "extra": "",
+   "tool": 2,
+   "tools": [
+    "T2"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 3.8,
+   "saved": 1.1,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1000.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 2,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": -0.45,
+    "feed": 100.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 1474,
+   "moves_changed": [],
+   "feed_moves_matched": 781,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 12.8,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_engrave_from_563_engrave_R_at30pct.cnc",
+   "program": "blocks_BOTTOM_engrave",
+   "restart_line": 563,
+   "kind": "mid",
+   "stage": "The engraving - wing_block_R",
+   "extra": "",
+   "tool": 2,
+   "tools": [
+    "T2"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 3.4,
+   "saved": 1.5,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1000.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 2,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": -0.45,
+    "feed": 100.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 1299,
+   "moves_changed": [],
+   "feed_moves_matched": 690,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 12.2,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_engrave_from_757_engrave_R_at40pct.cnc",
+   "program": "blocks_BOTTOM_engrave",
+   "restart_line": 757,
+   "kind": "mid",
+   "stage": "The engraving - wing_block_R",
+   "extra": "",
+   "tool": 2,
+   "tools": [
+    "T2"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 2.9,
+   "saved": 2.0,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1000.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 2,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": -0.45,
+    "feed": 100.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 1105,
+   "moves_changed": [],
+   "feed_moves_matched": 586,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 11.7,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_engrave_from_941_engrave_L.cnc",
+   "program": "blocks_BOTTOM_engrave",
+   "restart_line": 941,
+   "kind": "stage",
+   "stage": "The engraving - wing_block_L",
+   "extra": "",
+   "tool": 2,
+   "tools": [
+    "T2"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 2.4,
+   "saved": 2.5,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1000.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 2,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 30,
+    "from_z": 0.5,
+    "to_z": -0.45,
+    "feed": 100.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 921,
+   "moves_changed": [],
+   "feed_moves_matched": 484,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 11.1,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_engrave_from_1123_engrave_L_at60pct.cnc",
+   "program": "blocks_BOTTOM_engrave",
+   "restart_line": 1123,
+   "kind": "mid",
+   "stage": "The engraving - wing_block_L",
+   "extra": "",
+   "tool": 2,
+   "tools": [
+    "T2"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 1.9,
+   "saved": 3.0,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1000.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 2,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": -0.45,
+    "feed": 100.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 741,
+   "moves_changed": [],
+   "feed_moves_matched": 394,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 10.7,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_engrave_from_1310_engrave_L_at70pct.cnc",
+   "program": "blocks_BOTTOM_engrave",
+   "restart_line": 1310,
+   "kind": "mid",
+   "stage": "The engraving - wing_block_L",
+   "extra": "",
+   "tool": 2,
+   "tools": [
+    "T2"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 1.4,
+   "saved": 3.5,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1000.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 2,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": -0.45,
+    "feed": 100.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 554,
+   "moves_changed": [],
+   "feed_moves_matched": 297,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 8.9,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_engrave_from_1498_engrave_L_at80pct.cnc",
+   "program": "blocks_BOTTOM_engrave",
+   "restart_line": 1498,
+   "kind": "mid",
+   "stage": "The engraving - wing_block_L",
+   "extra": "",
+   "tool": 2,
+   "tools": [
+    "T2"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 0.9,
+   "saved": 4.0,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1000.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 2,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": -0.45,
+    "feed": 100.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 366,
+   "moves_changed": [],
+   "feed_moves_matched": 196,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 7.9,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_engrave_from_1685_engrave_L_at90pct.cnc",
+   "program": "blocks_BOTTOM_engrave",
+   "restart_line": 1685,
+   "kind": "mid",
+   "stage": "The engraving - wing_block_L",
+   "extra": "",
+   "tool": 2,
+   "tools": [
+    "T2"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 0.5,
+   "saved": 4.4,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1000.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 2,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": -0.45,
+    "feed": 100.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 179,
+   "moves_changed": [],
+   "feed_moves_matched": 99,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 6.5,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_outline_from_25_outline_R.cnc",
+   "program": "blocks_BOTTOM_outline",
+   "restart_line": 25,
+   "kind": "tool",
+   "stage": "The outline, part by part, down to the skin - wing_block_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 16.6,
+   "saved": 0.0,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 27,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 7702,
+   "moves_changed": [],
+   "feed_moves_matched": 7384,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 24.7,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_outline_from_356_outline_R_level2.cnc",
+   "program": "blocks_BOTTOM_outline",
+   "restart_line": 356,
+   "kind": "level",
+   "stage": "The outline, part by part, down to the skin - wing_block_R",
+   "extra": "level 2, 9.00 deep from the raw face",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 16.1,
+   "saved": 0.5,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 29,
+    "from_z": 0.5,
+    "to_z": -3.2,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 7371,
+   "moves_changed": [],
+   "feed_moves_matched": 7056,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 22.3,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_outline_from_752_outline_R_level3.cnc",
+   "program": "blocks_BOTTOM_outline",
+   "restart_line": 752,
+   "kind": "level",
+   "stage": "The outline, part by part, down to the skin - wing_block_R",
+   "extra": "level 3, 13.00 deep from the raw face",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 15.7,
+   "saved": 0.9,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": -7.7,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 6976,
+   "moves_changed": [],
+   "feed_moves_matched": 6664,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 20.7,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_outline_from_1559_outline_L.cnc",
+   "program": "blocks_BOTTOM_outline",
+   "restart_line": 1559,
+   "kind": "stage",
+   "stage": "The outline, part by part, down to the skin - wing_block_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 14.8,
+   "saved": 1.8,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 32,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 6170,
+   "moves_changed": [],
+   "feed_moves_matched": 5864,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 23.3,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_outline_from_1938_outline_L_level2.cnc",
+   "program": "blocks_BOTTOM_outline",
+   "restart_line": 1938,
+   "kind": "level",
+   "stage": "The outline, part by part, down to the skin - wing_block_L",
+   "extra": "level 2, 9.00 deep from the raw face",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 14.3,
+   "saved": 2.3,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": -3.7,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 5794,
+   "moves_changed": [],
+   "feed_moves_matched": 5493,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 24.6,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_outline_from_2245_outline_L_level3.cnc",
+   "program": "blocks_BOTTOM_outline",
+   "restart_line": 2245,
+   "kind": "level",
+   "stage": "The outline, part by part, down to the skin - wing_block_L",
+   "extra": "level 3, 13.00 deep from the raw face",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 13.8,
+   "saved": 2.8,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 29,
+    "from_z": 0.5,
+    "to_z": -7.2,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 5487,
+   "moves_changed": [],
+   "feed_moves_matched": 5189,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 26.2,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_outline_from_3086_heldback.cnc",
+   "program": "blocks_BOTTOM_outline",
+   "restart_line": 3086,
+   "kind": "stage",
+   "stage": "The cuts the page held back for the skin",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 12.9,
+   "saved": 3.7,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": -13.195,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 4648,
+   "moves_changed": [],
+   "feed_moves_matched": 4356,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 30.7,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_outline_from_3787_heldback_at48pct.cnc",
+   "program": "blocks_BOTTOM_outline",
+   "restart_line": 3787,
+   "kind": "mid",
+   "stage": "The cuts the page held back for the skin",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 10.9,
+   "saved": 5.7,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": -12.815,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 3972,
+   "moves_changed": [],
+   "feed_moves_matched": 3739,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 28.4,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_outline_from_4486_heldback_at57pct.cnc",
+   "program": "blocks_BOTTOM_outline",
+   "restart_line": 4486,
+   "kind": "mid",
+   "stage": "The cuts the page held back for the skin",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 8.1,
+   "saved": 8.5,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": -12.801,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 3286,
+   "moves_changed": [],
+   "feed_moves_matched": 3125,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 25.0,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_outline_from_5202_heldback_at66pct.cnc",
+   "program": "blocks_BOTTOM_outline",
+   "restart_line": 5202,
+   "kind": "mid",
+   "stage": "The cuts the page held back for the skin",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 6.2,
+   "saved": 10.4,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 26,
+    "from_z": 0.5,
+    "to_z": -2.6,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 2593,
+   "moves_changed": [],
+   "feed_moves_matched": 2489,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 22.5,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_outline_from_5912_free.cnc",
+   "program": "blocks_BOTTOM_outline",
+   "restart_line": 5912,
+   "kind": "stage",
+   "stage": "Free the parts, 1 mm steps",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 3.0,
+   "saved": 13.6,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 12.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 32,
+    "from_z": 0.5,
+    "to_z": -11.2,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 1906,
+   "moves_changed": [],
+   "feed_moves_matched": 1883,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 19.3,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_outline_from_6333_free_level2.cnc",
+   "program": "blocks_BOTTOM_outline",
+   "restart_line": 6333,
+   "kind": "level",
+   "stage": "Free the parts, 1 mm steps",
+   "extra": "level 2, 15.00 deep from the raw face",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 2.3,
+   "saved": 14.3,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 13.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": -12.2,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 1492,
+   "moves_changed": [],
+   "feed_moves_matched": 1474,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 17.5,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_outline_from_6699_free_level3.cnc",
+   "program": "blocks_BOTTOM_outline",
+   "restart_line": 6699,
+   "kind": "level",
+   "stage": "Free the parts, 1 mm steps",
+   "extra": "level 3, 16.00 deep from the raw face",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 1.7,
+   "saved": 14.9,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 14.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": -13.2,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 1132,
+   "moves_changed": [],
+   "feed_moves_matched": 1118,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 16.4,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_outline_from_7065_free_level4.cnc",
+   "program": "blocks_BOTTOM_outline",
+   "restart_line": 7065,
+   "kind": "level",
+   "stage": "Free the parts, 1 mm steps",
+   "extra": "level 4, 17.00 deep from the raw face",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 1.1,
+   "saved": 15.5,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0,
+    "rapid": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 15.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.04
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": -14.2,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 772,
+   "moves_changed": [],
+   "feed_moves_matched": 762,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 13.7,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_page_from_72_inside_R.cnc",
+   "program": "blocks_BOTTOM_page",
+   "restart_line": 72,
+   "kind": "stage",
+   "stage": "Inside the outline, 12.29 deep, to Z-12.29 - wing_block_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3"
+   ],
+   "tool_loads": 2,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 54.5,
+   "saved": 2.8,
+   "zfeed_slowed": 14,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 7,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 32775,
+   "moves_changed": [],
+   "feed_moves_matched": 31184,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 7,
+   "fails": [],
+   "ok": true,
+   "seconds": 116.9,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_page_from_1240_inside_L.cnc",
+   "program": "blocks_BOTTOM_page",
+   "restart_line": 1240,
+   "kind": "stage",
+   "stage": "Inside the outline, 12.29 deep, to Z-12.29 - wing_block_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3"
+   ],
+   "tool_loads": 2,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 51.8,
+   "saved": 5.5,
+   "zfeed_slowed": 14,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 7,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 31625,
+   "moves_changed": [],
+   "feed_moves_matched": 30075,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 7,
+   "fails": [],
+   "ok": true,
+   "seconds": 112.7,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_page_from_2402_slot_R.cnc",
+   "program": "blocks_BOTTOM_page",
+   "restart_line": 2402,
+   "kind": "stage",
+   "stage": "Open slot at 26.2 32.0, 809 mm2 - wing_block_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3"
+   ],
+   "tool_loads": 2,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 49.1,
+   "saved": 8.2,
+   "zfeed_slowed": 14,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 7,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 30481,
+   "moves_changed": [],
+   "feed_moves_matched": 28973,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 7,
+   "fails": [],
+   "ok": true,
+   "seconds": 107.1,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_page_from_2760_slot_L.cnc",
+   "program": "blocks_BOTTOM_page",
+   "restart_line": 2760,
+   "kind": "stage",
+   "stage": "Open slot at 26.2 105.9, 809 mm2 - wing_block_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3"
+   ],
+   "tool_loads": 2,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 48.1,
+   "saved": 9.2,
+   "zfeed_slowed": 14,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 7,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 11.01
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 11.01
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 11.01
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 30126,
+   "moves_changed": [],
+   "feed_moves_matched": 28632,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 7,
+   "fails": [],
+   "ok": true,
+   "seconds": 105.7,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_page_from_3182_floor4_R.cnc",
+   "program": "blocks_BOTTOM_page",
+   "restart_line": 3182,
+   "kind": "stage",
+   "stage": "The floor at 4.39, exact - wing_block_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3"
+   ],
+   "tool_loads": 2,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 47.1,
+   "saved": 10.2,
+   "zfeed_slowed": 14,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 7,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 11.01
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 11.01
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 11.01
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 29707,
+   "moves_changed": [],
+   "feed_moves_matched": 28227,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 7,
+   "fails": [],
+   "ok": true,
+   "seconds": 104.1,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_page_from_4292_floor15_R.cnc",
+   "program": "blocks_BOTTOM_page",
+   "restart_line": 4292,
+   "kind": "stage",
+   "stage": "The floor at 14.99, exact - wing_block_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3"
+   ],
+   "tool_loads": 2,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 45.8,
+   "saved": 11.5,
+   "zfeed_slowed": 14,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 7,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.62,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 28601,
+   "moves_changed": [],
+   "feed_moves_matched": 27140,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 7,
+   "fails": [],
+   "ok": true,
+   "seconds": 101.3,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_page_from_4968_floor4_L.cnc",
+   "program": "blocks_BOTTOM_page",
+   "restart_line": 4968,
+   "kind": "stage",
+   "stage": "The floor at 4.39, exact - wing_block_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3"
+   ],
+   "tool_loads": 2,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 43.5,
+   "saved": 13.8,
+   "zfeed_slowed": 14,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 7,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 27928,
+   "moves_changed": [],
+   "feed_moves_matched": 26482,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 7,
+   "fails": [],
+   "ok": true,
+   "seconds": 97.0,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_page_from_6056_floor15_L.cnc",
+   "program": "blocks_BOTTOM_page",
+   "restart_line": 6056,
+   "kind": "stage",
+   "stage": "The floor at 14.99, exact - wing_block_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3"
+   ],
+   "tool_loads": 2,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 42.2,
+   "saved": 15.1,
+   "zfeed_slowed": 14,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 7,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.62,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 26844,
+   "moves_changed": [],
+   "feed_moves_matched": 25417,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 7,
+   "fails": [],
+   "ok": true,
+   "seconds": 93.5,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_page_from_6747_walls_R.cnc",
+   "program": "blocks_BOTTOM_page",
+   "restart_line": 6747,
+   "kind": "stage",
+   "stage": "3D finish of the walls, contours - wing_block_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3"
+   ],
+   "tool_loads": 2,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 39.8,
+   "saved": 17.5,
+   "zfeed_slowed": 14,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 7,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.62,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 35,
+    "from_z": 0.5,
+    "to_z": 0.434,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 26164,
+   "moves_changed": [],
+   "feed_moves_matched": 24757,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 7,
+   "fails": [],
+   "ok": true,
+   "seconds": 91.2,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_page_from_9576_slopes_R.cnc",
+   "program": "blocks_BOTTOM_page",
+   "restart_line": 9576,
+   "kind": "stage",
+   "stage": "3D finish of the slopes, in rows - wing_block_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3"
+   ],
+   "tool_loads": 2,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 30.9,
+   "saved": 26.4,
+   "zfeed_slowed": 14,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 7,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.62,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": -2.8,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 23425,
+   "moves_changed": [],
+   "feed_moves_matched": 22326,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 7,
+   "fails": [],
+   "ok": true,
+   "seconds": 51.1,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_page_from_12799_slopes_R_at39pct.cnc",
+   "program": "blocks_BOTTOM_page",
+   "restart_line": 12799,
+   "kind": "mid",
+   "stage": "3D finish of the slopes, in rows - wing_block_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3"
+   ],
+   "tool_loads": 2,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 29.2,
+   "saved": 28.1,
+   "zfeed_slowed": 14,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 7,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 30,
+    "from_z": 0.5,
+    "to_z": 0.0,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 20211,
+   "moves_changed": [],
+   "feed_moves_matched": 19224,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 7,
+   "fails": [],
+   "ok": true,
+   "seconds": 46.3,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_page_from_16180_slopes_R_at49pct.cnc",
+   "program": "blocks_BOTTOM_page",
+   "restart_line": 16180,
+   "kind": "mid",
+   "stage": "3D finish of the slopes, in rows - wing_block_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3"
+   ],
+   "tool_loads": 2,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 27.8,
+   "saved": 29.5,
+   "zfeed_slowed": 6,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 3,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.62,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 28,
+    "from_z": 0.5,
+    "to_z": -0.463,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 16838,
+   "moves_changed": [],
+   "feed_moves_matched": 15947,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 3,
+   "fails": [],
+   "ok": true,
+   "seconds": 42.0,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_page_from_19490_walls_L.cnc",
+   "program": "blocks_BOTTOM_page",
+   "restart_line": 19490,
+   "kind": "stage",
+   "stage": "3D finish of the walls, contours - wing_block_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3"
+   ],
+   "tool_loads": 2,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 25.2,
+   "saved": 32.1,
+   "zfeed_slowed": 6,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 3,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.62,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 35,
+    "from_z": 0.5,
+    "to_z": 0.362,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 13534,
+   "moves_changed": [],
+   "feed_moves_matched": 12755,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 3,
+   "fails": [],
+   "ok": true,
+   "seconds": 35.8,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_page_from_22832_slopes_L.cnc",
+   "program": "blocks_BOTTOM_page",
+   "restart_line": 22832,
+   "kind": "stage",
+   "stage": "3D finish of the slopes, in rows - wing_block_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3"
+   ],
+   "tool_loads": 2,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 13.8,
+   "saved": 43.5,
+   "zfeed_slowed": 6,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 3,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.62,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 33,
+    "from_z": 0.5,
+    "to_z": -3.85,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 10333,
+   "moves_changed": [],
+   "feed_moves_matched": 9994,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 3,
+   "fails": [],
+   "ok": true,
+   "seconds": 27.9,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_page_from_25209_slopes_L_at76pct.cnc",
+   "program": "blocks_BOTTOM_page",
+   "restart_line": 25209,
+   "kind": "mid",
+   "stage": "3D finish of the slopes, in rows - wing_block_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3"
+   ],
+   "tool_loads": 2,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 12.7,
+   "saved": 44.6,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 30,
+    "from_z": 0.5,
+    "to_z": 0.0,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 7967,
+   "moves_changed": [],
+   "feed_moves_matched": 7698,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 24.9,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_page_from_27839_slopes_L_at84pct.cnc",
+   "program": "blocks_BOTTOM_page",
+   "restart_line": 27839,
+   "kind": "mid",
+   "stage": "3D finish of the slopes, in rows - wing_block_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3"
+   ],
+   "tool_loads": 2,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 11.7,
+   "saved": 45.6,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 30,
+    "from_z": 0.5,
+    "to_z": 0.0,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 5339,
+   "moves_changed": [],
+   "feed_moves_matched": 5152,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 30.5,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_page_from_29648_slopes_L_at89pct.cnc",
+   "program": "blocks_BOTTOM_page",
+   "restart_line": 29648,
+   "kind": "mid",
+   "stage": "3D finish of the slopes, in rows - wing_block_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3"
+   ],
+   "tool_loads": 2,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 10.6,
+   "saved": 46.7,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.62,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 30,
+    "from_z": 0.5,
+    "to_z": -3.908,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 3534,
+   "moves_changed": [],
+   "feed_moves_matched": 3409,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 31.0,
+   "written": "written"
+  },
+  {
+   "file": "blocks_BOTTOM_page_from_32903_bores.cnc",
+   "program": "blocks_BOTTOM_page",
+   "restart_line": 32903,
+   "kind": "stage",
+   "stage": "The M3 holes, bored with T20",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3"
+   ],
+   "tool_loads": 2,
+   "dz": 1.0,
+   "touch_off": [
+    34.9,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 1.00 below the old zero, which is cut away",
+   "minutes": 8.1,
+   "saved": 49.2,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 300.0,
+   "feed_max": 600.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.22
+    },
+    "full_thickness_under": {
+     "ok": true,
+     "flat_radius_mm": 10.04
+    }
+   },
+   "reentry": {
+    "line": 33,
+    "from_z": 0.5,
+    "to_z": 0.2,
+    "feed": 150.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -18.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 282,
+   "moves_changed": [],
+   "feed_moves_matched": 256,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 10.7,
+   "written": "written"
+  },
+  {
+   "file": "blocks_TOP_from_72_bores.cnc",
+   "program": "blocks_TOP",
+   "restart_line": 72,
+   "kind": "stage",
+   "stage": "The M3 holes, bored with T20",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3",
+    "T4",
+    "T20 again"
+   ],
+   "tool_loads": 4,
+   "dz": 0.5,
+   "touch_off": [
+    10.1,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 22.1,
+   "saved": 2.8,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": {
+    "rubs": 216,
+    "worst_mm_at_0_5_low": 0.31,
+    "rubs_from_mm_low": 0.24,
+    "worst_with_xy_off_too": 0.31
+   },
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     216
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    }
+   },
+   "reentry": {
+    "line": 33,
+    "from_z": 0.5,
+    "to_z": 0.2,
+    "feed": 150.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 6473,
+   "moves_changed": [],
+   "feed_moves_matched": 5599,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 21.6,
+   "written": "written"
+  },
+  {
+   "file": "blocks_TOP_from_314_inside_R.cnc",
+   "program": "blocks_TOP",
+   "restart_line": 314,
+   "kind": "stage",
+   "stage": "Inside the outline, 13.30 deep, to Z-13.30 - wing_block_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3",
+    "T4",
+    "T20 again"
+   ],
+   "tool_loads": 4,
+   "dz": 0.5,
+   "touch_off": [
+    10.1,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 20.8,
+   "saved": 4.1,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": {
+    "rubs": 216,
+    "worst_mm_at_0_5_low": 0.31,
+    "rubs_from_mm_low": 0.24,
+    "worst_with_xy_off_too": 0.31
+   },
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     216
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 6241,
+   "moves_changed": [],
+   "feed_moves_matched": 5391,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 21.7,
+   "written": "written"
+  },
+  {
+   "file": "blocks_TOP_from_899_inside_L.cnc",
+   "program": "blocks_TOP",
+   "restart_line": 899,
+   "kind": "stage",
+   "stage": "Inside the outline, 13.30 deep, to Z-13.30 - wing_block_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3",
+    "T4",
+    "T20 again"
+   ],
+   "tool_loads": 4,
+   "dz": 0.5,
+   "touch_off": [
+    10.1,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 19.0,
+   "saved": 5.9,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": {
+    "rubs": 216,
+    "worst_mm_at_0_5_low": 0.31,
+    "rubs_from_mm_low": 0.24,
+    "worst_with_xy_off_too": 0.31
+   },
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     216
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 5668,
+   "moves_changed": [],
+   "feed_moves_matched": 4844,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 23.6,
+   "written": "written"
+  },
+  {
+   "file": "blocks_TOP_from_1480_slot_R.cnc",
+   "program": "blocks_TOP",
+   "restart_line": 1480,
+   "kind": "stage",
+   "stage": "Open slot at 22.5 14.4, 301 mm2 - wing_block_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3",
+    "T4",
+    "T20 again"
+   ],
+   "tool_loads": 4,
+   "dz": 0.5,
+   "touch_off": [
+    10.1,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 17.2,
+   "saved": 7.7,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": {
+    "rubs": 216,
+    "worst_mm_at_0_5_low": 0.31,
+    "rubs_from_mm_low": 0.24,
+    "worst_with_xy_off_too": 0.31
+   },
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     216
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 5099,
+   "moves_changed": [],
+   "feed_moves_matched": 4301,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 22.6,
+   "written": "written"
+  },
+  {
+   "file": "blocks_TOP_from_1896_slot_L.cnc",
+   "program": "blocks_TOP",
+   "restart_line": 1896,
+   "kind": "stage",
+   "stage": "Open slot at 22.5 123.5, 301 mm2 - wing_block_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3",
+    "T4",
+    "T20 again"
+   ],
+   "tool_loads": 4,
+   "dz": 0.5,
+   "touch_off": [
+    10.1,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 14.9,
+   "saved": 10.0,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": {
+    "rubs": 216,
+    "worst_mm_at_0_5_low": 0.31,
+    "rubs_from_mm_low": 0.24,
+    "worst_with_xy_off_too": 0.31
+   },
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     216
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 4694,
+   "moves_changed": [],
+   "feed_moves_matched": 3923,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 21.3,
+   "written": "written"
+  },
+  {
+   "file": "blocks_TOP_from_2312_floor2_R.cnc",
+   "program": "blocks_TOP",
+   "restart_line": 2312,
+   "kind": "stage",
+   "stage": "The floor at 1.50, exact - wing_block_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3",
+    "T4",
+    "T20 again"
+   ],
+   "tool_loads": 4,
+   "dz": 0.5,
+   "touch_off": [
+    10.1,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 12.6,
+   "saved": 12.3,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": {
+    "rubs": 216,
+    "worst_mm_at_0_5_low": 0.31,
+    "rubs_from_mm_low": 0.24,
+    "worst_with_xy_off_too": 0.31
+   },
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     216
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 14.21
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 4289,
+   "moves_changed": [],
+   "feed_moves_matched": 3545,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 19.3,
+   "written": "written"
+  },
+  {
+   "file": "blocks_TOP_from_2809_floor2_L.cnc",
+   "program": "blocks_TOP",
+   "restart_line": 2809,
+   "kind": "stage",
+   "stage": "The floor at 1.50, exact - wing_block_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3",
+    "T4",
+    "T20 again"
+   ],
+   "tool_loads": 4,
+   "dz": 0.5,
+   "touch_off": [
+    10.1,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 12.1,
+   "saved": 12.8,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": {
+    "rubs": 216,
+    "worst_mm_at_0_5_low": 0.31,
+    "rubs_from_mm_low": 0.24,
+    "worst_with_xy_off_too": 0.31
+   },
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     216
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 3804,
+   "moves_changed": [],
+   "feed_moves_matched": 3080,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 17.8,
+   "written": "written"
+  },
+  {
+   "file": "blocks_TOP_from_3201_walls_R.cnc",
+   "program": "blocks_TOP",
+   "restart_line": 3201,
+   "kind": "stage",
+   "stage": "3D finish of the walls, contours - wing_block_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3",
+    "T4",
+    "T20 again"
+   ],
+   "tool_loads": 4,
+   "dz": 0.5,
+   "touch_off": [
+    10.1,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 11.6,
+   "saved": 13.3,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": {
+    "rubs": 216,
+    "worst_mm_at_0_5_low": 0.31,
+    "rubs_from_mm_low": 0.24,
+    "worst_with_xy_off_too": 0.31
+   },
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     216
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": -15.095,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 3424,
+   "moves_changed": [],
+   "feed_moves_matched": 2720,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 16.2,
+   "written": "written"
+  },
+  {
+   "file": "blocks_TOP_from_3313_slopes_R.cnc",
+   "program": "blocks_TOP",
+   "restart_line": 3313,
+   "kind": "stage",
+   "stage": "3D finish of the slopes, in rows - wing_block_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3",
+    "T4",
+    "T20 again"
+   ],
+   "tool_loads": 4,
+   "dz": 0.5,
+   "touch_off": [
+    10.1,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 11.2,
+   "saved": 13.7,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": {
+    "rubs": 216,
+    "worst_mm_at_0_5_low": 0.31,
+    "rubs_from_mm_low": 0.24,
+    "worst_with_xy_off_too": 0.31
+   },
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     216
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": 0.0,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 3320,
+   "moves_changed": [],
+   "feed_moves_matched": 2629,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 16.0,
+   "written": "written"
+  },
+  {
+   "file": "blocks_TOP_from_3804_walls_L.cnc",
+   "program": "blocks_TOP",
+   "restart_line": 3804,
+   "kind": "stage",
+   "stage": "3D finish of the walls, contours - wing_block_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3",
+    "T4",
+    "T20 again"
+   ],
+   "tool_loads": 4,
+   "dz": 0.5,
+   "touch_off": [
+    10.1,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 11.0,
+   "saved": 13.9,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": {
+    "rubs": 216,
+    "worst_mm_at_0_5_low": 0.31,
+    "rubs_from_mm_low": 0.24,
+    "worst_with_xy_off_too": 0.31
+   },
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     216
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": -0.195,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 2833,
+   "moves_changed": [],
+   "feed_moves_matched": 2502,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 16.0,
+   "written": "written"
+  },
+  {
+   "file": "blocks_TOP_from_3976_slopes_L.cnc",
+   "program": "blocks_TOP",
+   "restart_line": 3976,
+   "kind": "stage",
+   "stage": "3D finish of the slopes, in rows - wing_block_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20",
+    "T3",
+    "T4",
+    "T20 again"
+   ],
+   "tool_loads": 4,
+   "dz": 0.5,
+   "touch_off": [
+    10.1,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 9.9,
+   "saved": 15.0,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": {
+    "rubs": 216,
+    "worst_mm_at_0_5_low": 0.31,
+    "rubs_from_mm_low": 0.24,
+    "worst_with_xy_off_too": 0.31
+   },
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     216
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 600.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": -15.095,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 2668,
+   "moves_changed": [],
+   "feed_moves_matched": 2381,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 15.1,
+   "written": "written"
+  },
+  {
+   "file": "blocks_TOP_from_4479_T3_countersinks.cnc",
+   "program": "blocks_TOP",
+   "restart_line": 4479,
+   "kind": "tool",
+   "stage": "T3 countersinks",
+   "extra": "",
+   "tool": 3,
+   "tools": [
+    "T3",
+    "T4",
+    "T20"
+   ],
+   "tool_loads": 3,
+   "dz": 0.5,
+   "touch_off": [
+    10.1,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 9.4,
+   "saved": 15.5,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": {
+    "rubs": 216,
+    "worst_mm_at_0_5_low": 0.31,
+    "rubs_from_mm_low": 0.24,
+    "worst_with_xy_off_too": 0.31
+   },
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     216
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     216
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 3,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    }
+   },
+   "reentry": {
+    "line": 30,
+    "from_z": 0.5,
+    "to_z": -0.5,
+    "feed": 100.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 2188,
+   "moves_changed": [],
+   "feed_moves_matched": 2137,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 14.3,
+   "written": "written"
+  },
+  {
+   "file": "blocks_TOP_from_4560_stage.cnc",
+   "program": "blocks_TOP",
+   "restart_line": 4560,
+   "kind": "tool",
+   "stage": "wing_block_R M2 pilot 1.6",
+   "extra": "",
+   "tool": 4,
+   "tools": [
+    "T4",
+    "T20"
+   ],
+   "tool_loads": 2,
+   "dz": 0.5,
+   "touch_off": [
+    10.1,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 8.6,
+   "saved": 16.3,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 4,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    }
+   },
+   "reentry": {
+    "line": 29,
+    "from_z": 0.5,
+    "to_z": 0.2,
+    "feed": 100.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 2127,
+   "moves_changed": [],
+   "feed_moves_matched": 2089,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 13.0,
+   "written": "written"
+  },
+  {
+   "file": "blocks_TOP_from_4639_stage.cnc",
+   "program": "blocks_TOP",
+   "restart_line": 4639,
+   "kind": "stage",
+   "stage": "wing_block_R M2 pilot 1.6",
+   "extra": "",
+   "tool": 4,
+   "tools": [
+    "T4",
+    "T20"
+   ],
+   "tool_loads": 2,
+   "dz": 0.5,
+   "touch_off": [
+    10.1,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 7.1,
+   "saved": 17.8,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 4,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": 0.2,
+    "feed": 100.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 2048,
+   "moves_changed": [],
+   "feed_moves_matched": 2012,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 12.7,
+   "written": "written"
+  },
+  {
+   "file": "blocks_TOP_from_4720_stage.cnc",
+   "program": "blocks_TOP",
+   "restart_line": 4720,
+   "kind": "stage",
+   "stage": "wing_block_L M2 pilot 1.6",
+   "extra": "",
+   "tool": 4,
+   "tools": [
+    "T4",
+    "T20"
+   ],
+   "tool_loads": 2,
+   "dz": 0.5,
+   "touch_off": [
+    10.1,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 5.5,
+   "saved": 19.4,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 4,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": 0.2,
+    "feed": 100.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 1968,
+   "moves_changed": [],
+   "feed_moves_matched": 1935,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 12.4,
+   "written": "written"
+  },
+  {
+   "file": "blocks_TOP_from_4801_stage.cnc",
+   "program": "blocks_TOP",
+   "restart_line": 4801,
+   "kind": "stage",
+   "stage": "wing_block_L M2 pilot 1.6",
+   "extra": "",
+   "tool": 4,
+   "tools": [
+    "T4",
+    "T20"
+   ],
+   "tool_loads": 2,
+   "dz": 0.5,
+   "touch_off": [
+    10.1,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 3.9,
+   "saved": 21.0,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 4,
+    "spindle": 12000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": 0.2,
+    "feed": 100.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 1888,
+   "moves_changed": [],
+   "feed_moves_matched": 1858,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 11.9,
+   "written": "written"
+  },
+  {
+   "file": "blocks_TOP_from_4903_outline_R.cnc",
+   "program": "blocks_TOP",
+   "restart_line": 4903,
+   "kind": "tool",
+   "stage": "The outline, 6.50 deep - wing_block_R",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.5,
+   "touch_off": [
+    10.1,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 2.2,
+   "saved": 22.7,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.3
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    }
+   },
+   "reentry": {
+    "line": 29,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 1806,
+   "moves_changed": [],
+   "feed_moves_matched": 1781,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 11.6,
+   "written": "written"
+  },
+  {
+   "file": "blocks_TOP_from_5216_outline_R_level2.cnc",
+   "program": "blocks_TOP",
+   "restart_line": 5216,
+   "kind": "level",
+   "stage": "The outline, 6.50 deep - wing_block_R",
+   "extra": "level 2, 6.50 deep from the raw face",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.5,
+   "touch_off": [
+    10.1,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 1.9,
+   "saved": 23.0,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.8,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": -2.2,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 1493,
+   "moves_changed": [],
+   "feed_moves_matched": 1471,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 10.6,
+   "written": "written"
+  },
+  {
+   "file": "blocks_TOP_from_5816_outline_L.cnc",
+   "program": "blocks_TOP",
+   "restart_line": 5816,
+   "kind": "stage",
+   "stage": "The outline, 6.50 deep - wing_block_L",
+   "extra": "",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.5,
+   "touch_off": [
+    10.1,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 1.2,
+   "saved": 23.7,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 0.5,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 8000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    }
+   },
+   "reentry": {
+    "line": 34,
+    "from_z": 0.5,
+    "to_z": 0.3,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 895,
+   "moves_changed": [],
+   "feed_moves_matched": 881,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 8.5,
+   "written": "written"
+  },
+  {
+   "file": "blocks_TOP_from_6117_outline_L_level2.cnc",
+   "program": "blocks_TOP",
+   "restart_line": 6117,
+   "kind": "level",
+   "stage": "The outline, 6.50 deep - wing_block_L",
+   "extra": "level 2, 6.50 deep from the raw face",
+   "tool": 20,
+   "tools": [
+    "T20"
+   ],
+   "tool_loads": 1,
+   "dz": 0.5,
+   "touch_off": [
+    10.1,
+    68.9
+   ],
+   "touch_where": "in the frame round the parts",
+   "z0_surface": "the faced top, 0.50 below the old zero, which is cut away",
+   "minutes": 0.7,
+   "saved": 24.2,
+   "zfeed_slowed": 0,
+   "deslam_fixed": 0,
+   "margin_fixed": 0,
+   "low_rapids_made_feeds": 0,
+   "feeds_put_back": 0,
+   "setter_moves_dropped": 0,
+   "setter_z_onto_xy": 1,
+   "state_vs_resume_at": 0.0,
+   "equal_worst_mm": {
+    "main": 0.0
+   },
+   "rapids_within_margin": 0,
+   "rapid_least_clearance": 1.795,
+   "rapids_below_margin": 0,
+   "t3_zero_low_warning": null,
+   "zero_off_audit": {
+    "+0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,+0.0": [
+     0,
+     0
+    ],
+    "+0.0,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "-0.5,+0.0,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,+0.5,-0.5": [
+     0,
+     0
+    ],
+    "+0.0,-0.5,-0.5": [
+     0,
+     0
+    ]
+   },
+   "exact_zero": {
+    "rapids_into_wood": 0,
+    "t3_rubs": 0,
+    "collet_nut_least": 99.0
+   },
+   "z_feed_max": 360.0,
+   "feed_max": 1200.0,
+   "moves_down_over_the_setter": 0,
+   "feed_after_m6_without_f": 0,
+   "bad_comments": 0,
+   "tool_block": {
+    "ok": true,
+    "tool": 20,
+    "spindle": 10000
+   },
+   "line1_ok": true,
+   "line2_ok": true,
+   "touch_off_check": {
+    "main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "resume_at": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_main": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    },
+    "end_rapid": {
+     "flat_under_bit": true,
+     "flat_radius_mm": 10.13
+    }
+   },
+   "reentry": {
+    "line": 31,
+    "from_z": 0.5,
+    "to_z": -2.2,
+    "feed": 300.0
+   },
+   "reentry_ok": true,
+   "travel": "inside the blank plus the facing margin, Z -17.05..20.0",
+   "feed_by_load_slowed": 0,
+   "original_moves": 597,
+   "moves_changed": [],
+   "feed_moves_matched": 588,
+   "feeds_faster_than_original": 0,
+   "feeds_slower_than_original_after_reentry": 0,
+   "fails": [],
+   "ok": true,
+   "seconds": 7.7,
+   "written": "written"
+  }
+ ]
+}

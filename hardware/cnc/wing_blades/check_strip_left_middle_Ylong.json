@@ -1,0 +1,86 @@
+{
+ "sheet_mm": [
+  31.0,
+  140.0,
+  2.0
+ ],
+ "needs_at_least": [
+  31,
+  115
+ ],
+ "clamps": "y",
+ "blades": [
+  "left middle"
+ ],
+ "parts_extent": [
+  100.0,
+  19.3
+ ],
+ "least_gap": Infinity,
+ "programs": {
+  "A": "hardware/cnc/wing_blades/nc/strip_left_middle_Ylong/strip_left_middle_Ylong_A_engrave_spots_bores_T2_T1.cnc",
+  "B": "hardware/cnc/wing_blades/nc/strip_left_middle_Ylong/strip_left_middle_Ylong_B_OPTIONAL_pilots_threads_T9_T17.cnc",
+  "C": "hardware/cnc/wing_blades/nc/strip_left_middle_Ylong/strip_left_middle_Ylong_C_outlines_LAST_T1.cnc",
+  "F": "hardware/cnc/wing_blades/nc/strip_left_middle_Ylong/strip_left_middle_Ylong_FINISH_after_A_bore_and_outline_T1.cnc",
+  "ALL": "hardware/cnc/wing_blades/nc/strip_left_middle_Ylong/strip_left_middle_Ylong_ALL_IN_ONE_engrave_bore_outline_T2_T1.cnc"
+ },
+ "time": {
+  "A": "3 min + 2 tool changes",
+  "B": "1 min + 2 tool changes",
+  "C": "4 min + 1 tool change",
+  "F": "4 min + 1 tool change",
+  "ALL": "7 min + 2 tool changes"
+ },
+ "checks": {
+  "A": {
+   "rapid_xy_below_2": 0,
+   "rapid_end_below_1": 0,
+   "clamp_or_edge": 0,
+   "T2_deepest": -0.65,
+   "T2_least_edge_clearance": 0.46,
+   "T2_outside_a_blade": 0,
+   "T1_deepest": -2.15,
+   "T1_into_a_blade": 0
+  },
+  "B": {
+   "rapid_xy_below_2": 0,
+   "rapid_end_below_1": 0,
+   "clamp_or_edge": 0,
+   "T9_off_its_hole": 0,
+   "T9_deepest": -2.15,
+   "T17_off_its_hole": 0,
+   "T17_deepest": -2.15
+  },
+  "C": {
+   "rapid_xy_below_2": 0,
+   "rapid_end_below_1": 0,
+   "clamp_or_edge": 0,
+   "T1_deepest": -2.15,
+   "T1_least_wall_clearance": -0.0001,
+   "T1_into_a_blade": 0
+  },
+  "F": {
+   "rapid_xy_below_2": 0,
+   "rapid_end_below_1": 0,
+   "clamp_or_edge": 0,
+   "T1_deepest": -2.15,
+   "T1_least_wall_clearance": -0.0001,
+   "T1_into_a_blade": 0
+  },
+  "ALL": {
+   "rapid_xy_below_2": 0,
+   "rapid_end_below_1": 0,
+   "clamp_or_edge": 0,
+   "T2_deepest": -0.65,
+   "T2_least_edge_clearance": 0.46,
+   "T2_outside_a_blade": 0,
+   "T1_deepest": -2.15,
+   "T1_least_wall_clearance": -0.0001,
+   "T1_into_a_blade": 0
+  },
+  "outline_through_all_round": "yes",
+  "offset_audit": "the sheet is flat and every rapid is at Z1 or higher over its top, so a zero off by +-0.5 in X and Y and -0.5 in Z leaves every rapid 0.5+ clear of metal"
+ },
+ "problems": [],
+ "picture": "hardware/cnc/wing_blades/sheet_strip_left_middle_Ylong.png"
+}

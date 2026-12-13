@@ -1,0 +1,340 @@
+{
+ "job": "servo_caps",
+ "blank": [
+  71.5,
+  137.3,
+  20.5
+ ],
+ "faced": [
+  0.5,
+  0.5
+ ],
+ "parts": [
+  "wing_cap_servo_R",
+  "wing_cap_servo_L"
+ ],
+ "thick": 19.5,
+ "top_deepest": 18.799999999999997,
+ "top_reach_note": "the deepest cut from this side is 18.80 below Z0, 1.80 past T20's 17 flutes: the plain shank (the same 3.175) runs in the slot its flutes cut, and the collet nut passes 1.20 over Z0 (HOLDING above says how low clamps must be)",
+ "top_inside": [
+  3.567,
+  6.633,
+  9.7,
+  12.767,
+  15.833,
+  18.9
+ ],
+ "top_outline": [
+  5.875,
+  11.25
+ ],
+ "top_floors": [
+  2.945,
+  18.795,
+  2.945,
+  18.795
+ ],
+ "open_slots_top": [
+  {
+   "x": 22.5,
+   "y": 14.7,
+   "depth": 2.945,
+   "mm2": 439.6
+  },
+  {
+   "x": 22.5,
+   "y": 79.8,
+   "depth": 2.945,
+   "mm2": 439.7
+  }
+ ],
+ "open_bores": [
+  {
+   "what": "wing_cap_servo_R 8.5 hole, breaking out of the end",
+   "side": "top",
+   "d": 8.5,
+   "from_z": -0.5,
+   "to_z": -11.562,
+   "deepest_below_z0": 11.562
+  },
+  {
+   "what": "wing_cap_servo_L 8.5 hole, breaking out of the end",
+   "side": "top",
+   "d": 8.5,
+   "from_z": -0.5,
+   "to_z": -11.562,
+   "deepest_below_z0": 11.562
+  },
+  {
+   "what": "wing_cap_servo_R 8.5 hole, breaking out of the end",
+   "side": "bottom",
+   "d": 8.5,
+   "from_z": -0.5,
+   "to_z": -9.438,
+   "deepest_below_z0": 9.438
+  },
+  {
+   "what": "wing_cap_servo_L 8.5 hole, breaking out of the end",
+   "side": "bottom",
+   "d": 8.5,
+   "from_z": -0.5,
+   "to_z": -9.438,
+   "deepest_below_z0": 9.438
+  }
+ ],
+ "rest_islands_top": [],
+ "rest_islands_skipped_top": [],
+ "slope_rows_top": [
+  {
+   "part": "wing_cap_servo_R",
+   "side": "top",
+   "mm2": 83.2,
+   "rows": 501,
+   "points": 7277
+  },
+  {
+   "part": "wing_cap_servo_L",
+   "side": "top",
+   "mm2": 83.0,
+   "rows": 514,
+   "points": 7297
+  }
+ ],
+ "tool_loads_top": 3,
+ "rapids_into_wood_top": 0,
+ "air_dropped_top": [
+  604,
+  807
+ ],
+ "rapids_into_wood_engrave": 0,
+ "air_dropped_engrave": [
+  0,
+  0
+ ],
+ "rapids_into_wood_outline_if_engraving_skipped": 0,
+ "faced_bottom": 0.5,
+ "bottom_deepest_from_raw": 16.97,
+ "open_slots_bottom": [
+  {
+   "x": 20.2,
+   "y": 32.3,
+   "depth": 0.874,
+   "mm2": 391.8
+  },
+  {
+   "x": 20.3,
+   "y": 62.4,
+   "depth": 0.828,
+   "mm2": 393.9
+  },
+  {
+   "x": 37.7,
+   "y": 14.8,
+   "depth": 8.695,
+   "mm2": 27.8
+  },
+  {
+   "x": 37.7,
+   "y": 79.9,
+   "depth": 8.695,
+   "mm2": 27.8
+  }
+ ],
+ "rest_islands_bottom": [],
+ "rest_islands_skipped_bottom": [],
+ "bottom_inside": [
+  3.262,
+  6.023,
+  8.785,
+  11.547,
+  14.308,
+  17.07
+ ],
+ "bottom_outline": [
+  3.875,
+  7.25
+ ],
+ "free": [
+  8.25,
+  9.25,
+  10.25,
+  11.25
+ ],
+ "meet_model_z": 11.25,
+ "bottom_floors": [
+  8.695,
+  8.695
+ ],
+ "slope_rows_bottom": [
+  {
+   "part": "wing_cap_servo_R",
+   "side": "bottom",
+   "mm2": 424.9,
+   "rows": 254,
+   "points": 8625
+  },
+  {
+   "part": "wing_cap_servo_L",
+   "side": "bottom",
+   "mm2": 427.0,
+   "rows": 248,
+   "points": 9153
+  }
+ ],
+ "skin": {
+  "skin_mm": 2.0,
+  "moves_held": 10296,
+  "stretches": 325,
+  "held_mm": 4102.4,
+  "deepest_held": 9.948
+ },
+ "skin_replay_levels": [
+  7.848,
+  8.848,
+  9.848,
+  12.348,
+  14.848,
+  17.07
+ ],
+ "tool_loads_bottom": 1,
+ "rapids_into_wood_bottom": 0,
+ "rapids_into_wood_outline": 0,
+ "air_dropped_bottom": [
+  290,
+  658
+ ],
+ "engraving": [
+  {
+   "what": "wing_cap_servo_R engraving: the hub covers' crescent and star (design A), filled, T2 0.35 deep, scale 1.39 of theirs",
+   "depth": 0.35,
+   "shapes": 2,
+   "hatch_segments": 105
+  },
+  {
+   "what": "wing_cap_servo_L engraving: the hub covers' crescent and star (design A), filled, T2 0.35 deep, scale 1.39 of theirs",
+   "depth": 0.35,
+   "shapes": 2,
+   "hatch_segments": 105
+  }
+ ],
+ "z_feed_capped_servo_caps_TOP.cnc": 253,
+ "z_feed_capped_servo_caps_BOTTOM_page.cnc": 2937,
+ "z_feed_capped_servo_caps_BOTTOM_engrave.cnc": 213,
+ "z_feed_capped_servo_caps_BOTTOM_outline.cnc": 1003,
+ "rapids_made_feeds_for_the_zero_off_audit": 0,
+ "time_servo_caps_TOP.cnc": "29.5 min",
+ "time_servo_caps_BOTTOM_page.cnc": "38.7 min",
+ "time_servo_caps_BOTTOM_engrave.cnc": "3.8 min",
+ "time_servo_caps_BOTTOM_outline.cnc": "28.8 min",
+ "bottom_facing": {
+  "x0": 22.96,
+  "y1": 97.21,
+  "note": "the second side is faced from X22.96 to past the right face and from past the front face to Y97.21 (cutter edge), in its own X Y"
+ },
+ "touch_bottom": [
+  47.2,
+  102.7
+ ],
+ "clamp_zones": [
+  {
+   "side": "bottom",
+   "id": "A",
+   "name": "the left strip",
+   "rect": [
+    0.0,
+    10.96,
+    0.0,
+    137.3
+   ],
+   "below_z": 9.0,
+   "on": "the raw face, on the blank"
+  },
+  {
+   "side": "bottom",
+   "id": "B",
+   "name": "the back strip",
+   "rect": [
+    0.0,
+    71.5,
+    109.21,
+    137.3
+   ],
+   "below_z": 9.0,
+   "on": "the raw face, on the blank"
+  },
+  {
+   "side": "top",
+   "id": "C",
+   "name": "right of the blank, against it",
+   "rect": [
+    71.5,
+    78.5,
+    0.0,
+    137.3
+   ],
+   "below_z": -1.0,
+   "on": "the bed, beside the blank: lower than the faced top less 0.5"
+  },
+  {
+   "side": "top",
+   "id": "D",
+   "name": "right of the blank, further out",
+   "rect": [
+    78.5,
+    91.5,
+    0.0,
+    137.3
+   ],
+   "below_z": 9.0,
+   "on": "the bed, beside the blank"
+  },
+  {
+   "side": "top",
+   "id": "E",
+   "name": "behind the blank, against it",
+   "rect": [
+    0.0,
+    71.5,
+    137.3,
+    144.3
+   ],
+   "below_z": -1.0,
+   "on": "the bed, beside the blank: lower than the faced top less 0.5"
+  },
+  {
+   "side": "top",
+   "id": "F",
+   "name": "behind the blank, further out",
+   "rect": [
+    0.0,
+    91.5,
+    144.3,
+    157.3
+   ],
+   "below_z": 9.0,
+   "on": "the bed, beside the blank"
+  }
+ ],
+ "drill_by_hand": [
+  {
+   "what": "wing_cap_servo_R M2 pilot",
+   "d": 1.6,
+   "depth": 9.5,
+   "side": "top"
+  },
+  {
+   "what": "wing_cap_servo_R M3 pilot",
+   "d": 2.5,
+   "depth": 9.0,
+   "side": "top"
+  },
+  {
+   "what": "wing_cap_servo_R M3 pilot",
+   "d": 2.5,
+   "depth": 9.0,
+   "side": "top"
+  },
+  {
+   "what": "wing_cap_servo_R M3 pilot",
+   "d": 2.5,
+   "

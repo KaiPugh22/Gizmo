@@ -114,9 +114,23 @@ void boot_sequence() {
   }
   actuators_outputs_enable();
 
-  // 9. Home the wings, staggered like any other wing start, then let them rest.
+  // 9. Home the wings, staggered like any other wing start, then let them rest: the fans fold first, then the
+  //    wings swing out, the left (front) one first - right whatever pose a power cut left them in.
   LOG("boot: homing the wings");
-  actuators_move(ACT_GROUP_WINGS, g_phase, WING_REST_DEG, 2);
+  const WingStage homing[] = {WINGS_FAN_FOLD, WINGS_SWING_OUT};
+  for (WingStage stage : homing) {
+    actuators_wings(stage, g_phase);
+    while (actuators_motion_in_progress()) {
+      actuators_tick();
+      power_tick(g_phase, true);
+      delay(2);
+    }
+  }
+
+  // 10. Then the eye, never with the wings: centred, lids open, then limp - whatever pose a power cut or a bench
+  //     `eye shut` left it in. docs/eye-orientation.md, "Poses".
+  LOG("boot: homing the eye");
+  actuators_eye_pose(actuators_eye_rest_pose(), g_phase);
   while (actuators_motion_in_progress()) {
     actuators_tick();
     power_tick(g_phase, true);
@@ -154,6 +168,46 @@ void bench_sweep_tick() {
     }
     actuators_outputs_enable();
   }
+#if BENCH_SWEEP_GROUP == 3
+  // The eye assembly build: once from boot, every eye servo to one end of its clamp and to the other, so you can
+  // see it has done something, then all four to the rest pose (90, lids at open rest) - the angle the horns go on
+  // at - re-sent for ever so they stay stiff while they are fitted. Wings untouched after boot homing.
+  static uint8_t step = 0;
+  if (actuators_motion_in_progress()) {
+    return;
+  }
+  if (step < 2) {
+    int16_t all[4];
+    for (int16_t &a : all) a = step == 0 ? 0 : 180;  // clamped to each servo's own limits
+    if (actuators_move(ACT_GROUP_EYE, g_phase, all, 4)) step++;
+    next_ms = millis() + BENCH_SWEEP_PERIOD_MS;
+  } else {
+    if (actuators_eye_pose(actuators_eye_rest_pose(), g_phase) && step == 2) {
+      LOG("bench: eye at its assembly angles (rest pose), held");
+      step = 3;
+    }
+    next_ms = millis();  // straight back on: the hold is the same pose sent again as each move ends
+  }
+  (void)at_high;
+#elif BENCH_SWEEP_GROUP == 2
+  // Every servo, end to end: wings to one end, then the eye, then both back. 0 and 180 are
+  // asked for and the clamp in actuators_move() turns them into each servo's own limits.
+  // Wings and eye never move together, so each step waits for the last to finish.
+  static uint8_t step = 0;
+  if (actuators_motion_in_progress()) {
+    return;
+  }
+  const ActGroup group = (step & 1) ? ACT_GROUP_EYE : ACT_GROUP_WINGS;
+  const int16_t end = (step & 2) ? 180 : 0;
+  uint8_t count = 0;
+  actuators_group_servos(group, &count);
+  int16_t all[8];
+  for (uint8_t i = 0; i < count && i < 8; i++) all[i] = end;
+  actuators_move(group, g_phase, all, count);
+  step = (uint8_t)((step + 1) & 3);
+  next_ms = millis() + BENCH_SWEEP_PERIOD_MS;
+  (void)at_high;
+#else
   int16_t angles[4] = {90, 90, 90, 90};
   angles[0] = at_high ? (int16_t)BENCH_SWEEP_HI : (int16_t)BENCH_SWEEP_LO;
   at_high = !at_high;
@@ -161,6 +215,7 @@ void bench_sweep_tick() {
       (BENCH_SWEEP_GROUP == 0) ? ACT_GROUP_WINGS : ACT_GROUP_EYE;
   actuators_move(group, g_phase, angles, (group == ACT_GROUP_WINGS) ? 2 : 4);
   next_ms = millis() + BENCH_SWEEP_PERIOD_MS;
+#endif
 }
 #endif
 
@@ -175,7 +230,10 @@ void setup() {
 }
 
 void loop() {
-  power_tick(g_phase, actuators_motion_in_progress());
+  // Held wings (`wings assemble`) draw current with nothing moving, so the supply is judged as if they were
+  // moving: the debounced sag guard, not the idle check's 150 mV fault (docs/wings-assembly.md). Only while the
+  // pulses are on: after `oe off` or a sag-guard cut nothing is held, and the idle check watches again.
+  power_tick(g_phase, actuators_motion_in_progress() || (actuators_wings_holding() && actuators_outputs_enabled()));
   actuators_tick();
 
   // A floating electrode on a tapped channel drags the bias amplifier and can take every

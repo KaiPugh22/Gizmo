@@ -1,0 +1,953 @@
+[
+ [
+  "only in new",
+  "(WING BASE STACK - BOTH - left top turned 180 deg, right top turned 90 deg on on"
+ ],
+ [
+  "only in new",
+  "(MEASURE THE SHEET FIRST: built for 3.00. If it is not within 0.03, rebuild with"
+ ],
+ [
+  "only in new",
+  "(HOLD: double-sided tape under the WHOLE sheet, on a flat sacrificial board, pre"
+ ],
+ [
+  "only in new",
+  "(TIME: about 32 min with the tool changes. Picture: hardware/cnc/wing_base_stack"
+ ],
+ {
+  "sec": "(T2 - 30 deg V-bit, 0.3 tip: marks for the 2.2 holes)",
+  "part": null,
+  "n": 1,
+  "deg": 0,
+  "t": [
+   0.0,
+   0.0
+  ],
+  "xy_err": 0.0,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(left top mark for the 2.2 at Z-2.700, hand-drilled through ",
+  "part": "left top",
+  "n": 30,
+  "deg": 0,
+  "t": [
+   -5.5274,
+   -78.849
+  ],
+  "xy_err": 0.0,
+  "bad": 1,
+  "bad_eg": [
+   [
+    "word",
+    [
+     "0",
+     39.575,
+     89.4854,
+     2.0,
+     null,
+     null,
+     null,
+     true,
+     true,
+     false
+    ],
+    [
+     "0",
+     34.0476,
+     10.6364,
+     20.0,
+     null,
+     null,
+     null,
+     true,
+     true,
+     false
+    ]
+   ]
+  ],
+  "raw_same": true
+ },
+ [
+  "count",
+  "(left top mark for the 2.2 at Z-2.700, hand-drilled through the glued ",
+  31,
+  30
+ ],
+ {
+  "sec": "(right top mark for the 2.2 at Z-2.700, hand-drilled through",
+  "part": "right top",
+  "n": 30,
+  "deg": 0,
+  "t": [
+   52.4683,
+   40.9298
+  ],
+  "xy_err": 0.0,
+  "bad": 1,
+  "bad_eg": [
+   [
+    "word",
+    [
+     "0",
+     33.0023,
+     19.0338,
+     20.0,
+     null,
+     null,
+     null,
+     true,
+     true,
+     false
+    ],
+    [
+     "0",
+     85.4706,
+     59.9636,
+     2.0,
+     null,
+     null,
+     null,
+     true,
+     true,
+     false
+    ]
+   ]
+  ],
+  "raw_same": true
+ },
+ [
+  "count",
+  "(right top mark for the 2.2 at Z-2.700, hand-drilled through the glued",
+  30,
+  31
+ ],
+ [
+  "only in new",
+  "(T1 - Makera single-flute O-flute 3.175 x 12, aluminium: every cut, part by part"
+ ],
+ {
+  "sec": "(left top counterbore 1 of 2 for an M2 head, 2.2 deep - 4.2,",
+  "part": "left top",
+  "n": 33,
+  "deg": 0,
+  "t": [
+   -5.5274,
+   -78.849
+  ],
+  "xy_err": 0.0,
+  "bad": 1,
+  "bad_eg": [
+   [
+    "word",
+    [
+     "0",
+     40.0875,
+     89.4854,
+     2.0,
+     null,
+     null,
+     null,
+     true,
+     true,
+     false
+    ],
+    [
+     "0",
+     34.5601,
+     10.6364,
+     20.0,
+     null,
+     null,
+     null,
+     true,
+     true,
+     false
+    ]
+   ]
+  ],
+  "raw_same": true
+ },
+ {
+  "sec": "(left top counterbore 2 of 2 for an M2 head, 2.2 deep - 4.2,",
+  "part": "left top",
+  "n": 33,
+  "deg": 0,
+  "t": [
+   -5.5274,
+   -78.849
+  ],
+  "xy_err": 0.0,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(left top 3.4 hole 1 of 5 - 3.4, helix r 0.1125, 0.10 a turn",
+  "part": "left top",
+  "n": 56,
+  "deg": 0,
+  "t": [
+   18.4726,
+   -89.849
+  ],
+  "xy_err": 0.0,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(left top 3.4 hole 2 of 5 - 3.4, helix r 0.1125, 0.10 a turn",
+  "part": "left top",
+  "n": 56,
+  "deg": 0,
+  "t": [
+   31.4726,
+   -79.849
+  ],
+  "xy_err": 0.0,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(left top 3.4 hole 3 of 5 - 3.4, helix r 0.1125, 0.10 a turn",
+  "part": "left top",
+  "n": 56,
+  "deg": 0,
+  "t": [
+   31.4726,
+   -99.849
+  ],
+  "xy_err": 0.0,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(left top 3.4 hole 4 of 5 - 3.4, helix r 0.1125, 0.10 a turn",
+  "part": "left top",
+  "n": 56,
+  "deg": 0,
+  "t": [
+   -45.8472,
+   -13.4348
+  ],
+  "xy_err": 0.0,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(left top 3.4 hole 5 of 5 - 3.4, helix r 0.1125, 0.10 a turn",
+  "part": "left top",
+  "n": 56,
+  "deg": 0,
+  "t": [
+   -46.1614,
+   -1.4389
+  ],
+  "xy_err": 0.0,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(8.5 bore, pocketed - 7 levels of 0.50, a 0.6 helix then cir",
+  "part": "left top",
+  "n": 79,
+  "deg": 0,
+  "t": [
+   42.4726,
+   -89.849
+  ],
+  "xy_err": 0.0,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(left top register pocket, 10.10 wide = mount 10.00 + 0.10, ",
+  "part": "left top",
+  "n": 34,
+  "deg": 180,
+  "t": [
+   73.6226,
+   127.9218
+  ],
+  "xy_err": 0.0001,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(left top register pocket, 10.10 wide = mount 10.00 + 0.10, ",
+  "part": "left top",
+  "n": 331,
+  "deg": 180,
+  "t": [
+   73.6226,
+   127.9217
+  ],
+  "xy_err": 0.0001,
+  "bad": 1,
+  "bad_eg": [
+   [
+    "word",
+    [
+     "1",
+     66.7136,
+     64.3963,
+     -0.9,
+     null,
+     null,
+     "760",
+     true,
+     true,
+     true
+    ],
+    [
+     "1",
+     6.909,
+     63.5254,
+     -0.9,
+     null,
+     null,
+     "740",
+     true,
+     true,
+     true
+    ]
+   ]
+  ],
+  "raw_same": true
+ },
+ {
+  "sec": "(left top servo window 24.3 x 13.7, R 1.65 corners, pocketed",
+  "part": "left top",
+  "n": 158,
+  "deg": 180,
+  "t": [
+   73.6226,
+   127.9218
+  ],
+  "xy_err": 0.0,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(left top servo window 24.3 x 13.7, R 1.65 corners, pocketed",
+  "part": "left top",
+  "n": 655,
+  "deg": 180,
+  "t": [
+   73.6226,
+   127.9218
+  ],
+  "xy_err": 0.0001,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(left top outline channel, 4.4 wide, 4 levels of 0.50 to Z-2",
+  "part": "left top",
+  "n": 2912,
+  "deg": 180,
+  "t": [
+   73.6226,
+   127.9218
+  ],
+  "xy_err": 0.0001,
+  "bad": 36,
+  "bad_eg": [
+   [
+    "word",
+    [
+     "1",
+     33.575,
+     84.1479,
+     -0.4892,
+     null,
+     null,
+     "460",
+     true,
+     true,
+     true
+    ],
+    [
+     "1",
+     40.0476,
+     43.7738,
+     -0.4892,
+     null,
+     null,
+     "480",
+     true,
+     true,
+     true
+    ]
+   ],
+   [
+    "word",
+    [
+     "1",
+     32.4521,
+     84.285,
+     -0.4942,
+     null,
+     null,
+     "470",
+     true,
+     true,
+     true
+    ],
+    [
+     "1",
+     41.1705,
+     43.6368,
+     -0.4942,
+     null,
+     null,
+     null,
+     true,
+     true,
+     true
+    ]
+   ]
+  ],
+  "raw_same": true
+ },
+ {
+  "sec": "(left top outline finishing lap at Z-2.000, climb, F1200, 12",
+  "part": "left top",
+  "n": 633,
+  "deg": 180,
+  "t": [
+   73.6226,
+   127.9218
+  ],
+  "xy_err": 0.0001,
+  "bad": 4,
+  "bad_eg": [
+   [
+    "word",
+    [
+     "1",
+     19.7227,
+     90.981,
+     -2.0,
+     null,
+     null,
+     "1140",
+     true,
+     true,
+     true
+    ],
+    [
+     "1",
+     53.8999,
+     36.9407,
+     -2.0,
+     null,
+     null,
+     "1190",
+     true,
+     true,
+     true
+    ]
+   ],
+   [
+    "word",
+    [
+     "1",
+     54.6625,
+     96.0321,
+     -2.0,
+     null,
+     null,
+     "480",
+     true,
+     true,
+     true
+    ],
+    [
+     "1",
+     18.9601,
+     31.8897,
+     -2.0,
+     null,
+     null,
+     "500",
+     true,
+     true,
+     true
+    ]
+   ]
+  ],
+  "raw_same": true
+ },
+ {
+  "sec": "(right top counterbore 1 of 2 for an M2 head, 2.2 deep - 4.2",
+  "part": "right top",
+  "n": 33,
+  "deg": 0,
+  "t": [
+   52.4683,
+   40.9298
+  ],
+  "xy_err": 0.0,
+  "bad": 1,
+  "bad_eg": [
+   [
+    "word",
+    [
+     "0",
+     33.5148,
+     19.0338,
+     20.0,
+     null,
+     null,
+     null,
+     true,
+     true,
+     false
+    ],
+    [
+     "0",
+     85.9831,
+     59.9636,
+     2.0,
+     null,
+     null,
+     null,
+     true,
+     true,
+     false
+    ]
+   ]
+  ],
+  "raw_same": true
+ },
+ {
+  "sec": "(right top counterbore 2 of 2 for an M2 head, 2.2 deep - 4.2",
+  "part": "right top",
+  "n": 33,
+  "deg": 0,
+  "t": [
+   24.6683,
+   13.1298
+  ],
+  "xy_err": 0.0,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(right top 3.4 hole 1 of 5 - 3.4, helix r 0.1125, 0.10 a tur",
+  "part": "right top",
+  "n": 56,
+  "deg": 0,
+  "t": [
+   21.0683,
+   33.5298
+  ],
+  "xy_err": 0.0,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(right top 3.4 hole 2 of 5 - 3.4, helix r 0.1125, 0.10 a tur",
+  "part": "right top",
+  "n": 56,
+  "deg": 0,
+  "t": [
+   19.5683,
+   45.0298
+  ],
+  "xy_err": 0.0,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(right top 3.4 hole 3 of 5 - 3.4, helix r 0.1125, 0.10 a tur",
+  "part": "right top",
+  "n": 56,
+  "deg": 0,
+  "t": [
+   9.5683,
+   35.0298
+  ],
+  "xy_err": 0.0,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(right top 3.4 hole 4 of 5 - 3.4, helix r 0.1125, 0.10 a tur",
+  "part": "right top",
+  "n": 56,
+  "deg": 0,
+  "t": [
+   69.8928,
+   19.1339
+  ],
+  "xy_err": 0.0,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(right top 3.4 hole 5 of 5 - 3.4, helix r 0.1125, 0.10 a tur",
+  "part": "right top",
+  "n": 56,
+  "deg": 0,
+  "t": [
+   76.0479,
+   24.9749
+  ],
+  "xy_err": 0.0,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(8.5 bore, pocketed - 7 levels of 0.50, a 0.6 helix then cir",
+  "part": "right top",
+  "n": 79,
+  "deg": 0,
+  "t": [
+   9.0683,
+   45.5298
+  ],
+  "xy_err": 0.0,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(right top register pocket, 10.10 wide = mount 10.00 + 0.10,",
+  "part": "right top",
+  "n": 34,
+  "deg": 90,
+  "t": [
+   104.5044,
+   26.9613
+  ],
+  "xy_err": 0.0001,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(right top register pocket, 10.10 wide = mount 10.00 + 0.10,",
+  "part": "right top",
+  "n": 331,
+  "deg": 90,
+  "t": [
+   104.5044,
+   26.9613
+  ],
+  "xy_err": 0.0001,
+  "bad": 1,
+  "bad_eg": [
+   [
+    "word",
+    [
+     "1",
+     6.5946,
+     21.8601,
+     -0.9,
+     null,
+     null,
+     "740",
+     true,
+     true,
+     true
+    ],
+    [
+     "1",
+     82.6443,
+     33.556,
+     -0.9,
+     null,
+     null,
+     "680",
+     true,
+     true,
+     true
+    ]
+   ]
+  ],
+  "raw_same": true
+ },
+ {
+  "sec": "(right top servo window 24.3 x 13.7, R 1.65 corners, pockete",
+  "part": "right top",
+  "n": 158,
+  "deg": 90,
+  "t": [
+   104.5044,
+   26.9614
+  ],
+  "xy_err": 0.0001,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(right top servo window 24.3 x 13.7, R 1.65 corners, pockete",
+  "part": "right top",
+  "n": 655,
+  "deg": 90,
+  "t": [
+   104.5044,
+   26.9614
+  ],
+  "xy_err": 0.0001,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(right top outline channel, 4.4 wide, 4 levels of 0.50 to Z-",
+  "part": "right top",
+  "n": 1900,
+  "deg": 90,
+  "t": [
+   104.5044,
+   26.9613
+  ],
+  "xy_err": 0.0001,
+  "bad": 29,
+  "bad_eg": [
+   [
+    "word",
+    [
+     "1",
+     5.1009,
+     23.4365,
+     -0.4931,
+     null,
+     null,
+     "470",
+     true,
+     true,
+     true
+    ],
+    [
+     "1",
+     81.0679,
+     32.0622,
+     -0.4931,
+     null,
+     null,
+     "480",
+     true,
+     true,
+     true
+    ]
+   ],
+   [
+    "word",
+    [
+     "1",
+     5.2281,
+     24.1787,
+     -0.4974,
+     null,
+     null,
+     null,
+     true,
+     true,
+     true
+    ],
+    [
+     "1",
+     80.3257,
+     32.1895,
+     -0.4974,
+     null,
+     null,
+     "460",
+     true,
+     true,
+     true
+    ]
+   ]
+  ],
+  "raw_same": true
+ },
+ {
+  "sec": "(right top outline finishing lap at Z-2.000, climb, F1200, 1",
+  "part": "right top",
+  "n": 481,
+  "deg": 90,
+  "t": [
+   104.5044,
+   26.9613
+  ],
+  "xy_err": 0.0001,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ [
+  "only in new",
+  "(FREEING LAST, level by level over every part on the blank: 4 laps of about 0.22"
+ ],
+ {
+  "sec": "(left top freeing lap, Z-2.000 to Z-2.225, F500)",
+  "part": "left top",
+  "n": 625,
+  "deg": 180,
+  "t": [
+   73.6226,
+   127.9218
+  ],
+  "xy_err": 0.0001,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(right top freeing lap, Z-2.000 to Z-2.225, F500)",
+  "part": "right top",
+  "n": 473,
+  "deg": 90,
+  "t": [
+   104.5044,
+   26.9613
+  ],
+  "xy_err": 0.0001,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(left top freeing lap, Z-2.225 to Z-2.450, F500)",
+  "part": "left top",
+  "n": 626,
+  "deg": 180,
+  "t": [
+   73.6226,
+   127.9218
+  ],
+  "xy_err": 0.0001,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(right top freeing lap, Z-2.225 to Z-2.450, F500)",
+  "part": "right top",
+  "n": 474,
+  "deg": 90,
+  "t": [
+   104.5044,
+   26.9613
+  ],
+  "xy_err": 0.0001,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(left top freeing lap, Z-2.450 to Z-2.675, F500)",
+  "part": "left top",
+  "n": 626,
+  "deg": 180,
+  "t": [
+   73.6226,
+   127.9218
+  ],
+  "xy_err": 0.0001,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(right top freeing lap, Z-2.450 to Z-2.675, F500)",
+  "part": "right top",
+  "n": 474,
+  "deg": 90,
+  "t": [
+   104.5044,
+   26.9613
+  ],
+  "xy_err": 0.0001,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(left top freeing lap, Z-2.675 to Z-2.900, F500)",
+  "part": "left top",
+  "n": 626,
+  "deg": 180,
+  "t": [
+   73.6226,
+   127.9218
+  ],
+  "xy_err": 0.0001,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ {
+  "sec": "(right top freeing lap, Z-2.675 to Z-2.900, F500)",
+  "part": "right top",
+  "n": 474,
+  "deg": 90,
+  "t": [
+   104.5044,
+   26.9613
+  ],
+  "xy_err": 0.0001,
+  "bad": 0,
+  "bad_eg": [],
+  "raw_same": true
+ },
+ [
+  "count",
+  "(left top freeing LAST LAP - through into the tape, the part comes fre",
+  1239,
+  1238
+ ],
+ [
+  "count",
+  "(right top freeing LAST LAP - through into the tape, the part comes fr",
+  934,
+  935
+ ],
+ [
+  "only in old",
+  "(WING BASE STACK - BOTH - right top, left top on one blank of 3.0 6061, 73.2 x 1"
+ ],
+ [
+  "only in old",
+  "(MEASURE THE SHEET FIRST: built for 3.00. If it is not within 0.03, rebuild with"
+ ],
+ [
+  "only in old",
+  "(HOLD: double-sided tape under the WHOLE sheet, on a flat sacrificial board, pre"
+ ],
+ [
+  "only in old",
+  "(TIME: about 32 min with the tool changes. Picture: hardware/cnc/wing_base_stack"
+ ],
+ [
+  "only in old",
+  "(T1 - Makera single-flute O-flute 3.175 x 12, aluminium: every cut, part by part"
+ ],
+ [
+  "only in old",
+  "(FREEING LAST, level by level over every part on the blank: 4 laps of about 0.22"
+ ]
+]
