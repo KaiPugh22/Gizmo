@@ -34,7 +34,7 @@ BC-EYE firmware - CROWN MAIN FIRMWARE
    BASELINE  measure the wearer at rest, eyes open
    READING   measure again, eyes closed, until sealed (timer, or a double blink)
    REVEAL    show the card and move the servos accordingly
-   FAULT     the 5V powerbank supply failed so turn everything off
+   FAULT     the 5V powerbank supply failed so turn the servos and stones off
 
 */
 
@@ -60,7 +60,6 @@ CrownState g_state = STATE_IDLE;
 // Which parts responded at boot
 PartsFound g_parts_found;
 
-// The worn crown has no console to type `read` into, so it starts each reading by itself.
 // Because worn crownd doesn't have a usb connection it starts reading by itself
 #define AUTO_START_READINGS (!BRINGUP_CONSOLE)
 
@@ -92,9 +91,6 @@ void start_parts() {
   // start up the I2C bus for PCA9685 and IMU
   i2c_bus_begin();
 
-  // 3. The PCA9685 servo/stone driver. It is powered from the always-on 3.3 V, so it can
-  //    be reset and every channel proven OFF before the servos have any power at all.
-
   //If the servo driver was found then starat the actuators/pin
   g_parts_found.pca9685 = actuators_begin();
   if (!g_parts_found.pca9685) {
@@ -109,10 +105,7 @@ void start_parts() {
   epd_begin(panel_config());
   epd_set_busy_callback(epd_busy_tick);
 
-  // 6. The ADS1299 EEG front end. Takes over three seconds (its internal reference has
-  //    to charge), which conveniently overlaps the actuator hold-off (wait_for_steady_supply).
-
-  //ADS1299 EEG front end, takes roughly 3s (same rough time for caps of the servo driver to charge)
+  //ADS1299 EEG front end, takes roughly 3s for its reference to charge (same rough time as the wait before the servos get power)
   const AdsResult ads = ads_begin(eeg_config());
 
 
@@ -121,20 +114,16 @@ void start_parts() {
     LOG("boot: ADS1299 failed: %s", ads_result_name(ads));
   }
 
-  //Read DSP (digital signal processing) to check that the filter coefficients exist for the sample rate by starting a reading
+  //Set up DSP (digital signal processing) and check that the filter coefficients exist for the sample rate
   if (g_parts_found.ads) {
     reading_begin();
   }
 }
 
-// Purpose: wait (up to a deadline) until the 5 V supply is high enough and steady enough
-//          for the servos: no actuator may run for 2-3 s after power-up.
-// Inputs:  none.  Outputs: true if the actuators may now be powered.
-
-//Blocking to wait until the 5V supply is above the 4.6V min and stable
+//Blocking to wait until the 5V supply is above the 4.8V min and stable
 bool wait_for_steady_supply() {
   const uint32_t deadline = millis() + ACT_BOOT_HOLDOFF_MS + 2000;
-  //deadline is the time for it to stabilise
+  //deadline is the time for it to stabilise plus 2s grace, after that it gives up
 
   while (!power_actuators_allowed() && millis() < deadline) {
     //while the 'power_actuators_allowed' is false and the system hasn't reached the deadline yet run this loop every 10ms
@@ -169,10 +158,6 @@ void home_mechanism() {
   actuators_eye_pose(actuators_eye_rest_pose(), g_state);
   wait_for_motion();
 }
-
-// Purpose: the whole start-up: parts, supply check, then homing the mechanism.
-// Inputs:  none.  Outputs: none. If the supply or the PCA9685 is not right, the
-//          mechanism is simply left alone; a reading can still run and show its card.
 
 /*
 Entire startup process (using functions above):
@@ -217,7 +202,7 @@ void set_state(CrownState next) {
   g_state = next;
 }
 
-//function for choosing good/bad reading and choose when the next one starts
+//function for choosing when the next one starts depending on a good/bad reading
 //bad reading usually because of a reading failure (nobody wearing a crown) and then it goes for 'try again'
 
 void finish_reading(bool got_a_card) {
@@ -264,7 +249,7 @@ Inputs:
 
 Outputs: 
 - g_state (done through set_state)
-- retursn STEP_RUNNING, STEP_DONE, STEP_FAILED 
+- each step retursn STEP_RUNNING, STEP_DONE, STEP_FAILED 
 */
 
 void run_state_machine() {
@@ -289,7 +274,7 @@ void run_state_machine() {
           set_state(STATE_CONTACT);
         } else {
           finish_reading(false);
-          //if the reading wasn't requested then they didn't get a card so finish reading is doing the 'retry' delay
+          //if the reading couldn't start (DSP not set up) then they didn't get a card so finish reading is doing the 'retry' delay
         }
       }
       return;
@@ -376,10 +361,6 @@ void setup() {
   //call the main boot sequence and to start the console
 }
 
-// One pass of the main loop. Nothing here blocks for long (except a panel refresh, which
-// keeps step 1 running through epd_busy_tick), so each pass takes well under a millisecond
-// and the order below is the order things happen in.
-
 /*
 MAIN LOOP 
 None of the calls are blocking/long except for the panel refresh (which keeps the epd_busy_tick running)
@@ -388,23 +369,17 @@ order:
 - watch the power supply lines
 - keep the EEG bias healthy
 - advance/check the state machine
-- check for a brownout 
-- check if there was a supply fault/brownout
+- check for a brownout (reinitialise the servo driver)
+- check if there was a supply fault (go to FAULT)
+- let the idle cutout go once the supply recovers
+- run the console
 
 */
 void loop() {
-  // 1. Watch the supply and advance any servo moves. Wings held for assembly draw current
-  //    without moving, so they are judged like a move (README.md, "Wings: angles, limits and assembly").
-
-
-  //watch the power supply and advance the servo moves by 1 if: actuators in process, jog active (wings are holding or the actuator outputs are active)
+  //watch the power supply (treating the rail as in use if: actuators in process, jog active, or wings are holding with the actuator outputs active) and advance the servo moves by 1
 
   power_tick(actuators_motion_in_progress() || actuators_jog_active() || (actuators_wings_holding() && actuators_outputs_enabled()));
   actuators_tick();
-
-  // 2. Keep the EEG bias healthy: one floating electrode can otherwise drag every channel
-  //    with it (hardware/electronics/external-designs-review.md, "Lead-off and bias
-  //    management").
 
   //keeping the EEG bias healthy means 'supervise' the component per tick
   if (g_parts_found.ads) {
@@ -419,7 +394,7 @@ void loop() {
     actuators_reinit();
   }
 
-  // if a supply fault (that also chnaged the state) then print out and hold the state as fault (undoo the loop before)
+  // if a supply fault (that hasn't chnaged the state yet) then print out, stop any reading and hold the state as fault
   if (power_fault() != POWER_FAULT_NONE && g_state != STATE_FAULT) {
 
     LOG("fault: %s - actuators latched off", power_fault_name(power_fault()));
