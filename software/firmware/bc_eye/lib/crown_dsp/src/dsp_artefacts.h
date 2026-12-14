@@ -6,7 +6,7 @@
 //
 // What is NOT here: the reference-free blink detector in software/crown/processing/blinks.py, the
 // one whose events are safe to act on. The double-blink seal gesture depends on it, so
-// until it is ported a reading seals on its timer. See the README's known gaps.
+// until it is ported a reading seals on its timer. See REFERENCE.md, "Known gaps".
 #pragma once
 
 #include <stdint.h>

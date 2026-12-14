@@ -74,7 +74,7 @@ Ads1299Config eeg_config() {
   //
   // The montage's own mask, not its count: the full montage is CH1, CH2 and CH4, because
   // CH3's electrode is the reference now, and a count of three would tap the empty CH3
-  // and never CH4. README.md, "The reference is the left mastoid".
+  // and never CH4. REFERENCE.md, "The reference is the left mastoid".
   config.bias_allowed = EEG_MONTAGE_MASK;
   // CH1 to CH6: every scalp and rim electrode once. Nothing on CH7 or CH8, because the
   // rim leads feed two pins each.

@@ -15,7 +15,7 @@ the bootloader. An application that does not bring USB up cannot be touched, so 
 nothing to jump from - and getting back into the bootloader then needs a jumper from J18
 pin 10 to pin 6, fitted with USB unplugged. `bc_eye` (the crown build) is exactly such an application.
 flash.py therefore treats it as a one-way door and says so before doing it, rather than
-after. See README.md, "Flashing".
+after. See REFERENCE.md, "Flashing".
 
     python3 tools/flash.py                 pick an environment, build, upload, verify
     python3 tools/flash.py --env bc_eye_debug    skip the menu
@@ -233,7 +233,7 @@ def built_in_artifact(env):
     running the image I just built?
 
     What it does not prove: when the stamp did not change, a completely failed upload
-    also matches. It is positive evidence, not a cryptographic check. README.md, "Flashing".
+    also matches. It is positive evidence, not a cryptographic check. REFERENCE.md, "Flashing".
     """
     elf = os.path.expanduser(
         f"~/.cache/crown-firmware-pio/bc_eye/build/{env}/firmware.elf")
@@ -309,7 +309,7 @@ def upload(pio, env, port):
     # 2026-12-14: the 1200-baud touch PlatformIO uses reset BC-EYE straight back into the application, so the
     # serial upload timed out and still printed SUCCESS. The route that works: ask the running console for the
     # bootloader (`dfu`), or find it already up (a double tap of J18 pin 5 to pin 6), then copy a UF2 onto its
-    # drive. The touch upload stays as the last resort. README.md, "Flashing".
+    # drive. The touch upload stays as the last resort. REFERENCE.md, "Flashing".
     drive = uf2_drive()
     if drive is None:
         print("\n  asking the board for its bootloader (`dfu`)...")

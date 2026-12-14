@@ -153,7 +153,7 @@ void home_mechanism() {
   wait_for_motion();
 
   // Then the eye - never at the same time as the wings: centred, lids open.
-  // README.md, "The third eye as worn", "Poses".
+  // REFERENCE.md, "The third eye as worn", "Poses".
   LOG("boot: homing eye");
   actuators_eye_pose(actuators_eye_rest_pose(), g_state);
   wait_for_motion();

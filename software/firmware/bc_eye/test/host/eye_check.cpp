@@ -1,5 +1,5 @@
 // Host check of the eye's roles, limits, clamp and poses in src/actuators.cpp, built from the shipped source with the
-// PCA9685 recorded instead of driven, as wings_check.cpp does. README.md, "The third eye as worn".
+// PCA9685 recorded instead of driven, as wings_check.cpp does. REFERENCE.md, "The third eye as worn".
 //
 //   make eye_check && ./eye_check
 #include <math.h>
@@ -65,7 +65,7 @@ static void settle() {
   while (actuators_motion_in_progress() && guard++ < 1000) run_for(5);
 }
 
-// The envelope nothing in config.h may reach past, from the geometry (README.md, "The third eye as worn", "Limits"): the oak
+// The envelope nothing in config.h may reach past, from the geometry (REFERENCE.md, "The third eye as worn", "Limits"): the oak
 // build is checked clear to look 25 either way; HANDOFF 8 gives tilt 28 and the yaw rod's parts touch at 36; the lid
 // links meet the oak front about 9 deg (right lid) and 12 deg (left) past open; the lid travel is 45 deg.
 static const int ENVELOPE_LOOK = 25, ENVELOPE_TILT = 35, ENVELOPE_LID_OPEN = 8, ENVELOPE_LID_SHUT = 45;
@@ -131,7 +131,7 @@ int main() {
   const bool consistent = EYE_SIGN[EYE_LID_R] == EYE_SIGN[EYE_LOOK] && EYE_SIGN[EYE_TILT] == -EYE_SIGN[EYE_LOOK];
   if (!consistent) {
     printf("  NOTE: these signs are not one of the two sets the geometry allows ({+1,-1,+1,-1} or its flip).\n"
-           "        Fine if the bench showed it; README.md, \"The third eye as worn\", \"Bench check\".\n");
+           "        Fine if the bench showed it; REFERENCE.md, \"The third eye as worn\", \"Bench check\".\n");
   }
 
   // 3. The limits: config.h's, and inside the geometry's envelope whatever the signs and centres.
@@ -153,7 +153,7 @@ int main() {
       CHECK(-wlo <= ENVELOPE_LID_SHUT && whi <= ENVELOPE_LID_OPEN, "lid inside its travel and short of the oak front");
     }
   }
-  // With the numbers as shipped, these are the eye HANDOFF's ranges, the left lid's mirrored (README.md, "The third eye as worn").
+  // With the numbers as shipped, these are the eye HANDOFF's ranges, the left lid's mirrored (REFERENCE.md, "The third eye as worn").
   // Each is checked only while its inputs are the shipped ones, so a trim on the bench does not fail here.
   {
     int lo, hi;

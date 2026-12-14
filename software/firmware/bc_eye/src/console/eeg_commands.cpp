@@ -434,7 +434,7 @@ void cmd_raw(const char *arg) {
 
 // `bias` shows the tap set, `bias <hex>` replaces it, `bias bounce` cycles PD_BIAS. The
 // right set depends on which electrodes are actually worn, not on the board, which is why
-// this is a command and not only a table constant. See README.md, "The bias supervisor".
+// this is a command and not only a table constant. See REFERENCE.md, "The bias supervisor".
 // Inputs: nothing, a hex channel mask, or `bounce`.  Outputs: the bias tap set, printed or changed.
 void cmd_bias(const char *arg) {
   if (!g_parts_found.ads) {

@@ -28,7 +28,7 @@ namespace {
 // U22's LED10/LED11 out, and J18 pins 9 and 10 beat a wire soldered to a TSSOP leg. Index 0 is the right fan
 // (P0.02, J18.9, grey jumper), index 1 the left (P0.03, J18.10, green). Only the signal goes to J18: each fan
 // takes VACT and GND_MAIN from its wing's swing lead on J22, never J18's GND_EEG. Both are low-frequency-only
-// ports, which a 50 Hz servo pulse is. README.md, "Wings: angles, limits and assembly", "Wiring".
+// ports, which a 50 Hz servo pulse is. REFERENCE.md, "Wings: angles, limits and assembly", "Wiring".
 PinServoConfig fan_servo_config() {
   PinServoConfig config;
   config.pins[0] = (uint8_t)PIN_BRK_P0_02;  // right fan
@@ -201,7 +201,7 @@ bool move_channels(ActGroup group, CrownState state, const uint8_t *channels, co
     int16_t lo = 0, hi = 180;
     const bool wing = actuators_wing_limits(channels[i], &lo, &hi);
     if ((wing || actuators_eye_limits(channels[i], &lo, &hi)) && (angle < lo || angle > hi)) {
-      // The one clamp every wing and eye move passes: config.h's hard limits (README.md, "Wings: angles,
+      // The one clamp every wing and eye move passes: config.h's hard limits (REFERENCE.md, "Wings: angles,
       // limits and assembly" and "The third eye as worn").
       const int16_t held = angle < lo ? lo : hi;
       LOG("actuators: %s servo %u asked %d, held to its limit %d", wing ? "wing" : "eye", channels[i], angle, held);
@@ -238,7 +238,7 @@ bool move_wings_setting_hold(CrownState state, const uint8_t *channels, const in
 
 }  // namespace
 
-// README.md, "Wings: angles, limits and assembly", "Angles and limits".
+// REFERENCE.md, "Wings: angles, limits and assembly", "Angles and limits".
 bool actuators_wing_limits(uint8_t channel, int16_t *lo, int16_t *hi) {
   switch (channel) {
     case SERVO_WING_R:
@@ -271,7 +271,7 @@ int16_t actuators_wing_fan_spread_deg(uint8_t side) {
 
 bool actuators_wings_holding() { return g_wings_hold; }
 
-// README.md, "The third eye as worn", "Roles" and "Limits".
+// REFERENCE.md, "The third eye as worn", "Roles" and "Limits".
 uint8_t actuators_eye_channel(EyeRole role) {
   return EYE_SERVOS[EYE_ROLE_PLUG[role < EYE_ROLE_COUNT ? role : 0] - 1];
 }

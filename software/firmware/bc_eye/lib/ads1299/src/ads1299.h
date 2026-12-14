@@ -79,7 +79,7 @@ struct Ads1299Config {
   // Which channels may be in the bias loop, as a BIAS_SENSP/N mask. The supervisor never
   // taps a channel outside it, and ads_bias_set_mask() and ads_bias_exclude() will not
   // touch one. A mask and not a count of low channels, because a fitted montage need not
-  // be contiguous: the caller's README, "The reference is the left mastoid".
+  // be contiguous: REFERENCE.md, "The reference is the left mastoid".
   uint8_t bias_allowed = 0x0F;
 
   // Lead-off: the LOFF_SENSP mask to raise for an impedance step, and the current code
@@ -198,7 +198,7 @@ void ads_lead_off_end();
 //
 // NOTE: written and compiled, but nothing calls it yet - no code watches LOFF_STATP /
 // LOFF_STATN or a railed channel and decides to act. So the rule is implemented here and
-// not yet enforced anywhere. See README.md, "Known gaps".
+// not yet enforced anywhere. See REFERENCE.md, "Known gaps".
 void ads_bias_exclude(uint8_t channel, bool exclude);
 uint8_t ads_bias_mask();
 
@@ -220,7 +220,7 @@ AdsResult ads_read_bias_drive(float *mv_out);
 // Call freely from loop(): rate-limited to 1 Hz internally, and does nothing unless a
 // stream is running. Drops tapped channels that have gone off-range in the last second and
 // restores those that have come back; if every tapped channel is off-range, bounces
-// PD_BIAS instead. Rationale: software/firmware/bc_eye/README.md, "The bias supervisor".
+// PD_BIAS instead. Rationale: software/firmware/bc_eye/REFERENCE.md, "The bias supervisor".
 //
 // "Off-range" is 10% of full scale, NOT railed - an open electrode parks at a few hundred
 // mV rather than pegging the PGA, so a rail test misses it. See ADS_OFFRANGE_RAW.

@@ -3,7 +3,7 @@
 // A port of software/crown/processing and software/crown/state onto the board. It is checked against the
 // laptop pipeline it came from by tools/check_dsp.py - band powers, contact scores, the
 // baseline, the features, the suit scores and every blink event, over every recording in
-// data/recordings/, at both sample rates. See ../../README.md for the result tables.
+// data/recordings/, at both sample rates. See ../../REFERENCE.md for the result tables.
 //
 // It depends on nothing but the C standard library: math.h, stdint.h, stdio.h, string.h.
 // No Arduino, no nRF, no board. That is what lets test/host compile these same translation

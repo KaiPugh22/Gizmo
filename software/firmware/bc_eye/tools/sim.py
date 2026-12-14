@@ -11,7 +11,7 @@ record - config.yaml and dsp_cards.cpp remain the authority.
 The thresholds it runs on are the ones tools/calibrate.py saved (data/capture/
 calibration.json); the numbers further down are only what it falls back to without one. Its first
 twenty seconds double as the seat check, which picks the forehead channel and says
-whether this seat is the one the calibration was fitted on. README.md, "Calibration and the seat check".
+whether this seat is the one the calibration was fitted on. REFERENCE.md, "Calibration and the seat check".
 
 Eye closure uses the DC step of Bell's phenomenon, measured at AUC 0.981 on labelled
 data; blinks use a transient threshold. Neither uses alpha: the offline simulation puts
@@ -131,7 +131,7 @@ EYES_HOLD_HALVES = 6
 # the detector fires. Detection itself costs about 2 s (it has to watch the level stay
 # up), so 3 s here lands the card about 5 s after the eyes actually close, which is the
 # hold the card is promised for. It must also stay above the 3 s pick_card needs.
-# Every figure below is derived in README.md, "Eye-closure detection and the live
+# Every figure below is derived in REFERENCE.md, "Eye-closure detection and the live
 # simulator" - including why 3 s of closed signal makes every reading the same Major,
 # and the two latch bugs EYES_NEED_OPEN_S and EYES_MAX_S exist to prevent. Do not
 # shorten EYES_CARD_S or drop either guard without reading it.
@@ -148,7 +148,7 @@ EYES_MAX_S = 10.0                               # hard dwell cap; card is out by
 # goes quiet - the exact signature of a closure - so the lower bounds alone cannot tell
 # them apart. The magnitudes can: real closures arm on a 508-711 uV rise with 80-1380 uV
 # of p2p at the edge, while an observed false fire armed on 1839 uV with 2737 uV. See
-# README.md, "Rejecting a knocked electrode", including how thin the evidence is.
+# REFERENCE.md, "Rejecting a knocked electrode", including how thin the evidence is.
 # Rise is NOT the artefact discriminator any more. It was set at 1000 uV from wet-pad
 # closures (508-711 uV) to reject a 1839 uV knocked-electrode artefact - but dry cloth
 # electrodes give bigger steps, up to 1749 uV for a genuine closure, which is within 5%
@@ -165,7 +165,7 @@ EYES_EDGE_P2P_MAX_UV = 2200.0
 # Release on the DOWNWARD step when the eyes open (measured -260 to -397 uV), not on the
 # level returning to where it started. Waiting for the return took 9 s, 33 s, 1 s, 1.5 s
 # and never across the five labelled closures, because electrode drift (4-17 uV/s) holds
-# the level up - so it latched and threw away the next attempt. README.md.
+# the level up - so it latched and threw away the next attempt. REFERENCE.md.
 EYES_DROP_UV = 150.0
 # Gaze full-scale: the deviation from centre that should peg the pupil at one edge.
 #
@@ -282,7 +282,7 @@ EYES_QUIET_P2P = 150.0
 # needs a positive 1.2 dB rise and 0.45 stability), which measured 3 distinct cards from
 # 5 holds and returned Page of Pentacles 3 times. This simulator now uses the percentile
 # rule below. THE TWO HAVE DIVERGED: a standalone reading on the board will not agree
-# with the simulator until the firmware is ported. README.md, "Why the card moved".
+# with the simulator until the firmware is ported. REFERENCE.md, "Why the card moved".
 
 ESC = "\x1b["
 
@@ -395,7 +395,7 @@ def pick_card(open_buf, closed_buf):
     """Deterministic card from one measurement. Wants >= 6 s of closed signal.
 
     Suit from which channel held up against this wearer's own measured middle, rank from
-    steadiness, Major on a decisive-and-rhythmic reading. README.md, "Why the card moved".
+    steadiness, Major on a decisive-and-rhythmic reading. REFERENCE.md, "Why the card moved".
     """
     # 1. four band changes plus EMG against the open baseline, in dB
     db = {}
@@ -655,7 +655,7 @@ def main():
     # --json prints one JSON object per half-second for tools/eye.py instead of drawing
     # the terminal display. --gaze says the gaze electrodes are actually attached; it is
     # a flag and not an auto-detect because a floating bipolar pair drifts in the
-    # biosignal range and cannot be told from a working one by amplitude (README,
+    # biosignal range and cannot be told from a working one by amplitude (REFERENCE.md,
     # "What CH7 looks like connected vs floating").
     as_json = "--json" in flags
     # --gaze is HORIZONTAL only (CH7, the bipolar canthi pair). Vertical needs its own
@@ -897,7 +897,7 @@ def main():
                         vals2.append(ch2)
                         # CH7 is the true bipolar pair: +540 uV looking right, -507 left.
                         # Vertical is CH1 and CH2 referentially, which correlate at
-                        # 0.9886, so their mean is the better estimator. README, "GAZE
+                        # 0.9886, so their mean is the better estimator. REFERENCE.md, "GAZE
                         # DETECTED" and "Vertical gaze: DEMONSTRATED after all".
                         gvals.append(int(f[7]) * sc[6] if len(f) > 7 else 0.0)
                         vvals.append((ch1 + int(f[2]) * sc[1]) / 2.0 if len(f) > 2 else ch1)
@@ -1020,7 +1020,7 @@ def main():
             # Mains out before anything is judged: the medians, the peak-to-peak, the
             # floor and the blink band all read c1/c2. The card still reads the samples
             # as they came, because its tables were measured on them and the filter
-            # would eat the 30-70 Hz it takes Wands from. README.md, "Calibration and the seat check".
+            # would eat the 30-70 Hz it takes Wands from. REFERENCE.md, "Calibration and the seat check".
             c1, tail1 = fitmod.demains(seg1, FS, tail1)
             c2, tail2 = fitmod.demains(seg2, FS, tail2)
 
@@ -1123,7 +1123,7 @@ def main():
             # Edge, then plateau-on-median, then quiet-on-mean. 9/10 closures caught
             # with 1 false alarm across both labelled recordings (the 10th has a -14 uV
             # step, i.e. no signal). Several candidates at once, not one slot: see
-            # README.md, "Four mistakes worth not repeating". Note every gate that
+            # REFERENCE.md, "Four mistakes worth not repeating". Note every gate that
             # judges a noisy statistic here is an AGGREGATE over the hold, never
             # per-chunk - per-chunk versions of both the quiet and plateau tests each
             # cost real closures before being fixed.
@@ -1141,7 +1141,7 @@ def main():
                     # quiet gate: one dip kills a real closure, and electrode drift
                     # dips constantly. Measured - per-chunk 8/10 caught, median 9/10,
                     # with no extra false alarms. The remaining miss has a -14 uV step,
-                    # i.e. no signal in it at all. README.md.
+                    # i.e. no signal in it at all. REFERENCE.md.
                     cand[2].append(med - cand[1])
                     if cand[0] < EYES_HOLD_HALVES:
                         keep.append(cand)
@@ -1178,7 +1178,7 @@ def main():
                 say("close your eyes and hold")
 
             # Card on a timer while the eyes are STILL closed, not on release: waiting
-            # for the release lost a card outright. README.md.
+            # for the release lost a card outright. REFERENCE.md.
             if closed and not drawn and len(closedbuf) >= FS * EYES_CARD_S:
                 drawn = True
                 if len(openbuf) > FS * 3:
@@ -1205,7 +1205,7 @@ def main():
                 closed, run, armed, drawn = False, 0, [], False
                 last_prompt = now
                 # openbuf is deliberately NOT cleared - clearing it cost a card. The
-                # rolling 30 s cap keeps the baseline fresh. README.md.
+                # rolling 30 s cap keeps the baseline fresh. REFERENCE.md.
             if closed:
                 closedbuf.extend(seg.tolist())
             else:

@@ -54,7 +54,7 @@ volatile uint8_t g_fifo_peak = 0;
 // Off-range watch feeding the bias supervisor. Set in the DRDY interrupt, consumed and cleared
 // by ads_bias_supervise(). 90% of full scale, compared against the raw code so the
 // interrupt does no floating-point work. Why a supervisor at all, and why the rail rather
-// than LOFF_STATP during a reading: software/firmware/bc_eye/README.md, "The bias supervisor".
+// than LOFF_STATP during a reading: software/firmware/bc_eye/REFERENCE.md, "The bias supervisor".
 // 35% of each channel's own full scale: the threshold at which a tapped channel is
 // treated as having no electrode on it. A fraction rather than a voltage, so the
 // comparison in the interrupt needs no per-channel gain arithmetic and stays integer.
@@ -73,7 +73,7 @@ volatile uint8_t g_fifo_peak = 0;
 // The honest limitation: a floating channel that happens to sit below 394 mV is missed.
 // Instantaneous level cannot fully separate the two - a connected electrode is defined by
 // a STABLE offset and low AC, not by a small offset - so this is a cheap approximation
-// that the interrupt can afford. README.md, "The off-range threshold".
+// that the interrupt can afford. REFERENCE.md, "The off-range threshold".
 constexpr int32_t ADS_OFFRANGE_RAW = 2936012;  // 0.35 * 8388607
 volatile uint8_t g_offrange_seen = 0;
 uint32_t g_bias_last_ms = 0;
@@ -89,7 +89,7 @@ uint32_t g_bias_bounce_until = 0;
 // SPIClass::beginTransaction is not re-entrant. A DRDY arriving inside a register write
 // therefore hangs loop() while USB carries on in its own interrupt, which is the failure
 // that looks like a live port and a dead console. Guard rather than stall: the lost
-// conversion is counted like any other miss. See README.md, "The console hang".
+// conversion is counted like any other miss. See REFERENCE.md, "The console hang".
 //
 // Only the main context writes this and only the handler reads it, so a plain increment is
 // safe without a critical section.
@@ -227,7 +227,7 @@ void ads_write_register(uint8_t reg, uint8_t value) {
 // The table holds the BOOT value of every register. After boot the bias tap set belongs to
 // the supervisor, so rewriting the table's value would put all four taps back on the chip
 // while g_bias_mask still said one - and apply_bias_mask() early-returns on an unchanged
-// value, so nothing would ever correct it. README.md, "The table is the boot value".
+// value, so nothing would ever correct it. REFERENCE.md, "The table is the boot value".
 static uint8_t live_value(const Ads1299Reg &rv) {
   if (rv.reg == REG_BIAS_SENSP || rv.reg == REG_BIAS_SENSN) {
     return g_bias_mask;
