@@ -394,7 +394,7 @@ def main():
         import calibrate
         secs = float(args[0]) if args else SEAT_S
         fd = calibrate.open_board()
-        cal, _ = calibrate.read_board_cal(fd)
+        cal, _ = calibrate.read_saved_cal()
         bias = bias_percent(fd)
         if not as_json:
             print(f"  watching for {secs:.0f} s. Eyes open, blink normally.")

@@ -196,5 +196,4 @@ void actuators_stones_all_off();
 const uint8_t *actuators_group_servos(ActGroup group, uint8_t *count);
 const char *actuators_group_name(ActGroup group);
 
-// Last I2C error, 0 if none. Wire's endTransmission() codes.
-uint8_t actuators_last_error();
+

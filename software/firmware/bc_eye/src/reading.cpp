@@ -89,12 +89,12 @@ void sample_imu() {
     return;
   }
   g_imu_last_ms = now;
-  Lsm6ds3Sample sample;
-  if (!lsm6ds3_read(&sample)) {
+  ImuSample sample;
+  if (!board_imu_read(&sample)) {
     return;
   }
   if (g_motion_target != nullptr) {
-    const double v = (double)lsm6ds3_movement_g(sample);
+    const double v = (double)imu_movement_g(sample);
     g_motion_target->sum += v;
     g_motion_target->sumsq += v * v;
     g_motion_target->n++;

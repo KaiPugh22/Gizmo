@@ -2,6 +2,169 @@
 // both want their pins at construction time.
 #include "board_drivers.h"
 
+#include <crown_log.h>
+#include <math.h>
+
+// ------------------------------------------------------------------------------- the IMU
+
+namespace {
+Adafruit_LSM6DS3TRC g_imu;
+bool g_imu_ready = false;
+}  // namespace
+
+bool board_imu_begin() {
+  pinMode(PIN_ACC_INT1, INPUT);
+  // begin_I2C() checks WHO_AM_I, resets the part and turns on block data update.
+  if (!g_imu.begin_I2C(LSM6DS3_ADDR, &Wire)) {
+    LOG("imu: no LSM6DS3TR-C at 0x%02X", LSM6DS3_ADDR);
+    return false;
+  }
+  g_imu.setAccelDataRate(LSM6DS_RATE_52_HZ);
+  g_imu.setAccelRange(LSM6DS_ACCEL_RANGE_2_G);
+  g_imu.setGyroDataRate(LSM6DS_RATE_52_HZ);
+  g_imu.setGyroRange(LSM6DS_GYRO_RANGE_250_DPS);
+  g_imu_ready = true;
+  LOG("imu: LSM6DS3TR-C at 0x%02X, 52 Hz, +/-2 g, +/-250 dps", LSM6DS3_ADDR);
+  return true;
+}
+
+bool board_imu_read(ImuSample *out) {
+  sensors_event_t accel, gyro, temp;
+  if (!g_imu_ready || !g_imu.getEvent(&accel, &gyro, &temp)) {
+    return false;
+  }
+  // Adafruit reports m/s^2 and rad/s; the reading thinks in g and degrees per second.
+  out->ax_g = accel.acceleration.x / SENSORS_GRAVITY_STANDARD;
+  out->ay_g = accel.acceleration.y / SENSORS_GRAVITY_STANDARD;
+  out->az_g = accel.acceleration.z / SENSORS_GRAVITY_STANDARD;
+  out->gx_dps = gyro.gyro.x / SENSORS_DPS_TO_RADS;
+  out->gy_dps = gyro.gyro.y / SENSORS_DPS_TO_RADS;
+  out->gz_dps = gyro.gyro.z / SENSORS_DPS_TO_RADS;
+  return true;
+}
+
+float imu_movement_g(const ImuSample &s) {
+  return fabsf(sqrtf(s.ax_g * s.ax_g + s.ay_g * s.ay_g + s.az_g * s.az_g) - 1.0f);
+}
+
+// ------------------------------------------------------------------------- the PCA9685
+
+namespace {
+
+constexpr uint16_t FULL_BIT = 0x1000;  // the full-on / full-off bit in LEDn_ON_H/OFF_H
+constexpr uint16_t PWM_STEPS = 4096;   // counts per frame
+
+Adafruit_PWMServoDriver g_pca(PCA9685_ADDR, Wire);
+bool g_pca_outputs_enabled = false;
+
+// Nine clocks with SDA released frees a part that is holding the line down mid-byte, which
+// a reset of the nRF alone cannot do. Runs before Wire claims the pins.
+void i2c_bus_clear() {
+  pinMode(PIN_I2C_SDA, INPUT);
+  pinMode(PIN_I2C_SCL, OUTPUT);
+  if (digitalRead(PIN_I2C_SDA) == HIGH) {
+    pinMode(PIN_I2C_SCL, INPUT);
+    return;  // the bus is free
+  }
+  LOG("i2c: SDA stuck low, clocking the bus");
+  for (uint8_t i = 0; i < 9 && digitalRead(PIN_I2C_SDA) == LOW; i++) {
+    digitalWrite(PIN_I2C_SCL, LOW);
+    delayMicroseconds(5);
+    digitalWrite(PIN_I2C_SCL, HIGH);
+    delayMicroseconds(5);
+  }
+  // Then a STOP: SDA rising while SCL is high.
+  pinMode(PIN_I2C_SDA, OUTPUT);
+  digitalWrite(PIN_I2C_SDA, LOW);
+  delayMicroseconds(5);
+  digitalWrite(PIN_I2C_SCL, HIGH);
+  delayMicroseconds(5);
+  pinMode(PIN_I2C_SDA, INPUT);
+  delayMicroseconds(5);
+  pinMode(PIN_I2C_SCL, INPUT);
+}
+
+bool write_channel(uint8_t channel, uint16_t on, uint16_t off) {
+  return g_pca.setPWM(channel, on, off) == 0;
+}
+
+// Reset, 50 Hz, then every channel full-off and READ BACK: a write that silently failed
+// here would be a servo twitching the moment the outputs go live.
+bool pca9685_setup() {
+  // General-call software reset: 0x06 to address 0x00 (PCA9685 datasheet 7.6). Adafruit's
+  // reset() only sets MODE1's RESTART bit, which is not the same thing.
+  Wire.beginTransmission(0x00);
+  Wire.write(0x06);
+  Wire.endTransmission();
+  delay(10);
+
+  if (!g_pca.begin()) {
+    LOG("pca9685: no answer at 0x%02X", PCA9685_ADDR);
+    return false;
+  }
+  g_pca.setOscillatorFrequency(25000000);
+  g_pca.setOutputMode(true);  // totem pole, which servo inputs want
+  g_pca.setPWMFreq((float)SERVO_FRAME_HZ);
+
+  for (uint8_t ch = 0; ch < 16; ch++) {
+    if (!write_channel(ch, 0, FULL_BIT)) {
+      LOG("pca9685: channel %u would not take full-off", ch);
+      return false;
+    }
+  }
+  for (uint8_t ch = 0; ch < 16; ch++) {
+    const uint16_t off = g_pca.getPWM(ch, true);
+    if ((off & FULL_BIT) == 0) {
+      LOG("pca9685: channel %u did not take full-off (OFF=0x%04X)", ch, off);
+      return false;
+    }
+  }
+  return true;
+}
+
+}  // namespace
+
+bool pca9685_begin() {
+  i2c_bus_clear();
+  Wire.begin();
+  Wire.setClock(400000);
+  return pca9685_setup();
+}
+
+bool pca9685_reinit() { return pca9685_setup(); }
+
+void pca9685_outputs_enable() {
+  digitalWrite(PIN_PWM_OE, LOW);
+  g_pca_outputs_enabled = true;
+}
+
+void pca9685_outputs_disable() {
+  digitalWrite(PIN_PWM_OE, HIGH);
+  g_pca_outputs_enabled = false;
+}
+
+bool pca9685_outputs_enabled() { return g_pca_outputs_enabled; }
+
+bool pca9685_channel_full_off(uint8_t channel) { return write_channel(channel, 0, FULL_BIT); }
+bool pca9685_channel_full_on(uint8_t channel) { return write_channel(channel, FULL_BIT, 0); }
+
+bool pca9685_channel_pulse(uint8_t channel, uint16_t width_counts) {
+  // Each channel's pulse starts at a different point in the frame (311 is coprime with
+  // 4096, so they spread out), so the servos' current draws do not all land at once.
+  const uint16_t on = (uint16_t)((channel * 311u) % PWM_STEPS);
+  const uint16_t off = (uint16_t)((on + width_counts) % PWM_STEPS);
+  return write_channel(channel, on, off);
+}
+
+uint16_t pca9685_angle_to_counts(int16_t degrees) {
+  degrees = constrain(degrees, 0, 180);
+  const uint32_t us = SERVO_MIN_US + ((uint32_t)(SERVO_MAX_US - SERVO_MIN_US) * degrees) / 180u;
+  const uint32_t frame_us = 1000000u / SERVO_FRAME_HZ;
+  return (uint16_t)((us * PWM_STEPS) / frame_us);
+}
+
+// ------------------------------------------------------------------- the panel's objects
+
 SPIClass board_epd_spi(NRF_SPIM1, PIN_SPI_EPD_MISO_PARK, PIN_SPI_EPD_SCK, PIN_SPI_EPD_MOSI);
 
 CrownEpdDisplay board_epd_display(

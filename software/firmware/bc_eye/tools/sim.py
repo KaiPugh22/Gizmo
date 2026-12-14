@@ -8,8 +8,8 @@ record - config.yaml and dsp_cards.cpp remain the authority.
 
     .venv/bin/python3 tools/sim.py [seconds]
 
-The thresholds it runs on are the BOARD's: it asks `tune` at the start and the numbers
-further down are only what it falls back to when the board does not answer. Its first
+The thresholds it runs on are the ones tools/calibrate.py saved (data/capture/
+calibration.json); the numbers further down are only what it falls back to without one. Its first
 twenty seconds double as the seat check, which picks the forehead channel and says
 whether this seat is the one the calibration was fitted on. docs/seat-check.md.
 
@@ -455,36 +455,23 @@ CAL_FIELDS = ("blink_band_lo_hz", "blink_band_hi_hz", "blink_k", "blink_refracto
               "frontal_primary")
 
 
-def read_board_cal(fd):
-    """Ask the board for its calibration. Returns (values, where it came from) or (None, why).
+def read_saved_cal():
+    """The calibration tools/calibrate.py saved. Returns (values, where from) or (None, why).
 
-    Until 2026-12-14 nothing read this: the calibration went into the board's flash and
-    this file carried on with the numbers typed above. docs/seat-check.md.
+    data/capture/calibration.json. Until 2026-12-14 this was asked of the board with
+    `tune`; the firmware never used it, so it now stays on the laptop.
     """
-    os.write(fd, b"tune\n")
-    text, t0 = "", time.time()
-    while time.time() - t0 < 1.5:
-        try:
-            c = os.read(fd, 8192)
-        except OSError:
-            c = b""
-        if c:
-            text += c.decode("utf-8", "replace")
-        else:
-            time.sleep(0.01)
-    vals = {}
-    for row in text.splitlines():
-        parts = row.strip().split()
-        if len(parts) == 2 and parts[0] in CAL_FIELDS:
-            try:
-                vals[parts[0]] = float(parts[1])
-            except ValueError:
-                pass
+    path = os.path.normpath(os.path.join(HERE, "..", "..", "..", "..", "data", "capture",
+                                         "calibration.json"))
+    try:
+        with open(path) as handle:
+            vals = dict(json.load(handle).get("values") or {})
+    except (OSError, ValueError):
+        return None, "nothing saved by tools/calibrate.py"
     missing = [k for k in CAL_FIELDS if k not in vals]
     if missing:
-        return None, f"the board did not give {', '.join(missing)}"
-    return vals, ("the set saved on the board" if "from flash" in text
-                  else "the board's compiled defaults - nothing is saved on it")
+        return None, f"the saved set has no {', '.join(missing)}"
+    return vals, "the set saved by tools/calibrate.py"
 
 
 def apply_cal(v):
@@ -757,7 +744,7 @@ def main():
                 cf.write(",".join(row) + "\n")
             sys.stdout.flush()
 
-    cal, cal_src = read_board_cal(fd)
+    cal, cal_src = read_saved_cal()
     if cal:
         apply_cal(cal)
     else:

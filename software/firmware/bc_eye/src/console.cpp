@@ -16,7 +16,6 @@
 
 #include "actuators.h"
 #include "board_drivers.h"  // and through it the drivers, the pin map and crown_epd
-#include "calibration.h"
 #include "config.h"
 #include "cards_display.h"
 #include "power.h"
@@ -65,7 +64,6 @@ void print_help() {
       "\ncommands\n"
       "  v                 V5 in mV, and the supply state\n"
       "  cal <mv>          suggest VBUS_SENSE_CAL_PPT against a measured V5\n"
-      "  tune [k [v]|save|reset]  per-placement thresholds in flash\n"
       "  reboot            restart the board\n"
       "  dfu               restart into the UF2 bootloader, for tools/flash.py\n"
       "  jog <servo> <deg> hold ONE servo at a raw angle, unclamped (bench); jog off | jog list\n"
@@ -89,6 +87,8 @@ void print_help() {
       "  wings assemble    the same, then HOLD all four powered at the folded ends\n"
       "                    for fitting horns and gears; `wings release` lets go\n"
       "  wings limits      each wing servo's ends, spread target and hard limits\n"
+      "  sweep wings|eye|all|off  servos end to end for ever, to watch a mechanism\n"
+      "  eye assemble      sweep the eye once, then hold it at the rest pose for fitting horns\n"
       "  eye <a> [<b> <c> <d>]  raw eye angles in plug order EYE_1..4, clamped to the limits\n"
       "  eye look <-1..1>  look to the wearer's left (-1) .. right (+1); up/down centred, lids open\n"
       "  eye centre        look ahead, up/down centred, lids open (the boot pose)\n"
@@ -141,58 +141,6 @@ void cmd_cal(const char *arg) {
   const long suggested = (measured * (long)VBUS_SENSE_CAL_PPT) / (long)reported;
   LOG("cal: reads %lu mV, you measured %ld mV -> set VBUS_SENSE_CAL_PPT = %ld",
       (unsigned long)reported, measured, suggested);
-}
-
-// The per-placement thresholds in flash. Deliberately not merged into `cal` above: that
-// one suggests a compile-time constant for a property of the board, these are runtime
-// values that change whenever the headband moves.
-//
-// `tune` alone prints them in the same "name value" form the host app parses, so a laptop
-// can read the board's current set, fit a new one and write it back without a second
-// format to keep in step.
-void cmd_tune(const char *arg) {
-  if (!*arg) {
-    cal_print();
-    return;
-  }
-  if (!strcmp(arg, "save")) {
-    LOG("tune: %s", cal_save() ? "saved - survives a power cycle" : "SAVE FAILED");
-    return;
-  }
-  if (!strcmp(arg, "reset")) {
-    cal_reset();
-    cal_print();
-    return;
-  }
-
-  // "<key> <value>". Split on the first space.
-  char key[32];
-  const char *sp = strchr(arg, ' ');
-  if (!sp) {
-    float v = 0;
-    if (cal_get(arg, &v)) {
-      LOG_RAW("%s %.4f\n", arg, (double)v);
-    } else {
-      LOG("tune: no field called '%s' - `tune` lists them", arg);
-    }
-    return;
-  }
-  size_t n = (size_t)(sp - arg);
-  if (n >= sizeof(key)) n = sizeof(key) - 1;
-  memcpy(key, arg, n);
-  key[n] = '\0';
-  while (*sp == ' ') sp++;
-
-  const float value = (float)atof(sp);
-  if (!cal_set(key, value)) {
-    // One message for both failures on purpose: the ranges are in calibration.cpp and
-    // repeating them here would be a second copy to get wrong.
-    LOG("tune: '%s' is not a field, or %s is outside its range", key, sp);
-    return;
-  }
-  float back = 0;
-  cal_get(key, &back);
-  LOG("tune: %s = %.4f (live only - `tune save` to keep it)", key, (double)back);
 }
 
 void cmd_registers() {
@@ -743,13 +691,13 @@ void cmd_lead_off() {
 }
 
 void cmd_imu() {
-  Lsm6ds3Sample sample;
-  if (!lsm6ds3_read(&sample)) {
+  ImuSample sample;
+  if (!board_imu_read(&sample)) {
     LOG("imu: read failed");
     return;
   }
   LOG("imu: %.3f %.3f %.3f g | movement %.3f g | INT1 %s", sample.ax_g, sample.ay_g,
-      sample.az_g, lsm6ds3_movement_g(sample), lsm6ds3_int1_asserted() ? "high" : "low");
+      sample.az_g, imu_movement_g(sample), digitalRead(PIN_ACC_INT1) ? "high" : "low");
 }
 
 void cmd_move(ActGroup group, const char *args) {
@@ -943,6 +891,117 @@ void cmd_wings(const char *args) {
   } else {
     LOG("wings: refused");
   }
+}
+
+// ------------------------------------------------------------------ bench servo sweeps
+//
+// For watching a mechanism move with nobody typing: `sweep wings|eye|all` drives every
+// servo in the group from one end of its limits to the other and back, for ever;
+// `eye assemble` sweeps the eye once and then holds it at the rest pose, the angle the
+// horns go on at; `sweep off` stops either and brings the rail down. Everything goes
+// through power_actuators_enable() and actuators_move(), so the boot hold-off, the V5
+// floor and the phase rules still apply, and nothing moves outside IDLE.
+//
+// On a charger or the power bank there is no laptop to type into. Build with
+// BENCH_SWEEP_AT_BOOT set to a SweepMode number and the sweep starts from boot instead:
+//   PLATFORMIO_BUILD_FLAGS=-DBENCH_SWEEP_AT_BOOT=4 pio run -e bc_eye_debug -t upload
+
+#ifndef BENCH_SWEEP_AT_BOOT
+#define BENCH_SWEEP_AT_BOOT 0
+#endif
+
+enum SweepMode : uint8_t {
+  SWEEP_OFF = 0,
+  SWEEP_WINGS,         // 1: both wing swings end to end
+  SWEEP_EYE,           // 2: all four eye servos end to end
+  SWEEP_ALL,           // 3: wings, then eye, then both back
+  SWEEP_EYE_ASSEMBLY,  // 4: the eye once end to end, then held at the rest pose
+};
+
+constexpr uint32_t SWEEP_STEP_MS = 700;  // a pause at each end, long enough to see
+
+SweepMode g_sweep = (SweepMode)BENCH_SWEEP_AT_BOOT;
+uint8_t g_sweep_step = 0;
+uint32_t g_sweep_next_ms = 0;
+
+void start_sweep(SweepMode mode) {
+  g_sweep = mode;
+  g_sweep_step = 0;
+  g_sweep_next_ms = millis();
+}
+
+// Motion stops first, then the outputs, then the rail: the same order as everywhere else.
+void stop_sweep() {
+  g_sweep = SWEEP_OFF;
+  wait_for_motion();
+  actuators_release_all();
+  actuators_outputs_disable();
+  power_actuators_disable(false);
+  LOG("sweep: off, rail down");
+}
+
+// Every servo of `group` to one end (0) or the other (180); actuators_move() clamps each
+// request to that servo's own limits.
+void move_group_to_end(ActGroup group, bool high_end) {
+  uint8_t count = 0;
+  actuators_group_servos(group, &count);
+  int16_t angles[8];
+  for (uint8_t i = 0; i < count && i < 8; i++) angles[i] = high_end ? 180 : 0;
+  actuators_move(group, g_phase, angles, count);
+}
+
+// Called every loop pass from console_tick(). Does nothing unless a sweep is running.
+void sweep_tick() {
+  if (g_sweep == SWEEP_OFF || (int32_t)(millis() - g_sweep_next_ms) < 0) return;
+  if (g_phase != PHASE_IDLE) {
+    g_sweep = SWEEP_OFF;  // a reading has started: it brought the rail down itself
+    LOG("sweep: stopped - the crown is in %s", phase_name(g_phase));
+    return;
+  }
+  if (power_fault() != POWER_FAULT_NONE) return;
+  if (actuators_motion_in_progress()) return;  // each step waits for the last to finish
+  if (!power_actuators_enabled()) {
+    if (!power_actuators_enable(g_phase)) {
+      g_sweep_next_ms = millis() + 500;  // V5 has not settled yet: try again shortly
+      return;
+    }
+    actuators_outputs_enable();
+  }
+
+  if (g_sweep == SWEEP_EYE_ASSEMBLY) {
+    if (g_sweep_step < 2) {  // once to each end, so you can see it is alive
+      move_group_to_end(ACT_GROUP_EYE, g_sweep_step == 1);
+      g_sweep_step++;
+      g_sweep_next_ms = millis() + SWEEP_STEP_MS;
+    } else {  // then the rest pose, re-sent so the servos stay stiff while horns go on
+      if (actuators_eye_pose(actuators_eye_rest_pose(), g_phase) && g_sweep_step == 2) {
+        LOG("sweep: eye at its assembly angles (rest pose), held");
+        g_sweep_step = 3;
+      }
+      g_sweep_next_ms = millis();
+    }
+    return;
+  }
+
+  // Wings and eye never move together, so SWEEP_ALL takes them in turn.
+  ActGroup group = ACT_GROUP_WINGS;
+  bool high_end = (g_sweep_step & 1) != 0;
+  if (g_sweep == SWEEP_EYE) group = ACT_GROUP_EYE;
+  if (g_sweep == SWEEP_ALL) {
+    group = (g_sweep_step & 1) ? ACT_GROUP_EYE : ACT_GROUP_WINGS;
+    high_end = (g_sweep_step & 2) != 0;
+  }
+  move_group_to_end(group, high_end);
+  g_sweep_step = (uint8_t)((g_sweep_step + 1) & 3);
+  g_sweep_next_ms = millis() + SWEEP_STEP_MS;
+}
+
+void cmd_sweep(const char *args) {
+  if (!strcmp(args, "off")) stop_sweep();
+  else if (!strcmp(args, "wings")) start_sweep(SWEEP_WINGS);
+  else if (!strcmp(args, "eye")) start_sweep(SWEEP_EYE);
+  else if (!strcmp(args, "all")) start_sweep(SWEEP_ALL);
+  else LOG("sweep: wings | eye | all | off");
 }
 
 void cmd_stone(const char *args) {
@@ -1397,22 +1456,19 @@ void handle_line(char *line) {
   if (!strcmp(line, "?") || !strcmp(line, "help")) print_help();
   else if (!strcmp(line, "v")) cmd_supply();
   else if (!strcmp(line, "cal")) cmd_cal(arg);
-  else if (!strcmp(line, "tune")) cmd_tune(arg);
   // What is actually running, on demand. The boot banner says the same thing, but it is
   // printed before the host can open the port and is therefore unreadable in practice -
   // which made "did the upload take?" unanswerable. software/utilities/flash.py asks this instead.
   else if (!strcmp(line, "ver"))
     LOG("ver: built " __DATE__ " " __TIME__ " | pins " BOARD_PINS_ALLOC_SHA256);
-  // Here because verifying that a saved calibration survives a restart otherwise means
-  // unplugging the board, and a test that needs hands is a test that gets skipped.
   else if (!strcmp(line, "reboot")) {
     LOG("reboot: restarting");
     delay(50);  // let the line reach the host before the port disappears
     NVIC_SystemReset();
   }
   else if (!strcmp(line, "id"))
-    LOG("ads ID 0x%02X | imu WHO_AM_I 0x%02X | pca9685 %s", ads_read_register(0x00),
-        lsm6ds3_who_am_i(), g_found.pca9685 ? "ok" : "absent");
+    LOG("ads ID 0x%02X | imu %s | pca9685 %s", ads_read_register(0x00),
+        g_found.imu ? "ok" : "absent", g_found.pca9685 ? "ok" : "absent");
   else if (!strcmp(line, "reg")) cmd_registers();
   else if (!strcmp(line, "self")) cmd_self_test();
   else if (!strcmp(line, "stream")) cmd_stream(arg);
@@ -1444,11 +1500,13 @@ void handle_line(char *line) {
     }
   } else if (!strcmp(line, "wing")) cmd_move(ACT_GROUP_WINGS, arg);
   else if (!strcmp(line, "wings")) cmd_wings(arg);
+  else if (!strcmp(line, "eye") && !strcmp(arg, "assemble")) start_sweep(SWEEP_EYE_ASSEMBLY);
   else if (!strcmp(line, "eye")) cmd_eye(arg);
   else if (!strcmp(line, "stone")) cmd_stone(arg);
   else if (!strcmp(line, "epd") && !strncmp(arg, "probe", 5)) cmd_epd_probe(strstr(arg, "swap") != nullptr);
   else if (!strcmp(line, "epd") && !strncmp(arg, "swap", 4)) cmd_epd_swap(strstr(arg, "off") == nullptr);
   else if (!strcmp(line, "dfu")) cmd_dfu();
+  else if (!strcmp(line, "sweep")) cmd_sweep(arg);
   else if (!strcmp(line, "jog")) cmd_jog(arg);
   else if (!strcmp(line, "card")) cmd_card(arg);
   else if (!strcmp(line, "deal")) cmd_deal(arg);
@@ -1487,6 +1545,9 @@ void read_port() {
 
 void console_begin() { print_help(); }
 
-void console_tick() { read_port(); }
+void console_tick() {
+  read_port();
+  sweep_tick();
+}
 
 #endif  // BRINGUP_CONSOLE

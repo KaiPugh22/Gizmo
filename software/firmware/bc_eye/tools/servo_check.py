@@ -6,7 +6,7 @@
     python3 software/firmware/bc_eye/tools/servo_check.py --no-check      home only
 
 Start it before or after plugging in: it waits for the board. Needs the bench build
-(`bc_eye`, the one with the console), not `bc_eye_worn`.
+(`bc_eye_debug`, the one with the console), not the crown build `bc_eye`.
 
 What it does, all through the console's own commands, so every firmware limit and clamp
 still applies:
@@ -94,7 +94,7 @@ def wait_for_board():
         if m:
             print(f"BC-EYE firmware built {m.group(1)}")
             return board
-    sys.exit("No answer to `ver` in 25 s. Is `bc_eye_worn` flashed (no console)? See docs/flashing.md.")
+    sys.exit("No answer to `ver` in 25 s. Is the crown build `bc_eye` flashed (no console)? See docs/flashing.md.")
 
 
 def eye_plugs(board):

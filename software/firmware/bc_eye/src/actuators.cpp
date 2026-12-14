@@ -7,7 +7,7 @@
 #include "board_drivers.h"
 #include "config.h"
 
-// The PCA9685 itself is lib/pca9685, and the two servos on nRF pins (the fans) are lib/pin_servo. What is
+// The PCA9685 itself is in board_drivers.cpp, and the two servos on nRF pins (the fans) are lib/pin_servo. What is
 // left here is the part that is the crown's and not the parts': which channel is which limb, how many may
 // start at once, and when anything is allowed to move at all.
 
@@ -237,7 +237,7 @@ bool actuators_begin() {
   if (!pin_servo_begin(board_pin_servo_config())) {  // the fan pins low first: they have no OE of their own
     LOG("pin_servo: no free PWM module for every fan - those fans will not move");
   }
-  g_pca_ok = pca9685_begin(board_pca9685_config());
+  g_pca_ok = pca9685_begin();
   return g_pca_ok;
 }
 
@@ -261,7 +261,6 @@ void actuators_outputs_disable() {
   pin_servo_all_stop();  // the fans have no OE: stop their pulses at once and hold the pins low
 }
 bool actuators_outputs_enabled() { return pca9685_outputs_enabled(); }
-uint8_t actuators_last_error() { return pca9685_last_error(); }
 
 const uint8_t *actuators_group_servos(ActGroup group, uint8_t *count) {
   if (group == ACT_GROUP_WINGS) {

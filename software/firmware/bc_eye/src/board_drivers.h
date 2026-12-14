@@ -9,26 +9,34 @@
 // changes. Nothing under lib/ should need to.
 #pragma once
 
+#include <Adafruit_LSM6DS3TRC.h>
+#include <Adafruit_PWMServoDriver.h>
 #include <Wire.h>
 #include <ads1299.h>
 #include <crown_epd.h>
-#include <lsm6ds3.h>
-#include <pca9685.h>
 #include <pin_servo.h>
 
 #include "board_pins.h"
 #include "config.h"
 
-// U16, an LSM6DS3TR-C at 0x6A on the main I2C bus. Its CS is tied high to 3V3_MCU in
-// copper, which is what puts it in I2C mode.
-inline Lsm6ds3Config board_imu_config() {
-  Lsm6ds3Config config;
-  config.address = LSM6DS3_ADDR;
-  config.who_am_i = LSM6DS3_WHO_AM_I_VALUE;
-  config.int1_pin = PIN_ACC_INT1;
-  config.wire = &Wire;
-  return config;
-}
+// U16, an LSM6DS3TR-C at 0x6A on the main I2C bus, driven by Adafruit's LSM6DS library.
+// Its CS is tied high to 3V3_MCU in copper, which is what puts it in I2C mode.
+//
+// One sample of head movement, in the units the reading uses.
+struct ImuSample {
+  float ax_g, ay_g, az_g;        // acceleration, in g (1 g is gravity)
+  float gx_dps, gy_dps, gz_dps;  // rotation, degrees per second
+};
+
+// Finds the IMU and sets it up for slow postural movement: 52 Hz, +/-2 g, +/-250 dps.
+// False if nothing answers at LSM6DS3_ADDR.
+bool board_imu_begin();
+
+// Reads one sample. False if the IMU did not start or the read failed.
+bool board_imu_read(ImuSample *out);
+
+// How far the acceleration's size is from 1 g: zero when the head is perfectly still.
+float imu_movement_g(const ImuSample &sample);
 
 // The panel's own SPIM and the GxEPD2 object for it. SPIM1 is free on this board (netlist
 // section 5), which keeps the panel off SPIM3 - erratum 198 - and off SPIM0, whose
@@ -52,21 +60,31 @@ inline EpdConfig board_epd_config() {
   return config;
 }
 
-// U22, a PCA9685 at 0x40 on the same I2C bus, running the five servos and four stones.
+// U22, a PCA9685 at PCA9685_ADDR on the same I2C bus: the eye and wing-swing servos and
+// the four stones. Adafruit's PWM Servo Driver library does the register work. The board's
+// boot rules (netlist section 3) add three steps that library does not have, so they are
+// in pca9685_begin(): free a stuck bus, reset the part, and prove every channel is off
+// before the outputs can ever be enabled.
+//
 // PWM_OE's direction is set by power.cpp, which owns the hard kill and puts the pin high
-// before anything else runs; this driver only drives it.
-inline Pca9685Config board_pca9685_config() {
-  Pca9685Config config;
-  config.address = PCA9685_ADDR;
-  config.wire = &Wire;
-  config.sda_pin = PIN_I2C_SDA;
-  config.scl_pin = PIN_I2C_SCL;
-  config.oe_pin = PIN_PWM_OE;
-  config.frame_hz = SERVO_FRAME_HZ;
-  config.servo_min_us = SERVO_MIN_US;
-  config.servo_max_us = SERVO_MAX_US;
-  return config;
-}
+// before anything else runs; these functions only drive it.
+
+// Bus clear, general-call reset, 50 Hz frames, every channel full-off and read back.
+// False if the part does not answer or a channel will not stay off.
+bool pca9685_begin();
+// The same again after a brownout, which can leave the part holding old outputs.
+bool pca9685_reinit();
+
+void pca9685_outputs_enable();   // OE low: the channels drive their pins
+void pca9685_outputs_disable();  // OE high: every output off at once (the hard kill)
+bool pca9685_outputs_enabled();
+
+bool pca9685_channel_full_off(uint8_t channel);  // a limp servo, or a dark stone
+bool pca9685_channel_full_on(uint8_t channel);   // a lit stone
+// A servo pulse `width_counts` long (of 4096 per frame).
+bool pca9685_channel_pulse(uint8_t channel, uint16_t width_counts);
+// The pulse length for a servo angle, 0 to 180 degrees, from SERVO_MIN_US..SERVO_MAX_US.
+uint16_t pca9685_angle_to_counts(int16_t degrees);
 
 // The two wing fan servos, straight off the nRF on J18's spare ports (Kai, 2026-12-14): rev1 does not bring
 // U22's LED10/LED11 out, and J18 pins 9 and 10 beat a wire soldered to a TSSOP leg. Index 0 is the right fan

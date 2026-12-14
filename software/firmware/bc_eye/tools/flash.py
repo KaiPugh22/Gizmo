@@ -2,9 +2,8 @@
 """Program BC-EYE over USB, and prove the new firmware is actually running.
 
 This is the thing behind "BC-EYE Flash.app". It builds, uploads over the UF2 bootloader's
-serial DFU, waits for the board to come back, and then checks two things that an upload
-tool normally leaves you to assume: that the build timestamp in the boot banner actually
-changed, and that the saved calibration is still there.
+serial DFU, waits for the board to come back, and then checks what an upload tool normally leaves you to assume: that the build timestamp in the
+boot banner actually changed.
 
 Stdlib only, on purpose. tools/calibrate.py needs numpy and scipy from .venv; this one
 must keep working when that environment is the thing that is broken, because the way out
@@ -14,12 +13,12 @@ The one thing to understand before using it: BC-EYE HAS NO RESET BUTTON. Uploads
 touching the running application's USB serial port at 1200 baud, which makes it jump to
 the bootloader. An application that does not bring USB up cannot be touched, so there is
 nothing to jump from - and getting back into the bootloader then needs a jumper from J18
-pin 10 to pin 6, fitted with USB unplugged. `bc_eye_worn` is exactly such an application.
+pin 10 to pin 6, fitted with USB unplugged. `bc_eye` (the crown build) is exactly such an application.
 flash.py therefore treats it as a one-way door and says so before doing it, rather than
 after. See docs/flashing.md.
 
     python3 tools/flash.py                 pick an environment, build, upload, verify
-    python3 tools/flash.py --env bc_eye    skip the menu
+    python3 tools/flash.py --env bc_eye_debug    skip the menu
     python3 tools/flash.py --build-only    compile and report size, upload nothing
     python3 tools/flash.py --verify        just report what is on the board now
     python3 tools/flash.py --yes           do not ask (refuses one-way doors anyway)
@@ -51,52 +50,20 @@ PIO_CANDIDATES = [
 # between you and the flash after it.
 ENVIRONMENTS = [
     {
-        "name": "bc_eye",
-        "title": "Bench console",
+        "name": "bc_eye_debug",
+        "title": "Debug (bench console)",
         "usb": True,
-        "note": "USB console on, `tune` and `read` work, uploads over USB afterwards.",
+        "note": "USB console on: `read`, the servo sweeps, the assembly holds; uploads over USB afterwards.",
     },
     {
-        "name": "bc_eye_worn",
-        "title": "Worn",
+        "name": "bc_eye",
+        "title": "Crown (worn)",
         "usb": False,
-        "note": "No console and NO USB - this is what goes on a head.",
+        "note": "No console and NO USB - this is what goes on a head. Starts readings by itself.",
         "danger": (
             "This build never brings USB up, and BC-EYE has no reset button. After it,\n"
             "       the next upload needs a jumper from J18 pin 10 to pin 6 fitted with\n"
             "       USB UNPLUGGED, then USB plugged back in, to reach the bootloader."
-        ),
-    },
-    {
-        "name": "bc_eye_servo_sweep",
-        "title": "Servo sweep",
-        "usb": True,
-        "note": "Bench rig: drives one servo between two angles for ever, from boot.",
-        "danger": (
-            "This moves a servo continuously from the moment it powers on, with no\n"
-            "       console needed to start it. Never put it on a head, and keep the\n"
-            "       mechanism clear before plugging in."
-        ),
-    },
-    {
-        "name": "bc_eye_servo_all",
-        "title": "Every servo sweep",
-        "usb": True,
-        "note": "Bench rig: every servo channel end to end for ever, from boot. Servos off the mechanism.",
-        "danger": (
-            "This moves every servo channel to its limits continuously from the moment\n"
-            "       it powers on. Only with servos off the mechanism. `bc_eye` puts the\n"
-            "       console build back."
-        ),
-    },
-    {
-        "name": "bc_eye_eye_assembly",
-        "title": "Eye assembly",
-        "usb": True,
-        "note": "Bench rig: at boot the eye sweeps once inside its limits, then is held stiff at 90 for fitting.",
-        "danger": (
-            "This moves the eye servos from the moment it powers on and keeps them\n"
-            "       powered. For fitting the eye only; flash `bc_eye` back once it is assembled."
         ),
     },
 ]
@@ -218,8 +185,6 @@ def read_board(settle=0.0, wait_s=0.0, port_wait_s=None):
             text += drain(fd, 1.2)
             if re.search(r"ver: built ", text) or time.time() >= deadline:
                 break
-        os.write(fd, b"tune\n")
-        text += drain(fd, 1.5)
     except (OSError, termios.error):
         return None
     finally:
@@ -239,20 +204,10 @@ def parse_board(text):
         match = re.search(r"BC-EYE, built (.+)", text)
     if match:
         built = match.group(1).strip()
-    cal = {}
-    for row in text.splitlines():
-        parts = row.strip().split()
-        if len(parts) == 2:
-            try:
-                cal[parts[0]] = float(parts[1])
-            except ValueError:
-                pass
-    return {
-        "built": built,
-        "cal": cal,
-        "cal_from_flash": "cal: loaded from flash" in text or "cal: from flash" in text,
-        "raw": text,
-    }
+    # The firmware has kept no calibration since 2026-12-14 (tools/calibrate.py saves it
+    # on the laptop now). The two keys stay, empty, because the Mac app's JSON decoder
+    # expects them.
+    return {"built": built, "cal": {}, "cal_from_flash": False, "raw": text}
 
 
 # ------------------------------------------------------------------ build and upload
@@ -375,11 +330,6 @@ def show_board(label, info):
         print(f"  {label}: no USB console (a worn build, or nothing plugged in)")
         return
     print(f"  {label}: built {info['built'] or 'unknown'}")
-    if info["cal"]:
-        src = "saved set from flash" if info["cal_from_flash"] else "compiled defaults"
-        keys = ("blink_k", "eyes_quiet_uv", "frontal_primary")
-        bits = ", ".join(f"{k}={info['cal'][k]:g}" for k in keys if k in info["cal"])
-        print(f"           calibration: {src}" + (f" ({bits})" if bits else ""))
 
 
 def pick_environment():
@@ -490,7 +440,7 @@ def main():
             return
         if info is None:
             print("\n  No USB console. Either nothing is plugged in, or the board is")
-            print("  running a build with USB off (bc_eye_worn).\n")
+            print("  running a build with USB off (bc_eye, the crown build).\n")
             sys.exit(1)
         show_board("on the board", info)
         if not info["built"]:
@@ -609,18 +559,6 @@ def main():
             print(f"\n  Firmware is running (built {after['built']}), but the compiled")
             print("  image could not be read to check it is the right one.")
 
-    if after["cal_from_flash"]:
-        print("  The saved calibration survived, as it should - the blob lives above the")
-        print("  application and an upload does not touch it.")
-    elif before and before["cal_from_flash"]:
-        # The case that actually matters: it HAD a saved set and now does not. A bumped
-        # CAL_VERSION or a changed struct layout does exactly this, by design.
-        print("\n  WARNING: this board had a saved calibration before the flash and is")
-        print("  now on compiled defaults. The blob was rejected - a changed Calibration")
-        print("  layout or a bumped CAL_VERSION does precisely that. Re-run the")
-        print("  calibration app.")
-    elif after["cal"]:
-        print("  Calibration: compiled defaults, same as before the flash.")
     print()
 
 

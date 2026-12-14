@@ -2,13 +2,12 @@
 """Calibrate BC-EYE end to end, and leave the result on the board.
 
 This is the thing behind "BC-EYE Calibrate.app". One run: it finds the board, checks the
-electrodes are actually making contact, records two labelled captures, fits the
-per-placement thresholds from them, writes them into the board's flash and reads them
-back to prove they took.
+electrodes are actually making contact, records two labelled captures, and fits the
+per-placement thresholds from them.
 
-Why it has to end on the BOARD and not in a file on the laptop: the crown runs off a
-power bank. Whatever it needs in order to know a blink from a closure has to be in its
-own flash before the laptop goes away. See src/calibration.h.
+The fitted set is saved on the laptop, in data/capture/calibration.json, where
+tools/sim.py and tools/seat.py read it. (Until 2026-12-14 it was written into the board's
+flash, but the firmware never used it.)
 
 When it has to be re-run: not every time the crown comes off. The closure thresholds
 are fitted over EVERY labelled capture on record, not the newest alone, and a set fitted
@@ -25,9 +24,9 @@ Run from software/firmware/bc_eye:
     .venv/bin/python3 tools/calibrate.py --fit-only   re-fit the captures on record, do not record
     .venv/bin/python3 tools/calibrate.py --newest-only  fit the newest capture alone, as it used to
     .venv/bin/python3 tools/calibrate.py --since 20261211  leave older captures out of the fit
-    .venv/bin/python3 tools/calibrate.py --read       just print what the board currently holds
-    .venv/bin/python3 tools/calibrate.py --reset      put the board back on compiled defaults
-    .venv/bin/python3 tools/calibrate.py --yes        do not ask before writing
+    .venv/bin/python3 tools/calibrate.py --read       just print the saved set
+    .venv/bin/python3 tools/calibrate.py --reset      delete the saved set (back to defaults)
+    .venv/bin/python3 tools/calibrate.py --yes        do not ask before saving
 """
 
 import glob
@@ -98,42 +97,26 @@ def ask(fd, line, secs=1.2):
     return drain(fd, secs)
 
 
-def read_board_cal(fd):
-    """Parse `tune` into a dict, plus whether it came from flash."""
-    text = ask(fd, "tune", 1.5)
-    vals, from_flash = {}, "from flash" in text
-    for row in text.splitlines():
-        parts = row.strip().split()
-        if len(parts) == 2:
-            try:
-                vals[parts[0]] = float(parts[1])
-            except ValueError:
-                pass
-    return vals, from_flash
+# ------------------------------------------------------------------ the saved set
+#
+# Until 2026-12-14 the fitted set was written into the board's flash with `tune`. The
+# firmware never read it - only these laptop tools did - so it now stays on the laptop,
+# beside the captures it was fitted from.
+CAL_FILE = os.path.join(fitmod.CAPTURE, "calibration.json")
 
 
-def write_board_cal(fd, values):
-    """Set each field, save, then read back and compare. Returns the mismatches."""
-    for key, val in values.items():
-        reply = ask(fd, f"tune {key} {val:g}", 0.7)
-        if "is not a field" in reply or "outside its range" in reply:
-            print(f"  REFUSED  {key} = {val:g}")
-            print(f"           {reply.strip().splitlines()[-1]}")
-            return None
-    save = ask(fd, "tune save", 2.0)
-    if "saved" not in save or "FAILED" in save:
-        print(f"  save failed: {save.strip()}")
-        return None
-    # Read back rather than trust the acknowledgement. The point of the whole exercise is
-    # that these numbers are there after the laptop goes away, and the only evidence for
-    # that is the board saying them back.
-    back, from_flash = read_board_cal(fd)
-    bad = []
-    for key, val in values.items():
-        got = back.get(key)
-        if got is None or abs(got - val) > max(1e-3, abs(val) * 1e-4):
-            bad.append((key, val, got))
-    return {"mismatches": bad, "from_flash": from_flash, "read_back": back}
+def read_saved_cal():
+    """The saved set as a dict, and whether there is one ({} and False if not)."""
+    try:
+        with open(CAL_FILE) as handle:
+            return dict(json.load(handle).get("values") or {}), True
+    except (OSError, ValueError):
+        return {}, False
+
+
+def save_cal(values, report=None, current=None):
+    os.makedirs(os.path.dirname(CAL_FILE), exist_ok=True)
+    write_fit_file(CAL_FILE, values, report or {}, current or {})
 
 
 # ------------------------------------------------------------------ contact check
@@ -361,42 +344,28 @@ def main():
         values = saved.get("values") or {}
         if not values:
             sys.exit("\n  That fit file has no values in it.\n")
-        fd = open_board()
-        current, _ = read_board_cal(fd)
+        current, _ = read_saved_cal()
         show_diff(current, values)
-        print("\n  writing...")
-        result = write_board_cal(fd, values)
-        os.close(fd)
-        if result is None:
-            sys.exit("\n  WRITE FAILED. The board is on whatever it had before.\n")
-        if result["mismatches"]:
-            print("\n  WROTE, BUT THE BOARD READ BACK SOMETHING ELSE:")
-            for key, want, got in result["mismatches"]:
-                print(f"    {key}: asked {want:g}, board says "
-                      f"{'nothing' if got is None else f'{got:g}'}")
-            sys.exit(1)
-        print(f"  saved and read back, {len(values)} fields, "
-              f"{'from flash' if result['from_flash'] else 'NOT marked as from flash'}")
-        print("\n  Done. It survives a power cycle.\n")
+        save_cal(values, saved.get("report"), current)
+        print(f"\n  Saved, {len(values)} fields, to {CAL_FILE}.\n")
         return
 
     print("\n  BC-EYE calibration")
     print("  " + "-" * 60)
 
     if "--read" in flags:
-        fd = open_board()
-        vals, from_flash = read_board_cal(fd)
-        os.close(fd)
-        print(f"\n  the board holds {'a SAVED set' if from_flash else 'COMPILED DEFAULTS'}")
+        vals, saved = read_saved_cal()
+        print(f"\n  {CAL_FILE}: " + ("the saved set" if saved
+                                     else "nothing saved - the tools use their own defaults"))
         for key in ORDER:
             if key in vals:
                 print(f"    {key:22s} {vals[key]:g}")
         return
 
     if "--reset" in flags:
-        fd = open_board()
-        print(ask(fd, "tune reset", 2.0).strip())
-        os.close(fd)
+        if os.path.exists(CAL_FILE):
+            os.remove(CAL_FILE)
+        print("  removed the saved set - the tools are back on their own defaults")
         return
 
     eyecal = gazecal = None
@@ -460,53 +429,35 @@ def main():
                   f"{anchor['blink_rate_per_min']:.0f} a minute")
 
     if not values:
-        sys.exit("\n  nothing could be fitted. The board was not changed.\n")
+        sys.exit("\n  nothing could be fitted. The saved set was not changed.\n")
 
+    current, _ = read_saved_cal()
     if fit_to:
-        fd = open_board()
-        current, _ = read_board_cal(fd)
-        os.close(fd)
         keep_anchor(current)
         show_diff(current, values)
         write_fit_file(fit_to, values, report, current)
         print(f"\n  Fitted, and written to {fit_to}.")
-        print("  NOTHING was written to the board - that is a separate step.\n")
+        print("  The saved set was NOT changed - that is a separate step (--apply-from).\n")
         return
 
-    fd = open_board()
-    current, from_flash = read_board_cal(fd)
     keep_anchor(current)
     changed = show_diff(current, values)
     if not changed:
-        print("\n  The board already holds this. Nothing to write.")
-        os.close(fd)
+        print("\n  This is already the saved set. Nothing to write.")
         return
 
     if "--yes" not in flags:
-        print("\n  Write this to the board's flash? [Y/n] ", end="", flush=True)
+        print(f"\n  Save this as {CAL_FILE}? [Y/n] ", end="", flush=True)
         try:
             answer = input().strip().lower()
         except EOFError:
             answer = "n"
         if answer and not answer.startswith("y"):
             print(f"  Left alone. The captures are in {fitmod.CAPTURE} if you want to re-fit.")
-            os.close(fd)
             return
 
-    print("\n  writing...")
-    result = write_board_cal(fd, values)
-    os.close(fd)
-    if result is None:
-        sys.exit("\n  WRITE FAILED. The board is on whatever it had before.\n")
-    if result["mismatches"]:
-        print("\n  WROTE, BUT THE BOARD READ BACK SOMETHING ELSE:")
-        for key, want, got in result["mismatches"]:
-            print(f"    {key}: asked {want:g}, board says "
-                  f"{'nothing' if got is None else f'{got:g}'}")
-        sys.exit(1)
-    print(f"  saved and read back, {len(values)} fields, "
-          f"{'from flash' if result['from_flash'] else 'NOT marked as from flash'}")
-    print("\n  Done. It survives a power cycle, so the crown can run off the power bank.")
+    save_cal(values, report, current)
+    print(f"\n  Saved, {len(values)} fields, to {CAL_FILE}.")
     print("  After the crown comes off and goes back on: tools/seat.py, twenty seconds.\n")
 
 

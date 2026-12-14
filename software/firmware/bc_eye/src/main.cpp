@@ -24,7 +24,6 @@
 #include "actuators.h"
 #include "board_drivers.h"
 #include "board_pins.h"
-#include "calibration.h"
 #include "config.h"
 #include "console.h"
 #include "phase.h"
@@ -53,11 +52,6 @@ void epd_busy_tick() {
 // --------------------------------------------------------------------------- boot
 
 void boot_sequence() {
-  // 0. The saved per-placement calibration, before anything that reads it. Touches only
-  //    the internal filesystem, so it cannot interfere with the supply order below, and
-  //    it must come first because reading_begin() in step 6 takes its thresholds from it.
-  cal_begin();
-
   // 1. The two gates, taken over from their pull resistors. Nothing else may come first.
   power_begin();
   // So a sag guard or a fault cuts the pulses through the actuator module rather than
@@ -70,12 +64,11 @@ void boot_sequence() {
   //    exists, which is the point of doing it now. Its outputs stay disabled.
   g_found.pca9685 = actuators_begin();
   if (!g_found.pca9685) {
-    LOG("boot: PCA9685 did not initialise (I2C error %u) - actuators stay dead",
-        actuators_last_error());
+    LOG("boot: PCA9685 did not initialise - actuators stay dead");
   }
 
   // 3. The IMU shares that bus.
-  g_found.imu = lsm6ds3_begin(board_imu_config());
+  g_found.imu = board_imu_begin();
 
   // 4. The panel's bus. The panel itself stays in reset.
   epd_begin(board_epd_config());
@@ -259,80 +252,6 @@ bool request_reading_start() {
 
 void request_reading_stop(const char *why) { g_stop_reason = why; }
 
-#if BENCH_SERVO_SWEEP
-// Bench only, and its own build env so it cannot reach a worn crown. Drives one servo
-// between two angles for ever, which is the only way to watch a mechanism on a supply that
-// has power but no console - a USB-C charger, or the powerbank. Everything that protects
-// the rail still applies: it goes through power_actuators_enable (so the boot hold-off and
-// the V5 floor are respected) and through actuators_move (so a fault phase refuses it).
-// docs/handoff.md, "Bench servo sweep".
-void bench_sweep_tick() {
-  static uint32_t next_ms = 0;
-  static bool at_high = false;
-  if ((int32_t)(millis() - next_ms) < 0) {
-    return;
-  }
-  if (power_fault() != POWER_FAULT_NONE) {
-    return;  // the guard has latched; hammering it would only hide why
-  }
-  if (!power_actuators_enabled()) {
-    if (!power_actuators_enable(g_phase)) {
-      next_ms = millis() + 500;  // V5 has not settled yet: try again shortly
-      return;
-    }
-    actuators_outputs_enable();
-  }
-#if BENCH_SWEEP_GROUP == 3
-  // The eye assembly build: once from boot, every eye servo to one end of its clamp and to the other, so you can
-  // see it has done something, then all four to the rest pose (90, lids at open rest) - the angle the horns go on
-  // at - re-sent for ever so they stay stiff while they are fitted. Wings untouched after boot homing.
-  static uint8_t step = 0;
-  if (actuators_motion_in_progress()) {
-    return;
-  }
-  if (step < 2) {
-    int16_t all[4];
-    for (int16_t &a : all) a = step == 0 ? 0 : 180;  // clamped to each servo's own limits
-    if (actuators_move(ACT_GROUP_EYE, g_phase, all, 4)) step++;
-    next_ms = millis() + BENCH_SWEEP_PERIOD_MS;
-  } else {
-    if (actuators_eye_pose(actuators_eye_rest_pose(), g_phase) && step == 2) {
-      LOG("bench: eye at its assembly angles (rest pose), held");
-      step = 3;
-    }
-    next_ms = millis();  // straight back on: the hold is the same pose sent again as each move ends
-  }
-  (void)at_high;
-#elif BENCH_SWEEP_GROUP == 2
-  // Every servo, end to end: wings to one end, then the eye, then both back. 0 and 180 are
-  // asked for and the clamp in actuators_move() turns them into each servo's own limits.
-  // Wings and eye never move together, so each step waits for the last to finish.
-  static uint8_t step = 0;
-  if (actuators_motion_in_progress()) {
-    return;
-  }
-  const ActGroup group = (step & 1) ? ACT_GROUP_EYE : ACT_GROUP_WINGS;
-  const int16_t end = (step & 2) ? 180 : 0;
-  uint8_t count = 0;
-  actuators_group_servos(group, &count);
-  int16_t all[8];
-  for (uint8_t i = 0; i < count && i < 8; i++) all[i] = end;
-  actuators_move(group, g_phase, all, count);
-  step = (uint8_t)((step + 1) & 3);
-  next_ms = millis() + BENCH_SWEEP_PERIOD_MS;
-  (void)at_high;
-#else
-  int16_t angles[4] = {90, 90, 90, 90};
-  angles[0] = at_high ? (int16_t)BENCH_SWEEP_HI : (int16_t)BENCH_SWEEP_LO;
-  at_high = !at_high;
-  const ActGroup group =
-      (BENCH_SWEEP_GROUP == 0) ? ACT_GROUP_WINGS : ACT_GROUP_EYE;
-  actuators_move(group, g_phase, angles, (group == ACT_GROUP_WINGS) ? 2 : 4);
-  next_ms = millis() + BENCH_SWEEP_PERIOD_MS;
-#endif
-}
-#endif
-
 void setup() {
   LOG_BEGIN(2000);
   LOG("BC-EYE, built " __DATE__ " " __TIME__);
@@ -374,8 +293,5 @@ void loop() {
   }
 
   power_clear_idle_cutout();
-#if BENCH_SERVO_SWEEP
-  bench_sweep_tick();
-#endif
   console_tick();
 }

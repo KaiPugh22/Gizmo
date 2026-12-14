@@ -18,7 +18,7 @@ static int g_ch[18];  // U22's sixteen, then the two pin servos (16, 17)
 static bool g_oe = true;
 
 static bool g_pca_alive = true;  // false: U22 does not answer
-bool pca9685_begin(const Pca9685Config &) { return g_pca_alive; }
+bool pca9685_begin() { return g_pca_alive; }
 bool pca9685_reinit() { for (int &c : g_ch) c = -1; return g_pca_alive; }
 void pca9685_outputs_enable() { g_oe = true; }
 void pca9685_outputs_disable() { g_oe = false; }
@@ -40,7 +40,6 @@ void pin_servo_stop(uint8_t i) { if (i < 2) g_ch[16 + i] = -1; }
 void pin_servo_all_stop() { g_ch[16] = g_ch[17] = -1; }
 bool pin_servo_active(uint8_t i) { return i < 2 && g_ch[16 + i] >= 0; }
 uint16_t pca9685_angle_to_counts(int16_t deg) { return (uint16_t)(deg + 1000); }  // decoded above
-uint8_t pca9685_last_error() { return 0; }
 
 static int g_fail = 0;
 #define CHECK(cond, ...)                         \
