@@ -6,20 +6,35 @@
 # tools/check_dsp.py drives both this and crown's own pipeline and diffs them.
 
 SRC_DIR := ../../lib/crown_dsp/src
-SOURCES := $(SRC_DIR)/dsp_params.cpp $(SRC_DIR)/dsp_math.cpp $(SRC_DIR)/dsp_fft.cpp \
+SOURCES := $(SRC_DIR)/dsp_params.cpp $(SRC_DIR)/dsp_math.cpp \
            $(SRC_DIR)/dsp_filters.cpp $(SRC_DIR)/dsp_spectrum.cpp $(SRC_DIR)/dsp_peaks.cpp \
            $(SRC_DIR)/dsp_quality.cpp $(SRC_DIR)/dsp_artefacts.cpp $(SRC_DIR)/dsp_pipeline.cpp \
            $(SRC_DIR)/dsp_baseline.cpp $(SRC_DIR)/dsp_features.cpp $(SRC_DIR)/dsp_deck.cpp \
            $(SRC_DIR)/dsp_rng.cpp $(SRC_DIR)/dsp_cards.cpp \
            $(SRC_DIR)/dsp_blinks.cpp
-CXXFLAGS := -std=c++14 -O2 -Wall -Wextra -Wno-unused-parameter -I$(SRC_DIR)
 
-dsp_check: dsp_check.cpp $(SOURCES)
-	$(CXX) $(CXXFLAGS) -o $@ $^ -lm
+# CMSIS-DSP, which crown_dsp uses for its FFT and filter sections. The same source the
+# board's prebuilt library is compiled from, so the host check runs the board's maths.
+# PlatformIO downloads it with the first firmware build; point CMSIS= elsewhere if needed.
+CMSIS ?= $(HOME)/.platformio/packages/framework-cmsis/CMSIS
+CMSIS_SRC := $(CMSIS)/DSP/Source
+CMSIS_SOURCES := \
+  $(CMSIS_SRC)/TransformFunctions/arm_rfft_fast_f32.c $(CMSIS_SRC)/TransformFunctions/arm_rfft_fast_init_f32.c \
+  $(CMSIS_SRC)/TransformFunctions/arm_cfft_f32.c $(CMSIS_SRC)/TransformFunctions/arm_cfft_init_f32.c \
+  $(CMSIS_SRC)/TransformFunctions/arm_cfft_radix8_f32.c $(CMSIS_SRC)/TransformFunctions/arm_bitreversal2.c \
+  $(CMSIS_SRC)/CommonTables/arm_common_tables.c $(CMSIS_SRC)/CommonTables/arm_const_structs.c \
+  $(CMSIS_SRC)/FilteringFunctions/arm_biquad_cascade_df2T_f32.c \
+  $(CMSIS_SRC)/FilteringFunctions/arm_biquad_cascade_df2T_init_f32.c
+CMSIS_INC := -I$(CMSIS)/DSP/Include -I$(CMSIS)/Core/Include
 
-# The board's FFT path: CMSIS does the transform there, but the unpacking is ours and
-# this is the only place it can be checked without an ARM.
-fft_check: fft_check.cpp $(SRC_DIR)/dsp_fft.cpp
+CXXFLAGS := -std=c++14 -O2 -Wall -Wextra -Wno-unused-parameter -I$(SRC_DIR) $(CMSIS_INC)
+
+cmsis_build/libcmsisdsp.a: $(CMSIS_SOURCES)
+	mkdir -p cmsis_build
+	cd cmsis_build && $(CC) -O2 -w $(CMSIS_INC) -c $^
+	$(AR) rcs $@ cmsis_build/*.o
+
+dsp_check: dsp_check.cpp $(SOURCES) cmsis_build/libcmsisdsp.a
 	$(CXX) $(CXXFLAGS) -o $@ $^ -lm
 
 # The card renderer, built from lib/crown_cards unchanged: what gets checked
@@ -46,14 +61,13 @@ eye_check: eye_check.cpp $(WING_SRC)/actuators.cpp $(WING_SRC)/actuators.h $(WIN
 	cp $(WING_SRC)/actuators.cpp $(WING_SRC)/actuators.h $(WING_SRC)/config.h $(WING_SRC)/phase.h wings_stubs/board_drivers.h eye_build/
 	$(CXX) $(CXXFLAGS) -Ieye_build -Iwings_stubs -o $@ eye_check.cpp eye_build/actuators.cpp -lm
 
-check: dsp_check fft_check card_check wings_check eye_check
-	./fft_check
+check: dsp_check card_check wings_check eye_check
 	./wings_check
 	./eye_check
 	python3 compare_cards.py
 
 clean:
-	rm -f dsp_check fft_check card_check wings_check eye_check
-	rm -rf pgm wings_build eye_build
+	rm -f dsp_check card_check wings_check eye_check
+	rm -rf pgm wings_build eye_build cmsis_build
 
 .PHONY: clean check cards

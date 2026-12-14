@@ -10,8 +10,11 @@
 
 namespace dsp {
 
-// nperseg is a power of two no larger than FFT_MAX (256), so bins is at most 129.
-constexpr uint16_t PSD_MAX_BINS = 129;
+// The longest Welch segment: a power of two, and one CMSIS's real FFT supports.
+constexpr uint16_t FFT_MAX = 256;
+
+// nperseg is a power of two no larger than FFT_MAX, so bins is at most 129.
+constexpr uint16_t PSD_MAX_BINS = FFT_MAX / 2 + 1;
 
 struct Spectrum {
   uint16_t nperseg;

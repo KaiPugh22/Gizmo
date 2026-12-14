@@ -2,13 +2,13 @@
 
 #include <math.h>
 
-#include "dsp_fft.h"
+#include <arm_math.h>  // CMSIS-DSP (Arm, Apache-2.0): the real FFT
 
 namespace dsp {
 namespace {
 
-float g_re[FFT_MAX];
-float g_im[FFT_MAX];
+float g_segment[FFT_MAX];  // one windowed segment; CMSIS also uses it as scratch
+float g_packed[FFT_MAX];   // its spectrum, in CMSIS's packed layout (see welch_psd)
 float g_win[FFT_MAX];
 uint16_t g_win_n = 0;
 
@@ -56,6 +56,13 @@ bool welch_psd(const float *x, uint32_t n, float sample_rate, Spectrum &out) {
     return false;
   }
 
+  // CMSIS's real FFT for this length. Initialising only points it at CMSIS's own
+  // constant tables, so it is cheap to do every call.
+  arm_rfft_fast_instance_f32 rfft;
+  if (arm_rfft_fast_init_f32(&rfft, nperseg) != ARM_MATH_SUCCESS) {
+    return false;
+  }
+
   build_window(nperseg);
   double win_energy = 0.0;
   for (uint16_t i = 0; i < nperseg; i++) {
@@ -76,13 +83,25 @@ bool welch_psd(const float *x, uint32_t n, float sample_rate, Spectrum &out) {
     }
     const float m = (float)(sum / (double)nperseg);  // detrend="constant", per segment
     for (uint16_t i = 0; i < nperseg; i++) {
-      g_re[i] = (seg[i] - m) * g_win[i];
+      g_segment[i] = (seg[i] - m) * g_win[i];
     }
-    if (!real_fft(g_re, nperseg, g_re, g_im)) {
-      return false;
-    }
+    arm_rfft_fast_f32(&rfft, g_segment, g_packed, 0);
+
     for (uint16_t k = 0; k < bins; k++) {
-      double p = ((double)g_re[k] * g_re[k] + (double)g_im[k] * g_im[k]) * scale;
+      // CMSIS packs the spectrum as [X0, X(n/2), re X1, im X1, re X2, im X2, ...]: DC
+      // and Nyquist have no imaginary part, so they share the first pair.
+      double re, im;
+      if (k == 0) {
+        re = g_packed[0];
+        im = 0.0;
+      } else if (k == bins - 1) {
+        re = g_packed[1];
+        im = 0.0;
+      } else {
+        re = g_packed[2 * k];
+        im = g_packed[2 * k + 1];
+      }
+      double p = (re * re + im * im) * scale;
       // One-sided: every bin but DC and Nyquist carries its mirror image too.
       if (k != 0 && k != bins - 1) {
         p *= 2.0;

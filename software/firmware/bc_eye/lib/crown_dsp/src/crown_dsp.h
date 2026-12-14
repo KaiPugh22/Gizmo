@@ -16,8 +16,9 @@
 //
 // This header is the pipeline surface: push samples, take windows, accumulate a baseline
 // and features, choose a card, watch for the seal. The primitives underneath - dsp_math.h,
-// dsp_fft.h, dsp_filters.h, dsp_spectrum.h, dsp_peaks.h, dsp_artefacts.h, dsp_rng.h - are
-// separate headers, included directly by whatever needs them.
+// dsp_filters.h, dsp_spectrum.h, dsp_peaks.h, dsp_artefacts.h, dsp_rng.h - are separate
+// headers, included directly by whatever needs them. The FFT and the IIR filter sections
+// themselves come from CMSIS-DSP (Arm's tested DSP library for Cortex-M).
 #pragma once
 
 #include "dsp_params.h"    // generated from config.yaml; a stale one fails the build

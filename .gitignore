@@ -64,7 +64,6 @@ ocl_cache/
 software/firmware/bc_eye/test/host/card_check
 software/firmware/bc_eye/test/host/dsp_check
 software/firmware/bc_eye/test/host/eye_check
-software/firmware/bc_eye/test/host/fft_check
 software/firmware/bc_eye/test/host/wings_check
 software/firmware/bc_eye/test/host/*_build/
 software/firmware/bc_eye/test/host/pgm/
