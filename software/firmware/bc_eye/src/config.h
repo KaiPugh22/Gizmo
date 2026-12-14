@@ -62,8 +62,8 @@ constexpr uint32_t VACT_RAMP_MS = 10;
 // U22 PCA9685 at 0x40 on 3V3_MAIN. PWM_OE (active low) enables its outputs and is the
 // hard kill; ACT_EN gates the VACT rail that the servos and stones run from.
 constexpr uint8_t PCA9685_ADDR = 0x40;
-constexpr uint8_t PCA9685_ALLCALL_ADDR = 0x70;
 constexpr uint32_t SERVO_FRAME_HZ = 50;
+constexpr uint32_t JOG_IDLE_RELEASE_MS = 20000;  // a bench jog left alone this long goes limp
 
 // MG90S. Same numbers as crown_test, which drove them on the bench.
 constexpr uint16_t SERVO_MIN_US = 500;
@@ -84,7 +84,6 @@ constexpr uint32_t ADS_SPI_HZ = 4000000;
 constexpr uint32_t ADS_SPI_REG_HZ = 2000000;  // fallback if read-back ever disagrees
 constexpr uint32_t ADS_SAMPLE_RATE_HZ = 250;
 constexpr uint8_t ADS_CHANNELS = 8;
-constexpr uint8_t ADS_FRAME_BYTES = 3 + 3 * ADS_CHANNELS;  // 1 status word + 8 channels
 
 // VCAP1 charges 100 uF through the internal 9.8k, so 1.1 V arrives at about 2.4 s, 2.9 s
 // with C16 at +20%. SBAS499C 11.1 wants tPOR and VCAP1 > 1.1 V before the reset, and
@@ -101,7 +100,6 @@ constexpr uint8_t ADS_CHANNEL_GAIN[ADS_CHANNELS] = {4, 4, 4, 4, 4, 4, 8, 1};
 
 // ---------------------------------------------------------------------------- IMU
 constexpr uint8_t LSM6DS3_ADDR = 0x6A;
-constexpr uint8_t LSM6DS3_WHO_AM_I_VALUE = 0x6A;
 
 // ---------------------------------------------------------------------------- e-ink
 //

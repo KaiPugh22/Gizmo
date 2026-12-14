@@ -68,7 +68,6 @@ dsp::FeatureAccumulator g_reading_accumulator; // READING: each window against t
 dsp::StateFeatures g_reading_features;         // ...summed into what the card is chosen from
 dsp::Reading g_result;                   // the chosen card, its name and explanation
 dsp::Window g_latest_window;                  // the most recent window, for the console
-dsp::Event g_events[8];
 bool g_window_ready = false;
 
 ReadingStatus g_status;
@@ -191,7 +190,7 @@ float state_elapsed_s() { return (float)(millis() - g_state_started_ms) / 1000.0
 void go_quiet() {
   while (actuators_motion_in_progress()) {
     actuators_tick();
-    power_tick(g_state, true);
+    power_tick(true);
   }
   actuators_stones_all_off();
   actuators_release_all();
@@ -405,7 +404,6 @@ void pump() {
     dsp::Blink found[8];
     const uint8_t got = g_blink_detector.step(found, 8);
     for (uint8_t i = 0; i < got; i++) {
-      g_status.blinks = g_blink_detector.count();
       dsp::Blink first, second;
       if (!g_double_blinks.push(found[i], &first, &second)) {
         continue;
@@ -422,8 +420,11 @@ void pump() {
   }
 
   while (g_pipeline.window_ready()) {
+    // compute() also lists the blinks and clenches it found in the window. The reading does not use
+    // that list (blinks come from g_blink_detector above), but the pipeline needs somewhere to put it.
+    dsp::Event events[8];
     uint8_t n_events = 0;
-    if (!g_pipeline.compute(g_latest_window, g_events, 8, n_events)) {
+    if (!g_pipeline.compute(g_latest_window, events, 8, n_events)) {
       continue;
     }
     g_window_ready = true;
@@ -536,7 +537,7 @@ StepResult reading_contact_step() {
 
 // CONTACT -> BASELINE: an empty collector, and the IMU now measures baseline movement.
 void reading_enter_baseline() {
-  g_baseline_collector.begin(4);
+  g_baseline_collector.begin(dsp::MAX_CHANNELS);
   g_status.clean_windows = 0;
   g_status.total_windows = 0;
   motion_reset(g_motion_baseline);
@@ -733,12 +734,7 @@ StepResult reading_reveal_step() {
       g_reveal_step = REVEAL_CLAIM;
       break;
     case REVEAL_CLAIM:
-      // The card has had the panel to itself and the mechanism is back at rest. What
-      // the bands actually did is the only thing the crown can honestly state, and it
-      // cannot sit under the card - the card fills the panel. So it replaces it, and is
-      // what the pendant is still showing when someone picks it up later. The card's
-      // name is at the top of it, so nothing about the draw is lost.
-      //
+      // The claim screen replaces the card (draw_claim() says why) and stays up after power-off.
       // Nothing is moving and the rail is down, so this refresh is as quiet as the
       // first one. If it fails, the card stays up, which is the better failure.
       LOG("reveal: the claim, refreshing - about 33 s");
@@ -771,9 +767,8 @@ const dsp::BlinkStream *reading_blinks() { return g_blink_detector_ready ? &g_bl
 
 // -- the panel's two screens ----------------------------------------------------------
 //
-// The reveal puts the card up. The claim is the same reading said in dB, and it is a
-// screen of its own because the card art fills the panel and leaves no margin for it.
-// Both refresh in place and take about 33 s, and neither is allowed during a reading.
+// The card (draw_card) and the claim (draw_claim), on request from the console. Both refresh
+// in place and take about 33 s, and neither is allowed during a reading.
 
 bool reading_show_card() {
   if (!g_result.valid) {

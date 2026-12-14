@@ -25,7 +25,7 @@
 //   A fault in 4, 6 or 7 latches: the rail stays off until the power is cycled, and
 //   main.cpp moves the crown to STATE_FAULT.
 //
-// Inputs: the crown's state and whether anything is moving. Outputs: the two pins, the
+// Inputs: whether anything is moving. Outputs: the two pins, the
 // fault latch and the V5 readings. Called by main.cpp (boot, the loop, the fault latch),
 // reading.cpp (raising and dropping the rail around the reveal) and the debug console. The thresholds are in
 // config.h, several marked BENCH because they still need measuring on the real board.
@@ -70,9 +70,9 @@ void power_set_output_kill_hook(void (*kill)());
 // Purpose: the supply watch. Call every loop pass (and while anything blocks, through the
 //          panel's busy callback). Runs the boot gate, the sag guard or the idle cutout
 //          (whichever applies), the uncommanded-drop check and the POFCON poll.
-// Inputs:  the crown's state, and whether a servo move is in progress.
+// Inputs:  whether a servo move is in progress.
 // Outputs: may cut the pulses, drop the rail and latch a fault; updates the V5 minimum.
-void power_tick(CrownState state, bool motion_in_progress);
+void power_tick(bool motion_in_progress);
 
 // Purpose: one V5 reading.  Inputs: none.  Outputs: millivolts.
 //

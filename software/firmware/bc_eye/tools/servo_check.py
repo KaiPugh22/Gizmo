@@ -94,7 +94,7 @@ def wait_for_board():
         if m:
             print(f"BC-EYE firmware built {m.group(1)}")
             return board
-    sys.exit("No answer to `ver` in 25 s. Is the crown build `bc_eye` flashed (no console)? See README.md, "Flashing".")
+    sys.exit("No answer to `ver` in 25 s. Is the crown build `bc_eye` flashed (no console)? See README.md, 'Flashing'.")
 
 
 def eye_plugs(board):
@@ -301,7 +301,7 @@ def main():
 
     if a.assemble == "eye":
         print("Holding the eye at its assembly angles - all four at their centres (90), lids at open rest -")
-        print("  the angle the horns go on at (README.md, "The third eye as worn"). Re-sent twice a second, so the")
+        print("  the angle the horns go on at (README.md, 'The third eye as worn'). Re-sent twice a second, so the")
         print("  servos stay stiff while you fit them. Ctrl-C to stop.")
         try:
             while True:
@@ -319,7 +319,7 @@ def main():
         text = board.ask("wings assemble", secs=0.3, until=r"wings: (HELD|refused|ACT_EN)", timeout=10)
         print(_last(text))
         print("Holding the wing servos stiff at their assembly angles (folded: swings R 169 L 11,")
-        print("  fans R 47 L 133 - README.md, "Wings: angles, limits and assembly"), pulses on, until Ctrl-C.")
+        print("  fans R 47 L 133 - README.md, 'Wings: angles, limits and assembly'), pulses on, until Ctrl-C.")
         print("  A servo on pins 1/3/5 or 2/4/6 should now be STIFF: try turning its horn by hand.")
         print("  Meter, DC volts: J22 pin 1 to pin 5 about 0.1 V, pin 2 to pin 5 about 0.4 V (pulses, averaged).")
         try:

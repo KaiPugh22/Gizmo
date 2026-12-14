@@ -70,7 +70,7 @@ namespace {
 //          the processor - the e-ink panel's refresh blocks for tens of seconds.
 // Inputs:  none.  Outputs: none.  Called by the panel driver while it waits.
 void epd_busy_tick() {
-  power_tick(g_state, actuators_motion_in_progress());
+  power_tick(actuators_motion_in_progress());
   actuators_tick();
 }
 
@@ -79,7 +79,7 @@ void epd_busy_tick() {
 void wait_for_motion() {
   while (actuators_motion_in_progress()) {
     actuators_tick();
-    power_tick(g_state, true);
+    power_tick(true);
     delay(2);
   }
 }
@@ -135,7 +135,7 @@ void start_parts() {
 bool wait_for_steady_supply() {
   const uint32_t deadline = millis() + ACT_BOOT_HOLDOFF_MS + 2000;
   while (!power_actuators_allowed() && millis() < deadline) {
-    power_tick(g_state, false);
+    power_tick(false);
     delay(10);
   }
   if (!power_actuators_allowed()) {
@@ -328,7 +328,7 @@ void setup() {
 void loop() {
   // 1. Watch the supply and advance any servo moves. Wings held for assembly draw current
   //    without moving, so they are judged like a move (README.md, "Wings: angles, limits and assembly").
-  power_tick(g_state, actuators_motion_in_progress() || actuators_jog_active() ||
+  power_tick(actuators_motion_in_progress() || actuators_jog_active() ||
                           (actuators_wings_holding() && actuators_outputs_enabled()));
   actuators_tick();
 

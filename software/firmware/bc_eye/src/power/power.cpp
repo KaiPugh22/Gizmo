@@ -3,6 +3,7 @@
 #include "power/power.h"
 
 #include <Arduino.h>
+#include <algorithm>
 
 #include "board_pins.h"
 #include "config.h"
@@ -23,6 +24,12 @@ uint32_t g_sag_since_ms = 0;     // 0 = not currently below the sag guard
 // The V5 level with ACT_EN low and nothing commanded, used by the uncommanded-drop
 // check. Re-learned whenever the rail is quiet, so it tracks a bank's own droop.
 uint32_t g_idle_reference_mv = 0;
+
+// Lowest V5 seen since power_v5_min_mv_and_clear() was last called. A servo start surge lasts a few
+// hundred milliseconds, so an after-the-fact reading never shows it - and V5_SAG_GUARD_MV is a BENCH
+// guess precisely because the dip has never been measured. Reading clears it, so `v` before a move and
+// `v` after gives the minimum *during* that move.
+uint32_t g_v5_min_mv = 0xFFFFFFFF;
 
 // Purpose: one ADC reading of VBUS_SENSE, turned into V5 millivolts.
 uint32_t read_v5_once() {
@@ -112,11 +119,7 @@ void power_begin() {
 
 uint32_t power_v5_mv() { return read_v5_once(); }
 
-// Lowest V5 seen since this was last read. A servo start surge lasts a few hundred
-// milliseconds, so an after-the-fact reading never shows it - and V5_SAG_GUARD_MV is a
-// BENCH guess precisely because the dip has never been measured. Reading clears it, so
-// `v` before a move and `v` after gives the minimum *during* that move.
-uint32_t g_v5_min_mv = 0xFFFFFFFF;
+// Lowest V5 seen since this was last read: see g_v5_min_mv.
 
 uint32_t power_v5_min_mv_and_clear() {
   const uint32_t m = g_v5_min_mv;
@@ -127,16 +130,10 @@ uint32_t power_v5_min_mv_and_clear() {
 uint32_t power_v5_mv_filtered() {
   // Median of five. A mean would be dragged by the servo-frame ripple this rail carries.
   uint32_t s[5];
-  for (uint32_t i = 0; i < 5; i++) {
-    s[i] = read_v5_once();
+  for (uint32_t &reading : s) {
+    reading = read_v5_once();
   }
-  for (uint32_t i = 1; i < 5; i++) {
-    for (uint32_t j = i; j > 0 && s[j - 1] > s[j]; j--) {
-      const uint32_t t = s[j - 1];
-      s[j - 1] = s[j];
-      s[j] = t;
-    }
-  }
+  std::nth_element(s, s + 2, s + 5);  // puts the middle value at s[2]
   return s[2];
 }
 
@@ -219,7 +216,7 @@ const char *power_fault_name(PowerFault fault) {
   return "?";
 }
 
-void power_tick(CrownState state, bool motion_in_progress) {
+void power_tick(bool motion_in_progress) {
   const uint32_t now = millis();
   const uint32_t v5 = read_v5_once();
   if (v5 < g_v5_min_mv) {

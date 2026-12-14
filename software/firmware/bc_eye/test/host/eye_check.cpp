@@ -131,7 +131,7 @@ int main() {
   const bool consistent = EYE_SIGN[EYE_LID_R] == EYE_SIGN[EYE_LOOK] && EYE_SIGN[EYE_TILT] == -EYE_SIGN[EYE_LOOK];
   if (!consistent) {
     printf("  NOTE: these signs are not one of the two sets the geometry allows ({+1,-1,+1,-1} or its flip).\n"
-           "        Fine if the bench showed it; README.md, "The third eye as worn", \"Bench check\".\n");
+           "        Fine if the bench showed it; README.md, \"The third eye as worn\", \"Bench check\".\n");
   }
 
   // 3. The limits: config.h's, and inside the geometry's envelope whatever the signs and centres.

@@ -2,6 +2,8 @@
 
 #include <Arduino.h>
 #include <crown_log.h>
+#include <initializer_list>
+#include <math.h>
 #include <pin_servo.h>
 #include <string.h>
 
@@ -16,8 +18,9 @@
 // What is left here is the part that is the crown's and not the parts'. Every output goes through
 // out_pulse() / out_off(), which pick the right driver for the channel.
 //
-// File layout: private helpers, the limits and poses, start-up and the kill, moves (move_channels() is the
-// one place a move is checked, clamped and queued), actuators_tick(), release, stones, then the bench jog.
+// File layout: private helpers (including move_channels(), the one place a move is checked, clamped and
+// queued), the limits and poses, start-up and the kill, the public moves, actuators_tick(), release, stones,
+// then the bench jog.
 
 namespace {
 
@@ -67,7 +70,6 @@ bool g_servo_driver_ok = false;
 // The bench jog: which channel is held (-1 none) and when it was last told where to be.
 int16_t g_jog_channel = -1;
 uint32_t g_jog_ms = 0;
-constexpr uint32_t JOG_IDLE_RELEASE_MS = 20000;  // a forgotten jog goes limp on its own
 
 // Whether VACT is up, per the query power.cpp gave us (always true on the host checks).
 bool rail_up() { return g_rail_up == nullptr || g_rail_up(); }
@@ -121,8 +123,6 @@ void span_of(int16_t a, int16_t past_a, int16_t b, int16_t past_b, int16_t *lo, 
   if (*hi > 180) *hi = 180;
 }
 
-// Declared here, defined below the public move functions: the one place a move is checked, clamped and queued.
-bool move_channels(ActGroup group, CrownState state, const uint8_t *channels, const int16_t *angles, uint8_t count);
 
 // Each eye role's limits in worn degrees from its centre (config.h): {most negative, most positive}.
 void eye_worn_span(EyeRole role, int16_t *lo, int16_t *hi) {
@@ -131,6 +131,109 @@ void eye_worn_span(EyeRole role, int16_t *lo, int16_t *hi) {
     case EYE_TILT: *lo = -EYE_TILT_MAX_DEG; *hi = EYE_TILT_MAX_DEG; return;
     default: *lo = -EYE_LID_SHUT_DEG; *hi = EYE_LID_PAST_OPEN_MAX_DEG; return;  // the lids: + opens
   }
+}
+
+
+// The checks, in order: the state allows actuators; the outputs are on; U22 is alive; a jog is ended; the other
+// group is not moving; the count is 1-4; every eye channel really is an eye servo; no eye move while the wings
+// are held. Then the other group is released, each angle clamped, the starts queued with their stagger, and
+// the end-of-move time set. Returns false (and changes nothing) at the first check that fails.
+bool move_channels(ActGroup group, CrownState state, const uint8_t *channels, const int16_t *angles, uint8_t count) {
+  if (!state_may_drive_actuators(state)) {
+    LOG("actuators: refused a %s move in state %s", actuators_group_name(group),
+        state_name(state));
+    return false;
+  }
+  if (!pca9685_outputs_enabled()) {
+    return false;
+  }
+  if (!g_servo_driver_ok) {
+    LOG("actuators: U22 did not initialise, %s move refused", actuators_group_name(group));
+    return false;
+  }
+  if (g_jog_channel >= 0) {
+    actuators_jog_off();  // a real move ends a bench jog
+  }
+  if (g_moving) {
+    // Wings and eye never move in the same frame. Finish one group, then the other.
+    LOG("actuators: %s busy, %s move refused", actuators_group_name(g_moving_group),
+        actuators_group_name(group));
+    return false;
+  }
+
+  if (count == 0 || count > 4) {
+    return false;
+  }
+
+  if (group == ACT_GROUP_EYE) {
+    int16_t lo, hi;
+    for (uint8_t i = 0; i < count; i++) {
+      if (!actuators_eye_limits(channels[i], &lo, &hi)) {
+        LOG("actuators: servo %u is not an eye servo, eye move refused", channels[i]);
+        return false;
+      }
+    }
+  }
+
+  if (group == ACT_GROUP_EYE && g_wings_hold) {
+    // An eye move would cut the held wings (below). Wings and eye never move together, and a held wing is
+    // one being assembled, so the eye waits for `wings release`.
+    LOG("actuators: wings held for assembly, eye move refused - `wings release` first");
+    return false;
+  }
+
+  // Cut the pulses to the other group first, so a wing is not holding against gravity
+  // while the eye moves.
+  actuators_release(group == ACT_GROUP_WINGS ? ACT_GROUP_EYE : ACT_GROUP_WINGS);
+
+  // Stagger the starts. Wings: one surge at a time, at least 30 ms apart - it still looks
+  // simultaneous. Eye: at most two starting in the same frame.
+  const uint32_t frame_ms = 1000u / SERVO_FRAME_HZ;
+  const uint32_t step_ms =
+      (group == ACT_GROUP_WINGS) ? WING_START_STAGGER_MS : frame_ms;
+  const uint8_t per_step =
+      (group == ACT_GROUP_WINGS) ? 1 : EYE_MAX_SIMULTANEOUS_STARTS;
+
+  const uint32_t now = millis();
+  g_queued_starts_count = 0;
+  for (uint8_t i = 0; i < count; i++) {
+    int16_t angle = angles[i];
+    int16_t lo = 0, hi = 180;
+    const bool wing = actuators_wing_limits(channels[i], &lo, &hi);
+    if ((wing || actuators_eye_limits(channels[i], &lo, &hi)) && (angle < lo || angle > hi)) {
+      // The one clamp every wing and eye move passes: config.h's hard limits (README.md, "Wings: angles,
+      // limits and assembly" and "The third eye as worn").
+      const int16_t held = angle < lo ? lo : hi;
+      LOG("actuators: %s servo %u asked %d, held to its limit %d", wing ? "wing" : "eye", channels[i], angle, held);
+      angle = held;
+    }
+    g_queued_starts[g_queued_starts_count].channel = channels[i];
+    g_queued_starts[g_queued_starts_count].angle = angle;
+    g_queued_starts[g_queued_starts_count].due_ms = now + (i / per_step) * step_ms;
+    g_queued_starts[g_queued_starts_count].done = false;
+    g_queued_starts_count++;
+  }
+
+  const uint32_t last_start = now + ((count - 1) / per_step) * step_ms;
+  g_moving_group = group;
+  g_moving = true;
+  g_motion_ends_ms = last_start + SERVO_FULL_SWING_MS + SERVO_MOVING_TAIL_MS;
+
+  actuators_tick();  // fire anything already due
+  return true;
+}
+
+// Purpose: a wing move that sets the assembly hold to `hold`, or leaves it as it was if the move is refused.
+// Inputs:  as move_channels(), plus the hold wanted after the move.  Outputs: true if the move was queued.
+bool move_wings_setting_hold(CrownState state, const uint8_t *channels, const int16_t *angles, uint8_t count,
+                             bool hold) {
+  const bool was_holding = g_wings_hold;
+  g_wings_hold = hold;
+  if (move_channels(ACT_GROUP_WINGS, state, channels, angles, count)) {
+    return true;
+  }
+  g_wings_hold = was_holding;  // refused: nothing changed
+  return false;
 }
 
 }  // namespace
@@ -224,7 +327,8 @@ EyePose actuators_eye_reveal_pose() {
 }
 
 EyePose actuators_eye_look_pose(float x) {
-  if (!(x >= -1.0f)) x = (x != x) ? 0.0f : -1.0f;  // NaN looks ahead
+  if (isnan(x)) x = 0.0f;  // no valid direction: look ahead
+  if (x < -1.0f) x = -1.0f;
   if (x > 1.0f) x = 1.0f;
   const float deg = x * (float)EYE_LOOK_GAZE_DEG;
   EyePose pose = actuators_eye_rest_pose();
@@ -331,122 +435,18 @@ bool actuators_wings(WingStage stage, CrownState state, bool hold) {
       a[0] = WING_SWING_FOLDED_DEG[1]; a[1] = WING_SWING_FOLDED_DEG[0];
       break;
   }
-  const bool was_holding = g_wings_hold;
-  g_wings_hold = hold;
-  if (move_channels(ACT_GROUP_WINGS, state, ch, a, 2)) {
-    return true;
-  }
-  g_wings_hold = was_holding;  // refused: nothing changed
-  return false;
+  return move_wings_setting_hold(state, ch, a, 2, hold);
 }
 
 // Any wing move from outside (the console's `wing`, the bench sweep) ends a hold, as any wings command does.
 bool actuators_move_channels(ActGroup group, CrownState state, const uint8_t *channels, const int16_t *angles,
                              uint8_t count) {
   if (group == ACT_GROUP_WINGS) {
-    const bool was_holding = g_wings_hold;
-    g_wings_hold = false;
-    if (move_channels(group, state, channels, angles, count)) {
-      return true;
-    }
-    g_wings_hold = was_holding;
-    return false;
+    return move_wings_setting_hold(state, channels, angles, count, false);
   }
   return move_channels(group, state, channels, angles, count);
 }
 
-namespace {
-
-// The checks, in order: the state allows actuators; the outputs are on; U22 is alive; a jog is ended; the other
-// group is not moving; the count is 1-4; every eye channel really is an eye servo; no eye move while the wings
-// are held. Then the other group is released, each angle clamped, the starts queued with their stagger, and
-// the end-of-move time set. Returns false (and changes nothing) at the first check that fails.
-bool move_channels(ActGroup group, CrownState state, const uint8_t *channels, const int16_t *angles, uint8_t count) {
-  if (!state_may_drive_actuators(state)) {
-    LOG("actuators: refused a %s move in state %s", actuators_group_name(group),
-        state_name(state));
-    return false;
-  }
-  if (!pca9685_outputs_enabled()) {
-    return false;
-  }
-  if (!g_servo_driver_ok) {
-    LOG("actuators: U22 did not initialise, %s move refused", actuators_group_name(group));
-    return false;
-  }
-  if (g_jog_channel >= 0) {
-    actuators_jog_off();  // a real move ends a bench jog
-  }
-  if (g_moving) {
-    // Wings and eye never move in the same frame. Finish one group, then the other.
-    LOG("actuators: %s busy, %s move refused", actuators_group_name(g_moving_group),
-        actuators_group_name(group));
-    return false;
-  }
-
-  if (count == 0 || count > 4) {
-    return false;
-  }
-
-  if (group == ACT_GROUP_EYE) {
-    int16_t lo, hi;
-    for (uint8_t i = 0; i < count; i++) {
-      if (!actuators_eye_limits(channels[i], &lo, &hi)) {
-        LOG("actuators: servo %u is not an eye servo, eye move refused", channels[i]);
-        return false;
-      }
-    }
-  }
-
-  if (group == ACT_GROUP_EYE && g_wings_hold) {
-    // An eye move would cut the held wings (below). Wings and eye never move together, and a held wing is
-    // one being assembled, so the eye waits for `wings release`.
-    LOG("actuators: wings held for assembly, eye move refused - `wings release` first");
-    return false;
-  }
-
-  // Cut the pulses to the other group first, so a wing is not holding against gravity
-  // while the eye moves.
-  actuators_release(group == ACT_GROUP_WINGS ? ACT_GROUP_EYE : ACT_GROUP_WINGS);
-
-  // Stagger the starts. Wings: one surge at a time, at least 30 ms apart - it still looks
-  // simultaneous. Eye: at most two starting in the same frame.
-  const uint32_t frame_ms = 1000u / SERVO_FRAME_HZ;
-  const uint32_t step_ms =
-      (group == ACT_GROUP_WINGS) ? WING_START_STAGGER_MS : frame_ms;
-  const uint8_t per_step =
-      (group == ACT_GROUP_WINGS) ? 1 : EYE_MAX_SIMULTANEOUS_STARTS;
-
-  const uint32_t now = millis();
-  g_queued_starts_count = 0;
-  for (uint8_t i = 0; i < count; i++) {
-    int16_t angle = angles[i];
-    int16_t lo = 0, hi = 180;
-    const bool wing = actuators_wing_limits(channels[i], &lo, &hi);
-    if ((wing || actuators_eye_limits(channels[i], &lo, &hi)) && (angle < lo || angle > hi)) {
-      // The one clamp every wing and eye move passes: config.h's hard limits (README.md, "Wings: angles,
-      // limits and assembly" and "The third eye as worn").
-      const int16_t held = angle < lo ? lo : hi;
-      LOG("actuators: %s servo %u asked %d, held to its limit %d", wing ? "wing" : "eye", channels[i], angle, held);
-      angle = held;
-    }
-    g_queued_starts[g_queued_starts_count].channel = channels[i];
-    g_queued_starts[g_queued_starts_count].angle = angle;
-    g_queued_starts[g_queued_starts_count].due_ms = now + (i / per_step) * step_ms;
-    g_queued_starts[g_queued_starts_count].done = false;
-    g_queued_starts_count++;
-  }
-
-  const uint32_t last_start = now + ((count - 1) / per_step) * step_ms;
-  g_moving_group = group;
-  g_moving = true;
-  g_motion_ends_ms = last_start + SERVO_FULL_SWING_MS + SERVO_MOVING_TAIL_MS;
-
-  actuators_tick();  // fire anything already due
-  return true;
-}
-
-}  // namespace
 
 void actuators_tick() {
   if (!rail_up()) {
@@ -531,10 +531,9 @@ bool actuators_stone(StoneId stone, bool on, CrownState state) {
 }
 
 void actuators_stones_all_off() {
-  pca9685_channel_full_off((uint8_t)STONE_WANDS);
-  pca9685_channel_full_off((uint8_t)STONE_CUPS);
-  pca9685_channel_full_off((uint8_t)STONE_SWORDS);
-  pca9685_channel_full_off((uint8_t)STONE_PENTACLES);
+  for (StoneId stone : {STONE_WANDS, STONE_CUPS, STONE_SWORDS, STONE_PENTACLES}) {
+    pca9685_channel_full_off((uint8_t)stone);
+  }
 }
 
 // ---------------------------------------------------------------------------------------------- bench jog
