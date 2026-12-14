@@ -16,7 +16,7 @@
 //      AUTO_START_READINGS).
 //
 // HOW IT TALKS TO MAIN. The console never sets the crown's state itself. It reads g_state and
-// g_found, and asks main.cpp's state machine to start or stop a reading through
+// g_parts_found, and asks main.cpp's state machine to start or stop a reading through
 // request_reading_start() / request_reading_stop(), which main.cpp defines. Every command that
 // moves or powers something goes through the same power.cpp / actuators.cpp checks as the
 // reading does, so the console cannot break a rule the crown build keeps.
@@ -32,12 +32,12 @@
 // machine to start or stop a reading; it never changes the state itself.
 
 // Which of the three addressable parts answered at boot.
-struct BringUp {
+struct PartsFound {
   bool pca9685 = false;
   bool imu = false;
   bool ads = false;
 };
-extern BringUp g_found;
+extern PartsFound g_parts_found;
 
 // Ask main.cpp's state machine to start a reading on its next pass. False (and the reason
 // logged) if one is already running or the crown is in FAULT.

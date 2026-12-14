@@ -44,7 +44,7 @@ static_assert(sizeof(EYE_SERVOS) == EYE_ROLE_COUNT && sizeof(EYE_ROLE_PLUG) == E
                   sizeof(EYE_SIGN) == EYE_ROLE_COUNT,
               "one plug, centre and sign per eye role");
 
-// One servo start waiting for its turn in the stagger. A move fills g_pending; actuators_tick() fires each
+// One servo start waiting for its turn in the stagger. A move fills g_queued_starts; actuators_tick() fires each
 // entry when due_ms arrives.
 struct PendingStart {
   uint8_t channel;
@@ -53,8 +53,8 @@ struct PendingStart {
   bool done;
 };
 
-PendingStart g_pending[4];
-uint8_t g_pending_count = 0;
+PendingStart g_queued_starts[4];
+uint8_t g_queued_starts_count = 0;
 ActGroup g_moving_group = ACT_GROUP_WINGS;
 bool g_moving = false;
 uint32_t g_motion_ends_ms = 0;
@@ -63,7 +63,7 @@ bool g_wings_hold = false;  // the assembly pose: wings stay powered after their
 bool (*g_rail_up)() = nullptr;  // power_actuators_enabled on the board; unset = up (host checks)
 // Whether U22 came up (begin, and the last reinit). The fans are not on U22, so without this a dead U22 would
 // leave them moving while the swings stay put (review 2026-12-14): every servo follows U22 into the dead state.
-bool g_pca_ok = false;
+bool g_servo_driver_ok = false;
 // The bench jog: which channel is held (-1 none) and when it was last told where to be.
 int16_t g_jog_channel = -1;
 uint32_t g_jog_ms = 0;
@@ -79,7 +79,7 @@ bool is_pin_servo(uint8_t channel) { return channel >= SERVO_PIN_FIRST; }
 // disabled (the hard kill), U22 is dead or the rail is down, it is not pulsed, and its pin stays low.
 bool out_pulse(uint8_t channel, int16_t angle) {
   if (is_pin_servo(channel)) {
-    if (!pca9685_outputs_enabled() || !g_pca_ok || !rail_up()) {
+    if (!pca9685_outputs_enabled() || !g_servo_driver_ok || !rail_up()) {
       pin_servo_stop((uint8_t)(channel - SERVO_PIN_FIRST));
       return false;
     }
@@ -88,10 +88,10 @@ bool out_pulse(uint8_t channel, int16_t angle) {
   if (!pca9685_channel_pulse(channel, pca9685_angle_to_counts(angle))) {
     // U22 stopped taking writes mid-session (bus held, part dropped out). Count it dead until a reinit
     // succeeds, so a swing that never moved cannot be followed by the fans spreading (review 2026-12-14).
-    if (g_pca_ok) {
+    if (g_servo_driver_ok) {
       LOG("actuators: U22 write failed on LED%u - every servo refused until a reinit", channel);
     }
-    g_pca_ok = false;
+    g_servo_driver_ok = false;
     pin_servo_all_stop();
     return false;
   }
@@ -264,8 +264,8 @@ bool actuators_begin() {
   if (!pin_servo_begin(fan_servo_config())) {  // the fan pins low first: they have no OE of their own
     LOG("pin_servo: no free PWM module for every fan - those fans will not move");
   }
-  g_pca_ok = pca9685_begin();
-  return g_pca_ok;
+  g_servo_driver_ok = pca9685_begin();
+  return g_servo_driver_ok;
 }
 
 void actuators_set_rail_query(bool (*rail_up_fn)()) { g_rail_up = rail_up_fn; }
@@ -274,11 +274,11 @@ bool actuators_reinit() {
   LOG("pca9685: reinitialising after a brownout");
   actuators_outputs_disable();
   g_moving = false;
-  g_pending_count = 0;
+  g_queued_starts_count = 0;
   g_wings_hold = false;  // the reinit writes every channel full-off
   pin_servo_all_stop();   // and the pin servos the same
-  g_pca_ok = pca9685_reinit();
-  return g_pca_ok;
+  g_servo_driver_ok = pca9685_reinit();
+  return g_servo_driver_ok;
 }
 
 void actuators_outputs_enable() { pca9685_outputs_enable(); }
@@ -370,7 +370,7 @@ bool move_channels(ActGroup group, CrownState state, const uint8_t *channels, co
   if (!pca9685_outputs_enabled()) {
     return false;
   }
-  if (!g_pca_ok) {
+  if (!g_servo_driver_ok) {
     LOG("actuators: U22 did not initialise, %s move refused", actuators_group_name(group));
     return false;
   }
@@ -418,7 +418,7 @@ bool move_channels(ActGroup group, CrownState state, const uint8_t *channels, co
       (group == ACT_GROUP_WINGS) ? 1 : EYE_MAX_SIMULTANEOUS_STARTS;
 
   const uint32_t now = millis();
-  g_pending_count = 0;
+  g_queued_starts_count = 0;
   for (uint8_t i = 0; i < count; i++) {
     int16_t angle = angles[i];
     int16_t lo = 0, hi = 180;
@@ -430,11 +430,11 @@ bool move_channels(ActGroup group, CrownState state, const uint8_t *channels, co
       LOG("actuators: %s servo %u asked %d, held to its limit %d", wing ? "wing" : "eye", channels[i], angle, held);
       angle = held;
     }
-    g_pending[g_pending_count].channel = channels[i];
-    g_pending[g_pending_count].angle = angle;
-    g_pending[g_pending_count].due_ms = now + (i / per_step) * step_ms;
-    g_pending[g_pending_count].done = false;
-    g_pending_count++;
+    g_queued_starts[g_queued_starts_count].channel = channels[i];
+    g_queued_starts[g_queued_starts_count].angle = angle;
+    g_queued_starts[g_queued_starts_count].due_ms = now + (i / per_step) * step_ms;
+    g_queued_starts[g_queued_starts_count].done = false;
+    g_queued_starts_count++;
   }
 
   const uint32_t last_start = now + ((count - 1) / per_step) * step_ms;
@@ -466,8 +466,8 @@ void actuators_tick() {
   }
   const uint32_t now = millis();
 
-  for (uint8_t i = 0; i < g_pending_count; i++) {
-    PendingStart &p = g_pending[i];
+  for (uint8_t i = 0; i < g_queued_starts_count; i++) {
+    PendingStart &p = g_queued_starts[i];
     if (!p.done && (int32_t)(now - p.due_ms) >= 0) {
       out_pulse(p.channel, p.angle);
       p.done = true;
@@ -482,7 +482,7 @@ void actuators_tick() {
       actuators_release(g_moving_group);
     }
     g_moving = false;
-    g_pending_count = 0;
+    g_queued_starts_count = 0;
   }
 }
 
@@ -593,7 +593,7 @@ bool actuators_jog(uint8_t channel, int16_t angle, CrownState state) {
     LOG("jog: servo %u is not a wing or eye servo", channel);
     return false;
   }
-  if (!pca9685_outputs_enabled() || !g_pca_ok || !rail_up()) {
+  if (!pca9685_outputs_enabled() || !g_servo_driver_ok || !rail_up()) {
     LOG("jog: outputs, U22 or VACT not up - `act on` and `oe on` first");
     return false;
   }

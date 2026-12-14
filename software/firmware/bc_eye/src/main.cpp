@@ -57,7 +57,7 @@
 // The crown's current state (declared in crown_state.h). Only set_state() below changes it.
 CrownState g_state = STATE_IDLE;
 // Which parts answered at boot (declared in console.h).
-BringUp g_found;
+PartsFound g_parts_found;
 
 // The worn crown has no console to type `read` into, so it starts each reading by itself.
 #define AUTO_START_READINGS (!BRINGUP_CONSOLE)
@@ -86,7 +86,7 @@ void wait_for_motion() {
 
 // Purpose: start each part of the board, in the order the supply rules require
 //          (netlist.txt section 3). The actuator rail stays OFF throughout.
-// Inputs:  none.  Outputs: g_found records which parts answered.
+// Inputs:  none.  Outputs: g_parts_found records which parts answered.
 void start_parts() {
   // 1. The power switches first, before anything else can drive them: the PCA9685's
   //    outputs disabled (PWM_OE high) and the actuator rail off (ACT_EN low).
@@ -102,13 +102,13 @@ void start_parts() {
 
   // 3. The PCA9685 servo/stone driver. It is powered from the always-on 3.3 V, so it can
   //    be reset and every channel proven OFF before the servos have any power at all.
-  g_found.pca9685 = actuators_begin();
-  if (!g_found.pca9685) {
+  g_parts_found.pca9685 = actuators_begin();
+  if (!g_parts_found.pca9685) {
     LOG("boot: PCA9685 did not initialise - actuators stay dead");
   }
 
   // 4. The IMU, on the same I2C bus.
-  g_found.imu = imu_begin();
+  g_parts_found.imu = imu_begin();
 
   // 5. The e-ink panel's SPI bus. The panel itself stays in reset until it is used.
   epd_begin(panel_config());
@@ -117,14 +117,14 @@ void start_parts() {
   // 6. The ADS1299 EEG front end. Takes over three seconds (its internal reference has
   //    to charge), which conveniently overlaps the actuator hold-off (wait_for_steady_supply).
   const AdsResult ads = ads_begin(eeg_config());
-  g_found.ads = (ads == ADS_OK);
-  if (!g_found.ads) {
+  g_parts_found.ads = (ads == ADS_OK);
+  if (!g_parts_found.ads) {
     LOG("boot: ADS1299 failed: %s", ads_result_name(ads));
   }
 
   // 7. The reading's DSP pipeline. Nothing is measured yet: this checks that filter
   //    coefficients exist for the ADS1299's sample rate.
-  if (g_found.ads) {
+  if (g_parts_found.ads) {
     reading_begin();
   }
 }
@@ -169,7 +169,7 @@ void home_mechanism() {
 //          mechanism is simply left alone; a reading can still run and show its card.
 void boot_sequence() {
   start_parts();
-  if (!wait_for_steady_supply() || !g_found.pca9685) {
+  if (!wait_for_steady_supply() || !g_parts_found.pca9685) {
     return;
   }
 
@@ -335,7 +335,7 @@ void loop() {
   // 2. Keep the EEG bias healthy: one floating electrode can otherwise drag every channel
   //    with it (hardware/electronics/external-designs-review.md, "Lead-off and bias
   //    management").
-  if (g_found.ads) {
+  if (g_parts_found.ads) {
     ads_bias_supervise();
   }
 
@@ -343,7 +343,7 @@ void loop() {
   run_state_machine();
 
   // 4. A brownout can leave the PCA9685 holding old outputs, so set it up again.
-  if (power_take_brownout_flag() && g_found.pca9685) {
+  if (power_take_brownout_flag() && g_parts_found.pca9685) {
     actuators_reinit();
   }
 

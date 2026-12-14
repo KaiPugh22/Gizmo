@@ -178,7 +178,7 @@ void cmd_self_test() {
 // Inputs: seconds (default 5).  Outputs: one line per second. Refused while the actuators are on.
 void cmd_stream(const char *arg) {
   const long seconds = arg[0] ? atol(arg) : 5;
-  if (!g_found.ads) {
+  if (!g_parts_found.ads) {
     LOG("stream: no ADS1299");
     return;
   }
@@ -271,7 +271,7 @@ void cmd_stream(const char *arg) {
 // hardware/electronics/external-designs-review.md, "Noise floor on the real supply".
 // Inputs: `noise [gain]` (default 24).  Outputs: each live channel's shorted-input noise, in uV RMS.
 void cmd_noise(const char *arg) {
-  if (!g_found.ads) {
+  if (!g_parts_found.ads) {
     LOG("noise: no ADS1299");
     return;
   }
@@ -365,7 +365,7 @@ static float g_spec_buf[SPEC_MAX_SECONDS * ADS_SAMPLE_RATE_HZ];
 // software/crown/processing/bands.py, so the numbers are comparable to what that produces.
 // Inputs: channel (1-8) and seconds.  Outputs: offset, RMS, and mains vs 1-45 Hz power, printed.
 void cmd_spectrum(const char *arg) {
-  if (!g_found.ads) {
+  if (!g_parts_found.ads) {
     LOG("spec: no ADS1299");
     return;
   }
@@ -454,7 +454,7 @@ void cmd_spectrum(const char *arg) {
 // non-zero count means this printing could not keep up and the series has gaps.
 // Inputs: seconds, and a channel.  Outputs: CSV `t_us,count` lines, then a missed-frame trailer.
 void cmd_raw(const char *arg) {
-  if (!g_found.ads) {
+  if (!g_parts_found.ads) {
     LOG("raw: no ADS1299");
     return;
   }
@@ -547,7 +547,7 @@ void cmd_raw(const char *arg) {
 // this is a command and not only a table constant. See README.md, "The bias supervisor".
 // Inputs: nothing, a hex channel mask, or `bounce`.  Outputs: the bias tap set, printed or changed.
 void cmd_bias(const char *arg) {
-  if (!g_found.ads) {
+  if (!g_parts_found.ads) {
     LOG("bias: no ADS1299");
     return;
   }
@@ -1361,7 +1361,7 @@ void handle_line(char *line) {
   }
   else if (!strcmp(line, "id"))
     LOG("ads ID 0x%02X | imu %s | pca9685 %s", ads_read_register(0x00),
-        g_found.imu ? "ok" : "absent", g_found.pca9685 ? "ok" : "absent");
+        g_parts_found.imu ? "ok" : "absent", g_parts_found.pca9685 ? "ok" : "absent");
   else if (!strcmp(line, "reg")) cmd_registers();
   else if (!strcmp(line, "self")) cmd_self_test();
   else if (!strcmp(line, "stream")) cmd_stream(arg);

@@ -25,7 +25,7 @@
 //             reading_reveal_step() then walks RevealStep one action at a time: rail up and stones,
 //             wings in, fans out, eye open, card on the panel, dwell, fold, rail down, claim screen.
 //
-// OUTPUTS. A StepResult for main.cpp; the chosen card (g_card) on the e-ink panel and then the
+// OUTPUTS. A StepResult for main.cpp; the chosen card (g_result) on the e-ink panel and then the
 // claim (what the bands did, in dB); the stone for the card's suit, the wings and the eye during
 // the reveal; LOG lines for the console; ReadingStatus for `status`.
 //
@@ -59,20 +59,20 @@ namespace {
 const StoneId SUIT_STONE[dsp::SUIT_COUNT] = {STONE_CUPS, STONE_SWORDS, STONE_PENTACLES, STONE_WANDS};
 
 dsp::Pipeline g_pipeline;              // samples in, windows of band powers out
-dsp::BlinkStream g_blinks;             // finds single blinks (the seal gesture's input)
-dsp::DoubleBlinkTracker g_doubles;     // pairs blinks into the deliberate double blink
-bool g_blinks_ready = false;
-dsp::BaselineCollector g_collector;    // BASELINE: gathers windows...
+dsp::BlinkStream g_blink_detector;             // finds single blinks (the seal gesture's input)
+dsp::DoubleBlinkTracker g_double_blinks;     // pairs blinks into the deliberate double blink
+bool g_blink_detector_ready = false;
+dsp::BaselineCollector g_baseline_collector;    // BASELINE: gathers windows...
 dsp::BaselineStats g_baseline;         // ...into the wearer's own resting band powers
-dsp::FeatureAccumulator g_accumulator; // READING: each window against that baseline...
-dsp::StateFeatures g_features;         // ...summed into what the card is chosen from
-dsp::Reading g_card;                   // the chosen card, its name and explanation
-dsp::Window g_window;                  // the most recent window, for the console
+dsp::FeatureAccumulator g_reading_accumulator; // READING: each window against that baseline...
+dsp::StateFeatures g_reading_features;         // ...summed into what the card is chosen from
+dsp::Reading g_result;                   // the chosen card, its name and explanation
+dsp::Window g_latest_window;                  // the most recent window, for the console
 dsp::Event g_events[8];
-bool g_have_window = false;
+bool g_window_ready = false;
 
 ReadingStatus g_status;
-bool g_ready = false;              // reading_begin() succeeded
+bool g_dsp_ready = false;              // reading_begin() succeeded
 uint32_t g_state_started_ms = 0;  // when the current state was entered
 const char *g_seal_source = nullptr;  // who asked for the seal; null until someone does
 bool g_said_too_early = false;  // the hint is worth saying once a reading, not per blink
@@ -86,9 +86,9 @@ struct Recent {
   bool usable;
 };
 constexpr uint8_t RECENT_MAX = 64;  // 8 s of settle window at four windows a second
-Recent g_recent[RECENT_MAX];
-uint8_t g_recent_head = 0;
-uint8_t g_recent_count = 0;
+Recent g_recent_windows[RECENT_MAX];
+uint8_t g_recent_windows_head = 0;
+uint8_t g_recent_windows_count = 0;
 
 // -- movement over a stretch ----------------------------------------------------------
 //
@@ -152,8 +152,8 @@ void sample_imu() {
   // The gyro before the samples of this pass, the way the laptop feeds it: a step that
   // judged a stretch with no gyro in it would read a turning head as a still one. The
   // clock is the sample count, which is the only clock the detector knows.
-  if (g_blinks_ready) {
-    g_blinks.push_gyro((float)g_pipeline.samples_pushed() / (float)ADS_SAMPLE_RATE_HZ,
+  if (g_blink_detector_ready) {
+    g_blink_detector.push_gyro((float)g_pipeline.samples_pushed() / (float)ADS_SAMPLE_RATE_HZ,
                        sample.gx_dps, sample.gy_dps, sample.gz_dps);
   }
 }
@@ -175,7 +175,7 @@ enum RevealStep : uint8_t {
 };
 RevealStep g_reveal_step = REVEAL_POWER;
 uint32_t g_reveal_step_ms = 0;
-bool g_mechanism_live = false;
+bool g_actuators_powered = false;
 
 // ------------------------------------------------------------------------------ helpers
 
@@ -197,7 +197,7 @@ void go_quiet() {
   actuators_release_all();
   actuators_outputs_disable();
   power_actuators_disable(false);
-  g_mechanism_live = false;
+  g_actuators_powered = false;
 }
 
 // Purpose: start timing a new state.  Inputs: none.  Outputs: g_state_started_ms.
@@ -220,43 +220,43 @@ StepResult fail(const char *why) {
 
 // Purpose: remember whether one more CONTACT window was usable, and update the clean share.
 // Inputs: the window's end time (s) and whether it was usable.
-// Outputs: g_recent (only the last DSP_QUALITY_SETTLE_S kept) and g_status.clean_share.
+// Outputs: g_recent_windows (only the last DSP_QUALITY_SETTLE_S kept) and g_status.clean_share.
 void recent_push(float t, bool usable) {
-  if (g_recent_count == RECENT_MAX) {
-    g_recent_head = (uint8_t)((g_recent_head + 1u) % RECENT_MAX);
-    g_recent_count--;
+  if (g_recent_windows_count == RECENT_MAX) {
+    g_recent_windows_head = (uint8_t)((g_recent_windows_head + 1u) % RECENT_MAX);
+    g_recent_windows_count--;
   }
-  g_recent[(g_recent_head + g_recent_count) % RECENT_MAX] = {t, usable};
-  g_recent_count++;
+  g_recent_windows[(g_recent_windows_head + g_recent_windows_count) % RECENT_MAX] = {t, usable};
+  g_recent_windows_count++;
 
   // Keep only the last quality_settle_s of windows.
-  while (g_recent_count > 1) {
-    const float newest = g_recent[(g_recent_head + g_recent_count - 1) % RECENT_MAX].t;
-    if (newest - g_recent[g_recent_head].t <= DSP_QUALITY_SETTLE_S) {
+  while (g_recent_windows_count > 1) {
+    const float newest = g_recent_windows[(g_recent_windows_head + g_recent_windows_count - 1) % RECENT_MAX].t;
+    if (newest - g_recent_windows[g_recent_windows_head].t <= DSP_QUALITY_SETTLE_S) {
       break;
     }
-    g_recent_head = (uint8_t)((g_recent_head + 1u) % RECENT_MAX);
-    g_recent_count--;
+    g_recent_windows_head = (uint8_t)((g_recent_windows_head + 1u) % RECENT_MAX);
+    g_recent_windows_count--;
   }
 
   uint8_t good = 0;
-  for (uint8_t i = 0; i < g_recent_count; i++) {
-    if (g_recent[(g_recent_head + i) % RECENT_MAX].usable) {
+  for (uint8_t i = 0; i < g_recent_windows_count; i++) {
+    if (g_recent_windows[(g_recent_windows_head + i) % RECENT_MAX].usable) {
       good++;
     }
   }
-  g_status.clean_share = g_recent_count ? (float)good / (float)g_recent_count : 0.0f;
+  g_status.clean_share = g_recent_windows_count ? (float)good / (float)g_recent_windows_count : 0.0f;
 }
 
 // Purpose: has contact been good for long enough to start the baseline?
-// Inputs: g_recent, and the front end's own settling timer.
+// Inputs: g_recent_windows, and the front end's own settling timer.
 // Outputs: true once DSP_QUALITY_SETTLE_S of windows are mostly clean and the ADS1299 has settled.
 bool contact_settled() {
-  if (g_recent_count == 0) {
+  if (g_recent_windows_count == 0) {
     return false;
   }
-  const float newest = g_recent[(g_recent_head + g_recent_count - 1) % RECENT_MAX].t;
-  if (newest - g_recent[g_recent_head].t < DSP_QUALITY_SETTLE_S * 0.9f) {
+  const float newest = g_recent_windows[(g_recent_windows_head + g_recent_windows_count - 1) % RECENT_MAX].t;
+  if (newest - g_recent_windows[g_recent_windows_head].t < DSP_QUALITY_SETTLE_S * 0.9f) {
     return false;
   }
   if (g_status.clean_share < DSP_MIN_ACCEPTED_SHARE) {
@@ -270,17 +270,17 @@ bool contact_settled() {
 // ------------------------------------------------------------------------ the card panel
 
 // Purpose: draw the chosen card on the panel's buffer. Passed to epd_show() as its draw callback.
-// Inputs: g_card.  Outputs: the panel's frame buffer (epd_show() then refreshes it).
+// Inputs: g_result.  Outputs: the panel's frame buffer (epd_show() then refreshes it).
 //
 // The card itself, drawn by crown_cards; card_spec_of() (display/card_display.cpp) turns
 // crown_dsp's card into crown_cards' drawing. White line on black, filling the panel: a
 // 128 x 296 card on a 128 x 296 surface.
 void draw_card() {
-  cards_draw(epd_gfx(), card_spec_of(g_card.card), true);
+  cards_draw(epd_gfx(), card_spec_of(g_result.card), true);
 }
 
 // Purpose: draw the claim screen. Passed to epd_show() as its draw callback.
-// Inputs: g_card (name, explanation) and g_features (the dB summary).  Outputs: the frame buffer.
+// Inputs: g_result (name, explanation) and g_reading_features (the dB summary).  Outputs: the frame buffer.
 //
 // What the reading actually measured, in plain dB.
 //
@@ -310,23 +310,23 @@ void draw_claim() {
   // with "(reversed)" after it.
   gfx.setTextSize(2);
   gfx.setCursor(4, 10);
-  gfx.print(g_card.display);
+  gfx.print(g_result.display);
 
-  const uint16_t accent = g_card.card.major ? GxEPD_RED
-                                            : (g_card.card.reversed ? GxEPD_YELLOW : GxEPD_BLACK);
+  const uint16_t accent = g_result.card.major ? GxEPD_RED
+                                            : (g_result.card.reversed ? GxEPD_YELLOW : GxEPD_BLACK);
   gfx.fillRect(4, 64, w - 8, 4, accent);
 
   // 320 bytes of explanation is 16 lines at 20 characters; 128 px of budget to y 202.
   gfx.setTextSize(1);
   gfx.setCursor(4, 74);
-  gfx.print(g_card.explanation);
+  gfx.print(g_result.explanation);
 
   // The band numbers run to about 120 characters, so 6 lines; the window count to 3.
   char line[160];
-  g_features.summary_line(line, sizeof(line));
+  g_reading_features.summary_line(line, sizeof(line));
   gfx.setCursor(4, 212);
   gfx.print(line);
-  g_features.quality_note(line, sizeof(line));
+  g_reading_features.quality_note(line, sizeof(line));
   gfx.setCursor(4, 268);
   gfx.print(line);
 
@@ -352,19 +352,19 @@ void on_window_contact(const dsp::Window &w) {
 }
 
 // Purpose: BASELINE - add the window to the baseline.  Inputs: one window.
-// Outputs: g_collector, and the window counts in g_status.
+// Outputs: g_baseline_collector, and the window counts in g_status.
 void on_window_baseline(const dsp::Window &w) {
-  g_collector.add(w);
-  g_status.clean_windows = g_collector.accepted();
+  g_baseline_collector.add(w);
+  g_status.clean_windows = g_baseline_collector.accepted();
   g_status.total_windows++;
 }
 
 // Purpose: READING - measure the window against the baseline.  Inputs: one window.
-// Outputs: g_accumulator, and the window counts in g_status.
+// Outputs: g_reading_accumulator, and the window counts in g_status.
 void on_window_measure(const dsp::Window &w) {
-  g_accumulator.add(w);
-  g_status.clean_windows = g_accumulator.accepted();
-  g_status.total_windows = (uint16_t)(g_accumulator.accepted() + g_accumulator.rejected());
+  g_reading_accumulator.add(w);
+  g_status.clean_windows = g_reading_accumulator.accepted();
+  g_status.total_windows = (uint16_t)(g_reading_accumulator.accepted() + g_reading_accumulator.rejected());
 }
 
 // Purpose: move everything the front end has sampled into the DSP.
@@ -393,45 +393,45 @@ void pump() {
     // reference is the left mastoid". On a reduced montage the seal is simply off and the
     // reading seals on config.yaml's seal_timeout_s instead. With EEG_MONTAGE_N = 2, as
     // config.h ships, this line never runs: no blinks are found and nothing seals early.
-    if (g_blinks_ready && EEG_MONTAGE_N == 3) {
-      g_blinks.push(sample[0], sample[1], 0.0f, sample[2]);
+    if (g_blink_detector_ready && EEG_MONTAGE_N == 3) {
+      g_blink_detector.push(sample[0], sample[1], 0.0f, sample[2]);
     }
   }
   g_status.missed_samples = ads_missed_count();
 
-  if (g_blinks_ready) {
+  if (g_blink_detector_ready) {
     // One step judges 50 ms and a peak is never closer than 250 ms to the next, so a
     // handful is more room than a single call can need.
     dsp::Blink found[8];
-    const uint8_t got = g_blinks.step(found, 8);
+    const uint8_t got = g_blink_detector.step(found, 8);
     for (uint8_t i = 0; i < got; i++) {
-      g_status.blinks = g_blinks.count();
+      g_status.blinks = g_blink_detector.count();
       dsp::Blink first, second;
-      if (!g_doubles.push(found[i], &first, &second)) {
+      if (!g_double_blinks.push(found[i], &first, &second)) {
         continue;
       }
       LOG("blink: double at %.2f s, %.0f and %.0f uV, %.0f ms apart", (double)second.t,
           (double)first.amplitude_uv, (double)second.amplitude_uv,
           (double)((second.t - first.t) * 1000.0f));
-      g_status.doubles = g_doubles.count();
+      g_status.doubles = g_double_blinks.count();
       reading_request_seal("a double blink");
     }
-    g_status.blinks = g_blinks.count();
+    g_status.blinks = g_blink_detector.count();
     g_status.blink_rate_per_min =
-        g_blinks.rate_per_minute((float)g_pipeline.samples_pushed() / (float)ADS_SAMPLE_RATE_HZ);
+        g_blink_detector.rate_per_minute((float)g_pipeline.samples_pushed() / (float)ADS_SAMPLE_RATE_HZ);
   }
 
   while (g_pipeline.window_ready()) {
     uint8_t n_events = 0;
-    if (!g_pipeline.compute(g_window, g_events, 8, n_events)) {
+    if (!g_pipeline.compute(g_latest_window, g_events, 8, n_events)) {
       continue;
     }
-    g_have_window = true;
-    g_status.quality = g_window.overall_quality();
+    g_window_ready = true;
+    g_status.quality = g_latest_window.overall_quality();
     switch (g_state) {
-      case STATE_CONTACT: on_window_contact(g_window); break;
-      case STATE_BASELINE: on_window_baseline(g_window); break;
-      case STATE_READING: on_window_measure(g_window); break;
+      case STATE_CONTACT: on_window_contact(g_latest_window); break;
+      case STATE_BASELINE: on_window_baseline(g_latest_window); break;
+      case STATE_READING: on_window_measure(g_latest_window); break;
       default: break;
     }
   }
@@ -454,16 +454,16 @@ void collect() {
 // the comments here only add how it does it.
 
 bool reading_begin() {
-  g_blinks_ready = g_blinks.begin((float)ADS_SAMPLE_RATE_HZ);
-  if (!g_blinks_ready) {
+  g_blink_detector_ready = g_blink_detector.begin((float)ADS_SAMPLE_RATE_HZ);
+  if (!g_blink_detector_ready) {
     LOG("reading: no detection-band coefficients for %lu Hz - the seal gesture is off",
         (unsigned long)ADS_SAMPLE_RATE_HZ);
   }
   static_assert(EEG_MONTAGE_N >= 1 && EEG_MONTAGE_N <= dsp::MAX_CHANNELS,
                 "EEG_MONTAGE_N must fit the pipeline's channel limit");
-  g_ready = g_pipeline.begin(EEG_MONTAGE_NAMES, EEG_MONTAGE_N,
+  g_dsp_ready = g_pipeline.begin(EEG_MONTAGE_NAMES, EEG_MONTAGE_N,
                              (float)ADS_SAMPLE_RATE_HZ, ADS_SATURATION_UV);
-  if (!g_ready) {
+  if (!g_dsp_ready) {
     LOG("reading: no pipeline - no filter coefficients for %lu Hz, or the window does not "
         "fit (see tools/gen_dsp.py)", (unsigned long)ADS_SAMPLE_RATE_HZ);
     return false;
@@ -478,19 +478,19 @@ bool reading_begin() {
 
 // IDLE -> CONTACT: forget the last session, go quiet, start the EEG stream.
 bool reading_enter_contact() {
-  if (!g_ready) {
+  if (!g_dsp_ready) {
     LOG("reading: not set up");
     return false;
   }
 
   // Forget the last session.
   g_status = ReadingStatus();
-  g_have_window = false;
+  g_window_ready = false;
   g_baseline.valid = false;
-  g_features.valid = false;
-  g_card.valid = false;
-  g_recent_head = 0;
-  g_recent_count = 0;
+  g_reading_features.valid = false;
+  g_result.valid = false;
+  g_recent_windows_head = 0;
+  g_recent_windows_count = 0;
   g_seal_source = nullptr;
   g_said_too_early = false;
   motion_reset(g_motion_baseline);
@@ -502,8 +502,8 @@ bool reading_enter_contact() {
   go_quiet();
 
   g_pipeline.reset();
-  g_blinks.reset();
-  g_doubles.reset();
+  g_blink_detector.reset();
+  g_double_blinks.reset();
   if (ads_start_stream() != ADS_OK) {
     LOG("reading: no DRDY - cannot start");
     return false;
@@ -536,7 +536,7 @@ StepResult reading_contact_step() {
 
 // CONTACT -> BASELINE: an empty collector, and the IMU now measures baseline movement.
 void reading_enter_baseline() {
-  g_collector.begin(4);
+  g_baseline_collector.begin(4);
   g_status.clean_windows = 0;
   g_status.total_windows = 0;
   motion_reset(g_motion_baseline);
@@ -548,15 +548,15 @@ void reading_enter_baseline() {
 StepResult reading_baseline_step() {
   collect();
   g_status.remaining_s = DSP_BASELINE_SECONDS - g_status.elapsed_s;
-  if (g_status.elapsed_s < DSP_BASELINE_SECONDS && !g_collector.full()) {
+  if (g_status.elapsed_s < DSP_BASELINE_SECONDS && !g_baseline_collector.full()) {
     return STEP_RUNNING;
   }
-  if (!g_collector.finalize(g_baseline)) {
+  if (!g_baseline_collector.finalize(g_baseline)) {
     static char why[128];
     snprintf(why, sizeof(why),
              "baseline got %u clean windows of the %d it needs in %.0f s - hold "
              "stiller, blink less, or improve contact",
-             (unsigned)g_collector.accepted(), DSP_BASELINE_MIN_WINDOWS,
+             (unsigned)g_baseline_collector.accepted(), DSP_BASELINE_MIN_WINDOWS,
              (double)DSP_BASELINE_SECONDS);
     return fail(why);
   }
@@ -573,7 +573,7 @@ void reading_enter_measure() {
   LOG("reading: now up to %.0f s, eyes closed, still. After %.0f s, open your eyes and "
       "double-blink to seal it; otherwise it seals on the timer.",
       (double)DSP_READING_SECONDS, (double)DSP_MIN_READING_SECONDS);
-  g_accumulator.begin(g_baseline);
+  g_reading_accumulator.begin(g_baseline);
   g_status.clean_windows = 0;
   g_status.total_windows = 0;
   motion_reset(g_motion_reading);
@@ -620,24 +620,24 @@ bool reading_request_seal(const char *source) {
 
 // READING -> REVEAL: features from the accumulator, a card from dsp::choose_card(), logged.
 bool reading_enter_reveal() {
-  g_features.valid = false;
-  if (!g_accumulator.finalize(g_features, motion_rms(g_motion_reading),
+  g_reading_features.valid = false;
+  if (!g_reading_accumulator.finalize(g_reading_features, motion_rms(g_motion_reading),
                               motion_rms(g_motion_baseline))) {
     fail("no clean windows in the reading - too much movement or poor contact");
     return false;
   }
-  if (!dsp::choose_card(g_features, g_card)) {
+  if (!dsp::choose_card(g_reading_features, g_result)) {
     fail("the card could not be chosen");
     return false;
   }
 
   char line[192];
-  g_features.summary_line(line, sizeof(line));
+  g_reading_features.summary_line(line, sizeof(line));
   LOG("reading: %s", line);
-  g_features.quality_note(line, sizeof(line));
+  g_reading_features.quality_note(line, sizeof(line));
   LOG("reading: %s, sealed by %s", line, g_seal_source);
-  LOG("card: %s", g_card.display);
-  LOG("why: %s", g_card.explanation);
+  LOG("card: %s", g_result.display);
+  LOG("why: %s", g_result.explanation);
 
   g_reveal_step = REVEAL_POWER;
   g_reveal_step_ms = millis();
@@ -662,14 +662,14 @@ StepResult reading_reveal_step() {
       // cannot move.
       if (power_actuators_allowed() && power_actuators_enable(g_state)) {
         actuators_outputs_enable();
-        g_mechanism_live = true;
+        g_actuators_powered = true;
         // One stone for a suit; all four for a Major, which belongs to no suit.
-        if (g_card.card.major) {
+        if (g_result.card.major) {
           for (uint8_t i = 0; i < dsp::SUIT_COUNT; i++) {
             actuators_stone(SUIT_STONE[i], true, g_state);
           }
-        } else if (g_card.drawn_suit < dsp::SUIT_COUNT) {
-          actuators_stone(SUIT_STONE[g_card.drawn_suit], true, g_state);
+        } else if (g_result.drawn_suit < dsp::SUIT_COUNT) {
+          actuators_stone(SUIT_STONE[g_result.drawn_suit], true, g_state);
         }
         g_reveal_step = REVEAL_WINGS;
       } else {
@@ -712,11 +712,11 @@ StepResult reading_reveal_step() {
       if (millis() - g_reveal_step_ms < REVEAL_DWELL_MS) {
         return STEP_RUNNING;
       }
-      if (g_mechanism_live) {
+      if (g_actuators_powered) {
         actuators_stones_all_off();
         actuators_wings(WINGS_FAN_FOLD, g_state);  // closing: the fans fold first
       }
-      g_reveal_step = g_mechanism_live ? REVEAL_FOLD : REVEAL_CLOSE;
+      g_reveal_step = g_actuators_powered ? REVEAL_FOLD : REVEAL_CLOSE;
       break;
     case REVEAL_FOLD:
       if (moving) return STEP_RUNNING;
@@ -763,11 +763,11 @@ void reading_stop(const char *why) { fail(why ? why : "stopped"); }
 
 const ReadingStatus &reading_status() { return g_status; }
 const dsp::BaselineStats *reading_baseline() { return g_baseline.valid ? &g_baseline : nullptr; }
-const dsp::StateFeatures *reading_features() { return g_features.valid ? &g_features : nullptr; }
-const dsp::Reading *reading_card() { return g_card.valid ? &g_card : nullptr; }
-const dsp::Window *reading_last_window() { return g_have_window ? &g_window : nullptr; }
+const dsp::StateFeatures *reading_features() { return g_reading_features.valid ? &g_reading_features : nullptr; }
+const dsp::Reading *reading_card() { return g_result.valid ? &g_result : nullptr; }
+const dsp::Window *reading_last_window() { return g_window_ready ? &g_latest_window : nullptr; }
 
-const dsp::BlinkStream *reading_blinks() { return g_blinks_ready ? &g_blinks : nullptr; }
+const dsp::BlinkStream *reading_blinks() { return g_blink_detector_ready ? &g_blink_detector : nullptr; }
 
 // -- the panel's two screens ----------------------------------------------------------
 //
@@ -776,14 +776,14 @@ const dsp::BlinkStream *reading_blinks() { return g_blinks_ready ? &g_blinks : n
 // Both refresh in place and take about 33 s, and neither is allowed during a reading.
 
 bool reading_show_card() {
-  if (!g_card.valid) {
+  if (!g_result.valid) {
     return false;
   }
   return epd_show(state_may_refresh_panel(g_state), draw_card);
 }
 
 bool reading_show_claim() {
-  if (!g_card.valid) {
+  if (!g_result.valid) {
     return false;
   }
   return epd_show(state_may_refresh_panel(g_state), draw_claim);

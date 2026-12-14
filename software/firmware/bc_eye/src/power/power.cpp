@@ -11,8 +11,8 @@
 namespace {
 
 void (*g_output_kill)() = nullptr;
-bool g_act_en = false;
-bool g_idle_latched = false;
+bool g_actuator_rail_on = false;
+bool g_idle_cutout_latched = false;
 bool g_brownout = false;
 PowerFault g_fault = POWER_FAULT_NONE;
 
@@ -47,7 +47,7 @@ void kill_outputs() {
 // Purpose: drive ACT_EN and remember what it was set to.
 void set_act_en(bool on) {
   digitalWrite(PIN_ACT_EN, on ? HIGH : LOW);
-  g_act_en = on;
+  g_actuator_rail_on = on;
 }
 
 // Purpose: record the first fault only; later ones do not overwrite it.
@@ -96,7 +96,7 @@ void power_begin() {
   // the point: the actuator rail must not come up as a side effect of booting.
   pinMode(PIN_ACT_EN, OUTPUT);
   digitalWrite(PIN_ACT_EN, LOW);
-  g_act_en = false;
+  g_actuator_rail_on = false;
 
   analogReference(AR_INTERNAL_3_0);
   analogReadResolution(ADC_RESOLUTION_BITS);
@@ -141,7 +141,7 @@ uint32_t power_v5_mv_filtered() {
 }
 
 bool power_actuators_allowed() {
-  if (g_fault != POWER_FAULT_NONE || g_idle_latched) {
+  if (g_fault != POWER_FAULT_NONE || g_idle_cutout_latched) {
     return false;
   }
   if ((millis() - g_boot_ms) < ACT_BOOT_HOLDOFF_MS) {
@@ -158,7 +158,7 @@ bool power_actuators_enable(CrownState state) {
   if (!power_actuators_allowed()) {
     return false;
   }
-  if (g_act_en) {
+  if (g_actuator_rail_on) {
     return true;
   }
 
@@ -170,7 +170,7 @@ bool power_actuators_enable(CrownState state) {
 }
 
 bool power_actuators_disable(bool motion_in_progress) {
-  if (!g_act_en) {
+  if (!g_actuator_rail_on) {
     return true;
   }
   if (motion_in_progress) {
@@ -192,13 +192,13 @@ void power_actuators_emergency_off(PowerFault reason) {
       (unsigned long)power_v5_mv());
 }
 
-bool power_actuators_enabled() { return g_act_en; }
-bool power_idle_cutout_latched() { return g_idle_latched; }
+bool power_actuators_enabled() { return g_actuator_rail_on; }
+bool power_idle_cutout_latched() { return g_idle_cutout_latched; }
 PowerFault power_fault() { return g_fault; }
 
 void power_clear_idle_cutout() {
-  if (g_idle_latched && power_v5_mv_filtered() >= V5_IDLE_RELEASE_MV) {
-    g_idle_latched = false;
+  if (g_idle_cutout_latched && power_v5_mv_filtered() >= V5_IDLE_RELEASE_MV) {
+    g_idle_cutout_latched = false;
     LOG("power: idle cutout released");
   }
 }
@@ -231,7 +231,7 @@ void power_tick(CrownState state, bool motion_in_progress) {
   if (pofcon_poll()) {
     g_brownout = true;
     LOG("power: POFWARN - brownout, PCA9685 registers may be stale");
-    if (g_act_en) {
+    if (g_actuator_rail_on) {
       power_actuators_emergency_off(POWER_FAULT_BROWNOUT);
       return;
     }
@@ -246,7 +246,7 @@ void power_tick(CrownState state, bool motion_in_progress) {
     g_steady_since_ms = 0;
   }
 
-  if (g_act_en && motion_in_progress) {
+  if (g_actuator_rail_on && motion_in_progress) {
     // SAG GUARD. Debounced, because on a long lead a wing start alone can reach this
     // threshold - an undebounced guard would trip on every wing move.
     if (v5 < V5_SAG_GUARD_MV) {
@@ -272,12 +272,12 @@ void power_tick(CrownState state, bool motion_in_progress) {
 
   g_sag_since_ms = 0;
 
-  if (!g_act_en) {
+  if (!g_actuator_rail_on) {
     // IDLE CUTOUT. With ACT_EN low the lead carries only 30 to 40 mA, so this really
     // sees the bank's own output - a weak or nearly empty bank - not cable sag.
     if (v5 < V5_IDLE_TRIP_MV) {
-      if (!g_idle_latched) {
-        g_idle_latched = true;
+      if (!g_idle_cutout_latched) {
+        g_idle_cutout_latched = true;
         LOG("power: idle cutout at %lu mV - finish this card, then actuators stay off",
             (unsigned long)v5);
       }
