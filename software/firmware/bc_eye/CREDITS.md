@@ -26,85 +26,10 @@
 
 ## AI use
 
-Credited as the module's AI policy asks: which tools, used where and how, and with what
-prompting strategy. No AI was used for the portfolio or video text.
+**Generative AI Usage:** Claude Code (Anthropic's coding agent).
+* Claude Opus 5 was used during development (both firmware and laptop debug tools)
+* Claude Opus 5.5 was used for the tidy for submission
 
-**Tools:** Claude Code (Anthropic's coding agent).
-* **Claude Opus 5:** development, up to 2026-12-13. It co-authored 14 of the 16 commits
-  before the tidy.
-* **Claude Opus 5.5:** the tidy for submission, on 2026-12-14, on the `tidy-firmware` branch.
+Claude mostly helped debug the low level parts, especially those within lib, tools and the testing software. This enabled fast development from data sheets and a board netlist as well as porting the python signal processing to C++ (crown_dsp). It also allowed us to implement lower level class level functions instead of having to use additional libraries.
 
-Commits Claude made carry a `Co-Authored-By: Claude` line. Work done with Claude between
-commits doesn't show in git, so the descriptions below cover it.
-
-### Development (Claude Opus 5)
-
-<!-- DEVELOPER: confirm or correct. This is reconstructed from what the repository records. -->
-
-**Where:** Claude Code wrote much of the firmware from our descriptions, the data sheets
-and the board's netlist. That covers:
-* `src/` and the drivers in `lib/`
-* the laptop tools in `tools/`
-* the host checks in `test/`
-
-It also ported our Python signal processing to C++ (`lib/crown_dsp`). We came up with the
-idea, designed the board and the mechanism, tested everything on the hardware, and decided
-what to keep.
-
-**How we prompted:**
-* **The hardware as context.** Claude was given the netlist and the pin allocation, and the
-  pin map is generated from the allocation (`tools/gen_pins.py`), not typed by hand. This
-  means the code can't drift from the PCB.
-* **A working reference first.** The reading was prototyped in Python on a laptop, against
-  a Muse headset and recorded EEG. Only then was it ported to the board.
-  `tools/check_dsp.py` compares the C++ output with the Python one on every recording.
-* **Real bench evidence.** Console output, captures and measurements from the board went
-  back into the prompt, and the fixes came from those. Earlier versions of the README kept
-  a dated log of what each bench session found.
-
-### The tidy for submission (Claude Opus 5.5)
-
-**Where:** Claude:
-* moved `src/` into folders, one per part
-* merged two state machines into one
-* swapped hand-written code for libraries (CMSIS-DSP, `std::nth_element`, Adafruit drivers)
-* split the console into three files
-* renamed variables to say what they hold
-* added purpose/inputs/outputs comments
-* drafted the README and this file
-
-The comments in `main.cpp` were rewritten by hand.
-
-**How it was prompted:**
-1. **The brief before any code.** The module handbook went in first, with the goals taken
-   from its code criteria:
-   * show the thought process
-   * no micro-optimisations
-   * use tested libraries
-   * modular code, with every function's purpose, inputs and outputs stated
-
-   Claude was then asked to explain the project and `main.cpp` before changing anything,
-   and to propose a plan. Where the plan had a real choice, it asked, and we decided. For
-   example, we chose one state machine, and having the worn build start readings by itself.
-2. **Limits before autonomy.**
-   * Work on a separate branch, commit locally and never push.
-   * Keep the power safety sequence.
-   * Nothing tied to one machine.
-   * Its own test tools stayed out of git.
-3. **Check, don't trust.** Every change was checked:
-   * both builds compiled
-   * the host checks passed
-   * a simulation of the board, which is not submitted, ran the same scenarios before and
-     after, and the pin and servo events had to match
-4. **Review line by line.** We read the code and asked about specific lines, for example
-   *"line 240 is it really needed to be int32_t or can it just be bool?"*. We had it
-   explain the parts we didn't follow, such as the power watchdog and `std::nth_element`,
-   then asked for the exact changes we wanted. It was also asked to check our own
-   comments for facts only, keeping our wording.
-5. **Context carried between sessions.** The work ran over several long sessions, and a
-   written summary of the state so far carried it from each one into the next.
-
-**What we'd do better:** our first prompts were short, and context came in over several
-turns. Giving the full brief up front would have saved some rounds.
-
-All architecture and design choices were ours.
+All architecture and design choices were made by us
