@@ -43,8 +43,8 @@ extern PartsFound g_parts_found;
 // logged) if one is already running or the crown is in FAULT.
 bool request_reading_start();
 
-// Ask it to stop the running reading, for the reason given. Ignored when nothing is running.
-void request_reading_stop(const char *why);
+// Ask it to stop the running reading. Ignored when nothing is running.
+void request_reading_stop();
 
 #if BRINGUP_CONSOLE
 

@@ -452,7 +452,7 @@ void handle_line(char *line) {
     if (!reading_request_seal("console")) {
       LOG("seal: not in a reading");
     }
-  } else if (!strcmp(line, "stop")) request_reading_stop("stopped from the console");
+  } else if (!strcmp(line, "stop")) request_reading_stop();
   else if (!strcmp(line, "status")) cmd_status();
   else if (!strcmp(line, "blinks")) cmd_blinks();
   else if (line[0]) LOG("unknown: %s (try ?)", line);
