@@ -63,12 +63,15 @@ void latch_fault(PowerFault reason) {
 void pofcon_begin() {
   NRF_POWER->POFCON = (POWER_POFCON_POF_Enabled << POWER_POFCON_POF_Pos) |
                       (POWER_POFCON_THRESHOLD_V28 << POWER_POFCON_THRESHOLD_Pos);
-  NRF_POWER->EVENTS_POFWARN = 1;
+  NRF_POWER->EVENTS_POFWARN = 0;
 }
 
+// True once per brownout warning. An nRF event register is cleared by writing 0 to it
+// (nRF52840 Product Specification, "Events"); writing 1 leaves it set, which made every
+// later poll report the same brownout again.
 bool pofcon_poll() {
   if (NRF_POWER->EVENTS_POFWARN) {
-    NRF_POWER->EVENTS_POFWARN = 1;
+    NRF_POWER->EVENTS_POFWARN = 0;
     return true;
   }
   return false;
