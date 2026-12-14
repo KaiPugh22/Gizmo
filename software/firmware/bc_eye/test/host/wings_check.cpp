@@ -12,17 +12,33 @@
 uint32_t g_fake_ms = 1000;
 
 // What each U22 channel is doing: -1 off, otherwise the angle it was last pulsed to.
-static int g_ch[16];
+static int g_ch[18];  // U22's sixteen, then the two pin servos (16, 17)
 static bool g_oe = true;
 
-bool pca9685_begin(const Pca9685Config &) { return true; }
-bool pca9685_reinit() { for (int &c : g_ch) c = -1; return true; }
+static bool g_pca_alive = true;  // false: U22 does not answer
+bool pca9685_begin(const Pca9685Config &) { return g_pca_alive; }
+bool pca9685_reinit() { for (int &c : g_ch) c = -1; return g_pca_alive; }
 void pca9685_outputs_enable() { g_oe = true; }
 void pca9685_outputs_disable() { g_oe = false; }
 bool pca9685_outputs_enabled() { return g_oe; }
-bool pca9685_channel_full_off(uint8_t ch) { g_ch[ch] = -1; return true; }
-bool pca9685_channel_full_on(uint8_t ch) { g_ch[ch] = 999; return true; }
-bool pca9685_channel_pulse(uint8_t ch, uint16_t counts) { g_ch[ch] = counts - 1000; return true; }
+// A U22 call for channel 16 or up would be a pin servo's pulse sent to the wrong driver: counted, not recorded.
+static int g_pca_misrouted = 0;
+bool pca9685_channel_full_off(uint8_t ch) { if (ch >= 16) { g_pca_misrouted++; return false; } g_ch[ch] = -1; return true; }
+bool pca9685_channel_full_on(uint8_t ch) { if (ch >= 16) { g_pca_misrouted++; return false; } g_ch[ch] = 999; return true; }
+static bool g_pca_writes_fail = false;  // true: U22 stops taking writes mid-session
+bool pca9685_channel_pulse(uint8_t ch, uint16_t counts) {
+  if (ch >= 16) { g_pca_misrouted++; return false; }
+  if (g_pca_writes_fail) return false;
+  g_ch[ch] = counts - 1000;
+  return true;
+}
+// The pin servos (the fans on J18), recorded as channels 16 + index, the numbers actuators.h gives them.
+bool pin_servo_begin(const PinServoConfig &) { return true; }
+bool pin_servo_pulse(uint8_t i, int16_t deg) { if (i >= 2) return false; g_ch[16 + i] = deg; return true; }
+void pin_servo_off(uint8_t i) { if (i < 2) g_ch[16 + i] = -1; }
+void pin_servo_stop(uint8_t i) { if (i < 2) g_ch[16 + i] = -1; }
+void pin_servo_all_stop() { g_ch[16] = g_ch[17] = -1; }
+bool pin_servo_active(uint8_t i) { return i < 2 && g_ch[16 + i] >= 0; }
 uint16_t pca9685_angle_to_counts(int16_t deg) { return (uint16_t)(deg + 1000); }  // decoded above
 uint8_t pca9685_last_error() { return 0; }
 
@@ -51,6 +67,7 @@ static void settle() {
 
 int main() {
   for (int &c : g_ch) c = -1;
+  actuators_begin();  // U22 up, as at boot (moves are refused until it is)
 
   // 0. The directions (docs/wings-assembly.md, "Which way each servo turns"): on each wing the swing and the fan
   // turn opposite ways, so their numbers run opposite ways; and the left is the right mirrored about 90.
@@ -181,6 +198,103 @@ int main() {
   settle();
   actuators_reinit();
   CHECK(!actuators_wings_holding(), "a reinit ends the hold");
+
+  // 8. The fans are pin servos on J18 (2026-12-14): their pulses go to lib/pin_servo, never to U22, and they
+  // obey the same kills - the hard kill (outputs disable), a reinit, and VACT down (the rail query).
+  printf("fans on J18:\n");
+  CHECK(SERVO_WING_R_FAN >= SERVO_PIN_FIRST && SERVO_WING_L_FAN >= SERVO_PIN_FIRST, "fans numbered as pin servos");
+  CHECK(g_pca_misrouted == 0, "no pin servo call reached U22 so far (%d)", g_pca_misrouted);
+  actuators_outputs_enable();  // the reinit above left them disabled, as a brownout would
+  actuators_wings(WINGS_FAN_FOLD, PHASE_IDLE, true);
+  settle();
+  CHECK(g_ch[SERVO_WING_R_FAN] == WING_FAN_FOLDED_DEG[0] && g_ch[SERVO_WING_L_FAN] == WING_FAN_FOLDED_DEG[1],
+        "fans pulse on their pins: %d %d", g_ch[SERVO_WING_R_FAN], g_ch[SERVO_WING_L_FAN]);
+  actuators_outputs_disable();
+  CHECK(g_ch[SERVO_WING_R_FAN] == -1 && g_ch[SERVO_WING_L_FAN] == -1, "the hard kill stops the fan pins");
+  actuators_release_all();
+  actuators_outputs_enable();
+  // A fan start still pending when the kill lands must not fire afterwards.
+  CHECK(actuators_wings(WINGS_FAN_SPREAD, PHASE_IDLE), "spread starts");
+  actuators_outputs_disable();
+  run_for(200);
+  CHECK(g_ch[SERVO_WING_R_FAN] == -1 && g_ch[SERVO_WING_L_FAN] == -1, "no fan pulse after the kill: %d %d",
+        g_ch[SERVO_WING_R_FAN], g_ch[SERVO_WING_L_FAN]);
+  settle();
+  actuators_outputs_enable();
+  // VACT down: a held fan stops on the next tick, and no fan pulse starts.
+  static bool s_rail = true;
+  actuators_set_rail_query([]() { return s_rail; });
+  actuators_wings(WINGS_FAN_FOLD, PHASE_IDLE, true);
+  settle();
+  CHECK(g_ch[SERVO_WING_R_FAN] >= 0, "held fan pulsing with the rail up");
+  s_rail = false;
+  run_for(5);
+  CHECK(g_ch[SERVO_WING_R_FAN] == -1 && g_ch[SERVO_WING_L_FAN] == -1, "rail down stops the fan pins");
+  CHECK(actuators_wings(WINGS_FAN_SPREAD, PHASE_IDLE), "a fan move with the rail down is queued");
+  run_for(100);
+  CHECK(g_ch[SERVO_WING_R_FAN] == -1 && g_ch[SERVO_WING_L_FAN] == -1, "but never pulses into a dead rail");
+  settle();
+  s_rail = true;
+  actuators_set_rail_query(nullptr);
+  actuators_wings(WINGS_FAN_FOLD, PHASE_IDLE, true);
+  settle();
+  actuators_reinit();
+  CHECK(g_ch[SERVO_WING_R_FAN] == -1 && g_ch[SERVO_WING_L_FAN] == -1, "a reinit stops the fan pins");
+  CHECK(g_pca_misrouted == 0, "no pin servo call ever reached U22 (%d)", g_pca_misrouted);
+
+  // 9. U22 dead (a failed begin or reinit): nothing moves, the fans included, though they are not on U22.
+  printf("U22 dead:\n");
+  g_pca_alive = false;
+  CHECK(!actuators_reinit(), "the reinit reports U22 dead");
+  actuators_outputs_enable();
+  CHECK(!actuators_wings(WINGS_FAN_SPREAD, PHASE_IDLE), "no fan move with U22 dead");
+  run_for(100);
+  CHECK(g_ch[SERVO_WING_R_FAN] == -1 && g_ch[SERVO_WING_L_FAN] == -1, "fan pins stay low with U22 dead");
+  g_pca_alive = true;
+  CHECK(actuators_reinit(), "U22 back");
+  actuators_outputs_enable();
+  CHECK(actuators_wings(WINGS_FAN_FOLD, PHASE_IDLE), "moves again once U22 is back");
+  settle();
+
+  // 10. U22 stops taking writes mid-session: the swing that failed is not followed by the fans.
+  printf("U22 writes fail:\n");
+  g_pca_writes_fail = true;
+  CHECK(actuators_wings(WINGS_SWING_IN, PHASE_IDLE), "swing in queued");
+  settle();
+  CHECK(!actuators_wings(WINGS_FAN_SPREAD, PHASE_IDLE), "no fan spread after a failed swing write");
+  run_for(100);
+  CHECK(g_ch[SERVO_WING_R_FAN] == -1 && g_ch[SERVO_WING_L_FAN] == -1, "fan pins stay low");
+  g_pca_writes_fail = false;
+  CHECK(actuators_reinit(), "a good reinit clears it");
+  actuators_outputs_enable();
+  CHECK(actuators_wings(WINGS_FAN_FOLD, PHASE_IDLE), "moves again after the reinit");
+  settle();
+
+  // 11. The bench jog: one servo, raw angle (not clamped), held; one at a time; ended by a move, the kill, a
+  // timeout; refused outside phase idle.
+  printf("jog:\n");
+  actuators_outputs_enable();
+  uint8_t fan = 0, look = 0;
+  CHECK(actuators_jog_channel("fanr", &fan) && fan == SERVO_WING_R_FAN, "fanr is the right fan");
+  CHECK(actuators_jog_channel("look", &look) && look == actuators_eye_channel(EYE_LOOK), "look is EYE_LOOK's plug");
+  CHECK(actuators_jog_start_deg(fan) == WING_FAN_FOLDED_DEG[0], "a fan jog starts folded");
+  CHECK(actuators_jog(fan, 175, PHASE_IDLE), "jog starts");
+  CHECK(g_ch[SERVO_WING_R_FAN] == 175, "not clamped to the limits: %d", g_ch[SERVO_WING_R_FAN]);
+  run_for(5000);
+  CHECK(g_ch[SERVO_WING_R_FAN] == 175 && actuators_jog_active(), "held");
+  CHECK(actuators_jog(look, 60, PHASE_IDLE), "a second servo");
+  CHECK(g_ch[SERVO_WING_R_FAN] == -1 && g_ch[look] == 60, "one at a time, the other group let go");
+  CHECK(!actuators_jog(look, 70, PHASE_READING), "refused in a reading");
+  run_for(21000);
+  CHECK(g_ch[look] == -1 && !actuators_jog_active(), "a forgotten jog lets go");
+  CHECK(actuators_jog(look, 80, PHASE_IDLE), "jog again");
+  actuators_outputs_disable();
+  CHECK(!actuators_jog_active(), "the hard kill ends the jog");
+  actuators_outputs_enable();
+  CHECK(actuators_jog(fan, 100, PHASE_IDLE), "jog the fan");
+  CHECK(actuators_wings(WINGS_FAN_FOLD, PHASE_IDLE), "a real move");
+  CHECK(!actuators_jog_active(), "a move ends the jog");
+  settle();
 
   printf(g_fail ? "wings_check: %d FAILED\n" : "wings_check: all passed\n", g_fail);
   return g_fail ? 1 : 0;

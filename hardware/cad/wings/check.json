@@ -187,6 +187,14 @@
    },
    {
     "s": 0.0,
+    "a": "spread_lead",
+    "b": "spread_servo",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
     "a": "turntable_screw",
     "b": "turntable_washer",
     "dist": 0.0,
@@ -199,6 +207,14 @@
     "b": "turntable_washer",
     "dist": 0.0,
     "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "s": 0.0,
+    "a": "block",
+    "b": "spread_lead",
+    "dist": 0.01,
+    "clash": 0.0,
     "kind": "fixed"
    },
    {
@@ -891,6 +907,14 @@
    },
    {
     "s": 0.0,
+    "a": "head_screws",
+    "b": "spread_lead",
+    "dist": 2.21,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
     "a": "rack_plate",
     "b": "rear_spacer",
     "dist": 2.425,
@@ -1083,6 +1107,14 @@
    },
    {
     "s": 0.0,
+    "a": "sector",
+    "b": "spread_lead",
+    "dist": 6.9296,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "s": 0.0,
     "a": "follower_middle",
     "b": "head_screws",
     "dist": 7.2755,
@@ -1225,6 +1257,22 @@
     "b": "swing_servo",
     "dist": 0.0,
     "clash": 0.9915,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.0,
+    "a": "swing_lead",
+    "b": "swing_servo",
+    "dist": 0.0,
+    "clash": 0,
+    "kind": "fixed"
+   },
+   {
+    "t": 0.0,
+    "a": "cap_servo",
+    "b": "swing_lead",
+    "dist": 0.01,
+    "clash": 0.0,
     "kind": "fixed"
    },
    {
@@ -1484,10 +1532,18 @@
     "kind": ""
    },
    {
-    "t": 0.212,
+    "t": 0.848,
     "a": "block",
     "b": "leaf",
-    "dist": 4.6679,
+    "dist": 4.7039,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "spread_lead",
+    "b": "base_frame",
+    "dist": 5.5401,
     "clash": 0.0,
     "kind": ""
    },
@@ -1551,7 +1607,7 @@
     "t": 0.0,
     "a": "block",
     "b": "leaf_screws",
-    "dist": 8.4247,
+    "dist": 8.4324,
     "clash": 0.0,
     "kind": ""
    },
@@ -1576,6 +1632,14 @@
     "a": "spread_servo",
     "b": "base_frame",
     "dist": 9.7221,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "spread_lead",
+    "b": "cap_servo",
+    "dist": 10.6052,
     "clash": 0.0,
     "kind": ""
    },
@@ -1623,7 +1687,15 @@
     "t": 1.583,
     "a": "block",
     "b": "swing_servo",
-    "dist": 12.1732,
+    "dist": 12.176,
+    "clash": 0.0,
+    "kind": ""
+   },
+   {
+    "t": 0.0,
+    "a": "base_frame",
+    "b": "swing_lead",
+    "dist": 12.8,
     "clash": 0.0,
     "kind": ""
    },
@@ -2771,7 +2843,7 @@
     ]
    }
   },
-  "seconds": 280.5,
+  "seconds": 288.1,
   "press_fits": [
    {
     "s": 0.0,
@@ -2907,7 +2979,7 @@
     "t": 0.0,
     "part": "block",
     "master": "master/stone_green :: cradle (PLA, traced seat)",
-    "dist": 2.614
+    "dist": 2.613
    },
    "headband/assembly_v4 (no keystone, no flat under-eye arms)": {
     "t": 0.0,
@@ -2919,19 +2991,19 @@
     "t": 0.0,
     "part": "block",
     "master": "master/stone_green :: led_cover (wood, provisional)",
-    "dist": 4.625
+    "dist": 4.643
    },
    "master/stone_green :: stone green (reference)": {
     "t": 0.0,
     "part": "block",
     "master": "master/stone_green :: stone green (reference)",
-    "dist": 5.049
+    "dist": 5.045
    },
    "master/stone_green :: led_cap (PLA, provisional)": {
     "t": 0.0,
     "part": "block",
     "master": "master/stone_green :: led_cap (PLA, provisional)",
-    "dist": 5.532
+    "dist": 5.507
    },
    "master/eye_front (oak)": {
     "t": 0.0,
@@ -3011,7 +3083,7 @@
     "t": 0.0,
     "part": "block",
     "master": "master/stone_green :: cradle (PLA, traced seat)",
-    "dist": 2.614
+    "dist": 2.613
    },
    {
     "t": 0.0,
@@ -3035,7 +3107,7 @@
     "t": 0.0,
     "part": "block",
     "master": "master/arm_straight_R (2.0, as cut)",
-    "dist": 4.469
+    "dist": 4.474
    },
    {
     "t": 0.0,
@@ -3047,7 +3119,7 @@
     "t": 0.0,
     "part": "block",
     "master": "master/stone_green :: led_cover (wood, provisional)",
-    "dist": 4.625
+    "dist": 4.643
    },
    {
     "t": 0.0,
@@ -3059,13 +3131,13 @@
     "t": 0.0,
     "part": "block",
     "master": "master/stone_green :: stone green (reference)",
-    "dist": 5.049
+    "dist": 5.045
    },
    {
     "t": 0.0,
     "part": "block",
     "master": "master/stone_green :: led_cap (PLA, provisional)",
-    "dist": 5.532
+    "dist": 5.507
    },
    {
     "t": 0.0,
@@ -3195,6 +3267,12 @@
    },
    {
     "t": 0.0,
+    "part": "swing_lead",
+    "master": "head model",
+    "dist": 26.672
+   },
+   {
+    "t": 0.0,
     "part": "swing_servo",
     "master": "head model",
     "dist": 27.773
@@ -3210,6 +3288,12 @@
     "part": "pinion16",
     "master": "head model",
     "dist": 35.789
+   },
+   {
+    "t": 0.0,
+    "part": "spread_lead",
+    "master": "head model",
+    "dist": 36.321
    },
    {
     "t": 0.012,
@@ -3394,7 +3478,7 @@
   ],
   "poses": 108,
   "spacing": 0.6,
-  "seconds": 67.2
+  "seconds": 65.6
  },
  "coverage": {
   "eye_opening_covered_spread": 0.221,
@@ -3420,11 +3504,11 @@
     },
     "left wing": {
      "right eye": 0.126,
-     "left eye": 0.432
+     "left eye": 0.431
     },
     "both wings": {
      "right eye": 0.495,
-     "left eye": 0.493
+     "left eye": 0.492
     }
    },
    "spread": {
@@ -3434,7 +3518,7 @@
     },
     "left wing": {
      "right eye": 0.155,
-     "left eye": 0.486
+     "left eye": 0.485
     },
     "both wings": {
      "right eye": 0.642,
@@ -3478,6 +3562,13 @@
     "b": "block",
     "t": 0.0,
     "dist": 4.612,
+    "clash": 0.0
+   },
+   {
+    "a": "base_frame",
+    "b": "spread_lead",
+    "t": 0.0,
+    "dist": 5.54,
     "clash": 0.0
    },
    {
@@ -3664,7 +3755,7 @@
    21.0,
    0.0
   ],
-  "seconds": 384.4
+  "seconds": 371.1
  },
  "pad_seat": {
   "R": {
@@ -3921,10 +4012,10 @@
    "least_to_crown": 2.61,
    "part": "block",
    "crown_part": "master/stone_green :: cradle (PLA, traced seat)",
-   "least_to_base": 2.43,
+   "least_to_base": 0.65,
    "base_pair": [
-    "turntable_washer",
-    "leaf_screws"
+    "spread_lead",
+    "base_frame"
    ]
   },
   {
@@ -3932,10 +4023,10 @@
    "least_to_crown": 2.67,
    "part": "block",
    "crown_part": "master/stone_green :: cradle (PLA, traced seat)",
-   "least_to_base": 2.43,
+   "least_to_base": 0.65,
    "base_pair": [
-    "turntable_washer",
-    "leaf_screws"
+    "spread_lead",
+    "base_frame"
    ]
   },
   {
@@ -3943,10 +4034,10 @@
    "least_to_crown": 2.72,
    "part": "block",
    "crown_part": "master/stone_green :: cradle (PLA, traced seat)",
-   "least_to_base": 2.24,
+   "least_to_base": 0.65,
    "base_pair": [
-    "block",
-    "pinion24"
+    "spread_lead",
+    "base_frame"
    ]
   },
   {
@@ -3954,10 +4045,10 @@
    "least_to_crown": 2.79,
    "part": "block",
    "crown_part": "master/stone_green :: cradle (PLA, traced seat)",
-   "least_to_base": 1.92,
+   "least_to_base": 0.65,
    "base_pair": [
-    "block",
-    "pinion24"
+    "spread_lead",
+    "base_frame"
    ]
   },
   {
@@ -3965,10 +4056,10 @@
    "least_to_crown": 2.9,
    "part": "block",
    "crown_part": "master/stone_green :: cradle (PLA, traced seat)",
-   "least_to_base": 1.61,
+   "least_to_base": 0.65,
    "base_pair": [
-    "block",
-    "pinion24"
+    "spread_lead",
+    "base_frame"
    ]
   },
   {
@@ -3976,10 +4067,10 @@
    "least_to_crown": 2.79,
    "part": "cam_middle",
    "crown_part": "master/stone_green :: led_cover (wood, provisional)",
-   "least_to_base": 1.3,
+   "least_to_base": 0.65,
    "base_pair": [
-    "block",
-    "pinion24"
+    "spread_lead",
+    "base_frame"
    ]
   },
   {
@@ -3987,10 +4078,10 @@
    "least_to_crown": 2.46,
    "part": "cam_middle",
    "crown_part": "master/stone_green :: led_cover (wood, provisional)",
-   "least_to_base": 1.0,
+   "least_to_base": 0.65,
    "base_pair": [
-    "block",
-    "pinion24"
+    "spread_lead",
+    "base_frame"
    ]
   },
   {
@@ -3998,10 +4089,10 @@
    "least_to_crown": 2.07,
    "part": "cam_middle",
    "crown_part": "master/stone_green :: led_cover (wood, provisional)",
-   "least_to_base": 0.69,
+   "least_to_base": 0.65,
    "base_pair": [
-    "block",
-    "pinion24"
+    "spread_lead",
+    "base_frame"
    ]
   },
   {
@@ -4097,6 +4188,24 @@
   "vs_base": [
    {
     "side": "R",
+    "beta": -7.5,
+    "s": 12.0,
+    "a": "spread_lead",
+    "b": "base_frame",
+    "dist": 0.6504,
+    "clash": 0.0
+   },
+   {
+    "side": "L",
+    "beta": -7.5,
+    "s": 12.0,
+    "a": "spread_lead",
+    "b": "base_frame",
+    "dist": 0.6504,
+    "clash": 0.0
+   },
+   {
+    "side": "R",
     "beta": 15.0,
     "s": 12.0,
     "a": "turntable_sleeve",
@@ -4227,7 +4336,7 @@
     "s": 12.0,
     "a": "block",
     "b": "leaf",
-    "dist": 6.3295,
+    "dist": 6.3318,
     "clash": 0.0
    },
    {
@@ -4236,7 +4345,7 @@
     "s": 12.0,
     "a": "block",
     "b": "leaf",
-    "dist": 6.3295,
+    "dist": 6.3318,
     "clash": 0.0
    },
    {
@@ -4315,54 +4424,36 @@
     "side": "R",
     "beta": -7.5,
     "s": 12.0,
-    "a": "head_screws",
-    "b": "base_frame",
-    "dist": 9.1389,
+    "a": "spread_lead",
+    "b": "cap_servo",
+    "dist": 7.6028,
     "clash": 0.0
    },
    {
     "side": "L",
     "beta": -7.5,
     "s": 12.0,
-    "a": "head_screws",
-    "b": "base_frame",
-    "dist": 9.1389,
+    "a": "spread_lead",
+    "b": "cap_servo",
+    "dist": 7.6028,
     "clash": 0.0
    },
    {
     "side": "R",
-    "beta": -5.0,
+    "beta": -7.5,
     "s": 12.0,
-    "a": "spread_servo",
-    "b": "base_frame",
-    "dist": 9.15,
+    "a": "spread_lead",
+    "b": "swing_servo",
+    "dist": 7.94,
     "clash": 0.0
    },
    {
     "side": "L",
-    "beta": -5.0,
+    "beta": -7.5,
     "s": 12.0,
-    "a": "spread_servo",
-    "b": "base_frame",
-    "dist": 9.15,
-    "clash": 0.0
-   },
-   {
-    "side": "R",
-    "beta": -5.0,
-    "s": 12.0,
-    "a": "block",
-    "b": "cap_servo",
-    "dist": 10.4,
-    "clash": 0.0
-   },
-   {
-    "side": "L",
-    "beta": -5.0,
-    "s": 12.0,
-    "a": "block",
-    "b": "cap_servo",
-    "dist": 10.4,
+    "a": "spread_lead",
+    "b": "swing_servo",
+    "dist": 7.94,
     "clash": 0.0
    }
   ],
@@ -4370,27 +4461,27 @@
   "least_by_master": [
    {
     "side": "R",
-    "beta": 10.0,
+    "beta": 0.0,
     "s": 12.0,
     "part": "block",
     "master": "master/stone_green :: cradle (PLA, traced seat)",
-    "dist": 2.601
+    "dist": 2.599
    },
    {
     "side": "R",
-    "beta": -2.5,
-    "s": 12.0,
-    "part": "block",
-    "master": "master/arm_straight_R (2.0, as cut)",
-    "dist": 4.447
-   },
-   {
-    "side": "R",
-    "beta": 7.5,
+    "beta": 10.0,
     "s": 12.0,
     "part": "block",
     "master": "master/stone_green :: led_cover (wood, provisional)",
-    "dist": 4.447
+    "dist": 4.446
+   },
+   {
+    "side": "R",
+    "beta": 10.0,
+    "s": 12.0,
+    "part": "block",
+    "master": "master/arm_straight_R (2.0, as cut)",
+    "dist": 4.448
    },
    {
     "side": "L",
@@ -4410,11 +4501,11 @@
    },
    {
     "side": "R",
-    "beta": -2.5,
+    "beta": 5.0,
     "s": 12.0,
     "part": "block",
     "master": "master/stone_green :: stone green (reference)",
-    "dist": 5.033
+    "dist": 5.032
    },
    {
     "side": "L",
@@ -4493,6 +4584,6 @@
     "in_mesh": true
    }
   ],
-  "seconds": 178.0
+  "seconds": 173.9
  }
 }

@@ -267,9 +267,15 @@ Pads 65-78 are NC: solder them to isolated copper. Only `P0.00` and `P0.01` are 
 | `STONE_SWORDS_ON` | `LED7` | `Q2.G1` |
 | `STONE_PENTACLES_ON` | `LED8` | `Q2.G2` |
 | `SERVO_EYE_4` | `LED9` | `J22.12` |
-| `SERVO_WING_R_FAN` | `LED10` | hand-wired from U22 pin 17 (not brought out on rev1): the right wing's fan servo, 2026-12-09 |
-| `SERVO_WING_L_FAN` | `LED11` | hand-wired from U22 pin 18 (not brought out on rev1): the left wing's fan servo |
-| spare | `LED12`-`LED15` | not brought out |
+| spare | `LED10`-`LED15` | not brought out. *Until 2026-12-14 `LED10`/`LED11` were the wing fans, hand-wired from U22 pins 17/18.* |
+
+**The wing fans, since 2026-12-14 (Kai):** not on U22. `SERVO_WING_R_FAN` is `P0.02` (`BRK_P0_02`, `J18.9`, grey
+jumper) and `SERVO_WING_L_FAN` is `P0.03` (`BRK_P0_03`, `J18.10`, green), pulsed by the nRF's own PWM at 50 Hz, which
+the low-frequency-only rule allows. Signal only: each fan's VACT and GND_MAIN come from its wing's swing lead on
+`J22`, never from `J18`'s GND_EEG pins. The net names in `gpio_alloc.json` stay `BRK_P0_02`/`BRK_P0_03`; the firmware
+names them `PIN_FAN_R`/`PIN_FAN_L` in `board_drivers.h`. This makes `J18` pins 9 and 10 worn wiring, against the
+older note that nothing is on `J18` during a reading: the firmware holds both pins low whenever `VACT` is down, which
+is the case through every reading.
 
 `J22` is a 2x06 male header: 1 `WING_L`, 2 `WING_R`, 3 and 4 `VACT`, 5 and 6 `GND_MAIN`, 7 `EYE_1`,
 8 `EYE_2`, 9 `VACT`, 10 `EYE_3`, 11 `GND_MAIN`, 12 `EYE_4`. `J24` is a 1x06 male header: 1 `WANDS`, 2 `CUPS`,

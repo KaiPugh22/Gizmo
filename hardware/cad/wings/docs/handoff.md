@@ -1,7 +1,38 @@
-# Wings: where we left off (2026-12-10, the polish)
+# Wings: where we left off (2026-12-14, the servo lead slots)
 
 Start here, then `../README.md` (the full write-up). This page as it was on 2026-12-09 evening is
 `../superseded/polish_2026-12-10/docs/handoff.md`; the 14:45 one is `../superseded/handoff_before_2mm_review.md`.
+
+## Latest (2026-12-14): the servo lead slots were at the wrong end
+
+Kai, at the bench with the right wing: "all the places where the cables come out of the plates are on the different
+side to where the servos seem to be saying that they go on the CAD." An MG90S's lead leaves at the **shaft end**. Both
+slots were at the far end, on both wings, in every made part. README "Servo lead exits (2026-12-14)" has the whole
+story; before is `superseded/servo_leads_2026-12-14/`.
+- **CAD:** `SERVO_LEAD_END = 'shaft'`. Block: 5.0 wide, from the back up to z −10.5, out through the −y end (the face
+  toward the base plate). Servo cap: 5.0 wide, from the bottom up to z −23.3, out through the +y end (the crown's
+  front). Both old slots are filled.
+- **Review fix (2026-12-14, later):** the check stubs were a 2 collar and 2 of straight lead, short of the real 7 boot,
+  so they missed that at the out pose the base plate's edge sits 2 under the fan lead's exit, 3.45 past the block's
+  −y face. The stubs now follow the lead as fitted (`SERVO_LEAD['relief']` 7 × 4 × 4, `LEAD_HOOK`,
+  `spread_lead_stub`, `swing_lead_stub`): the fan lead is folded UP at the boot's tip and taped up the −y face, then
+  outboard; never down to the back. The swing lead folds down and runs under the cap. `'far'` now rebuilds the old
+  slots exactly (the bench pages draw the parts as made). The slots themselves did not change, so no part was
+  re-exported. Before: `superseded/servo_leads_2026-12-14/before_review_fix/`.
+- **Checks (`wings_check.py all`, 2026-12-14, on mains):** mech 216 pairs, **0 clashes**, gears in mesh at every pose;
+  out 16 poses, **0 clashes**, both wings: the fan lead keeps **0.65** to the base frame at the out pose (the least of
+  anything there), and still 0.65 up to 7° past out (`over`); 8° past out the block meets the 25T as before. The fan
+  lead keeps 5.5 to the base frame over the swing (folded to in), 2.2 to the M2s, 6.9 to the sector. The swing lead
+  keeps 23.8 or more to anything that moves; the leads keep 26.7 (swing) and 36.3 (fan) to the head model. crown,
+  left, view: unchanged by the leads.
+- **Files:** `block`, `cap_servo` (STEP and STL, both wings), the six `wing*_on_crown_*.step`, `wings.json`
+  (`servo_leads`), `engraving/cap_servo*` and `cap_back*` (re-run with the new keep-outs), `docs/engraving-caps.png`.
+- **Bench fix:** `docs/assembly/lego_leads/` (made by `lego_leads.py`), one page per part (oak block, oak cap, PLA block; each wing) plus "which way round". Sizes are from edges a ruler sits on: block 6.1 from the −x end face to the near kerf, 5 wide, 8.7 in from the −y side, stop 8.5 short of the front face; cap 6.8 from the −x end, 5 wide, 8.2 deep from the bottom, 10.6 in from the +y end. Step 2 shows the lead's way out (block: up, with a crossed-out 'down').
+- **Out of date, not regenerated:** `../../cnc/wing_oak` `nc/blocks` (back: the slot moves to the −y end, and star 1 has to be re-placed)
+  and `nc/servo_caps` (bottom: the slot moves to the +y end, and the crescent moves off it); the printed block plates
+  (`wing_block_print_1213`, `wing_pla_1213`); the Fusion master's wings stage. The README section lists exactly what
+  each must change. `cnc/wing_oak`'s README still says nothing there was run, but both oak jobs ran (12-12, 12-13).
+- **Firmware:** unchanged.
 
 ## Latest (2026-12-13): the swing pinion's hub, grown after one snapped
 

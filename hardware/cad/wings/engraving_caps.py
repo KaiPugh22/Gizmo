@@ -184,13 +184,15 @@ def servo_cap():
     flat[:, 0] *= -1                                       # seen from below
     sx0, sy0, _, sx1, _, _ = W.servo_box_local()
     cx = -0.5 * (sx0 + sx1)
-    slot = W.stadium_pts((cx, sy0 + 2.0), (cx, y0 - 1.5), 2.5)
+    sy1, sg = W.servo_box_local()[4], W._swing_lead_local()[2]        # the lead slot at the lead's end (2026-12-14)
+    slot = W.stadium_pts((cx, (sy1 if sg > 0 else sy0) - sg * 2.0), (cx, W.FRAME_BLOCK['y'][1 if sg > 0 else 0] + sg * 1.5),
+                         W.LEAD_SLOT['w'] / 2)
     cv, o, to = canvas_for(flat, [slot])
     r1n, r2n, dn, rsn, offn = DM.HUB_A_SHAPE
     k = 1.55
     while k > 0.6:                                         # as large as fits, crescent above, star below
         R1, R2, d, Rs = r1n * k, r2n * k, dn * k, rsn * k
-        ccx, ccy = 0.5 * (-W.CAP_SERVO_X[0] - W.CAP_SERVO_X[1]), 3.5
+        ccx, ccy = 0.5 * (-W.CAP_SERVO_X[0] - W.CAP_SERVO_X[1]), CAP_SERVO_CCY[1 if sg > 0 else 0]
         cres = DM.crescent(ccx, ccy, R1, R2, d)
         star = DM.star4(ccx, ccy - offn * k, Rs, 0.38)
         pts = np.vstack([np.array(to(cres)), np.array(to(star))])
@@ -206,6 +208,9 @@ def servo_cap():
                 view='the flat underside seen from below: canvas x = -(local x) - origin x, y = local y',
                 fills=[[[round(x, 3), round(y, 3)] for x, y in P] for P in (cres, star)])
     return write('cap_servo', cv, o, info)
+
+
+CAP_SERVO_CCY = (3.5, -7.0)   # the crescent's centre (local y): lead slot at the far end, at the shaft end (2026-12-14)
 
 
 BACK_STARS = ((4.4, 80), (3.4, 95), (3.0, 70), (2.2, 100), (1.7, 85), (1.4, 75), (1.2, 95))   # R, turn (deg)

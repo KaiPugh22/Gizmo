@@ -6,7 +6,12 @@ suit from the biggest band rise against your own baseline, rank from stability, 
 when the change is strong and steady. It is a VIEW, not a second implementation of
 record - config.yaml and dsp_cards.cpp remain the authority.
 
-    python3 software/utilities/sim.py [seconds]
+    .venv/bin/python3 tools/sim.py [seconds]
+
+The thresholds it runs on are the BOARD's: it asks `tune` at the start and the numbers
+further down are only what it falls back to when the board does not answer. Its first
+twenty seconds double as the seat check, which picks the forehead channel and says
+whether this seat is the one the calibration was fitted on. docs/seat-check.md.
 
 Eye closure uses the DC step of Bell's phenomenon, measured at AUC 0.981 on labelled
 data; blinks use a transient threshold. Neither uses alpha: the offline simulation puts
@@ -17,6 +22,9 @@ import numpy as np
 from scipy.signal import butter, lfilter, lfilter_zi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import fit as fitmod    # noqa: E402  - demains() and the capture folder, shared with the fitter
+import seat             # noqa: E402  - the seat check
 DECK = json.load(open(os.path.join(HERE, "..", "..", "..", "crown", "cards", "deck.json")))
 SUITS = DECK["suits"]
 MAJORS = [m["name"] for m in DECK["majors"]]
@@ -64,7 +72,7 @@ BLINK_BAND = (4.0, 12.0)
 # eyecal blocks label eyes-open vs eyes-closed, not individual blinks, so "false rate"
 # here means detections during the closed blocks, and the open-block count is only
 # checked against a 10-25/min rule of thumb. A detector that misses half of a 26/min
-# blinker scores perfectly by that measure. software/utilities/gazecal.py already records the webcam
+# blinker scores perfectly by that measure. tools/gazecal.py already records the webcam
 # alongside the EOG - adding eye-aspect-ratio blink detection to it would give real
 # per-blink truth and end the guessing.
 # 3.0. The webcam measured the owner's TRUE blink rate at 32/min - well above the
@@ -169,7 +177,7 @@ EYES_DROP_UV = 150.0
 # time. Use the p90 of the rolling deviation while the eyes are at the extremes.
 #
 # Re-measure when the canthi electrodes move: run
-# `./.venv/bin/python software/utilities/blink_capture.py gaze`, then take p90 of |median per 0.5 s
+# `./.venv/bin/python tools/blink_capture.py gaze`, then take p90 of |median per 0.5 s
 # chunk minus the rolling 30 s median| over that capture.
 # Full scale for the ACCUMULATED position, which is a different quantity from the raw
 # level. p90 of |accumulated| at full gaze on capture/gaze7-20261204-004643 (proper
@@ -441,6 +449,60 @@ def pick_card(open_buf, closed_buf):
             f"(decisiveness {dec:.2f}, rhythm {pk:.2f})")
 
 
+CAL_FIELDS = ("blink_band_lo_hz", "blink_band_hi_hz", "blink_k", "blink_refractory_s",
+              "eyes_rise_uv", "eyes_rise_max_uv", "eyes_plateau_uv", "eyes_hold_s",
+              "eyes_quiet_uv", "gaze_step_uv", "gaze_leak_s", "gaze_full_uv",
+              "frontal_primary")
+
+
+def read_board_cal(fd):
+    """Ask the board for its calibration. Returns (values, where it came from) or (None, why).
+
+    Until 2026-12-14 nothing read this: the calibration went into the board's flash and
+    this file carried on with the numbers typed above. docs/seat-check.md.
+    """
+    os.write(fd, b"tune\n")
+    text, t0 = "", time.time()
+    while time.time() - t0 < 1.5:
+        try:
+            c = os.read(fd, 8192)
+        except OSError:
+            c = b""
+        if c:
+            text += c.decode("utf-8", "replace")
+        else:
+            time.sleep(0.01)
+    vals = {}
+    for row in text.splitlines():
+        parts = row.strip().split()
+        if len(parts) == 2 and parts[0] in CAL_FIELDS:
+            try:
+                vals[parts[0]] = float(parts[1])
+            except ValueError:
+                pass
+    missing = [k for k in CAL_FIELDS if k not in vals]
+    if missing:
+        return None, f"the board did not give {', '.join(missing)}"
+    return vals, ("the set saved on the board" if "from flash" in text
+                  else "the board's compiled defaults - nothing is saved on it")
+
+
+def apply_cal(v):
+    """Put the board's calibration in place of the starting values above."""
+    g = globals()
+    g["BLINK_BAND"] = (v["blink_band_lo_hz"], v["blink_band_hi_hz"])
+    g["BLINK_BAND_K"] = v["blink_k"]
+    g["BLINK_REFRACTORY_S"] = v["blink_refractory_s"]
+    g["EYES_RISE_UV"] = v["eyes_rise_uv"]
+    g["EYES_RISE_MAX_UV"] = v["eyes_rise_max_uv"]
+    g["EYES_PLATEAU_UV"] = v["eyes_plateau_uv"]
+    g["EYES_HOLD_HALVES"] = max(1, int(round(v["eyes_hold_s"] / 0.5)))
+    g["EYES_QUIET_P2P"] = v["eyes_quiet_uv"]
+    g["GAZE_STEP_UV"] = v["gaze_step_uv"]
+    g["GAZE_LEAK_S"] = v["gaze_leak_s"]
+    g["GAZE_X_FULL_UV"] = v["gaze_full_uv"]
+
+
 def say(words):
     try:
         subprocess.Popen(["say", "-r", "200", words],
@@ -451,6 +513,7 @@ def say(words):
 
 railed_now = [False]
 floor_now = [0.0]
+seat_now = ["watching the first 20 s"]
 
 
 def draw(state, rel, blinks, since, level, card, why, held, elapsed, best=0.0,
@@ -466,6 +529,7 @@ def draw(state, rel, blinks, since, level, card, why, held, elapsed, best=0.0,
         f"   blinks  {blinks:<4d}           last {since:5.1f} s ago",
         f"   level   {bar}  {level:5.0f} uV",
         f"   floor   {floor_now[0]:5.0f} uV   thresholds scale with this - watch it climb",
+        f"   seat    {seat_now[0]}",
         f"   step     arm on {EYES_RISE_UV:.0f}-{EYES_RISE_MAX_UV:.0f} uV, "
         f"biggest so far {best:+.0f} uV{'  (too big - knocked?)' if best >= EYES_RISE_MAX_UV else ''}",
         "",
@@ -557,7 +621,10 @@ def preflight(fd, seconds=4):
     for c in range(a.shape[1]):
         x = a[:, c]
         off = float(np.median(x))
-        det = x - np.polyval(np.polyfit(np.arange(x.size), x, 1), np.arange(x.size))
+        # Mains out first, as the detector does, so hum alone does not fail a contact the
+        # detector would work through. The seat check reports the hum itself.
+        xc, _ = fitmod.demains(x, FS)
+        det = xc - np.polyval(np.polyfit(np.arange(x.size), xc, 1), np.arange(x.size))
         pp = float(np.ptp(det))
         full = FULL_SCALE_COUNTS * scales[c]
         if abs(off) > RAILED_FRACTION * full:
@@ -598,7 +665,7 @@ def main():
         print(f"  {secs} s requested; the firmware caps raw at {RAW_MAX_S} s - using that",
               file=sys.stderr)
         secs = RAW_MAX_S
-    # --json prints one JSON object per half-second for software/utilities/eye.py instead of drawing
+    # --json prints one JSON object per half-second for tools/eye.py instead of drawing
     # the terminal display. --gaze says the gaze electrodes are actually attached; it is
     # a flag and not an auto-detect because a floating bipolar pair drifts in the
     # biosignal range and cannot be told from a working one by amplitude (README,
@@ -617,7 +684,9 @@ def main():
     # Head tilt is opt-in. It only means anything when the board is actually worn, and
     # driving the eye from a board sitting on the desk is worse than not driving it.
     tilt_on = "--tilt" in flags
-    port = sorted(glob.glob("/dev/cu.usbmodem*"))
+    # BCEYE_PORT is for tools/fake_board.py, which replays a capture as the board.
+    port = ([os.environ["BCEYE_PORT"]] if os.environ.get("BCEYE_PORT")
+            else sorted(glob.glob("/dev/cu.usbmodem*")))
     if not port:
         sys.exit("no board on USB")
     fd = os.open(port[0], os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK)
@@ -626,7 +695,10 @@ def main():
     a[4] = a[5] = termios.B115200
     a[6] = list(a[6]); a[6][termios.VMIN] = 0; a[6][termios.VTIME] = 0
     termios.tcsetattr(fd, termios.TCSANOW, a)
-    fcntl.ioctl(fd, 0x8004746D, struct.pack("I", 0x002 | 0x004))
+    try:
+        fcntl.ioctl(fd, 0x8004746D, struct.pack("I", 0x002 | 0x004))
+    except OSError:
+        pass                     # a pseudo-terminal has no modem lines to raise
     time.sleep(0.4)
     while True:
         try:
@@ -658,8 +730,8 @@ def main():
         # Logged, because the screen is cleared every refresh: without this the whole
         # point of a live meter is lost the moment you look away, and a wiggle test
         # leaves no evidence behind. Learned the hard way on 2026-12-03.
-        os.makedirs("capture", exist_ok=True)
-        clog = os.path.join("capture", time.strftime("check-%Y%m%d-%H%M%S.csv"))
+        os.makedirs(fitmod.CAPTURE, exist_ok=True)
+        clog = os.path.join(fitmod.CAPTURE, time.strftime("check-%Y%m%d-%H%M%S.csv"))
         cf = open(clog, "w", buffering=1)
         cf.write("t,bias_pct,bias_ok," +
                  ",".join(f"ch{c+1}_offset_mv,ch{c+1}_p2p_uv" for c in range(8)) + "\n")
@@ -685,6 +757,12 @@ def main():
                 cf.write(",".join(row) + "\n")
             sys.stdout.flush()
 
+    cal, cal_src = read_board_cal(fd)
+    if cal:
+        apply_cal(cal)
+    else:
+        cal_src = f"its own built-in numbers ({cal_src})"
+    print(f"  thresholds: {cal_src}", file=err, flush=True)
     print("  checking what is plugged in...", file=err, flush=True)
     # Up to three attempts: contact fluctuates second to second, and a single bad 4 s
     # sample at launch used to abort the whole run. Observed 2026-12-03 - a run refused
@@ -694,7 +772,9 @@ def main():
         verdicts, report = preflight(fd)
         if verdicts is None:
             continue
-        need_now = [0] + ([6] if gaze_on else []) + ([1] if vgaze_on else [])
+        # Either forehead channel will do: the seat check picks which one leads.
+        fore_ok = [c for c in (0, 1) if verdicts.get(c) == "ok"]
+        need_now = ([] if fore_ok else [0]) + ([6] if gaze_on else []) + ([1] if vgaze_on else [])
         if all(verdicts.get(c) == "ok" for c in need_now):
             break
         if attempt < 2:
@@ -704,7 +784,9 @@ def main():
         print(line, file=err)
     if verdicts is None:
         bail("no data from the board - is it plugged in?")
-    need = {0: "the detector reads CH1 and nothing else works without it"}
+    fore_ok = [c for c in (0, 1) if verdicts.get(c) == "ok"]
+    need = {} if fore_ok else {
+        0: "neither forehead channel is usable, and the detector reads one of them"}
     if gaze_on:
         need[6] = "--gaze was asked for, and horizontal gaze is CH7"
     bad = {c: verdicts[c] for c in need if verdicts.get(c) != "ok"}
@@ -728,10 +810,15 @@ def main():
         print("\n  Fix the electrode and run again, or pass --force to go ahead anyway.",
               file=err)
         bail("; ".join(f"CH{c+1} {v}" for c, v in bad.items()) + " - see the terminal")
-    print("  all good\n" if not bad else "  --force given, carrying on anyway\n", file=err)
+    out = [CH_NAMES[c].split()[0] for c in (0, 1) if c not in fore_ok]
+    if not bad and out and fore_ok:
+        print(f"  {out[0]} is not usable right now - carrying on with "
+              f"{CH_NAMES[fore_ok[0]].split()[0]}\n", file=err)
+    else:
+        print("  all good\n" if not bad else "  --force given, carrying on anyway\n", file=err)
 
-    log = os.path.join("capture", time.strftime("sim-%Y%m%d-%H%M%S.csv"))
-    os.makedirs("capture", exist_ok=True)
+    log = os.path.join(fitmod.CAPTURE, time.strftime("sim-%Y%m%d-%H%M%S.csv"))
+    os.makedirs(fitmod.CAPTURE, exist_ok=True)
     logf = open(log, "w", buffering=1)
     # Blink and gaze go in the log too. Diagnosing "the blinks need work" from a log
     # that records only closures is guesswork, and that has cost a rerun twice tonight.
@@ -749,7 +836,18 @@ def main():
     drawn = False
     last_prompt, closed_at, best_rise = -99.0, 0.0, 0.0
     vbase, gcent, tcent, gy_hold, blinked = [], [], [], 0.0, False
-    fh1, fh2, active, better_since = [], [], [1], [0.0]
+    # Start on the calibrated primary if it is usable, else on the one that is. The
+    # seat check below confirms or changes it once it has twenty seconds to go on.
+    start_ch = int(round(cal["frontal_primary"])) if cal else 1
+    if fore_ok and start_ch not in fore_ok:
+        start_ch = fore_ok[0]
+    fh1, fh2, active, better_since = [], [], [start_ch], [0.0]
+    tail1 = tail2 = None
+    seat_cal = {"blink_band_lo_hz": BLINK_BAND[0], "blink_band_hi_hz": BLINK_BAND[1],
+                "blink_k": BLINK_BAND_K, "blink_refractory_s": BLINK_REFRACTORY_S,
+                "frontal_primary": float(start_ch)}
+    seat_anchor, seat_rows, seat_due = seat.load_anchor(), [], seat.SEAT_S
+    seat_verdict = None
     gseen = []
     gpos, glast = 0.0, None
     GAZE_LEAK = float(np.exp(-1.0 / (GAZE_LEAK_S * GAZE_HZ)))
@@ -804,6 +902,8 @@ def main():
                         sc = scales or [scale] * 8
                         ch1 = int(f[1]) * sc[0]
                         ch2 = int(f[2]) * sc[1] if len(f) > 2 else ch1
+                        if seat_due is not None and len(f) >= 9:
+                            seat_rows.append([int(f[1 + c]) * sc[c] for c in range(8)])
                         # Both forehead channels are kept; the chunk loop decides which
                         # one the detector reads. See FRONTAL_SWITCH_RATIO.
                         vals.append(ch1)
@@ -893,6 +993,8 @@ def main():
                     "floor_uv": round(floor, 0),
                     "imu": [round(v, 3) for v in imu] if imu else None,
                     "frontal": nf,
+                    "seat": seat_now[0],
+                    "seat_action": seat_verdict["action"] if seat_verdict else None,
                     "gaze_full_uv": round(full, 0),
                     "blinks": blinks,
                     "closed": closed,
@@ -911,7 +1013,13 @@ def main():
                                else f"blink rate {rate:.0f}/min - not believable" if not blinks_live
                                else f"poor contact {contact:.0f} uV - dry pad?" if poor
                                else "banking the baseline" if not ready else
-                               "eyes closed - hold" if closed else "watching"),
+                               "eyes closed - hold" if closed
+                               # The eye page is where anyone is looking in this mode,
+                               # so a seat verdict that asks for something goes here.
+                               else "seat: " + seat_now[0] if (
+                                   seat_verdict
+                                   and seat_verdict["action"] in ("fix", "new-seat"))
+                               else "watching"),
                     "card": ({"name": card, "why": why} if card else None),
                 }) + "\n")
                 sys.stdout.flush()
@@ -922,6 +1030,12 @@ def main():
             seg1 = np.array(vals[:n]); del vals[:n]
             seg2 = np.array(vals2[:n]) if len(vals2) >= n else seg1
             del vals2[:n]
+            # Mains out before anything is judged: the medians, the peak-to-peak, the
+            # floor and the blink band all read c1/c2. The card still reads the samples
+            # as they came, because its tables were measured on them and the filter
+            # would eat the 30-70 Hz it takes Wands from. docs/seat-check.md.
+            c1, tail1 = fitmod.demains(seg1, FS, tail1)
+            c2, tail2 = fitmod.demains(seg2, FS, tail2)
 
             # Choose the quieter forehead channel, with hysteresis. A railed channel is
             # excluded outright; otherwise the incumbent keeps the job unless the other
@@ -930,9 +1044,9 @@ def main():
                 return float(np.ptp(x - np.polyval(np.polyfit(np.arange(x.size), x, 1),
                                                    np.arange(x.size))))
             rail_uv = RAILED_FRACTION * FULL_SCALE_COUNTS * (scales[0] if scales else scale)
-            f1, f2 = _p2p(seg1), _p2p(seg2)
-            ok1 = abs(float(np.median(seg1))) < rail_uv
-            ok2 = abs(float(np.median(seg2))) < rail_uv
+            f1, f2 = _p2p(c1), _p2p(c2)
+            ok1 = abs(float(np.median(c1))) < rail_uv
+            ok2 = abs(float(np.median(c2))) < rail_uv
             fh1.append(f1 if ok1 else 1e9); fh2.append(f2 if ok2 else 1e9)
             del fh1[:-40]; del fh2[:-40]
             m1, m2 = float(np.median(fh1)), float(np.median(fh2))
@@ -946,11 +1060,32 @@ def main():
             else:
                 better_since[0] = 0.0
             seg = seg1 if active[0] == 0 else seg2
+            cseg = c1 if active[0] == 0 else c2
             nf = active[0] + 1
-            det = seg - np.polyval(np.polyfit(np.arange(n), seg, 1), np.arange(n))
+            det = cseg - np.polyval(np.polyfit(np.arange(n), cseg, 1), np.arange(n))
             p2p = float(det.max() - det.min())
-            med = float(np.median(seg))
+            med = float(np.median(cseg))
             now = time.time() - t0
+
+            # The seat check, on the stream that is already running: no extra wait.
+            # Too few blinks to size yet means look again in ten seconds, up to a minute.
+            if seat_due is not None and now >= seat_due and len(seat_rows) >= FS * 8:
+                seat_verdict = seat.judge(seat.measure(np.array(seat_rows), FS, seat_cal),
+                                          seat_anchor, seat_cal, verdicts.get("bias_pct")
+                                          if verdicts.get("bias_pct", -1) >= 0 else None)
+                seat_now[0] = seat.one_line(seat_verdict)
+                if seat_verdict["action"] == "unsure" and seat_due < 60.0:
+                    seat_due += 10.0
+                else:
+                    seat_due, seat_rows = None, []
+                    lead = seat_verdict["lead"]
+                    if lead is not None and lead != active[0]:
+                        active[0], better_since[0] = lead, 0.0
+                    with open(log[:-len(".csv")] + "-seat.json", "w") as sf:
+                        json.dump(seat_verdict, sf, indent=2, default=str)
+                    if as_json:
+                        for line in seat.report_lines(seat_verdict):
+                            print(line, file=sys.stderr, flush=True)
 
             # Contact quality over the last 10 s, as a median so a single knock does
             # not trip it.
@@ -973,8 +1108,8 @@ def main():
             # Blink detection in the 2-8 Hz band, streaming (filter state carried
             # across chunks, so this is the causal performance that was validated).
             if bzi is None:
-                bzi = lfilter_zi(bb, ba) * float(seg[0])
-            bseg, bzi = lfilter(bb, ba, seg, zi=bzi)
+                bzi = lfilter_zi(bb, ba) * float(cseg[0])
+            bseg, bzi = lfilter(bb, ba, cseg, zi=bzi)
             amp = float(np.ptp(bseg))
             bamp.append(amp); del bamp[:-60]
             bbase = float(np.median(bamp)) if len(bamp) >= 10 else None

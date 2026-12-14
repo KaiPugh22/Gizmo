@@ -12,9 +12,15 @@ proper headband, needed a different blink band (2–8 Hz became 3–10), a diffe
 multiple (6.0 became 3.5), and a different primary forehead channel (CH1 became CH2).
 Nothing about the board changed. Only the placement did.
 
-So they cannot be compiled in and forgotten. They live in a small struct in flash, they
-are re-measured whenever the headband moves, and `src/calibration.h` holds the defaults
-only as a starting point for a board that has never been calibrated.
+So they cannot be compiled in and forgotten. They live in a small struct in flash, and
+`src/calibration.h` holds the defaults only as a starting point for a board that has
+never been calibrated.
+
+**Corrected 2026-12-14.** That record compared one capture's fit with another's, and a
+one-capture fit turns out to be the unstable thing, not the placement: fitted on every
+capture together, one closure set holds on a seat it never saw. So the crown coming off
+and going back on needs a twenty-second check, not this. [`seat-check.md`](seat-check.md)
+has the numbers, the check, and what changed in the tools.
 
 ## Running it
 
@@ -26,18 +32,22 @@ click "Write to board"**. That split is also available from the command line as
 For the Terminal version, double-click **BC-EYE Calibrate**, or:
 
 ```bash
-python3 software/utilities/calibrate.py
+cd software/firmware/bc_eye
+.venv/bin/python3 tools/calibrate.py
 ```
 
 It takes about four minutes and does the whole thing: finds the board, checks the
 electrodes are making contact, records two captures, fits the thresholds, shows you what
 would change, and writes them to flash after you confirm.
 
-Re-run it after anything that moves an electrode, and after re-wetting pads that had
-dried out. You do **not** need to re-run it just because you took the crown off and put it
-back on the same way — the saved set survives a power cycle and a firmware update. Nor
-after reflashing: the blob lives above the application, and `software/utilities/flash.py` checks it is
-still there and says so. See [`docs/flashing.md`](flashing.md).
+**When to run it.** Not every time the crown comes off. After putting it back on, run
+`tools/seat.py` (twenty seconds, no cues) or just start `sim.py`, which does the same
+check in its first twenty seconds. Run this when that says the seat is new, after a
+hardware change, or when a webcam capture is wanted for the blink fit. Every closure
+capture it records is kept and fitted together with the ones before it. The saved set
+survives a power cycle, a firmware update and a reflash: the blob lives above the
+application, and `tools/flash.py` checks it is still there and says so. See
+[`docs/flashing.md`](flashing.md).
 
 The one thing that *will* drop it is a change to the `Calibration` struct layout or a
 bumped `CAL_VERSION`, which is deliberate — a blob from a different layout is ignored
@@ -48,7 +58,9 @@ compiled defaults.
 | --- | --- |
 | `--quick` | 3 reps and 40 s of camera instead of 5 and 60. Less evidence, faster. |
 | `--no-camera` | Closure only. Blinks are **not** fitted — there is no ground truth without the webcam. |
-| `--fit-only` | Re-fit the newest captures in `capture/`, record nothing. |
+| `--fit-only` | Re-fit the captures in `data/capture/`, record nothing. |
+| `--newest-only` | Fit the newest closure capture alone, as it did before 2026-12-14. |
+| `--since 20261211` | Leave closure captures older than that date out of the fit. |
 | `--read` | Print what the board currently holds and stop. |
 | `--reset` | Put the board back on the compiled defaults and delete the saved set. |
 | `--yes` | Do not ask before writing. |
@@ -57,7 +69,7 @@ The app bundle is generated, not committed, because it has to carry absolute pat
 checkout and its virtualenv. Rebuild it after moving the project:
 
 ```bash
-software/utilities/make_app.sh
+tools/make_app.sh
 ```
 
 ## On the board
@@ -125,6 +137,11 @@ sits on an edge of the region that works, and an edge is the one place a placeme
 drifts overnight will fall off. On the 2026-12-04 headband capture, 60 settings tied at
 5/5 caught with 0 false; the middle of those is rise 300 / plateau 200 / quiet 185.
 
+Since 2026-12-14 the search runs over **every capture on record together**, at five
+alignments of the half-second grid, with mains taken out of the signal first. That
+gives rise 350 / plateau 80 / quiet 125. [`seat-check.md`](seat-check.md), "One fit for
+every seat", has the procedure, its two guards, and why the plateau came down.
+
 It scores a miss and a false fire differently, and the weighting is a judgement worth
 stating: a miss costs the wearer another 10 s attempt, a false fire draws a card nobody
 asked for. Falses are weighted twice as heavily.
@@ -138,6 +155,9 @@ Averaging the two is **worse**, not better: measured correlation 0.6622, and on 
 blocks the step went in opposite signs on the two channels. The firmware still switches
 between them at runtime with hysteresis if the primary goes bad, but it uses one at a
 time.
+
+Since 2026-12-14 this field is a starting point. The seat check picks the leading channel
+for each seat from what it measures: [`seat-check.md`](seat-check.md).
 
 ### Blinks — `blink_*`
 
@@ -159,6 +179,11 @@ them.
   second.
 
 Fitted by maximising F1 against camera-seen blinks, matched one for one.
+
+The numbers on the board came from a fit on CH2 smoothed to the camera's 30 frames a
+second, which is not what the detector runs on. From the next webcam capture on, the fit
+uses the raw samples `gazecal.py` saves beside it. [`seat-check.md`](seat-check.md),
+finding 5, also has why the band is less of a placement property than this page says.
 
 ### Gaze — `gaze_*`
 
@@ -191,19 +216,29 @@ Re-record with the pair confirmed connected.
 | --- | --- |
 | `src/calibration.h` / `.cpp` | the struct, the flash blob, the field table, the defaults |
 | `src/console.cpp` | `tune` and `reboot` |
-| `software/utilities/calibrate.py` | the one command: record, fit, confirm, write, read back |
-| `software/utilities/fit.py` | the replay and the grid search |
-| `software/utilities/blink_capture.py` | `eyecal` — the labelled OPEN/CLOSED capture |
-| `software/utilities/gazecal.py` | the webcam-aligned capture |
-| `software/utilities/make_app.sh`, `software/utilities/mac_app/` | builds the clickable app |
+| `tools/calibrate.py` | the one command: record, fit, confirm, write, read back |
+| `tools/fit.py` | the replay, the grid search, the pooled fit, mains removal |
+| `tools/seat.py` | the twenty-second seat check and its anchor |
+| `tools/sim.py` | the live tool; reads `tune` at start, runs the seat check on its first 20 s |
+| `tools/blink_capture.py` | `eyecal` — the labelled OPEN/CLOSED capture |
+| `tools/gazecal.py` | the webcam-aligned capture |
+| `tools/fake_board.py` | replays a capture as the board, to run all of the above unplugged |
+| `tools/make_app.sh`, `tools/mac_app/` | builds the clickable app |
+| `data/capture/` | every capture, and `seat-anchor.json` |
 
 ## One thing to keep in step
 
-`software/utilities/fit.py` contains a **second copy** of the closure state machine that lives in
-`software/utilities/sim.py`. That is deliberate — sim.py's detector sits inside its main loop around a
+`tools/fit.py` contains a **second copy** of the closure state machine that lives in
+`tools/sim.py`. That is deliberate — sim.py's detector sits inside its main loop around a
 serial read, and lifting it out would mean refactoring the one tool that currently works
 on the bench — but it is a real hazard. **If you change the detector in one, change it in
 the other.**
+
+What both read is now one function, `fit.demains`, and the two can be compared directly:
+run `sim.py` against `tools/fake_board.py` and its log's `med` and `p2p` columns should
+match `fit.chunk_stats` on the same capture. On 2026-12-14 they did, to the log's
+rounding. Their release rules still differ, so the replay can fire twice inside one long
+closure where the live tool fires once.
 
 The firmware's own pipeline in `src/reading.cpp` has additionally diverged from both and
 does not yet read `g_cal`. Wiring it up is the next piece of work.

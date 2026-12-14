@@ -244,7 +244,7 @@ The `B` files on the card (`SHORT_B`, `NIGHT_B`, `CRADLE_B`) are the same G-code
 - **E-ink cable** to `J5` must be crossed, not straight: a straight cable reverses the panel's supply.
 - **Firmware:** it won't build until two generated headers are refreshed (only their checksum lines change). The
   wings go limp 0.5 s after each move, so an open wing can drop; no servo has run from the board yet; the worn
-  build has no way to start a reading. The two fan servos need hand-soldered wires at the PWM chip's pins 17 and 18.
+  build has no way to start a reading. The two fan servos' signals go on `J18` pins 9 and 10 (`P0.02` right, `P0.03` left; 2026-12-14), no soldering.
 
 ## 9. To buy or find
 

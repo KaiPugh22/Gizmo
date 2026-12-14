@@ -9,6 +9,7 @@ The short version:
 | Part | Was | Is now |
 | --- | --- | --- |
 | PCA9685 | ours, from the data sheet | **Adafruit_PWMServoDriver 3.0.3**, with three things kept |
+| servos on nRF pins (the wing fans, 2026-12-14) | - | **the core's `HardwarePWM`** (`lib/pin_servo`), one module per servo; not its `Servo` library (see below) |
 | LSM6DS3TR-C | ours, from the data sheet | **Adafruit_LSM6DS 4.7.4**, with the units kept |
 | FFT | ours, radix-2 | **CMSIS-DSP `arm_rfft_fast_f32`** on the board, ours on the host |
 | ADS1299 | ours, from SBAS499C | **unchanged** - nothing exists to swap to |
@@ -157,3 +158,29 @@ so the resized 213c remains the right base. An Arduino forum thread from Februar
 reports the same conclusion and the same fix.
 
 Worth revisiting if GxEPD2 ever adds `GxEPD2_290c_GDEY029F51` without the `H`.
+
+---
+
+## Servos on nRF pins - the core's HardwarePWM, not its Servo library (2026-12-14)
+
+The two wing fans moved off U22 onto `P0.02`/`P0.03` (J18 pins 9 and 10). `lib/pin_servo` is a thin layer over the
+Adafruit nRF52 core's `HardwarePWM` class: one PWM module per fan, the /16 prescaler and a top of 20000, so 50 Hz in
+1 us steps.
+
+**Why not the core's `Servo` library.** It was the first version, and the review of 2026-12-14 found it unsafe for
+two servos at once. `Servo::attach()` puts every servo on one module it already owns, and `HardwarePWM::addPin()` /
+`removePin()` on a running module disable it, zero that channel's word (no polarity bit: a constant high), re-enable
+and restart it. So each fan stage, which starts the two fans 30 ms apart, would hold the second fan's signal high
+for up to a frame (an over-long pulse, past its end into the cam slot's hard stop) and cut the first fan's pulse
+short; releasing them did the same in reverse. So here each fan gets its own module, its pin goes on in `begin()`
+while that module is still disabled, and it never comes off.
+
+Two other things stay ours:
+- **The angle map.** The board's servos use 500..2400 us (`SERVO_MIN_US`/`SERVO_MAX_US`), the same map as
+  `lib/pca9685`, so an angle is the same pulse on either driver.
+- **The off state.** Limp after a move writes a word of 0 (constant low from the next period on, so the last pulse is
+  never cut short) and leaves the module running. The hard kill, a brownout reinit and a dead rail disable the module
+  at once; the pin goes back to its GPIO latch, which is low. A high pin into a servo whose rail is down feeds that
+  servo through its signal wire, so a pin that is not pulsing is always driven low.
+
+What got better: 1 us steps against U22's 4.9 us.

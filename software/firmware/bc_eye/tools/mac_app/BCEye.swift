@@ -1,13 +1,13 @@
 // BC-EYE.app - a native window over the two bench tools.
 //
-// It runs software/utilities/flash.py and software/utilities/calibrate.py as subprocesses and streams their output
+// It runs tools/flash.py and tools/calibrate.py as subprocesses and streams their output
 // into a log pane. It deliberately owns no logic of its own: every decision that matters
 // (which forehead channel leads, whether a fit is good enough, whether an environment is
 // a one-way door) stays in the Python, so the window and the terminal can never disagree
 // about what the hardware is doing. The one thing the window adds is the review step -
 // a fit is recorded, shown, and only written to flash on a click.
 //
-// Built by software/utilities/make_app.sh with swiftc. There is no Xcode project; the bundle's
+// Built by tools/make_app.sh with swiftc. There is no Xcode project; the bundle's
 // Info.plist carries the paths to this checkout and its virtualenv under the keys
 // BCEyeProject and BCEyePython.
 //
@@ -270,7 +270,7 @@ func readStatus(_ paths: Paths) async -> ReadOutcome {
         DispatchQueue.global().async {
             let task = Process()
             task.executableURL = URL(fileURLWithPath: paths.python)
-            task.arguments = ["software/utilities/flash.py", "--verify", "--json"]
+            task.arguments = ["tools/flash.py", "--verify", "--json"]
             task.currentDirectoryURL = URL(fileURLWithPath: paths.project)
             var env = ProcessInfo.processInfo.environment
             env["PATH"] = toolPath
@@ -398,7 +398,7 @@ struct ContentView: View {
     var body: some View {
         VStack(spacing: 12) {
             if !paths.isUsable {
-                Text("This app does not know where the project is. Re-run software/utilities/make_app.sh.")
+                Text("This app does not know where the project is. Re-run tools/make_app.sh.")
                     .font(.system(size: 11))
                     .foregroundStyle(.red)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -548,7 +548,7 @@ struct ContentView: View {
                 Button("Build only") {
                     runner.clear()
                     runner.run(paths, label: "build",
-                               args: ["software/utilities/flash.py", "--build-only",
+                               args: ["tools/flash.py", "--build-only",
                                       "--env", selectedEnv])
                 }
                 .disabled(busy || !paths.isUsable)
@@ -578,7 +578,7 @@ struct ContentView: View {
         // --yes. Hand it what was typed in the sheet, so there is one gate and not two.
         let typed = env.usb ? nil : env.name + "\n"
         runner.run(paths, label: "flash",
-                   args: ["software/utilities/flash.py", "--env", env.name, "--yes"],
+                   args: ["tools/flash.py", "--env", env.name, "--yes"],
                    stdinText: typed) { _ in
             Task { await refresh() }
         }
@@ -638,12 +638,26 @@ struct ContentView: View {
                 Button("Read from board") {
                     runner.clear()
                     runner.run(paths, label: "read",
-                               args: ["software/utilities/calibrate.py", "--read"])
+                               args: ["tools/calibrate.py", "--read"])
                 }
                 .disabled(busy || !paths.isUsable)
 
                 Button("Record and fit…") { startCalibration() }
                     .disabled(busy || !paths.isUsable || !status.connected)
+            }
+
+            // The crown came off and went back on: twenty seconds, no cues, and it says
+            // whether anything needs redoing. docs/seat-check.md.
+            HStack {
+                Button("Seat check (20 s)") {
+                    runner.clear()
+                    runner.append("  Eyes open, blink normally.\n\n")
+                    runner.run(paths, label: "seat check", args: ["tools/seat.py"])
+                }
+                .disabled(busy || !paths.isUsable || !status.connected)
+                Text("After putting it back on. Reads only.")
+                    .font(.system(size: 9))
+                    .foregroundStyle(.secondary)
             }
         }
     }
@@ -651,7 +665,7 @@ struct ContentView: View {
     private func startCalibration() {
         let temp = NSTemporaryDirectory() + "bceye-fit.json"
         runner.fitPath = temp
-        var args = ["software/utilities/calibrate.py", "--fit-to", temp]
+        var args = ["tools/calibrate.py", "--fit-to", temp]
         if quick { args.append("--quick") }
         if skipCamera { args.append("--no-camera") }
         runner.clear()
@@ -735,7 +749,7 @@ struct ContentView: View {
                     let path = runner.fitPath
                     runner.fit = nil
                     runner.run(paths, label: "writing",
-                               args: ["software/utilities/calibrate.py", "--apply-from", path]) { _ in
+                               args: ["tools/calibrate.py", "--apply-from", path]) { _ in
                         Task { await refresh() }
                     }
                 }

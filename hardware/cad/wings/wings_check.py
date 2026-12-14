@@ -22,6 +22,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import wings as Wg  # noqa: E402
+Wg.Parts.CHECK_LEADS = True   # the two servo lead stubs ride along (wings.py, README "Servo lead exits (2026-12-14)")
 sys.path.insert(0, os.path.join(HERE, 'tools'))
 
 OUT = os.path.join(HERE, 'check.json') if (Wg.WING_OUT == Wg.DESIGN_OUT and not Wg.HANGER_TRIM) else \
@@ -89,6 +90,8 @@ FIXED_TOGETHER = {('pad_plate', 'side_plate'), ('side_plate', 'base_frame'), ('l
                   ('block', 'pivot_spacers'), ('block', 'rear_spacer'), ('cap', 'rear_spacer'),
                   ('column_screws', 'pivot_spacers'), ('column_screws', 'rear_spacer'),
                   ('column_screws', 'pivot_bearings'), ('column_screws', 'pivot_top_spacer'), ('column_nuts', 'pivot_top_spacer')}
+FIXED_TOGETHER |= {('spread_lead', 'spread_servo'), ('spread_lead', 'block'), ('swing_lead', 'swing_servo'),
+                   ('swing_lead', 'cap_servo')}      # the leads leave their servos' end faces through the slots
 FIXED_TOGETHER |= {(c, 'carriage_bolts') for c in _C} | {(k, 'carriage_bolts') for k in _K}
 FIXED_TOGETHER |= {(k, c) for k in _K for c in _C} | {(a, b) for i, a in enumerate(_K) for b in _K[i + 1:]}
 PRESS_FIT = {('pinion16', 'spread_servo'), ('pinion24', 'swing_servo'),     # spline 4.8 into a 4.7 printed socket

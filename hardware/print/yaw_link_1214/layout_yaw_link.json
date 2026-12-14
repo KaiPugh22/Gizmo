@@ -1,0 +1,119 @@
+{
+ "POS": {
+  "yaw_link_1": [
+   107,
+   104
+  ],
+  "yaw_link_2": [
+   107,
+   121
+  ],
+  "yaw_link_3": [
+   107,
+   138
+  ],
+  "button_std_1": [
+   103,
+   156
+  ],
+  "button_std_2": [
+   118,
+   156
+  ],
+  "button_std_3": [
+   133,
+   156
+  ],
+  "button_tight_4": [
+   148,
+   156
+  ],
+  "button_tight_5": [
+   163,
+   156
+  ]
+ },
+ "OVR": {
+  "yaw_link_1": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "brim_object_gap": "0.1",
+   "enable_support": "0",
+   "wall_loops": "3",
+   "sparse_infill_density": "100%",
+   "ironing_type": "no ironing",
+   "layer_height": "0.12"
+  },
+  "yaw_link_2": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "brim_object_gap": "0.1",
+   "enable_support": "0",
+   "wall_loops": "3",
+   "sparse_infill_density": "100%",
+   "ironing_type": "no ironing",
+   "layer_height": "0.12"
+  },
+  "yaw_link_3": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "brim_object_gap": "0.1",
+   "enable_support": "0",
+   "wall_loops": "3",
+   "sparse_infill_density": "100%",
+   "ironing_type": "no ironing",
+   "layer_height": "0.12"
+  },
+  "button_std_1": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "brim_object_gap": "0.1",
+   "enable_support": "0",
+   "wall_loops": "3",
+   "sparse_infill_density": "100%",
+   "ironing_type": "no ironing",
+   "layer_height": "0.12"
+  },
+  "button_std_2": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "brim_object_gap": "0.1",
+   "enable_support": "0",
+   "wall_loops": "3",
+   "sparse_infill_density": "100%",
+   "ironing_type": "no ironing",
+   "layer_height": "0.12"
+  },
+  "button_std_3": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "brim_object_gap": "0.1",
+   "enable_support": "0",
+   "wall_loops": "3",
+   "sparse_infill_density": "100%",
+   "ironing_type": "no ironing",
+   "layer_height": "0.12"
+  },
+  "button_tight_4": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "brim_object_gap": "0.1",
+   "enable_support": "0",
+   "wall_loops": "3",
+   "sparse_infill_density": "100%",
+   "ironing_type": "no ironing",
+   "layer_height": "0.12"
+  },
+  "button_tight_5": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "brim_object_gap": "0.1",
+   "enable_support": "0",
+   "wall_loops": "3",
+   "sparse_infill_density": "100%",
+   "ironing_type": "no ironing",
+   "layer_height": "0.12"
+  }
+ },
+ "title": "Eye yaw link, bolted, 2026-12-14: 3 links + 5 buttons (3 standard, 2 tight), PLA, no supports"
+}

@@ -188,9 +188,9 @@ Folding reverses it: fan closed first, then spin back to folded.
 
 **Firmware (2026-12-09)** (`software/firmware/bc_eye`; it compiles, and isn't flashed):
 - **Channels:** each wing has two servos now. The swings stay on the old wing channels, LED3 for the left
-  (`J22.1`) and LED4 for the right (`J22.2`). The fans go on **LED10, the right, and LED11, the left**. Rev1 doesn't
-  bring those out: each needs a hand-soldered wire from U22's pin 17 or 18 (TSSOP-28) to the fan servo's signal,
-  with power from `J22` (VACT, GND_MAIN). `hardware/electronics/gpio-allocation.md` has the table.
+  (`J22.1`) and LED4 for the right (`J22.2`). The fans go on the nRF's own pins at `J18` (Kai, 2026-12-14): **`P0.02` (pin 9, grey) the right, `P0.03`
+  (pin 10, green) the left**, signal only, with power spliced from the same wing's swing lead on `J22` (VACT,
+  GND_MAIN). *Until then they were U22's LED10/LED11, which needed hand-soldered wires to pins 17/18.* `hardware/electronics/gpio-allocation.md` has the table.
 - **The moves:** `actuators_wings()` runs the four stages in the only safe orders.
   - **Opening:** swing in, right first and the left 30 ms behind; then both fans spread.
   - **Closing:** both fans fold; then swing out, the left (front) wing first.
@@ -254,7 +254,7 @@ arm", below).
 
 | Kai's item | What it is now |
 |---|---|
-| **1. Caps and a better housing; fix the fan servo** | **Oak block** (20 thick, from 21.5 stock so both faces are milled; two setups). The fan servo drops into a pocket from the front, and its tabs screw onto the block's face with two M2 × 8 into 1.6 pilots. The servo lead leaves through a slot cut from the back, in the boss under the pocket's far end. **The step is gone (2026-12-10):** the 20-deep boss under the servo stood 2.5 proud of the 6-thick plate and the cap at its servo end, and the plate's wall beside the pocket there was only 0.5 (Kai: "the step that doesn't need to be there"). The plate and cap now run out to the boss's end, 2.0 from the pocket (`BOSS_WALL`), so the three are flush there and no wall is under 2.0. The boss's other walls stay 3.0 at the pocket's floor; taking its y ends out to the servo tabs all the way down would have cost 1.85 of the green stone's clearance. **It follows the plate (Kai's list, 2026-12-10: the "motor blocks that are on the turntable" should "follow the other mounting plate thing"):** it is the convex hull of its floor, its own plan at the servo pocket's floor, and the head's outline at the plate's back face (`boss_solid`). So its walls lean out to the plate's edge (2.2 each side in y, 1.2 toward the turntable arm, `BOSS_FLARE_X`) and a 45° bevel runs round its floor (`BOSS_BEVEL`, 4.0), which also does the old 4 × 45° chamfer's job on the outer back edge, where the folded block passes the base closest. Its floor, the "back cap", is engraved ("Engraving on the caps"). **Oak front cap** (7 thick) over the whole head, with a 1.0 chamfer round its face. The column nuts are **epoxied** into pockets underneath, exactly a nut deep. Tightening the bolts then pulls the cap down onto the top spacers through them, and the nuts can't drop out while it goes on (the pockets alone would leave the cap held only by friction). |
+| **1. Caps and a better housing; fix the fan servo** | **Oak block** (20 thick, from 21.5 stock so both faces are milled; two setups). The fan servo drops into a pocket from the front, and its tabs screw onto the block's face with two M2 × 8 into 1.6 pilots. The servo lead leaves through a slot cut from the back, under the pocket's shaft end, out through the −y side (moved there 2026-12-14: "Servo lead exits (2026-12-14)"). **The step is gone (2026-12-10):** the 20-deep boss under the servo stood 2.5 proud of the 6-thick plate and the cap at its servo end, and the plate's wall beside the pocket there was only 0.5 (Kai: "the step that doesn't need to be there"). The plate and cap now run out to the boss's end, 2.0 from the pocket (`BOSS_WALL`), so the three are flush there and no wall is under 2.0. The boss's other walls stay 3.0 at the pocket's floor; taking its y ends out to the servo tabs all the way down would have cost 1.85 of the green stone's clearance. **It follows the plate (Kai's list, 2026-12-10: the "motor blocks that are on the turntable" should "follow the other mounting plate thing"):** it is the convex hull of its floor, its own plan at the servo pocket's floor, and the head's outline at the plate's back face (`boss_solid`). So its walls lean out to the plate's edge (2.2 each side in y, 1.2 toward the turntable arm, `BOSS_FLARE_X`) and a 45° bevel runs round its floor (`BOSS_BEVEL`, 4.0), which also does the old 4 × 45° chamfer's job on the outer back edge, where the folded block passes the base closest. Its floor, the "back cap", is engraved ("Engraving on the caps"). **Oak front cap** (7 thick) over the whole head, with a 1.0 chamfer round its face. The column nuts are **epoxied** into pockets underneath, exactly a nut deep. Tightening the bolts then pulls the cap down onto the top spacers through them, and the nuts can't drop out while it goes on (the pockets alone would leave the cap held only by friction). |
 | **2. M3 bolts instead of pins** | The blade pivot and the rear guide are each **one M3 × 30 countersunk bolt**, up from the block's back into a nut in the cap. The **followers roll**: an M2 × 5 cap screw glued into a 2.0 hole hand-drilled at the blade's T2 pilot, its ground head under the cam plate, carrying a 3.0 × 2.1 sleeve (brass, or printed PETG) that rolls in the slot (see "Drive" under "How it moves": a sliding pin would lock near spread). Through holes let every plate be cut in one setup. The hole is on the blade's tail, and the cap's outline is grown to cover every follower end through the whole travel. The cam plates and the rack stack are held by **two M3 × 20 countersunk down from the clamp's top into two M3 heat-set inserts in the cassette spacer**; their shanks run on through cam plate 0's 3.0 holes and drive it (nothing is threaded: Kai has no taps). Grind 1.0 off each tip, to 19, so it ends flush with plate 0's underside and can never reach the oak. Tighten them only to about 0.1–0.2 N·m, with Loctite 243: the PLA, not the thread, is the limit (it creeps at 0.3 N·m). |
 | **3. The cam cassette: machinable or much stronger** | Three **2.0 6061 cam plates**, each carrying her slot exactly. They slide on the two columns' spacers in 6.4 slots: the pivot column at the front and the rear guide at (−19.5, 8), clear of the blade tails. Behind the blades **the rack stack** joins the three plates (2026-12-10, "Rack"): a printed 5.0 spacer on cam plate 0's tab, cam plate 1's tab, **a 5.0 6061 rack plate** with her rack's teeth **along its whole length**, cam plate 2's tab and a printed 3.0 clamp, all on the two bolts. **Nothing is threaded (Kai's list, 2026-12-10: no taps):** the bolts thread into two M3 heat-set inserts pressed into the cassette spacer from its top, and their shanks run on through cam plate 0, drilled 3.0 at its T2 marks, which is how plate 0 is driven. Plate 0 needn't be clamped: it is held between the spacer feet's stop and the leading blade, ±0.5 like the whole cassette. The spacer's wall beside the insert at the rear bolt is 1.0 (the rear column's spacer stops the spacer growing there): use the slimmest M3 insert in the kit, 4.0 hole. Her rack's seven teeth sat on the wrong end for the direction her slots force the cassette to travel. Trimmed to the stack, only four were left, and the pinion ran off them past 8 mm (found by the 2 mm review). The rack repeats her tooth at her pitch and phase from end to end. Her 16T pinion is 7 thick, drafted over the rack plate. Her spine, T-slot and printed plates are gone, and so is v3's printed carriage with its comb. |
 | **4. The slots on the right need far more wall** | Her plates left 0.4 mm behind the slot, on the pivot side. Each plate's outline is now **4.5 mm round its slot** and 4 round each guide slot, in 6061 instead of PLA. |
@@ -780,7 +780,8 @@ So the base is the 3.0 aluminium top on this printed layer; `mid2` and `bot2` wa
   - **The hanger's two M3s:** their socket heads bear on the PLA from underneath, so put a washer under each. They are
     6.0 apart, so use two 6 OD washers (DIN 433) or one strip with two holes. With 0.5 added, the bolts still pass
     their nuts by 1.2 or more (from 2.09 and 1.69).
-  - **Torque:** snug, not hard: about 0.4 N·m, a firm twist on the short arm of the 2.5 key. Past that the heads start
+  - **Torque:** snug, not hard: **0.2 N·m at most** (assembly step 10: the nuts' window fillets set the limit; the PLA
+    alone would take about 0.4), a light twist on the short arm of the 2.5 key. Past 0.4 the heads start
     to sink into the PLA.
   - **Creep:** PLA creeps under bolt load, so re-tighten all five after a day, and again if it loosens.
   - **Heat:** PLA softens above about 55 °C, so keep the wings out of a hot car.
@@ -818,7 +819,7 @@ at the servo (the boss) and a 6 mm plate everywhere else. Now the whole outline 
   182 (9.5° past). The old block cleared by 1.76 at 6° past.
 - **Column screws:** a Ø6.4 counterbore from the new back up to the old back face, with the countersink at its top as
   before. They are still M3 × 30 countersunk.
-- **Lead slot:** unchanged, from the back out through the +y end wall.
+- **Lead slot:** unchanged, from the back out through the +y end wall. (Moved to the −y end on 2026-12-14: "Servo lead exits".)
 - **Volume:** 19 377 mm³, up from 11 047 (about 6 g more oak each side at 0.75).
 - **Checks (2026-12-13):** `mech` 207 pairs, 0 clashes; crown: 0 clashes, the block's closest is the green stone's cradle at
   2.61 (4.10 before), then the straight arm 4.47 (5.25).
@@ -896,6 +897,83 @@ down and hub up as before. The plate is `../../print/pinion_hub_1213/`.
 re-exported; the other parts in them are unchanged, and a full rebuild's STLs differ from today's only in `pinion24` and
 `pinion24_L`. Before: `superseded/pinion_hub_2026-12-13/`.
 
+## Servo lead exits (2026-12-14)
+
+Kai, at the bench with the right wing, 2026-12-14: "the cable comes out the opposite side of ... all the places where
+the cables come out of the plates are on the different side to where the servos seem to be saying that they go on the
+CAD." He is right. An MG90S's lead leaves the case at the **shaft end**, low on that end face (the TowerPro SG90
+drawing, whose case the MG90S shares, and the AZ-Delivery MG90S sheet). Both lead slots were cut at the far end, on
+both wings, in every made copy. Before this change: `superseded/servo_leads_2026-12-14/`.
+
+- **`SERVO_LEAD_END = 'shaft'`** in `wings.py` puts both slots at the shaft end (`'far'` rebuilds the old slots
+  exactly as cut, for the bench pages; block 19 173.7 mm³ either way, checked against the pre-change module).
+  `SERVO_LEAD` is the lead as modelled: centre 3.3 over the case bottom, a rubber strain-relief boot 7 out × 4 wide × 4
+  tall (the SG90 drawing's boot is about 7 long), a flat 3.4 × 1.3 lead, folded back on itself at the boot's tip within
+  1.5 (`LEAD_HOOK`). These are read off the SG90 drawing (±0.5) and a usual 26 AWG lead, not measured: clones differ, so
+  measure yours (a longer boot eats the fan lead's 0.65 at the out pose, below).
+- **Fan servo, oak block** (`block_lead_slot`): 5.0 wide (was 4.0), centred on the servo pocket (W x −42), from the
+  back face (z −22) up to z −10.5 (3.8 over the lead), out through the **−y end wall** (outer face y −11.6) and 3.5
+  under the servo's end. The old slot at the +y end is **gone**: filling it only adds oak, at the end where the green
+  stone's cradle passes closest, and nothing reached into it. The roof is 2.5 lower than the old slot's, so 2.5 of
+  oak stays under the −y tab pilot (3.5 as drilled, 5 deep), and the M2 × 8's tip (z −7.5) is 3.0 above it.
+  Volume 19 116 mm³ (was 19 174).
+- **Swing servo, oak servo cap** (`cap_lead_slot`): 5.0 wide, centred on the pocket (leaf-local x −24), from the
+  bottom face up to z −23.3 (as before), out through the **+y end wall** (outer face y 12.0). Its −y end wall is solid
+  again. The +y tab pilot breaks 0.65 into the slot's roof, as the −y one did into the old slot; the screw's tip
+  stops 2.2 short. Volume 11 742 mm³.
+- **The left wing** is the mirror, so its slots move the same way (`block_L`, `cap_servo_L`).
+- **The checks see the leads, as fitted:** `wings_check.py` sets `Parts.CHECK_LEADS`, so each lead rides with its servo
+  through every check (mech, crown, out, over, left, view) as the boot plus the first taped run of lead
+  (`spread_lead_stub`, `swing_lead_stub`, the routes below). The exports leave them out. Until the 2026-12-14 review the
+  stub was a 2 collar and the lead straight out 2.0 past the face: it stopped short of the real boot's tip and its bend,
+  so it could not see the base frame's edge at the out pose.
+- **Where the leads go from there:**
+  - *Fan servo:* its lead comes out of the block's −y face, the face toward the base plate, with a 3.45 gap to the
+    plate. The 7 boot can't turn in the 5.7 from the servo's end to that face, so it sticks 1.3 out, leaving 2.15 to
+    the plate's plane. At the out pose the plate's edge lies 2 under the exit (toward the back) and it covers the exit
+    from there to 7.5° past out. So: **fold the lead UP (toward the front) right at the boot's tip**, tape it flat up the
+    −y face to 5 under the front, then outboard along that face and off the block's servo end (−x), and leave a loose
+    loop from there to the crown, about 35 mm of slack for the full 180°. As modelled (`spread_lead_stub`) the fold keeps
+    0.65 to the base frame from the out pose to 7.5° past it (1.1 at 2.5° short of out, 5.5 folded), 2.2 to the M2s,
+    2.8 to the web and rail block, 5.4 to the swing servo, 6.9 or more to everything that swings with it. A lead bent
+    down toward the back (the earlier advice in this section, and the review's sweep) meets the plate's edge at the out
+    pose: not that way. Measure the boot first: each 1 it is longer than 7 takes 1 off that 0.65.
+  - *Swing servo:* it is on the crown side and does not move. Its lead now comes out of the cap's **front** face (crown y
+    142.4) where it used to come out at the back by the hanger. Bend it down and run it about 35 mm back under the cap
+    (tape) and up the hanger's outer face. As modelled (`swing_lead_stub`: boot, fold down, down the end face, under
+    the cap to its −y end) nothing that moves comes within 23.8 of it, and no part of the base within 7 of any of the
+    cap's walls (an earlier note here said the hanger's bolt heads were 0.5 from the inboard end wall: they are 15).
+- **Engraving:** both slots now reach engraved faces. The cap's crescent (its underside) sits right under the new
+  slot, which takes about a fifth of its outline. On the block's back, the top point of star 1 (R 3.4, at W
+  (−42.1, −3.1)) comes within 0.65 of the slot. `engraving_caps.py` now keeps the cap's design off the new slot
+  (`CAP_SERVO_CCY`: the crescent and star centred at local y −7.0, was 3.5; scale 1.41, was 1.39; 0.9 to the edge,
+  1.75 to a hole). The back's stars are placed from the block's real back face, so they now avoid the new slot. Star 1 moved.
+  Both depth maps (`engraving/cap_servo*`, `cap_back*`) and `docs/engraving-caps.png` were re-run on 2026-12-14. On the
+  parts already cut, the slot clips the old engraving.
+- **Made parts (all have the slot at the wrong end):** the oak servo caps (cut 2026-12-12), the full-depth oak blocks (cut 2026-12-13), and
+  the PLA blocks of `WING_PLA` (the pre-full-depth block, if printed). Bench fixes, one page per part, are in
+  `docs/assembly/lego_leads/` (`lego_leads.py`): saw and chisel a 5-wide slot at the shaft end. Every size on them is
+  taken from an edge you can put a ruler on, since the servo pocket can't be seen from the cutting side and the
+  block's back has a 4 × 45° bevel (the back edge isn't a corner to measure from):
+  - *Block (oak or PLA):* from the back, the near kerf 6.1 in from the block's end face (the servo end, −x; the cut is
+    in line with the servo's tab screw hole at that end), 5 wide, 8.7 in from the −y side face (through its 5.2 wall,
+    on 3.5 under the servo's end, so it opens into the pocket), and stop 8.5 short of the front (tab) face.
+  - *Servo cap:* from the bottom, the near kerf 6.8 in from the −x end face (in line with the servo's tab screw hole at
+    that end), 5 wide, 8.2 deep from the flat bottom, 10.6 in from the +y end face (through its 5.6 wall, into the
+    pocket).
+  Leave the old slot; it's just an empty hole. Page 01 shows which way round each servo goes; each part's page 2 shows
+  the lead's way out (block: up, never down to the back).
+- **Out of date, not regenerated (2026-12-14):**
+  - `../../cnc/wing_oak` `nc/blocks`, back setup: the lead slot moves from the +y end to the −y end, W x −42
+    (centred on the pocket), y from −2.9 (the round end) out past −11.6 to −17.1. It goes from 4.0 to 5.0 wide (r 2.5)
+    and its roof drops from z −8 to −10.5 (so 11.5 up from the back, not 14). The back engraving's stars need
+    re-placing round it (star 1).
+  - `nc/servo_caps`, bottom setup: the slot moves from the −y end to the +y end, x −24, y from 1.4 out past 12.0 to
+    16.0, same width (5.0) and roof (z −23.3). The BOTTOM_engrave crescent moves or shrinks clear of it.
+  - The printed blocks (`../../print/wing_block_print_1213`, `wing_pla_1213`): they come from the pre-full-depth STL,
+    with the old slot. Reslice from `stl/block.stl` (and `_L`), or file the slot by hand (the bench page).
+  - Fusion: the master's wings stage still has the old block and cap (re-import the STEPs; saves need Kai's word).
+
 ## Plates (Kai: "What size stock ... are the plates built at? What's the length of each one? And are the cams set up for them?")
 
 **Stock.** All six plates of one wing go on one sheet of **2.0 mm 6061**: 150 × 145 for the right, 150 × 150 for the
@@ -938,9 +1016,10 @@ whole travel. The shorter blades are lighter, so the fan servo has less to do.
 | Three cam plates | 6061, 2.0 plate | `cam_*` | 36–40 × 34–36 |
 | Rack (her teeth, cut on its side with T2; two notches open at the back; the left is the same part turned over) | 6061, the 10 mm offcut, two setups | `rack_plate` | 10 × 24 × 5 |
 | Rack, printed stand-in (flanks thinned 0.05, slotted holes) | PLA, printed flat | `rack_print` | 11.9 × 23.9 × 5 |
-| Rack stack: spacer under cam plate 1 (two M3 heat-set inserts from its top), clamp over plate 2 | PLA, printed flat | `cassette_spacer`, `cassette_clamp` | 9.25 × 24 × 5, × 3 |
+| Rack stack: spacer under cam plate 1 (two M3 heat-set inserts from its top) | PLA, printed flat | `cassette_spacer` | 9.25 × 24 × 5 |
+| Rack stack: countersunk clamp over plate 2 (both run on the Z1 2026-12-13; the printed one is a drop-in) | 6061, 3.0 | `cassette_clamp` | 9.25 × 24 × 3 |
 | Housing block (the boss under the fan servo blended into its plate; its floor is the engraved "back cap") | oak, 20 (from 21.5 stock) | `block` | 58.6 × 34 × 20 |
-| Front cap | oak, 7 (resawn, or faced down from thicker stock) | `cap` | 58.6 × 34 × 7 |
+| Front cap (6061 since Kai's overnight list, 2026-12-11; the right one cut from the 5 mm L plate) | 6061, 5 | `cap` | 58.6 × 34 × 5 |
 | Spacers (3.45, 3.9, 3.9, 1.0 top, and 21.55; Ø6/Ø3.3; the 3.45 and the 21.55 have a Ø9 × 1.0 foot) | PLA | `spacers` | |
 | Assembly shim (a fork, two per wing; used only while assembling) | PLA | `assembly_shim` | 20 × 14 × 2.4 |
 | Printed lower base layer: the plan, in place of `base_plate_mid2` + `bot2` under the 3.0 top ("Base plate stack") | PLA, 100 %, printed flat | `base_lower_print` | 59.2 × 38.7 × 3.95 (L 59.8 × 59.7) |
@@ -991,7 +1070,7 @@ clear the 16T's roots. The rack is cut on its side with T2, the one shape where 
 | Epoxy | | the two column nuts into the cap |
 | M2 × 5 cap screw, **12.9 alloy steel**, head filed to Ø3.0–3.4 × 1.6 | 3 (+1 spare) | the followers: up from under the cam plate, glued into the blade's 2.0 hole |
 | Follower sleeve, 3.0 OD × 2.1 bore × 2.95 | 3 (+1 spare) | brass tube 3.0 × 0.45 cut to length (to buy, about £3 for 300 mm), or the printed PETG sleeves |
-| Loctite 638 (retaining) | | the follower screws into the blades |
+| Epoxy (Kai, 2026-12-14: no Loctite 638; slow or 5-minute) | | the follower screws into the blades: a thin smear on the screw's top 1.5 only, sleeve greased and kept clean; overnight before assembly, 24 h before the fan servo works hard (`docs/assembly/lego/follower_epoxy.png`) |
 | Loctite 243 (medium threadlocker) | | the hanger's two M3, the rack stack's two M3 (to buy: none on hand) |
 | M3 × 20 countersunk, 1.0 ground off the tip (19) | 2 | the rack stack: down through the clamp, plate 2, the rack plate and plate 1 into the inserts in the cassette spacer; the shank runs on through plate 0's 3.0 holes |
 | M3 heat-set insert (slim: 4.0 hole, 4 long or less) | 2 | in the cassette spacer, from its top |
@@ -1007,6 +1086,9 @@ M3 lengths assume the countersunk M3s on hand come in these lengths. Check befor
 
 ## Assembly (each wing)
 
+Diagrams, one per step, from the CAD: `docs/assembly/` (`assembly_diagrams.py`; all of them in
+`docs/assembly/assembly_diagrams.pdf`). The rack stack alone, with each layer's thickness: `docs/rack-stack-layers.png`.
+
 The head is stacked on its two column bolts, standing up from the block. The cam plates' guide slots are closed, so
 each plate has to come down over the columns, with its blade in between.
 
@@ -1020,6 +1102,9 @@ each plate has to come down over the columns, with its blade in between.
    - **Fit it dry:** grease the sleeve's bore and outside, slide it onto the screw, and push the screw up through the
      hole from the blade's underside with a 0.1 shim (paper) between the sleeve and the blade, until the stack is
      snug. Set the end play this way, not by the tip's position: the M2 × 5's length tolerance could clamp the sleeve.
+   - **Glue (2026-12-14, Kai: epoxy, no Loctite):** dry fit, take it out, smear epoxy thinly on the screw's top 1.5 (the part inside
+     the blade) and a touch in the hole, refit with the paper shim, wipe the top face. Nuts on top don't fit: on the leading
+     and middle blades a nut hits the follower of the blade above (`docs/assembly/lego/follower_nut_clash.png`).
    - **Then glue it:** wick a drop of Loctite 638 in from the visible face, keep it off the sleeve, let it cure, and
      pull the shim. File the tip flush if it stands proud. Check that the sleeve spins and slides freely.
 2. **Block:** press the arm's three inserts first (two in its top for the block, one in its top face over the axis for
@@ -1032,7 +1117,9 @@ each plate has to come down over the columns, with its blade in between.
    - the 3.45 spacer on the pivot post, foot down (the 21.55 on the rear post went on foot down in step 3);
    - cam plate 0, down over both posts;
    - a washer, a bearing tube, then the leading blade, its follower into cam plate 0's slot, then a washer;
-   - an **assembly shim** on the leading blade, its slot round the pivot post, pointing away from the follower;
+   - an **assembly shim** on the leading blade, its slot round the pivot post, pointing away from the follower and
+     turned about 30° off the blade so it clears the middle blade's follower, which hangs into the same gap (straight
+     along the blade it overlaps it; checked 2026-12-14, `docs/assembly/04a_head_stack.png`);
    - the 3.9 spacer, and the **cassette spacer** (its two inserts pressed in beforehand) on cam plate 0's tab, its
      holes over plate 0's two 3.0 holes;
    - cam plate 1, which rests on the shim at its working height and on the cassette spacer at its tab;
@@ -1047,7 +1134,7 @@ each plate has to come down over the columns, with its blade in between.
    The shims are there because at 2.0 each cam plate sits 2.5 over the blade below it. The spacer and the rack plate
    hold each plate's tab end, but its centroid is about 11 mm inboard (x −12), so without the shims the pivot end
    drops the 2.5 onto the blade below and the followers can't reach their slots.
-5. **Bolts:** two M3 × 20 (ground to 19) down through the clamp, rack plate and plate 1 into the spacer's inserts; their
+5. **Bolts** (put the 16T of step 6 on first: the rack is set against it): two M3 × 20 (ground to 19) down through the clamp, rack plate and plate 1 into the spacer's inserts; their
    shanks run on into cam plate 0's 3.0 holes.
    Set the rack against the 16T with a strip of printer paper between them: push the rack toward the pinion,
    tighten (0.1–0.2 N·m), pull the paper out ("Rack"). Pull both shims out sideways.
@@ -1077,7 +1164,11 @@ each plate has to come down over the columns, with its blade in between.
     - **Tighten to 0.2 N·m at most** (about 330 N a bolt): the nuts bear on two lines of the window fillets, and more
       would coin them. That assumes 6061-T6 plate; on soft plate, finger tight only.
     - Nothing is drilled into the hub covers.
-11. **Leads:** the fan servo rides on the turntable. Leave a loop round the axle for the 157.5°.
+11. **Leads:** both leave their servo at the shaft end (README "Servo lead exits (2026-12-14)"). The fan servo rides on
+    the turntable: fold its lead UP (to the front) at the tip of its rubber boot, tape it flat up the block's −y face
+    and outboard off the servo end, and leave a loop to the crown for the full 180°; never down toward the back (the
+    base plate's edge passes 2 under it with the wing out). The swing servo's lead: fold it down at the boot, tape it
+    under the cap back to the hanger, then up the hanger's outer face.
 
 ## Checks (`check.json`; `wings_check.py all`)
 
@@ -1273,7 +1364,7 @@ rest are from the polish (2026-12-10), with the 2026-12-09 figures in brackets.
   servo under the folded position, with a new pinion position on the half gear.
 - **Spread, the lower blade crosses in front of the right eye.** At 100 mm the lower blade is longer than hers.
 - **Coverage fell to 28%** with the shorter blades (Kai asked for about 100).
-- **The fans need two hand-soldered wires** on rev1 (LED10 and LED11, above). The firmware's movement rule is done.
+- **The fans' signals go on `J18` pins 9 and 10** (2026-12-14, above), not the hand-soldered wires. The firmware's movement rule is done.
 - The turntable teeth leave 7.5° and 15°. If you want more swing, the half gear needs more teeth.
 - **The rack's bit:** T2, the 30° V-bit, with the rack cut on its side (2026-12-11, after T4 snapped twice; "Rack"). The T2 rack is not yet cut, so the method is unproven on the machine.
 - **Kai's go-ahead (2026-12-10, evening):** "Can you finish off any of the building of the wings now, including

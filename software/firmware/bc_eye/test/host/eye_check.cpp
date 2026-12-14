@@ -14,17 +14,31 @@
 uint32_t g_fake_ms = 1000;
 
 // What each U22 channel is doing: -1 off, otherwise the angle it was last pulsed to.
-static int g_ch[16];
+static int g_ch[18];  // U22's sixteen, then the two pin servos (16, 17)
 static bool g_oe = true;
 
-bool pca9685_begin(const Pca9685Config &) { return true; }
-bool pca9685_reinit() { for (int &c : g_ch) c = -1; return true; }
+static bool g_pca_alive = true;  // false: U22 does not answer
+bool pca9685_begin(const Pca9685Config &) { return g_pca_alive; }
+bool pca9685_reinit() { for (int &c : g_ch) c = -1; return g_pca_alive; }
 void pca9685_outputs_enable() { g_oe = true; }
 void pca9685_outputs_disable() { g_oe = false; }
 bool pca9685_outputs_enabled() { return g_oe; }
-bool pca9685_channel_full_off(uint8_t ch) { g_ch[ch] = -1; return true; }
-bool pca9685_channel_full_on(uint8_t ch) { g_ch[ch] = 999; return true; }
-bool pca9685_channel_pulse(uint8_t ch, uint16_t counts) { g_ch[ch] = counts - 1000; return true; }
+// A U22 call for channel 16 or up would be a pin servo's pulse sent to the wrong driver: counted, not recorded.
+static int g_pca_misrouted = 0;
+bool pca9685_channel_full_off(uint8_t ch) { if (ch >= 16) { g_pca_misrouted++; return false; } g_ch[ch] = -1; return true; }
+bool pca9685_channel_full_on(uint8_t ch) { if (ch >= 16) { g_pca_misrouted++; return false; } g_ch[ch] = 999; return true; }
+bool pca9685_channel_pulse(uint8_t ch, uint16_t counts) {
+  if (ch >= 16) { g_pca_misrouted++; return false; }
+  g_ch[ch] = counts - 1000;
+  return true;
+}
+// The pin servos (the fans on J18), recorded as channels 16 + index, the numbers actuators.h gives them.
+bool pin_servo_begin(const PinServoConfig &) { return true; }
+bool pin_servo_pulse(uint8_t i, int16_t deg) { if (i >= 2) return false; g_ch[16 + i] = deg; return true; }
+void pin_servo_off(uint8_t i) { if (i < 2) g_ch[16 + i] = -1; }
+void pin_servo_stop(uint8_t i) { if (i < 2) g_ch[16 + i] = -1; }
+void pin_servo_all_stop() { g_ch[16] = g_ch[17] = -1; }
+bool pin_servo_active(uint8_t i) { return i < 2 && g_ch[16 + i] >= 0; }
 uint16_t pca9685_angle_to_counts(int16_t deg) { return (uint16_t)(deg + 1000); }  // decoded above
 uint8_t pca9685_last_error() { return 0; }
 
@@ -80,6 +94,7 @@ static void check_inside(const char *what) {
 
 int main() {
   for (int &c : g_ch) c = -1;
+  actuators_begin();  // U22 up, as at boot (moves are refused until it is)
 
   // 1. The role table: four roles on the four eye plugs, one each, and back again.
   printf("roles:\n");

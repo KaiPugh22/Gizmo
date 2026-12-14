@@ -4,7 +4,7 @@
 # it speaks cues, it waits for the electrodes to be re-wet, and it asks before writing to
 # the board. A .app that ran it headlessly would be a .app that could not ask.
 #
-# Assembled by software/utilities/make_app.sh - edit that and this, not the copy in ~/Applications.
+# Assembled by tools/make_app.sh - edit that and this, not the copy in ~/Applications.
 
 PROJECT="__PROJECT__"
 PYTHON="__PYTHON__"
@@ -19,7 +19,7 @@ if command -v brctl >/dev/null 2>&1; then
 fi
 
 MISSING=""
-for f in software/utilities/calibrate.py software/utilities/fit.py software/utilities/blink_capture.py software/utilities/gazecal.py; do
+for f in tools/calibrate.py tools/fit.py tools/seat.py tools/blink_capture.py tools/gazecal.py; do
   flags=$(stat -f %f "$PROJECT/$f" 2>/dev/null || echo 0)
   if [ ! -s "$PROJECT/$f" ] || [ $(( flags & 0x40000000 )) -ne 0 ]; then
     MISSING="$MISSING $f"
@@ -37,13 +37,13 @@ if [ ! -x "$PYTHON" ]; then
 
 $PYTHON
 
-Rebuild it, then run software/utilities/make_app.sh again.\" as critical"
+Rebuild it, then run tools/make_app.sh again.\" as critical"
   exit 1
 fi
 
 # Terminal needs a single quoted command. The trailing read keeps the window up on
 # failure, so an error message is still readable instead of vanishing with the shell.
-CMD="cd '$PROJECT' && '$PYTHON' software/utilities/calibrate.py; echo; echo '  --- finished. Press Return to close. ---'; read -r _"
+CMD="cd '$PROJECT' && '$PYTHON' tools/calibrate.py; echo; echo '  --- finished. Press Return to close. ---'; read -r _"
 
 # Checked, not fired and forgotten. If the Automation prompt was declined, or Terminal
 # cannot be driven, osascript fails and the app would otherwise do nothing whatsoever -

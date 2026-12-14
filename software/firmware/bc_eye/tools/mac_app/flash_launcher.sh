@@ -1,7 +1,7 @@
 #!/bin/bash
 # The executable inside "BC-EYE Flash.app". Opens a Terminal window running flash.py.
 #
-# Assembled by software/utilities/make_app.sh - edit that and this, not the copy in ~/Applications.
+# Assembled by tools/make_app.sh - edit that and this, not the copy in ~/Applications.
 #
 # A Terminal window and not a silent background flash, for two reasons: the build output
 # is the only diagnosis you get when a build fails, and flashing the worn build is a
@@ -20,7 +20,7 @@ if command -v brctl >/dev/null 2>&1; then
 fi
 
 MISSING=""
-for f in software/utilities/flash.py platformio.ini src/main.cpp; do
+for f in tools/flash.py platformio.ini src/main.cpp; do
   flags=$(stat -f %f "$PROJECT/$f" 2>/dev/null || echo 0)
   if [ ! -s "$PROJECT/$f" ] || [ $(( flags & 0x40000000 )) -ne 0 ]; then
     MISSING="$MISSING $f"
@@ -44,7 +44,7 @@ if [ ! -x "$PYTHON" ]; then
   exit 1
 fi
 
-CMD="cd '$PROJECT' && '$PYTHON' software/utilities/flash.py; echo; echo '  --- finished. Press Return to close. ---'; read -r _"
+CMD="cd '$PROJECT' && '$PYTHON' tools/flash.py; echo; echo '  --- finished. Press Return to close. ---'; read -r _"
 
 # Checked, not fired and forgotten. If the Automation prompt was declined, or Terminal
 # cannot be driven, osascript fails and the app would otherwise do nothing whatsoever -

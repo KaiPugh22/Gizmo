@@ -14,6 +14,7 @@
 #include <crown_epd.h>
 #include <lsm6ds3.h>
 #include <pca9685.h>
+#include <pin_servo.h>
 
 #include "board_pins.h"
 #include "config.h"
@@ -63,6 +64,24 @@ inline Pca9685Config board_pca9685_config() {
   config.oe_pin = PIN_PWM_OE;
   config.frame_hz = SERVO_FRAME_HZ;
   config.servo_min_us = SERVO_MIN_US;
+  config.servo_max_us = SERVO_MAX_US;
+  return config;
+}
+
+// The two wing fan servos, straight off the nRF on J18's spare ports (Kai, 2026-12-14): rev1 does not bring
+// U22's LED10/LED11 out, and J18 pins 9 and 10 beat a wire soldered to a TSSOP leg. Index 0 is the right fan
+// (P0.02, J18.9, grey jumper), index 1 the left (P0.03, J18.10, green). Only the signal goes to J18: each fan
+// takes VACT and GND_MAIN from its wing's swing lead on J22, never J18's GND_EEG. Both are low-frequency-only
+// ports, which a 50 Hz servo pulse is. docs/wings-assembly.md, "Wiring".
+constexpr uint32_t PIN_FAN_R = PIN_BRK_P0_02;
+constexpr uint32_t PIN_FAN_L = PIN_BRK_P0_03;
+
+inline PinServoConfig board_pin_servo_config() {
+  PinServoConfig config;
+  config.pins[0] = (uint8_t)PIN_FAN_R;
+  config.pins[1] = (uint8_t)PIN_FAN_L;
+  config.count = 2;
+  config.servo_min_us = SERVO_MIN_US;  // the same angle-to-pulse map as U22's servos
   config.servo_max_us = SERVO_MAX_US;
   return config;
 }

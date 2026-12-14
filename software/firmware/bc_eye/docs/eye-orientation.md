@@ -60,8 +60,24 @@ The four eye channels are `EYE_1` to `EYE_4` on U22 (`src/actuators.h`):
 | `EYE_3` | LED2 | 10 | `EYE_LID_R` |
 | `EYE_4` | LED9 | 12 | `EYE_LID_L` |
 
-**No document records which servo is plugged into which pin.** The 2026-12-10 audit only says to make a 2x3 adaptor
-and "label the order". So the default is a choice, and the bench check below finds the real order.
+**Wired by Kai, 2026-12-14** (jumper colours, each servo's signal to its J22 pin; one shared +5 V / GND pair,
+spliced, about 5 cm of 28 AWG):
+
+| plug | jumper colour | servo, as mounted | role |
+|---|---|---|---|
+| `EYE_1` (J22.7) | **brown** | centre servo above the eye | look left/right |
+| `EYE_2` (J22.8) | **blue** | servo on the wearer's left | tilt up/down |
+| `EYE_3` (J22.10) | **orange** | the lower of the two lid servos, nearer the eye (design "upper lid", face x 35.03) | lid on the wearer's right |
+| `EYE_4` (J22.12) | **purple** | the topmost lid servo, further out (design "lower lid", face x 44.28) | lid on the wearer's left |
+| +5 V (J22.9) | **red** | all four reds spliced | |
+| GND (J22.11) | **black** | all four browns spliced | |
+
+The lid servos cross: both sit on the wearer's right, and the topmost one drives the left lid. The jumper brown on
+`EYE_1` is a signal; on the servo leads brown is ground. This matches the default `EYE_ROLE_PLUG`; the bench check
+below still confirms each direction.
+
+*Before 2026-12-14:* no document recorded which servo was on which pin; the 2026-12-10 audit only said to make a 2x3
+adaptor and "label the order".
 
 To change it, edit one line in `src/config.h`:
 

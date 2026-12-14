@@ -1,0 +1,10 @@
+{
+ "title": "Wing lower base layers 2026-12-14: base_lower_print R and L, PLA, solid, 0.20",
+ "POS": {"base_lower_print": [5.0, 5.0], "base_lower_print_L": [80.0, 5.0]},
+ "OVR": {
+  "base_lower_print": {"brim_type": "outer_only", "brim_width": "5", "enable_support": "0", "wall_loops": "4",
+   "sparse_infill_density": "100%", "sparse_infill_pattern": "rectilinear", "outer_wall_speed": "150", "outer_wall_acceleration": "5000"},
+  "base_lower_print_L": {"brim_type": "outer_only", "brim_width": "5", "enable_support": "0", "wall_loops": "4",
+   "sparse_infill_density": "100%", "sparse_infill_pattern": "rectilinear", "outer_wall_speed": "150", "outer_wall_acceleration": "5000"}
+ }
+}

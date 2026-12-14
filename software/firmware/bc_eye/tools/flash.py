@@ -6,7 +6,7 @@ serial DFU, waits for the board to come back, and then checks two things that an
 tool normally leaves you to assume: that the build timestamp in the boot banner actually
 changed, and that the saved calibration is still there.
 
-Stdlib only, on purpose. software/utilities/calibrate.py needs numpy and scipy from .venv; this one
+Stdlib only, on purpose. tools/calibrate.py needs numpy and scipy from .venv; this one
 must keep working when that environment is the thing that is broken, because the way out
 of a bad flash is another flash.
 
@@ -18,11 +18,11 @@ pin 10 to pin 6, fitted with USB unplugged. `bc_eye_worn` is exactly such an app
 flash.py therefore treats it as a one-way door and says so before doing it, rather than
 after. See docs/flashing.md.
 
-    python3 software/utilities/flash.py                 pick an environment, build, upload, verify
-    python3 software/utilities/flash.py --env bc_eye    skip the menu
-    python3 software/utilities/flash.py --build-only    compile and report size, upload nothing
-    python3 software/utilities/flash.py --verify        just report what is on the board now
-    python3 software/utilities/flash.py --yes           do not ask (refuses one-way doors anyway)
+    python3 tools/flash.py                 pick an environment, build, upload, verify
+    python3 tools/flash.py --env bc_eye    skip the menu
+    python3 tools/flash.py --build-only    compile and report size, upload nothing
+    python3 tools/flash.py --verify        just report what is on the board now
+    python3 tools/flash.py --yes           do not ask (refuses one-way doors anyway)
 """
 
 import glob
@@ -291,7 +291,79 @@ def built_in_artifact(env):
     return match.group(1).decode("ascii", "replace") if match else None
 
 
+UF2_FAMILY = "0xADA52840"  # nRF52840, as the Adafruit UF2 bootloader expects
+UF2CONV = os.path.expanduser(
+    "~/.platformio/packages/framework-arduinoadafruitnrf52/tools/uf2conv/uf2conv.py")
+BUILD_ROOT = os.path.expanduser("~/.cache/crown-firmware-pio/bc_eye/build")
+
+
+def uf2_drive():
+    found = glob.glob("/Volumes/*/INFO_UF2.TXT")
+    return os.path.dirname(found[0]) if found else None
+
+
+def ask_for_bootloader(wait_s=15.0):
+    """Send `dfu` to the running console and wait for the UF2 drive. None if it never appears."""
+    fd = open_console()
+    if fd is not None:
+        try:
+            drain(fd, 0.2)
+            os.write(fd, b"\ndfu\n")
+            drain(fd, 0.5)
+        except OSError:
+            pass  # the board resetting under us is the point
+        finally:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+    deadline = time.time() + wait_s
+    while time.time() < deadline:
+        drive = uf2_drive()
+        if drive:
+            time.sleep(1.0)  # let it finish mounting
+            return drive
+        time.sleep(0.2)
+    return None
+
+
+def upload_uf2(env, drive):
+    """Copy the build onto the bootloader's drive. No serial link involved, so nrfutil's timeouts cannot bite."""
+    hexfile = os.path.join(BUILD_ROOT, env, "firmware.hex")
+    uf2 = os.path.join(BUILD_ROOT, env, "firmware.uf2")
+    if run([sys.executable, UF2CONV, "-f", UF2_FAMILY, "-c", "-o", uf2, hexfile]) != 0:
+        return 1
+    print(f"  copying {os.path.basename(uf2)} to {drive}...")
+    try:
+        # copyfile, not copy: the drive drops away the moment the last block lands (the bootloader resets into
+        # the new build), and copying metadata after that fails with "Device not configured" though the
+        # firmware is already written.
+        import shutil
+        shutil.copyfile(uf2, os.path.join(drive, "firmware.uf2"))
+    except OSError as e:
+        if os.path.exists(os.path.join(drive, "INFO_UF2.TXT")):
+            print(f"  copy failed: {e}")
+            return 1
+    deadline = time.time() + 15
+    while uf2_drive() and time.time() < deadline:
+        time.sleep(0.2)
+    return 0
+
+
 def upload(pio, env, port):
+    # 2026-12-14: the 1200-baud touch PlatformIO uses reset BC-EYE straight back into the application, so the
+    # serial upload timed out and still printed SUCCESS. The route that works: ask the running console for the
+    # bootloader (`dfu`), or find it already up (a double tap of J18 pin 5 to pin 6), then copy a UF2 onto its
+    # drive. The touch upload stays as the last resort. docs/flashing.md.
+    drive = uf2_drive()
+    if drive is None:
+        print("\n  asking the board for its bootloader (`dfu`)...")
+        drive = ask_for_bootloader()
+    if drive is not None:
+        print(f"  bootloader drive: {drive}")
+        return upload_uf2(env, drive)
+    print("\n  no bootloader drive appeared - falling back to PlatformIO's serial upload.")
+    print("  If that times out too: tap J18 pin 5 to pin 6 twice quickly, then run this again.")
     print(f"\n  uploading {env} to {port}...\n")
     return run([pio, "run", "-e", env, "-t", "upload", "--upload-port", port])
 
@@ -465,7 +537,7 @@ def main():
     print("\n  1/4  what is on the board now")
     before = read_board()
     show_board("now", before)
-    if before is None and not ports():
+    if before is None and not ports() and uf2_drive() is None:
         print("\n  Nothing on USB. Plug BC-EYE in with the data cable.")
         print("  If it is plugged in and running a worn build, it has no port: fit the")
         print("  jumper from J18 pin 10 to pin 6 with USB OUT, then plug USB in.\n")
@@ -485,9 +557,9 @@ def main():
 
     print(f"\n  3/4  upload")
     found = ports()
-    if not found:
+    if not found and uf2_drive() is None:
         sys.exit("\n  The port went away before the upload. Replug and try again.\n")
-    if upload(pio, env["name"], found[0]) != 0:
+    if upload(pio, env["name"], found[0] if found else None) != 0:
         print("\n  Upload failed. The board is most likely still running what it had,")
         print("  but if it is sitting in the bootloader its port will be back in a")
         print("  moment - run this again rather than power-cycling mid-write.\n")

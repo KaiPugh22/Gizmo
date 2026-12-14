@@ -191,6 +191,14 @@ MESH = {'pinion24': 0.0, 'pinion16': 0.0}   # tooth phases, checked in wings_che
 # MG90S, as modelled (22.8 x 12.2 x 28.5 overall, 32.2 over the tabs)
 SERVO = dict(L=22.8, W=12.2, H=22.5, shaft_from_end=5.9, bump_d=11.8, bump_h=2.5, spline_d=4.8, spline_h=3.5,
              tab_span=32.2, tab_t=2.5, tab_z=15.6, tab_hole=2.2, tab_hole_c=27.8)
+# The lead leaves the case at the shaft end, low on its end face (README "Servo lead exits (2026-12-14)"): both lead
+# slots are cut at that end. 'far' rebuilds the slots exactly as they were cut until 2026-12-14 (the made parts).
+SERVO_LEAD_END = 'shaft'
+SERVO_LEAD = dict(z=3.3, relief=(7.0, 4.0, 4.0), cable=(3.4, 1.3))  # centre above the case bottom; strain relief
+                                                # (out, wide, tall: the SG90 drawing's boot, 7 out); flat lead (wide,
+                                                # thick): as modelled, measure yours
+LEAD_SLOT = dict(w=5.0, above=3.8, past=0.5)    # slot width; its roof above the lead's centre; its end round past the face
+LEAD_HOOK = 1.5     # the lead folded back on itself at the boot's tip reaches this far past it (r 0.2 inside, 1.3 lead)
 SPREAD_SHAFT = (-39.0 + SHIFT_X, 0.0)
 SPLINE_TOP = BLOCK_TOP + SERVO['H'] - SERVO['tab_z'] + SERVO['bump_h'] + SERVO['spline_h']   # tabs on the block
 
@@ -860,6 +868,35 @@ def servo_model():
     return body + tabs + bump + spline
 
 
+def servo_lead_end_x():
+    """Servo-frame x of the end face the lead leaves from (the shaft end is x 0)."""
+    return 0.0 if SERVO_LEAD_END == 'shaft' else SERVO['L']
+
+
+def servo_lead_point(M):
+    """Where the lead leaves the case (on its end face), and the outward direction, for a servo placed by M."""
+    x = servo_lead_end_x()
+    p = (M @ np.array([x, SERVO['W'] / 2, SERVO_LEAD['z'], 1.0]))[:3]
+    d = M[:3, 0] * (-1.0 if x == 0.0 else 1.0)
+    return p, d
+
+
+def servo_lead_stub(M, out):
+    """A straight lead (the 'far' end only): the boot on the end face, then the flat lead straight out to `out`."""
+    S, (rl, rw, rh), (lw, lt) = SERVO, SERVO_LEAD['relief'], SERVO_LEAD['cable']
+    x, sg, zc = servo_lead_end_x(), (-1.0 if servo_lead_end_x() == 0.0 else 1.0), SERVO_LEAD['z']
+    def box(a, b, w, h):
+        x0, x1 = sorted((x + sg * a, x + sg * b))
+        return Box(x1 - x0, w, h, align=None).moved(Location((x0, S['W'] / 2 - w / 2, zc - h / 2)))
+    return (box(0.0, rl, rw, rh) + box(rl - 0.01, max(out, rl + 0.5), lw, lt)).moved(loc(M))
+
+
+def abox(x0, x1, y0, y1, z0, z1):
+    """An axis-aligned box from its corners (any order)."""
+    x0, x1 = sorted((x0, x1)); y0, y1 = sorted((y0, y1)); z0, z1 = sorted((z0, z1))
+    return Box(x1 - x0, y1 - y0, z1 - z0, align=None).moved(Location((x0, y0, z0)))
+
+
 def servo_frame(shaft_point, up, length_dir, tip):
     S = SERVO
     z = np.array(up, float); z /= np.linalg.norm(z)
@@ -1060,9 +1097,7 @@ def block_part():
     pocket_depth = SERVO['tab_z'] + 0.3
     pocket = extrude(poly_face(round_rect(px0, py0, px1, py1, CORNER_R)), pocket_depth + 1).moved(
         Location((0, 0, BLOCK_TOP - pocket_depth)))
-    lead = slot2d((SPREAD_SHAFT[0], py1 - 1.0), (SPREAD_SHAFT[0], py1 + 4.5), 2.0, BLOCK_BOSS - 1.0,
-                  BLOCK_THIN - BLOCK_BOSS + 1.0)            # from the back, in the boss only: out through its end wall
-    body = body - pocket - lead
+    body = body - pocket - block_lead_slot()
     for p in servo_tab_holes(spread_servo_mat()):            # 1.6 pilots, hand-drilled after a T2 spot
         body = body - Cylinder(0.8, 6.0, align=None).moved(Location((p[0], p[1], BLOCK_TOP - 6.0)))
     for x, y in COLUMNS:
@@ -1077,6 +1112,46 @@ def block_part():
     if BLADE_Z[0] + FOL_HEAD_TOP - FOL_HEAD[1] < BLOCK_TOP:  # the leading follower's head dips below the block's top
         body = body - head_relief()
     return body
+
+
+def block_lead_face_y():
+    """W y of the block's end face at the lead's end (the servo tabs' outline, 1.0 past the tab)."""
+    S, sy = SERVO, SPREAD_SHAFT[1]
+    e = (S['tab_span'] - S['L']) / 2 + 1.0
+    return sy - S['shaft_from_end'] - e if SERVO_LEAD_END == 'shaft' else sy + S['L'] - S['shaft_from_end'] + e + TAB_END_MARGIN - 1.0
+
+
+def block_lead_slot():
+    """The fan servo's lead slot: from the back, under the lead's end of the servo pocket, out through that end wall
+    (README "Servo lead exits (2026-12-14)")."""
+    p, d = servo_lead_point(spread_servo_mat())
+    _, py0, _, py1 = servo_pocket_rect()
+    if SERVO_LEAD_END == 'far':                              # exactly as cut until 2026-12-14 (the made parts)
+        return slot2d((SPREAD_SHAFT[0], py1 - 1.0), (SPREAD_SHAFT[0], py1 + 4.5), 2.0, BLOCK_BOSS - 1.0,
+                      BLOCK_THIN - BLOCK_BOSS + 1.0)
+    sg = 1.0 if d[1] > 0 else -1.0
+    y_in = (py1 if sg > 0 else py0) - sg * 1.0              # 1.0 back under the servo's end
+    y_out = block_lead_face_y() + sg * (LEAD_SLOT['w'] / 2 + LEAD_SLOT['past'])
+    z_top = p[2] + LEAD_SLOT['above']
+    return slot2d((p[0], y_in), (p[0], y_out), LEAD_SLOT['w'] / 2, BLOCK_BOSS - 1.0, z_top - (BLOCK_BOSS - 1.0))
+
+
+def spread_lead_stub():
+    """W. The fan servo's lead as fitted (README "Servo lead exits (2026-12-14)"): the 7 boot straight out of the slot
+    (1.3 past the -y face), the lead folded up toward the front at the boot's tip (LEAD_HOOK) and taped flat on the -y
+    face up to 5 under the front, then outboard along the face to 2.5 past the block's -x end, where its loose loop to
+    the crown starts. Never down toward the back: at the out pose the base frame's edge is 2 under the exit and 3.45
+    past the face."""
+    p, _ = servo_lead_point(spread_servo_mat())
+    if SERVO_LEAD_END != 'shaft':
+        return servo_lead_stub(spread_servo_mat(), abs(block_lead_face_y() - p[1]) + 2.0)
+    (rl, rw, rh), (lw, lt) = SERVO_LEAD['relief'], SERVO_LEAD['cable']
+    x, y, zc, yf = p[0], p[1], p[2], block_lead_face_y()
+    top = BLOCK_TOP - 5.0
+    return (abox(x - rw / 2, x + rw / 2, y, y - rl, zc - rh / 2, zc + rh / 2)                       # the boot
+            + abox(x - lw / 2, x + lw / 2, y - rl + 0.01, y - rl - LEAD_HOOK, zc - lt / 2, zc + rh / 2 + lt)  # fold
+            + abox(x - lw / 2, x + lw / 2, yf - 0.01, yf - lt, zc + rh / 2 - 0.01, top)              # up the face
+            + abox(-50.6 - 2.5, x + lw / 2, yf - 0.01, yf - lt, top - lw, top))                      # outboard
 
 
 def cap_oak_part():
@@ -1804,8 +1879,7 @@ def cap_servo_local():
     depth = (tz1 - tz0) - 0.05
     body = body - Box(tx1 - tx0 + 2 * CAP_GAP, 80, depth + 1, align=None).moved(
         Location((tx0 - CAP_GAP, -40, ztop - depth)))
-    cx = 0.5 * (x0 + x1)                                   # lead slot: from the bottom face, out through the end wall
-    body = body - slot2d((cx, y0 + 2.0), (cx, FRAME_BLOCK['y'][0] - 1.5), 2.5, zbot - 1.0, (z0 - CAP_GAP_Z + 7.0) - zbot + 1.0)
+    body = body - cap_lead_slot()
     for p in tab_screws_local():                           # 1.6 pilots for the M2 x 16, hand-drilled
         body = body - Cylinder(0.8, 9.5, align=None).moved(Location((p[0], p[1], ztop - depth - 9.5)))
     for x, y in LEAF_SCREWS:                               # the leaf's M3s
@@ -1818,11 +1892,49 @@ def cap_servo():
     return cap_servo_local().moved(loc(leaf_mat()))
 
 
+def _swing_lead_local():
+    M = np.linalg.inv(leaf_mat()) @ swing_servo_mat()
+    p, d = servo_lead_point(M)
+    return M, p, (1.0 if d[1] > 0 else -1.0)
+
+
+def cap_lead_slot():
+    """The swing servo's lead slot, leaf-local: from the cap's bottom face, under the lead's end of the servo, out
+    through that end wall (README "Servo lead exits (2026-12-14)"). Its roof stays where the old one was (3.5 over the
+    lead): the tab pilot over it breaks 0.65 into it, as before; the M2's tip stops 2.2 short."""
+    x0, y0, z0, x1, y1, z1 = servo_box_local()
+    M, p, sg = _swing_lead_local()
+    zbot = z0 - CAP_GAP_Z - CAP_FLOOR
+    y_in = (y1 if sg > 0 else y0) - sg * 2.0
+    y_out = FRAME_BLOCK['y'][1 if sg > 0 else 0] + sg * 1.5
+    return slot2d((p[0], y_in), (p[0], y_out), LEAD_SLOT['w'] / 2, zbot - 1.0, (p[2] + 3.5) - (zbot - 1.0))
+
+
+def swing_lead_stub():
+    """Crown-fixed W, like cap_servo(). The swing servo's lead as fitted (README "Servo lead exits (2026-12-14)"): the
+    7 boot straight out of the +y end wall (0.9 past it), folded down at its tip, down the end face and back under the
+    cap's bottom to its -y end (35), taped; from there up the hanger's outer face (not modelled)."""
+    M, p, sg = _swing_lead_local()
+    face = FRAME_BLOCK['y'][1 if sg > 0 else 0]
+    if SERVO_LEAD_END != 'shaft':
+        return servo_lead_stub(M, abs(face - p[1]) + 2.0).moved(loc(leaf_mat()))
+    (rl, rw, rh), (lw, lt) = SERVO_LEAD['relief'], SERVO_LEAD['cable']
+    x, y, zc = p[0], p[1], p[2]
+    zb = servo_box_local()[2] - CAP_GAP_Z - CAP_FLOOR
+    back = FRAME_BLOCK['y'][0]
+    s = (abox(x - rw / 2, x + rw / 2, y, y + rl, zc - rh / 2, zc + rh / 2)                          # the boot
+         + abox(x - lw / 2, x + lw / 2, y + rl - 0.01, y + rl + LEAD_HOOK, zc + lt / 2, zb - lt)    # fold, down
+         + abox(x - lw / 2, x + lw / 2, face + 0.01, face + lt, zc - rh / 2 + 0.01, zb - lt)        # down the face
+         + abox(x - lw / 2, x + lw / 2, face + lt, back, zb - 0.01, zb - lt))                       # under the cap
+    return s.moved(loc(leaf_mat()))
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # All parts, and where they are
 # ---------------------------------------------------------------------------------------------------------------
 class Parts:
     """Every part once, in W (cassette, pinions and blades in their own frames)."""
+    CHECK_LEADS = False      # wings_check.py sets this: the two lead stubs ride along as 'spread_lead' and 'swing_lead'
 
     def __init__(self):
         P = her_parts()
@@ -1848,6 +1960,9 @@ class Parts:
                            'pad_plate': pad_plate('R').moved(Tb), 'side_plate': side_plate('R').moved(Tb),
                            'cap_servo': cap_servo(), 'leaf_screws': leaf_screws()}
         self.base_extra.update({k: v.moved(Tb) for k, v in hanger_bolts().items()})
+        if self.CHECK_LEADS:
+            self.spread_lead = spread_lead_stub()
+            self.base_extra['swing_lead'] = swing_lead_stub()
 
     def swinging(self, s):
         """W solids that ride on the turntable, at fold travel s."""
@@ -1863,6 +1978,8 @@ class Parts:
             out['follower_' + RIB_NAMES[i]] = self.follower[i].moved(M)
         for k, v in self.hw.items():
             out[k] = v
+        if self.CHECK_LEADS:
+            out['spread_lead'] = self.spread_lead
         return out
 
     def base(self, beta):
@@ -2148,7 +2265,7 @@ def export_all(A):
 if __name__ == '__main__':
     print(json.dumps(report_blades(), indent=1))
     A = Parts()
-    rep = dict(version='v3 (2026-12-09), polished 2026-12-10, Kai\'s wing list 2026-12-10 (metal base, blended servo housings, no taps), 8 mm out 2026-12-11, overnight list 2026-12-11 (5 mm alu cap, alu leaf and clamp, smoother hanger), parallel to eye 2026-12-11 (turns out to BETA_OUT: axis 9 out and 3 back, base turned 6, 25T on 23T), rack cut with T2 on its side + printed stand-in 2026-12-11, printed lower base layer option 2026-12-11, swing pinion hub grown 2026-12-13 (PINION_HUB: r 3.2 -> 5.3, fillet 0.5), full-depth oak block 2026-12-13 (BLOCK_FULL: 20 all over, arm pocket, 24T relief)', blades=report_blades(), parts=export_all(A), placement=dict(
+    rep = dict(version='v3 (2026-12-09), polished 2026-12-10, Kai\'s wing list 2026-12-10 (metal base, blended servo housings, no taps), 8 mm out 2026-12-11, overnight list 2026-12-11 (5 mm alu cap, alu leaf and clamp, smoother hanger), parallel to eye 2026-12-11 (turns out to BETA_OUT: axis 9 out and 3 back, base turned 6, 25T on 23T), rack cut with T2 on its side + printed stand-in 2026-12-11, printed lower base layer option 2026-12-11, swing pinion hub grown 2026-12-13 (PINION_HUB: r 3.2 -> 5.3, fillet 0.5), full-depth oak block 2026-12-13 (BLOCK_FULL: 20 all over, arm pocket, 24T relief), servo lead slots moved to the shaft end 2026-12-14 (SERVO_LEAD_END)', blades=report_blades(), parts=export_all(A), placement=dict(
         tilt_deg=TILT, pivot_in=PIVOT_IN,
         turntable_axis_point=[round(c, 2) for c in (T_base() @ np.array([TURNTABLE[0], 0, TURNTABLE[1], 1]))[:3]],
         turntable_axis_dir=[round(c, 4) for c in T_base()[:3, 1]], beta_in=BETA_IN, swing=SWING, mesh=MESH,

@@ -13,18 +13,18 @@ MUST be run from Terminal.app, not from an agent's sandbox: the camera needs a T
 that only a real terminal can hold, and ffmpeg otherwise hangs with no error. macOS will
 prompt for camera access the first time.
 
-    python3 software/utilities/blink_capture.py [seconds]   # default 60, waits for contact
-    python3 software/utilities/blink_capture.py contact     # the meter alone, no recording
-    python3 software/utilities/blink_capture.py blocks [n]  # still/blink blocks, no camera
-    python3 software/utilities/blink_capture.py camcheck    # 3 s: can it find your face?
-    python3 software/utilities/blink_capture.py shake [tag] # still vs moving, counts transients
-    python3 software/utilities/blink_capture.py reading     # a full reading, spoken aloud
-    python3 software/utilities/blink_capture.py eyes [secs] # detect eyes closed for 5 s
-    python3 software/utilities/blink_capture.py eyecal [n]  # labelled open/closed, for tuning
-    python3 software/utilities/blink_capture.py gaze [n]    # left/right gaze on CH7
-    python3 software/utilities/blink_capture.py vgaze [n]   # up/down gaze on CH2
-    python3 software/utilities/blink_capture.py vpair [n]   # up/down, derived CH2-CH4
-    python3 software/utilities/blink_capture.py alpha [n] [ch]  # eyes open/closed, 8-13 Hz
+    python3 tools/blink_capture.py [seconds]   # default 60, waits for contact
+    python3 tools/blink_capture.py contact     # the meter alone, no recording
+    python3 tools/blink_capture.py blocks [n]  # still/blink blocks, no camera
+    python3 tools/blink_capture.py camcheck    # 3 s: can it find your face?
+    python3 tools/blink_capture.py shake [tag] # still vs moving, counts transients
+    python3 tools/blink_capture.py reading     # a full reading, spoken aloud
+    python3 tools/blink_capture.py eyes [secs] # detect eyes closed for 5 s
+    python3 tools/blink_capture.py eyecal [n]  # labelled open/closed, for tuning
+    python3 tools/blink_capture.py gaze [n]    # left/right gaze on CH7
+    python3 tools/blink_capture.py vgaze [n]   # up/down gaze on CH2
+    python3 tools/blink_capture.py vpair [n]   # up/down, derived CH2-CH4
+    python3 tools/blink_capture.py alpha [n] [ch]  # eyes open/closed, 8-13 Hz
 
 Writes the raw capture and a PNG next to each other in the scratch directory it prints.
 """
@@ -54,7 +54,10 @@ except ImportError:  # pragma: no cover
 # argv[1] may be a mode word (`blocks`, `contact`) rather than a duration, and this
 # runs at import, before main() dispatches on it.
 SECS = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 90
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "capture")
+# data/capture, where every capture has lived since the tree was restructured on
+# 2026-12-06. fit.py reads from the same place (fit.CAPTURE).
+OUT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                    "..", "..", "..", "..", "data", "capture"))
 OUT = os.path.abspath(OUT)
 # 720p H.264 rather than raw grayscale: raw at this size is 2.5 GB for 90 s, while
 # x264 ultrafast is tens of MB and opencv streams it back frame by frame.

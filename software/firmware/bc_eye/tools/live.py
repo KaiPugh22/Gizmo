@@ -5,7 +5,7 @@ Why this exists and `stream` does not do it: `stream <s>` prints one summary and
 Pressing a pad is a before/after test, so it needs a repeating readout you can watch while
 your hands are on the band. Why termios and not pyserial: ../../swd_flasher/docs/handoff.md.
 
-    python3 software/utilities/live.py [port] [seconds-per-sample]
+    python3 tools/live.py [port] [seconds-per-sample]
 """
 import fcntl, glob, os, re, struct, sys, termios, time
 

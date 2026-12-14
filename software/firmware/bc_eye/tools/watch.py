@@ -14,7 +14,7 @@ the opposite of the truth. Percent is shown, but only as the secondary number.
 It is deliberately the UNFILTERED view - no notch, no band-pass. That is what makes it a
 wiring test. For a biosignal you want the filtered path: `read` then `blinks`.
 
-    python3 software/utilities/watch.py [port] [seconds-per-sample]
+    python3 tools/watch.py [port] [seconds-per-sample]
 """
 import fcntl, glob, os, re, struct, sys, termios, time
 

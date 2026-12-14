@@ -4,7 +4,9 @@ Two inputs, because no single capture carries both kinds of truth:
 
   eyecal-*.csv    from `blink_capture.py eyecal` - alternating OPEN/CLOSED blocks, all
                   eight channels, labelled by the voice cue the wearer followed. The only
-                  ground truth for a CLOSURE.
+                  ground truth for a CLOSURE. EVERY one on record is fitted together, not
+                  just the newest: docs/seat-check.md has the held-out numbers that say a
+                  one-capture fit does not survive the crown coming off and going back on.
 
   gazecal-*.csv   from `gazecal.py` - webcam-aligned, carrying eye aspect ratio (blink
                   truth) and iris position between the eye corners (gaze truth). Blinks
@@ -18,9 +20,12 @@ WARNING: the closure replay below is a deliberate SECOND COPY of the state machi
 sim.py, because sim.py's lives inside its main loop around a serial read. If you change
 one, change both.
 
-Usage:
-    python3 software/utilities/fit.py capture/eyecal-*.csv capture/gazecal-*.csv
-    python3 software/utilities/fit.py --json ...        machine-readable, for calibrate.py
+Usage, from software/firmware/bc_eye:
+    .venv/bin/python3 tools/fit.py                    every eyecal on record + newest gazecal
+    .venv/bin/python3 tools/fit.py <eyecal.csv> ...   just the ones named
+    .venv/bin/python3 tools/fit.py --newest-only      the old behaviour: one capture
+    .venv/bin/python3 tools/fit.py --since 20261211   leave out captures older than that
+    .venv/bin/python3 tools/fit.py --json ...         machine-readable
 """
 
 import csv
@@ -36,6 +41,25 @@ from scipy.signal import butter, lfilter, lfilter_zi
 FS = 250.0
 CHUNK_S = 0.5
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+# Where every capture tool reads and writes. The tree was restructured on 2026-12-06 and
+# the captures moved to data/capture; the tools kept writing beside themselves.
+CAPTURE = os.path.normpath(os.path.join(HERE, "..", "..", "..", "..", "data", "capture"))
+
+# UK mains. Everything the detectors judge has it taken out first: docs/seat-check.md,
+# "Mains is taken out before anything is judged".
+MAINS_HZ = 50.0
+
+# The pooled closure fit. docs/seat-check.md, "One fit for every seat".
+POOL_MAX = 8            # newest usable captures that go in
+POOL_MIN_CATCH = 0.8    # a channel no setting can catch this share of is broken contact
+POOL_NEWEST_SLACK = 1.0 # what the pooled set may cost the newest capture: one miss
+POOL_TIE_SHARE = 0.025  # settings within one closure in forty of the best are a tie
+# Every setting is replayed with the half-second grid started at each of these offsets.
+# Where the grid falls is an accident of when the stream began, and it alone moves one
+# setting between 33 and 38 caught of 40.
+ALIGN_S = (0.0, 0.1, 0.2, 0.3, 0.4)
+
 # Fixed in the replay rather than fitted. These are not placement-dependent: the hold
 # count is a design choice about how long the wearer waits, and the edge p2p ceiling and
 # railed fraction are properties of the front end's range.
@@ -48,15 +72,17 @@ RAILED_UV = 0.35 * 8388608.0 * 0.134110
 # What the fitter is allowed to try. Wider than it looks: the grid is scored exhaustively
 # and the cost is a few seconds, so there is no reason to narrow it by guesswork.
 GRID = {
-    "eyes_rise_uv": [120.0, 180.0, 240.0, 300.0, 400.0, 520.0],
-    "eyes_plateau_uv": [80.0, 120.0, 160.0, 200.0, 260.0, 340.0],
+    "eyes_rise_uv": [120.0, 180.0, 240.0, 300.0, 350.0, 400.0, 520.0],
+    "eyes_plateau_uv": [40.0, 80.0, 120.0, 160.0, 200.0, 260.0, 340.0],
     # 3.0 first and alone unless it fails. The hold is the wearer's wait, not a
     # measurement: Kai picked 3 s on 2026-12-03 after trying 5 and 2, and a fitter that
     # quietly shortens it to win 1.7 s of latency is overruling that choice with a
     # number. The fallbacks exist only for a placement where 3 s cannot catch a closure
     # at all, and fit_closure says so out loud when it reaches for one.
     "eyes_hold_s": [3.0],
-    "eyes_quiet_uv": [100.0, 150.0, 220.0, 320.0],
+    # Reaches lower than it did: with mains taken out a good seat's floor is about
+    # 25 uV, where it was 40-950, so the quiet ceiling that works has come down with it.
+    "eyes_quiet_uv": [65.0, 80.0, 100.0, 125.0, 150.0, 185.0, 220.0, 320.0],
 }
 
 HOLD_FALLBACKS = [3.5, 2.5, 4.0, 2.0]
@@ -72,21 +98,62 @@ EAR_BLINK_FRAC = 0.60
 EAR_REFRACTORY_S = 0.5
 
 
+def chunk_len(fs):
+    """Samples in one half-second chunk.
+
+    Rounded, not truncated. A capture's rate is read back off its own timestamps and
+    comes out as 249.99999999997, which int() turned into 124 samples where sim.py
+    uses 125 - so until 2026-12-14 this replayed on a slightly different grid from the
+    live detector, and drifted a second against the labels over a two-minute capture.
+    """
+    return max(1, int(round(fs * CHUNK_S)))
+
+
+# ------------------------------------------------------------------ mains
+
+def demains(x, fs=FS, tail=None):
+    """Take mains out: a causal boxcar exactly one mains cycle long.
+
+    Five samples at 250 SPS, which nulls 50 Hz and 100 Hz exactly and costs 8 ms of
+    delay. Returns (filtered, tail); hand the tail back in with the next chunk and the
+    result is the same as filtering the whole stream at once, which is how sim.py runs
+    it. A rate with less than two samples a cycle is returned as it came.
+    """
+    n = int(round(fs / MAINS_HZ))
+    x = np.asarray(x, dtype=np.float64)
+    if n < 2 or x.size == 0:
+        return x, np.zeros(0)
+    if tail is None or len(tail) != n - 1:
+        tail = np.full(n - 1, x[0])
+    full = np.concatenate([tail, x])
+    c = np.cumsum(np.insert(full - full[0], 0, 0.0))
+    return (c[n:] - c[:-n]) / n + full[0], full[-(n - 1):]
+
+
 # ------------------------------------------------------------------ loading
 
-def load_eyecal(path):
-    """Return (t, per-channel uV array of shape (n, 8), state list, fs)."""
+def load_eyecal(path, need_all=True):
+    """Return (t, per-channel uV array of shape (n, 8), state list, fs).
+
+    need_all=False also takes the first two captures on record, which saved CH1 alone:
+    their other seven columns come back as NaN. Good enough to pool a closure fit over,
+    not to choose a forehead channel from.
+    """
     t, chans, state = [], [], []
     with open(path) as fh:
         r = csv.DictReader(fh)
         cols = [f"ch{c+1}_uv" for c in range(8)]
-        if not all(c in r.fieldnames for c in cols):
+        single = not all(c in r.fieldnames for c in cols)
+        if single and (need_all or "uv" not in r.fieldnames):
             raise SystemExit(
                 f"{path}: needs all eight channels. It was recorded by an older "
                 f"blink_capture.py that saved CH1 only - record a new one.")
         for row in r:
             t.append(float(row["t_s"]))
-            chans.append([float(row[c]) for c in cols])
+            if single:
+                chans.append([float(row["uv"])] + [float("nan")] * 7)
+            else:
+                chans.append([float(row[c]) for c in cols])
             state.append(row["state"])
     if len(t) < 2:
         raise SystemExit(f"{path}: too few samples")
@@ -110,6 +177,22 @@ def load_gazecal(path):
     return {k: np.array(v) for k, v in out.items()}
 
 
+def load_gazecal_raw(path):
+    """The un-smoothed CH2 beside a gazecal capture: (t of first sample, uV, fs).
+
+    None when there is no dump, or it is one from before 2026-12-14, which numbered its
+    samples and did not time them, so they cannot be laid against the camera.
+    """
+    raw = path[:-len(".csv")] + "-raw.csv"
+    if not os.path.exists(raw):
+        return None
+    cols = load_gazecal(raw)
+    if "t_s" not in cols or "ch2_uv" not in cols or cols["t_s"].size < 500:
+        return None
+    t = cols["t_s"]
+    return float(t[0]), cols["ch2_uv"], 1.0 / float(np.median(np.diff(t)))
+
+
 def blocks(state, t):
     """Contiguous runs of one label, as (label, t_start, t_end)."""
     out, i = [], 0
@@ -125,8 +208,13 @@ def blocks(state, t):
 # ------------------------------------------------------------------ closure replay
 
 def chunk_stats(x, fs):
-    """Per-half-second median and detrended peak-to-peak, as sim.py computes them."""
-    n = int(fs * CHUNK_S)
+    """Per-half-second median and detrended peak-to-peak, as sim.py computes them.
+
+    Both are taken after demains(), as sim.py does: without it the peak-to-peak is
+    mostly mains, and the quiet gate and the floor it scales with judge hum.
+    """
+    x, _ = demains(x, fs)
+    n = chunk_len(fs)
     k = x.size // n
     med = np.empty(k)
     p2p = np.empty(k)
@@ -139,7 +227,21 @@ def chunk_stats(x, fs):
     return med, p2p
 
 
-def replay_closure(med, p2p, p, fs=FS):
+def chunk_floor(p2p):
+    """The rolling floor replay_closure judges quiet against, one value a chunk.
+
+    It does not depend on the setting being tried, so a grid search hands it in rather
+    than recomputing it: the percentile was 87% of a replay.
+    """
+    out = np.zeros(p2p.size)
+    for i in range(p2p.size):
+        hist = p2p[max(0, i - 59):i + 1]
+        if hist.size >= 12:
+            out[i] = np.percentile(hist, FLOOR_PCTL)
+    return out
+
+
+def replay_closure(med, p2p, p, fs=FS, floors=None):
     """Replay the closure state machine. Returns the chunk indices where it fired.
 
     med/p2p are per-half-second. Everything that judges a noisy statistic is an aggregate
@@ -155,7 +257,10 @@ def replay_closure(med, p2p, p, fs=FS):
         p2phist.append(p2p[i])
         secmed = secmed[-60:]
         p2phist = p2phist[-60:]
-        floor = float(np.percentile(p2phist, FLOOR_PCTL)) if len(p2phist) >= 12 else 0.0
+        if floors is not None:
+            floor = float(floors[i])
+        else:
+            floor = float(np.percentile(p2phist, FLOOR_PCTL)) if len(p2phist) >= 12 else 0.0
         quiet_th = max(p["eyes_quiet_uv"], floor * QUIET_OVER_FLOOR)
         rise = (secmed[-1] - secmed[-3]) if len(secmed) >= 3 else 0.0
         railed = abs(med[i]) > RAILED_UV
@@ -190,14 +295,14 @@ def replay_closure(med, p2p, p, fs=FS):
     return fires
 
 
-def score_closure(med, p2p, bl, p, fs=FS):
+def score_closure(med, p2p, bl, p, fs=FS, floors=None):
     """Hits, false fires and mean latency for one parameter set.
 
     A hit is a fire inside a CLOSED block. Latency is measured from the start of the
     block, which is when the voice said "close your eyes" - so it includes the wearer's
     own reaction time and is an upper bound on the detector's.
     """
-    fires = replay_closure(med, p2p, p, fs)
+    fires = replay_closure(med, p2p, p, fs, floors)
     closed_blocks = [b for b in bl if b[0] == "closed"]
     hits, lat, used = 0, [], set()
     false_fires = 0
@@ -223,7 +328,7 @@ def score_closure(med, p2p, bl, p, fs=FS):
 
 def fit_closure(path, verbose=True):
     """Grid-search the closure constants, and pick the primary forehead channel."""
-    t, chans, state, fs = load_eyecal(path)
+    t, chans, state, fs = load_eyecal(path, need_all=False)
     bl = blocks(state, t)
     n_closed = sum(1 for b in bl if b[0] == "closed")
     if n_closed < 2:
@@ -233,6 +338,9 @@ def fit_closure(path, verbose=True):
     per_channel = {}
     for ch in (0, 1):  # AF7, AF8
         x = chans[:, ch]
+        if not np.isfinite(x).all():      # one of the first captures, which saved CH1 alone
+            per_channel[ch] = None
+            continue
         if abs(float(np.median(x))) > RAILED_UV:
             per_channel[ch] = None
             if verbose:
@@ -304,6 +412,212 @@ def fit_closure(path, verbose=True):
     }, s, per_channel
 
 
+# ------------------------------------------------------------------ pooled closure
+
+def _grid(hold):
+    for rise in GRID["eyes_rise_uv"]:
+        for plat in GRID["eyes_plateau_uv"]:
+            for quiet in GRID["eyes_quiet_uv"]:
+                yield {"eyes_rise_uv": rise, "eyes_rise_max_uv": 2500.0,
+                       "eyes_plateau_uv": plat, "eyes_hold_s": hold,
+                       "eyes_quiet_uv": quiet}
+
+
+def _value(s):
+    # The same two-to-one weighting fit_closure uses: a miss costs another attempt, a
+    # false fire draws a card nobody asked for.
+    return s["hits"] - 2.0 * s["false"]
+
+
+def eyecal_pool(since=None):
+    """Every eyecal capture on record, oldest first. `since` is a YYYYMMDD stamp."""
+    if since:
+        since = str(since).replace("-", "")
+        if len(since) != 8 or not since.isdigit():
+            raise SystemExit("--since wants a date as YYYYMMDD")
+    out = []
+    for path in sorted(glob.glob(os.path.join(CAPTURE, "eyecal-*.csv"))):
+        stamp = os.path.basename(path)[len("eyecal-"):len("eyecal-") + 8]
+        if since and stamp < since:
+            continue
+        out.append(path)
+    return out
+
+
+def eyecal_members(path):
+    """Each usable forehead channel of one capture, ready to replay at every alignment."""
+    t, chans, state, fs = load_eyecal(path, need_all=False)
+    if sum(1 for b in blocks(state, t) if b[0] == "closed") < 2:
+        return []
+    out = []
+    for ch in (0, 1):  # AF7, AF8
+        x = chans[:, ch]
+        if not np.isfinite(x).all() or abs(float(np.median(x))) > RAILED_UV:
+            continue
+        views = []
+        for a in ALIGN_S:
+            k = int(round(a * fs))
+            med, p2p = chunk_stats(x[k:], fs)
+            views.append((med, p2p, chunk_floor(p2p), blocks(state[k:], t[k:] - t[k])))
+        out.append({"capture": os.path.basename(path), "ch": ch, "fs": fs,
+                    "views": views})
+    return out
+
+
+def score_member(m, p):
+    """One setting on one channel, summed over every chunk alignment."""
+    hits = of = false = 0
+    lat = []
+    for med, p2p, floors, bl in m["views"]:
+        s = score_closure(med, p2p, bl, p, m["fs"], floors)
+        hits += s["hits"]
+        of += s["of"]
+        false += s["false"]
+        if s["latency_s"] == s["latency_s"]:
+            lat.append(s["latency_s"])
+    return {"hits": hits, "of": of, "false": false,
+            "latency_s": float(np.mean(lat)) if lat else float("nan")}
+
+
+def pool_scores(paths):
+    """Score the whole grid on every capture. Returns (grid, members, left_out)."""
+    grid = list(_grid(GRID["eyes_hold_s"][0]))
+    members, left_out = [], []
+    for path in sorted(paths, key=os.path.basename):  # the stamp in the name is the order
+        for m in eyecal_members(path):
+            m["scores"] = [score_member(m, p) for p in grid]
+            m["own"] = max(m["scores"], key=_value)
+            m["best_hits"] = max(s["hits"] for s in m["scores"])
+            # A channel that NO setting can catch most closures on was not a seat, it
+            # was a contact making and breaking. Fitting to it only loosens everything.
+            if m["best_hits"] < POOL_MIN_CATCH * m["own"]["of"]:
+                left_out.append(m)
+            else:
+                members.append(m)
+    keep = sorted({m["capture"] for m in members})[-POOL_MAX:]
+    return grid, [m for m in members if m["capture"] in keep], left_out
+
+
+def pool_choose(grid, members):
+    """The middle of every setting that ties for best over these members.
+
+    Returns (setting, per-member score under it, how many settings tied).
+    """
+    totals = [sum(_value(m["scores"][i]) for m in members) for i in range(len(grid))]
+    top = max(totals)
+    slack = POOL_TIE_SHARE * sum(m["scores"][0]["of"] for m in members)
+    best = [i for i in range(len(grid)) if totals[i] >= top - slack - 1e-9]
+    mid = {k: float(np.median([grid[i][k] for i in best]))
+           for k in ("eyes_rise_uv", "eyes_plateau_uv", "eyes_quiet_uv")}
+    mid["eyes_rise_max_uv"] = 2500.0
+    mid["eyes_hold_s"] = grid[0]["eyes_hold_s"]
+    per = [score_member(m, mid) for m in members]
+    if sum(_value(s) for s in per) < top - slack - 1e-9:
+        # The middle of an L-shaped region can land outside it. Then take the member
+        # of the region that scores best, and of those the fewest false fires.
+        i = max(best, key=lambda i: (totals[i],
+                                     -sum(m["scores"][i]["false"] for m in members)))
+        mid = dict(grid[i])
+        per = [m["scores"][i] for m in members]
+    return mid, per, len(best)
+
+
+def fit_closure_pooled(paths, verbose=True):
+    """One closure set for every seat on record, not one per capture.
+
+    The same scoring as fit_closure, summed over every usable forehead channel of every
+    capture at every chunk alignment, and again the middle of the whole winning region.
+    docs/seat-check.md, "One fit for every seat", has the held-out numbers behind it.
+
+    Returns (values, report). The hold stays at the wearer's 3 s and is not searched.
+    """
+    paths = sorted(paths, key=os.path.basename)
+    grid, members, left_out = pool_scores(paths)
+    if not members:
+        raise SystemExit("no usable eyecal capture to fit - record one")
+    mid, per, tie = pool_choose(grid, members)
+    n_align = len(ALIGN_S)
+
+    newest = os.path.basename(paths[-1])
+    note = None
+    at_newest = [(m, s) for m, s in zip(members, per) if m["capture"] == newest]
+    if not at_newest:
+        mine = [m for m in left_out if m["capture"] == newest]
+        if mine:
+            note = (f"{newest} is not in the fit: at best it catches "
+                    + ", ".join(f"{m['best_hits'] / n_align:.0f}/{m['own']['of'] // n_align} "
+                                f"on CH{m['ch']+1}" for m in mine)
+                    + ". That is contact, not placement - re-seat and record again.")
+        else:
+            note = (f"{newest} is not in the fit: it has fewer than two closed blocks, "
+                    f"or no forehead channel that is not railed. Record it again.")
+    elif (max(_value(s) for _, s in at_newest)
+          < max(_value(m["own"]) for m, _ in at_newest) - POOL_NEWEST_SLACK * n_align):
+        # The seats on record no longer describe this one - a different reference, a
+        # different electrode. Say so and fit the newest alone, as fit_closure does.
+        vals, s, _ = fit_closure(paths[-1], verbose=False)
+        report = {k: v for k, v in s.items() if k != "fires"}
+        report.update(pooled=False, note=(
+            f"the older captures disagree with {newest}: their set would cost it more "
+            f"than one closure. Fitted to it alone. If the hardware changed, pass "
+            f"--since with today's date so they stay out."))
+        if verbose:
+            print("  " + report["note"])
+        return vals, report
+
+    # Which forehead channel leads, from the newest capture that is in the fit.
+    last = sorted({m["capture"] for m in members})[-1]
+    lead_m, _ = max(
+        ((m, s) for m, s in zip(members, per) if m["capture"] == last),
+        key=lambda ms: (_value(ms[1]), -(ms[1]["latency_s"]
+                                         if ms[1]["latency_s"] == ms[1]["latency_s"]
+                                         else 99.0)))
+    hits = sum(s["hits"] for s in per)
+    of = sum(s["of"] for s in per)
+    false = sum(s["false"] for s in per)
+    lat = [s["latency_s"] for s in per if s["latency_s"] == s["latency_s"]]
+    report = {
+        # Whole numbers a alignment, for the app's one-line summary: the mean caught,
+        # and any false fire at any alignment rounded UP so it is never hidden.
+        "hits": int(round(hits / n_align)),
+        "of": int(of // n_align),
+        "false": int(math.ceil(false / n_align)),
+        "latency_s": float(np.mean(lat)) if lat else float("nan"),
+        "pooled": True,
+        "tie": tie,
+        "alignments": n_align,
+        "caught_share": hits / of,
+        "false_total": int(false),
+        "pool": [{"capture": m["capture"], "channel": m["ch"] + 1,
+                  "caught_share": s["hits"] / s["of"], "false_total": s["false"]}
+                 for m, s in zip(members, per)],
+        "left_out": [{"capture": m["capture"], "channel": m["ch"] + 1,
+                      "caught_share": m["best_hits"] / m["own"]["of"]}
+                     for m in left_out],
+    }
+    if note:
+        report["note"] = note
+    if verbose:
+        for row in report["pool"]:
+            print(f"  {row['capture']} CH{row['channel']}: "
+                  f"{row['caught_share']*100:3.0f}% caught, {row['false_total']} false")
+        for row in report["left_out"]:
+            print(f"  {row['capture']} CH{row['channel']}: left out - no setting catches "
+                  f"more than {row['caught_share']*100:.0f}% (contact, not placement)")
+        print(f"  together, over {n_align} alignments of the half-second grid: "
+              f"{hits}/{of} caught ({hits/of*100:.0f}%), {false} false, {tie} settings tie")
+        if note:
+            print("  " + note)
+    return {
+        "eyes_rise_uv": mid["eyes_rise_uv"],
+        "eyes_rise_max_uv": mid["eyes_rise_max_uv"],
+        "eyes_plateau_uv": mid["eyes_plateau_uv"],
+        "eyes_hold_s": mid["eyes_hold_s"],
+        "eyes_quiet_uv": mid["eyes_quiet_uv"],
+        "frontal_primary": float(lead_m["ch"]),
+    }, report
+
+
 # ------------------------------------------------------------------ blinks
 
 def ear_blinks(t, ear):
@@ -339,7 +653,8 @@ def replay_blinks(x, fs, band, k, refractory=BLINK_REFRACTORY_S):
     was validated, and a zero-phase filtfilt here would flatter it by using the future.
     """
     bb, ba = butter(2, [band[0] / (fs / 2), band[1] / (fs / 2)], btype="band")
-    n = int(fs * CHUNK_S)
+    x, _ = demains(x, fs)
+    n = chunk_len(fs)
     zi = None
     bamp, out, last = [], [], -99.0
     for i in range(x.size // n):
@@ -378,10 +693,24 @@ def fit_blinks(path, verbose=True):
 
     x = cols[ch]
     fs = 1.0 / float(np.median(np.diff(t))) if t.size > 1 else FS
+    t_first = float(t[0])
+    # The aligned file holds CH2 median-filtered down to the camera's 30 frames a
+    # second, which is not what the detector runs on. gazecal.py also saves the samples
+    # as they came, on the video's clock: fit against those when they are there.
+    raw = load_gazecal_raw(path)
+    if raw is not None:
+        t_first, x, fs = raw
+        if verbose:
+            print(f"  fitting on the raw samples at {fs:.0f} Hz")
+    elif verbose:
+        print(f"  NOTE: no raw samples beside this capture, so the fit runs on CH2 "
+              f"smoothed to {fs:.0f} Hz - not what the detector sees. Record a new one.")
     best = None
     for band in BLINK_BANDS:
+        if band[1] >= fs / 2:
+            continue
         for k in BLINK_KS:
-            got = replay_blinks(x, fs, band, k)
+            got = [t_first + g for g in replay_blinks(x, fs, band, k)]
             # Match each camera blink to the nearest detection, one for one.
             left = list(got)
             tp = 0
@@ -407,7 +736,7 @@ def fit_blinks(path, verbose=True):
         "blink_k": float(k),
         "blink_refractory_s": BLINK_REFRACTORY_S,
     }, {"f1": f1, "recall": recall, "precision": prec, "truth": len(truth),
-        "rate_per_min": true_rate}
+        "rate_per_min": true_rate, "on_raw": raw is not None}
 
 
 # ------------------------------------------------------------------ gaze
@@ -431,7 +760,7 @@ def fit_gaze(path, verbose=True):
     t, iris, x = t[good], iris[good], x[good]
 
     fs = 1.0 / float(np.median(np.diff(t)))
-    n = max(1, int(fs * CHUNK_S))
+    n = chunk_len(fs)
     k = x.size // n
     xm = np.array([np.median(x[i * n:(i + 1) * n]) for i in range(k)])
     im = np.array([np.median(iris[i * n:(i + 1) * n]) for i in range(k)])
@@ -502,15 +831,21 @@ def fit_gaze(path, verbose=True):
 
 # ------------------------------------------------------------------ CLI
 
-def newest(pattern):
-    hits = sorted(glob.glob(pattern))
-    return hits[-1] if hits else None
+def fit_all(eyecal=None, gazecal=None, verbose=True, pool=None):
+    """Fit everything available. Missing inputs leave their fields out, not guessed.
 
-
-def fit_all(eyecal=None, gazecal=None, verbose=True):
-    """Fit everything available. Missing inputs leave their fields out, not guessed."""
+    `pool` is a list of eyecal captures to fit together; `eyecal` alone is one capture
+    fitted by itself, which is what this did before 2026-12-14.
+    """
     out, report = {}, {}
-    if eyecal:
+    if pool:
+        if verbose:
+            print(f"\nclosure, from {len(pool)} capture(s) together")
+        vals, s = fit_closure_pooled(pool, verbose)
+        out.update(vals)
+        report["closure"] = s
+        report["closure"]["channel"] = int(vals["frontal_primary"]) + 1
+    elif eyecal:
         if verbose:
             print(f"\nclosure, from {os.path.basename(eyecal)}")
         vals, s, _ = fit_closure(eyecal, verbose)
@@ -538,34 +873,55 @@ def fit_all(eyecal=None, gazecal=None, verbose=True):
     return out, report
 
 
+def newest_gazecal():
+    hits = [p for p in sorted(glob.glob(os.path.join(CAPTURE, "gazecal-*.csv")))
+            if "raw" not in os.path.basename(p)]
+    return hits[-1] if hits else None
+
+
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    as_json = "--json" in sys.argv[1:]
-    eyecal = gazecal = None
+    argv = sys.argv[1:]
+    as_json = "--json" in argv
+    newest_only = "--newest-only" in argv
+    since = None
+    for arg in list(argv):
+        if arg.startswith("--since="):
+            since = arg.split("=", 1)[1]
+            argv.remove(arg)
+    if "--since" in argv:
+        at = argv.index("--since")
+        if at + 1 >= len(argv):
+            raise SystemExit("--since needs a date, as YYYYMMDD")
+        since = argv[at + 1]
+        del argv[at:at + 2]
+    args = [a for a in argv if not a.startswith("--")]
+    pool, gazecal = [], None
     for a in args:
         base = os.path.basename(a)
         if base.startswith("eyecal"):
-            eyecal = a
+            pool.append(a)
         elif base.startswith("gazecal"):
             gazecal = a
     if not args:
-        eyecal = newest("capture/eyecal-*.csv")
-        gazecal = newest("capture/gazecal-*.csv")
-        gazecal = gazecal if gazecal and "raw" not in gazecal else newest(
-            "capture/gazecal-*[0-9].csv")
-    if not eyecal and not gazecal:
-        raise SystemExit("nothing to fit. Give an eyecal and/or a gazecal CSV.")
+        pool = eyecal_pool(since)
+        gazecal = newest_gazecal()
+    if not pool and not gazecal:
+        raise SystemExit(f"nothing to fit in {CAPTURE}. Give an eyecal and/or a gazecal CSV.")
 
-    out, report = fit_all(eyecal, gazecal, verbose=not as_json)
+    if newest_only and pool:
+        out, report = fit_all(sorted(pool, key=os.path.basename)[-1], gazecal,
+                              verbose=not as_json)
+    else:
+        out, report = fit_all(None, gazecal, verbose=not as_json, pool=pool)
     if as_json:
         print(json.dumps({"values": out, "report": report,
-                          "eyecal": eyecal, "gazecal": gazecal}, indent=2))
+                          "eyecal": pool, "gazecal": gazecal}, indent=2))
         return
     print("\nfitted calibration")
     for k, v in out.items():
         print(f"  {k:22s} {v:g}")
     print("\nwrite it to the board with:")
-    print("  python3 software/utilities/calibrate.py --apply")
+    print("  .venv/bin/python3 tools/calibrate.py --fit-only")
 
 
 if __name__ == "__main__":

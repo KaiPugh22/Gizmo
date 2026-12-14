@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Record webcam iris position and CH7 EOG together, then fit the gaze constants.
 
-    ./.venv/bin/python software/utilities/gazecal.py 60
+    ./.venv/bin/python tools/gazecal.py 60
 
 Look around naturally - left, right, centre, wherever. No cues, no timed blocks: the
 webcam supplies continuous ground truth, so every moment is labelled.
@@ -40,7 +40,9 @@ from mediapipe.tasks.python import vision
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODEL = os.path.join(HERE, "models", "face_landmarker.task")
-OUT = os.path.join(os.path.dirname(HERE), "capture")
+# data/capture, where every capture has lived since the tree was restructured on
+# 2026-12-06. fit.py reads from the same place (fit.CAPTURE).
+OUT = os.path.normpath(os.path.join(HERE, "..", "..", "..", "..", "data", "capture"))
 W, H, FPS = 1280, 720, 30
 
 # MediaPipe face-mesh indices; the iris points exist only on the 478-landmark model.
@@ -285,11 +287,14 @@ def main():
     # correlating slow signals but destroys the 300 ms transient a blink detector works
     # on. Dump the raw samples beside it so the detector can be fitted against the
     # webcam truth rather than against a rule of thumb about blink rates.
+    # t_s is on the VIDEO's clock, the same one the aligned file and its blink truth
+    # use, so fit.py can lay these samples against the camera. Until 2026-12-14 this
+    # wrote a bare sample number and the fitter could not use it.
     raw = os.path.join(OUT, f"gazecal-{stamp}-raw.csv")
     with open(raw, "w") as fh:
-        fh.write("i,ch2_uv,ch7_uv\n")
+        fh.write("t_s,ch2_uv,ch7_uv\n")
         for i in range(len(ch2)):
-            fh.write(f"{i},{ch2[i]:.2f},{ch7[i]:.2f}\n")
+            fh.write(f"{offset + i / fs:.4f},{ch2[i]:.2f},{ch7[i]:.2f}\n")
     print(f"  {len(ch2)} raw samples at {fs:.1f} Hz, offset {offset:+.2f} s -> {raw}")
 
     rows = [l.split(",") for l in open(path).read().splitlines()[1:]]

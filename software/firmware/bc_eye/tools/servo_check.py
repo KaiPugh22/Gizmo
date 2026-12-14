@@ -111,7 +111,7 @@ def wing_servos(board):
     """[(name, folded, far end)] from `wings limits`, in the `wing` command's order: rs, ls, rf, lf."""
     text = board.ask("wings limits", secs=0.8)
     found = {}
-    for m in re.finditer(r"\]\s+(right|left) (swing|fan)\s+LED\d+\s+folded\s+(\d+)\s+(?:in|spread\s+\d+\s+\(full)\s+(\d+)", text):
+    for m in re.finditer(r"\]\s+(right|left) (swing|fan)\s+(?:LED\d+|P0\.\d+ J18\.\d+)\s+folded\s+(\d+)\s+(?:in|spread\s+\d+\s+\(full)\s+(\d+)", text):
         found[(m.group(1), m.group(2))] = (int(m.group(3)), int(m.group(4)))
     order = [("right", "swing"), ("left", "swing"), ("right", "fan"), ("left", "fan")]
     if any(k not in found for k in order):
@@ -341,7 +341,7 @@ def main():
             print("  wings: could not read `wings limits` - skipped")
         folded = [s[1] for s in servos]
         where = {"right swing": "J22 pin 2", "left swing": "J22 pin 1",
-                 "right fan": "LED10, hand-wired", "left fan": "LED11, hand-wired"}
+                 "right fan": "J18 pin 9, grey", "left fan": "J18 pin 10, green"}
         for i, (name, fold, far) in enumerate(servos):
             step = WING_NUDGE if far > fold else -WING_NUDGE
             before = " ".join(str(f) for f in folded[:i])

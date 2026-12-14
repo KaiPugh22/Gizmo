@@ -375,3 +375,20 @@ checklist item at `netlist.txt:1836`.
 A TI forum thread reportedly has a user seeing BIASOUT reach +3 V on ±2.5 V rails with a 4 kΩ
 network, fixed by adding series resistance — but that page returned HTTP 403 and only its search
 summary was available, so treat it as a lead and not a fact.
+
+## Bench, 2026-12-14 (Kai at the board, laptop USB, J6 out)
+
+- **Stones:** all four light, one at a time and all together; V5 moved 5.216 to 5.207 V with all four on. Swords
+  (stone 3, J24 pin 3) was dark at first: 0 V on pin 3 with the stone on, V5 steady, so an open LED circuit; Kai
+  fixed it at the lead and it lit.
+- **E-ink, not working yet.** `card` returns in about 0.3 s ("the panel ignored us"). `epd probe` (bench build,
+  draws nothing) first found BUSY undriven, no reaction to reset and no ID; Kai then cleared a short in the cable
+  block, after which BUSY is driven (reads 1 under both pulls), so the panel has power. Refresh still ignored with
+  clock/data as wired and swapped (`epd swap on`). Then found: module pin 6 (DC) wire was floating (reconnected, not
+  yet retested), module pin 1 (GND) beeping to pin 4 (clock, by Kai's trace) and GND to VCC beeping; J5 pins 1-2
+  read 3.3 V with the panel on, so not a hard supply short. Next: retest `card` with DC on; read GND-to-pin-4 in
+  ohms. Module pins 3/4 order vs the 2026-11-24 silkscreen note is unresolved (Kai traced data on 3, clock on 4).
+- **Flashing:** the 1200-baud touch upload stopped working (reset straight back into the app; PlatformIO still said
+  SUCCESS). Fixed in software: `dfu` console command plus a UF2 drive copy in `tools/flash.py`; the J18 pin 10
+  bootloader note was wrong, a double reset on J18 pin 5 to 6 is the manual way in. `software/firmware/bc_eye/docs/flashing.md`.
+- **Firmware on the board:** `bc_eye` built 2026-12-14 13:59, with the wing fans on J18 (P0.02 right, P0.03 left).

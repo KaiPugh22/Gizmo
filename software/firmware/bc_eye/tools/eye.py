@@ -2,7 +2,7 @@
 """The third eye. Reads JSON lines from stdin and serves an eye that blinks, closes and
 looks around.
 
-    ./.venv/bin/python software/utilities/sim.py 120 --json | ./.venv/bin/python software/utilities/eye.py
+    ./.venv/bin/python tools/sim.py 120 --json | ./.venv/bin/python tools/eye.py
 
 then open http://localhost:8777
 

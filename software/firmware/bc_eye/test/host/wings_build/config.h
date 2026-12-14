@@ -196,8 +196,59 @@ static_assert(WING_FAN_SPREAD_REACH_DEG <= (WING_FAN_FULL_DEG[1] > WING_FAN_FOLD
                                                 ? WING_FAN_FULL_DEG[1] - WING_FAN_FOLDED_DEG[1]
                                                 : WING_FAN_FOLDED_DEG[1] - WING_FAN_FULL_DEG[1]),
               "the fan's spread reach cannot pass its full travel");
-constexpr int16_t EYE_REST_DEG[4] = {90, 90, 90, 90};
-constexpr int16_t EYE_REVEAL_DEG[4] = {120, 60, 120, 60};
+
+// The third eye: four DM-S0020 servos on the EYE_1..4 plugs. Every number here, where it comes from and how to change
+// it: docs/eye-orientation.md. It is mounted TURNED 90 DEG from the frame it was designed in (motors at the top): the
+// design's pitch turns it left/right, its yaw up/down, and its "upper" / "lower" lids close from the wearer's RIGHT /
+// LEFT. The gaze channel sees left/right only, so only `look` follows gaze; the lids stay open while it may.
+// Every per-role array is in the order {look (left/right), tilt (up/down), right lid, left lid}; worn degrees count
+// from the centre: look + = toward the wearer's right, tilt + = up, lid + = opens.
+//
+// Which plug each role is on, EYE_n (EYE_1..4 = J22 pins 7, 8, 10, 12). No document records it: a default, to be
+// seen on the bench (docs/eye-orientation.md, "Bench check"). A wrong one: swap the two numbers.
+constexpr uint8_t EYE_ROLE_PLUG[4] = {1, 2, 3, 4};
+// The command each horn was fitted at (eye HANDOFF section 8): eye centred, lids open. Trim one by editing it; its
+// limits move with it.
+constexpr int16_t EYE_CENTRE_DEG[4] = {90, 90, 90, 90};
+// DIRECTION, per servo: +1 if a bigger number turns it the worn way (look right, tilt up, lid opens), -1 if the other.
+// Reasoned from the geometry, NOT measured; the two lids run opposite ways. CHECK ON THE BENCH (docs/eye-orientation.md,
+// "Bench check"); a wrong one: flip its sign, and its limits mirror about its centre with it.
+constexpr int8_t EYE_SIGN[4] = {+1, -1, +1, -1};
+// Hard limits, in worn degrees from the centre. actuators.cpp clamps every eye move to them.
+constexpr int16_t EYE_LOOK_MAX_DEG = 22;           // pitch 68..112 (HANDOFF 8); the oak build is checked clear to 25
+constexpr int16_t EYE_TILT_MAX_DEG = 28;           // yaw 62..118 (HANDOFF 8); the rod's parts touch at 36
+constexpr int16_t EYE_LID_SHUT_DEG = 42;           // closing: 42 of the 45-deg travel, so the lids do not squeeze
+constexpr int16_t EYE_LID_PAST_OPEN_MAX_DEG = 3;   // opening past rest; the links meet the oak front at about 9 / 12
+// The poses (docs/eye-orientation.md, "Poses"). look(+-1) turns the eye EYE_LOOK_GAZE_DEG to either side.
+constexpr int16_t EYE_LOOK_GAZE_DEG = 22;
+// Each lid's opening whenever the eye may look sideways. 0 = rest, which already hides none of the iris out to 22 deg.
+constexpr int16_t EYE_LID_GAZE_OPEN_DEG = 0;
+// Where the reveal points the eye, worn degrees; 0 = centred. Its lids are at the gaze-open angle.
+constexpr int16_t EYE_REVEAL_LOOK_DEG = 0;
+// Tilt up this much at full left to cancel the yaw linkage's dip there (3 does it); 0 = up/down held centred.
+constexpr int16_t EYE_LOOK_LEVEL_LEFT_DEG = 0;
+
+constexpr bool eye_plugs_ok(uint8_t i = 0, uint8_t seen = 0) {
+  return i >= 4 ? seen == 0x1E
+                : (EYE_ROLE_PLUG[i] >= 1 && EYE_ROLE_PLUG[i] <= 4 && !(seen & (1u << EYE_ROLE_PLUG[i])) &&
+                   eye_plugs_ok((uint8_t)(i + 1), (uint8_t)(seen | (1u << EYE_ROLE_PLUG[i]))));
+}
+static_assert(eye_plugs_ok(), "EYE_ROLE_PLUG must put the four roles on EYE_1..4, one each");
+static_assert((EYE_SIGN[0] == 1 || EYE_SIGN[0] == -1) && (EYE_SIGN[1] == 1 || EYE_SIGN[1] == -1) &&
+                  (EYE_SIGN[2] == 1 || EYE_SIGN[2] == -1) && (EYE_SIGN[3] == 1 || EYE_SIGN[3] == -1),
+              "each EYE_SIGN is +1 or -1");
+static_assert(EYE_LOOK_GAZE_DEG > 0 && EYE_LOOK_GAZE_DEG <= EYE_LOOK_MAX_DEG, "the gaze range stays inside the limits");
+static_assert(EYE_REVEAL_LOOK_DEG >= -EYE_LOOK_GAZE_DEG && EYE_REVEAL_LOOK_DEG <= EYE_LOOK_GAZE_DEG,
+              "the reveal looks inside the gaze range");
+static_assert(EYE_LID_GAZE_OPEN_DEG >= -EYE_LID_SHUT_DEG && EYE_LID_GAZE_OPEN_DEG <= EYE_LID_PAST_OPEN_MAX_DEG,
+              "the gaze-open lids are inside the lid limits");
+static_assert(EYE_LOOK_LEVEL_LEFT_DEG >= 0 && EYE_LOOK_LEVEL_LEFT_DEG <= EYE_TILT_MAX_DEG,
+              "the levelling tilt is inside the tilt limits");
+static_assert(EYE_CENTRE_DEG[0] - EYE_LOOK_MAX_DEG >= 0 && EYE_CENTRE_DEG[0] + EYE_LOOK_MAX_DEG <= 180 &&
+                  EYE_CENTRE_DEG[1] - EYE_TILT_MAX_DEG >= 0 && EYE_CENTRE_DEG[1] + EYE_TILT_MAX_DEG <= 180 &&
+                  EYE_CENTRE_DEG[2] - EYE_LID_SHUT_DEG >= 0 && EYE_CENTRE_DEG[2] + EYE_LID_SHUT_DEG <= 180 &&
+                  EYE_CENTRE_DEG[3] - EYE_LID_SHUT_DEG >= 0 && EYE_CENTRE_DEG[3] + EYE_LID_SHUT_DEG <= 180,
+              "every eye limit is a command the servo can take, either sign");
 
 // How long the stones stay lit and the wings stay open after the card is up. The card
 // itself needs no power to stay on the panel, so this is only the lights and the pose -

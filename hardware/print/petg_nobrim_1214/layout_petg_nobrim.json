@@ -1,0 +1,287 @@
+{
+ "title": "PETG 2026-12-14, no brims: 8 blade bearing tubes 4.0x3.1x2.1, 8 follower sleeves 3.0x2.1x2.95, 4 turntable sleeves 4.0x3.1x4.1",
+ "POS": {
+  "bearing_tube_1": [
+   100.0,
+   100.0
+  ],
+  "bearing_tube_2": [
+   110.0,
+   100.0
+  ],
+  "bearing_tube_3": [
+   120.0,
+   100.0
+  ],
+  "bearing_tube_4": [
+   130.0,
+   100.0
+  ],
+  "bearing_tube_5": [
+   140.0,
+   100.0
+  ],
+  "bearing_tube_6": [
+   150.0,
+   100.0
+  ],
+  "bearing_tube_7": [
+   160.0,
+   100.0
+  ],
+  "bearing_tube_8": [
+   170.0,
+   100.0
+  ],
+  "follower_sleeve_1": [
+   100.0,
+   112.0
+  ],
+  "follower_sleeve_2": [
+   110.0,
+   112.0
+  ],
+  "follower_sleeve_3": [
+   120.0,
+   112.0
+  ],
+  "follower_sleeve_4": [
+   130.0,
+   112.0
+  ],
+  "follower_sleeve_5": [
+   140.0,
+   112.0
+  ],
+  "follower_sleeve_6": [
+   150.0,
+   112.0
+  ],
+  "follower_sleeve_7": [
+   160.0,
+   112.0
+  ],
+  "follower_sleeve_8": [
+   170.0,
+   112.0
+  ],
+  "turntable_sleeve_1": [
+   100.0,
+   124.0
+  ],
+  "turntable_sleeve_2": [
+   110.0,
+   124.0
+  ],
+  "turntable_sleeve_3": [
+   120.0,
+   124.0
+  ],
+  "turntable_sleeve_4": [
+   130.0,
+   124.0
+  ]
+ },
+ "OVR": {
+  "bearing_tube_1": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "bearing_tube_2": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "bearing_tube_3": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "bearing_tube_4": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "bearing_tube_5": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "bearing_tube_6": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "bearing_tube_7": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "bearing_tube_8": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "follower_sleeve_1": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "follower_sleeve_2": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "follower_sleeve_3": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "follower_sleeve_4": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "follower_sleeve_5": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "follower_sleeve_6": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "follower_sleeve_7": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "follower_sleeve_8": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "turntable_sleeve_1": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "turntable_sleeve_2": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "turntable_sleeve_3": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  },
+  "turntable_sleeve_4": {
+   "brim_type": "no_brim",
+   "enable_support": "0",
+   "wall_generator": "arachne",
+   "wall_loops": "2",
+   "outer_wall_line_width": "0.45",
+   "inner_wall_line_width": "0.45",
+   "initial_layer_line_width": "0.45",
+   "elefant_foot_compensation": "0"
+  }
+ }
+}

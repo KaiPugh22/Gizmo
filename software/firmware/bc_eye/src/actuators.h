@@ -1,6 +1,6 @@
-// The servos and four stones, all through U22 (PCA9685, 0x40). Each wing (her "4646 Geared Swing",
-// hardware/cad/wings/README.md) has two servos: the swing (turntable) on the wing channel and the fan (cam
-// cassette) on a spare channel that rev1 does not bring out - see SERVO_WING_R_FAN.
+// The servos and four stones. All but two go through U22 (PCA9685, 0x40). Each wing (her "4646 Geared Swing",
+// hardware/cad/wings/README.md) has two servos: the swing (turntable) on a U22 channel and the fan (cam
+// cassette) on an nRF pin on J18 (lib/pin_servo), since 2026-12-14 - see SERVO_WING_R_FAN.
 //
 // The group rules here are what make a 5 V 2 A powerbank enough, and they are the
 // owner's own allowance: wings and eye never move at the same time. Worst case with them
@@ -15,8 +15,11 @@
 
 #include "phase.h"
 
-// Channel numbers are U22's, from the table in gpio-allocation.md. The eye servos are
+// Channel numbers 0 to 15 are U22's, from the table in gpio-allocation.md. The eye servos are
 // deliberately not LED0-3: EYE_4 is LED9, because J22 pin 12 was the pad left over.
+// 16 and up (SERVO_PIN_FIRST) are not U22 channels: they are servos pulsed straight from an nRF pin
+// (board_pin_servo_config(), index = channel - SERVO_PIN_FIRST). They are numbered past U22's sixteen so
+// that no slip can ever send one of their pulses to a U22 output.
 enum ServoId : uint8_t {
   SERVO_EYE_1 = 0,   // LED0 -> J22.7
   SERVO_EYE_2 = 1,   // LED1 -> J22.8
@@ -24,11 +27,13 @@ enum ServoId : uint8_t {
   SERVO_WING_L = 3,  // LED3 -> J22.1: the left wing's swing (turntable) servo
   SERVO_WING_R = 4,  // LED4 -> J22.2: the right wing's swing servo
   SERVO_EYE_4 = 9,   // LED9 -> J22.12
-  // The fans. LED10 and LED11 are spare and NOT brought out on rev1: each needs a wire from U22's pin (LED10 is
-  // pin 17, LED11 pin 18 on the TSSOP-28) to the servo's signal, with the servo on VACT and GND_MAIN from J22.
-  SERVO_WING_R_FAN = 10,  // LED10, hand-wired
-  SERVO_WING_L_FAN = 11,  // LED11, hand-wired
+  // The fans, on J18 (Kai, 2026-12-14). Only the signal goes there; each fan takes VACT and GND_MAIN from its
+  // wing's swing lead on J22. Until 2026-12-14 they were U22's LED10/LED11, hand-wired, which rev1 does not
+  // bring out.
+  SERVO_WING_R_FAN = 16,  // P0.02 -> J18.9 (grey jumper), pin servo 0
+  SERVO_WING_L_FAN = 17,  // P0.03 -> J18.10 (green jumper), pin servo 1
 };
+constexpr uint8_t SERVO_PIN_FIRST = 16;
 
 // The wing moves, in the only orders the two wings may use (hardware/cad/wings/README.md, "Both wings"): the left
 // wing sits 21 mm in front of the right, and the right (back) wing must never be swinging while the left is in.
@@ -85,7 +90,8 @@ bool actuators_reinit();
 void actuators_outputs_enable();
 
 // PWM_OE high: the hard actuator kill. Takes effect in the PCA9685's output stage, so it
-// does not depend on I2C working.
+// does not depend on I2C working. It also stops the pin servos (the fans) and drives their pins low;
+// while the outputs are disabled no pin servo is pulsed, the same as the PCA9685's.
 void actuators_outputs_disable();
 bool actuators_outputs_enabled();
 
@@ -149,8 +155,27 @@ bool actuators_eye_look(float x, Phase phase);
 // Both lids only, to an opening in worn degrees (0 = open, -EYE_LID_SHUT_DEG = shut). Look and tilt are not touched.
 bool actuators_eye_lids(int16_t open_deg, Phase phase);
 
+// Bench jog (tools/jog.py, docs/servo-jog.md): ONE servo held stiff at a raw angle, 0 to 180, NOT clamped to its
+// limits - that is the point, it is how the real ends of a mechanism are found by eye before the limits are set.
+// Only in phase idle, with the outputs, U22 and VACT up, nothing moving and no wing hold. It holds until
+// actuators_jog_off(), any move or release, the hard kill, or JOG_IDLE_RELEASE_MS with no new jog.
+bool actuators_jog(uint8_t channel, int16_t angle, Phase phase);
+void actuators_jog_off();
+bool actuators_jog_active();
+// The channel a jog name means ("look", "tilt", "lidr", "lidl", "swingr", "swingl", "fanr", "fanl"); false if none.
+bool actuators_jog_channel(const char *name, uint8_t *channel);
+// Where a jog should start for a channel: the eye at its rest pose, a wing servo at its folded end.
+int16_t actuators_jog_start_deg(uint8_t channel);
+
 // Advances staggered starts and releases a group when its travel is done. Call every loop.
+// It also stops the pin servos whenever the rail query (below) says VACT is down.
 void actuators_tick();
+
+// How the actuators learn whether VACT is up (power_actuators_enabled on the board). A pin servo is pulsed
+// only while it answers true, and actuators_tick() stops any that are pulsing the moment it answers false:
+// a pin held high into a servo whose rail is down feeds that servo through its signal wire. U22's outputs
+// have their own kill (OE); the pins have only this. Unset (the host checks) means the rail counts as up.
+void actuators_set_rail_query(bool (*rail_up)());
 
 // True from the first start of a move until the last servo's travel plus its current tail
 // has elapsed. power_actuators_disable() refuses while this is true.

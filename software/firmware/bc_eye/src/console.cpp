@@ -67,6 +67,8 @@ void print_help() {
       "  cal <mv>          suggest VBUS_SENSE_CAL_PPT against a measured V5\n"
       "  tune [k [v]|save|reset]  per-placement thresholds in flash\n"
       "  reboot            restart the board\n"
+      "  dfu               restart into the UF2 bootloader, for tools/flash.py\n"
+      "  jog <servo> <deg> hold ONE servo at a raw angle, unclamped (bench); jog off | jog list\n"
       "  ver               build date and time of what is running\n"
       "  id                ADS1299 ID and IMU WHO_AM_I\n"
       "  reg               dump the ADS1299 registers\n"
@@ -94,6 +96,9 @@ void print_help() {
       "  eye roles         which plug does what as worn, each sign, the limits and the poses\n"
       "  stone <1-4> on|off\n"
       "  card [text]       full e-ink refresh, tens of seconds\n"
+      "  epd probe [swap]  is a panel there? BUSY, a reset pulse and its ID registers; draws nothing.\n"
+      "                    swap = clock and data exchanged, for a crossed cable\n"
+      "  epd swap on|off   every later refresh with clock and data exchanged (until a reboot)\n"
       "  deal [spec]       a card from the deck: \"deal 16\", \"deal cups 7\",\n"
       "                    \"deal swords king\"; \"deal mono\" / \"deal colour\"\n"
       "  why [card]        the last reading's claim on the panel, or its card\n"
@@ -872,10 +877,12 @@ void cmd_wing_limits() {
     const bool fan = (s.channel == SERVO_WING_R_FAN || s.channel == SERVO_WING_L_FAN);
     const uint8_t side = (s.channel == SERVO_WING_L || s.channel == SERVO_WING_L_FAN) ? 1 : 0;
     if (fan) {
-      LOG("  %s LED%-2u folded %3d  spread %3d (full %3d)  limits %3d..%3d", s.name, s.channel,
-          WING_FAN_FOLDED_DEG[side], actuators_wing_fan_spread_deg(side), WING_FAN_FULL_DEG[side], lo, hi);
+      // The fans are pin servos on J18 since 2026-12-14 (board_pin_servo_config), not U22 channels.
+      LOG("  %s %s  folded %3d  spread %3d (full %3d)  limits %3d..%3d", s.name,
+          side ? "P0.03 J18.10" : "P0.02 J18.9 ", WING_FAN_FOLDED_DEG[side], actuators_wing_fan_spread_deg(side),
+          WING_FAN_FULL_DEG[side], lo, hi);
     } else {
-      LOG("  %s LED%-2u folded %3d  in %3d  limits %3d..%3d", s.name, s.channel,
+      LOG("  %s LED%-2u        folded %3d  in %3d  limits %3d..%3d", s.name, s.channel,
           WING_SWING_FOLDED_DEG[side], WING_SWING_IN_DEG[side], lo, hi);
     }
   }
@@ -993,6 +1000,210 @@ void cmd_phase(const char *arg) {
     }
   }
   LOG("phase: idle | contact | baseline | reading | reveal");
+}
+
+// `epd probe` - is a panel there at all, without drawing anything (2026-12-14: `card` returned in 222 ms on the
+// real board, and the panel is sealed in). Bit-banged on the panel's own pins with SPIM1 released:
+//   1. BUSY with the nRF's weak pull-down, then pull-up: a line nobody drives follows the pull.
+//   2. RST released and pulsed: a powered controller moves BUSY while it starts.
+//   3. Registers read back over the bidirectional SDA line (4-wire, DC high for data). The rig's panel, the same
+//      JD7966x module, answered 0x70 with 83 02 01 (crown_test/src/config.h); 0x2E reads FF on that chip.
+// Ends with RST low again (the panel off), as every refresh does. docs/flashing.md has nothing to do with it.
+namespace {
+
+// The two clocked pins, swappable: `epd probe swap` runs with clock and data exchanged, in case the cable crosses
+// them (2026-12-14: the module silkscreen reading and the traced cable disagree on which of pins 3/4 is which).
+uint32_t g_bb_sck = PIN_EPD_SCK;
+uint32_t g_bb_sda = PIN_EPD_MOSI;
+
+void epd_bb_write(uint8_t b) {
+  pinMode(g_bb_sda, OUTPUT);
+  for (int i = 7; i >= 0; i--) {
+    digitalWrite(g_bb_sda, (b >> i) & 1);
+    delayMicroseconds(5);
+    digitalWrite(g_bb_sck, HIGH);
+    delayMicroseconds(5);
+    digitalWrite(g_bb_sck, LOW);
+  }
+}
+
+uint8_t epd_bb_read() {
+  uint8_t b = 0;
+  for (int i = 0; i < 8; i++) {
+    digitalWrite(g_bb_sck, HIGH);
+    delayMicroseconds(5);
+    b = (uint8_t)((b << 1) | (digitalRead(g_bb_sda) ? 1 : 0));
+    digitalWrite(g_bb_sck, LOW);
+    delayMicroseconds(5);
+  }
+  return b;
+}
+
+// One register read; `pull` is the weak pull on SDA while reading, so a floating line shows as all-ones with a
+// pull-up and all-zeros with a pull-down, and a driven one reads the same either way.
+void epd_bb_reg(uint8_t reg, uint8_t n, uint32_t pull, uint8_t *out) {
+  digitalWrite(PIN_EPD_CS, LOW);
+  digitalWrite(PIN_EPD_DC, LOW);
+  epd_bb_write(reg);
+  digitalWrite(PIN_EPD_DC, HIGH);
+  pinMode(g_bb_sda, pull);
+  delayMicroseconds(10);
+  for (uint8_t i = 0; i < n; i++) out[i] = epd_bb_read();
+  digitalWrite(PIN_EPD_CS, HIGH);
+  pinMode(g_bb_sda, OUTPUT);
+  digitalWrite(g_bb_sda, LOW);
+}
+
+}  // namespace
+
+void cmd_epd_probe(bool swap) {
+  if (g_phase != PHASE_IDLE) {
+    LOG("epd probe: only in phase idle");
+    return;
+  }
+  g_bb_sck = swap ? PIN_EPD_MOSI : PIN_EPD_SCK;
+  g_bb_sda = swap ? PIN_EPD_SCK : PIN_EPD_MOSI;
+  LOG("epd probe: clock on J5.%d, data on J5.%d%s", swap ? 3 : 4, swap ? 4 : 3, swap ? " (SWAPPED)" : "");
+  board_epd_spi.end();  // hand the pins back to GPIO
+  pinMode(PIN_EPD_SCK, OUTPUT);
+  digitalWrite(PIN_EPD_SCK, LOW);
+  pinMode(PIN_EPD_MOSI, OUTPUT);
+  digitalWrite(PIN_EPD_MOSI, LOW);
+  pinMode(PIN_EPD_CS, OUTPUT);
+  digitalWrite(PIN_EPD_CS, HIGH);
+  pinMode(PIN_EPD_DC, OUTPUT);
+  digitalWrite(PIN_EPD_DC, HIGH);
+  pinMode(PIN_EPD_RST, OUTPUT);
+
+  // 1. BUSY floating or driven, with the panel held in reset and then released.
+  for (int rst = 0; rst < 2; rst++) {
+    digitalWrite(PIN_EPD_RST, rst ? HIGH : LOW);
+    delay(rst ? 50 : 5);
+    pinMode(PIN_EPD_BUSY, INPUT_PULLDOWN);
+    delay(2);
+    const int with_down = digitalRead(PIN_EPD_BUSY);
+    pinMode(PIN_EPD_BUSY, INPUT_PULLUP);
+    delay(2);
+    const int with_up = digitalRead(PIN_EPD_BUSY);
+    LOG("epd probe: RST %s - BUSY reads %d with pull-down, %d with pull-up%s", rst ? "high" : "low ", with_down,
+        with_up, with_down != with_up ? "  <- follows the pull: NOT driven" : "  (driven)");
+  }
+
+  // 2. A reset pulse, BUSY sampled every 0.5 ms for 300 ms, pull-down so a dead line reads 0 throughout.
+  pinMode(PIN_EPD_BUSY, INPUT_PULLDOWN);
+  digitalWrite(PIN_EPD_RST, LOW);
+  delay(10);
+  digitalWrite(PIN_EPD_RST, HIGH);
+  int last = digitalRead(PIN_EPD_BUSY);
+  int changes = 0;
+  uint32_t first_change_us = 0;
+  const uint32_t t0 = micros();
+  while (micros() - t0 < 300000u) {
+    const int now = digitalRead(PIN_EPD_BUSY);
+    if (now != last) {
+      if (changes == 0) first_change_us = micros() - t0;
+      changes++;
+      last = now;
+    }
+    delayMicroseconds(500);
+  }
+  LOG("epd probe: after a reset pulse BUSY changed %d time%s%s, ending at %d", changes, changes == 1 ? "" : "s",
+      changes ? "" : " - no reaction", last);
+  if (changes) LOG("epd probe: first change %lu us after RST rose", (unsigned long)first_change_us);
+
+  // 3. The ID registers, each read twice: SDA pulled down, then pulled up.
+  const uint8_t regs[] = {0x70, 0x71, 0x2E};
+  for (uint8_t reg : regs) {
+    uint8_t dn[3], up[3];
+    epd_bb_reg(reg, 3, INPUT_PULLDOWN, dn);
+    epd_bb_reg(reg, 3, INPUT_PULLUP, up);
+    const bool driven = memcmp(dn, up, 3) == 0;
+    LOG("epd probe: reg 0x%02X -> %02X %02X %02X (pull-down)  %02X %02X %02X (pull-up)%s", reg, dn[0], dn[1], dn[2],
+        up[0], up[1], up[2], driven ? "" : "  <- follows the pull: nothing answering");
+  }
+  LOG("epd probe: the rig's working panel read 0x70 as 83 02 01");
+
+  // 4. BUSY against RST directly: a BUSY that follows RST both ways is wired to it.
+  pinMode(PIN_EPD_BUSY, INPUT_PULLDOWN);
+  digitalWrite(PIN_EPD_RST, HIGH);
+  delay(2);
+  const int b_hi = digitalRead(PIN_EPD_BUSY);
+  pinMode(PIN_EPD_BUSY, INPUT_PULLUP);
+  digitalWrite(PIN_EPD_RST, LOW);
+  delay(2);
+  const int b_lo = digitalRead(PIN_EPD_BUSY);
+  LOG("epd probe: BUSY with RST high (pull-down) %d, with RST low (pull-up) %d%s", b_hi, b_lo,
+      (b_hi == 1 && b_lo == 0) ? "  <- BUSY FOLLOWS RST: shorted" : "  (not shorted to RST)");
+
+  digitalWrite(PIN_EPD_RST, LOW);  // the panel off again, as after every refresh
+  pinMode(PIN_EPD_BUSY, INPUT);
+  g_bb_sck = PIN_EPD_SCK;
+  g_bb_sda = PIN_EPD_MOSI;
+}
+
+// `epd swap on|off` - the panel's clock and data exchanged on the real SPI, for every refresh after it (until a
+// reboot). For a cable that crosses J5 pins 3 and 4 (2026-12-14, the panel sealed in). Bench only.
+void cmd_epd_swap(bool on) {
+  board_epd_spi.end();
+  if (on) {
+    board_epd_spi.setPins(PIN_SPI_EPD_MISO_PARK, PIN_SPI_EPD_MOSI, PIN_SPI_EPD_SCK);
+  } else {
+    board_epd_spi.setPins(PIN_SPI_EPD_MISO_PARK, PIN_SPI_EPD_SCK, PIN_SPI_EPD_MOSI);
+  }
+  LOG("epd swap: %s - clock on J5.%d, data on J5.%d, until a reboot", on ? "ON" : "off", on ? 3 : 4, on ? 4 : 3);
+}
+
+// `dfu` - restart into the UF2 bootloader, so tools/flash.py can copy the next build onto its drive (2026-12-14).
+// The 1200-baud touch reset the board straight back into this application every time, so PlatformIO's upload
+// never reached the bootloader and the only way in was a double tap of J18 pin 5 to pin 6. This asks for the
+// bootloader the same way the touch should, with the core's enterUf2Dfu() (GPREGRET = 0x57, then a soft reset),
+// after bringing the actuators down in order. docs/flashing.md.
+void cmd_dfu() {
+  if (actuators_motion_in_progress()) {
+    LOG("dfu: something is moving - try again once it stops");
+    return;
+  }
+  actuators_stones_all_off();
+  actuators_release_all();
+  actuators_outputs_disable();
+  power_actuators_disable(false);
+  LOG("dfu: restarting into the UF2 bootloader (FTHR840BOOT)");
+  Serial.flush();
+  delay(100);
+  enterUf2Dfu();
+}
+
+// `jog <servo> <deg>` / `jog off` / `jog list` - the bench jog (actuators_jog, tools/jog.py). One servo held at a raw
+// angle, NOT clamped to its limits, for finding a mechanism's real ends by eye.
+void cmd_jog(const char *args) {
+  if (!strcmp(args, "off")) {
+    actuators_jog_off();
+    LOG("jog: off");
+    return;
+  }
+  static const char *const NAMES[] = {"look", "tilt", "lidr", "lidl", "swingr", "swingl", "fanr", "fanl"};
+  if (!strcmp(args, "list")) {
+    for (const char *n : NAMES) {
+      uint8_t ch = 0;
+      actuators_jog_channel(n, &ch);
+      int16_t lo = 0, hi = 0;
+      if (!actuators_wing_limits(ch, &lo, &hi)) actuators_eye_limits(ch, &lo, &hi);
+      LOG("jog list: %s servo %u start %d limits %d..%d", n, ch, actuators_jog_start_deg(ch), lo, hi);
+    }
+    return;
+  }
+  char name[12] = {0};
+  int deg = 0;
+  if (sscanf(args, "%11s %d", name, &deg) != 2) {
+    LOG("jog: `jog <look|tilt|lidr|lidl|swingr|swingl|fanr|fanl> <deg>`, `jog off` or `jog list`");
+    return;
+  }
+  uint8_t ch = 0;
+  if (!actuators_jog_channel(name, &ch)) {
+    LOG("jog: no servo called %s", name);
+    return;
+  }
+  actuators_jog(ch, (int16_t)deg, g_phase);
 }
 
 void cmd_card(const char *arg) {
@@ -1257,6 +1468,7 @@ void handle_line(char *line) {
     } else {
       if (!actuators_motion_in_progress()) {
         actuators_wings_release();  // a hold ends with the rail, so it cannot come back on by itself
+        actuators_jog_off();        // and so does a bench jog
       }
       LOG("act: %s", power_actuators_disable(actuators_motion_in_progress())
                          ? "ACT_EN low"
@@ -1274,6 +1486,10 @@ void handle_line(char *line) {
   else if (!strcmp(line, "wings")) cmd_wings(arg);
   else if (!strcmp(line, "eye")) cmd_eye(arg);
   else if (!strcmp(line, "stone")) cmd_stone(arg);
+  else if (!strcmp(line, "epd") && !strncmp(arg, "probe", 5)) cmd_epd_probe(strstr(arg, "swap") != nullptr);
+  else if (!strcmp(line, "epd") && !strncmp(arg, "swap", 4)) cmd_epd_swap(strstr(arg, "off") == nullptr);
+  else if (!strcmp(line, "dfu")) cmd_dfu();
+  else if (!strcmp(line, "jog")) cmd_jog(arg);
   else if (!strcmp(line, "card")) cmd_card(arg);
   else if (!strcmp(line, "deal")) cmd_deal(arg);
   else if (!strcmp(line, "why")) cmd_why(arg);

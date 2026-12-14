@@ -29,17 +29,46 @@ Nothing here has been run on a board. It compiles, and the host check passes (se
 
 ## Wiring (what the firmware expects)
 
-All four servos are on U22 (the PCA9685). The servos take power from `J22` (VACT and GND_MAIN), like the eye servos.
+The swings are on U22 (the PCA9685); the fans are on two nRF pins at `J18` (since 2026-12-14). Every servo takes its
+power from `J22` (VACT and GND_MAIN), like the eye servos.
 
-| servo | U22 channel | how it gets there |
-|---|---|---|
-| right swing (turntable) | LED4 | `J22.2` |
-| left swing | LED3 | `J22.1` |
-| right fan (cam stack) | LED10 | **hand-wired:** a wire from U22 **pin 17** (TSSOP-28) to the servo's signal |
-| left fan | LED11 | **hand-wired:** a wire from U22 **pin 18** to the servo's signal |
+| servo | driven by | firmware id | how it gets there |
+|---|---|---|---|
+| right swing (turntable) | U22 LED4 | `SERVO_WING_R` = 4 | `J22.2` |
+| left swing | U22 LED3 | `SERVO_WING_L` = 3 | `J22.1` |
+| right fan (cam stack) | nRF `P0.02` | `SERVO_WING_R_FAN` = 16 | `J18.9`, grey jumper, signal only |
+| left fan | nRF `P0.03` | `SERVO_WING_L_FAN` = 17 | `J18.10`, green jumper, signal only |
 
-Rev1 does not bring LED10 and LED11 out to a pad. That is why the two fan servos need the hand-soldered wire. The
-same table is in `hardware/electronics/gpio-allocation.md`.
+**Changed by Kai, 2026-12-14: the fans go on J18 instead of hand-soldered wires to U22's LED10/LED11.** Only each fan's
+signal goes to J18. Its red and brown are spliced into the same wing's swing lead, so its power comes from J22. A servo brown
+never goes on J18: pins 2 and 6 there are `GND_EEG`. Jumper colours (as dictated; "P0.02 green ... P0.02 grey" was
+read as grey for P0.02, green for P0.03):
+
+| fan | port | J18 pin | jumper |
+|---|---|---|---|
+| right fan | `P0.02` (AIN0) | 9 | **grey** |
+| left fan | `P0.03` (AIN1) | 10 | **green** |
+
+**Firmware, 2026-12-14:** the fans are pulsed by `lib/pin_servo`: each fan has its own nRF PWM module (the core's
+HardwarePWM), 50 Hz in 1 us steps, the same 500 to 2400 us map as U22. A fan that goes limp after a move finishes its
+last pulse and then holds low, so no pulse is cut short. Their ids are 16 and 17, past U22's sixteen
+channels, so a slip cannot send a fan pulse to a U22 output. The PCA9685's OE kill does not reach these pins, so
+the firmware does it:
+- a fan pin that is not pulsing is driven **low**, from `actuators_begin()` on (before that, after reset, it floats
+  with the servo's rail still off);
+- `actuators_outputs_disable()` (the hard kill, and the sag guard's kill hook) and a brownout reinit stop both fans
+  at once;
+- if U22 does not come up, a reinit fails, or a U22 write fails mid-session, nothing moves until a good reinit, the
+  fans included, so they cannot spread with the swings dead;
+- a fan is pulsed only while U22's outputs are enabled **and** `VACT` is up (`actuators_set_rail_query`), and
+  `actuators_tick()` stops a pulsing fan the moment `VACT` reads down.
+
+`wings limits` prints the fans as `P0.02 J18.9` and `P0.03 J18.10`. The bench page is
+`hardware/cad/wings/docs/assembly/lego/servo_wiring_board.png`. The same table is in
+`hardware/electronics/gpio-allocation.md`.
+
+*Before 2026-12-14:* the fans were U22's LED10 and LED11, which rev1 does not bring out to a pad, so each needed a
+wire soldered to U22 pin 17 or 18 (TSSOP-28).
 
 ## Which way each servo turns
 
@@ -77,8 +106,8 @@ The left wing's numbers are the right's mirrored about 90.
 |---|---|---|---|---|
 | right swing, LED4 | **169** | in **11** | **11 to 172** | 157.5 deg from folded to in, 1:1 through her 24T and sector. 158 whole degrees centred on 90, so each end is 0.25 past the model. 3 past folded (172), none past in. |
 | left swing, LED3 | **11** | in **169** | **8 to 169** | The mirror. |
-| right fan, LED10 | **47** | spread **123** (printed sleeve); full **133** (brass) | **47 to 133** | 85.94 deg of servo is the 12 mm of rack, centred on 90. The spread stage goes 76 from folded (see below). The limits are the ends of the **full** travel. |
-| left fan, LED11 | **133** | spread **57**; full **47** | **47 to 133** | The mirror. |
+| right fan (`P0.02`) | **47** | spread **123** (printed sleeve); full **133** (brass) | **47 to 133** | 85.94 deg of servo is the 12 mm of rack, centred on 90. The spread stage goes 76 from folded (see below). The limits are the ends of the **full** travel. |
+| left fan (`P0.03`) | **133** | spread **57**; full **47** | **47 to 133** | The mirror. |
 
 **All the angles and margins are in command degrees.** The firmware maps 0 to 180 onto 500 to 2400 us. Whether one
 command degree is one degree of shaft depends on the servo, and nobody has measured these. A servo with 10 percent

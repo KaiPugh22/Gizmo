@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Sweep a servo group smoothly by streaming small steps at the bench console.
 
-    python3 software/utilities/sweep.py /dev/cu.usbmodem101 eye 60 120
-    python3 software/utilities/sweep.py /dev/cu.usbmodem101 eye 60 120 --step 3 --period 200 --cycles 3
+    python3 tools/sweep.py /dev/cu.usbmodem101 eye 60 120
+    python3 tools/sweep.py /dev/cu.usbmodem101 eye 60 120 --step 3 --period 200 --cycles 3
 
 `eye <angles>` commands a target and the servo slews there at its own rate; there is no
 speed control in the firmware. Continuous motion therefore has to come from the host, as a

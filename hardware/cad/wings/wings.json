@@ -1,5 +1,5 @@
 {
- "version": "v3 (2026-12-09), polished 2026-12-10, Kai's wing list 2026-12-10 (metal base, blended servo housings, no taps), 8 mm out 2026-12-11, overnight list 2026-12-11 (5 mm alu cap, alu leaf and clamp, smoother hanger), parallel to eye 2026-12-11 (turns out to BETA_OUT: axis 9 out and 3 back, base turned 6, 25T on 23T), rack cut with T2 on its side + printed stand-in 2026-12-11, printed lower base layer option 2026-12-11, swing pinion hub grown 2026-12-13 (PINION_HUB: r 3.2 -> 5.3, fillet 0.5), full-depth oak block 2026-12-13 (BLOCK_FULL: 20 all over, arm pocket, 24T relief)",
+ "version": "v3 (2026-12-09), polished 2026-12-10, Kai's wing list 2026-12-10 (metal base, blended servo housings, no taps), 8 mm out 2026-12-11, overnight list 2026-12-11 (5 mm alu cap, alu leaf and clamp, smoother hanger), parallel to eye 2026-12-11 (turns out to BETA_OUT: axis 9 out and 3 back, base turned 6, 25T on 23T), rack cut with T2 on its side + printed stand-in 2026-12-11, printed lower base layer option 2026-12-11, swing pinion hub grown 2026-12-13 (PINION_HUB: r 3.2 -> 5.3, fillet 0.5), full-depth oak block 2026-12-13 (BLOCK_FULL: 20 all over, arm pocket, 24T relief), servo lead slots moved to the shaft end 2026-12-14 (SERVO_LEAD_END)",
  "blades": [
   {
    "name": "leading",
@@ -131,7 +131,7 @@
   },
   "block": {
    "material": "oak, milled (Z1), 20 thick",
-   "volume_mm3": 19173.7,
+   "volume_mm3": 19116.1,
    "size": [
     58.6,
     33.5,
@@ -624,6 +624,59 @@
     }
    },
    "picture": "/Users/kai/Documents/SideProjects/Gizmo/hardware/cad/wings/docs/plate-nest-L.png"
+  }
+ },
+ "servo_leads": {
+  "end": "shaft",
+  "lead": {
+   "z": 3.3,
+   "relief": [
+    7.0,
+    4.0,
+    4.0
+   ],
+   "cable": [
+    3.4,
+    1.3
+   ],
+   "hook": 1.5,
+   "note": "relief (out, wide, tall) is the SG90 drawing boot, cable (wide, thick) a usual 26 AWG flat lead: measure yours"
+  },
+  "slot": {
+   "w": 5.0,
+   "above": 3.8,
+   "past": 0.5
+  },
+  "spread_exit_w": [
+   -42.0,
+   -5.9,
+   -14.3
+  ],
+  "swing_exit_leaf_local": [
+   -24.0,
+   5.9,
+   -26.8
+  ],
+  "far_rebuilds_old_slots_exactly": true,
+  "routes": {
+   "spread": "boot 7 straight out of the block slot (1.3 past the -y face), folded UP to the front at its tip, flat up the -y face to z -7, then outboard to x -53.1; never down toward the back (base frame edge 2 under the exit at the out pose)",
+   "swing": "boot 7 straight out of the cap +y end wall (0.9 past it), folded DOWN at its tip, down the end face, back under the cap bottom to its -y end (y -23), then up the hanger outer face (not modelled)"
+  },
+  "bench_cut": {
+   "block": {
+    "width": 5.0,
+    "from_end_face_to_near_kerf": 6.1,
+    "in_from_side_face": 8.7,
+    "leave_to_front_face": 8.5,
+    "side_wall": 5.2
+   },
+   "cap": {
+    "width": 5.0,
+    "from_end_face_to_near_kerf": 6.8,
+    "in_from_end_face": 10.6,
+    "deep_from_bottom": 8.2,
+    "end_wall": 5.6
+   }
   }
  }
 }

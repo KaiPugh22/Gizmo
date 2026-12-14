@@ -15,10 +15,10 @@
 # this checkout and its virtualenv, and those differ per machine. Re-run this after
 # moving the project or rebuilding .venv.
 #
-#   software/utilities/make_app.sh            all three
-#   software/utilities/make_app.sh gui        just the window
-#   software/utilities/make_app.sh calibrate  just that one
-#   software/utilities/make_app.sh flash
+#   tools/make_app.sh            all three
+#   tools/make_app.sh gui        just the window
+#   tools/make_app.sh calibrate  just that one
+#   tools/make_app.sh flash
 set -eu
 
 HERE="$(cd "$(dirname "$0")" && pwd)"

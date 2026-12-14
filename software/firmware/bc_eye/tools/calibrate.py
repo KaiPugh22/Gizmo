@@ -10,19 +10,24 @@ Why it has to end on the BOARD and not in a file on the laptop: the crown runs o
 power bank. Whatever it needs in order to know a blink from a closure has to be in its
 own flash before the laptop goes away. See src/calibration.h.
 
-Why it has to be re-run: every number it fits is a property of where the electrodes sit.
-Moving from a strip of elastic to the proper headband on 2026-12-04 changed the blink
-band, the threshold multiple and which forehead channel leads. README.md has the
-evidence. Re-run it after anything that moves an electrode, and after re-wetting if the
-pads had dried out.
+When it has to be re-run: not every time the crown comes off. The closure thresholds
+are fitted over EVERY labelled capture on record, not the newest alone, and a set fitted
+that way holds on a seat it never saw - docs/seat-check.md has the held-out numbers.
+After putting it back on, run tools/seat.py (twenty seconds, no cues). Run this when
+that says the seat is new, or after a hardware change, and the capture it records joins
+the rest.
 
-    python3 software/utilities/calibrate.py              record, fit, confirm, write
-    python3 software/utilities/calibrate.py --quick      shorter captures (3 reps, 40 s of camera)
-    python3 software/utilities/calibrate.py --no-camera  skip the webcam: closure only, no blink fit
-    python3 software/utilities/calibrate.py --fit-only   re-fit the newest captures, do not record
-    python3 software/utilities/calibrate.py --read       just print what the board currently holds
-    python3 software/utilities/calibrate.py --reset      put the board back on compiled defaults
-    python3 software/utilities/calibrate.py --yes        do not ask before writing
+Run from software/firmware/bc_eye:
+
+    .venv/bin/python3 tools/calibrate.py              record, fit, confirm, write
+    .venv/bin/python3 tools/calibrate.py --quick      shorter captures (3 reps, 40 s of camera)
+    .venv/bin/python3 tools/calibrate.py --no-camera  skip the webcam: closure only, no blink fit
+    .venv/bin/python3 tools/calibrate.py --fit-only   re-fit the captures on record, do not record
+    .venv/bin/python3 tools/calibrate.py --newest-only  fit the newest capture alone, as it used to
+    .venv/bin/python3 tools/calibrate.py --since 20261211  leave older captures out of the fit
+    .venv/bin/python3 tools/calibrate.py --read       just print what the board currently holds
+    .venv/bin/python3 tools/calibrate.py --reset      put the board back on compiled defaults
+    .venv/bin/python3 tools/calibrate.py --yes        do not ask before writing
 """
 
 import glob
@@ -37,6 +42,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import fit as fitmod  # noqa: E402  - after the path insert, deliberately
+import seat  # noqa: E402
 
 
 # ------------------------------------------------------------------ board link
@@ -46,7 +52,9 @@ def open_board(required=True):
     import fcntl
     import struct
     import termios
-    ports = sorted(glob.glob("/dev/cu.usbmodem*"))
+    # BCEYE_PORT is for tools/fake_board.py, which replays a capture as the board.
+    ports = ([os.environ["BCEYE_PORT"]] if os.environ.get("BCEYE_PORT")
+             else sorted(glob.glob("/dev/cu.usbmodem*")))
     if not ports:
         if required:
             sys.exit("\n  No board on USB.\n"
@@ -61,7 +69,10 @@ def open_board(required=True):
     a[6][termios.VMIN] = 0
     a[6][termios.VTIME] = 0
     termios.tcsetattr(fd, termios.TCSANOW, a)
-    fcntl.ioctl(fd, 0x8004746D, struct.pack("I", 0x002 | 0x004))
+    try:
+        fcntl.ioctl(fd, 0x8004746D, struct.pack("I", 0x002 | 0x004))
+    except OSError:
+        pass                     # a pseudo-terminal has no modem lines to raise
     time.sleep(0.4)
     drain(fd, 0.3)
     return fd
@@ -217,11 +228,11 @@ def record_eyecal(reps, block_s):
 
 def record_gazecal(secs):
     """Webcam-aligned capture: eye aspect ratio for blinks, iris position for gaze."""
-    before = set(glob.glob(os.path.join(HERE, "..", "capture", "gazecal-*.csv")))
+    before = set(glob.glob(os.path.join(fitmod.CAPTURE, "gazecal-*.csv")))
     env = dict(os.environ)
     rc = subprocess.call([sys.executable, os.path.join(HERE, "gazecal.py"), str(secs)],
                          cwd=os.path.dirname(HERE), env=env)
-    after = set(glob.glob(os.path.join(HERE, "..", "capture", "gazecal-*.csv")))
+    after = set(glob.glob(os.path.join(fitmod.CAPTURE, "gazecal-*.csv")))
     new = [p for p in sorted(after - before) if "raw" not in os.path.basename(p)]
     if rc != 0 and not new:
         return None
@@ -262,7 +273,15 @@ def show_diff(current, fitted):
 
 def show_report(report):
     c = report.get("closure")
-    if c:
+    if c and c.get("pooled"):
+        print(f"\n  closure: {c['caught_share']*100:.0f}% caught and {c['false_total']} "
+              f"false over {len(c['pool'])} channel-captures at {c['alignments']} "
+              f"alignments, {c['latency_s']:.1f} s to fire, CH{c['channel']} leads")
+        if c["false_total"]:
+            print("           A FALSE FIRE DRAWS A CARD NOBODY ASKED FOR.")
+    elif c:
+        if c.get("note"):
+            print(f"\n  {c['note']}")
         print(f"\n  closure: {c['hits']}/{c['of']} caught, {c['false']} false, "
               f"{c['latency_s']:.1f} s to fire, on CH{c['channel']}")
         if c["hits"] < c["of"]:
@@ -311,7 +330,7 @@ def write_fit_file(path, values, report, current):
 def main():
     argv = sys.argv[1:]
     KNOWN = {"--quick", "--no-camera", "--fit-only", "--read", "--reset", "--yes",
-             "--fit-to", "--apply-from"}
+             "--fit-to", "--apply-from", "--newest-only", "--since"}
     for arg in argv:
         if arg.startswith("--") and arg.split("=", 1)[0] not in KNOWN:
             sys.exit(f"\n  Unknown option '{arg}'.\n  Known: "
@@ -325,12 +344,13 @@ def main():
                 return arg.split("=", 1)[1]
             if arg == name:
                 if index + 1 >= len(argv) or argv[index + 1].startswith("--"):
-                    sys.exit(f"\n  {name} needs a file path.\n")
+                    sys.exit(f"\n  {name} needs a value after it.\n")
                 return argv[index + 1]
         return None
 
     fit_to = value_of("--fit-to")
     apply_from = value_of("--apply-from")
+    since = value_of("--since")
     # No terminal to prompt at when a GUI is driving: these two modes never ask.
     interactive = not (fit_to or apply_from)
     os.chdir(os.path.dirname(HERE))
@@ -381,12 +401,11 @@ def main():
 
     eyecal = gazecal = None
     if "--fit-only" in flags:
-        eyecal = fitmod.newest("capture/eyecal-*.csv")
-        cands = [p for p in sorted(glob.glob("capture/gazecal-*.csv"))
-                 if "raw" not in os.path.basename(p)]
-        gazecal = cands[-1] if cands else None
+        pool = fitmod.eyecal_pool(since)
+        eyecal = pool[-1] if pool else None
+        gazecal = fitmod.newest_gazecal()
         if not eyecal and not gazecal:
-            sys.exit("  no captures in capture/ to fit. Run without --fit-only.")
+            sys.exit(f"  no captures in {fitmod.CAPTURE} to fit. Run without --fit-only.")
         print(f"  re-fitting existing captures, recording nothing")
     else:
         fd = open_board()
@@ -413,8 +432,32 @@ def main():
                 print("       the webcam capture failed - carrying on with closure only")
 
     print("\n  4/4  fitting")
-    values, report = fitmod.fit_all(eyecal, gazecal, verbose=True)
+    # Every capture on record together, the one just recorded included: a set fitted on
+    # one capture does not survive the next seat. docs/seat-check.md.
+    pool = [] if "--newest-only" in flags else fitmod.eyecal_pool(since)
+    if eyecal and pool and eyecal not in pool:
+        pool.append(eyecal)
+    values, report = fitmod.fit_all(None if pool else eyecal, gazecal, verbose=True,
+                                    pool=pool)
     show_report(report)
+
+    def keep_anchor(current):
+        # What a blink measures on these captures, for tools/seat.py to compare the next
+        # seat with. Found with the blink settings the live detector will have: the
+        # board's own, with anything this run fitted over the top. It describes the
+        # captures, not the board, so it is written whether or not the fit is.
+        cal = dict(current)
+        cal.update(values)
+        # The captures the fit actually used, so the anchor and the thresholds describe
+        # the same seats.
+        used = {row["capture"] for row in (report.get("closure") or {}).get("pool", [])}
+        paths = ([p for p in pool if os.path.basename(p) in used] if used
+                 else ([eyecal] if eyecal else []))
+        anchor = seat.anchor_from(paths, cal)
+        if anchor:
+            seat.save_anchor(anchor)
+            print(f"\n  seat anchor: a blink stands {anchor['blink_uv']:.0f} uV, "
+                  f"{anchor['blink_rate_per_min']:.0f} a minute")
 
     if not values:
         sys.exit("\n  nothing could be fitted. The board was not changed.\n")
@@ -423,6 +466,7 @@ def main():
         fd = open_board()
         current, _ = read_board_cal(fd)
         os.close(fd)
+        keep_anchor(current)
         show_diff(current, values)
         write_fit_file(fit_to, values, report, current)
         print(f"\n  Fitted, and written to {fit_to}.")
@@ -431,6 +475,7 @@ def main():
 
     fd = open_board()
     current, from_flash = read_board_cal(fd)
+    keep_anchor(current)
     changed = show_diff(current, values)
     if not changed:
         print("\n  The board already holds this. Nothing to write.")
@@ -444,7 +489,7 @@ def main():
         except EOFError:
             answer = "n"
         if answer and not answer.startswith("y"):
-            print("  Left alone. The captures are in capture/ if you want to re-fit.")
+            print(f"  Left alone. The captures are in {fitmod.CAPTURE} if you want to re-fit.")
             os.close(fd)
             return
 
@@ -462,7 +507,7 @@ def main():
     print(f"  saved and read back, {len(values)} fields, "
           f"{'from flash' if result['from_flash'] else 'NOT marked as from flash'}")
     print("\n  Done. It survives a power cycle, so the crown can run off the power bank.")
-    print("  Re-run this after anything that moves an electrode.\n")
+    print("  After the crown comes off and goes back on: tools/seat.py, twenty seconds.\n")
 
 
 if __name__ == "__main__":

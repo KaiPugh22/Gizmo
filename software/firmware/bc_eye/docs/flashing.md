@@ -15,8 +15,28 @@ makes it jump to the bootloader. That only works if the application brings USB u
 | the bootloader itself | yes — it presents its own port |
 | a blank module | no. The bootloader goes on once over SWD at `J18` |
 
-Getting back into the bootloader without a running USB application needs a jumper from
-**`J18` pin 10 to pin 6**, fitted **with USB unplugged**, then USB plugged back in.
+Getting back into the bootloader without a running USB application: **with USB plugged in, tap `J18` pin 5
+(nRESET) to pin 6 (GND) twice within about half a second.** The Feather nRF52840 Express bootloader treats a double
+reset as "stay in DFU": it comes up as "Feather nRF52840 Express" (USB PID 0x0029), mounts `FTHR840BOOT`, and
+`pio run -e bc_eye -t upload` then works. Tested 2026-12-14.
+
+*Corrected 2026-12-14:* this used to say "a jumper from `J18` pin 10 to pin 6, with USB unplugged". That was tried on
+the board and does nothing: pin 10 is `P0.03`, which this bootloader evidently does not read. (Its DFU button is believed to be `P1.02`, which
+on BC-EYE is `EPD_RST`, not on any header; not checked against the bootloader source.) `P0.03` is now the left wing fan's signal, which is fine for the same
+reason.
+
+**How an upload works now (2026-12-14).** `flash.py` no longer relies on the 1200-baud touch. It sends the running
+console `dfu` (the core's `enterUf2Dfu()`: GPREGRET 0x57, then a soft reset), waits for the `FTHR840BOOT` drive, and
+copies a UF2 of the build onto it (`uf2conv.py` from the core, family 0xADA52840; `shutil.copyfile`, because the
+drive vanishes as the last block lands). If the drive is already up from a double reset, it copies straight away. The
+PlatformIO serial upload is only the last resort. Tested twice on the board: once from a double reset, once from
+`dfu` with no jumper.
+
+**When the one-click upload does nothing.** On 2026-12-14 the 3 December build on the board took the 1200-baud touch,
+reset, and came straight back as the application in 3 s, so `nrfutil` timed out ("Target is not in DFU mode") while
+PlatformIO still printed SUCCESS and `flash.py` could only say "COULD NOT CONFIRM". Also never leave another tool
+holding the port during an upload (a console listener broke one attempt the same way). The double reset above got
+round it; once the new build was on, `ver` answered.
 
 That makes flashing `bc_eye_worn` a one-way door: the next flash needs the case open and a
 jumper fitted. `software/utilities/flash.py` treats it as one and makes you type the environment name

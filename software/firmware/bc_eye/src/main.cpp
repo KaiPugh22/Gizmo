@@ -59,6 +59,8 @@ void boot_sequence() {
   // So a sag guard or a fault cuts the pulses through the actuator module rather than
   // behind its back.
   power_set_output_kill_hook(actuators_outputs_disable);
+  // The fans on J18 have no OE: they pulse only while VACT is up (actuators_set_rail_query).
+  actuators_set_rail_query(power_actuators_enabled);
 
   // 2. U22, on 3V3_MAIN and therefore always powered: it can be set up before VACT
   //    exists, which is the point of doing it now. Its outputs stay disabled.
@@ -233,7 +235,8 @@ void loop() {
   // Held wings (`wings assemble`) draw current with nothing moving, so the supply is judged as if they were
   // moving: the debounced sag guard, not the idle check's 150 mV fault (docs/wings-assembly.md). Only while the
   // pulses are on: after `oe off` or a sag-guard cut nothing is held, and the idle check watches again.
-  power_tick(g_phase, actuators_motion_in_progress() || (actuators_wings_holding() && actuators_outputs_enabled()));
+  power_tick(g_phase, actuators_motion_in_progress() || actuators_jog_active() ||
+                          (actuators_wings_holding() && actuators_outputs_enabled()));
   actuators_tick();
 
   // A floating electrode on a tapped channel drags the bias amplifier and can take every

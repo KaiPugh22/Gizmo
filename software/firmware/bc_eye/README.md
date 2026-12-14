@@ -178,7 +178,8 @@ the board. The pogo-style bent pins were re-seated and the retry read back 48 pa
 else.
 
 `J18` also covers recovery, RTT and a locked debug port. Bootloader entry with no button
-is a jumper from `J18` pin 10 to pin 6, fitted **with USB out**, then USB plugged in.
+is a double reset: with USB in, tap `J18` pin 5 (nRESET) to pin 6 twice quickly (docs/flashing.md; the old "pin 10 to
+pin 6" note was wrong, corrected 2026-12-14).
 
 ### Handling rules these builds assume
 
@@ -468,7 +469,7 @@ why                  the card, what was measured, and the baseline
 blinks               blink rate, the noise it is judged against, and what it rejected
 ```
 
-**The wings** (four servos: swings on LED3/LED4, fans hand-wired to LED10/LED11): the angles, the hard limits,
+**The wings** (four servos: swings on LED3/LED4, fans on nRF pins `P0.02`/`P0.03` at `J18` pins 9/10 since 2026-12-14): the angles, the hard limits,
 the assembly pose and the bench steps are in [`docs/wings-assembly.md`](docs/wings-assembly.md) (2026-12-11).
 On each wing the swing and the fan turn opposite ways; which way a bigger number turns the servo is assumed, so
 check each bare spline's direction (bench step 4) **before** any gear goes on.

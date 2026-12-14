@@ -1,0 +1,55 @@
+{
+ "title": "Wing cassette spacers (5.0 PLA), R and L, 2 each (2026-12-14)",
+ "POS": {
+  "cassette_spacer_R__1": [
+   5.0,
+   5.0
+  ],
+  "cassette_spacer_R__2": [
+   30.0,
+   5.0
+  ],
+  "cassette_spacer_L__1": [
+   55.0,
+   5.0
+  ],
+  "cassette_spacer_L__2": [
+   80.0,
+   5.0
+  ]
+ },
+ "OVR": {
+  "cassette_spacer_R__1": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "cassette_spacer_R__2": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "cassette_spacer_L__1": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  },
+  "cassette_spacer_L__2": {
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_support": "0",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "sparse_infill_pattern": "rectilinear"
+  }
+ }
+}
