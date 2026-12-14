@@ -11,7 +11,7 @@
 
 #include <stdint.h>
 
-#include "phase.h"
+#include "crown_state.h"
 
 enum PowerFault : uint8_t {
   POWER_FAULT_NONE = 0,
@@ -34,7 +34,7 @@ void power_set_output_kill_hook(void (*kill)());
 
 // Call often - every loop pass. Runs whichever of the two checks the current state calls
 // for, the uncommanded-drop check, and the POFCON poll.
-void power_tick(Phase phase, bool motion_in_progress);
+void power_tick(CrownState state, bool motion_in_progress);
 
 // V5 in millivolts, corrected by VBUS_SENSE_CAL_PPT. This is V5 after the R78 damper,
 // which is what the divider taps - not VBUS.
@@ -53,7 +53,7 @@ bool power_actuators_allowed();
 
 // Raise ACT_EN. Refuses, and returns false, during a measurement, in a fault latch, or
 // before power_actuators_allowed(). Waits out the TPS22918 ramp before returning.
-bool power_actuators_enable(Phase phase);
+bool power_actuators_enable(CrownState state);
 
 // Drop ACT_EN. `motion_in_progress` must be false: U21 opening at 2 A from 5.5 V is the
 // one modelled case no same-land part value clears, so the rail is only cut once motion

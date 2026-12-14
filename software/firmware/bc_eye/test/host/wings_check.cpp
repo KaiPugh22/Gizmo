@@ -5,8 +5,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "actuators.h"
-#include "board_drivers.h"
+#include "mechanism/actuators.h"
+#include "mechanism/pca9685.h"
+#include <pin_servo.h>
 #include "config.h"
 
 uint32_t g_fake_ms = 1000;
@@ -124,7 +125,7 @@ int main() {
   printf("stages:\n");
   const WingStage stages[] = {WINGS_SWING_IN, WINGS_FAN_SPREAD, WINGS_FAN_FOLD, WINGS_SWING_OUT};
   for (WingStage s : stages) {
-    CHECK(actuators_wings(s, PHASE_IDLE), "stage %d starts", s);
+    CHECK(actuators_wings(s, STATE_IDLE), "stage %d starts", s);
     run_for(100);
     for (auto &w : want) {
       if (g_ch[w.ch] >= 0) CHECK(g_ch[w.ch] >= w.lo && g_ch[w.ch] <= w.hi, "stage %d LED%u at %d", s, w.ch, g_ch[w.ch]);
@@ -138,26 +139,26 @@ int main() {
   const uint8_t chs[] = {SERVO_WING_R, SERVO_WING_L, SERVO_WING_R_FAN, SERVO_WING_L_FAN};
   const int16_t wild_hi[] = {180, 180, 180, 180};
   const int16_t wild_lo[] = {0, 0, 0, 0};
-  CHECK(actuators_move_channels(ACT_GROUP_WINGS, PHASE_IDLE, chs, wild_hi, 4), "raw move starts");
+  CHECK(actuators_move_channels(ACT_GROUP_WINGS, STATE_IDLE, chs, wild_hi, 4), "raw move starts");
   run_for(200);
   for (int i = 0; i < 4; i++) CHECK(g_ch[chs[i]] == want[i].hi, "LED%u held to %d, at %d", chs[i], want[i].hi, g_ch[chs[i]]);
   settle();
-  CHECK(actuators_move_channels(ACT_GROUP_WINGS, PHASE_IDLE, chs, wild_lo, 4), "raw move starts");
+  CHECK(actuators_move_channels(ACT_GROUP_WINGS, STATE_IDLE, chs, wild_lo, 4), "raw move starts");
   run_for(200);
   for (int i = 0; i < 4; i++) CHECK(g_ch[chs[i]] == want[i].lo, "LED%u held to %d, at %d", chs[i], want[i].lo, g_ch[chs[i]]);
   settle();
   // and through actuators_move, as the console's `wing` and the bench sweep call it
   const int16_t two[] = {250, -40};
-  CHECK(actuators_move(ACT_GROUP_WINGS, PHASE_IDLE, two, 2), "actuators_move starts");
+  CHECK(actuators_move(ACT_GROUP_WINGS, STATE_IDLE, two, 2), "actuators_move starts");
   run_for(100);
   CHECK(g_ch[SERVO_WING_R] == want[0].hi && g_ch[SERVO_WING_L] == want[1].lo, "actuators_move clamped");
   settle();
 
   // 5. The assembly hold: fold then out with hold, every servo stays powered at its folded end.
   printf("hold:\n");
-  CHECK(actuators_wings(WINGS_FAN_FOLD, PHASE_IDLE, true), "fold with hold");
+  CHECK(actuators_wings(WINGS_FAN_FOLD, STATE_IDLE, true), "fold with hold");
   settle();
-  CHECK(actuators_wings(WINGS_SWING_OUT, PHASE_IDLE, true), "out with hold");
+  CHECK(actuators_wings(WINGS_SWING_OUT, STATE_IDLE, true), "out with hold");
   settle();
   run_for(60000);
   CHECK(actuators_wings_holding(), "holding");
@@ -166,34 +167,34 @@ int main() {
         "held at folded: %d %d %d %d", g_ch[SERVO_WING_R], g_ch[SERVO_WING_L], g_ch[SERVO_WING_R_FAN],
         g_ch[SERVO_WING_L_FAN]);
   const int16_t eye[] = {90, 90, 90, 90};
-  CHECK(!actuators_move(ACT_GROUP_EYE, PHASE_IDLE, eye, 4), "eye refused while wings held");
+  CHECK(!actuators_move(ACT_GROUP_EYE, STATE_IDLE, eye, 4), "eye refused while wings held");
   CHECK(g_ch[SERVO_WING_R] >= 0, "still held after the refused eye move");
   actuators_wings_release();
   CHECK(!actuators_wings_holding(), "release ends the hold");
   for (auto &w : want) CHECK(g_ch[w.ch] == -1, "LED%u limp after release", w.ch);
 
   // 6. The next wing command ends a hold: it moves, then goes limp.
-  actuators_wings(WINGS_FAN_FOLD, PHASE_IDLE, true);
+  actuators_wings(WINGS_FAN_FOLD, STATE_IDLE, true);
   settle();
   CHECK(actuators_wings_holding(), "held again");
-  CHECK(actuators_wings(WINGS_SWING_IN, PHASE_IDLE), "a plain stage starts");
+  CHECK(actuators_wings(WINGS_SWING_IN, STATE_IDLE), "a plain stage starts");
   CHECK(!actuators_wings_holding(), "a plain stage ends the hold");
   settle();
   for (auto &w : want) CHECK(g_ch[w.ch] == -1, "LED%u limp after the plain stage", w.ch);
-  actuators_wings(WINGS_SWING_OUT, PHASE_IDLE, true);
+  actuators_wings(WINGS_SWING_OUT, STATE_IDLE, true);
   settle();
-  CHECK(actuators_move(ACT_GROUP_WINGS, PHASE_IDLE, two, 2), "raw wing move starts");
+  CHECK(actuators_move(ACT_GROUP_WINGS, STATE_IDLE, two, 2), "raw wing move starts");
   CHECK(!actuators_wings_holding(), "a raw wing move ends the hold");
   settle();
 
-  // 7. A measuring phase refuses, and leaves a hold as it was. Releasing everything ends it.
-  actuators_wings(WINGS_SWING_OUT, PHASE_IDLE, true);
+  // 7. A measuring state refuses, and leaves a hold as it was. Releasing everything ends it.
+  actuators_wings(WINGS_SWING_OUT, STATE_IDLE, true);
   settle();
-  CHECK(!actuators_wings(WINGS_SWING_IN, PHASE_READING), "refused in a reading");
+  CHECK(!actuators_wings(WINGS_SWING_IN, STATE_READING), "refused in a reading");
   CHECK(actuators_wings_holding(), "a refused move keeps the hold");
   actuators_release_all();
   CHECK(!actuators_wings_holding(), "release_all ends the hold");
-  actuators_wings(WINGS_SWING_OUT, PHASE_IDLE, true);
+  actuators_wings(WINGS_SWING_OUT, STATE_IDLE, true);
   settle();
   actuators_reinit();
   CHECK(!actuators_wings_holding(), "a reinit ends the hold");
@@ -204,7 +205,7 @@ int main() {
   CHECK(SERVO_WING_R_FAN >= SERVO_PIN_FIRST && SERVO_WING_L_FAN >= SERVO_PIN_FIRST, "fans numbered as pin servos");
   CHECK(g_pca_misrouted == 0, "no pin servo call reached U22 so far (%d)", g_pca_misrouted);
   actuators_outputs_enable();  // the reinit above left them disabled, as a brownout would
-  actuators_wings(WINGS_FAN_FOLD, PHASE_IDLE, true);
+  actuators_wings(WINGS_FAN_FOLD, STATE_IDLE, true);
   settle();
   CHECK(g_ch[SERVO_WING_R_FAN] == WING_FAN_FOLDED_DEG[0] && g_ch[SERVO_WING_L_FAN] == WING_FAN_FOLDED_DEG[1],
         "fans pulse on their pins: %d %d", g_ch[SERVO_WING_R_FAN], g_ch[SERVO_WING_L_FAN]);
@@ -213,7 +214,7 @@ int main() {
   actuators_release_all();
   actuators_outputs_enable();
   // A fan start still pending when the kill lands must not fire afterwards.
-  CHECK(actuators_wings(WINGS_FAN_SPREAD, PHASE_IDLE), "spread starts");
+  CHECK(actuators_wings(WINGS_FAN_SPREAD, STATE_IDLE), "spread starts");
   actuators_outputs_disable();
   run_for(200);
   CHECK(g_ch[SERVO_WING_R_FAN] == -1 && g_ch[SERVO_WING_L_FAN] == -1, "no fan pulse after the kill: %d %d",
@@ -223,19 +224,19 @@ int main() {
   // VACT down: a held fan stops on the next tick, and no fan pulse starts.
   static bool s_rail = true;
   actuators_set_rail_query([]() { return s_rail; });
-  actuators_wings(WINGS_FAN_FOLD, PHASE_IDLE, true);
+  actuators_wings(WINGS_FAN_FOLD, STATE_IDLE, true);
   settle();
   CHECK(g_ch[SERVO_WING_R_FAN] >= 0, "held fan pulsing with the rail up");
   s_rail = false;
   run_for(5);
   CHECK(g_ch[SERVO_WING_R_FAN] == -1 && g_ch[SERVO_WING_L_FAN] == -1, "rail down stops the fan pins");
-  CHECK(actuators_wings(WINGS_FAN_SPREAD, PHASE_IDLE), "a fan move with the rail down is queued");
+  CHECK(actuators_wings(WINGS_FAN_SPREAD, STATE_IDLE), "a fan move with the rail down is queued");
   run_for(100);
   CHECK(g_ch[SERVO_WING_R_FAN] == -1 && g_ch[SERVO_WING_L_FAN] == -1, "but never pulses into a dead rail");
   settle();
   s_rail = true;
   actuators_set_rail_query(nullptr);
-  actuators_wings(WINGS_FAN_FOLD, PHASE_IDLE, true);
+  actuators_wings(WINGS_FAN_FOLD, STATE_IDLE, true);
   settle();
   actuators_reinit();
   CHECK(g_ch[SERVO_WING_R_FAN] == -1 && g_ch[SERVO_WING_L_FAN] == -1, "a reinit stops the fan pins");
@@ -246,52 +247,52 @@ int main() {
   g_pca_alive = false;
   CHECK(!actuators_reinit(), "the reinit reports U22 dead");
   actuators_outputs_enable();
-  CHECK(!actuators_wings(WINGS_FAN_SPREAD, PHASE_IDLE), "no fan move with U22 dead");
+  CHECK(!actuators_wings(WINGS_FAN_SPREAD, STATE_IDLE), "no fan move with U22 dead");
   run_for(100);
   CHECK(g_ch[SERVO_WING_R_FAN] == -1 && g_ch[SERVO_WING_L_FAN] == -1, "fan pins stay low with U22 dead");
   g_pca_alive = true;
   CHECK(actuators_reinit(), "U22 back");
   actuators_outputs_enable();
-  CHECK(actuators_wings(WINGS_FAN_FOLD, PHASE_IDLE), "moves again once U22 is back");
+  CHECK(actuators_wings(WINGS_FAN_FOLD, STATE_IDLE), "moves again once U22 is back");
   settle();
 
   // 10. U22 stops taking writes mid-session: the swing that failed is not followed by the fans.
   printf("U22 writes fail:\n");
   g_pca_writes_fail = true;
-  CHECK(actuators_wings(WINGS_SWING_IN, PHASE_IDLE), "swing in queued");
+  CHECK(actuators_wings(WINGS_SWING_IN, STATE_IDLE), "swing in queued");
   settle();
-  CHECK(!actuators_wings(WINGS_FAN_SPREAD, PHASE_IDLE), "no fan spread after a failed swing write");
+  CHECK(!actuators_wings(WINGS_FAN_SPREAD, STATE_IDLE), "no fan spread after a failed swing write");
   run_for(100);
   CHECK(g_ch[SERVO_WING_R_FAN] == -1 && g_ch[SERVO_WING_L_FAN] == -1, "fan pins stay low");
   g_pca_writes_fail = false;
   CHECK(actuators_reinit(), "a good reinit clears it");
   actuators_outputs_enable();
-  CHECK(actuators_wings(WINGS_FAN_FOLD, PHASE_IDLE), "moves again after the reinit");
+  CHECK(actuators_wings(WINGS_FAN_FOLD, STATE_IDLE), "moves again after the reinit");
   settle();
 
   // 11. The bench jog: one servo, raw angle (not clamped), held; one at a time; ended by a move, the kill, a
-  // timeout; refused outside phase idle.
+  // timeout; refused outside state idle.
   printf("jog:\n");
   actuators_outputs_enable();
   uint8_t fan = 0, look = 0;
   CHECK(actuators_jog_channel("fanr", &fan) && fan == SERVO_WING_R_FAN, "fanr is the right fan");
   CHECK(actuators_jog_channel("look", &look) && look == actuators_eye_channel(EYE_LOOK), "look is EYE_LOOK's plug");
   CHECK(actuators_jog_start_deg(fan) == WING_FAN_FOLDED_DEG[0], "a fan jog starts folded");
-  CHECK(actuators_jog(fan, 175, PHASE_IDLE), "jog starts");
+  CHECK(actuators_jog(fan, 175, STATE_IDLE), "jog starts");
   CHECK(g_ch[SERVO_WING_R_FAN] == 175, "not clamped to the limits: %d", g_ch[SERVO_WING_R_FAN]);
   run_for(5000);
   CHECK(g_ch[SERVO_WING_R_FAN] == 175 && actuators_jog_active(), "held");
-  CHECK(actuators_jog(look, 60, PHASE_IDLE), "a second servo");
+  CHECK(actuators_jog(look, 60, STATE_IDLE), "a second servo");
   CHECK(g_ch[SERVO_WING_R_FAN] == -1 && g_ch[look] == 60, "one at a time, the other group let go");
-  CHECK(!actuators_jog(look, 70, PHASE_READING), "refused in a reading");
+  CHECK(!actuators_jog(look, 70, STATE_READING), "refused in a reading");
   run_for(21000);
   CHECK(g_ch[look] == -1 && !actuators_jog_active(), "a forgotten jog lets go");
-  CHECK(actuators_jog(look, 80, PHASE_IDLE), "jog again");
+  CHECK(actuators_jog(look, 80, STATE_IDLE), "jog again");
   actuators_outputs_disable();
   CHECK(!actuators_jog_active(), "the hard kill ends the jog");
   actuators_outputs_enable();
-  CHECK(actuators_jog(fan, 100, PHASE_IDLE), "jog the fan");
-  CHECK(actuators_wings(WINGS_FAN_FOLD, PHASE_IDLE), "a real move");
+  CHECK(actuators_jog(fan, 100, STATE_IDLE), "jog the fan");
+  CHECK(actuators_wings(WINGS_FAN_FOLD, STATE_IDLE), "a real move");
   CHECK(!actuators_jog_active(), "a move ends the jog");
   settle();
 

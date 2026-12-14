@@ -13,12 +13,12 @@
 
 #include <crown_log.h>  // for BRINGUP_CONSOLE, which defaults to 0 there
 
-#include "phase.h"
+#include "crown_state.h"
 
 // ------------------------------------------------------- what the console shares with main
 //
 // main.cpp owns these. The console reports what answered at boot, and asks the state
-// machine to start or stop a reading; it never changes the phase itself.
+// machine to start or stop a reading; it never changes the state itself.
 
 // Which of the three addressable parts answered at boot.
 struct BringUp {

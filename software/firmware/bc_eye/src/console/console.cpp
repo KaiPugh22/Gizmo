@@ -3,10 +3,10 @@
 // Every command here is a way to exercise one part of the board by hand - the supply, the
 // front end, the IMU, the PCA9685, the panel - plus the reading itself end to end. The
 // rules they have to respect are not restated here: each command asks power.cpp,
-// actuators.cpp or phase.h and is refused if the answer is no, which is the same path the
+// actuators.cpp or crown_state.h and is refused if the answer is no, which is the same path the
 // application takes.
 
-#include "console.h"
+#include "console/console.h"
 
 #if BRINGUP_CONSOLE
 
@@ -14,12 +14,14 @@
 
 #include <crown_dsp.h>
 
-#include "actuators.h"
-#include "board_drivers.h"  // and through it the drivers, the pin map and crown_epd
+#include "mechanism/actuators.h"
+#include "board_pins.h"
+#include "sensors/eeg.h"
+#include "sensors/imu.h"
 #include "config.h"
-#include "cards_display.h"
-#include "power.h"
-#include "reading.h"
+#include "display/card_display.h"
+#include "power/power.h"
+#include "reading/reading.h"
 
 namespace {
 
@@ -27,7 +29,7 @@ char g_card_label[64] = "BC-EYE";
 // The bring-up card: what is on the board and what answered. Not the deck - that is
 // cards_display.h, drawn from a few hundred packed primitives rather than stored as
 // images. Only the console calls either of these so far, so the worn build still has
-// nothing that shows a card: that arrives with the reveal phase.
+// nothing that shows a card: that arrives with the reveal state.
 void draw_bringup_card() {
   Adafruit_GFX &gfx = epd_gfx();
   gfx.fillScreen(GxEPD_WHITE);
@@ -40,7 +42,7 @@ void draw_bringup_card() {
   gfx.printf("ADS1299 %s  IMU %s  PCA9685 %s", g_found.ads ? "ok" : "--",
              g_found.imu ? "ok" : "--", g_found.pca9685 ? "ok" : "--");
   gfx.setCursor(8, 44);
-  gfx.printf("V5 %lu mV  phase %s", (unsigned long)power_v5_mv(), phase_name(g_phase));
+  gfx.printf("V5 %lu mV  state %s", (unsigned long)power_v5_mv(), state_name(g_state));
   gfx.setCursor(8, 58);
   gfx.print("tarot crown - states, not thoughts");
 
@@ -180,8 +182,8 @@ void cmd_stream(const char *arg) {
     LOG("stream: no ADS1299");
     return;
   }
-  if (phase_is_measuring(g_phase) && power_actuators_enabled()) {
-    LOG("stream: ACT_EN is high in a measuring phase - refusing");
+  if (state_is_measuring(g_state) && power_actuators_enabled()) {
+    LOG("stream: ACT_EN is high in a measuring state - refusing");
     return;
   }
   // `stream 5 test` holds the internal square wave on for the run. Without it the MUX is
@@ -219,7 +221,7 @@ void cmd_stream(const char *arg) {
       }
       taken++;
     }
-    power_tick(g_phase, false);
+    power_tick(g_state, false);
     // loop() does not turn while this blocks, and ads_bias_supervise() does nothing
     // unless a stream is running - so without this call the two conditions are mutually
     // exclusive and the supervisor never runs during the only console command that
@@ -312,7 +314,7 @@ void cmd_noise(const char *arg) {
       }
       n++;
     }
-    power_tick(g_phase, false);
+    power_tick(g_state, false);
     // Deliberately no ads_bias_supervise() here: see ads_short_inputs_route().
   }
   ads_stop_stream();
@@ -397,7 +399,7 @@ void cmd_spectrum(const char *arg) {
       g_spec_buf[n++] = uv;
       sum += uv;
     }
-    power_tick(g_phase, false);
+    power_tick(g_state, false);
     ads_bias_supervise();  // a real montage on real inputs: supervise as normal
   }
   ads_stop_stream();
@@ -528,7 +530,7 @@ void cmd_raw(const char *arg) {
         skipped++;  // host is behind; drop the line rather than stall the board
       }
     }
-    power_tick(g_phase, false);
+    power_tick(g_state, false);
     ads_bias_supervise();  // pinned during a labelled capture, so this is a no-op then
   }
   ads_stop_stream();
@@ -692,7 +694,7 @@ void cmd_lead_off() {
 
 void cmd_imu() {
   ImuSample sample;
-  if (!board_imu_read(&sample)) {
+  if (!imu_read(&sample)) {
     LOG("imu: read failed");
     return;
   }
@@ -717,7 +719,7 @@ void cmd_move(ActGroup group, const char *args) {
     LOG("move: ACT_EN is low - `act on` first");
     return;
   }
-  if (!actuators_move(group, g_phase, angles, count)) {
+  if (!actuators_move(group, g_state, angles, count)) {
     LOG("move: refused");
     return;
   }
@@ -785,7 +787,7 @@ void cmd_eye(const char *args) {
   bool started;
   if (look || centre) {
     const EyePose pose = look ? actuators_eye_look_pose(x) : actuators_eye_rest_pose();
-    started = actuators_eye_pose(pose, g_phase);
+    started = actuators_eye_pose(pose, g_state);
     if (started) {
       LOG("eye: look %d, tilt %d, lids %d / %d (worn deg) = %d %d %d %d", pose.look, pose.tilt, pose.lid_r,
           pose.lid_l, actuators_eye_command(EYE_LOOK, pose.look), actuators_eye_command(EYE_TILT, pose.tilt),
@@ -793,7 +795,7 @@ void cmd_eye(const char *args) {
     }
   } else {
     const int16_t opening = open ? EYE_LID_GAZE_OPEN_DEG : (int16_t)-EYE_LID_SHUT_DEG;
-    started = actuators_eye_lids(opening, g_phase);
+    started = actuators_eye_lids(opening, g_state);
     if (started) {
       LOG("eye: lids %s, right %d left %d", open ? "open" : "shut", actuators_eye_command(EYE_LID_R, opening),
           actuators_eye_command(EYE_LID_L, opening));
@@ -807,7 +809,7 @@ void cmd_eye(const char *args) {
 void wait_for_motion() {
   while (actuators_motion_in_progress()) {
     actuators_tick();
-    power_tick(g_phase, true);
+    power_tick(g_state, true);
     delay(2);
   }
 }
@@ -824,7 +826,7 @@ void cmd_wing_limits() {
     const bool fan = (s.channel == SERVO_WING_R_FAN || s.channel == SERVO_WING_L_FAN);
     const uint8_t side = (s.channel == SERVO_WING_L || s.channel == SERVO_WING_L_FAN) ? 1 : 0;
     if (fan) {
-      // The fans are pin servos on J18 since 2026-12-14 (board_pin_servo_config), not U22 channels.
+      // The fans are pin servos on J18 since 2026-12-14 (fan_servo_config), not U22 channels.
       LOG("  %s %s  folded %3d  spread %3d (full %3d)  limits %3d..%3d", s.name,
           side ? "P0.03 J18.10" : "P0.02 J18.9 ", WING_FAN_FOLDED_DEG[side], actuators_wing_fan_spread_deg(side),
           WING_FAN_FULL_DEG[side], lo, hi);
@@ -841,7 +843,7 @@ void cmd_wing_limits() {
 void wings_to_rest(bool hold) {
   const WingStage order[] = {WINGS_FAN_FOLD, WINGS_SWING_OUT};
   for (WingStage stage : order) {
-    if (!actuators_wings(stage, g_phase, hold)) {
+    if (!actuators_wings(stage, g_state, hold)) {
       LOG("wings: refused");
       return;
     }
@@ -886,7 +888,7 @@ void cmd_wings(const char *args) {
     wings_to_rest(assemble);
     return;
   }
-  if (actuators_wings(stage, g_phase)) {
+  if (actuators_wings(stage, g_state)) {
     LOG("wings: started");
   } else {
     LOG("wings: refused");
@@ -900,7 +902,7 @@ void cmd_wings(const char *args) {
 // `eye assemble` sweeps the eye once and then holds it at the rest pose, the angle the
 // horns go on at; `sweep off` stops either and brings the rail down. Everything goes
 // through power_actuators_enable() and actuators_move(), so the boot hold-off, the V5
-// floor and the phase rules still apply, and nothing moves outside IDLE.
+// floor and the state rules still apply, and nothing moves outside IDLE.
 //
 // On a charger or the power bank there is no laptop to type into. Build with
 // BENCH_SWEEP_AT_BOOT set to a SweepMode number and the sweep starts from boot instead:
@@ -947,21 +949,21 @@ void move_group_to_end(ActGroup group, bool high_end) {
   actuators_group_servos(group, &count);
   int16_t angles[8];
   for (uint8_t i = 0; i < count && i < 8; i++) angles[i] = high_end ? 180 : 0;
-  actuators_move(group, g_phase, angles, count);
+  actuators_move(group, g_state, angles, count);
 }
 
 // Called every loop pass from console_tick(). Does nothing unless a sweep is running.
 void sweep_tick() {
   if (g_sweep == SWEEP_OFF || (int32_t)(millis() - g_sweep_next_ms) < 0) return;
-  if (g_phase != PHASE_IDLE) {
+  if (g_state != STATE_IDLE) {
     g_sweep = SWEEP_OFF;  // a reading has started: it brought the rail down itself
-    LOG("sweep: stopped - the crown is in %s", phase_name(g_phase));
+    LOG("sweep: stopped - the crown is in %s", state_name(g_state));
     return;
   }
   if (power_fault() != POWER_FAULT_NONE) return;
   if (actuators_motion_in_progress()) return;  // each step waits for the last to finish
   if (!power_actuators_enabled()) {
-    if (!power_actuators_enable(g_phase)) {
+    if (!power_actuators_enable(g_state)) {
       g_sweep_next_ms = millis() + 500;  // V5 has not settled yet: try again shortly
       return;
     }
@@ -974,7 +976,7 @@ void sweep_tick() {
       g_sweep_step++;
       g_sweep_next_ms = millis() + SWEEP_STEP_MS;
     } else {  // then the rest pose, re-sent so the servos stay stiff while horns go on
-      if (actuators_eye_pose(actuators_eye_rest_pose(), g_phase) && g_sweep_step == 2) {
+      if (actuators_eye_pose(actuators_eye_rest_pose(), g_state) && g_sweep_step == 2) {
         LOG("sweep: eye at its assembly angles (rest pose), held");
         g_sweep_step = 3;
       }
@@ -1012,10 +1014,10 @@ void cmd_stone(const char *args) {
     return;
   }
   static const StoneId IDS[] = {STONE_WANDS, STONE_CUPS, STONE_SWORDS, STONE_PENTACLES};
-  if (!actuators_stone(IDS[which - 1], on, g_phase)) {
-    LOG("stone: refused (ACT_EN %s, OE %s, phase %s)",
+  if (!actuators_stone(IDS[which - 1], on, g_state)) {
+    LOG("stone: refused (ACT_EN %s, OE %s, state %s)",
         power_actuators_enabled() ? "high" : "low",
-        actuators_outputs_enabled() ? "on" : "off", phase_name(g_phase));
+        actuators_outputs_enabled() ? "on" : "off", state_name(g_state));
     return;
   }
   LOG("stone %d %s", which, on ? "on" : "off");
@@ -1076,14 +1078,14 @@ void epd_bb_reg(uint8_t reg, uint8_t n, uint32_t pull, uint8_t *out) {
 }  // namespace
 
 void cmd_epd_probe(bool swap) {
-  if (g_phase != PHASE_IDLE) {
-    LOG("epd probe: only in phase idle");
+  if (g_state != STATE_IDLE) {
+    LOG("epd probe: only in state idle");
     return;
   }
   g_bb_sck = swap ? PIN_EPD_MOSI : PIN_EPD_SCK;
   g_bb_sda = swap ? PIN_EPD_SCK : PIN_EPD_MOSI;
   LOG("epd probe: clock on J5.%d, data on J5.%d%s", swap ? 3 : 4, swap ? 4 : 3, swap ? " (SWAPPED)" : "");
-  board_epd_spi.end();  // hand the pins back to GPIO
+  panel_spi.end();  // hand the pins back to GPIO
   pinMode(PIN_EPD_SCK, OUTPUT);
   digitalWrite(PIN_EPD_SCK, LOW);
   pinMode(PIN_EPD_MOSI, OUTPUT);
@@ -1163,11 +1165,11 @@ void cmd_epd_probe(bool swap) {
 // `epd swap on|off` - the panel's clock and data exchanged on the real SPI, for every refresh after it (until a
 // reboot). For a cable that crosses J5 pins 3 and 4 (2026-12-14, the panel sealed in). Bench only.
 void cmd_epd_swap(bool on) {
-  board_epd_spi.end();
+  panel_spi.end();
   if (on) {
-    board_epd_spi.setPins(PIN_SPI_EPD_MISO_PARK, PIN_SPI_EPD_MOSI, PIN_SPI_EPD_SCK);
+    panel_spi.setPins(PIN_SPI_EPD_MISO_PARK, PIN_SPI_EPD_MOSI, PIN_SPI_EPD_SCK);
   } else {
-    board_epd_spi.setPins(PIN_SPI_EPD_MISO_PARK, PIN_SPI_EPD_SCK, PIN_SPI_EPD_MOSI);
+    panel_spi.setPins(PIN_SPI_EPD_MISO_PARK, PIN_SPI_EPD_SCK, PIN_SPI_EPD_MOSI);
   }
   LOG("epd swap: %s - clock on J5.%d, data on J5.%d, until a reboot", on ? "ON" : "off", on ? 3 : 4, on ? 4 : 3);
 }
@@ -1222,7 +1224,7 @@ void cmd_jog(const char *args) {
     LOG("jog: no servo called %s", name);
     return;
   }
-  actuators_jog(ch, (int16_t)deg, g_phase);
+  actuators_jog(ch, (int16_t)deg, g_state);
 }
 
 void cmd_card(const char *arg) {
@@ -1235,11 +1237,11 @@ void cmd_card(const char *arg) {
     LOG("card: something is moving - waiting for it to stop");
     while (actuators_motion_in_progress()) {
       actuators_tick();
-      power_tick(g_phase, true);
+      power_tick(g_state, true);
     }
   }
   LOG("card: refreshing, this takes about 33 s");
-  if (!epd_show(phase_may_refresh_panel(g_phase), draw_bringup_card)) {
+  if (!epd_show(state_may_refresh_panel(g_state), draw_bringup_card)) {
     LOG("card: refresh did not happen");
   }
 }
@@ -1330,7 +1332,7 @@ void cmd_deal(const char *arg) {
     LOG("deal: something is moving - waiting for it to stop");
     while (actuators_motion_in_progress()) {
       actuators_tick();
-      power_tick(g_phase, true);
+      power_tick(g_state, true);
     }
   }
   if (g_deal.major)
@@ -1338,7 +1340,7 @@ void cmd_deal(const char *arg) {
   else
     LOG("deal: %s rank %u, refreshing - about 33 s", dsp::SUIT_TITLES[g_deal.suit],
         (unsigned)g_deal.rank);
-  if (!epd_show(phase_may_refresh_panel(g_phase), draw_deal)) {
+  if (!epd_show(state_may_refresh_panel(g_state), draw_deal)) {
     LOG("deal: refresh did not happen");
   }
 }
@@ -1347,7 +1349,7 @@ void cmd_status() {
   const ReadingStatus &st = reading_status();
   LOG("session: %s | %.1f s elapsed%s | clean %u of %u | contact share %.0f%% | "
       "quality %.2f | missed %lu samples",
-      phase_name(g_phase), (double)st.elapsed_s,
+      state_name(g_state), (double)st.elapsed_s,
       st.remaining_s > 0.0f ? "" : " (over)", (unsigned)st.clean_windows,
       (unsigned)st.total_windows, (double)(st.clean_share * 100.0f), (double)st.quality,
       (unsigned long)st.missed_samples);
@@ -1480,7 +1482,7 @@ void handle_line(char *line) {
   else if (!strcmp(line, "imu")) cmd_imu();
   else if (!strcmp(line, "act")) {
     if (strstr(arg, "on")) {
-      LOG("act: %s", power_actuators_enable(g_phase) ? "ACT_EN high" : "refused");
+      LOG("act: %s", power_actuators_enable(g_state) ? "ACT_EN high" : "refused");
     } else {
       if (!actuators_motion_in_progress()) {
         actuators_wings_release();  // a hold ends with the rail, so it cannot come back on by itself

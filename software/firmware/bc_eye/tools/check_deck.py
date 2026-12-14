@@ -1,7 +1,7 @@
 # SCons pre-script: refuse to build on a stale deck header.
 #
 # software/crown/cards/deck.json is the deck of record - the order of the suits, the names, and
-# what each card is drawn as. lib/crown_dsp/src/dsp_deck_tables.h and src/deck_map.h are
+# what each card is drawn as. lib/crown_dsp/src/dsp_deck_tables.h is
 # generated from it. A stale one means the board names a card from one deck and draws it
 # from another, which is the failure that looks like working firmware.
 import subprocess

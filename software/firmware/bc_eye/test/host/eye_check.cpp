@@ -7,8 +7,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "actuators.h"
-#include "board_drivers.h"
+#include "mechanism/actuators.h"
+#include "mechanism/pca9685.h"
+#include <pin_servo.h>
 #include "config.h"
 
 uint32_t g_fake_ms = 1000;
@@ -215,7 +216,7 @@ int main() {
                                       actuators_eye_command(EYE_TILT, np.pose.tilt),
                                       actuators_eye_command(EYE_LID_R, np.pose.lid_r),
                                       actuators_eye_command(EYE_LID_L, np.pose.lid_l)};
-    CHECK(actuators_eye_pose(np.pose, PHASE_IDLE), "%s starts", np.name);
+    CHECK(actuators_eye_pose(np.pose, STATE_IDLE), "%s starts", np.name);
     CHECK(g_ch[actuators_eye_channel(EYE_LID_R)] == want[EYE_LID_R] &&
               g_ch[actuators_eye_channel(EYE_LID_L)] == want[EYE_LID_L],
           "%s: the lids start first", np.name);
@@ -233,7 +234,7 @@ int main() {
   }
   // Every look from -1 to +1 in 0.05 steps, through the move.
   for (int i = -20; i <= 20; i++) {
-    CHECK(actuators_eye_look((float)i / 20.0f, PHASE_IDLE), "look %d/20 starts", i);
+    CHECK(actuators_eye_look((float)i / 20.0f, STATE_IDLE), "look %d/20 starts", i);
     run_for(100);
     check_inside("look sweep");
     CHECK(g_ch[actuators_eye_channel(EYE_LID_R)] == actuators_eye_command(EYE_LID_R, EYE_LID_GAZE_OPEN_DEG) &&
@@ -242,7 +243,7 @@ int main() {
     settle();
   }
   // Lids only: open and shut move the two lids and nothing else.
-  CHECK(actuators_eye_lids(-EYE_LID_SHUT_DEG, PHASE_IDLE), "shut starts");
+  CHECK(actuators_eye_lids(-EYE_LID_SHUT_DEG, STATE_IDLE), "shut starts");
   run_for(10);
   CHECK(g_ch[actuators_eye_channel(EYE_LID_R)] == actuators_eye_command(EYE_LID_R, -EYE_LID_SHUT_DEG) &&
             g_ch[actuators_eye_channel(EYE_LID_L)] == actuators_eye_command(EYE_LID_L, -EYE_LID_SHUT_DEG),
@@ -253,7 +254,7 @@ int main() {
          g_ch[actuators_eye_channel(EYE_LID_L)]);
   check_inside("shut");
   settle();
-  CHECK(actuators_eye_lids(EYE_LID_GAZE_OPEN_DEG, PHASE_IDLE), "open starts");
+  CHECK(actuators_eye_lids(EYE_LID_GAZE_OPEN_DEG, STATE_IDLE), "open starts");
   run_for(10);
   check_inside("open");
   settle();
@@ -266,7 +267,7 @@ int main() {
   const int16_t wild[][4] = {{0, 0, 0, 0}, {180, 180, 180, 180}, {250, -40, 250, -40}, {30, 150, 30, 150},
                              {120, 60, 120, 60}};  // the last two: the old bench sweep and the old reveal
   for (auto &w : wild) {
-    CHECK(actuators_move(ACT_GROUP_EYE, PHASE_IDLE, w, 4), "raw move starts");
+    CHECK(actuators_move(ACT_GROUP_EYE, STATE_IDLE, w, 4), "raw move starts");
     run_for(100);
     for (int i = 0; i < 4; i++) {
       EyeRole r;
@@ -281,59 +282,59 @@ int main() {
   for (int i = 0; i < 4; i++) {
     const uint8_t one[1] = {eye[i]};
     const int16_t far[1] = {(int16_t)(i % 2 ? -500 : 500)};
-    CHECK(actuators_move_channels(ACT_GROUP_EYE, PHASE_IDLE, one, far, 1), "one channel starts");
+    CHECK(actuators_move_channels(ACT_GROUP_EYE, STATE_IDLE, one, far, 1), "one channel starts");
     run_for(10);
     check_inside("one channel");
     settle();
   }
-  CHECK(actuators_eye_pose(EyePose{90, -90, 90, -90}, PHASE_IDLE), "wild pose starts");
+  CHECK(actuators_eye_pose(EyePose{90, -90, 90, -90}, STATE_IDLE), "wild pose starts");
   run_for(100);
   check_inside("wild pose");
   CHECK(g_ch[actuators_eye_channel(EYE_LOOK)] == actuators_eye_command(EYE_LOOK, EYE_LOOK_MAX_DEG),
         "a wild look is held at its limit");
   settle();
-  CHECK(actuators_eye_lids(90, PHASE_IDLE), "wild open starts");
+  CHECK(actuators_eye_lids(90, STATE_IDLE), "wild open starts");
   run_for(10);
   check_inside("lids far open");
   CHECK(g_ch[actuators_eye_channel(EYE_LID_R)] == actuators_eye_command(EYE_LID_R, EYE_LID_PAST_OPEN_MAX_DEG),
         "lids held at the open limit");
   settle();
-  CHECK(actuators_eye_lids(-90, PHASE_IDLE), "wild shut starts");
+  CHECK(actuators_eye_lids(-90, STATE_IDLE), "wild shut starts");
   run_for(10);
   check_inside("lids far shut");
   settle();
   for (float x : {-5.0f, 5.0f}) {
-    CHECK(actuators_eye_look(x, PHASE_IDLE), "look %.0f starts", x);
+    CHECK(actuators_eye_look(x, STATE_IDLE), "look %.0f starts", x);
     run_for(100);
     CHECK(abs(worn_of(EYE_LOOK, g_ch[actuators_eye_channel(EYE_LOOK)])) == EYE_LOOK_GAZE_DEG, "look %.0f held to +-1", x);
     settle();
   }
 
-  // 7. The rules: wings and eye never together, two eye starts a frame, a measuring phase refuses, a channel that is
+  // 7. The rules: wings and eye never together, two eye starts a frame, a measuring state refuses, a channel that is
   // not an eye servo is refused in an eye move.
   printf("rules:\n");
-  CHECK(actuators_wings(WINGS_SWING_OUT, PHASE_IDLE), "a wing stage starts");
-  CHECK(!actuators_eye_look(0.5f, PHASE_IDLE), "the eye waits for the wings");
+  CHECK(actuators_wings(WINGS_SWING_OUT, STATE_IDLE), "a wing stage starts");
+  CHECK(!actuators_eye_look(0.5f, STATE_IDLE), "the eye waits for the wings");
   settle();
-  CHECK(actuators_wings(WINGS_FAN_FOLD, PHASE_IDLE, true), "wings held");
+  CHECK(actuators_wings(WINGS_FAN_FOLD, STATE_IDLE, true), "wings held");
   settle();
-  CHECK(!actuators_eye_pose(rest, PHASE_IDLE), "no eye move while the wings are held");
+  CHECK(!actuators_eye_pose(rest, STATE_IDLE), "no eye move while the wings are held");
   actuators_wings_release();
-  CHECK(actuators_eye_pose(rest, PHASE_IDLE), "eye moves once the wings are released");
-  CHECK(!actuators_wings(WINGS_SWING_IN, PHASE_IDLE), "the wings wait for the eye");
+  CHECK(actuators_eye_pose(rest, STATE_IDLE), "eye moves once the wings are released");
+  CHECK(!actuators_wings(WINGS_SWING_IN, STATE_IDLE), "the wings wait for the eye");
   settle();
-  for (Phase ph : {PHASE_CONTACT, PHASE_BASELINE, PHASE_READING, PHASE_FAULT}) {
-    CHECK(!actuators_eye_look(0.0f, ph), "refused in phase %s", phase_name(ph));
-    CHECK(!actuators_eye_lids(0, ph), "lids refused in phase %s", phase_name(ph));
+  for (CrownState ph : {STATE_CONTACT, STATE_BASELINE, STATE_READING, STATE_FAULT}) {
+    CHECK(!actuators_eye_look(0.0f, ph), "refused in state %s", state_name(ph));
+    CHECK(!actuators_eye_lids(0, ph), "lids refused in state %s", state_name(ph));
   }
-  CHECK(actuators_eye_look(0.0f, PHASE_REVEAL), "the reveal may move the eye");
+  CHECK(actuators_eye_look(0.0f, STATE_REVEAL), "the reveal may move the eye");
   settle();
   const uint8_t stray[2] = {actuators_eye_channel(EYE_LOOK), (uint8_t)SERVO_WING_R};
   const int16_t stray_a[2] = {90, 90};
-  CHECK(!actuators_move_channels(ACT_GROUP_EYE, PHASE_IDLE, stray, stray_a, 2), "a wing channel in an eye move");
+  CHECK(!actuators_move_channels(ACT_GROUP_EYE, STATE_IDLE, stray, stray_a, 2), "a wing channel in an eye move");
   CHECK(!actuators_motion_in_progress(), "the refused move left nothing running");
   g_oe = false;
-  CHECK(!actuators_eye_look(0.0f, PHASE_IDLE), "refused with the outputs off");
+  CHECK(!actuators_eye_look(0.0f, STATE_IDLE), "refused with the outputs off");
   g_oe = true;
 
   printf(g_fail ? "eye_check: %d FAILED\n" : "eye_check: all passed\n", g_fail);

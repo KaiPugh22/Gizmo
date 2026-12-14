@@ -11,10 +11,10 @@
 //
 // HOW THE CODE IS SPLIT UP
 //   main.cpp        this file: the boot order, the state machine, the main loop
-//   reading.cpp     what happens inside each phase of a reading
+//   reading.cpp     what happens inside each state of a reading
 //   actuators.cpp   which servo or stone is which, and when anything may move
 //   power.cpp       the 5 V supply: the actuator rail switch, sag and brownout guards
-//   phase.h         the phases, and what each one allows (the "quiet rules")
+//   crown_state.h         the states, and what each one allows (the "quiet rules")
 //   board_drivers   this board's parts: IMU, PCA9685 servo driver, panel, ADS1299
 //   config.h        every tunable number in one place
 //   console.cpp     the bench console - only in the debug build
@@ -30,24 +30,26 @@
 //   READING   measure again, eyes closed, until sealed (timer, or a double blink)
 //   REVEAL    show the card and move the mechanism
 //   FAULT     the supply failed: everything stays off until the power is cycled
-// While a phase is measuring, nothing may move or refresh, because the motors and the
-// panel are electrically noisy next to the EEG front end (phase.h).
+// While a state is measuring, nothing may move or refresh, because the motors and the
+// panel are electrically noisy next to the EEG front end (crown_state.h).
 
 #include <Arduino.h>
 
 #include <crown_log.h>
 
-#include "actuators.h"
-#include "board_drivers.h"
+#include "mechanism/actuators.h"
+#include "display/card_display.h"
+#include "sensors/eeg.h"
+#include "sensors/imu.h"
 #include "board_pins.h"
 #include "config.h"
-#include "console.h"
-#include "phase.h"
-#include "power.h"
-#include "reading.h"
+#include "console/console.h"
+#include "crown_state.h"
+#include "power/power.h"
+#include "reading/reading.h"
 
-// The crown's current phase (declared in phase.h). Only set_phase() below changes it.
-Phase g_phase = PHASE_IDLE;
+// The crown's current state (declared in crown_state.h). Only set_state() below changes it.
+CrownState g_state = STATE_IDLE;
 // Which parts answered at boot (declared in console.h).
 BringUp g_found;
 
@@ -62,7 +64,7 @@ namespace {
 //          the processor - the e-ink panel's refresh blocks for tens of seconds.
 // Inputs:  none.  Outputs: none.  Called by the panel driver while it waits.
 void epd_busy_tick() {
-  power_tick(g_phase, actuators_motion_in_progress());
+  power_tick(g_state, actuators_motion_in_progress());
   actuators_tick();
 }
 
@@ -71,7 +73,7 @@ void epd_busy_tick() {
 void wait_for_motion() {
   while (actuators_motion_in_progress()) {
     actuators_tick();
-    power_tick(g_phase, true);
+    power_tick(g_state, true);
     delay(2);
   }
 }
@@ -97,15 +99,15 @@ void start_parts() {
   }
 
   // 3. The IMU, on the same I2C bus.
-  g_found.imu = board_imu_begin();
+  g_found.imu = imu_begin();
 
   // 4. The e-ink panel's SPI bus. The panel itself stays in reset until it is used.
-  epd_begin(board_epd_config());
+  epd_begin(panel_config());
   epd_set_busy_callback(epd_busy_tick);
 
   // 5. The ADS1299 EEG front end. Takes over three seconds (its internal reference has
   //    to charge), which conveniently overlaps the actuator hold-off in step 7.
-  const AdsResult ads = ads_begin(board_ads1299_config());
+  const AdsResult ads = ads_begin(eeg_config());
   g_found.ads = (ads == ADS_OK);
   if (!g_found.ads) {
     LOG("boot: ADS1299 failed: %s", ads_result_name(ads));
@@ -124,7 +126,7 @@ void start_parts() {
 bool wait_for_steady_supply() {
   const uint32_t deadline = millis() + ACT_BOOT_HOLDOFF_MS + 2000;
   while (!power_actuators_allowed() && millis() < deadline) {
-    power_tick(g_phase, false);
+    power_tick(g_state, false);
     delay(10);
   }
   if (!power_actuators_allowed()) {
@@ -141,15 +143,15 @@ bool wait_for_steady_supply() {
 void home_mechanism() {
   // The wings close in their safe order: fans fold first, then the wings swing out.
   LOG("boot: homing the wings");
-  actuators_wings(WINGS_FAN_FOLD, g_phase);
+  actuators_wings(WINGS_FAN_FOLD, g_state);
   wait_for_motion();
-  actuators_wings(WINGS_SWING_OUT, g_phase);
+  actuators_wings(WINGS_SWING_OUT, g_state);
   wait_for_motion();
 
   // Then the eye - never at the same time as the wings: centred, lids open.
   // docs/eye-orientation.md, "Poses".
   LOG("boot: homing the eye");
-  actuators_eye_pose(actuators_eye_rest_pose(), g_phase);
+  actuators_eye_pose(actuators_eye_rest_pose(), g_state);
   wait_for_motion();
 }
 
@@ -164,7 +166,7 @@ void boot_sequence() {
 
   // Actuator rail on (and wait for its soft-start), then the PCA9685's outputs. Every
   // channel is already OFF, so nothing moves until it is told to.
-  if (!power_actuators_enable(g_phase)) {
+  if (!power_actuators_enable(g_state)) {
     return;
   }
   actuators_outputs_enable();
@@ -183,20 +185,20 @@ uint32_t g_next_start_ms = 0;          // worn build: when IDLE may start the ne
 bool g_start_requested = false;        // debug build: the console asked to `read`
 const char *g_stop_reason = nullptr;   // debug build: the console asked to `stop`
 
-// Purpose: the ONE place the phase changes, so every change is logged.
-// Inputs:  the new phase.  Outputs: g_phase.
-void set_phase(Phase next) {
-  LOG("phase: %s -> %s", phase_name(g_phase), phase_name(next));
-  g_phase = next;
+// Purpose: the ONE place the state changes, so every change is logged.
+// Inputs:  the new state.  Outputs: g_state.
+void set_state(CrownState next) {
+  LOG("state: %s -> %s", state_name(g_state), state_name(next));
+  g_state = next;
 }
 
 // Purpose: end a reading, well or badly, and decide when the next one may start.
-// Inputs:  whether a card was shown.  Outputs: g_phase = IDLE, g_next_start_ms.
+// Inputs:  whether a card was shown.  Outputs: g_state = IDLE, g_next_start_ms.
 void finish_reading(bool got_a_card) {
   // After a card, rest so the claim screen can be read; after a failure (nobody wearing
   // the crown, poor contact), try again soon.
   g_next_start_ms = millis() + (got_a_card ? READING_REST_MS : READING_RETRY_MS);
-  set_phase(PHASE_IDLE);
+  set_state(STATE_IDLE);
 }
 
 // Purpose: decide whether IDLE should start a reading now.
@@ -212,15 +214,15 @@ bool start_wanted() {
 #endif
 }
 
-// Purpose: run one step of the current phase and move to the next phase when it is done.
-// Inputs:  g_phase, and any console request.  Outputs: g_phase (through set_phase()).
+// Purpose: run one step of the current state and move to the next state when it is done.
+// Inputs:  g_state, and any console request.  Outputs: g_state (through set_state()).
 //
-// Each phase's work is a step function in reading.cpp, called once per loop pass. It
-// returns STEP_RUNNING (stay in this phase), STEP_DONE (go on to the next phase) or
+// Each state's work is a step function in reading.cpp, called once per loop pass. It
+// returns STEP_RUNNING (stay in this state), STEP_DONE (go on to the next state) or
 // STEP_FAILED (the reason is logged, everything is off: back to IDLE).
 void run_state_machine() {
   if (g_stop_reason != nullptr) {
-    if (g_phase != PHASE_IDLE && g_phase != PHASE_FAULT) {
+    if (g_state != STATE_IDLE && g_state != STATE_FAULT) {
       reading_stop(g_stop_reason);
       finish_reading(false);
     }
@@ -228,52 +230,52 @@ void run_state_machine() {
   }
 
   StepResult result = STEP_RUNNING;
-  switch (g_phase) {
-    case PHASE_IDLE:
+  switch (g_state) {
+    case STATE_IDLE:
       if (start_wanted()) {
         if (reading_enter_contact()) {
-          set_phase(PHASE_CONTACT);
+          set_state(STATE_CONTACT);
         } else {
           finish_reading(false);
         }
       }
       return;
 
-    case PHASE_CONTACT:
+    case STATE_CONTACT:
       result = reading_contact_step();
       if (result == STEP_DONE) {
         reading_enter_baseline();
-        set_phase(PHASE_BASELINE);
+        set_state(STATE_BASELINE);
       }
       break;
 
-    case PHASE_BASELINE:
+    case STATE_BASELINE:
       result = reading_baseline_step();
       if (result == STEP_DONE) {
         reading_enter_measure();
-        set_phase(PHASE_READING);
+        set_state(STATE_READING);
       }
       break;
 
-    case PHASE_READING:
+    case STATE_READING:
       result = reading_measure_step();
       if (result == STEP_DONE) {
         if (reading_enter_reveal()) {  // choose the card
-          set_phase(PHASE_REVEAL);
+          set_state(STATE_REVEAL);
         } else {
           result = STEP_FAILED;  // no clean data to choose a card from
         }
       }
       break;
 
-    case PHASE_REVEAL:
+    case STATE_REVEAL:
       result = reading_reveal_step();
       if (result == STEP_DONE) {
         finish_reading(true);
       }
       break;
 
-    case PHASE_FAULT:
+    case STATE_FAULT:
       return;  // terminal: the actuators stay dead until a power cycle
   }
 
@@ -289,8 +291,8 @@ void run_state_machine() {
 // Purpose: the console's `read`. Inputs: none.
 // Outputs: true if a reading will start on the next loop pass.
 bool request_reading_start() {
-  if (g_phase != PHASE_IDLE) {
-    LOG("read: not now - the crown is in %s", phase_name(g_phase));
+  if (g_state != STATE_IDLE) {
+    LOG("read: not now - the crown is in %s", state_name(g_state));
     return false;
   }
   g_start_requested = true;
@@ -317,7 +319,7 @@ void setup() {
 void loop() {
   // 1. Watch the supply and advance any servo moves. Wings held for assembly draw current
   //    without moving, so they are judged like a move (docs/wings-assembly.md).
-  power_tick(g_phase, actuators_motion_in_progress() || actuators_jog_active() ||
+  power_tick(g_state, actuators_motion_in_progress() || actuators_jog_active() ||
                           (actuators_wings_holding() && actuators_outputs_enabled()));
   actuators_tick();
 
@@ -337,12 +339,12 @@ void loop() {
   }
 
   // 5. A latched supply fault ends whatever was running and holds the crown in FAULT.
-  if (power_fault() != POWER_FAULT_NONE && g_phase != PHASE_FAULT) {
+  if (power_fault() != POWER_FAULT_NONE && g_state != STATE_FAULT) {
     LOG("fault: %s - actuators latched off", power_fault_name(power_fault()));
-    if (g_phase != PHASE_IDLE) {
+    if (g_state != STATE_IDLE) {
       reading_stop("supply fault");
     }
-    set_phase(PHASE_FAULT);
+    set_state(STATE_FAULT);
   }
 
   // 6. Let the supply's idle cut-out go once it has recovered, then the bench console

@@ -1,4 +1,4 @@
-#include "power.h"
+#include "power/power.h"
 
 #include <Arduino.h>
 
@@ -145,9 +145,9 @@ bool power_actuators_allowed() {
   return g_steady_since_ms != 0 && (millis() - g_steady_since_ms) >= ACT_BOOT_STEADY_MS;
 }
 
-bool power_actuators_enable(Phase phase) {
-  if (!phase_may_drive_actuators(phase)) {
-    LOG("power: refused ACT_EN in phase %s", phase_name(phase));
+bool power_actuators_enable(CrownState state) {
+  if (!state_may_drive_actuators(state)) {
+    LOG("power: refused ACT_EN in state %s", state_name(state));
     return false;
   }
   if (!power_actuators_allowed()) {
@@ -214,7 +214,7 @@ const char *power_fault_name(PowerFault fault) {
   return "?";
 }
 
-void power_tick(Phase phase, bool motion_in_progress) {
+void power_tick(CrownState state, bool motion_in_progress) {
   const uint32_t now = millis();
   const uint32_t v5 = read_v5_once();
   if (v5 < g_v5_min_mv) {

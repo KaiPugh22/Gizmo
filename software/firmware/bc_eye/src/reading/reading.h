@@ -1,6 +1,6 @@
 // The reading session: contact, baseline, reading, seal, reveal.
 //
-// A port of software/crown/session.py onto the board, driving crown_dsp. The five phases and every
+// A port of software/crown/session.py onto the board, driving crown_dsp. The five states and every
 // threshold in them come from config.yaml through dsp_params.h; what is added here is the
 // hardware's own order of events - the front end's settling time, the actuator rail
 // coming up only for the reveal, and the panel refreshing only once nothing is moving.
@@ -14,19 +14,19 @@
 #include <stdint.h>
 
 #include <crown_dsp.h>
-#include "phase.h"
+#include "crown_state.h"
 
-// What one step of a phase reports back to the state machine in main.cpp.
+// What one step of a state reports back to the state machine in main.cpp.
 enum StepResult : uint8_t {
-  STEP_RUNNING = 0,  // stay in this phase and call the step again next loop pass
-  STEP_DONE,         // this phase has finished: move on to the next one
+  STEP_RUNNING = 0,  // stay in this state and call the step again next loop pass
+  STEP_DONE,         // this state has finished: move on to the next one
   STEP_FAILED,       // the reading cannot go on; the reason is already logged and the
                      // actuators are already quiet, so the crown can go back to idle
 };
 
 // Numbers about the session so far, for the console's `status` command.
 struct ReadingStatus {
-  float elapsed_s = 0.0f;    // in the current phase
+  float elapsed_s = 0.0f;    // in the current state
   float remaining_s = 0.0f;  // ...and what is left of it, where it is bounded
   float clean_share = 0.0f;  // the contact gate's rolling share of usable windows
   uint16_t clean_windows = 0;
@@ -44,12 +44,12 @@ struct ReadingStatus {
 // which would otherwise give plausible, wrong numbers.
 bool reading_begin();
 
-// ---------------------------------------------------------------- one function per phase
+// ---------------------------------------------------------------- one function per state
 //
-// main.cpp owns the phase (g_phase) and is the only place it changes. For each phase it
+// main.cpp owns the state (g_state) and is the only place it changes. For each state it
 // calls the matching reading_*_step() once per loop pass; when a step returns STEP_DONE
-// it calls the next phase's reading_enter_*() and then moves the phase on. Nothing in
-// reading.cpp changes the phase itself.
+// it calls the next state's reading_enter_*() and then moves the state on. Nothing in
+// reading.cpp changes the state itself.
 //
 //   IDLE --enter_contact--> CONTACT --enter_baseline--> BASELINE --enter_measure-->
 //   READING --enter_reveal--> REVEAL --> IDLE         (any STEP_FAILED --> IDLE)
@@ -85,11 +85,11 @@ bool reading_enter_reveal();
 // the claim is on the panel and everything is powered down.
 StepResult reading_reveal_step();
 
-// Stop the session now, from any phase, and say why. Brings the actuators down in the
-// right order first. The caller (main.cpp) then returns the phase to IDLE or FAULT.
+// Stop the session now, from any state, and say why. Brings the actuators down in the
+// right order first. The caller (main.cpp) then returns the state to IDLE or FAULT.
 void reading_stop(const char *why);
 
-// Ask for the reading to be sealed early. Only accepted in the READING phase and after
+// Ask for the reading to be sealed early. Only accepted in the READING state and after
 // config.yaml's min_reading_seconds; the next reading_measure_step() then returns DONE.
 //
 // Two blinks in quick succession call this - the deliberate gesture, from the
@@ -101,7 +101,7 @@ bool reading_request_seal(const char *source);
 
 const ReadingStatus &reading_status();
 
-// Null until the phase that produces them.
+// Null until the state that produces them.
 const dsp::BaselineStats *reading_baseline();
 const dsp::StateFeatures *reading_features();
 const dsp::Reading *reading_card();
@@ -112,7 +112,7 @@ const dsp::Window *reading_last_window();
 // The reveal shows the card. The claim - what the bands actually did, in dB - is a
 // second screen rather than part of the card, because a 128 x 296 card fills a
 // 128 x 296 panel and there is no margin left to put it in. False when there is no
-// reading yet, or the panel may not refresh in this phase. Each one costs a full
+// reading yet, or the panel may not refresh in this state. Each one costs a full
 // refresh, about 33 s.
 bool reading_show_card();
 bool reading_show_claim();

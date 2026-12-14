@@ -1,4 +1,8 @@
-// Puts a card on the panel.
+// The e-ink panel, and putting a card on it.
+//
+// The panel itself (refresh timing, the quiet-state rule, the busy wait) is lib/crown_epd. This
+// file is what is specific to this crown: which SPI peripheral and pins the panel is on, how a
+// card chosen by the reading becomes a drawing, and how that drawing lands on the panel.
 //
 // crown_cards draws in card space - 128 across, 296 down, white line on
 // black ground. This is the only place that knows the panel is four-colour,
@@ -16,15 +20,32 @@
 
 #include <Adafruit_GFX.h>
 #include <crown_cards.h>
+#include <crown_dsp.h>
+#include <crown_epd.h>
+
+// ---------------------------------------------------------------------------- the panel
+
+// The panel's own SPIM and the GxEPD2 object for it. SPIM1 is free on this board (netlist
+// section 5), which keeps the panel off SPIM3 - erratum 198 - and off SPIM0, whose
+// instance the I2C bus's TWIM0 occupies. The MISO pin is parked on a spare port because
+// the panel is write-only but an SPIM still needs a pin number for it.
+//
+// GxEPD2 wants its pins when the object is built, so these are objects rather than settings.
+// The console's panel probe also borrows panel_spi.
+extern SPIClass panel_spi;
+extern CrownEpdDisplay panel_display;
+
+// Everything lib/crown_epd needs to drive this panel: the two objects above, its reset pin,
+// its SPI speed and refresh times from config.h. Pass to epd_begin() once at boot.
+EpdConfig panel_config();
+
+// ------------------------------------------------------------------------- the card
 
 enum CardTurn : uint8_t {
   CARD_TURN_NONE = 0,  // the surface is already portrait
   CARD_TURN_CW = 1,    // a landscape surface, card turned clockwise
   CARD_TURN_CCW = 2,
 };
-
-// Picks NONE on a portrait surface and the stored turn on a landscape one.
-void cards_set_turn(CardTurn turn);
 
 // The rotation that makes this surface portrait the same way up as the card.
 //
@@ -42,3 +63,8 @@ uint8_t cards_portrait_rotation(Adafruit_GFX &gfx);
 // `colour` false draws every accent in the line colour, which is the deck
 // as it was before the panel's other two inks were used.
 void cards_draw(Adafruit_GFX &gfx, const CardSpec &spec, bool colour);
+
+// The card the reading chose (crown_dsp's numbering) as the drawing crown_cards makes of it.
+// The two libraries number the deck differently, so this is the one place that converts.
+// A reversed card is drawn the same as an upright one: only its name says it is reversed.
+CardSpec card_spec_of(const dsp::Card &card);

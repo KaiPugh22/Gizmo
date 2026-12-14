@@ -13,12 +13,12 @@
 
 #include <stdint.h>
 
-#include "phase.h"
+#include "crown_state.h"
 
 // Channel numbers 0 to 15 are U22's, from the table in gpio-allocation.md. The eye servos are
 // deliberately not LED0-3: EYE_4 is LED9, because J22 pin 12 was the pad left over.
 // 16 and up (SERVO_PIN_FIRST) are not U22 channels: they are servos pulsed straight from an nRF pin
-// (board_pin_servo_config(), index = channel - SERVO_PIN_FIRST). They are numbered past U22's sixteen so
+// (fan_servo_config(), index = channel - SERVO_PIN_FIRST). They are numbered past U22's sixteen so
 // that no slip can ever send one of their pulses to a U22 output.
 enum ServoId : uint8_t {
   SERVO_EYE_1 = 0,   // LED0 -> J22.7
@@ -97,22 +97,22 @@ bool actuators_outputs_enabled();
 
 // Queue a move. `angles` holds the group's servos in the order given by
 // actuators_group_servos(). Returns false if the other group is still moving (wings and
-// eye never move in the same frame), if the outputs are disabled, or in a phase where
+// eye never move in the same frame), if the outputs are disabled, or in a state where
 // actuators may not run. Every angle is clamped to its servo's hard limits first (wings and eye).
 //
 // Starts inside the group are staggered: the wings by at least 30 ms, and the eye two at
 // a time. Call actuators_tick() to let that play out.
-bool actuators_move(ActGroup group, Phase phase, const int16_t *angles, uint8_t count);
+bool actuators_move(ActGroup group, CrownState state, const int16_t *angles, uint8_t count);
 
 // The same, for chosen channels of a group in a chosen order: the stagger follows that order.
-bool actuators_move_channels(ActGroup group, Phase phase, const uint8_t *channels, const int16_t *angles,
+bool actuators_move_channels(ActGroup group, CrownState state, const uint8_t *channels, const int16_t *angles,
                              uint8_t count);
 
 // One stage of the wings, with the angles and orders in config.h. Call the stages in order, each once the
 // last has finished moving: SWING_IN then FAN_SPREAD to open, FAN_FOLD then SWING_OUT to close.
 // hold = true keeps every wing servo powered after the move instead of letting it go limp (the assembly pose,
 // docs/wings-assembly.md). Any later wing move without hold, or actuators_wings_release(), ends the hold.
-bool actuators_wings(WingStage stage, Phase phase, bool hold = false);
+bool actuators_wings(WingStage stage, CrownState state, bool hold = false);
 
 // Ends a hold and lets the wing servos go limp (once any wing move in progress has finished).
 void actuators_wings_release();
@@ -149,17 +149,17 @@ EyePose actuators_eye_look_pose(float x);
 
 // Moves all four to a pose: the lids start first, so they are powered before the eye turns, then look and tilt a
 // frame later (two starts a frame). Then limp, like every eye move. Same refusals as actuators_move().
-bool actuators_eye_pose(const EyePose &pose, Phase phase);
-bool actuators_eye_look(float x, Phase phase);
+bool actuators_eye_pose(const EyePose &pose, CrownState state);
+bool actuators_eye_look(float x, CrownState state);
 
 // Both lids only, to an opening in worn degrees (0 = open, -EYE_LID_SHUT_DEG = shut). Look and tilt are not touched.
-bool actuators_eye_lids(int16_t open_deg, Phase phase);
+bool actuators_eye_lids(int16_t open_deg, CrownState state);
 
 // Bench jog (tools/jog.py, docs/servo-jog.md): ONE servo held stiff at a raw angle, 0 to 180, NOT clamped to its
 // limits - that is the point, it is how the real ends of a mechanism are found by eye before the limits are set.
-// Only in phase idle, with the outputs, U22 and VACT up, nothing moving and no wing hold. It holds until
+// Only in state idle, with the outputs, U22 and VACT up, nothing moving and no wing hold. It holds until
 // actuators_jog_off(), any move or release, the hard kill, or JOG_IDLE_RELEASE_MS with no new jog.
-bool actuators_jog(uint8_t channel, int16_t angle, Phase phase);
+bool actuators_jog(uint8_t channel, int16_t angle, CrownState state);
 void actuators_jog_off();
 bool actuators_jog_active();
 // The channel a jog name means ("look", "tilt", "lidr", "lidl", "swingr", "swingl", "fanr", "fanl"); false if none.
@@ -190,7 +190,7 @@ void actuators_release_all();
 // Stones are full on or full off, never dimmed: a switching current on GND_MAIN beside
 // the front end is exactly what the quiet rules are protecting. Four stones at full draw
 // 80 mA at most, set by R82 to R85, so no current cap is needed.
-bool actuators_stone(StoneId stone, bool on, Phase phase);
+bool actuators_stone(StoneId stone, bool on, CrownState state);
 void actuators_stones_all_off();
 
 const uint8_t *actuators_group_servos(ActGroup group, uint8_t *count);

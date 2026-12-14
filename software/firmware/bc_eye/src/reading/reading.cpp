@@ -1,19 +1,23 @@
-#include "reading.h"
+#include "reading/reading.h"
 
 #include <Arduino.h>
+#include <crown_dsp.h>
+#include <crown_log.h>
 #include <math.h>
 #include <string.h>
 
-#include "actuators.h"
 #include "config.h"
-#include <crown_dsp.h>
-#include "board_drivers.h"
-#include "cards_display.h"
-#include <crown_log.h>
-#include "deck_map.h"
-#include "power.h"
+#include "display/card_display.h"
+#include "mechanism/actuators.h"
+#include "power/power.h"
+#include "sensors/eeg.h"
+#include "sensors/imu.h"
 
 namespace {
+
+// Which stone lights for each suit, in crown_dsp's suit order (cups, swords, pentacles,
+// wands - the order card_display.cpp checks against deck.json).
+const StoneId SUIT_STONE[dsp::SUIT_COUNT] = {STONE_CUPS, STONE_SWORDS, STONE_PENTACLES, STONE_WANDS};
 
 dsp::Pipeline g_pipeline;
 dsp::BlinkStream g_blinks;
@@ -30,7 +34,7 @@ bool g_have_window = false;
 
 ReadingStatus g_status;
 bool g_ready = false;
-uint32_t g_phase_started_ms = 0;
+uint32_t g_state_started_ms = 0;
 const char *g_seal_source = nullptr;  // who asked for the seal; null until someone does
 bool g_said_too_early = false;  // the hint is worth saying once a reading, not per blink
 
@@ -81,8 +85,8 @@ float motion_rms(const Motion &m) {
 }
 
 // Read whenever a reading is running, not only when a stretch is being measured: the
-// blink detector wants the gyro from the first sample it judges, and the contact phase is
-// where the blink rate is worth watching. Only the accumulation is phase-dependent.
+// blink detector wants the gyro from the first sample it judges, and the contact state is
+// where the blink rate is worth watching. Only the accumulation is state-dependent.
 void sample_imu() {
   const uint32_t now = millis();
   if (now - g_imu_last_ms < IMU_SAMPLE_INTERVAL_MS) {
@@ -90,7 +94,7 @@ void sample_imu() {
   }
   g_imu_last_ms = now;
   ImuSample sample;
-  if (!board_imu_read(&sample)) {
+  if (!imu_read(&sample)) {
     return;
   }
   if (g_motion_target != nullptr) {
@@ -127,7 +131,7 @@ bool g_mechanism_live = false;
 
 // ------------------------------------------------------------------------------ helpers
 
-float phase_elapsed_s() { return (float)(millis() - g_phase_started_ms) / 1000.0f; }
+float state_elapsed_s() { return (float)(millis() - g_state_started_ms) / 1000.0f; }
 
 // Everything off, in the order the rules require: motion stops first, then the outputs,
 // then the rail. Dropping ACT_EN while a servo is moving is the one case U21's component
@@ -135,7 +139,7 @@ float phase_elapsed_s() { return (float)(millis() - g_phase_started_ms) / 1000.0
 void go_quiet() {
   while (actuators_motion_in_progress()) {
     actuators_tick();
-    power_tick(g_phase, true);
+    power_tick(g_state, true);
   }
   actuators_stones_all_off();
   actuators_release_all();
@@ -144,8 +148,8 @@ void go_quiet() {
   g_mechanism_live = false;
 }
 
-// Each phase times itself from the moment it was entered.
-void restart_phase_clock() { g_phase_started_ms = millis(); }
+// Each state times itself from the moment it was entered.
+void restart_state_clock() { g_state_started_ms = millis(); }
 
 // The one way a reading ends early: say why, stop measuring, bring everything down.
 // Returns STEP_FAILED so a step can end with `return fail("...")`.
@@ -262,7 +266,7 @@ void draw_claim() {
   gfx.setRotation(was);
 }
 
-// --------------------------------------------------------------------------- the phases
+// --------------------------------------------------------------------------- the states
 
 void on_window_contact(const dsp::Window &w) {
   bool usable = w.accepted;
@@ -288,7 +292,7 @@ void on_window_measure(const dsp::Window &w) {
 }
 
 // Drains the DRDY queue into the pipeline, then computes whatever windows that completed
-// and hands each to the current phase's on_window_*().
+// and hands each to the current state's on_window_*().
 void pump() {
   AdsFrame frame;
   float sample[dsp::MAX_CHANNELS];
@@ -343,21 +347,21 @@ void pump() {
     }
     g_have_window = true;
     g_status.quality = g_window.overall_quality();
-    switch (g_phase) {
-      case PHASE_CONTACT: on_window_contact(g_window); break;
-      case PHASE_BASELINE: on_window_baseline(g_window); break;
-      case PHASE_READING: on_window_measure(g_window); break;
+    switch (g_state) {
+      case STATE_CONTACT: on_window_contact(g_window); break;
+      case STATE_BASELINE: on_window_baseline(g_window); break;
+      case STATE_READING: on_window_measure(g_window); break;
       default: break;
     }
   }
 }
 
-// Everything the three measuring phases do on every pass before judging their own
-// state: read the IMU, take in the EEG, and time the phase.
+// Everything the three measuring states do on every pass before judging their own
+// state: read the IMU, take in the EEG, and time the state.
 void collect() {
   sample_imu();
   pump();
-  g_status.elapsed_s = phase_elapsed_s();
+  g_status.elapsed_s = state_elapsed_s();
 }
 
 }  // namespace
@@ -407,7 +411,7 @@ bool reading_enter_contact() {
   motion_reset(g_motion_reading);
   g_motion_target = nullptr;
 
-  // Quiet first: the front end measures with the actuator rail down, and the phase
+  // Quiet first: the front end measures with the actuator rail down, and the state
   // itself only forbids it - something has to actually bring it down.
   go_quiet();
 
@@ -419,7 +423,7 @@ bool reading_enter_contact() {
     return false;
   }
 
-  restart_phase_clock();
+  restart_state_clock();
   LOG("reading: contact check, up to %.0f s. Adjust the band until every channel is good.",
       (double)DSP_QUALITY_TIMEOUT_S);
   return true;
@@ -449,7 +453,7 @@ void reading_enter_baseline() {
   g_status.total_windows = 0;
   motion_reset(g_motion_baseline);
   g_motion_target = &g_motion_baseline;
-  restart_phase_clock();
+  restart_state_clock();
 }
 
 StepResult reading_baseline_step() {
@@ -484,7 +488,7 @@ void reading_enter_measure() {
   g_status.total_windows = 0;
   motion_reset(g_motion_reading);
   g_motion_target = &g_motion_reading;
-  restart_phase_clock();
+  restart_state_clock();
 }
 
 StepResult reading_measure_step() {
@@ -503,14 +507,14 @@ StepResult reading_measure_step() {
 }
 
 bool reading_request_seal(const char *source) {
-  if (g_phase != PHASE_READING) {
+  if (g_state != STATE_READING) {
     return false;
   }
-  if (phase_elapsed_s() < DSP_MIN_READING_SECONDS) {
+  if (state_elapsed_s() < DSP_MIN_READING_SECONDS) {
     if (!g_said_too_early) {
       g_said_too_early = true;
       LOG("reading: too early to seal - %.0f s of %.0f. Close your eyes and hold still.",
-          (double)phase_elapsed_s(), (double)DSP_MIN_READING_SECONDS);
+          (double)state_elapsed_s(), (double)DSP_MIN_READING_SECONDS);
     }
     return false;
   }
@@ -544,7 +548,7 @@ bool reading_enter_reveal() {
 
   g_reveal_step = REVEAL_POWER;
   g_reveal_step_ms = millis();
-  restart_phase_clock();
+  restart_state_clock();
   return true;
 }
 
@@ -552,7 +556,7 @@ bool reading_enter_reveal() {
 // wings, the fans and the eye never move at the same time and nothing moves while the
 // panel refreshes.
 StepResult reading_reveal_step() {
-  g_status.elapsed_s = phase_elapsed_s();
+  g_status.elapsed_s = state_elapsed_s();
   g_status.remaining_s = 0.0f;
   const bool moving = actuators_motion_in_progress();
 
@@ -561,18 +565,16 @@ StepResult reading_reveal_step() {
       // The actuator rail only ever comes up here. If it may not - a weak bank, a latched
       // fault - the card still goes up: a reading is not lost because the mechanism
       // cannot move.
-      if (power_actuators_allowed() && power_actuators_enable(g_phase)) {
+      if (power_actuators_allowed() && power_actuators_enable(g_state)) {
         actuators_outputs_enable();
         g_mechanism_live = true;
-        // One stone for a suit; all four for a Major, which belongs to no suit. The
-        // suit -> stone order is DECK_SUIT_STONE, generated from software/crown/cards/deck.json
-        // so it cannot drift from the order the card art uses.
+        // One stone for a suit; all four for a Major, which belongs to no suit.
         if (g_card.card.major) {
           for (uint8_t i = 0; i < dsp::SUIT_COUNT; i++) {
-            actuators_stone(DECK_SUIT_STONE[i], true, g_phase);
+            actuators_stone(SUIT_STONE[i], true, g_state);
           }
         } else if (g_card.drawn_suit < dsp::SUIT_COUNT) {
-          actuators_stone(DECK_SUIT_STONE[g_card.drawn_suit], true, g_phase);
+          actuators_stone(SUIT_STONE[g_card.drawn_suit], true, g_state);
         }
         g_reveal_step = REVEAL_WINGS;
       } else {
@@ -586,27 +588,27 @@ StepResult reading_reveal_step() {
       if (moving || millis() - g_reveal_step_ms < WING_START_STAGGER_MS) {
         return STEP_RUNNING;
       }
-      actuators_wings(WINGS_SWING_IN, g_phase);  // the right wing first, the left 30 ms behind
+      actuators_wings(WINGS_SWING_IN, g_state);  // the right wing first, the left 30 ms behind
       g_reveal_step = REVEAL_FANS;
       break;
     case REVEAL_FANS:
       // The fans open only once both wings are across the eye.
       if (moving) return STEP_RUNNING;
-      actuators_wings(WINGS_FAN_SPREAD, g_phase);
+      actuators_wings(WINGS_FAN_SPREAD, g_state);
       g_reveal_step = REVEAL_EYE;
       break;
     case REVEAL_EYE:
       // Wings and eye never move in the same frame, so the eye waits for the wings.
       // Open, looking EYE_REVEAL_LOOK_DEG (centred): docs/eye-orientation.md, "Poses".
       if (moving) return STEP_RUNNING;
-      actuators_eye_pose(actuators_eye_reveal_pose(), g_phase);
+      actuators_eye_pose(actuators_eye_reveal_pose(), g_state);
       g_reveal_step = REVEAL_PANEL;
       break;
     case REVEAL_PANEL:
       // Never a wing move during a refresh. epd_show() blocks for the whole refresh.
       if (moving) return STEP_RUNNING;
       LOG("reveal: refreshing the panel, about 33 s");
-      if (!epd_show(phase_may_refresh_panel(g_phase), draw_card)) {
+      if (!epd_show(state_may_refresh_panel(g_state), draw_card)) {
         LOG("reveal: the panel did not refresh");
       }
       g_reveal_step = REVEAL_DWELL;
@@ -617,13 +619,13 @@ StepResult reading_reveal_step() {
       }
       if (g_mechanism_live) {
         actuators_stones_all_off();
-        actuators_wings(WINGS_FAN_FOLD, g_phase);  // closing: the fans fold first
+        actuators_wings(WINGS_FAN_FOLD, g_state);  // closing: the fans fold first
       }
       g_reveal_step = g_mechanism_live ? REVEAL_FOLD : REVEAL_CLOSE;
       break;
     case REVEAL_FOLD:
       if (moving) return STEP_RUNNING;
-      actuators_wings(WINGS_SWING_OUT, g_phase);  // then the left (front) wing swings out first
+      actuators_wings(WINGS_SWING_OUT, g_state);  // then the left (front) wing swings out first
       g_reveal_step = REVEAL_CLOSE;
       break;
     case REVEAL_CLOSE:
@@ -645,7 +647,7 @@ StepResult reading_reveal_step() {
       // Nothing is moving and the rail is down, so this refresh is as quiet as the
       // first one. If it fails, the card stays up, which is the better failure.
       LOG("reveal: the claim, refreshing - about 33 s");
-      if (!epd_show(phase_may_refresh_panel(g_phase), draw_claim)) {
+      if (!epd_show(state_may_refresh_panel(g_state), draw_claim)) {
         LOG("reveal: the claim did not go up - the card stays");
       }
       LOG("reading: done. The claim stays on the panel with no power at all.");
@@ -679,12 +681,12 @@ bool reading_show_card() {
   if (!g_card.valid) {
     return false;
   }
-  return epd_show(phase_may_refresh_panel(g_phase), draw_card);
+  return epd_show(state_may_refresh_panel(g_state), draw_card);
 }
 
 bool reading_show_claim() {
   if (!g_card.valid) {
     return false;
   }
-  return epd_show(phase_may_refresh_panel(g_phase), draw_claim);
+  return epd_show(state_may_refresh_panel(g_state), draw_claim);
 }

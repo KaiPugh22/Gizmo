@@ -1,17 +1,34 @@
-#include "actuators.h"
+#include "mechanism/actuators.h"
 
 #include <Arduino.h>
-#include <string.h>
 #include <crown_log.h>
+#include <pin_servo.h>
+#include <string.h>
 
-#include "board_drivers.h"
+#include "board_pins.h"
 #include "config.h"
+#include "mechanism/pca9685.h"
 
-// The PCA9685 itself is in board_drivers.cpp, and the two servos on nRF pins (the fans) are lib/pin_servo. What is
+// The PCA9685 itself is in pca9685.cpp, and the two servos on nRF pins (the fans) are lib/pin_servo. What is
 // left here is the part that is the crown's and not the parts': which channel is which limb, how many may
 // start at once, and when anything is allowed to move at all.
 
 namespace {
+
+// The two wing fan servos, straight off the nRF on J18's spare ports (Kai, 2026-12-14): rev1 does not bring
+// U22's LED10/LED11 out, and J18 pins 9 and 10 beat a wire soldered to a TSSOP leg. Index 0 is the right fan
+// (P0.02, J18.9, grey jumper), index 1 the left (P0.03, J18.10, green). Only the signal goes to J18: each fan
+// takes VACT and GND_MAIN from its wing's swing lead on J22, never J18's GND_EEG. Both are low-frequency-only
+// ports, which a 50 Hz servo pulse is. README.md, "Wings: angles, limits and assembly", "Wiring".
+PinServoConfig fan_servo_config() {
+  PinServoConfig config;
+  config.pins[0] = (uint8_t)PIN_BRK_P0_02;  // right fan
+  config.pins[1] = (uint8_t)PIN_BRK_P0_03;  // left fan
+  config.count = 2;
+  config.servo_min_us = SERVO_MIN_US;  // the same angle-to-pulse map as U22's servos
+  config.servo_max_us = SERVO_MAX_US;
+  return config;
+}
 
 // Right before left in each pair: the stagger then starts the right (back) wing first.
 const uint8_t WING_SERVOS[] = {SERVO_WING_R, SERVO_WING_L, SERVO_WING_R_FAN, SERVO_WING_L_FAN};
@@ -95,7 +112,7 @@ void span_of(int16_t a, int16_t past_a, int16_t b, int16_t past_b, int16_t *lo, 
   if (*hi > 180) *hi = 180;
 }
 
-bool move_channels(ActGroup group, Phase phase, const uint8_t *channels, const int16_t *angles, uint8_t count);
+bool move_channels(ActGroup group, CrownState state, const uint8_t *channels, const int16_t *angles, uint8_t count);
 
 // Each eye role's limits in worn degrees from its centre (config.h): {most negative, most positive}.
 void eye_worn_span(EyeRole role, int16_t *lo, int16_t *hi) {
@@ -208,21 +225,21 @@ EyePose actuators_eye_look_pose(float x) {
   return pose;
 }
 
-bool actuators_eye_pose(const EyePose &pose, Phase phase) {
+bool actuators_eye_pose(const EyePose &pose, CrownState state) {
   // The lids first: they ride on the eye's stubs, so they are powered before it turns (eye HANDOFF section 9).
   const uint8_t ch[4] = {actuators_eye_channel(EYE_LID_R), actuators_eye_channel(EYE_LID_L),
                          actuators_eye_channel(EYE_LOOK), actuators_eye_channel(EYE_TILT)};
   const int16_t a[4] = {actuators_eye_command(EYE_LID_R, pose.lid_r), actuators_eye_command(EYE_LID_L, pose.lid_l),
                         actuators_eye_command(EYE_LOOK, pose.look), actuators_eye_command(EYE_TILT, pose.tilt)};
-  return move_channels(ACT_GROUP_EYE, phase, ch, a, 4);
+  return move_channels(ACT_GROUP_EYE, state, ch, a, 4);
 }
 
-bool actuators_eye_look(float x, Phase phase) { return actuators_eye_pose(actuators_eye_look_pose(x), phase); }
+bool actuators_eye_look(float x, CrownState state) { return actuators_eye_pose(actuators_eye_look_pose(x), state); }
 
-bool actuators_eye_lids(int16_t open_deg, Phase phase) {
+bool actuators_eye_lids(int16_t open_deg, CrownState state) {
   const uint8_t ch[2] = {actuators_eye_channel(EYE_LID_R), actuators_eye_channel(EYE_LID_L)};
   const int16_t a[2] = {actuators_eye_command(EYE_LID_R, open_deg), actuators_eye_command(EYE_LID_L, open_deg)};
-  return move_channels(ACT_GROUP_EYE, phase, ch, a, 2);
+  return move_channels(ACT_GROUP_EYE, state, ch, a, 2);
 }
 
 void actuators_wings_release() {
@@ -234,7 +251,7 @@ void actuators_wings_release() {
 }
 
 bool actuators_begin() {
-  if (!pin_servo_begin(board_pin_servo_config())) {  // the fan pins low first: they have no OE of their own
+  if (!pin_servo_begin(fan_servo_config())) {  // the fan pins low first: they have no OE of their own
     LOG("pin_servo: no free PWM module for every fan - those fans will not move");
   }
   g_pca_ok = pca9685_begin();
@@ -275,13 +292,13 @@ const char *actuators_group_name(ActGroup group) {
   return group == ACT_GROUP_WINGS ? "wings" : "eye";
 }
 
-bool actuators_move(ActGroup group, Phase phase, const int16_t *angles, uint8_t count) {
+bool actuators_move(ActGroup group, CrownState state, const int16_t *angles, uint8_t count) {
   uint8_t group_count = 0;
   const uint8_t *channels = actuators_group_servos(group, &group_count);
-  return actuators_move_channels(group, phase, channels, angles, count < group_count ? count : group_count);
+  return actuators_move_channels(group, state, channels, angles, count < group_count ? count : group_count);
 }
 
-bool actuators_wings(WingStage stage, Phase phase, bool hold) {
+bool actuators_wings(WingStage stage, CrownState state, bool hold) {
   // Angles in config.h are {right, left}. Opening starts the right wing first, closing the left.
   uint8_t ch[2];
   int16_t a[2];
@@ -306,7 +323,7 @@ bool actuators_wings(WingStage stage, Phase phase, bool hold) {
   }
   const bool was_holding = g_wings_hold;
   g_wings_hold = hold;
-  if (move_channels(ACT_GROUP_WINGS, phase, ch, a, 2)) {
+  if (move_channels(ACT_GROUP_WINGS, state, ch, a, 2)) {
     return true;
   }
   g_wings_hold = was_holding;  // refused: nothing changed
@@ -314,26 +331,26 @@ bool actuators_wings(WingStage stage, Phase phase, bool hold) {
 }
 
 // Any wing move from outside (the console's `wing`, the bench sweep) ends a hold, as any wings command does.
-bool actuators_move_channels(ActGroup group, Phase phase, const uint8_t *channels, const int16_t *angles,
+bool actuators_move_channels(ActGroup group, CrownState state, const uint8_t *channels, const int16_t *angles,
                              uint8_t count) {
   if (group == ACT_GROUP_WINGS) {
     const bool was_holding = g_wings_hold;
     g_wings_hold = false;
-    if (move_channels(group, phase, channels, angles, count)) {
+    if (move_channels(group, state, channels, angles, count)) {
       return true;
     }
     g_wings_hold = was_holding;
     return false;
   }
-  return move_channels(group, phase, channels, angles, count);
+  return move_channels(group, state, channels, angles, count);
 }
 
 namespace {
 
-bool move_channels(ActGroup group, Phase phase, const uint8_t *channels, const int16_t *angles, uint8_t count) {
-  if (!phase_may_drive_actuators(phase)) {
-    LOG("actuators: refused a %s move in phase %s", actuators_group_name(group),
-        phase_name(phase));
+bool move_channels(ActGroup group, CrownState state, const uint8_t *channels, const int16_t *angles, uint8_t count) {
+  if (!state_may_drive_actuators(state)) {
+    LOG("actuators: refused a %s move in state %s", actuators_group_name(group),
+        state_name(state));
     return false;
   }
   if (!pca9685_outputs_enabled()) {
@@ -486,8 +503,8 @@ void actuators_release_all() {
   actuators_release(ACT_GROUP_EYE);
 }
 
-bool actuators_stone(StoneId stone, bool on, Phase phase) {
-  if (!phase_may_drive_actuators(phase)) {
+bool actuators_stone(StoneId stone, bool on, CrownState state) {
+  if (!state_may_drive_actuators(state)) {
     return false;
   }
   if (!pca9685_outputs_enabled()) {
@@ -550,9 +567,9 @@ int16_t actuators_jog_start_deg(uint8_t channel) {
   }
 }
 
-bool actuators_jog(uint8_t channel, int16_t angle, Phase phase) {
-  if (phase != PHASE_IDLE) {
-    LOG("jog: only in phase idle");
+bool actuators_jog(uint8_t channel, int16_t angle, CrownState state) {
+  if (state != STATE_IDLE) {
+    LOG("jog: only in state idle");
     return false;
   }
   int16_t lo, hi;
