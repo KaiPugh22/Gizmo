@@ -19,7 +19,7 @@ result = subprocess.run(
 )
 sys.stderr.write(result.stderr)
 if result.returncode != 0:
-    print("*** board_pins.h is out of date. Run: python software/utilities/gen_pins.py")
+    print("*** board_pins.h is out of date. Run: python tools/gen_pins.py")
     env.Exit(1)  # noqa: F821
 else:
     print(result.stdout.strip())

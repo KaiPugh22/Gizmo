@@ -245,7 +245,7 @@ void cmd_stream(const char *arg) {
   }
   LOG_RAW("  %lu frames, %lu bad status, %lu missed\n", (unsigned long)taken,
           (unsigned long)ads_bad_status_count(), (unsigned long)ads_missed_count());
-  // RMS is plain, DC included, because software/utilities/watch.py reads it and an open pin is only
+  // RMS is plain, DC included, because tools/watch.py reads it and an open pin is only
   // obvious with its offset left in. `ac` is the same figure with the mean removed, which
   // is the one to compare against a noise floor: a steady offset is not noise.
   for (uint8_t ch = 0; ch < ADS_CHANNELS; ch++) {
@@ -479,7 +479,7 @@ void cmd_raw(const char *arg) {
     return;
   }
   // The host keys on these two lines, so they are fixed text: do not reword them without
-  // updating software/utilities/blink_capture.py.
+  // updating tools/blink_capture.py.
   LOG_RAW("raw begin ch=%ld gain=%u rate=%u uv_per_count=%.6f\n", ch,
           ADS_CHANNEL_GAIN[index], (unsigned)ADS_SAMPLE_RATE_HZ,
           (double)ads_to_microvolts(1, index));
@@ -1257,7 +1257,7 @@ bool parse_rank(const char *s, uint8_t &out) {
     return true;
   }
   // dsp::RANK_NAMES, not a list of its own: the deck's names and its order come from
-  // software/crown/cards/deck.json through software/utilities/gen_deck.py, and nothing here may disagree.
+  // software/crown/cards/deck.json through tools/gen_deck.py, and nothing here may disagree.
   for (int i = 0; i < dsp::RANK_COUNT; i++)
     if (!strcasecmp(s, dsp::RANK_NAMES[i])) {
       out = (uint8_t)(i + 1);
@@ -1458,7 +1458,7 @@ void handle_line(char *line) {
   else if (!strcmp(line, "cal")) cmd_cal(arg);
   // What is actually running, on demand. The boot banner says the same thing, but it is
   // printed before the host can open the port and is therefore unreadable in practice -
-  // which made "did the upload take?" unanswerable. software/utilities/flash.py asks this instead.
+  // which made "did the upload take?" unanswerable. tools/flash.py asks this instead.
   else if (!strcmp(line, "ver"))
     LOG("ver: built " __DATE__ " " __TIME__ " | pins " BOARD_PINS_ALLOC_SHA256);
   else if (!strcmp(line, "reboot")) {

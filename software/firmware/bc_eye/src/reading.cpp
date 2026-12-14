@@ -376,7 +376,7 @@ bool reading_begin() {
                              (float)ADS_SAMPLE_RATE_HZ, ADS_SATURATION_UV);
   if (!g_ready) {
     LOG("reading: no pipeline - no filter coefficients for %lu Hz, or the window does not "
-        "fit (see software/utilities/gen_dsp.py)", (unsigned long)ADS_SAMPLE_RATE_HZ);
+        "fit (see tools/gen_dsp.py)", (unsigned long)ADS_SAMPLE_RATE_HZ);
     return false;
   }
   LOG("reading: pipeline ready, %lu-sample windows every %lu samples, config %s",

@@ -292,7 +292,7 @@ AdsResult ads_begin(const Ads1299Config &config) {
   // library is permanent - the peripheral is left enabled with its PSELs disconnected and
   // every transfer here then waits for a clock that cannot exist. end() runs
   // nrfx_spim_uninit (safe when it was never initialised) and clears the flag, so the
-  // begin() below always really configures the pins. docs/handoff.md, "The SPI init trap".
+  // begin() below always really configures the pins. ../swd_flasher/docs/handoff.md, "The SPI init trap".
   g_config.spi->end();
   g_config.spi->begin();
 

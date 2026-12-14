@@ -103,7 +103,7 @@ constexpr uint32_t EPD_MAX_FULL_MS = 45000;  // the driver gives up on BUSY afte
 //
 // The reading's own timings and thresholds are not here: they live in ../../config.yaml,
 // the tuning the laptop pipeline was measured with, and reach the firmware through
-// lib/crown_dsp/src/dsp_params.h, which software/utilities/gen_dsp.py generates and the build checks. What is
+// lib/crown_dsp/src/dsp_params.h, which tools/gen_dsp.py generates and the build checks. What is
 // below belongs to this board rather than to the pipeline.
 
 // The band-power montage, in ADS1299 channel order, and the names config.yaml knows them

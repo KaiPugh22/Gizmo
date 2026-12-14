@@ -17,8 +17,8 @@ Both sides are fed timestamps derived from the sample index, because the Muse's 
 timestamps jitter and the window boundaries would not line up. On the crown the index IS
 the clock: the ADS1299 runs at exactly 250 SPS off its own crystal.
 
-    PYTHONPATH=../.. ../../.venv/bin/python software/utilities/check_dsp.py            # every recording
-    PYTHONPATH=../.. ../../.venv/bin/python software/utilities/check_dsp.py 20261023-184946-quietclosed
+    PYTHONPATH=../.. ../../.venv/bin/python tools/check_dsp.py            # every recording
+    PYTHONPATH=../.. ../../.venv/bin/python tools/check_dsp.py 20261023-184946-quietclosed
 
 The recordings are all from a Muse at 256 Hz, which exercises one of the two generated
 coefficient sets. --rate 250 replays the same samples as if they had come off the
@@ -26,7 +26,7 @@ ADS1299, which is the set the board actually runs: a different Butterworth, a di
 notch, and a 128-point Welch segment instead of 256, so the band edges land on different
 bins. Both sides are told the same rate, so it is still a real comparison.
 
-    PYTHONPATH=../.. ../../.venv/bin/python software/utilities/check_dsp.py --rate 250
+    PYTHONPATH=../.. ../../.venv/bin/python tools/check_dsp.py --rate 250
 """
 
 from __future__ import annotations

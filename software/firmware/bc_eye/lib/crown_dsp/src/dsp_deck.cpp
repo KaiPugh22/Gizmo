@@ -5,7 +5,7 @@
 #include "dsp_params.h"
 
 // The names, the meanings and each suit's band come from software/crown/cards/deck.json,
-// which graphics/cards/cards.py reads too. software/utilities/gen_deck.py writes this header and the
+// which graphics/cards/cards.py reads too. tools/gen_deck.py writes this header and the
 // build refuses a stale one. graphics/cards/STYLE.md, 'One map', says why.
 #include "dsp_deck_tables.h"  // NOLINT - definitions
 

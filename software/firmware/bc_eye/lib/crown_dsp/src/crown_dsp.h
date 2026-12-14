@@ -1,7 +1,7 @@
 // The Tarot Crown reading pipeline, as a library.
 //
 // A port of software/crown/processing and software/crown/state onto the board. It is checked against the
-// laptop pipeline it came from by software/utilities/check_dsp.py - band powers, contact scores, the
+// laptop pipeline it came from by tools/check_dsp.py - band powers, contact scores, the
 // baseline, the features, the suit scores and every blink event, over every recording in
 // data/recordings/, at both sample rates. See ../../README.md for the result tables.
 //

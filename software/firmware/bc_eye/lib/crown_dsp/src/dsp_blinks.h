@@ -20,7 +20,7 @@
 // on the first worn run, not to trust.
 //
 // Filtering, peak finding, the noise estimate and the step grid are all the laptop's;
-// software/utilities/check_dsp.py compares the events this produces against crown's own over the
+// tools/check_dsp.py compares the events this produces against crown's own over the
 // recordings.
 #pragma once
 
