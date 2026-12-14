@@ -141,7 +141,7 @@ void cmd_cal(const char *arg) {
 // The 1200-baud touch reset the board straight back into this application every time, so PlatformIO's upload
 // never reached the bootloader and the only way in was a double tap of J18 pin 5 to pin 6. This asks for the
 // bootloader the same way the touch should, with the core's enterUf2Dfu() (GPREGRET = 0x57, then a soft reset),
-// after bringing the actuators down in order. REFERENCE.md, "Flashing".
+// after bringing the actuators down in order.
 // Inputs: none.  Outputs: the board restarts into the bootloader; the console port disappears.
 void cmd_dfu() {
   if (actuators_motion_in_progress()) {

@@ -23,8 +23,7 @@
 // the opposite of OpenBCI, so do not copy their sign flips.
 //
 // The reference is the LEFT MASTOID electrode since 2026-12-11: its lead goes to J6 pin 3
-// (REF_BUS) and the ear clip is retired. That is TP9's electrode, so CH3 has nothing on
-// it. REFERENCE.md, "The reference is the left mastoid".
+// (REF_BUS) instead of the ear clip. That's TP9's electrode, so CH3 has nothing on it
 //
 //   CH1  AF7      frontal, blink      referential   gain 4
 //   CH2  AF8      frontal, blink      referential   gain 4

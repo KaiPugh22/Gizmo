@@ -540,8 +540,7 @@ def rank_sum_p(a, b, iters=20000):
 # moving. That is physiology and cannot be scheduled away - it is excluded instead, by
 # discarding CUE_REACTION_S at the start of every block. The analysis of 2026-12-02 found
 # a total lag of 1.58-1.88 s against a 0.8 s discard, which is why every block measurement
-# was reading part of the PREVIOUS state. See REFERENCE.md, "A systematic cue-to-sample
-# misalignment".
+# was reading part of the PREVIOUS state.
 CUE_LEAD_S = 0.5
 CUE_REACTION_S = 1.4
 

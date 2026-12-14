@@ -121,9 +121,9 @@ constexpr uint32_t EPD_MAX_FULL_MS = 45000;  // the driver gives up on BUSY afte
 // channel see eye movement, not cortex, and a band power taken from them would move with
 // the eyes rather than with the state being measured.
 //
-// CH3 (TP9) is absent as well, since 2026-12-11: the left mastoid electrode is the
-// REFERENCE now, on J6 pin 3 in place of the ear clip, so CH3 has no electrode and "TP9
-// minus reference" would be zero anyway. REFERENCE.md, "The reference is the left mastoid".
+// CH3 (TP9) is missing too: since 2026-12-11 the left mastoid electrode is used as the
+// reference (on J6 pin 3 instead of the ear clip), so there's nothing on CH3 and "TP9 minus
+// reference" would always be zero anyway
 //
 // EEG_MONTAGE_N is how many of these are ACTUALLY FITTED with an electrode. It is not
 // cosmetic: dsp::Window::overall_quality() averages the quality score across every channel
@@ -175,14 +175,15 @@ constexpr float ADS_LOFF_SERIES_OHMS = 116700.0f;
 // over a stretch, so it needs samples spread through the stretch, not one at the end.
 constexpr uint32_t IMU_SAMPLE_INTERVAL_MS = 50;  // 20 Hz
 
-// The wings, each {right, left}. Every number here, where it comes from and how to trim it: REFERENCE.md, "Wings:
-// angles, limits and assembly". The model: hardware/cad/wings (its README "How it moves", "Checks";
-// docs/servo-angles.md there; check.json "overshoot").
-// DIRECTION: on each wing the swing and the fan turn opposite ways (seen from the spline end: swing clockwise folded
-// -> in, fan counter-clockwise folded -> spread). Assumed: a bigger number turns an MG90S counter-clockwise from the
-// spline end. CHECK ON THE BENCH BEFORE MESHING (REFERENCE.md, "Wings: angles, limits and assembly"); a wrong one: swap
-// its two numbers.
-// Trim an end by editing its number; its hard limit moves with it.
+/*
+The wings, every array is {right, left}
+- the angles come from the wings CAD model (hardware/cad/wings, its README and check.json)
+- on each wing the swing and the fan turn opposite ways (seen from the spline end: swing clockwise goes
+  folded -> in, fan anticlockwise goes folded -> spread)
+- assumed a bigger number turns an MG90S anticlockwise from the spline end, CHECK THIS ON THE BENCH BEFORE
+  MESHING THE GEARS (jog each servo a few degrees and watch), if one is wrong swap its two numbers
+- to trim an end just edit its number, its hard limit moves with it
+*/
 //
 // Swing: her 24T on her sector, 1:1, 157.5 deg folded to in, centred on 90 (whole degrees, 0.25 past each end).
 constexpr int16_t WING_SWING_FOLDED_DEG[2] = {169, 11};
@@ -210,29 +211,31 @@ static_assert(WING_FAN_SPREAD_REACH_DEG <= (WING_FAN_FULL_DEG[1] > WING_FAN_FOLD
                                                 : WING_FAN_FOLDED_DEG[1] - WING_FAN_FULL_DEG[1]),
               "the fan's spread reach cannot pass its full travel");
 
-// The third eye: four DM-S0020 servos on the EYE_1..4 plugs. Every number here, where it comes from and how to change
-// it: REFERENCE.md, "The third eye as worn". It is mounted TURNED 90 DEG from the frame it was designed in (motors at
-// the top): the design's pitch turns it left/right, its yaw up/down, and its "upper" / "lower" lids close from the wearer's RIGHT /
-// LEFT. The gaze channel sees left/right only, so only `look` follows gaze; the lids stay open while it may.
-// Every per-role array is in the order {look (left/right), tilt (up/down), right lid, left lid}; worn degrees count
-// from the centre: look + = toward the wearer's right, tilt + = up, lid + = opens.
+/*
+The third eye: four DM-S0020 servos on the EYE_1..4 plugs
+- it's mounted TURNED 90 DEG from how it was designed (motors at the top), so the design's pitch turns it
+  left/right, its yaw up/down, and its "upper"/"lower" lids close from the wearer's RIGHT/LEFT
+- the gaze channel only sees left/right, so only `look` follows gaze and the lids stay open while it can
+- every per-role array is in the order {look (left/right), tilt (up/down), right lid, left lid}
+- worn degrees count from the centre: look + = toward the wearer's right, tilt + = up, lid + = opens
+*/
 //
-// Which plug each role is on, EYE_n (EYE_1..4 = J22 pins 7, 8, 10, 12). No document records it: a default, to be
-// seen on the bench (REFERENCE.md, "The third eye as worn", "Bench check"). A wrong one: swap the two numbers.
+// which plug each role is on, EYE_n (EYE_1..4 = J22 pins 7, 8, 10, 12). Nothing records this so it's a guess to check on
+// the bench: nudge one plug at a time by 2 deg and see what moves, if it's the wrong part swap the two numbers
 constexpr uint8_t EYE_ROLE_PLUG[4] = {1, 2, 3, 4};
 // The command each horn was fitted at (eye HANDOFF section 8): eye centred, lids open. Trim one by editing it; its
 // limits move with it.
 constexpr int16_t EYE_CENTRE_DEG[4] = {90, 90, 90, 90};
 // DIRECTION, per servo: +1 if a bigger number turns it the worn way (look right, tilt up, lid opens), -1 if the other.
-// Reasoned from the geometry, NOT measured; the two lids run opposite ways. CHECK ON THE BENCH (REFERENCE.md, "The
-// third eye as worn", "Bench check"); a wrong one: flip its sign, and its limits mirror about its centre with it.
+// Worked out from the geometry, NOT measured, the two lids run opposite ways. CHECK ON THE BENCH with the same 2 deg
+// nudges (do this before trimming anything), if one goes the wrong way flip its sign and its limits mirror with it
 constexpr int8_t EYE_SIGN[4] = {+1, -1, +1, -1};
 // Hard limits, in worn degrees from the centre. actuators.cpp clamps every eye move to them.
 constexpr int16_t EYE_LOOK_MAX_DEG = 22;           // pitch 68..112 (HANDOFF 8); the oak build is checked clear to 25
 constexpr int16_t EYE_TILT_MAX_DEG = 28;           // yaw 62..118 (HANDOFF 8); the rod's parts touch at 36
 constexpr int16_t EYE_LID_SHUT_DEG = 42;           // closing: 42 of the 45-deg travel, so the lids do not squeeze
 constexpr int16_t EYE_LID_PAST_OPEN_MAX_DEG = 3;   // opening past rest; the links meet the oak front at about 9 / 12
-// The poses (REFERENCE.md, "The third eye as worn", "Poses"). look(+-1) turns the eye EYE_LOOK_GAZE_DEG to either side.
+// The poses: look(+-1) turns the eye EYE_LOOK_GAZE_DEG to either side
 constexpr int16_t EYE_LOOK_GAZE_DEG = 22;
 // Each lid's opening whenever the eye may look sideways. 0 = rest, which already hides none of the iris out to 22 deg.
 constexpr int16_t EYE_LID_GAZE_OPEN_DEG = 0;

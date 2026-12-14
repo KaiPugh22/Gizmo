@@ -65,8 +65,8 @@ enum WingStage : uint8_t {
   WINGS_SWING_OUT,     // then both swing out, the LEFT first
 };
 
-// The eye's four servos by what each does as WORN (REFERENCE.md, "The third eye as worn"): the eye is mounted
-// turned 90 deg, motors up. Which EYE_n plug each role is on is EYE_ROLE_PLUG in config.h.
+// The eye's four servos named by what each does when WORN (the eye is mounted turned 90 deg, motors up).
+// Which EYE_n plug each role is on is EYE_ROLE_PLUG in config.h
 enum EyeRole : uint8_t {
   EYE_LOOK = 0,    // left/right: the design's PITCH servo. + = toward the wearer's right
   EYE_TILT = 1,    // up/down: the design's YAW servo. + = up. No input drives it: held centred
@@ -144,7 +144,7 @@ bool actuators_move_channels(ActGroup group, CrownState state, const uint8_t *ch
 // Purpose: one stage of the wings, with the angles and orders in config.h. Call the stages in order, each once
 //          the last has finished moving: SWING_IN then FAN_SPREAD to open, FAN_FOLD then SWING_OUT to close.
 // Inputs:  the stage, the crown's state, and hold: true keeps every wing servo powered after the move instead
-//          of letting it go limp (the assembly pose, REFERENCE.md, "Wings: angles, limits and assembly"). Any
+//          of letting it go limp (the assembly pose, so the gears can be meshed against a stiff servo). Any
 //          later wing move without hold, or actuators_wings_release(), ends the hold.
 // Outputs: false if refused, for the same reasons as actuators_move(); a refused stage changes nothing.
 bool actuators_wings(WingStage stage, CrownState state, bool hold = false);
@@ -183,7 +183,7 @@ int16_t actuators_eye_command(EyeRole role, int16_t worn_deg);
 // Inputs:  a channel.  Outputs: lo and hi; false for a channel that is not an eye servo.
 bool actuators_eye_limits(uint8_t channel, int16_t *lo, int16_t *hi);
 
-// Purpose: the named poses (REFERENCE.md, "The third eye as worn", "Poses"). rest: centred, lids at gaze-open
+// Purpose: the named poses. rest: centred, lids at gaze-open
 //          (boot). reveal: the same, looking EYE_REVEAL_LOOK_DEG. look(x): looking across EYE_LOOK_GAZE_DEG,
 //          tilt centred (or levelled when looking left), lids at gaze-open.
 // Inputs:  look_pose takes x from -1 (the wearer's left) to +1 (right); outside -1..1 is held to it, NaN
@@ -205,7 +205,7 @@ bool actuators_eye_lids(int16_t open_deg, CrownState state);
 
 // ------------------------------------------------------------------------------------ bench jog (console)
 
-// Purpose: bench jog (tools/jog.py; REFERENCE.md, "Wings: angles, limits and assembly", "Servo jog"): ONE servo
+// Purpose: bench jog (tools/jog.py): ONE servo
 //          held stiff at a raw angle, NOT clamped to its limits - that is the point, it is how the real ends of
 //          a mechanism are found by eye before the limits are set. It holds until actuators_jog_off(), any
 //          move or release, the hard kill, or JOG_IDLE_RELEASE_MS with no new jog.

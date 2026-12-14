@@ -1,7 +1,7 @@
 {
   "name": "pin_servo",
   "version": "1.0.0",
-  "description": "Hobby servos driven straight from MCU pins, through the core's HardwarePWM (Adafruit nRF52): one PWM module per servo, set up while disabled and never re-pinned while running, 50 Hz in 1 us steps. What stays here is the off state: a pin that is not pulsing is a driven-low output, never a floating one and never a stuck-high one, so a servo whose rail is down is not fed through its signal wire. See CREDITS.md, 'Upstream libraries'.",
+  "description": "Hobby servos driven straight from MCU pins, through the core's HardwarePWM (Adafruit nRF52): one PWM module per servo, set up while disabled and never re-pinned while running, 50 Hz in 1 us steps. What stays here is the off state: a pin that is not pulsing is a driven-low output, never a floating one and never a stuck-high one, so a servo whose rail is down is not fed through its signal wire. See ../../CREDITS.md.",
   "keywords": "servo, pwm, nrf52",
   "frameworks": "arduino",
   "platforms": "*"

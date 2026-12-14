@@ -1,5 +1,5 @@
-// Host check of the wing limits, the clamp and the assembly hold in src/actuators.cpp, built from the shipped
-// source with the PCA9685 recorded instead of driven. REFERENCE.md, "Wings: angles, limits and assembly".
+// Host check of the wing limits, the clamp and the assembly hold in src/mechanism/actuators.cpp, built from the
+// shipped source with the PCA9685 recorded instead of driven.
 //
 //   make wings_check && ./wings_check
 #include <stdio.h>
@@ -69,7 +69,7 @@ int main() {
   for (int &c : g_ch) c = -1;
   actuators_begin();  // U22 up, as at boot (moves are refused until it is)
 
-  // 0. The directions (REFERENCE.md, "Wings: angles, limits and assembly", "Which way each servo turns"): on each wing the swing and the fan
+  // 0. The directions: on each wing the swing and the fan
   // turn opposite ways, so their numbers run opposite ways; and the left is the right mirrored about 90.
   printf("directions:\n");
   for (int side = 0; side < 2; side++) {

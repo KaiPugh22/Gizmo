@@ -5,8 +5,8 @@
 
 Pick a servo, then step it 1 or 5 degrees at a time, or CREEP (1 degree every 0.4 s) toward one end. STOP (or the
 space bar) halts it where it is and it stays held there. MARK LOW / MARK HIGH records the angle you trust as that
-servo's end; the marks are written to tools/servo-jog-marks.json (REFERENCE.md, "Servo jog"), for
-config.h. Nothing here changes a limit on the board.
+servo's end; the marks are written to tools/servo-jog-marks.json, to copy into
+config.h by hand. Nothing here changes a limit on the board.
 
 The board side is the console's `jog` (actuators_jog): ONE servo, a raw angle 0 to 180, NOT clamped to its limits
 - that is the point, and why you creep with a finger on STOP. It holds until `jog off`, another servo, a move, the

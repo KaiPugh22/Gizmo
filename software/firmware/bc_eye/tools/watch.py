@@ -29,7 +29,7 @@ MOVED = 0.25             # a change of this ratio or more is "that did something
 # These band the MEAN-REMOVED figure, `stream`'s `ac` column, not the plain RMS. Every
 # channel on this board carries a fixed -174 uV ADC offset, so a clean, well-contacted
 # channel read 173 uV plain and got called "mains above the signal" when its real AC
-# content was 0.95 uV. REFERENCE.md, "And it settles the 171 uV, which was not pickup".
+# content was 0.95 uV.
 #
 # With the mean removed the order INVERTS: an open pin is the noisy one, because a
 # floating input wanders over volts, while a shorted one sits at the amplifier's floor.

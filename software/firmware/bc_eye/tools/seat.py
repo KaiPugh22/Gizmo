@@ -14,8 +14,6 @@ one of three: carry on, fix this pad, or this seat is new - record one capture.
 
 It never writes to the board. sim.py runs the same check on its own first twenty
 seconds, so this command is for when you only want the answer.
-
-REFERENCE.md, "Calibration and the seat check" has what each number was measured against, and what is still a guess.
 """
 import json
 import os
@@ -34,7 +32,7 @@ SEAT_S = 20.0
 ANCHOR_PATH = os.path.join(fitmod.CAPTURE, "seat-anchor.json")
 FOREHEAD = ((0, "AF7"), (1, "AF8"))
 
-# Every threshold below is explained in REFERENCE.md, "Calibration and the seat check", "What it measures".
+# The thresholds the seat check judges against
 POOR_FLOOR_UV = 1000.0      # median peak-to-peak past this: on, but not a usable contact
 BREAK_UV = 2500.0           # a half-second jump no eye makes; the closure detector's ceiling
 BREAKS_BAD = 2              # this many in one check is a contact making and breaking
@@ -165,8 +163,8 @@ def judge(m, anchor=None, cal=None, bias_pct=None):
     if not good:
         action = "fix"
         if len(chans) > 1 and all(c["verdict"] != "ok" for c in chans.values()):
-            # REFERENCE.md, "Reading the whole channel set tells you which electrode
-            # failed": both forehead channels going together is what they share.
+            # both forehead channels failing together points at what they share
+            # (the reference or the bias), not at either electrode.
             say.append("Both forehead channels are bad at once, so look at what they "
                        "share first: the reference (left mastoid), then the bias pad.")
         else:
@@ -256,8 +254,7 @@ def anchor_from(paths, cal=None):
 
     Taken from the OPEN blocks of the eyecal captures the fit used: the wearer was
     blinking normally there and doing nothing else. One number over every capture and
-    both forehead channels, because on record the two are not distinguishable - see
-    REFERENCE.md, "Calibration and the seat check", "The anchor".
+    both forehead channels, because on record the two are not distinguishable.
     """
     cal = dict(DEFAULT_CAL, **(cal or {}))
     heights, rates, floors, used = [], [], [], []

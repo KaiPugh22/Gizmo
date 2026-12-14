@@ -47,8 +47,7 @@ card_check: card_check.cpp $(CARD_SRC)/crown_cards.cpp
 cards: card_check
 	python3 compare_cards.py
 
-# The wing limits, clamp and assembly hold in src/mechanism/actuators.cpp (REFERENCE.md, "Wings: angles, limits and
-# assembly"), compiled unchanged. wings_check.cpp records the PCA9685 and pin servo calls instead of driving
+# The wing limits, clamp and assembly hold in src/mechanism/actuators.cpp, compiled unchanged. wings_check.cpp records the PCA9685 and pin servo calls instead of driving
 # them; wings_stubs/ stands in for Arduino.h and crown_log.h, and is searched before src/.
 SRC := ../../src
 ACT_FLAGS := -Iwings_stubs -I$(SRC) -I../../lib/pin_servo/src
@@ -57,7 +56,7 @@ ACT_DEPS := $(SRC)/mechanism/actuators.cpp $(SRC)/mechanism/actuators.h $(SRC)/m
 wings_check: wings_check.cpp $(ACT_DEPS)
 	$(CXX) $(CXXFLAGS) $(ACT_FLAGS) -o $@ wings_check.cpp $(SRC)/mechanism/actuators.cpp
 
-# The eye's roles, limits, clamp and poses (REFERENCE.md, "The third eye as worn"), built the same way.
+# The eye's roles, limits, clamp and poses, built the same way.
 eye_check: eye_check.cpp $(ACT_DEPS)
 	$(CXX) $(CXXFLAGS) $(ACT_FLAGS) -o $@ eye_check.cpp $(SRC)/mechanism/actuators.cpp -lm
 

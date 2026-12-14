@@ -5,16 +5,15 @@ Two inputs, because no single capture carries both kinds of truth:
   eyecal-*.csv    from `blink_capture.py eyecal` - alternating OPEN/CLOSED blocks, all
                   eight channels, labelled by the voice cue the wearer followed. The only
                   ground truth for a CLOSURE. EVERY one on record is fitted together, not
-                  just the newest: REFERENCE.md, "Calibration and the seat check" has the held-out numbers that say a
-                  one-capture fit does not survive the crown coming off and going back on.
+                  just the newest, because a fit from one capture didn't hold up once the
+                  crown had been taken off and put back on (tested on held-out captures).
 
   gazecal-*.csv   from `gazecal.py` - webcam-aligned, carrying eye aspect ratio (blink
                   truth) and iris position between the eye corners (gaze truth). Blinks
                   are fitted here and NOT from the eyecal blocks.
 
-REFERENCE.md, "Calibration and the seat check" has why each constant is placement-dependent, why the blink fit needs
-camera truth, how the scoring weights a miss against a false fire, and what each failure
-mode looked like when it was found. Read it before changing the grid or the scoring.
+Every constant here depends on where the electrodes sit, which is why it is fitted rather
+than fixed. The blink fit needs the camera because nothing else says when a blink happened.
 
 WARNING: the closure replay below is a deliberate SECOND COPY of the state machine in
 sim.py, because sim.py's lives inside its main loop around a serial read. If you change
@@ -46,11 +45,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # the captures moved to data/capture; the tools kept writing beside themselves.
 CAPTURE = os.path.normpath(os.path.join(HERE, "..", "..", "..", "..", "data", "capture"))
 
-# UK mains. Everything the detectors judge has it taken out first: REFERENCE.md, "Calibration and the seat check",
-# "Mains is taken out before anything is judged".
+# UK mains. Everything the detectors judge has it taken out first
 MAINS_HZ = 50.0
 
-# The pooled closure fit. REFERENCE.md, "Calibration and the seat check", "One fit for every seat".
+# The pooled closure fit: one set of numbers fitted over several captures, so it works for every seat
 POOL_MAX = 8            # newest usable captures that go in
 POOL_MIN_CATCH = 0.8    # a channel no setting can catch this share of is broken contact
 POOL_NEWEST_SLACK = 1.0 # what the pooled set may cost the newest capture: one miss
@@ -246,7 +244,7 @@ def replay_closure(med, p2p, p, fs=FS, floors=None):
 
     med/p2p are per-half-second. Everything that judges a noisy statistic is an aggregate
     over the hold, never per-chunk - per-chunk versions of both the plateau and the quiet
-    test each cost real closures before being fixed (REFERENCE.md).
+    test each cost real closures before being fixed.
     """
     hold = max(1, int(round(p["eyes_hold_s"] / CHUNK_S)))
     need_open = int(EYES_NEED_OPEN_S / CHUNK_S)
@@ -527,7 +525,6 @@ def fit_closure_pooled(paths, verbose=True):
 
     The same scoring as fit_closure, summed over every usable forehead channel of every
     capture at every chunk alignment, and again the middle of the whole winning region.
-    REFERENCE.md, "Calibration and the seat check", "One fit for every seat", has the held-out numbers behind it.
 
     Returns (values, report). The hold stays at the wearer's 3 s and is not searched.
     """
@@ -788,8 +785,7 @@ def fit_gaze(path, verbose=True):
         # gazecal-20261204-020051 this read 135 uV still against 17 uV moving, and the
         # "step 60 / full 169" it produced was an artifact of the floor in the clamp
         # below, not a measurement. Refusing is the honest answer - CH7 either was not
-        # connected, or the iris truth did not line up with the signal. See REFERENCE.md,
-        # "What CH7 looks like connected vs floating".
+        # connected, or the iris truth did not line up with the signal.
         raise SystemExit(
             f"no gaze information in this capture: CH7 moves {quiet_p90:.0f} uV while "
             f"the eyes are STILL and only {move_p25:.0f} uV when they move. Check the "

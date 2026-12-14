@@ -25,7 +25,7 @@
 // 256 bytes and silently truncates past it, which is what corrupted the help listing after
 // roughly five lines. Print::write streams instead, so this has no length limit, and a
 // stray % in the text cannot be read as a conversion. Use it for any fixed block longer
-// than a line or two. See software/firmware/bc_eye/REFERENCE.md, "The ? listing was truncated".
+// than a line or two.
 #define LOG_TEXT(s) Serial.print(F(s))
 
 // Waits up to `timeout_ms` for a host to open the port, so the first lines of a boot are

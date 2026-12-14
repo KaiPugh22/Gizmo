@@ -10,8 +10,6 @@
 // Built by tools/make_app.sh with swiftc. There is no Xcode project; the bundle's
 // Info.plist carries the paths to this checkout and its virtualenv under the keys
 // BCEyeProject and BCEyePython.
-//
-// See REFERENCE.md, "Flashing" and REFERENCE.md, "Calibration and the seat check".
 
 import AppKit
 import SwiftUI
@@ -647,7 +645,7 @@ struct ContentView: View {
             }
 
             // The crown came off and went back on: twenty seconds, no cues, and it says
-            // whether anything needs redoing. REFERENCE.md, "Calibration and the seat check".
+            // whether anything needs redoing.
             HStack {
                 Button("Seat check (20 s)") {
                     runner.clear()

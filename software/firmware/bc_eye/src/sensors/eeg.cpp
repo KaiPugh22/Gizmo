@@ -72,9 +72,8 @@ Ads1299Config eeg_config() {
   // dead ones. Observed 2026-12-03. The bias can only sense through channels that have
   // electrodes on them, which is exactly what the montage declares.
   //
-  // The montage's own mask, not its count: the full montage is CH1, CH2 and CH4, because
-  // CH3's electrode is the reference now, and a count of three would tap the empty CH3
-  // and never CH4. REFERENCE.md, "The reference is the left mastoid".
+  // uses the montage's mask, not its count: the full montage is CH1, CH2 and CH4 (CH3's
+  // electrode is the reference now), so a count of three would tap the empty CH3 and never CH4
   config.bias_allowed = EEG_MONTAGE_MASK;
   // CH1 to CH6: every scalp and rim electrode once. Nothing on CH7 or CH8, because the
   // rim leads feed two pins each.

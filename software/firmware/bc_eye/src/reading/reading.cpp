@@ -385,13 +385,15 @@ void pump() {
                       : 0.0f;
     }
     g_pipeline.push(sample);
-    // The double-blink seal works from two DIFFERENCES, AF7-TP9 and AF8-TP10, so it needs
-    // the full montage fitted: AF7, AF8, TP10, in that order (config.h). TP9 is not a
-    // channel. Its electrode, the left mastoid, is the reference, so CH1 is already
-    // AF7-TP9 and the detector's TP9 input is zero by construction. REFERENCE.md, "The
-    // reference is the left mastoid". On a reduced montage the seal is simply off and the
-    // reading seals on config.yaml's seal_timeout_s instead. With EEG_MONTAGE_N = 2, as
-    // config.h ships, this line never runs: no blinks are found and nothing seals early.
+    /*
+    double-blink seal
+    - it works from two DIFFERENCES, AF7-TP9 and AF8-TP10, so it needs all three electrodes fitted
+      (AF7, AF8, TP10 in that order, see config.h)
+    - TP9 isn't a channel: its electrode (the left mastoid) is the reference, so CH1 is already
+      AF7-TP9 and the detector's TP9 input is just zero
+    - with fewer electrodes the seal is off and the reading seals on its timer instead
+      (config.yaml's seal_timeout_s). With EEG_MONTAGE_N = 2, as it is now, this never runs
+    */
     if (g_blink_detector_ready && EEG_MONTAGE_N == 3) {
       g_blink_detector.push(sample[0], sample[1], 0.0f, sample[2]);
     }
@@ -694,8 +696,8 @@ StepResult reading_reveal_step() {
       g_reveal_step = REVEAL_EYE;
       break;
     case REVEAL_EYE:
-      // Wings and eye never move in the same frame, so the eye waits for the wings.
-      // Open, looking EYE_REVEAL_LOOK_DEG (centred): REFERENCE.md, "The third eye as worn", "Poses".
+      // wings and eye never move at the same time, so the eye waits for the wings
+      // then opens, looking EYE_REVEAL_LOOK_DEG (centred)
       if (moving) return STEP_RUNNING;
       actuators_eye_pose(actuators_eye_reveal_pose(), g_state);
       g_reveal_step = REVEAL_PANEL;

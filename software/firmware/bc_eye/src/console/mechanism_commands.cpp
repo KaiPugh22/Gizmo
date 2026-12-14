@@ -54,7 +54,7 @@ void cmd_move(ActGroup group, const char *args) {
 }
 
 // Purpose: `eye roles` - print each eye servo's role, plug, centre, sign and limits, and the poses.
-// Inputs: none.  Outputs: printed only; nothing moves. The eye as worn: REFERENCE.md, "The third eye as worn".
+// Inputs: none.  Outputs: printed only; nothing moves.
 // Roles, signs and limits are config.h's; this only prints and asks.
 void cmd_eye_roles() {
   static const uint8_t J22_PIN[4] = {7, 8, 10, 12};  // EYE_1..4
@@ -174,7 +174,7 @@ void cmd_wing_limits() {
 }
 
 // `wings rest` and `wings assemble`: the closing order from any pose (as boot homing does), so a built wing
-// never swings with its fan open. REFERENCE.md, "Wings: angles, limits and assembly".
+// never swings with its fan open.
 void wings_to_rest(bool hold) {
   const WingStage order[] = {WINGS_FAN_FOLD, WINGS_SWING_OUT};
   for (WingStage stage : order) {

@@ -2,8 +2,7 @@
 // and wing-swing servos and switches the four stones. Only actuators.cpp calls this file.
 //
 // HOW IT WORKS
-//   Adafruit's PWM Servo Driver library does the register work (CREDITS.md, "Upstream libraries: what was
-//   swapped in and why"). The board's boot rules (netlist section 3) add three steps that library does not
+//   Adafruit's PWM Servo Driver library does the register work (see CREDITS.md). The board's boot rules (netlist section 3) add three steps that library does not
 //   have, so they are in pca9685_begin():
 //     1. free a stuck bus: clock SCL until a part holding SDA low lets go (i2c_bus.cpp, run first);
 //     2. reset the part with an I2C general-call reset, so no old outputs survive an nRF reset;
