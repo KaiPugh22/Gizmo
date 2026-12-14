@@ -30,6 +30,8 @@
 * Claude Opus 5 was used during development (both firmware and laptop debug tools)
 * Claude Opus 5.5 was used for the tidy for submission
 
-Claude mostly helped debug the low level parts, especially those within lib, tools and the testing software. This enabled fast development from data sheets and a board netlist as well as porting the python signal processing to C++ (crown_dsp). It also allowed us to implement lower level class level functions instead of having to use additional libraries.
+Claude mostly helped debug the low level parts, especially those within lib, tools and the testing software. This enabled fast development from data sheets and a board netlist as well as implementing tuning and porting the python signal processing to C++ (crown_dsp). It also allowed us to implement lower level class level functions instead of having to use additional libraries. 
 
-All architecture and design choices were made by us
+Our method behind prompting was to seperate the problem into many different threads, keeping the context for each as focussed as possible, keeping chats for the larger/architechture review and starting new ones using handoffs to solve individual problems. All datasheets/pin_maps/results were kept in the working folder (ignored from the repo) in order to give the best content possible. 
+
+All architecture and design choices were made by us.
