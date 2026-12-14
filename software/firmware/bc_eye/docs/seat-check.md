@@ -120,7 +120,7 @@ headband" is inside that noise. The band is not shown to be a property of the pl
 Since the tree was restructured on 2026-12-06: new captures were written beside the
 tools while the fitter's `--fit-only` looked in a folder that no longer existed, the
 installed apps pointed at the old `firmware/bc_eye`, and the app sources ran
-`software/utilities/calibrate.py`, which is somewhere else. Everything now reads and
+`tools/calibrate.py`, which is somewhere else. Everything now reads and
 writes `data/capture/`, and the sources say `tools/`. Rebuild the apps with
 `tools/make_app.sh`.
 

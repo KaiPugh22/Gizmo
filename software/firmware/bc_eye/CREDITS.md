@@ -70,10 +70,10 @@ derived rather than ours.
 | `lib/crown_dsp/src/dsp_filters.*` | `sosfiltfilt`, odd extension | **SciPy**, BSD 3-clause. `scipy.signal._arraytools.odd_ext` and the padding length, matched behaviour for behaviour. The biquad sections themselves are CMSIS-DSP's `arm_biquad_cascade_df2T_f32` (section 4). |
 | `lib/crown_dsp/src/dsp_peaks.*` | `_local_maxima_1d`, `_select_by_peak_distance` | **SciPy**, BSD 3-clause. The two pieces of `scipy.signal.find_peaks` the blink detector uses. |
 | `lib/crown_dsp/src/dsp_spectrum.*` | Welch PSD, periodic Hann, band integration | **SciPy / NumPy**, BSD 3-clause. `scipy.signal.welch`, `get_window("hann", n)` in its periodic form, `numpy.trapezoid`. |
-| `lib/crown_dsp/src/dsp_math.*`, `dsp_blinks.cpp`, `dsp_cards.cpp` | median, percentile with linear interpolation, MAD, `argmax`, `searchsorted` | **NumPy**, BSD 3-clause. Tie-breaking and interpolation follow NumPy's, deliberately, because `software/utilities/check_dsp.py` diffs this code against the laptop pipeline that uses them. |
+| `lib/crown_dsp/src/dsp_math.*`, `dsp_blinks.cpp`, `dsp_cards.cpp` | median, percentile with linear interpolation, MAD, `argmax`, `searchsorted` | **NumPy**, BSD 3-clause. Tie-breaking and interpolation follow NumPy's, deliberately, because `tools/check_dsp.py` diffs this code against the laptop pipeline that uses them. |
 
 No SciPy or NumPy source is in this tree. What is matched is their *behaviour*, because
-the only test this code has until the board is in hand is `software/utilities/check_dsp.py`, which
+the only test this code has until the board is in hand is `tools/check_dsp.py`, which
 diffs it against `../../crown` running on the real SciPy over the recordings.
 
 #### The FNV-1a offset basis in `dsp_rng.cpp`
@@ -94,7 +94,7 @@ after and would not have agreed with any other implementation.
 
 Correcting it changed which card a given reading draws, which is why it was worth doing
 before a board exists rather than after. Nothing cross-checks the draw: the seed never
-leaves the board, `software/utilities/check_dsp.py` diffs the suit scores and not the card, and
+leaves the board, `tools/check_dsp.py` diffs the suit scores and not the card, and
 `dsp_rng.h` says outright that the board and the laptop draw different cards for the same
 numbers by design.
 
@@ -132,7 +132,7 @@ sign convention. No OpenBCI code is here.
 ### The laptop pipeline
 
 `lib/crown_dsp` is a port of `../../crown/processing` and `../../crown/state`, which are
-ours, and `software/utilities/check_dsp.py` is what holds the two to each other.
+ours, and `tools/check_dsp.py` is what holds the two to each other.
 
 ---
 

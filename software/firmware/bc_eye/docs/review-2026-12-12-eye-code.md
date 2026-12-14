@@ -4,7 +4,7 @@ What was reviewed: the change that gives the third eye worn roles, limits, one s
 console commands (`src/config.h`, `src/actuators.h`, `src/actuators.cpp`, `src/main.cpp`, `src/reading.cpp`,
 `src/console.cpp`, `test/host/eye_check.cpp`, `test/host/Makefile`, `docs/eye-orientation.md`, `README.md`), read
 against the backups `*_2026-12-12_before_eye_sideways` in `src/superseded/`, `test/host/superseded/` and
-`superseded/`. Nothing was flashed, no serial port was opened, nothing was sent to hardware. Every test below was
+`superseded/` (those backups were removed from the tree on 2026-12-14; git history keeps them). Nothing was flashed, no serial port was opened, nothing was sent to hardware. Every test below was
 built and run in a scratch copy of the tree; no repo file was changed except this page.
 
 **Verdict: fix.** The code is sound: every path that can move an eye servo goes through the clamp, no pose or

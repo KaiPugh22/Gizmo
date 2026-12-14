@@ -2,7 +2,7 @@
 // the pipeline it was ported from.
 //
 // Nothing in crown_dsp touches Arduino, which is the point: the same translation units that
-// run on the nRF52840 compile here, and software/utilities/check_dsp.py diffs this program's output
+// run on the nRF52840 compile here, and tools/check_dsp.py diffs this program's output
 // against crown's. It is the only check the reading pipeline can get before the board
 // exists.
 //
@@ -327,7 +327,7 @@ int main(int argc, char **argv) {
       return 0;  // the windows are all printed; there was simply no reading in them
     }
 
-    // Lines starting with @ are for software/utilities/check_dsp.py, which compares every one of them
+    // Lines starting with @ are for tools/check_dsp.py, which compares every one of them
     // against crown's own baseline and features over the same windows. Full precision:
     // the point is to catch a median or a MAD that is subtly wrong, and %.6g would hide
     // exactly that.

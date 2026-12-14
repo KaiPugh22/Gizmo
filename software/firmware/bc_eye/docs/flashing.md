@@ -39,7 +39,7 @@ holding the port during an upload (a console listener broke one attempt the same
 round it; once the new build was on, `ver` answered.
 
 That makes flashing `bc_eye_worn` a one-way door: the next flash needs the case open and a
-jumper fitted. `software/utilities/flash.py` treats it as one and makes you type the environment name
+jumper fitted. `tools/flash.py` treats it as one and makes you type the environment name
 before it will do it — `--yes` does not cover it.
 
 ## Running it
@@ -61,7 +61,7 @@ refused, because that would delete the bundle from under the live process.
 For the Terminal version, double-click **BC-EYE Flash**, or:
 
 ```bash
-python3 software/utilities/flash.py
+python3 tools/flash.py
 ```
 
 It reads what is on the board now, builds, uploads, then proves the result: it asks the

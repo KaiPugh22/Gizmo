@@ -17,79 +17,70 @@ Several numbers in [`src/config.h`](src/config.h) are marked `BENCH`. They are f
 guesses from the design notes, and the notes say outright to measure them on the real
 board. Nothing goes on a head before that pass.
 
-Both builds are clean. `bc_eye` uses 17.4% of flash and 82.5% of RAM; `bc_eye_worn` 14.8%
-and 82.4%. Nearly all of that RAM is the reading, and most of that is the blink detector's
-thirty-second noise window: 33 s of two signals as int16 microvolts (33 kB), and a buffer
-big enough to filter 30 s of it in one pass (31 kB). If something later needs the space,
-those are the two levers — the window could be shortened, or that buffer shared with the
-pipeline's filter buffers, which are never in use at the same moment.
+Both builds are clean. On 2026-12-14 `bc_eye` (the crown) uses 34.1% of flash and 82.2% of
+RAM; `bc_eye_debug` 40.5% and 85.8%. Nearly all of that RAM is the reading, and most of that
+is the blink detector's thirty-second noise window: 33 s of two signals as int16 microvolts
+(33 kB), and a buffer big enough to filter 30 s of it in one pass (31 kB). If something
+later needs the space, those are the two levers - the window could be shortened, or that
+buffer shared with the pipeline's filter buffers, which are never in use at the same moment.
 
 ## Layout
 
-`src/` is this board and nothing else: the load-bearing supply and actuator rules, the
-session machine, the bench console, the generated pin map, the tunables, and
-`board_drivers.h`. Fourteen files, about 2,460 lines, and the ones you read when you are
-working on BC-EYE.
+`src/` is this board and nothing else: the supply and actuator rules, the state machine
+and the reading, the bench console, the generated pin map, the tunables, and
+`board_drivers`. Seventeen files, about 4,900 lines.
 
 The split that matters inside `src/` is **what a worn crown runs** against **what is bench
 equipment**:
 
-* [`src/main.cpp`](src/main.cpp) is the whole application - 161 lines. The boot order, the
-  phase, the fault latch, the loop. Nothing in it is for debugging.
-* [`src/console.cpp`](src/console.cpp) is the bring-up console - 501 lines, every one of
-  them behind `BRINGUP_CONSOLE`. `env:bc_eye_worn` compiles the file away and leaves the
-  USB peripheral off, so what is left is `main.cpp` and the drivers.
+* [`src/main.cpp`](src/main.cpp) is the application: the boot order, the one state machine
+  (`IDLE -> CONTACT -> BASELINE -> READING -> REVEAL`, plus `FAULT`), and the main loop.
+  Its opening comment is the map of the whole firmware - start there.
+* [`src/reading.cpp`](src/reading.cpp) is what happens inside each phase: one enter
+  function and one step function per phase, called by `main.cpp`'s state machine.
+* [`src/console.cpp`](src/console.cpp) is the bench console - every line behind
+  `BRINGUP_CONSOLE`. The crown build (`env:bc_eye`) compiles it away and leaves the USB
+  peripheral off, so what is left is `main.cpp`, `reading.cpp` and the drivers.
 * The driver entry points that only the console calls - the ADS1299 self-tests, the
-  lead-off step, the register dump, `WHO_AM_I` - stay in their drivers, because moving
-  them out would mean publishing those drivers' private state. The linker drops them from
-  the worn image either way: the two builds differ by about 20 KB of flash.
+  lead-off step, the register dump - stay in their drivers, because moving them out would
+  mean publishing those drivers' private state. The linker drops them from the crown build.
 
-Code that was removed rather than moved is in [`attic/`](attic), with the reason. Who
-wrote what, and which algorithms are somebody else's, is in [`CREDITS.md`](CREDITS.md).
+Code that was removed rather than moved, and the dated `superseded/` backups, were taken
+out of the tree on 2026-12-14 (commit f655861); git history keeps every one of them. Who
+wrote what, which algorithms are somebody else's, and where AI tools were used, is in
+[`CREDITS.md`](CREDITS.md).
 
-Everything else is a library under `lib/` - seven of them, about 6,000 lines. Two are now
-thin layers over Adafruit's drivers and one is Jean-Marc Zingg's; the other four are ours.
-[`docs/upstream-libraries.md`](docs/upstream-libraries.md) is the record of what was
-swapped in, what could not be, and what it cost:
+Everything else is a library under `lib/` - seven of them. One is Jean-Marc Zingg's panel
+class; the IMU and the PCA9685 are driven by Adafruit's libraries straight from
+[`src/board_drivers.cpp`](src/board_drivers.cpp); the FFT and the filter sections are
+Arm's CMSIS-DSP. [`docs/upstream-libraries.md`](docs/upstream-libraries.md) is the record
+of what was swapped in and what could not be:
 
 **[`lib/crown_dsp`](lib/crown_dsp)** - the reading pipeline: zero-phase filters, Welch PSD,
 band powers, contact quality, artefact gating, the robust baseline, the suit features, the
-78-card deck and the reference-free double-blink seal. It depends on nothing but the C
-standard library, which is what lets [`test/host`](test/host) compile the same translation
-units for a Mac and diff them against scipy - with one exception since 2026-11-20: the FFT
-is CMSIS-DSP's on the board and the portable one on the host. See
-[`docs/upstream-libraries.md`](docs/upstream-libraries.md), which says what that costs and
-how to back it out.
+78-card deck and the reference-free double-blink seal. Its FFT and IIR sections are
+CMSIS-DSP's, on the board and on the host alike, which is what lets
+[`test/host`](test/host) compile the same code for a Mac and diff it against scipy with
+`tools/check_dsp.py`.
 
-The thresholds the blink and closure detectors run on are **not** in `config.yaml` with
-the rest of the tuning. They are per-placement, they live in the board's own flash, and
-they are re-measured by a single command rather than reflashed:
-[`docs/calibration.md`](docs/calibration.md).
+The per-placement thresholds the laptop's blink and closure tools run on are **not** in
+`config.yaml`. `tools/calibrate.py` fits them and saves them on the laptop, in
+`data/capture/calibration.json` (until 2026-12-14 they were stored in the board's flash,
+but the firmware never read them): [`docs/calibration.md`](docs/calibration.md).
 
-`software/utilities/make_app.sh` builds three clickable apps into `~/Applications`. **BC-EYE** is a
+`tools/make_app.sh` builds three clickable apps into `~/Applications`. **BC-EYE** is a
 native window over both jobs and the one to use; **BC-EYE Calibrate** and **BC-EYE Flash**
 are the Terminal-window versions, kept because the window runs the same Python underneath
-and when that Python is what is being diagnosed, a shell is where you want to be. Flashing does not disturb a saved
-calibration. [`docs/flashing.md`](docs/flashing.md) covers the one real trap: the board has
-no reset button, so flashing `bc_eye_worn` - which has USB off by design - locks it out of
-USB uploads until a jumper is fitted at `J18`.
+and when that Python is what is being diagnosed, a shell is where you want to be.
+[`docs/flashing.md`](docs/flashing.md) covers the one real trap: the board has no reset
+button, so flashing the crown build `bc_eye` - which has USB off by design - locks it out
+of USB uploads until a jumper is fitted at `J18`. That is why `bc_eye_debug` is the
+default environment.
 
 **[`lib/ads1299`](lib/ads1299)** - the eight-channel front end. It waits for VCAP1 rather
 than a fixed 50 ms, keeps a tSDECODE gap after every register byte, reads back every
 register it writes, and serves DRDY from an interrupt into a frame queue. The montage is
 not its business: the register table, the gains and the channel roles arrive in a config.
-
-**[`lib/pca9685`](lib/pca9685)** - sixteen channels of PWM, over
-`Adafruit_PWMServoDriver`. What stays here is the boot order that cannot leave an output
-live - a bus clear, a general-call software reset, every channel full-off and read back
-before OE is released, none of which that library has - and the per-channel phase shift so
-sixteen pulses do not rise on the same count. How many servos may start at once is the
-crown's rule, not the part's, and stays in [`src/actuators.cpp`](src/actuators.cpp).
-
-**[`lib/lsm6ds3`](lib/lsm6ds3)** - the accelerometer and gyroscope, over
-`Adafruit_LSM6DS`. Set up for slow postural movement rather than taps, with all six axes
-in one transfer and the data sheet's own scale factors - deliberately not that library's
-`readAcceleration()`, which ignores the configured range and reads 2x high.
 
 **[`lib/crown_epd`](lib/crown_epd)** - the refresh wrapper, which owns the three panel
 rules: every release of RST is a boot so the refresh is always full, RST goes back low
@@ -109,17 +100,17 @@ compiles away to nothing in anything worn.
 ### Where the board meets the libraries
 
 No library under `lib/` knows a pin number. Pins, bus instances, clock rates and the
-timings that depend on which components are fitted all reach a driver through a config
-struct, and [`src/board_drivers.h`](src/board_drivers.h) is the one place those structs are
-filled in - from `board_pins.h`, which is generated, and `config.h`, which is the tunables.
-Two objects cannot be built that way, because GxEPD2 and `SPIClass` both want their pins at
-construction, so they live in `board_drivers.cpp` and the driver is handed pointers.
+timings that depend on which components are fitted reach a driver through a config struct,
+and [`src/board_drivers.h`](src/board_drivers.h) is the one place those are filled in -
+from `board_pins.h`, which is generated, and `config.h`, which is the tunables. The IMU and
+the PCA9685 (with the three boot-safety steps the netlist requires) are set up there
+directly, on Adafruit's drivers.
 
 The reading pipeline is reached through one header, `#include <crown_dsp.h>`, which is the
 pipeline surface - push samples, take windows, accumulate a baseline and features, choose a
-card, watch for the seal. The primitives beneath it (`dsp_math.h`, `dsp_fft.h`,
-`dsp_filters.h`, `dsp_spectrum.h`, `dsp_peaks.h`, `dsp_artefacts.h`, `dsp_rng.h`) are
-separate headers, included directly by whatever needs them.
+card, watch for the seal. The primitives beneath it (`dsp_math.h`, `dsp_filters.h`,
+`dsp_spectrum.h`, `dsp_peaks.h`, `dsp_artefacts.h`, `dsp_rng.h`) are separate headers,
+included directly by whatever needs them.
 
 Two drivers are split from the rules that use them, and the split is worth knowing. A
 PCA9685 does not care that wings and eye never move in the same frame; an e-ink panel does
@@ -141,7 +132,8 @@ the 2.9 inch panel driver in [`lib/GxEPD2_290c_FPC7519`](lib/GxEPD2_290c_FPC7519
 bench, copied across unchanged.
 
 ```bash
-cd software/firmware/bc_eye && pio run
+cd software/firmware/bc_eye && pio run            # the debug build (the default)
+cd software/firmware/bc_eye && pio run -e bc_eye  # the crown build
 ```
 
 The build folder is `~/.cache/crown-firmware-pio/bc_eye`, outside `~/Documents`, because
@@ -151,8 +143,8 @@ Two environments:
 
 | env | what it is |
 |---|---|
-| `bc_eye` | bench build, console on USB CDC. The default |
-| `bc_eye_worn` | `BRINGUP_CONSOLE=0`: no USB, logging compiles away. For anything on a head |
+| `bc_eye_debug` | the bench console on USB CDC (`BRINGUP_CONSOLE=1`): every part by hand, `read`, the servo sweeps (`sweep wings\|eye\|all\|off`) and assembly holds (`wings assemble`, `eye assemble`). Saves nothing to flash. **The default** |
+| `bc_eye` | the crown (`BRINGUP_CONSOLE=0`): no USB, logging compiles away, starts a reading by itself after boot, retries 5 s after a failed one and rests 60 s after a card. For anything on a head |
 
 ### Getting the first image on
 
@@ -225,7 +217,7 @@ scores, the margin, the draw probability, the rank, and whether it is reversed.
 ### The parameters are generated too
 
 `lib/crown_dsp/src/dsp_params.h` and `.cpp` are generated from `../../config.yaml` by
-[`software/utilities/gen_dsp.py`](software/utilities/gen_dsp.py), and the build refuses to run once that file has
+[`tools/gen_dsp.py`](tools/gen_dsp.py), and the build refuses to run once that file has
 moved underneath them. `config.yaml` is the tuning of record — it is what the laptop
 pipeline was measured with — and a second, hand-typed copy of it in firmware is exactly the
 kind of drift that produces plausible, wrong numbers.
@@ -236,7 +228,7 @@ nRF52840. Two sample rates are emitted: 250 Hz for the ADS1299, and 256 Hz so th
 cross-check below can run over the Muse recordings.
 
 ```bash
-PYTHONPATH=../.. ../../.venv/bin/python software/utilities/gen_dsp.py
+PYTHONPATH=../.. ../../.venv/bin/python tools/gen_dsp.py
 ```
 
 ### The port is checked against the pipeline it came from
@@ -247,7 +239,7 @@ units that run on the board are compiled for this Mac and run over the real reco
 `../../recordings`, beside `crown`'s own pipeline on the same samples:
 
 ```bash
-PYTHONPATH=../.. ../../.venv/bin/python software/utilities/check_dsp.py
+PYTHONPATH=../.. ../../.venv/bin/python tools/check_dsp.py
 ```
 
 Compared per analysis window: each band's absolute and relative power per channel, the
@@ -370,12 +362,12 @@ and the panel has its own bus on SPIM1.
 ## The pin map is generated
 
 `src/board_pins.h` is generated from `hardware/electronics/gpio_alloc.json`, the design of record, by
-[`software/utilities/gen_pins.py`](software/utilities/gen_pins.py). Do not edit it. The build refuses to run if it
+[`tools/gen_pins.py`](tools/gen_pins.py). Do not edit it. The build refuses to run if it
 has gone stale, because a stale header means driving the previous board's pads.
 
 ```bash
-python software/utilities/gen_pins.py          # regenerate
-python software/utilities/gen_pins.py --check  # what the build runs
+python tools/gen_pins.py          # regenerate
+python tools/gen_pins.py --check  # what the build runs
 ```
 
 The generator also re-checks the allocation's own rules — no clocked line on a
@@ -821,7 +813,7 @@ unfiltered. The project's recorded floor is 3.6–6.4 µV, and `config.yaml` put
 band-pass will cut it and `stream` cannot show the filtered figure, so get `line_noise_ratio` as
 soon as a loop works. First real evidence that the unshielded, untwisted leads matter.
 
-### New tool: `software/utilities/watch.py`
+### New tool: `tools/watch.py`
 
 Repeating per-channel readout for exactly this kind of work — one sample a second, each channel
 named in words (`open`, `unwired`, `swamped`, `close`, `SIGNAL`, `silent`) with a MOVED flag, so
@@ -1262,7 +1254,7 @@ biosignal range.
 So CH7 reads "SIGNAL" when it is completely unwired, and its apparent responsiveness was
 its own drift, not eye movement. Two consequences:
 
-* `software/utilities/watch.py` bands on amplitude alone, so it cannot tell CH7-with-no-electrode from
+* `tools/watch.py` bands on amplitude alone, so it cannot tell CH7-with-no-electrode from
   CH7-working. On that channel the label means "the amplitude is plausible", never "this is
   connected". `loff` and the DC offset are what distinguish them.
 * The reference-free montage that makes CH7 immune to a bad reference also makes it immune
@@ -1274,7 +1266,7 @@ is vertical and common to both orbital rims, so it subtracts out.
 
 ## The blink rig, and what it found (2026-12-02 evening)
 
-`software/utilities/blink_capture.py` records CH1 and the webcam together, labels blinks from the video
+`tools/blink_capture.py` records CH1 and the webcam together, labels blinks from the video
 and averages the EEG around each onset. Averaging N blinks lifts the signal by sqrt(N),
 which is the point: a blink is one 300 ms deflection of a few hundred microvolts, and
 `stream`'s per-second RMS smears it into the contact noise. Labels come from the camera, not
@@ -1325,7 +1317,7 @@ fast and must not be trusted for absolute timing.
 
 ### The contact meter
 
-`python3 software/utilities/blink_capture.py contact` prints BIASOUT and CH1's offset, AC and railed
+`python3 tools/blink_capture.py contact` prints BIASOUT and CH1's offset, AC and railed
 fraction about every two seconds, so an electrode can be positioned against live feedback
 instead of by running a 45 s capture and reading the wreckage. A capture waits on it and
 starts by itself once the loop holds control for three cycles.
@@ -1403,7 +1395,7 @@ stand out enormously. That is the cheaper experiment and it should be tried firs
 
 ### Running the block design
 
-    python3 software/utilities/blink_capture.py blocks        # 3 x (10 s still, 10 s blink), 60 s
+    python3 tools/blink_capture.py blocks        # 3 x (10 s still, 10 s blink), 60 s
 
 Pins the bias to CH1, waits on the contact meter until the loop holds control for three
 cycles, then counts down and records `raw 60 1` straight through. Spoken cues (`say`) mark
@@ -1824,7 +1816,7 @@ known direction of reaction time, and is a fixed constant.
 
 ## Eye-closure detection and the live simulator (2026-12-03)
 
-`software/utilities/sim.py` watches CH1 and draws a tarot card when the eyes are held closed. The
+`tools/sim.py` watches CH1 and draws a tarot card when the eyes are held closed. The
 rules below are referenced by short pointers in the code; the reasoning lives here.
 
 ### What the signal actually does when the eyes close
@@ -2178,7 +2170,7 @@ every few minutes until the session length is characterised.
 
 Blinks were initially marked "not measurable" at a 136 uV floor on the old peak-to-peak
 rule. They were recovered by detecting in a 2-8 Hz band instead - see "Blinks are detected
-in a 2-8 Hz band" in `software/utilities/sim.py`.
+in a 2-8 Hz band" in `tools/sim.py`.
 
 ## Blink detection: the measure was wrong, not the signal (2026-12-03, late)
 
@@ -2324,4 +2316,5 @@ has run on the board with the mastoid as reference. On the first worn run: `loff
 `bias`, then compare CH1 and CH2 with the jaw relaxed and clenched.
 
 To go back: clip on pins 3 / 4, left mastoid lead on 11 / 12, and the four-channel montage
-from `src/superseded/config.h.before-mastoid-ref-2026-12-11`.
+from `src/config.h` as it was before 2026-12-11 (in git history; the `superseded/` copy was
+removed on 2026-12-14).

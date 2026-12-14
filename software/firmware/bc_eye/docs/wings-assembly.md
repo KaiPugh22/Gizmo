@@ -250,7 +250,7 @@ After an edit: build, flash on the bench (`docs/flashing.md`), then `wings limit
   their headers were generated. Each header was regenerated into a scratch folder and compared with the old one.
   Only the checksum line differed, in each of the three: `dsp_params.h`, `dsp_deck_tables.h` and `deck_map.h`
   (`dsp_params.cpp` came out the same). So the thresholds and the deck the board uses did not change. The three
-  headers were refreshed in place. The old copies are in `lib/crown_dsp/src/superseded/` and `src/superseded/`.
+  headers were refreshed in place. The old copies were in `superseded/` folders, removed on 2026-12-14; git history has them.
 - **The directions** were worked out from `pinion24_mat` and `pinion16_mat` in `wings.py`, with each servo's spline
   axis from `swing_servo_mat` and `spread_servo_mat` (both point the spline along the same axis the pinion turns
   about). Read only; `wings.py` was not run.
@@ -271,5 +271,5 @@ After an edit: build, flash on the bench (`docs/flashing.md`), then `wings limit
 - **Not checked:** anything on real servos. The directions, the mesh offsets, the degrees per command degree and the
   PETG reach are bench work.
 - **Review, 2026-12-11.** An independent review found the swing and fan turning the same way, the fan limit sitting
-  on the slot stop, and gaps in the bench steps. All fixed as above. The first version of this page is in
-  `docs/superseded/`.
+  on the slot stop, and gaps in the bench steps. All fixed as above. The first version of this page is in git
+  history (the `docs/superseded/` copy was removed on 2026-12-14).
