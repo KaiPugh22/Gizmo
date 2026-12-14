@@ -15,10 +15,9 @@
 //   servos           wing, wings, eye, jog, sweep,             cmd_move, cmd_wings, cmd_eye, cmd_jog,
 //                    eye assemble                              cmd_sweep, start_sweep / sweep_tick
 //   stones           stone                                     cmd_stone
-//   panel            card, epd probe, epd swap                 cmd_card, cmd_epd_probe, cmd_epd_swap
-//   cards            deal, why card|claim                      cmd_deal, cmd_why(arg)
+//   panel / cards    deal, why card|claim                      cmd_deal, cmd_why
 //   the reading      read, seal, stop, status, why, blinks     request_reading_start/stop (main.cpp),
-//                                                              cmd_status, cmd_why(), cmd_blinks
+//                                                              cmd_status, cmd_explain, cmd_blinks
 //
 // Bench equipment only: nothing in this file runs on the worn crown.
 
@@ -41,33 +40,7 @@
 
 namespace {
 
-char g_card_label[64] = "BC-EYE";
-// ================================================================ help, and the bring-up card
-
-// The bring-up card: what is on the board and what answered. Not the deck - that is
-// display/card_display.h, drawn from a few hundred packed primitives rather than stored as
-// images. Only `card` calls this.
-void draw_bringup_card() {
-  Adafruit_GFX &gfx = epd_gfx();
-  gfx.fillScreen(GxEPD_WHITE);
-  gfx.setTextColor(GxEPD_BLACK);
-  gfx.drawRect(0, 0, (int16_t)epd_width(), (int16_t)epd_height(), GxEPD_BLACK);
-
-  gfx.setCursor(8, 14);
-  gfx.print(g_card_label);
-  gfx.setCursor(8, 30);
-  gfx.printf("ADS1299 %s  IMU %s  PCA9685 %s", g_found.ads ? "ok" : "--",
-             g_found.imu ? "ok" : "--", g_found.pca9685 ? "ok" : "--");
-  gfx.setCursor(8, 44);
-  gfx.printf("V5 %lu mV  state %s", (unsigned long)power_v5_mv(), state_name(g_state));
-  gfx.setCursor(8, 58);
-  gfx.print("tarot crown - states, not thoughts");
-
-  // The four suits, in the stones' channel order, as a colour check.
-  gfx.fillRect(8, 74, 40, 24, GxEPD_RED);
-  gfx.fillRect(56, 74, 40, 24, GxEPD_YELLOW);
-  gfx.fillRect(104, 74, 40, 24, GxEPD_BLACK);
-}
+// ==================================================================================== help
 
 char g_line[96];
 uint8_t g_line_len = 0;
@@ -115,13 +88,9 @@ void print_help() {
       "  eye open|shut     both lids only: open (gaze-open) or shut\n"
       "  eye roles         which plug does what as worn, each sign, the limits and the poses\n"
       "  stone <1-4> on|off\n"
-      "  card [text]       full e-ink refresh, tens of seconds\n"
-      "  epd probe [swap]  is a panel there? BUSY, a reset pulse and its ID registers; draws nothing.\n"
-      "                    swap = clock and data exchanged, for a crossed cable\n"
-      "  epd swap on|off   every later refresh with clock and data exchanged (until a reboot)\n"
       "  deal [spec]       a card from the deck: \"deal 16\", \"deal cups 7\",\n"
       "                    \"deal swords king\"; \"deal mono\" / \"deal colour\"\n"
-      "  why [card]        the last reading's claim on the panel, or its card\n");
+      "  why card|claim    the last reading's card, or its claim, on the panel\n");
   LOG_TEXT(
       "\nthe reading\n"
       "  read              run a whole session: contact, baseline, reading, card\n"
@@ -1087,160 +1056,7 @@ void cmd_stone(const char *args) {
   LOG("stone %d %s", which, on ? "on" : "off");
 }
 
-// =============================================================================== the panel
-
-// `epd probe` - is a panel there at all, without drawing anything (2026-12-14: `card` returned in 222 ms on the
-// real board, and the panel is sealed in). Bit-banged on the panel's own pins with SPIM1 released:
-//   1. BUSY with the nRF's weak pull-down, then pull-up: a line nobody drives follows the pull.
-//   2. RST released and pulsed: a powered controller moves BUSY while it starts.
-//   3. Registers read back over the bidirectional SDA line (4-wire, DC high for data). The rig's panel, the same
-//      JD7966x module, answered 0x70 with 83 02 01 (crown_test/src/config.h); 0x2E reads FF on that chip.
-// Ends with RST low again (the panel off), as every refresh does.
-// Inputs: `swap` to exchange clock and data.  Outputs: printed pin levels and register bytes.
-namespace {
-
-// The two clocked pins, swappable: `epd probe swap` runs with clock and data exchanged, in case the cable crosses
-// them (2026-12-14: the module silkscreen reading and the traced cable disagree on which of pins 3/4 is which).
-uint32_t g_bb_sck = PIN_EPD_SCK;
-uint32_t g_bb_sda = PIN_EPD_MOSI;
-
-void epd_bb_write(uint8_t b) {
-  pinMode(g_bb_sda, OUTPUT);
-  for (int i = 7; i >= 0; i--) {
-    digitalWrite(g_bb_sda, (b >> i) & 1);
-    delayMicroseconds(5);
-    digitalWrite(g_bb_sck, HIGH);
-    delayMicroseconds(5);
-    digitalWrite(g_bb_sck, LOW);
-  }
-}
-
-uint8_t epd_bb_read() {
-  uint8_t b = 0;
-  for (int i = 0; i < 8; i++) {
-    digitalWrite(g_bb_sck, HIGH);
-    delayMicroseconds(5);
-    b = (uint8_t)((b << 1) | (digitalRead(g_bb_sda) ? 1 : 0));
-    digitalWrite(g_bb_sck, LOW);
-    delayMicroseconds(5);
-  }
-  return b;
-}
-
-// One register read; `pull` is the weak pull on SDA while reading, so a floating line shows as all-ones with a
-// pull-up and all-zeros with a pull-down, and a driven one reads the same either way.
-void epd_bb_reg(uint8_t reg, uint8_t n, uint32_t pull, uint8_t *out) {
-  digitalWrite(PIN_EPD_CS, LOW);
-  digitalWrite(PIN_EPD_DC, LOW);
-  epd_bb_write(reg);
-  digitalWrite(PIN_EPD_DC, HIGH);
-  pinMode(g_bb_sda, pull);
-  delayMicroseconds(10);
-  for (uint8_t i = 0; i < n; i++) out[i] = epd_bb_read();
-  digitalWrite(PIN_EPD_CS, HIGH);
-  pinMode(g_bb_sda, OUTPUT);
-  digitalWrite(g_bb_sda, LOW);
-}
-
-}  // namespace
-
-void cmd_epd_probe(bool swap) {
-  if (g_state != STATE_IDLE) {
-    LOG("epd probe: only in state idle");
-    return;
-  }
-  g_bb_sck = swap ? PIN_EPD_MOSI : PIN_EPD_SCK;
-  g_bb_sda = swap ? PIN_EPD_SCK : PIN_EPD_MOSI;
-  LOG("epd probe: clock on J5.%d, data on J5.%d%s", swap ? 3 : 4, swap ? 4 : 3, swap ? " (SWAPPED)" : "");
-  panel_spi.end();  // hand the pins back to GPIO
-  pinMode(PIN_EPD_SCK, OUTPUT);
-  digitalWrite(PIN_EPD_SCK, LOW);
-  pinMode(PIN_EPD_MOSI, OUTPUT);
-  digitalWrite(PIN_EPD_MOSI, LOW);
-  pinMode(PIN_EPD_CS, OUTPUT);
-  digitalWrite(PIN_EPD_CS, HIGH);
-  pinMode(PIN_EPD_DC, OUTPUT);
-  digitalWrite(PIN_EPD_DC, HIGH);
-  pinMode(PIN_EPD_RST, OUTPUT);
-
-  // 1. BUSY floating or driven, with the panel held in reset and then released.
-  for (int rst = 0; rst < 2; rst++) {
-    digitalWrite(PIN_EPD_RST, rst ? HIGH : LOW);
-    delay(rst ? 50 : 5);
-    pinMode(PIN_EPD_BUSY, INPUT_PULLDOWN);
-    delay(2);
-    const int with_down = digitalRead(PIN_EPD_BUSY);
-    pinMode(PIN_EPD_BUSY, INPUT_PULLUP);
-    delay(2);
-    const int with_up = digitalRead(PIN_EPD_BUSY);
-    LOG("epd probe: RST %s - BUSY reads %d with pull-down, %d with pull-up%s", rst ? "high" : "low ", with_down,
-        with_up, with_down != with_up ? "  <- follows the pull: NOT driven" : "  (driven)");
-  }
-
-  // 2. A reset pulse, BUSY sampled every 0.5 ms for 300 ms, pull-down so a dead line reads 0 throughout.
-  pinMode(PIN_EPD_BUSY, INPUT_PULLDOWN);
-  digitalWrite(PIN_EPD_RST, LOW);
-  delay(10);
-  digitalWrite(PIN_EPD_RST, HIGH);
-  int last = digitalRead(PIN_EPD_BUSY);
-  int changes = 0;
-  uint32_t first_change_us = 0;
-  const uint32_t t0 = micros();
-  while (micros() - t0 < 300000u) {
-    const int now = digitalRead(PIN_EPD_BUSY);
-    if (now != last) {
-      if (changes == 0) first_change_us = micros() - t0;
-      changes++;
-      last = now;
-    }
-    delayMicroseconds(500);
-  }
-  LOG("epd probe: after a reset pulse BUSY changed %d time%s%s, ending at %d", changes, changes == 1 ? "" : "s",
-      changes ? "" : " - no reaction", last);
-  if (changes) LOG("epd probe: first change %lu us after RST rose", (unsigned long)first_change_us);
-
-  // 3. The ID registers, each read twice: SDA pulled down, then pulled up.
-  const uint8_t regs[] = {0x70, 0x71, 0x2E};
-  for (uint8_t reg : regs) {
-    uint8_t dn[3], up[3];
-    epd_bb_reg(reg, 3, INPUT_PULLDOWN, dn);
-    epd_bb_reg(reg, 3, INPUT_PULLUP, up);
-    const bool driven = memcmp(dn, up, 3) == 0;
-    LOG("epd probe: reg 0x%02X -> %02X %02X %02X (pull-down)  %02X %02X %02X (pull-up)%s", reg, dn[0], dn[1], dn[2],
-        up[0], up[1], up[2], driven ? "" : "  <- follows the pull: nothing answering");
-  }
-  LOG("epd probe: the rig's working panel read 0x70 as 83 02 01");
-
-  // 4. BUSY against RST directly: a BUSY that follows RST both ways is wired to it.
-  pinMode(PIN_EPD_BUSY, INPUT_PULLDOWN);
-  digitalWrite(PIN_EPD_RST, HIGH);
-  delay(2);
-  const int b_hi = digitalRead(PIN_EPD_BUSY);
-  pinMode(PIN_EPD_BUSY, INPUT_PULLUP);
-  digitalWrite(PIN_EPD_RST, LOW);
-  delay(2);
-  const int b_lo = digitalRead(PIN_EPD_BUSY);
-  LOG("epd probe: BUSY with RST high (pull-down) %d, with RST low (pull-up) %d%s", b_hi, b_lo,
-      (b_hi == 1 && b_lo == 0) ? "  <- BUSY FOLLOWS RST: shorted" : "  (not shorted to RST)");
-
-  digitalWrite(PIN_EPD_RST, LOW);  // the panel off again, as after every refresh
-  pinMode(PIN_EPD_BUSY, INPUT);
-  g_bb_sck = PIN_EPD_SCK;
-  g_bb_sda = PIN_EPD_MOSI;
-}
-
-// `epd swap on|off` - the panel's clock and data exchanged on the real SPI, for every refresh after it (until a
-// reboot). For a cable that crosses J5 pins 3 and 4 (2026-12-14, the panel sealed in). Bench only.
-// Inputs: on or off.  Outputs: panel_spi's pins are reassigned (display/card_display.cpp owns panel_spi).
-void cmd_epd_swap(bool on) {
-  panel_spi.end();
-  if (on) {
-    panel_spi.setPins(PIN_SPI_EPD_MISO_PARK, PIN_SPI_EPD_MOSI, PIN_SPI_EPD_SCK);
-  } else {
-    panel_spi.setPins(PIN_SPI_EPD_MISO_PARK, PIN_SPI_EPD_SCK, PIN_SPI_EPD_MOSI);
-  }
-  LOG("epd swap: %s - clock on J5.%d, data on J5.%d, until a reboot", on ? "ON" : "off", on ? 3 : 4, on ? 4 : 3);
-}
+// ================================================================= restarting into the bootloader
 
 // `dfu` - restart into the UF2 bootloader, so tools/flash.py can copy the next build onto its drive (2026-12-14).
 // The 1200-baud touch reset the board straight back into this application every time, so PlatformIO's upload
@@ -1297,27 +1113,6 @@ void cmd_jog(const char *args) {
   actuators_jog(ch, (int16_t)deg, g_state);
 }
 
-// Purpose: `card [label]` - draw the bring-up card (what answered at boot) on the panel.
-// Inputs: an optional label to print on it.  Outputs: a full refresh, about 33 s. Waits for motion first.
-void cmd_card(const char *arg) {
-  if (arg[0]) {
-    strncpy(g_card_label, arg, sizeof(g_card_label) - 1);
-    g_card_label[sizeof(g_card_label) - 1] = '\0';
-  }
-  if (actuators_motion_in_progress()) {
-    // Never a wing move during an e-ink refresh.
-    LOG("card: something is moving - waiting for it to stop");
-    while (actuators_motion_in_progress()) {
-      actuators_tick();
-      power_tick(g_state, true);
-    }
-  }
-  LOG("card: refreshing, this takes about 33 s");
-  if (!epd_show(state_may_refresh_panel(g_state), draw_bringup_card)) {
-    LOG("card: refresh did not happen");
-  }
-}
-
 // ================================================================================ the cards
 
 // The real deck. `deal` with no argument draws the Fool; otherwise a major by number,
@@ -1352,7 +1147,11 @@ void cmd_why(const char *arg) {
     LOG("why: no reading yet - run \"read\" first");
     return;
   }
-  const bool card = arg && arg[0] && !strcasecmp(arg, "card");
+  const bool card = !strcasecmp(arg, "card");
+  if (!card && strcasecmp(arg, "claim")) {
+    LOG("why: `why card` or `why claim` (plain `why` prints the explanation)");
+    return;
+  }
   LOG("why: %s", r->display);
   if (!card) {
     LOG("why: %s", r->explanation);
@@ -1503,8 +1302,7 @@ void cmd_blinks() {
 
 // Purpose: `why` (no argument) - the last card, its scores, and the measurement behind it.
 // Inputs: none.  Outputs: printed only.
-// NOTE: handle_line() sends every `why` to cmd_why(arg) first, so this one is never reached.
-void cmd_why() {
+void cmd_explain() {
   const dsp::Reading *card = reading_card();
   const dsp::StateFeatures *f = reading_features();
   if (card == nullptr || f == nullptr) {
@@ -1598,14 +1396,12 @@ void handle_line(char *line) {
   else if (!strcmp(line, "eye") && !strcmp(arg, "assemble")) start_sweep(SWEEP_EYE_ASSEMBLY);
   else if (!strcmp(line, "eye")) cmd_eye(arg);
   else if (!strcmp(line, "stone")) cmd_stone(arg);
-  else if (!strcmp(line, "epd") && !strncmp(arg, "probe", 5)) cmd_epd_probe(strstr(arg, "swap") != nullptr);
-  else if (!strcmp(line, "epd") && !strncmp(arg, "swap", 4)) cmd_epd_swap(strstr(arg, "off") == nullptr);
   else if (!strcmp(line, "dfu")) cmd_dfu();
   else if (!strcmp(line, "sweep")) cmd_sweep(arg);
   else if (!strcmp(line, "jog")) cmd_jog(arg);
-  else if (!strcmp(line, "card")) cmd_card(arg);
   else if (!strcmp(line, "deal")) cmd_deal(arg);
-  else if (!strcmp(line, "why")) cmd_why(arg);
+  else if (!strcmp(line, "why") && !arg[0]) cmd_explain();  // printed
+  else if (!strcmp(line, "why")) cmd_why(arg);              // on the panel
   else if (!strcmp(line, "read")) request_reading_start();
   else if (!strcmp(line, "seal")) {
     if (!reading_request_seal("console")) {
@@ -1613,7 +1409,6 @@ void handle_line(char *line) {
     }
   } else if (!strcmp(line, "stop")) request_reading_stop("stopped from the console");
   else if (!strcmp(line, "status")) cmd_status();
-  else if (!strcmp(line, "why")) cmd_why();
   else if (!strcmp(line, "blinks")) cmd_blinks();
   else if (line[0]) LOG("unknown: %s (try ?)", line);
 }

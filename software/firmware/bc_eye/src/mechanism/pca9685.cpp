@@ -18,32 +18,6 @@ constexpr uint16_t PWM_STEPS = 4096;   // counts per frame
 Adafruit_PWMServoDriver g_pca(PCA9685_ADDR, Wire);
 bool g_pca_outputs_enabled = false;
 
-// Nine clocks with SDA released frees a part that is holding the line down mid-byte, which
-// a reset of the nRF alone cannot do. Runs before Wire claims the pins.
-void i2c_bus_clear() {
-  pinMode(PIN_I2C_SDA, INPUT);
-  pinMode(PIN_I2C_SCL, OUTPUT);
-  if (digitalRead(PIN_I2C_SDA) == HIGH) {
-    pinMode(PIN_I2C_SCL, INPUT);
-    return;  // the bus is free
-  }
-  LOG("i2c: SDA stuck low, clocking the bus");
-  for (uint8_t i = 0; i < 9 && digitalRead(PIN_I2C_SDA) == LOW; i++) {
-    digitalWrite(PIN_I2C_SCL, LOW);
-    delayMicroseconds(5);
-    digitalWrite(PIN_I2C_SCL, HIGH);
-    delayMicroseconds(5);
-  }
-  // Then a STOP: SDA rising while SCL is high.
-  pinMode(PIN_I2C_SDA, OUTPUT);
-  digitalWrite(PIN_I2C_SDA, LOW);
-  delayMicroseconds(5);
-  digitalWrite(PIN_I2C_SCL, HIGH);
-  delayMicroseconds(5);
-  pinMode(PIN_I2C_SDA, INPUT);
-  delayMicroseconds(5);
-  pinMode(PIN_I2C_SCL, INPUT);
-}
 
 // One channel's ON and OFF counts. Adafruit's setPWM returns 0 on success.
 bool write_channel(uint8_t channel, uint16_t on, uint16_t off) {
@@ -86,12 +60,7 @@ bool pca9685_setup() {
 
 }  // namespace
 
-bool pca9685_begin() {
-  i2c_bus_clear();
-  Wire.begin();
-  Wire.setClock(400000);
-  return pca9685_setup();
-}
+bool pca9685_begin() { return pca9685_setup(); }
 
 bool pca9685_reinit() { return pca9685_setup(); }
 

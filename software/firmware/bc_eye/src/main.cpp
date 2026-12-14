@@ -14,6 +14,7 @@
 //   crown_state.h       the states, and what each one allows (the "quiet rules")
 //   config.h            every tunable number in one place
 //   board_pins.h        the pin map, generated from the PCB's gpio_alloc.json
+//   i2c_bus             starts the I2C bus the servo driver and the IMU share
 //   reading/            what happens inside each state of a reading
 //   sensors/eeg         the ADS1299 EEG front end's settings (driver: lib/ads1299)
 //   sensors/imu         head movement from the LSM6DS3 IMU
@@ -49,6 +50,7 @@
 #include "config.h"
 #include "console/console.h"
 #include "crown_state.h"
+#include "i2c_bus.h"
 #include "power/power.h"
 #include "reading/reading.h"
 
@@ -95,29 +97,32 @@ void start_parts() {
   // whether the rail is up before every pulse.
   actuators_set_rail_query(power_actuators_enabled);
 
-  // 2. The PCA9685 servo/stone driver. It is powered from the always-on 3.3 V, so it can
+  // 2. The I2C bus that the PCA9685 and the IMU share: freed if a part is holding it, then started.
+  i2c_bus_begin();
+
+  // 3. The PCA9685 servo/stone driver. It is powered from the always-on 3.3 V, so it can
   //    be reset and every channel proven OFF before the servos have any power at all.
   g_found.pca9685 = actuators_begin();
   if (!g_found.pca9685) {
     LOG("boot: PCA9685 did not initialise - actuators stay dead");
   }
 
-  // 3. The IMU, on the same I2C bus.
+  // 4. The IMU, on the same I2C bus.
   g_found.imu = imu_begin();
 
-  // 4. The e-ink panel's SPI bus. The panel itself stays in reset until it is used.
+  // 5. The e-ink panel's SPI bus. The panel itself stays in reset until it is used.
   epd_begin(panel_config());
   epd_set_busy_callback(epd_busy_tick);
 
-  // 5. The ADS1299 EEG front end. Takes over three seconds (its internal reference has
-  //    to charge), which conveniently overlaps the actuator hold-off in step 7.
+  // 6. The ADS1299 EEG front end. Takes over three seconds (its internal reference has
+  //    to charge), which conveniently overlaps the actuator hold-off (wait_for_steady_supply).
   const AdsResult ads = ads_begin(eeg_config());
   g_found.ads = (ads == ADS_OK);
   if (!g_found.ads) {
     LOG("boot: ADS1299 failed: %s", ads_result_name(ads));
   }
 
-  // 6. The reading's DSP pipeline. Nothing is measured yet: this checks that filter
+  // 7. The reading's DSP pipeline. Nothing is measured yet: this checks that filter
   //    coefficients exist for the ADS1299's sample rate.
   if (g_found.ads) {
     reading_begin();

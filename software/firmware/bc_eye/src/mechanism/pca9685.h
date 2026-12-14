@@ -5,7 +5,7 @@
 //   Adafruit's PWM Servo Driver library does the register work (CREDITS.md, "Upstream libraries: what was
 //   swapped in and why"). The board's boot rules (netlist section 3) add three steps that library does not
 //   have, so they are in pca9685_begin():
-//     1. free a stuck bus: clock SCL until a part holding SDA low lets go;
+//     1. free a stuck bus: clock SCL until a part holding SDA low lets go (i2c_bus.cpp, run first);
 //     2. reset the part with an I2C general-call reset, so no old outputs survive an nRF reset;
 //     3. write every channel full-off and READ IT BACK, proving all 16 are off before the outputs can ever be
 //        enabled.
@@ -13,8 +13,7 @@
 //   4096 per frame (pca9685_angle_to_counts), and each channel's pulse starts at a different point in the
 //   frame so their current draws do not all land together.
 //
-//   pca9685_begin() also starts the I2C bus itself (Wire.begin, 400 kHz), which the IMU shares, so it runs
-//   before the IMU is set up (main.cpp, start_parts).
+//   The I2C bus itself is started before this, by i2c_bus_begin() (i2c_bus.h), because the IMU shares it.
 //
 // PWM_OE is the hard kill: high turns every output off in the chip's output stage, whatever I2C is doing.
 // Its direction is set by power.cpp, which owns the kill and puts the pin high before anything else runs;
@@ -25,7 +24,7 @@
 
 #include <stdint.h>
 
-// Purpose: bus clear, start I2C, general-call reset, 50 Hz frames, every channel full-off and read back.
+// Purpose: general-call reset, 50 Hz frames, every channel full-off and read back. Needs i2c_bus_begin() first.
 // Inputs:  none.  Outputs: false if the part does not answer or a channel will not stay off.
 bool pca9685_begin();
 // Purpose: the same again (without restarting the bus) after a brownout, which can leave the part holding
