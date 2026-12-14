@@ -101,8 +101,7 @@ void print_help() {
       "  epd swap on|off   every later refresh with clock and data exchanged (until a reboot)\n"
       "  deal [spec]       a card from the deck: \"deal 16\", \"deal cups 7\",\n"
       "                    \"deal swords king\"; \"deal mono\" / \"deal colour\"\n"
-      "  why [card]        the last reading's claim on the panel, or its card\n"
-      "  phase <idle|contact|baseline|reading|reveal>\n");
+      "  why [card]        the last reading's claim on the panel, or its card\n");
   LOG_TEXT(
       "\nthe reading\n"
       "  read              run a whole session: contact, baseline, reading, card\n"
@@ -963,45 +962,6 @@ void cmd_stone(const char *args) {
   LOG("stone %d %s", which, on ? "on" : "off");
 }
 
-void cmd_phase(const char *arg) {
-  if (reading_active()) {
-    LOG("phase: a reading owns the phase (%s) - `stop` first",
-        reading_state_name(reading_status().state));
-    return;
-  }
-  struct Named {
-    const char *name;
-    Phase phase;
-  };
-  static const Named NAMES[] = {
-      {"idle", PHASE_IDLE},       {"contact", PHASE_CONTACT},
-      {"baseline", PHASE_BASELINE}, {"reading", PHASE_READING},
-      {"reveal", PHASE_REVEAL},
-  };
-  for (const Named &n : NAMES) {
-    if (strncmp(arg, n.name, strlen(n.name)) == 0) {
-      g_phase = n.phase;
-      // Entering a measuring phase drops the actuator rail, which is the whole point of
-      // the phase existing. Motion has to stop first.
-      if (phase_is_measuring(g_phase)) {
-        while (actuators_motion_in_progress()) {
-          actuators_tick();
-          power_tick(g_phase, true);
-        }
-        actuators_stones_all_off();
-        actuators_release_all();
-        actuators_outputs_disable();
-        power_actuators_disable(false);
-      }
-      LOG("phase: %s (actuators %s, panel %s)", phase_name(g_phase),
-          phase_may_drive_actuators(g_phase) ? "allowed" : "forbidden",
-          phase_may_refresh_panel(g_phase) ? "allowed" : "forbidden");
-      return;
-    }
-  }
-  LOG("phase: idle | contact | baseline | reading | reveal");
-}
-
 // `epd probe` - is a panel there at all, without drawing anything (2026-12-14: `card` returned in 222 ms on the
 // real board, and the panel is sealed in). Bit-banged on the panel's own pins with SPIM1 released:
 //   1. BUSY with the nRF's weak pull-down, then pull-up: a line nobody drives follows the pull.
@@ -1328,7 +1288,7 @@ void cmd_status() {
   const ReadingStatus &st = reading_status();
   LOG("session: %s | %.1f s elapsed%s | clean %u of %u | contact share %.0f%% | "
       "quality %.2f | missed %lu samples",
-      reading_state_name(st.state), (double)st.elapsed_s,
+      phase_name(g_phase), (double)st.elapsed_s,
       st.remaining_s > 0.0f ? "" : " (over)", (unsigned)st.clean_windows,
       (unsigned)st.total_windows, (double)(st.clean_share * 100.0f), (double)st.quality,
       (unsigned long)st.missed_samples);
@@ -1493,16 +1453,12 @@ void handle_line(char *line) {
   else if (!strcmp(line, "card")) cmd_card(arg);
   else if (!strcmp(line, "deal")) cmd_deal(arg);
   else if (!strcmp(line, "why")) cmd_why(arg);
-  else if (!strcmp(line, "phase")) cmd_phase(arg);
-  else if (!strcmp(line, "read")) reading_start();
+  else if (!strcmp(line, "read")) request_reading_start();
   else if (!strcmp(line, "seal")) {
-    if (!reading_seal_now("console")) {
+    if (!reading_request_seal("console")) {
       LOG("seal: not in a reading");
     }
-  } else if (!strcmp(line, "stop")) {
-    reading_abort("stopped from the console");
-    g_phase = reading_phase();  // the session set it; take it back before it is missed
-  }
+  } else if (!strcmp(line, "stop")) request_reading_stop("stopped from the console");
   else if (!strcmp(line, "status")) cmd_status();
   else if (!strcmp(line, "why")) cmd_why();
   else if (!strcmp(line, "blinks")) cmd_blinks();

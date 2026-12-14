@@ -265,3 +265,10 @@ constexpr uint32_t REVEAL_DWELL_MS = 20000;  // BENCH
 // it came from: there is no console on that build to ask. graphics/cards/STYLE.md, 'The reveal's
 // two screens'.
 constexpr bool REVEAL_CLAIM_AFTER_CARD = true;
+
+// The crown build (no console) starts readings by itself: main.cpp's state machine leaves
+// IDLE on its own once this long has passed since the last reading ended.
+//   - after a failed attempt (nobody wearing it, poor contact): try again soon.
+//   - after a card: rest, so the claim screen can be read and the crown passed on.
+constexpr uint32_t READING_RETRY_MS = 5000;   // BENCH
+constexpr uint32_t READING_REST_MS = 60000;   // BENCH

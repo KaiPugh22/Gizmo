@@ -15,10 +15,10 @@
 
 #include "phase.h"
 
-// ------------------------------------------------------- what the console reads from main
+// ------------------------------------------------------- what the console shares with main
 //
-// main.cpp owns both of these. The console reports them, and moves the phase by hand when
-// no reading is running; nothing else crosses between the two files.
+// main.cpp owns these. The console reports what answered at boot, and asks the state
+// machine to start or stop a reading; it never changes the phase itself.
 
 // Which of the three addressable parts answered at boot.
 struct BringUp {
@@ -27,7 +27,13 @@ struct BringUp {
   bool ads = false;
 };
 extern BringUp g_found;
-extern Phase g_phase;
+
+// Ask main.cpp's state machine to start a reading on its next pass. False (and the reason
+// logged) if one is already running or the crown is in FAULT.
+bool request_reading_start();
+
+// Ask it to stop the running reading, for the reason given. Ignored when nothing is running.
+void request_reading_stop(const char *why);
 
 #if BRINGUP_CONSOLE
 

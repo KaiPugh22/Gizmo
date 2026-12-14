@@ -16,20 +16,16 @@
 #include <crown_dsp.h>
 #include "phase.h"
 
-enum ReadingState : uint8_t {
-  READING_OFF = 0,  // nothing running
-  READING_CONTACT,  // waiting for electrode contact to settle
-  READING_BASELINE,
-  READING_MEASURE,  // the reading itself
-  READING_REVEAL,   // the card goes up and the mechanism moves
-  READING_DONE,
-  READING_FAILED,
+// What one step of a phase reports back to the state machine in main.cpp.
+enum StepResult : uint8_t {
+  STEP_RUNNING = 0,  // stay in this phase and call the step again next loop pass
+  STEP_DONE,         // this phase has finished: move on to the next one
+  STEP_FAILED,       // the reading cannot go on; the reason is already logged and the
+                     // actuators are already quiet, so the crown can go back to idle
 };
 
-const char *reading_state_name(ReadingState state);
-
+// Numbers about the session so far, for the console's `status` command.
 struct ReadingStatus {
-  ReadingState state = READING_OFF;
   float elapsed_s = 0.0f;    // in the current phase
   float remaining_s = 0.0f;  // ...and what is left of it, where it is bounded
   float clean_share = 0.0f;  // the contact gate's rolling share of usable windows
@@ -40,7 +36,7 @@ struct ReadingStatus {
   uint32_t blinks = 0;   // blinks seen since the session started
   uint32_t doubles = 0;  // ...and how many of them paired into the seal gesture
   float blink_rate_per_min = 0.0f;
-  const char *failure = nullptr;
+  const char *failure = nullptr;  // why the last reading stopped early, if it did
 };
 
 // Sets up the pipeline for the ADS1299's sample rate. False when there are no generated
@@ -48,19 +44,61 @@ struct ReadingStatus {
 // which would otherwise give plausible, wrong numbers.
 bool reading_begin();
 
-// Start a session. False if one is already running, or the front end is not there.
-bool reading_start();
+// ---------------------------------------------------------------- one function per phase
+//
+// main.cpp owns the phase (g_phase) and is the only place it changes. For each phase it
+// calls the matching reading_*_step() once per loop pass; when a step returns STEP_DONE
+// it calls the next phase's reading_enter_*() and then moves the phase on. Nothing in
+// reading.cpp changes the phase itself.
+//
+//   IDLE --enter_contact--> CONTACT --enter_baseline--> BASELINE --enter_measure-->
+//   READING --enter_reveal--> REVEAL --> IDLE         (any STEP_FAILED --> IDLE)
 
-// Stop now and say why. Safe at any point: it brings the actuators down in the right
-// order first.
-void reading_abort(const char *why);
+// IDLE -> CONTACT. Brings the actuators down, clears the last session and starts the EEG
+// stream. False (and nothing started) if the pipeline or the front end is not there.
+bool reading_enter_contact();
 
-// Call every loop pass. Drains the DRDY queue into the pipeline, advances the phases, and
-// returns the phase the rest of the firmware must be in.
-Phase reading_tick();
+// CONTACT: waits until enough recent windows are clean. DONE when contact has settled,
+// FAILED after config.yaml's quality_timeout_s.
+StepResult reading_contact_step();
 
-bool reading_active();
-Phase reading_phase();
+// CONTACT -> BASELINE: starts collecting the wearer's own resting band powers.
+void reading_enter_baseline();
+
+// BASELINE: DONE after baseline_seconds (or when the collector is full), FAILED if too
+// few windows were clean to make a baseline from.
+StepResult reading_baseline_step();
+
+// BASELINE -> READING: starts accumulating the reading's band powers against the baseline.
+void reading_enter_measure();
+
+// READING: DONE when the reading is sealed - by the timer at reading_seconds, or earlier
+// by reading_request_seal(). The EEG stream is stopped before it returns DONE.
+StepResult reading_measure_step();
+
+// READING -> REVEAL: turns the accumulated features into a card. False (and the reason
+// logged) if there were no clean windows or no card could be chosen.
+bool reading_enter_reveal();
+
+// REVEAL: one mechanism or panel action at a time - rail up, stones, wings, fans, eye,
+// the card on the panel, a dwell, fold away, rail down, then the claim screen. DONE once
+// the claim is on the panel and everything is powered down.
+StepResult reading_reveal_step();
+
+// Stop the session now, from any phase, and say why. Brings the actuators down in the
+// right order first. The caller (main.cpp) then returns the phase to IDLE or FAULT.
+void reading_stop(const char *why);
+
+// Ask for the reading to be sealed early. Only accepted in the READING phase and after
+// config.yaml's min_reading_seconds; the next reading_measure_step() then returns DONE.
+//
+// Two blinks in quick succession call this - the deliberate gesture, from the
+// reference-free detector in dsp_blinks - and so does the console's `seal`. Not from the
+// amplitude detector in dsp_artefacts: that one is deliberately sensitive because its job
+// is rejecting band power windows, and acting on it would let one loose electrode end a
+// reading.
+bool reading_request_seal(const char *source);
+
 const ReadingStatus &reading_status();
 
 // Null until the phase that produces them.
@@ -82,12 +120,3 @@ bool reading_show_claim();
 // The blink detector, for the console's rate and rejection counts. Null when there are no
 // detection-band coefficients for the sample rate.
 const dsp::BlinkStream *reading_blinks();
-
-// Close the reading now, if it has run for config.yaml's min_reading_seconds. Sealing is
-// a transition rather than a phase: the reading goes straight to the reveal.
-//
-// Two blinks in quick succession call this - the deliberate gesture, from the
-// reference-free detector in dsp_blinks. Not from the amplitude detector in
-// dsp_artefacts: that one is deliberately sensitive because its job is rejecting band
-// power windows, and acting on it would let one loose electrode end a reading.
-bool reading_seal_now(const char *source);

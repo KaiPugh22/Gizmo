@@ -23,6 +23,10 @@ enum Phase : uint8_t {
   PHASE_FAULT,
 };
 
+// The crown's one phase. Defined in main.cpp, and only main.cpp's set_phase() changes it:
+// every other file reads it, to ask the rules below whether something is allowed now.
+extern Phase g_phase;
+
 // Inline, so this header needs no .cpp of its own: one switch over an enum is not worth
 // a translation unit.
 inline const char *phase_name(Phase phase) {

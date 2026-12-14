@@ -31,10 +31,14 @@
 #include "power.h"
 #include "reading.h"
 
-// The phase, and what answered at boot. Both are declared in console.h, which is the only
-// other file that reads them.
+// The crown's phase (phase.h). Only set_phase() below changes it.
 Phase g_phase = PHASE_IDLE;
+// What answered at boot (console.h).
 BringUp g_found;
+
+// The crown build has no console to type `read` into, so it starts each reading by
+// itself. The bench build waits to be asked.
+#define AUTO_START_READINGS (!BRINGUP_CONSOLE)
 
 namespace {
 
@@ -145,7 +149,115 @@ void boot_sequence() {
   LOG("boot: done. V5 %lu mV", (unsigned long)power_v5_mv());
 }
 
+// ------------------------------------------------------------------- the state machine
+//
+//   IDLE -> CONTACT -> BASELINE -> READING -> REVEAL -> IDLE
+//
+// Each measuring or reveal phase has a step function in reading.cpp, called once per loop
+// pass. It returns STEP_RUNNING (stay), STEP_DONE (go to the next phase) or STEP_FAILED
+// (back to IDLE). A supply fault sends any phase to FAULT, which only a power cycle leaves.
+
+uint32_t g_next_start_ms = 0;        // when IDLE may start the next reading by itself
+bool g_start_requested = false;      // the console's `read`
+const char *g_stop_reason = nullptr; // the console's `stop`
+
+void set_phase(Phase next) {
+  LOG("phase: %s -> %s", phase_name(g_phase), phase_name(next));
+  g_phase = next;
+}
+
+// A reading has ended, well or badly: back to IDLE, and decide when the next may start.
+void finish_reading(bool got_a_card) {
+  g_next_start_ms = millis() + (got_a_card ? READING_REST_MS : READING_RETRY_MS);
+  set_phase(PHASE_IDLE);
+}
+
+bool start_wanted() {
+#if AUTO_START_READINGS
+  return (int32_t)(millis() - g_next_start_ms) >= 0;
+#else
+  const bool wanted = g_start_requested;
+  g_start_requested = false;
+  return wanted;
+#endif
+}
+
+void run_state_machine() {
+  if (g_stop_reason != nullptr) {
+    if (g_phase != PHASE_IDLE && g_phase != PHASE_FAULT) {
+      reading_stop(g_stop_reason);
+      finish_reading(false);
+    }
+    g_stop_reason = nullptr;
+  }
+
+  StepResult result = STEP_RUNNING;
+  switch (g_phase) {
+    case PHASE_IDLE:
+      if (start_wanted()) {
+        if (reading_enter_contact()) {
+          set_phase(PHASE_CONTACT);
+        } else {
+          finish_reading(false);
+        }
+      }
+      return;
+
+    case PHASE_CONTACT:
+      result = reading_contact_step();
+      if (result == STEP_DONE) {
+        reading_enter_baseline();
+        set_phase(PHASE_BASELINE);
+      }
+      break;
+
+    case PHASE_BASELINE:
+      result = reading_baseline_step();
+      if (result == STEP_DONE) {
+        reading_enter_measure();
+        set_phase(PHASE_READING);
+      }
+      break;
+
+    case PHASE_READING:
+      result = reading_measure_step();
+      if (result == STEP_DONE) {
+        if (reading_enter_reveal()) {
+          set_phase(PHASE_REVEAL);
+        } else {
+          result = STEP_FAILED;
+        }
+      }
+      break;
+
+    case PHASE_REVEAL:
+      result = reading_reveal_step();
+      if (result == STEP_DONE) {
+        finish_reading(true);
+      }
+      break;
+
+    case PHASE_FAULT:
+      return;  // terminal: the actuators stay dead until a power cycle
+  }
+
+  if (result == STEP_FAILED) {
+    finish_reading(false);
+  }
+}
+
 }  // namespace
+
+bool request_reading_start() {
+  if (g_phase != PHASE_IDLE) {
+    LOG("read: not now - the crown is in %s", phase_name(g_phase));
+    return false;
+  }
+  g_start_requested = true;
+  return true;
+}
+
+void request_reading_stop(const char *why) { g_stop_reason = why; }
 
 #if BENCH_SERVO_SWEEP
 // Bench only, and its own build env so it cannot reach a worn crown. Drives one servo
@@ -245,21 +357,20 @@ void loop() {
     ads_bias_supervise();
   }
 
-  // A running session owns the phase: it is the thing that knows whether a measurement is
-  // in progress, and the phase is what stops the actuator rail coming up during one.
-  if (reading_active()) {
-    g_phase = reading_tick();
-  }
+  run_state_machine();
 
   // A brownout can leave the PCA9685 holding whatever it had: it only resets below 0.2 V.
   if (power_take_brownout_flag() && g_found.pca9685) {
     actuators_reinit();
   }
 
+  // A latched supply fault ends whatever was running and holds the crown in FAULT.
   if (power_fault() != POWER_FAULT_NONE && g_phase != PHASE_FAULT) {
     LOG("fault: %s - actuators latched off", power_fault_name(power_fault()));
-    reading_abort("supply fault");
-    g_phase = PHASE_FAULT;
+    if (g_phase != PHASE_IDLE) {
+      reading_stop("supply fault");
+    }
+    set_phase(PHASE_FAULT);
   }
 
   power_clear_idle_cutout();
