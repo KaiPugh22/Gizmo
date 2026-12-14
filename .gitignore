@@ -58,3 +58,13 @@ ocl_cache/
 
 # ---------------------------------------------------------------- build output
 *.egg-info/
+
+# ---------------------------------------------------------------- firmware host checks
+# Built by test/host/Makefile (`make check`); regenerated on every run.
+software/firmware/bc_eye/test/host/card_check
+software/firmware/bc_eye/test/host/dsp_check
+software/firmware/bc_eye/test/host/eye_check
+software/firmware/bc_eye/test/host/fft_check
+software/firmware/bc_eye/test/host/wings_check
+software/firmware/bc_eye/test/host/*_build/
+software/firmware/bc_eye/test/host/pgm/
