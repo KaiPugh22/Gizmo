@@ -53,7 +53,7 @@ wrote what, which algorithms are somebody else's, and where AI tools were used, 
 Everything else is a library under `lib/` - seven of them. One is Jean-Marc Zingg's panel
 class; the IMU and the PCA9685 are driven by Adafruit's libraries straight from
 [`src/board_drivers.cpp`](src/board_drivers.cpp); the FFT and the filter sections are
-Arm's CMSIS-DSP. [`docs/upstream-libraries.md`](docs/upstream-libraries.md) is the record
+Arm's CMSIS-DSP. [`CREDITS.md`](CREDITS.md#upstream-libraries-what-was-swapped-in-and-why) has the record
 of what was swapped in and what could not be:
 
 **[`lib/crown_dsp`](lib/crown_dsp)** - the reading pipeline: zero-phase filters, Welch PSD,
@@ -66,13 +66,13 @@ CMSIS-DSP's, on the board and on the host alike, which is what lets
 The per-placement thresholds the laptop's blink and closure tools run on are **not** in
 `config.yaml`. `tools/calibrate.py` fits them and saves them on the laptop, in
 `data/capture/calibration.json` (until 2026-12-14 they were stored in the board's flash,
-but the firmware never read them): [`docs/calibration.md`](docs/calibration.md).
+but the firmware never read them): [Calibration and the seat check](#calibration-and-the-seat-check).
 
 `tools/make_app.sh` builds three clickable apps into `~/Applications`. **BC-EYE** is a
 native window over both jobs and the one to use; **BC-EYE Calibrate** and **BC-EYE Flash**
 are the Terminal-window versions, kept because the window runs the same Python underneath
 and when that Python is what is being diagnosed, a shell is where you want to be.
-[`docs/flashing.md`](docs/flashing.md) covers the one real trap: the board has no reset
+[Flashing](#flashing) covers the one real trap: the board has no reset
 button, so flashing the crown build `bc_eye` - which has USB off by design - locks it out
 of USB uploads until a jumper is fitted at `J18`. That is why `bc_eye_debug` is the
 default environment.
@@ -170,7 +170,7 @@ the board. The pogo-style bent pins were re-seated and the retry read back 48 pa
 else.
 
 `J18` also covers recovery, RTT and a locked debug port. Bootloader entry with no button
-is a double reset: with USB in, tap `J18` pin 5 (nRESET) to pin 6 twice quickly (docs/flashing.md; the old "pin 10 to
+is a double reset: with USB in, tap `J18` pin 5 (nRESET) to pin 6 twice quickly ([Flashing](#flashing); the old "pin 10 to
 pin 6" note was wrong, corrected 2026-12-14).
 
 ### Handling rules these builds assume
@@ -410,7 +410,7 @@ firmware drives it.
 | Boot order: OE high, SWRST, full-off + read back, `ACT_EN`, ramp, OE low | netlist §3 | `boot_sequence()` |
 | Wings and eye never move in the same frame | netlist §3 | `actuators_move()` refuses; the reveal sequences the wings, then the eye |
 | Wing starts ≥ 30 ms apart, at most two eye starts a frame | netlist §3 | `actuators_move()` staggering |
-| Clamp every eye command: a servo has been broken past its limits | eye HANDOFF §8 | `actuators_eye_limits()`, in the one clamp the wings use; [`docs/eye-orientation.md`](docs/eye-orientation.md) |
+| Clamp every eye command: a servo has been broken past its limits | eye HANDOFF §8 | `actuators_eye_limits()`, in the one clamp the wings use; [The third eye as worn](#the-third-eye-as-worn) |
 | Channel full-off after a move | netlist §3 | `actuators_release()`, automatic on completion |
 | Stones full on or full off, never dimmed | netlist §3 | `actuators_stone()` only ever writes full-on/full-off |
 | `PWM_OE` is the hard kill | netlist §3 | `actuators_outputs_disable()` |
@@ -462,15 +462,15 @@ blinks               blink rate, the noise it is judged against, and what it rej
 ```
 
 **The wings** (four servos: swings on LED3/LED4, fans on nRF pins `P0.02`/`P0.03` at `J18` pins 9/10 since 2026-12-14): the angles, the hard limits,
-the assembly pose and the bench steps are in [`docs/wings-assembly.md`](docs/wings-assembly.md) (2026-12-11).
+the assembly pose and the bench steps are in [Wings: angles, limits and assembly](#wings-angles-limits-and-assembly) (2026-12-11).
 On each wing the swing and the fan turn opposite ways; which way a bigger number turns the servo is assumed, so
 check each bare spline's direction (bench step 4) **before** any gear goes on.
 
 **The eye** (four servos on `EYE_1`..`EYE_4`, J22 pins 7, 8, 10, 12) is mounted turned 90 deg, motors up, so the
 design's pitch servo turns it left/right, its yaw up/down, and its "upper" and "lower" lids close from the wearer's
 right and left. The roles, plug order, directions, limits, poses and the first-power bench check are in
-[`docs/eye-orientation.md`](docs/eye-orientation.md) (2026-12-12), with the picture
-[`docs/eye-worn-orientation.png`](docs/eye-worn-orientation.png). The plug order and the directions are reasoned,
+[The third eye as worn](#the-third-eye-as-worn) (2026-12-12), with the picture
+[`images/eye-worn-orientation.png`](images/eye-worn-orientation.png). The plug order and the directions are reasoned,
 not measured: do that bench check before `eye look`, `eye shut` or a sweep.
 
 `phase reading` is the one to try first with a meter on `VACT`: it should stop motion,
@@ -532,7 +532,7 @@ for it.
   eye from the wearer's left (-1) to right (+1) with the lids held open and up/down centred, the same sign
   as CH7 (positive = the wearer looks right). The worn build does not call it; the console's `eye look`
   does. What is missing is a validated detector, and a phase that streams CH7 while the eye may move
-  ([`docs/eye-orientation.md`](docs/eye-orientation.md), "The look API").
+  ([The third eye as worn](#the-third-eye-as-worn), "The look API").
 - **No BLE.** The S140 SoftDevice is in the link layout but nothing enables it. Two things
   to know before it goes in. `power.cpp`'s POFCON register access stops working once it is
   enabled — POWER becomes a restricted peripheral — and has to move to
@@ -555,11 +555,11 @@ for it.
 - **`VBUS_SENSE` calibration is a constant.** It should be per board and stored on the
   board.
 - **The wing directions and ends.** The wing angles and limits come from
-  the wing model since 2026-12-11 ([`docs/wings-assembly.md`](docs/wings-assembly.md)), but
+  the wing model since 2026-12-11 ([Wings: angles, limits and assembly](#wings-angles-limits-and-assembly)), but
   each servo's direction is assumed and must be seen on the bench before meshing, and each end still
   needs trimming once its gears are meshed.
 - **The eye's plug order and directions.** Since 2026-12-12 the eye's servos have worn roles, limits and a
-  clamp ([`docs/eye-orientation.md`](docs/eye-orientation.md)). But no document records which servo is on
+  clamp ([The third eye as worn](#the-third-eye-as-worn)). But no document records which servo is on
   which J22 pin, so the order is a default, and each servo's direction is reasoned from the geometry, not
   seen. Both are settled by that page's bench check, which has to come before `eye look` or `eye shut`.
 - **Every `BENCH` number in `config.h`.** Measured first, then trusted.
@@ -2318,3 +2318,839 @@ has run on the board with the mastoid as reference. On the first worn run: `loff
 To go back: clip on pins 3 / 4, left mastoid lead on 11 / 12, and the four-channel montage
 from `src/config.h` as it was before 2026-12-11 (in git history; the `superseded/` copy was
 removed on 2026-12-14).
+
+
+# Reference
+
+Flashing, calibration, and assembling and bench-checking the wings and the third eye. Code comments point at these
+sections by heading.
+
+## Flashing
+
+**BC-EYE has no reset button.** An upload needs a running application with USB up, or the bootloader.
+
+There are two PlatformIO environments (`platformio.ini`):
+
+- **`bc_eye_debug`**, the default: the same firmware plus the bench console on USB. `ver`, `read`, `sweep`, `jog` and
+  the rest work, the laptop tools talk to it, and the next upload is one click. It never starts a reading by itself;
+  `read` does.
+- **`bc_eye`**, the crown as worn: no USB, no console (netlist section 7). It starts a reading by itself about 6 s
+  after boot, again 60 s after a card, and 5 s after a failed attempt. **Flashing it turns USB off**, so the next
+  upload needs the bootloader route below. That is why it is not the default.
+
+| what is running | upload over USB? |
+| --- | --- |
+| `bc_eye_debug` | yes, one click |
+| `bc_eye` | **no**: USB is off by design |
+| the bootloader | yes: it presents its own port |
+| a blank module | no: the bootloader goes on once over SWD at `J18` |
+
+The servo sweeps that used to be separate builds are console commands in `bc_eye_debug`: `sweep wings|eye|all|off`
+and `eye assemble`. For a sweep from boot with no laptop, build with `-DBENCH_SWEEP_AT_BOOT=<mode>` (see
+`console.cpp`). A sweep moves the moment it starts, so keep the mechanism clear, and never put one on a head.
+
+### Getting into the bootloader without USB
+
+**With USB plugged in, tap `J18` pin 5 (nRESET) to pin 6 (GND) twice within about half a second.** The Feather
+nRF52840 Express bootloader treats a double reset as "stay in DFU": it comes up as "Feather nRF52840 Express" (USB
+PID 0x0029) and mounts `FTHR840BOOT`, and an upload then works. Tested 2026-12-14.
+
+The old "jumper `J18` pin 10 to pin 6" does nothing: pin 10 is `P0.03` (now the left fan's signal), which this
+bootloader does not read. Its DFU button is believed to be `P1.02`, `EPD_RST` on BC-EYE; not checked against the
+bootloader source.
+
+### Uploading
+
+`tools/flash.py` (or **BC-EYE** in Launchpad, or **BC-EYE Flash** for the Terminal version):
+
+```bash
+python3 tools/flash.py
+```
+
+It reads what is on the board, builds, uploads and then proves the result. It does not rely on the 1200-baud touch:
+it sends the running console `dfu` (the core's `enterUf2Dfu()`: GPREGRET 0x57, then a soft reset), waits for the
+`FTHR840BOOT` drive, and copies a UF2 of the build onto it (`uf2conv.py` from the core, family 0xADA52840). If the
+drive is already up from a double reset, it copies straight away. The PlatformIO serial upload is the last resort.
+Tested twice on the board: once from a double reset, once from `dfu`.
+
+| flag | what it does |
+| --- | --- |
+| `--env <name>` | skip the menu |
+| `--build-only` | compile and stop; touches no hardware |
+| `--verify` | just report what is on the board now |
+| `--yes` | skip the ordinary confirmation. Does **not** cover `bc_eye` |
+
+Flashing `bc_eye` is a one-way door, so `flash.py` makes you type the environment name, `--yes` or not. The app
+feeds the typed name to the same gate on stdin, so there is one gate. A refused confirmation exits **2**, not 0, so a
+caller cannot read "no flash happened" as success.
+
+`flash.py` is stdlib-only, and the Terminal app falls back to the system Python if the virtualenv is broken: the way
+out of a bad flash is another flash, and that must not depend on numpy.
+
+**When an upload does nothing.** On 2026-12-14 the old build took the 1200-baud touch, reset and came back as the
+application in 3 s; `nrfutil` timed out ("Target is not in DFU mode") while PlatformIO still printed SUCCESS. The
+double reset got round it.
+
+**One tool on the serial port at a time.** Nothing takes `TIOCEXCL` or a lock, so a second open succeeds and the two
+interleave, and a status read is not passive (it writes `ver`). The app treats its own status read as busy and skips
+it while a tool runs; two shells driving the Python get no such protection. A console listener left open broke one
+upload this way.
+
+Closing the app's window does not orphan a flash, and Cmd-Q stops the tool before quitting. The app bundle carries
+absolute paths, so it is generated, not committed: rebuild it with `tools/make_app.sh` after moving the project.
+
+### Verifying a flash
+
+The boot banner goes out before the host has the port open, so the console has `ver`:
+
+```
+ver
+[   12345] ver: built Dec  4 2026 15:11:50 | pins <sha256 of gpio_alloc.json>
+```
+
+`flash.py` compares the answer with the string in the `firmware.elf` it just built, not with the board's previous
+answer (`__DATE__`/`__TIME__` change only when `console.cpp` recompiles, so a `lib/`-only change carries the old
+stamp). It is positive evidence, not proof: if the string did not change between builds, a failed upload also
+matches. Stamping every build (`-DBUILD_STAMP`) would close that; not done.
+
+A board that answers nothing is a **failure**, not silence. `flash.py` also tells the UF2 bootloader (a drive with
+`INFO_UF2.TXT`) from a running application, since both present a serial port. Nothing in the verify path resets the
+board. A serial DFU upload never touches the bootloader, the SoftDevice or `UICR`; those change only over SWD.
+
+### The first flash of a blank module
+
+A module from the reel has no bootloader. It goes on once over SWD at `J18`, from an ESP32 running `../swd_flasher`
+(its `docs/handoff.md` has the wiring; "Getting the first image on" above has what was flashed). Both boards have had
+this (2026-11-02 and 2026-12-04). Scattered page errors (35 across 48 pages on the second board) are contact on the
+bent pins: re-seat and retry before suspecting anything else.
+
+**Handling:** from netlist section 6, with `J6` in, only a bank that is not being worn. Uploads are bench-only, with
+the crown off a head.
+
+## Calibration and the seat check
+
+The laptop's blink and closure detectors (`tools/sim.py`, `tools/seat.py`) run on thresholds that depend on where the
+electrodes sit, not on the hardware. `tools/calibrate.py` fits them and saves them on the laptop, in
+`data/capture/calibration.json`, where `sim.py` and `seat.py` read them. **The firmware does not use them**: its own
+`read` pipeline (`reading.cpp`) is separate and uses none of this. (Until 2026-12-14 the set was also written into the
+board's flash through a `tune` console command; the firmware never read it, and both are gone.)
+
+A **seat** is one putting-on of the crown: where the electrodes happen to land that time. A re-seat needs a
+twenty-second check, not a calibration: fitted on every capture together, one closure set holds on a seat it never
+saw.
+
+**None of the seat-check work has run on the board.** It was built and checked against the six labelled captures in
+`data/capture/` and against `tools/fake_board.py`, which replays them as the board.
+
+### After the crown goes back on
+
+Wear it, eyes open, blinking normally. Then `.venv/bin/python3 tools/seat.py`, or the **Seat check (20 s)** button in
+the BC-EYE app, or just start `tools/sim.py` (its first twenty seconds are the same check; the verdict is on its
+`seat` line). No cues, no webcam, nothing written anywhere but the laptop.
+
+| it says | meaning | what to do |
+|---|---|---|
+| **ok**, with the leading channel and the blink size | this seat reads like the ones the calibration was fitted on | nothing |
+| a fault: railed, making and breaking, poor, or bias | a contact problem, and which pad to look at first | fix that pad, look again |
+| **new seat**: blinks under half or over twice their calibrated size | the electrodes sit where no capture on record covers | `tools/calibrate.py --quick --no-camera`, about a minute; the capture joins the fit |
+| too few blinks to size | contact is fine, size not judged yet | `sim.py` looks again every 10 s for up to a minute |
+
+### Running a calibration
+
+**BC-EYE** in Launchpad: its calibration section records and fits, then shows the scores and a field-by-field diff,
+and nothing is saved until you confirm. Or **BC-EYE Calibrate**, or:
+
+```bash
+.venv/bin/python3 tools/calibrate.py
+```
+
+About four minutes: finds the board, checks the electrodes make contact, records two captures, fits, shows what would
+change, and saves after you confirm. Run it when the seat check says the seat is new, after a hardware change, or when
+a webcam capture is wanted for the blink fit. Every closure capture is kept and fitted with the ones before it.
+
+| flag | what it does |
+| --- | --- |
+| `--quick` | 3 reps and 40 s of camera instead of 5 and 60 |
+| `--no-camera` | closure only; blinks are **not** fitted (no ground truth without the webcam) |
+| `--fit-only` | re-fit the captures in `data/capture/`, record nothing |
+| `--newest-only` | fit the newest closure capture alone (the pre-2026-12-14 behaviour) |
+| `--since 20261211` | leave closure captures older than that date out of the fit |
+| `--read` | print the saved set and stop |
+| `--reset` | delete the saved set (back to the tools' defaults) |
+| `--yes` | do not ask before saving |
+
+All three tools honour `BCEYE_PORT`, so they run with nothing plugged in:
+
+```bash
+.venv/bin/python3 tools/fake_board.py ../../../data/capture/eyecal-20261204-014923.csv
+# it prints a device path; in another shell:
+BCEYE_PORT=/dev/ttys00X .venv/bin/python3 tools/sim.py 120 --json
+```
+
+Logs from such a run land in `data/capture/`; delete them afterwards.
+
+### Closure: `eyes_*`
+
+Fitted from `eyecal-*.csv`: alternating 12 s OPEN / 12 s CLOSED blocks, labelled by the voice cue the wearer followed.
+The cue is the only honest ground truth for a closure.
+
+The detector looks for Bell's phenomenon: on closing, the eyeball rolls up and puts a **sustained DC step** on the
+frontal electrodes. Three gates in order:
+
+- `eyes_rise_uv` / `eyes_rise_max_uv`: the step that arms a candidate. Above the upper bound it was a knocked
+  electrode, not an eye.
+- `eyes_plateau_uv`: the elevation that must hold for the whole hold, judged on the median across it.
+- `eyes_quiet_uv`: a ceiling on peak-to-peak during the hold, as a mean over it, floor-relative so a noisy session
+  raises it rather than failing.
+- `eyes_hold_s`: **a choice, not a measurement**, 3 s, picked after trying 5 and 2. The fitter tries 3 s first and
+  says so if it has to use another value.
+
+Every gate on a noisy statistic is an aggregate over the hold, never per chunk: per-chunk plateau and quiet tests
+each cost real closures, because closing the eyes is itself a movement transient and electrode drift dips
+constantly. A miss costs the wearer another 10 s attempt; a false fire draws a card nobody asked for, so falses are
+weighted twice as heavily (a hit scores one, a false fire costs two).
+
+### One fit for every seat
+
+`fit.fit_closure_pooled`: the grid search, scored
+
+- **summed over every usable forehead channel of every capture**, the newest eight at most (`POOL_MAX`);
+- **at five alignments** of the half-second grid (`ALIGN_S`), because where the grid falls moves the score more than
+  most threshold changes: the old defaults caught 36, 33, 34, 38 and 35 of 40 closures with the grid started 0 to
+  0.4 s in. (A related bug, a 124-sample chunk where `sim.py` uses 125, drifted a second against the labels over two
+  minutes; fixed in `chunk_len`.)
+- taking the **middle of every setting within one closure in forty of the best** (`POOL_TIE_SHARE`), because a lone
+  winner off a coarse grid sits on an edge of the region that works.
+
+Two guards:
+
+- A channel that **no** setting catches 80% of closures on is left out and named (`POOL_MIN_CATCH`): that is a
+  contact making and breaking. On record, `eyecal-20261204-010001`, both channels, best 52%.
+- If the pooled set would cost the **newest** capture more than one closure against its own best, the older captures
+  no longer describe the crown: it says so and fits the newest alone. After a deliberate hardware change, `--since
+  YYYYMMDD` keeps older captures out.
+
+Why pooled, measured over the five usable captures, each scored with thresholds that never saw it:
+
+![Held-out closure results](images/seat-check-held-out.png)
+
+| thresholds from | closures caught | false fires per 100 closures |
+|---|---|---|
+| one other capture, each in turn | 86.5% (692 of 800) | 8.2 |
+| **all the other captures together** | **90.0% (180 of 200)** | **0.5** |
+| the old defaults, 300 / 200 / 185 | 88.0% (176 of 200) | 4.5 |
+| the capture itself (the ceiling, not a fair test) | 97.5% (195 of 200) | 0.0 |
+
+A one-capture fit overfits its seat and lets through about sixteen times the false fires on the next. A set fitted
+on the very seat it is used on catches about seven in a hundred more, which is what the "new seat" route is for.
+Reproduce with `data/capture/analysis/reseat_transfer.py`.
+
+On the five usable captures together the fit gives **rise 350, plateau 80, quiet 125**: 186 of 200 caught, no false
+fires, fourteen settings tying. The plateau came down from 200; on record that catches more and costs nothing, but
+the captures are someone sitting still following cues, which understates false fires in real use. If it fires on
+drift, 200 is the old plateau.
+
+### Mains is taken out first
+
+`fit.demains`: a causal boxcar one mains cycle long (five samples at 250 SPS). It nulls 50 and 100 Hz, costs 8 ms and
+keeps four samples of state. The medians, peak-to-peak, floor and blink band all read the filtered signal, in
+`fit.py` and `sim.py` alike. Before it, mains was most of what the quiet test measured: the 25th-percentile floor
+fell from 39-48 uV to 22-30 uV on good captures, and from **947 to 77 uV** on the hum-ridden 12-03 21:42 one; the
+pooled fit with mains left in still let through 4.0 false fires per 100 closures, against 0.5 without.
+
+**The card does not read the filtered signal.** `pick_card`'s percentile tables were measured on the raw samples,
+and the boxcar takes about three quarters of the amplitude out at 40 Hz, where Wands is read.
+
+Checked: `sim.py` against the stand-in board on three captures logged medians and peak-to-peaks matching
+`fit.chunk_stats` to the log's rounding (0.05 uV) on all 239 chunks, and caught 15 of 15 closures with no false fire.
+
+**Keep in step:** `fit.py` holds a second copy of `sim.py`'s closure state machine (lifting it out of `sim.py`'s
+serial loop would mean refactoring the one tool that works on the bench). If you change the detector in one, change
+it in the other. Their release rules still differ, so the replay can fire twice inside one long closure where the
+live tool fires once.
+
+### `frontal_primary`
+
+Which forehead channel leads: 0 for CH1 (AF7), 1 for CH2 (AF8). Averaging the two is **worse**: correlation 0.6622,
+and on two blocks the step went opposite ways on the two channels. The fit sets a starting point; the seat check
+confirms or changes it for each seat, and `sim.py` still hands over mid-run with hysteresis.
+
+### Blinks: `blink_*`
+
+Fitted from `gazecal-*.csv`, webcam-aligned with eye aspect ratio frame by frame, by maximising F1 against
+camera-seen blinks matched one for one. **Not from the eyecal blocks**: "blink normally for 15 s" is not a per-blink
+label, and scoring against an assumed 10-25/min is how K=6.0 was once chosen when the real rate was 32; it caught
+about 40%.
+
+- `blink_band_lo_hz` / `blink_band_hi_hz`: causal Butterworth, state carried across chunks (a zero-phase `filtfilt`
+  would flatter the result by using the future).
+- `blink_k`: threshold as a multiple of a rolling median of band amplitude, so it tracks contact quality.
+- `blink_refractory_s`: one blink is about 300 ms; without this the closing and the opening count as two. The camera
+  truth needs one too (without it, 46/min with 25 gaps under half a second).
+
+The current numbers (3-10 Hz, K 3.5) came from CH2 median-filtered to the camera's 30 frames a second, which the
+detector never sees. `gazecal.py` now saves the raw samples with the video's clock and the fit uses them when present;
+no capture on record has them yet. It matters less than it looked: on the one capture with camera truth (22 blinks),
+F1 runs 0.69-0.78 across every band from 1-6 to 5-15 Hz at K 2.6-3.5, and one blink is worth about 0.04, so "the band
+moved from 2-8 to 3-10 Hz with the headband" is inside the noise.
+
+### Gaze: `gaze_*`, unfitted
+
+Fitted from the same capture against iris position normalised between the eye corners. Absolute level cannot be
+used (CH7 carries a wandering half-cell offset of tens of mV against a signal of a few hundred uV; reading the level
+pegged gaze at +-1.00), so the detector integrates level **changes** with a leak: `gaze_step_uv` (a change this big is
+a saccade; the geometric midpoint between still and moving), `gaze_leak_s` (decay time constant), `gaze_full_uv`
+(full deflection, from the median sweep).
+
+**These are unfitted.** On `gazecal-20261204-020051` CH7 moved 135 uV with the eyes still and 17 uV when they moved,
+so there was nothing to separate and the fitter refused. Hand-set 120 / 4 / 340 stand. Re-record with the canthi pair
+confirmed connected.
+
+### What it measures
+
+The seat check, per forehead channel over the window (`tools/seat.py`):
+
+| it reports | how | the line | where the line comes from |
+|---|---|---|---|
+| railed | median offset past 35% of full scale | no electrode, or shorted | the firmware's `ADS_OFFRANGE_RAW` |
+| making and breaking | half-second jumps over 2500 uV, two or more | loose pad or lead | the closure detector's "no eye does this" ceiling; the one broken capture has several, the good ones none |
+| poor | median peak-to-peak over 1000 uV | dry pad | `sim.py`'s `CONTACT_POOR_UV` |
+| mains | the 50 Hz component alone, each half-second fitted to one mains sinusoid | over 200 uV on every channel: the reference or the bias | **a guess from two points**: good captures 7-30 uV, the hum-ridden one 737 |
+| blinks | `sim.py`'s own detector | fewer than four is not sized | so the median is not one blink |
+| blink size | top of the blink's half-second above the median of the one before | under 0.5x or over 2x the anchor is a new seat | the anchor, below |
+
+Both forehead channels bad at once points at what they share: the reference, then the bias ("Reading the whole
+channel set tells you which electrode failed", above). The lead is the calibrated primary unless it is out, or the
+other channel's median peak-to-peak is 1.4 times lower: the same statistic and ratio `sim.py` switches on mid-run, so
+the two cannot disagree about the same twenty seconds.
+
+### The anchor
+
+`data/capture/seat-anchor.json`, rewritten by every `calibrate.py` fit: the median blink size over the OPEN blocks of
+the captures the fit used. Today **321 uV**, from six channel-captures ranging **239 to 389**. Every seat on record
+sits well inside 0.5x-2x, so outside it is somewhere new. It is **not** a measured decision boundary, and two things
+are unknown:
+
+- Whether the closure step scales with blink size. It should (same eye, same electrode), but no seat on record moved
+  either. That is why a new seat records a capture rather than being rescaled automatically.
+- How much a twenty-second median wanders on one seat: the first twenty seconds of two captures inside the anchor
+  read 0.61x and 1.40x.
+
+`sim.py` leaves a `sim-<stamp>-seat.json` beside every log, so the record that answers both builds up by itself.
+
+### Not covered yet
+
+- **The board.** The stand-in does not model USB back-pressure or dropped lines.
+- **The mastoid reference.** Every capture was taken against the ear clip; the reference moved to the left mastoid on
+  2026-12-11 and has not been worn since. Expect the first seat check to be the interesting one; if sizes moved,
+  record a capture and fit with `--since 20261211`.
+- More than one wearer, more than two evenings, and false fires in ordinary (uncued) use.
+
+**First time on a head**, in this order:
+
+1. `tools/calibrate.py --read`: is there a saved set?
+2. `tools/seat.py`: both forehead channels, a believable blink count, a size near 321 uV? Also the first look at the
+   mastoid reference.
+3. `tools/calibrate.py --fit-only`: fits the captures on record and offers to save 350 / 80 / 125. Say no if step 2
+   called it a new seat.
+4. `tools/sim.py`: the first line says which thresholds it is on; the `seat` line fills in at twenty seconds. Then
+   close your eyes as usual.
+5. Take it off, put it back on, and repeat 2 and 4 **without** calibrating.
+
+To go back: `calibrate.py --newest-only` is the old fit, and the old closure numbers are 300 / 200 / 185.
+
+### Where the code is
+
+| file | what it does |
+| --- | --- |
+| `tools/calibrate.py` | record, fit, confirm, save to `data/capture/calibration.json` |
+| `tools/fit.py` | the replay, the grid search, the pooled fit, mains removal |
+| `tools/seat.py` | the twenty-second seat check and its anchor |
+| `tools/sim.py` | the live tool; reads `calibration.json` at start, runs the seat check on its first 20 s |
+| `tools/blink_capture.py` | `eyecal`: the labelled OPEN/CLOSED capture |
+| `tools/gazecal.py` | the webcam-aligned capture |
+| `tools/fake_board.py` | replays a capture as the board |
+| `tools/make_app.sh`, `tools/mac_app/` | builds the clickable apps |
+| `data/capture/` | every capture, `calibration.json` and `seat-anchor.json` |
+
+## Wings: angles, limits and assembly
+
+Each of the four wing servos has end angles and hard limits from the wing model; no command drives a servo past its
+limit. `wings assemble` holds all four at the assembly pose so the horns, the 24T and the 16T go on at a known angle.
+The fan's spread end is set for the printed (PETG) follower sleeve, which reaches less far than brass.
+
+The numbers come from `hardware/cad/wings/wings.py` (`SWING`, `BETA_IN`, `beta_of`, `RACK_DEG`, `TRAVEL`, `RIB_OPEN`,
+`RIB_SPAN`, `pinion24_mat` / `pinion16_mat`), `check.json` (`overshoot`, `mech.drive`), the wings README ("How it
+moves", "Drive", "Assembly", "Checks") and `hardware/cad/wings/docs/servo-angles.md`. That table agrees on every end
+and margin except the right swing's folded end, which it gives as 11; it is 169 here, because the swing and the fan
+must turn opposite ways (below), and the table does not say which way each servo turns.
+
+**Nothing here has run on real servos.** It compiles and the host check passes.
+
+### Wiring
+
+The swings are on U22 (the PCA9685); the fans are on two nRF pins at `J18` (since 2026-12-14). Every servo takes its
+power from `J22` (VACT and GND_MAIN).
+
+| servo | driven by | firmware id | connection |
+|---|---|---|---|
+| right swing (turntable) | U22 LED4 | `SERVO_WING_R` = 4 | `J22.2` |
+| left swing | U22 LED3 | `SERVO_WING_L` = 3 | `J22.1` |
+| right fan (cam stack) | nRF `P0.02` (AIN0) | `SERVO_WING_R_FAN` = 16 | `J18.9`, **grey** jumper, signal only |
+| left fan | nRF `P0.03` (AIN1) | `SERVO_WING_L_FAN` = 17 | `J18.10`, **green** jumper, signal only |
+
+Only each fan's signal goes to J18. Its red and brown are spliced into the same wing's swing lead, so its power comes
+from J22. **A servo brown never goes on J18**: pins 2 and 6 there are `GND_EEG`. (Before 2026-12-14 the fans were
+U22's LED10/LED11, which rev1 does not bring out, so each needed a wire soldered to U22 pin 17 or 18.)
+
+The fans are pulsed by `lib/pin_servo`: one nRF PWM module each, 50 Hz in 1 us steps, the same 500-2400 us map as U22.
+A fan that goes limp finishes its last pulse, then holds low. Ids 16 and 17 sit past U22's sixteen channels, so a
+slip cannot send a fan pulse to a U22 output. The PCA9685's OE kill does not reach these pins, so the firmware does
+it:
+
+- a fan pin that is not pulsing is driven **low** from `actuators_begin()` on (before that, after reset, it floats with
+  the servo rail still off);
+- the hard kill (`actuators_outputs_disable()`, also the sag guard's hook) and a brownout reinit stop both fans at
+  once;
+- if U22 does not come up, a reinit fails or a U22 write fails mid-session, nothing moves until a good reinit, fans
+  included, so they cannot spread with the swings dead;
+- a fan is pulsed only while U22's outputs are enabled **and** `VACT` is up, and `actuators_tick()` stops a pulsing
+  fan the moment `VACT` reads down.
+
+`wings limits` prints the fans as `P0.02 J18.9` and `P0.03 J18.10`. The bench picture is
+`hardware/cad/wings/docs/assembly/lego/servo_wiring_board.png`; the same table is in
+`hardware/electronics/gpio-allocation.md`.
+
+### Which way each servo turns
+
+On each wing the swing and the fan must turn **opposite ways**. Seen from the spline end:
+
+- **swing: clockwise** from folded to in (`pinion24_mat`: the 24T turns by minus the turntable angle, which rises from
+  folded to in);
+- **fan: counter-clockwise** from folded to spread (`pinion16_mat`: the 16T turns by minus 85.94 deg per 12 mm, and the
+  travel falls from 12 to 0).
+
+The left wing is the mirror: swing counter-clockwise to in, fan clockwise to spread.
+
+Both are MG90S. TowerPro's SG90 and MG90S sheets show a longer pulse (a bigger number) turning the horn
+counter-clockwise; that is the assumption in `config.h`. So on the right wing the fan's number goes **up** to spread
+(47 to 123) and the swing's goes **down** to in (169 to 11); on the left, the opposite.
+
+**This is an assumption, not a measurement.** Meshing at the assembly pose fixes where folded is, not which way the
+next move turns. A servo turning the wrong way drives straight into a stop (a swing past folded into the 24T, a fan
+into its cam slot ends), and the clamp cannot catch it because the move is inside the limits in command degrees. So
+bench step 4 checks each bare spline's direction **before** any gear goes on.
+
+### Angles and limits
+
+`config.h` holds the numbers; `actuators.cpp` clamps every wing move to the limits in one place (the stages, the raw
+`wing` command, boot homing, the reveal, the sweeps). A clamped command still moves, stops at the limit, and the
+console says so (`wing LED4 asked 180, held to its limit 172`). The left wing is the right mirrored about 90.
+
+| servo | folded | other end | hard limits | why |
+|---|---|---|---|---|
+| right swing, LED4 | **169** | in **11** | **11 to 172** | 157.5 deg from folded to in, 1:1 through the 24T and sector; 158 whole degrees centred on 90, so each end is 0.25 past the model. 3 past folded, none past in. |
+| left swing, LED3 | **11** | in **169** | **8 to 169** | The mirror. |
+| right fan (`P0.02`) | **47** | spread **123** (printed sleeve); full **133** (brass) | **47 to 133** | 85.94 deg of servo is the 12 mm of rack, centred on 90. Spread goes 76 from folded (below); the limits are the ends of the full travel. |
+| left fan (`P0.03`) | **133** | spread **57**; full **47** | **47 to 133** | The mirror. |
+
+**All angles are command degrees.** The firmware maps 0-180 onto 500-2400 us; whether that is one degree of shaft is
+unmeasured. A servo with 10% less range would leave a swing 16 deg short of in, which is why each end is trimmed on the
+bench.
+
+- **Swing, 3 past folded.** Past folded the head's oak block swings toward the 24T: 3.66 mm clear at the end, 2.79 at
+  3 deg past, 1.76 at 6, 0.67 at 10 (`check.json` `overshoot`). The crown itself gets no closer (the green stone's
+  cradle stays 4.2 mm or more away).
+- **Swing, none past in.** The sector has only 7.5 deg of teeth beyond in; past that the 24T runs off and the wing is
+  free. The wing table treats in as a stop at nominal.
+- **Fan, none past either end.** The cam plates' slot ends are hard stops; the leading follower reaches its slot end
+  0.14 mm (1.0 deg of servo) past each end of the 12 mm, and the whole-degree ends (47, 133) are already 0.03 deg past
+  the model's. A stalled fan servo can put 60 to 570 N on one M2 follower, and an M2 bends at about 150 to 236 N.
+- **Fan spread target, 76 from folded.** The follower is an M2 screw with a sleeve rolling in the slot, no bearing.
+  Near full spread the slot drives it at a shallow angle, and too much friction locks the cam stack (wings README
+  "Drive", `mech.drive`):
+
+  | sleeve | friction | leading blade stops at | rack short of full | servo short of full |
+  |---|---|---|---|---|
+  | brass, greased | 0.08 to 0.10 | 33.6 deg (full) | 0 | 0 |
+  | **printed PETG, greased** | 0.13 to 0.17 | **32.5 to 28.4 deg** | 0.27 to 1.30 mm | 1.9 to 9.3 deg |
+  | either, dry | about 0.23 | 22.5 deg | | |
+
+  Blade angle is linear in rack travel (33.554 deg less 47.55 deg per 12 mm); the servo turns 85.94 deg per 12 mm. The
+  worst greased PETG case locks 9.3 deg of servo short, so 86 - 10 = **76**, where the fan stops at 28.0 deg. Asked
+  further, the servo just presses on a locked follower and buzzes. **Brass sleeve:** set `WING_FAN_SPREAD_REACH_DEG`
+  to **86**. A well-greased PETG sleeve may run further: trim on the bench.
+
+### The assembly pose
+
+The wings README meshes both pinions **with the servo at its folded end** (Assembly step 6 for the 16T, step 9 for the
+24T). So the assembly pose is every servo folded, which is also rest:
+
+| | right | left |
+|---|---|---|
+| swing | 169 | 11 |
+| fan | 47 | 133 |
+
+A built wing needs no holding at rest (the turntable's 16 deg lean puts it near its lowest point), but during assembly
+the servos are held so pushing a horn or gear on cannot turn the shaft.
+
+| command | what it does |
+|---|---|
+| `wings assemble` | Fans fold, then swings go out (left first), as boot homing does. Then **all four stay powered** at the folded ends, until `wings release`, any other wing command, `act off`, or a phase change into a reading. |
+| `wings release` | Ends the hold; the servos go limp. |
+| `wings rest` | The same moves as `wings assemble`, then limp. |
+| `wings limits` | Each servo's ends, the fan spread target and the hard limits, as the firmware has them. |
+| `wings in` / `spread` / `fold` / `out` | One stage. Spread goes to the printed-sleeve target. |
+| `wing <rs> <ls> [<rf> <lf>]` | Raw angles, for trimming. Clamped to the limits. |
+
+While the wings are held:
+
+- **The eye will not move**; an eye move is refused until `wings release`.
+- **The supply is judged as if the wings were moving**: a pushed, held servo draws current with nothing commanded,
+  and the idle check would call a 150 mV drop a fault and latch the rail off. The debounced sag guard watches instead.
+- **`oe off` still cuts every pulse**; `oe on` brings the held pulses back.
+- **If the sag guard cuts the pulses**, the servos go limp but the hold stays on; the supply is judged idle again
+  meanwhile. `oe on` restores, `wings release` ends.
+
+### Bench steps
+
+1. Wire the four servos as in "Wiring". Leave the horns, the 24T and the 16T **off**.
+2. Power the board on `bc_eye_debug`, open the console (`pio device monitor`), `act on`.
+3. `wings limits`: check the numbers match "Angles and limits".
+4. **Check each servo's direction, gears off.** Push a bare horn onto each spline as a pointer. Creep each servo a few
+   degrees from folded with raw `wing` and watch from the spline end. `wing` takes right swing, left swing, right fan,
+   left fan, and moves only the servos given an angle, so repeat the earlier ones at their folded angles:
+
+   | servo | commands (folded, then a small step toward in / spread) | should turn |
+   |---|---|---|
+   | right swing | `wing 169`, then `wing 160` | clockwise |
+   | left swing | `wing 169 11`, then `wing 169 20` | counter-clockwise |
+   | right fan | `wing 169 11 47`, then `wing 169 11 56` | counter-clockwise |
+   | left fan | `wing 169 11 47 133`, then `wing 169 11 47 124` | clockwise |
+
+   Wrong way: swap that servo's two numbers in `config.h` (folded with in, or folded with full), build, flash, repeat
+   this step. Do not go on until all four are right; swapping after a gear is on means re-meshing it. Take the pointer
+   horns off.
+5. `wings assemble`. The servos turn to folded and stay stiff.
+6. With the servos held:
+   - **Each fan** (Assembly step 6): push the cam stack to the folded ends of its slots, and press the 16T onto the
+     spline in mesh with the rack. Spline (18 deg a tooth) and rack (22.5 deg of pinion a tooth) only line up every
+     4.5 deg: pick the position that leaves the stack **just off the slot ends, on the spread side**, never pressed
+     into them. Fit the horn screw. If the held servo hums, the stack is on the slot end: move the gear one spline
+     tooth toward spread.
+   - **Each swing** (Assembly step 9): fit the 24T, then mesh the sector with the wing folded. **Folded is the 24T one
+     tooth in from the sector's last tooth at the folded end** (15 deg of teeth past folded is one tooth on a 1:1 24T).
+     Never mesh on the last tooth. Spline and teeth give about 3 deg steps: pick the one closest to folded on the
+     **in** side, never past folded.
+7. `wings release`.
+8. **Creep through each end with raw `wing` first**, 5 to 10 degrees a step: right swing `wing 160`, `wing 150`, ...
+   `wing 11`; left swing `wing 169 20`, ... `wing 169 169`; the fans likewise with the swings repeated folded. Stop at
+   once if anything binds, hums or heads for the wrong end. The stage commands and `sweep wings` move at full servo
+   speed: only after every direction and end has been seen creeping.
+
+### Trimming an end
+
+The ends assume a perfect mesh and one shaft degree per command degree. Trim **each end on its own, by watching**; each
+limit is worked out from its end and moves with it. Do not keep the two ends a fixed distance apart.
+
+- **Swing, folded:** creep toward folded; put the angle where the wing is exactly folded in `WING_SWING_FOLDED_DEG`.
+  At folded or short of it, never past (the 3 deg is a margin, not a target).
+- **Swing, in:** likewise into `WING_SWING_IN_DEG`, at nominal in or short. The limit is the end itself, so to look
+  further, edit the number first.
+- **Fan, folded:** at `wings fold` the stack should reach the folded slot ends without humming. If it hums, move
+  `WING_FAN_FOLDED_DEG` 1 deg toward spread, and recheck full spread with a brass sleeve before trusting
+  `WING_FAN_FULL_DEG`.
+- **Fan, spread:** at `wings spread`, if the servo hums the follower has locked: lower `WING_FAN_SPREAD_REACH_DEG` by
+  2-3. If it stops cleanly with slot travel left, raise by 2 until it hums, then back off 2. Never above 86. One number
+  serves both wings: trim for the stiffer. The wing table expects a greased printed sleeve at 124-131 right (49-56
+  left).
+- **A servo turns the wrong way:** swap its two numbers and re-mesh its gear (step 4).
+
+After an edit: build, flash on the bench, `wings limits`.
+
+**Host check:** `test/host/wings_check.cpp` (`make wings_check && ./wings_check`) runs the shipped `actuators.cpp`
+and `config.h` against a recorded PCA9685: directions and mirroring, every limit and target, the clamp, the hold and
+everything that ends it, phase refusals, and the servo jog (section 11). Not host-checked: `main.cpp`'s idle
+judgement while held wings have their pulses off. Not checked: anything on real servos.
+
+### Servo jog
+
+Hobby servos report no position, and the board cannot sense a stall (on the 2 g eye servos the V5 dip is lost in the
+noise). So the real ends of each mechanism are found by eye: creep one servo toward an end, watch, listen for the buzz,
+stop just before.
+
+```bash
+python3 tools/jog.py     # then open http://localhost:8779
+```
+
+- Pick a servo (`look`, `tilt`, `lidr`, `lidl`, `swingr`, `swingl`, `fanr`, `fanl`). It moves to its start: the eye at
+  rest, a wing servo at its folded end.
+- -5 / -1 / +1 / +5, or CREEP (1 deg every 0.4 s). STOP or the space bar halts it, held where it is.
+- MARK LOW / MARK HIGH writes the angle to `servo-jog-marks.json` (path set by `MARKS` in `jog.py`). Nothing on the
+  board changes: the marks go into `config.h` (`EYE_CENTRE_DEG`, `EYE_*_MAX_DEG`, `WING_*_DEG`) by hand.
+- The page shows each servo's firmware limits and says OUTSIDE ITS LIMITS past them.
+
+The board side is the console's `jog <servo> <deg>`, `jog off`, `jog list` (`actuators_jog()` in `actuators.cpp`):
+
+- ONE servo, a raw angle 0-180, **not clamped to its limits** (finding the real ends is the point). Creep, with a
+  finger on STOP.
+- Idle phase only; needs `act on` and `oe on` (the page sends them); refused while something moves or the wings are
+  held. The other group is let go first.
+- Held until `jog off`, another servo, any move, `act off`, the hard kill, or 20 s with no new step (the page re-sends
+  every 10 s).
+
+The tool holds the serial port: stop it (Ctrl-C) before flashing or running `servo_check.py`.
+
+## The third eye as worn
+
+The eye sits on the crown turned 90 deg from the frame it was designed in, motors at the top. So the servo the design
+calls "pitch" turns it left/right, "yaw" turns it up/down, and the "upper" and "lower" lids close from the wearer's
+right and left. The gaze channel (CH7) sees only left/right, so only the look servo follows gaze; up/down stays
+centred. The lids close from the sides the iris moves toward, so whenever the eye may look sideways they are held open.
+
+**Nothing here has run on the eye.** It compiles and the host check passes. The directions are reasoned from the
+geometry, **not measured**: do the bench check before anything else.
+
+![The third eye as worn, seen from the front at full left, rest and full right](images/eye-worn-orientation.png)
+
+### The worn frame
+
+**+x up, +y the wearer's right, +z forward** out of the forehead, with no mirroring. The design source
+(`~/Downloads/ThirdEye_v6_STL/v7/src/third_eye_compact.py`) draws X = viewer's right, Y = up; mounted vertically with
+the motors up ("+x is up when worn", from 2026-11-20), the old +Y goes to the viewer's left, the wearer's right. The
+crown master places it so (`class Eye` in `hardware/cad/master/fusion_master.py`). All four servo bodies sit at x 27.7
+to 63.1, above the eye.
+
+| role (firmware) | design name | where it sits | what it moves, worn | a bigger number (assumed) |
+|---|---|---|---|---|
+| `EYE_LOOK` | pitch | above the eye on the centreline, shaft along x, horn down | the gimbal ring, 1:1: eye **left/right** | toward the **wearer's right** |
+| `EYE_TILT` | yaw | above the eye on the wearer's left (x 36, y -12), shaft along z, horn back | crank, rod, lever, yaw member: eye **up/down** | eye looks **down** |
+| `EYE_LID_R` | upper lid | above the eye on the wearer's right (y 14.5), horn down | the lid on the **wearer's right**, 1:1 by a parallelogram; closes toward the wearer's left | lid **opens** |
+| `EYE_LID_L` | lower lid | above, wearer's right, outboard (y 23.0), horn down | the lid on the **wearer's left**, 1:1; closes toward the wearer's right | lid **closes** |
+
+Both lids turn about the look axis, so the lid the iris moves toward is always the one on that side.
+
+### Roles
+
+The four eye channels are `EYE_1` to `EYE_4` on U22 (`actuators.h`). As wired by Kai on 2026-12-14 (each signal to its
+J22 pin; one shared +5 V / GND pair, spliced, about 5 cm of 28 AWG):
+
+| plug | U22 | J22 pin | jumper | servo, as mounted | role |
+|---|---|---|---|---|---|
+| `EYE_1` | LED0 | 7 | **brown** | centre servo above the eye | `EYE_LOOK` |
+| `EYE_2` | LED1 | 8 | **blue** | servo on the wearer's left | `EYE_TILT` |
+| `EYE_3` | LED2 | 10 | **orange** | the lower lid servo, nearer the eye (design "upper lid", face x 35.03) | `EYE_LID_R` |
+| `EYE_4` | LED9 | 12 | **purple** | the topmost lid servo, further out (design "lower lid", face x 44.28) | `EYE_LID_L` |
+| +5 V | | 9 | **red** | all four reds spliced | |
+| GND | | 11 | **black** | all four browns spliced | |
+
+The lid servos cross: both sit on the wearer's right, and the topmost drives the left lid. The brown jumper on
+`EYE_1` is a signal; on the servo leads brown is ground. This matches the default in `config.h`:
+
+```cpp
+constexpr uint8_t EYE_ROLE_PLUG[4] = {1, 2, 3, 4};   // {look, tilt, right lid, left lid}: which EYE_n each is on
+```
+
+The static check refuses two roles on one plug. `eye roles` prints the table as the firmware has it. The bench check
+still confirms each one.
+
+### Which way each servo turns
+
+The eye HANDOFF (`~/Downloads/ThirdEye_v6_STL/HANDOFF.md`, section 8) assumes a **lower number turns the horn
+clockwise, seen from the horn face**, the same as the wings' MG90S assumption. Nobody has checked it on the eye's
+DM-S0020s. `config.h` holds one sign per servo in worn terms, **+1 if a bigger number turns it the worn way** (look
+right, tilt up, lid opens):
+
+```cpp
+constexpr int8_t EYE_SIGN[4] = {+1, -1, +1, -1};   // {look, tilt, right lid, left lid}
+```
+
+- **The two lids run opposite ways, for certain**, whatever the servo convention: both lid servos face down, both
+  drives are parallelograms, and the lids close in opposite senses about one axis. The host check fails if the lid
+  signs match.
+- **All four are one servo model**: if one runs the other way, expect all four. The other consistent set is
+  `{-1, +1, -1, +1}`.
+- **A correction to the HANDOFF.** It gives the lower lid "48-93, same as the upper lid", from the v11 design. On the
+  crown both lid servos sit at the top facing down, so the left (lower) lid's range is the right lid's **mirrored about
+  90: 87 to 132**, with 132 shut. Commanding it to 48 drives it 42 deg the open way, into the oak front.
+  `hardware/cad/master/docs/eye-links-alu.md` repeats the slip.
+
+**The clamp cannot catch a wrong sign**: with one, "shut" is inside the limits in command degrees but turns the lid
+open, into the oak front. So the lid signs must be seen on the bench before `eye shut`. As shipped, nothing automatic
+depends on a sign: boot and the reveal put every servo at its centre. That stops being true if
+`EYE_LID_GAZE_OPEN_DEG` or `EYE_REVEAL_LOOK_DEG` is set non-zero; then boot and the reveal depend on the signs and the
+plug order too.
+
+### Limits
+
+`config.h` holds the limits in worn degrees from each servo's centre; `actuators.cpp` turns them into command degrees
+through the centre and sign and clamps every eye move in the same place as the wings (raw `eye`, `eye look`, `eye
+centre`, `eye open`, `eye shut`, boot, the reveal, the sweeps). A clamped command still moves and the console says so
+(`eye LED0 asked 120, held to its limit 112`).
+
+| role | worn limits | command limits (as shipped) | basis |
+|---|---|---|---|
+| look | +-22 (`EYE_LOOK_MAX_DEG`) | **68 to 112** | HANDOFF 8. The oak build is checked clear to +-25 (`eye-back-split.md`: look +-25 x tilt +-30, nearest 0.13 mm; `yaw-rod-bolted.md` 0.11 mm; `eye_links_check.py` 0.68 mm), so 3 deg of margin. |
+| tilt | +-28 (`EYE_TILT_MAX_DEG`) | **62 to 118** | HANDOFF 8. `yaw-rod-bolted.md`: the bolted rod over 62-118 x look +-25 is clear (0.11 mm); parts touch at 54 / 126. Aluminium yaw crank clear over +-36. |
+| right lid | shut 42 (`EYE_LID_SHUT_DEG`) to 3 past open (`EYE_LID_PAST_OPEN_MAX_DEG`) | **48 (shut) to 93** | 42 of the 45-deg travel, so the lids do not squeeze and stall. The aluminium link meets the oak front's cavity about **8.9 deg** past open (0.35 mm at rest, 0.13 at 8); 3 past keeps about 6 deg. |
+| left lid | the same | **87 to 132 (shut)** | The right lid mirrored about 90. Its link meets the oak front about **12 deg** past open. |
+
+The lid shells never limit opening; the links do. **Unverified:** the tilt clearance is for the **bolted** rod, which
+`yaw-rod-bolted.md` says has not been printed or fitted. The fitted printed v3 rod, in the same check over 62-118,
+grazes the aluminium yaw crank (0.002 mm) and the oak back (0.066 mm). Gaze never moves tilt, but check on the bench.
+
+**Command degrees are not shaft degrees.** 0-180 maps onto 500-2400 us, so 90 is 1450 us. Each horn was fitted "with
+its servo at 90", at a pulse not recorded; if that was a servo tester's 1500 us, the firmware's 90 is about 5 deg off
+the fitted rest. **Every clamp end moves with it**: until the centre is trimmed, look 68 could be 26.7 deg left (past
+the +-25 checked) and the right lid's 48 could be 46.7 deg shut (past its 45 travel). Each centre is its own number,
+and its limits move with it:
+
+```cpp
+constexpr int16_t EYE_CENTRE_DEG[4] = {90, 90, 90, 90};   // {look, tilt, right lid, left lid}
+```
+
+### Poses
+
+Every pose is in worn degrees (`EyePose` in `actuators.h`) through the same clamp. Each moves the lids first and look
+and tilt a frame later (at most two starts a frame, `EYE_MAX_SIMULTANEOUS_STARTS`), then the eye goes limp.
+
+| pose | look | tilt | lids | used by |
+|---|---|---|---|---|
+| rest | 0 (ahead) | 0 | gaze-open | boot, after the wings; `eye centre`; `eye assemble` holds it |
+| reveal | `EYE_REVEAL_LOOK_DEG` (0) | 0 | gaze-open | the reveal, after the wings and fans |
+| look(x) | x times `EYE_LOOK_GAZE_DEG` (22), x from -1 to +1 | 0 | gaze-open | `eye look <x>`; the gaze hook |
+| open | not moved | not moved | gaze-open | `eye open` |
+| shut | not moved | not moved | shut, 42 | `eye shut` only |
+
+**Gaze-open is rest (`EYE_LID_GAZE_OPEN_DEG = 0`, servos 90 / 90).** The lids must not cover much of the eye while it
+looks sideways, and rest already covers none. A ray-cast of the iris (r 7.5) and pupil (r 3.2) against the printed lids
+and the oak front as built:
+
+- At rest over the whole +-22 range, the lids hide **0.00%** of iris and pupil, from the front and from 30 deg either
+  side. The oak front hides nothing even at +-25.
+- There is little room the other way. Straight on, the right lid may close 8 deg and the left 4 before the iris edge
+  goes under; the pupil stays clear with each lid closed up to 12. The 0.00% from the side has **no margin**: a lid 2 /
+  3 / 5 deg more closed than nominal hides 0.25 / 1.43 / 5.1% (right) or 1.15 / 2.65 / 6.5% (left) at +-22 from 30 deg
+  off-axis. Deadband, the fit pulse and friction drag can all do that.
+- At +-25 the iris would lose 0.61% (right lid) and 2.03% (left) seen 30 deg off. `EYE_LID_GAZE_OPEN_DEG` = 2 (servos
+  92 / 88) clears that, absorbs a 2-3 deg centring error, and is inside the clamp. Keep it at 0 or above: the static
+  check allows values down to shut, which would cover the iris.
+
+**Shut** is 42 deg from rest: both lids hide 93.1% of the iris and 83.4% of the pupil straight on (full cover is 45).
+Only `eye shut` uses it.
+
+**The reveal looks straight ahead**, since nothing tells the eye where to look then. `EYE_REVEAL_LOOK_DEG` takes any
+value within +-22 (the static check refuses more).
+
+**Up/down is held centred.** With tilt held at 90, the yaw linkage tips the eye **3.0 deg down at full left** and at
+most 0.53 deg up to the right (solved for the bolted rod). `EYE_LOOK_LEVEL_LEFT_DEG` tilts it back in proportion to
+how far left it looks; **3** cancels the dip (tilt 87 at full left). It ships at 0: the dip is small, ball play blurs
+it, and 0 moves one servo fewer. HANDOFF section 9's coupling numbers are from an older linkage; do not tune from them.
+
+**The lids are powered while the eye turns.** They ride on the gimbal's stubs, so turning the eye drags them, about 1
+to 2 deg, and with the servos holding always the harmless way (the lid the iris moves toward is dragged open). With
+pulses off, a lid could be carried open into the oak front and jump on the next command. So every look moves the lids
+too, first.
+
+### The look API
+
+```cpp
+bool actuators_eye_look(float x, Phase phase);   // x from -1 (the wearer's left) to +1 (the wearer's right)
+```
+
+- `x` maps linearly onto +-`EYE_LOOK_GAZE_DEG`, rounded to whole degrees, through the look sign: as shipped -1 is
+  servo 68, 0 is 90, +1 is 112. Past +-1 is held to +-1.
+- Tilt stays centred (or levelled), both lids go to gaze-open in the same move.
+- It obeys every move rule: wings and eye never together, two starts a frame, nothing in a measuring phase, the clamp.
+
+**Which way.** The third eye copies the wearer's eyes. CH7 is LOR_R minus LOR_L and read **+540 uV looking right,
+-507 uV looking left** (2026-12-02, "GAZE DETECTED" above), so positive CH7 is positive `x`. `tools/sim.py`'s
+`gaze.x` (-1 to +1, positive right) can be passed straight in.
+
+**Not wired.** The crown build never calls it: the gaze detector is not validated (`glance.py` 18/20 in sample, 12/19
+frozen), and no phase streams CH7 while the eye may move (actuators run only in idle and the reveal, and the reading
+stops the ADS stream before the reveal). Following gaze needs an idle-type state with the actuator rail up and the ADS
+streaming, and a measurement of how much servo current on GND_MAIN disturbs CH7.
+
+### Console
+
+| command | what it does |
+|---|---|
+| `eye roles` | Each role's plug, U22 channel, J22 pin, centre, sign and limits; the look ends, lid angles, boot and reveal looks. |
+| `eye <a> [<b> <c> <d>]` | Raw angles in **plug order**, `EYE_1` first. Only servos given an angle move, so to move `EYE_3` give `EYE_1` and `EYE_2` their current angles. Clamped to each plug's role limits. |
+| `eye look <x>` | -1 (wearer's left) to +1. Lids gaze-open, up/down centred. **After the bench check.** |
+| `eye centre` | The rest pose. `eye rest` and `eye center` work too. |
+| `eye open` | Both lids to gaze-open; look and tilt not moved. |
+| `eye shut` | Both lids shut; look and tilt not moved. **Only after bench check step 3.** |
+| `eye assemble` | Sweeps the eye once end to end, then holds it at the rest pose (the angle the horns go on at). |
+| `sweep eye` | All four eye servos end to end of their limits, for ever. **After the bench check.** |
+
+All but `eye roles` need `act on`, and are refused while the wings move or are held, and in a measuring phase.
+**Nothing in the firmware enforces "after the bench check"**: the console will run `eye shut`, `eye look` and the eye
+sweeps before it, and with a wrong lid sign `eye shut` drives that lid 42 deg the open way. With the plug order
+unverified, `sweep eye` and `eye assemble` can drive a lid up to 22 deg past open, well past its link contact.
+
+### Bench check
+
+At first power, with the eye assembled. Do it before any `eye look`, `eye shut`, `sweep eye`, `eye assemble` or
+`tools/sweep.py` on the eye. Until it is done the plug order and the lid signs are guesses: a wrong plug puts a servo
+under another role's limits, and a wrong lid sign turns "shut" into "open past the oak front". Boot and the reveal are
+safe meanwhile (every servo at its centre, 90 as shipped).
+
+The margins are small: the right lid's link touches about 9 deg past open, and the unrecorded fit pulse may already
+put 90 about 5 deg off. So find the plug order and the signs **before** trimming anything, and nudge small.
+
+1. Power the board on `bc_eye_debug`, open the console, `act on`, `eye centre`. **Only look.** The eye should face
+   straight ahead and each lid sit at its open rest, edge clear of the iris. If anything is pressed against something,
+   `oe off` and note which part; do not trim yet (a trim is indexed by role, and the role and direction are not known
+   yet).
+2. `eye roles`: check the table matches "Roles".
+3. **Nudge one plug at a time** from 90 and write down what moves and which way. Watch from the front: the wearer's
+   right is **your left**. Start with 2 deg (`eye 92`, `eye 90 92`, `eye 90 90 88`, `eye 90 90 90 92`) and stop at the
+   first that heads somewhere it should not; only then the larger steps:
+
+   | command | moves | expected, if as shipped | if not |
+   |---|---|---|---|
+   | `eye 95` | `EYE_1` | the **eye** turns toward the **wearer's right** (your left) | `EYE_SIGN[0]` to -1 |
+   | `eye 90 95` | `EYE_2` | the **eye** tips **down** | `EYE_SIGN[1]` to +1 |
+   | `eye 90 90 88`, then `eye 90 90 85` | `EYE_3` | the lid on the **wearer's right** starts to **close** | it opens at 88: stop (`eye centre`), `EYE_SIGN[2]` to -1 |
+   | `eye 90 90 90 92`, then `eye 90 90 90 95` | `EYE_4` | the lid on the **wearer's left** starts to **close** | it opens at 92: stop, `EYE_SIGN[3]` to +1 |
+
+   Back to `eye centre` after each. If a centre has been trimmed, use the centres in place of 90 for the other plugs.
+   - **Something else moved** (say `eye 92` moved a lid): the plug order differs. Set `EYE_ROLE_PLUG` to `{plug of the
+     look servo, plug of the tilt servo, plug of the right lid, plug of the left lid}`, build, flash, repeat. Until
+     then each plug is clamped to the limits of the role it is assumed to have.
+   - **One sign wrong:** expect all four. The lid signs must stay opposite; the consistent flip is `{-1, +1, -1, +1}`.
+   - After any edit: build, host check, flash, `eye roles`, repeat this step.
+4. **Now trim the centres**, with plug and sign known: find each servo's fitted rest with raw single-plug commands
+   (eye looking straight ahead, each lid at its open rest), in steps of at most 2 deg, and write it into
+   `EYE_CENTRE_DEG`.
+5. Only now, in worn terms:
+   - `eye look -1`: the eye turns to the **wearer's left** (your right), the whole iris in view, no lid touching it.
+     `eye look 1` the same to the right; then `eye look -0.5`, `eye look 0.5`, `eye centre`.
+   - `eye shut`: both lids close toward the middle and nearly meet (42 of 45 deg). Stop at once (`oe off`) if either
+     heads the other way, hums or presses on something.
+   - `eye open`: both back to rest.
+
+### What to edit
+
+All in `config.h`, in the eye block under the wings; each is one number, and the static checks refuse impossible
+values. After an edit: host check, build, flash on the bench, `eye roles`.
+
+| to change | edit |
+|---|---|
+| which plug a servo is on | `EYE_ROLE_PLUG` |
+| a servo that turns the other way | its `EYE_SIGN` |
+| where a servo's 90 really is | its `EYE_CENTRE_DEG` (its limits move with it) |
+| how far gaze turns the eye | `EYE_LOOK_GAZE_DEG` (not above `EYE_LOOK_MAX_DEG`) |
+| how open the lids stay while gazing | `EYE_LID_GAZE_OPEN_DEG` (0 = rest; 2 = clear to +-25 from the side) |
+| where the reveal looks | `EYE_REVEAL_LOOK_DEG` (0 = ahead) |
+| cancel the dip looking left | `EYE_LOOK_LEVEL_LEFT_DEG` (3) |
+
+**Host check:** `test/host/eye_check.cpp` (`make eye_check && ./eye_check`, part of `make check`) runs the shipped
+`actuators.cpp` and `config.h` against a recorded PCA9685: the role table, opposite lid signs, every limit inside the
+geometry's envelope (look 25, tilt 35, lid 8 past open, 45 shut), `look(x)` from -1.2 to 1.2, the poses, the clamp on
+every path, and the wing/eye interlocks and phase refusals. Not checked: anything on the real eye. The coverage
+figures are a ray-cast on the v66 lid meshes and the oak front as built (`hardware/cad/master/ref/`), views turned
+about the vertical axis only, a 2-deg lid grid (good to about 1 deg); the link contact angles come from a 2-deg
+sweep.

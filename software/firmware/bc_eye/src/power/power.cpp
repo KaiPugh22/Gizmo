@@ -1,3 +1,5 @@
+// The supply watch: see power.h for what each check is for and the order they run in.
+// Everything here is pin writes, one ADC channel and the nRF's POFCON register.
 #include "power/power.h"
 
 #include <Arduino.h>
@@ -22,6 +24,7 @@ uint32_t g_sag_since_ms = 0;     // 0 = not currently below the sag guard
 // check. Re-learned whenever the rail is quiet, so it tracks a bank's own droop.
 uint32_t g_idle_reference_mv = 0;
 
+// Purpose: one ADC reading of VBUS_SENSE, turned into V5 millivolts.
 uint32_t read_v5_once() {
   const uint32_t counts = analogRead(PIN_VBUS_SENSE);
   const uint32_t full_scale = 1u << ADC_RESOLUTION_BITS;
@@ -41,11 +44,13 @@ void kill_outputs() {
   }
 }
 
+// Purpose: drive ACT_EN and remember what it was set to.
 void set_act_en(bool on) {
   digitalWrite(PIN_ACT_EN, on ? HIGH : LOW);
   g_act_en = on;
 }
 
+// Purpose: record the first fault only; later ones do not overwrite it.
 void latch_fault(PowerFault reason) {
   if (g_fault == POWER_FAULT_NONE) {
     g_fault = reason;

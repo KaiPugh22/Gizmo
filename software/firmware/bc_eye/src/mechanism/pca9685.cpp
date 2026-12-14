@@ -1,3 +1,5 @@
+// Driving U22, the PCA9685: Adafruit_PWMServoDriver for the registers, plus the board's three boot steps
+// (bus clear, general-call reset, full-off read back). pca9685.h has the why.
 #include "mechanism/pca9685.h"
 
 #include <Adafruit_PWMServoDriver.h>
@@ -43,6 +45,7 @@ void i2c_bus_clear() {
   pinMode(PIN_I2C_SCL, INPUT);
 }
 
+// One channel's ON and OFF counts. Adafruit's setPWM returns 0 on success.
 bool write_channel(uint8_t channel, uint16_t on, uint16_t off) {
   return g_pca.setPWM(channel, on, off) == 0;
 }

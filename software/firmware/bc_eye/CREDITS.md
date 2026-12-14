@@ -31,7 +31,8 @@ holds the project's own libraries. Six of the seven are ours. The exception is i
 | CMSIS-DSP, linked from the prebuilt `libarm_cortexM4lf_math.a` in that package | 5.7.0 | Arm Limited | Apache-2.0 |
 
 The last four arrived on 2026-11-20, when four hand-written drivers were checked against
-what exists upstream and two of them were replaced. `docs/upstream-libraries.md` is the
+what exists upstream and two of them were replaced.
+[Upstream libraries](#upstream-libraries-what-was-swapped-in-and-why), below, is the
 record: what swapped, what stayed, what it cost, and how to back each one out.
 
 GxEPD2 being GPL-3.0 is worth knowing before this firmware is ever distributed as a
@@ -139,7 +140,7 @@ ours, and `tools/check_dsp.py` is what holds the two to each other.
 ## 4. Written here, when something upstream exists
 
 Asked the other way round: what in this tree could be a dependency instead? All five were
-checked on 2026-11-20, two were replaced, and `docs/upstream-libraries.md` has the detail,
+checked on 2026-11-20, two were replaced, and [Upstream libraries](#upstream-libraries-what-was-swapped-in-and-why) has the detail,
 the measured cost and the back-out for each.
 
 | Ours | Upstream | Outcome |
@@ -156,3 +157,110 @@ One duplication that is not a dependency question:
 boards drive the panel with the same code and the same GxEPD2 version, which is why the
 bench result transfers - but it is still one file in two places, and if one is ever patched
 the other has to be.
+
+---
+
+## Upstream libraries: what was swapped in and why
+
+On 2026-11-20 the hand-written drivers were checked against what exists upstream. Since then the PCA9685 and the IMU
+are driven by Adafruit's libraries directly (`lib/pca9685` and `lib/lsm6ds3` are gone), the wing fans use the core's
+`HardwarePWM`, and `lib/crown_dsp`'s FFT and filter sections are CMSIS-DSP. The ADS1299 and the panel class stay ours,
+because nothing upstream fits.
+
+| Part | Is now |
+| --- | --- |
+| PCA9685 | **Adafruit_PWMServoDriver 3.0.3**, used directly from the firmware's own driver code; three boot-safety steps stay ours |
+| servos on nRF pins (the wing fans, 2026-12-14) | **the core's `HardwarePWM`** (`lib/pin_servo`), one module per servo; not its `Servo` library |
+| LSM6DS3TR-C | **Adafruit_LSM6DS 4.7.4**, used directly; the units stay ours |
+| FFT and filter sections | **CMSIS-DSP** `arm_rfft_fast_f32` and `arm_biquad_cascade_df2T_f32`, on the board and the host |
+| ADS1299 | **ours**, from SBAS499C: nothing exists to swap to |
+| 2.9" four-colour panel | **GxEPD2's 213c class, resized**: upstream has no 128x296 four-colour class |
+
+Measured when CMSIS-DSP came in (2026-11-20): flash rose by about 130 kB, nearly all of it CMSIS-DSP, to a third of the
+815 kB available; RAM by 1.2 kB. RAM is the number to watch: it was already above 80%, and the BLE stack has to come
+out of what is left.
+
+### PCA9685
+
+`Adafruit_PWMServoDriver` does the register work: `setPWMFreq()` (which sleeps the oscillator before writing the
+prescaler, as the part requires), `setPWM()`, `getPWM()`, `setOutputMode()`. Three things live in the firmware's own
+PCA9685 code, because the library has none of them and netlist §3 asks for all three:
+
+1. **The nine-clock bus clear**, raw pin bashing for an I2C slave holding SDA low mid-byte. It has to run before
+   `Wire.begin()`.
+2. **The general-call software reset**: byte `0x06` to address `0x00`, which resets every PCA9685 on the bus.
+   Adafruit's `reset()` is the MODE1 RESTART bit, a different thing.
+3. **The full-off read-back.** Every channel is written full-off and read back before OE is released, because a write
+   that silently failed there means a servo twitching the moment the outputs go live. `getPWM(ch, true)` returns the
+   whole OFF register including the full-off bit.
+
+The per-channel phase shift (`on = channel * 311 % 4096`, so sixteen pulses do not rise together) is policy and stays
+ours. **What got worse:** Adafruit goes through Adafruit_BusIO, which reports pass or fail but not Wire's
+`endTransmission()` code, so an I2C failure is logged without its error number. `begin()` also sets 1000 Hz before the
+firmware sets 50 Hz (the prescaler is written twice at boot) and allocates an `Adafruit_I2CDevice` once.
+
+### LSM6DS3TR-C
+
+`Adafruit_LSM6DS3TRC::begin_I2C()` checks WHO_AM_I, resets the part and sets block data update. The configuration is
+this board's: 52 Hz on both, +/-2 g, +/-250 dps (the part's +/-245), accelerometer data-ready on INT1. The INT1 pin
+stays ours: `pinMode()` first, because whoever configures the pin last wins.
+
+**Do not use `readAcceleration()` or `readGyroscope()`.** They are the library's Arduino-compatibility shim and
+hard-code the scale for +/-4 g and +/-2000 dps whatever range is configured: at our ranges acceleration would read 2x
+and rotation 8x too large, and 8x on the rotation gate is the difference between rejecting a head turn and rejecting
+every blink. The firmware calls `getEvent()`, which honours the configured range, takes the raw counts from
+`rawAccX` / `rawGyroX`, and applies the data sheet's scale factors itself: one 14-byte transfer, exact counts.
+
+### CMSIS-DSP in `lib/crown_dsp`
+
+The FFT behind the Welch PSD is `arm_rfft_fast_f32` and the filter sections are `arm_biquad_cascade_df2T_f32`. The
+board links the prebuilt `libarm_cortexM4lf_math.a` from `framework-cmsis` (the flags are in `platformio.ini`), so
+there is nothing to fetch or compile. `test/host/Makefile` compiles the same CMSIS sources, so `tools/check_dsp.py`
+diffs the maths the board actually runs against the laptop pipeline.
+
+Flash is the sore point: about 124 kB, because the prebuilt table object carries twiddle and bit-reversal tables for
+every transform size from 32 to 4096, and the linker cannot take half an object. Compiling the few CMSIS sources
+directly with `ARM_DSP_CONFIG_TABLES` and only the 64, 128 and 256 tables would cut most of it; not done, because
+flash is not short and the prebuilt library needs no build plumbing.
+
+### ADS1299: nothing to swap to
+
+Searched: the PlatformIO registry, the Arduino library list, GitHub and Espressif's component registry.
+
+- **`openbci/OpenBCI_32bit_Library`**, the only PlatformIO hit, is the Cyton's application firmware for a
+  PIC32MX250F128B, not a driver, and its start-up is what `lib/ads1299` documents not doing: `delay(50)` before the
+  reset, where the data sheet wants VCAP1 above 1.1 V, which with the crown's 100 uF is seconds.
+- **`carlos-lorenzo/ads1299`** is an ESP-IDF component, built on ESP-IDF's SPI master.
+- **OpenBCI's `ADS1299.zip`** on SourceForge is an unmaintained Arduino Due sketch library.
+- **HackEEG** is an Arduino Due shield's firmware with a Python client.
+
+None is an Arduino library for an nRF52, and none does what `lib/ads1299` exists to do: wait for VCAP1, keep a
+tSDECODE gap after every register byte, and read back every register it writes.
+
+### The e-ink panel: no upstream class
+
+Checked against GxEPD2 master 1.6.9, seven releases past the pinned 1.6.2, by listing `src/epd4c`. Its four-colour
+classes are 154c_GDEM0154F51H, 213c_GDEY0213F51, 266c_GDEY0266F51H, 290c_GDEY029F51H, 300c, 350c_GDEM035F51,
+397c_GDEM0397F81, 420c_GDEY0420F51, 437c, 579c_GDEY0579F51, 750c_GDEM075F52 and 1160c_GDEY116F51. The 2.9 inch one,
+`GxEPD2_290c_GDEY029F51H`, is a 168x384 panel on a JD79667, so the resized 213c remains the right base for a 128x296
+JD79661-family panel. An Arduino forum thread from February 2025 reached the same conclusion. Worth revisiting if
+GxEPD2 adds `GxEPD2_290c_GDEY029F51` without the `H`.
+
+### Servos on nRF pins: `HardwarePWM`, not `Servo` (2026-12-14)
+
+The wing fans are on `P0.02` / `P0.03` (J18 pins 9 and 10). `lib/pin_servo` is a thin layer over the Adafruit nRF52
+core's `HardwarePWM`: one PWM module per fan, the /16 prescaler and a top of 20000, so 50 Hz in 1 us steps (U22 has
+4.9 us).
+
+**Why not the core's `Servo` library.** It was the first version, and the 2026-12-14 review found it unsafe for two
+servos at once. `Servo::attach()` puts every servo on one module, and `HardwarePWM::addPin()` / `removePin()` on a
+running module disable it, zero that channel's word (a constant high), and restart it. Each fan stage starts the two
+fans 30 ms apart, so it would have held the second fan's signal high for up to a frame (an over-long pulse, past its
+end into the cam slot's hard stop) and cut the first fan's pulse short. So each fan has its own module, its pin goes
+on in `begin()` while that module is still disabled, and it never comes off.
+
+Also ours: **the angle map**, 500..2400 us (`SERVO_MIN_US` / `SERVO_MAX_US`), the same as U22's, so an angle is the same
+pulse on either driver; and **the off state**. Limp after a move writes a word of 0 (low from the next period, so the
+last pulse is never cut short) and leaves the module running. The hard kill, a brownout reinit and a dead rail disable
+the module at once and the pin falls back to its GPIO latch, which is low: a high pin into a servo whose rail is down
+feeds it through its signal wire.

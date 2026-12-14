@@ -1,10 +1,26 @@
-// The bench console. Bring-up only: see console.h, and platformio.ini's two environments.
+// The bench console (debug build only - see console.h for why it exists and how the two builds differ).
 //
-// Every command here is a way to exercise one part of the board by hand - the supply, the
-// front end, the IMU, the PCA9685, the panel - plus the reading itself end to end. The
-// rules they have to respect are not restated here: each command asks power.cpp,
-// actuators.cpp or crown_state.h and is refused if the answer is no, which is the same path the
-// application takes.
+// HOW A LINE IS HANDLED. console_tick() runs every loop pass. read_port() collects characters from
+// USB until a newline, then handle_line() splits off the first word and calls the matching cmd_*()
+// function with the rest of the line as its argument. Each command prints its result with LOG().
+// The rules commands must obey are not restated here: each one asks power.cpp, actuators.cpp or
+// crown_state.h and is refused if the answer is no - the same path the reading takes.
+//
+// THE COMMANDS, by part of the crown (type `?` on the board for the full list):
+//   supply / power   v, cal, act, oe, reboot, dfu, ver, id     cmd_supply, cmd_cal, cmd_dfu
+//   EEG front end    reg, self, stream, noise, spec, raw,      cmd_registers, cmd_self_test, cmd_stream,
+//                    loff, bias                                cmd_noise, cmd_spectrum, cmd_raw,
+//                                                              cmd_lead_off, cmd_bias
+//   IMU              imu                                       cmd_imu
+//   servos           wing, wings, eye, jog, sweep,             cmd_move, cmd_wings, cmd_eye, cmd_jog,
+//                    eye assemble                              cmd_sweep, start_sweep / sweep_tick
+//   stones           stone                                     cmd_stone
+//   panel            card, epd probe, epd swap                 cmd_card, cmd_epd_probe, cmd_epd_swap
+//   cards            deal, why card|claim                      cmd_deal, cmd_why(arg)
+//   the reading      read, seal, stop, status, why, blinks     request_reading_start/stop (main.cpp),
+//                                                              cmd_status, cmd_why(), cmd_blinks
+//
+// Bench equipment only: nothing in this file runs on the worn crown.
 
 #include "console/console.h"
 
@@ -26,10 +42,11 @@
 namespace {
 
 char g_card_label[64] = "BC-EYE";
+// ================================================================ help, and the bring-up card
+
 // The bring-up card: what is on the board and what answered. Not the deck - that is
-// cards_display.h, drawn from a few hundred packed primitives rather than stored as
-// images. Only the console calls either of these so far, so the worn build still has
-// nothing that shows a card: that arrives with the reveal state.
+// display/card_display.h, drawn from a few hundred packed primitives rather than stored as
+// images. Only `card` calls this.
 void draw_bringup_card() {
   Adafruit_GFX &gfx = epd_gfx();
   gfx.fillScreen(GxEPD_WHITE);
@@ -61,6 +78,7 @@ uint8_t g_line_len = 0;
 const char *const ADS_NAME[ADS_CHANNELS] = {"AF7",   "AF8",   "TP9",  "TP10",
                                             "LOR_L", "LOR_R", "GAZE", "CH8"};
 
+// Purpose: print every command.  Inputs: none.  Outputs: the help text.
 void print_help() {
   LOG_TEXT(
       "\ncommands\n"
@@ -115,6 +133,10 @@ void print_help() {
       "  ?                 this\n\n");
 }
 
+// ===================================================================== supply and power
+
+// Purpose: `v` - the supply's state.  Inputs: none.
+// Outputs: prints V5, ACT_EN, OE, the fault latch, and the lowest V5 since the last `v`.
 void cmd_supply() {
   LOG("V5 %lu mV | ACT_EN %s | OE %s | allowed %s | idle cutout %s | fault %s",
       (unsigned long)power_v5_mv_filtered(), power_actuators_enabled() ? "high" : "low",
@@ -128,6 +150,8 @@ void cmd_supply() {
   }
 }
 
+// Purpose: `cal <mV>` - calibrate the V5 divider against a meter.  Inputs: the V5 you measured, in mV.
+// Outputs: prints the VBUS_SENSE_CAL_PPT value to put in config.h. Changes nothing itself.
 void cmd_cal(const char *arg) {
   const long measured = atol(arg);
   if (measured < 3000 || measured > 6000) {
@@ -145,12 +169,17 @@ void cmd_cal(const char *arg) {
       (unsigned long)reported, measured, suggested);
 }
 
+// ======================================================================== the EEG front end
+
+// Purpose: `reg` - dump the ADS1299's registers 0x00-0x17.  Inputs: none.  Outputs: one line each.
 void cmd_registers() {
   for (uint8_t reg = 0; reg <= 0x17; reg++) {
     LOG_RAW("  0x%02X = 0x%02X\n", reg, ads_read_register(reg));
   }
 }
 
+// Purpose: `self` - the ADS1299's own supply and test-signal checks.  Inputs: none.
+// Outputs: prints the measured rails with PASS / OUT OF BAND, and the test-signal result.
 void cmd_self_test() {
   float ch1_mv = 0, ch3_mv = 0;
   AdsResult result = ads_self_test_rails(&ch1_mv, &ch3_mv);
@@ -176,6 +205,8 @@ void cmd_self_test() {
       ads_result_name(result));
 }
 
+// Purpose: `stream [secs]` - stream the live channels and print each one's RMS per second.
+// Inputs: seconds (default 5).  Outputs: one line per second. Refused while the actuators are on.
 void cmd_stream(const char *arg) {
   const long seconds = arg[0] ? atol(arg) : 5;
   if (!g_found.ads) {
@@ -269,6 +300,7 @@ void cmd_stream(const char *arg) {
 // are quoted at, so the number is comparable to theirs. `noise 4` measures the montage's
 // own gain instead. Mean-removed, because the DC offset of a shorted input is not noise.
 // hardware/electronics/external-designs-review.md, "Noise floor on the real supply".
+// Inputs: `noise [gain]` (default 24).  Outputs: each live channel's shorted-input noise, in uV RMS.
 void cmd_noise(const char *arg) {
   if (!g_found.ads) {
     LOG("noise: no ADS1299");
@@ -362,6 +394,7 @@ static float g_spec_buf[SPEC_MAX_SECONDS * ADS_SAMPLE_RATE_HZ];
 //
 // Uses dsp::welch_psd, the same Hann window, overlap and scaling as the laptop pipeline in
 // software/crown/processing/bands.py, so the numbers are comparable to what that produces.
+// Inputs: channel (1-8) and seconds.  Outputs: offset, RMS, and mains vs 1-45 Hz power, printed.
 void cmd_spectrum(const char *arg) {
   if (!g_found.ads) {
     LOG("spec: no ADS1299");
@@ -450,6 +483,7 @@ void cmd_spectrum(const char *arg) {
 // regardless of USB scheduling jitter, and the raw count rather than microvolts so the
 // formatting stays cheap enough not to cost frames. The trailer reports missed frames: a
 // non-zero count means this printing could not keep up and the series has gaps.
+// Inputs: seconds, and a channel.  Outputs: CSV `t_us,count` lines, then a missed-frame trailer.
 void cmd_raw(const char *arg) {
   if (!g_found.ads) {
     LOG("raw: no ADS1299");
@@ -542,6 +576,7 @@ void cmd_raw(const char *arg) {
 // `bias` shows the tap set, `bias <hex>` replaces it, `bias bounce` cycles PD_BIAS. The
 // right set depends on which electrodes are actually worn, not on the board, which is why
 // this is a command and not only a table constant. See README.md, "The bias supervisor".
+// Inputs: nothing, a hex channel mask, or `bounce`.  Outputs: the bias tap set, printed or changed.
 void cmd_bias(const char *arg) {
   if (!g_found.ads) {
     LOG("bias: no ADS1299");
@@ -600,6 +635,8 @@ void cmd_bias(const char *arg) {
       (double)(frac * 100.0f), half, verdict);
 }
 
+// Purpose: `loff` - electrode contact (impedance) check by lead-off current injection.
+// Inputs: none.  Outputs: a verdict per electrode. Refused while the actuators are on.
 void cmd_lead_off() {
   if (power_actuators_enabled()) {
     LOG("loff: actuators are on - the impedance step runs with them off");
@@ -692,6 +729,10 @@ void cmd_lead_off() {
   LOG("loff: injection cleared on both registers");
 }
 
+// ================================================================================ the IMU
+
+// Purpose: `imu` - one IMU sample.  Inputs: none.
+// Outputs: prints acceleration in g, how far from still (movement, g) and the INT1 pin level.
 void cmd_imu() {
   ImuSample sample;
   if (!imu_read(&sample)) {
@@ -702,6 +743,11 @@ void cmd_imu() {
       sample.az_g, imu_movement_g(sample), digitalRead(PIN_ACC_INT1) ? "high" : "low");
 }
 
+// ============================================================================== the servos
+
+// Purpose: `wing a [b c d]` / `eye a [b c d]` - move a group's servos to raw angles, in plug order.
+// Inputs: the group, and up to four angles in degrees.  Outputs: the servos move (clamped to their
+// limits by actuators.cpp), or a refusal is printed. Needs `act on` first.
 void cmd_move(ActGroup group, const char *args) {
   int16_t angles[4] = {90, 90, 90, 90};
   uint8_t count = 0;                        // only the servos given an angle move
@@ -726,7 +772,9 @@ void cmd_move(ActGroup group, const char *args) {
   LOG("move: %s started", actuators_group_name(group));
 }
 
-// The eye as worn: docs/eye-orientation.md. Roles, signs and limits are config.h's; this only prints and asks.
+// Purpose: `eye roles` - print each eye servo's role, plug, centre, sign and limits, and the poses.
+// Inputs: none.  Outputs: printed only; nothing moves. The eye as worn: README.md, "The third eye as worn".
+// Roles, signs and limits are config.h's; this only prints and asks.
 void cmd_eye_roles() {
   static const uint8_t J22_PIN[4] = {7, 8, 10, 12};  // EYE_1..4
   LOG("eye: mounted turned 90 deg, motors up. Worn + = look to the wearer's right, tilt up, lid opens");
@@ -750,6 +798,9 @@ void cmd_eye_roles() {
       actuators_eye_command(EYE_LOOK, EYE_REVEAL_LOOK_DEG));
 }
 
+// Purpose: `eye ...` - drive the third eye by what it does as worn.
+// Inputs: `roles`, raw angles, `look <-1..1>` (-1 = wearer's left), `centre`, `open` or `shut`.
+// Outputs: the eye moves (or a refusal is printed). Needs `act on` first.
 void cmd_eye(const char *args) {
   if (!strcmp(args, "roles")) {
     cmd_eye_roles();
@@ -806,6 +857,7 @@ void cmd_eye(const char *args) {
   }
 }
 
+// Blocks until the current servo move finishes, keeping the supply guard running meanwhile.
 void wait_for_motion() {
   while (actuators_motion_in_progress()) {
     actuators_tick();
@@ -814,6 +866,8 @@ void wait_for_motion() {
   }
 }
 
+// Purpose: `wings limits` - print each wing servo's end angles and hard limits.
+// Inputs: none.  Outputs: printed only.
 void cmd_wing_limits() {
   static const struct {
     uint8_t channel;
@@ -839,7 +893,7 @@ void cmd_wing_limits() {
 }
 
 // `wings rest` and `wings assemble`: the closing order from any pose (as boot homing does), so a built wing
-// never swings with its fan open. docs/wings-assembly.md.
+// never swings with its fan open. README.md, "Wings: angles, limits and assembly".
 void wings_to_rest(bool hold) {
   const WingStage order[] = {WINGS_FAN_FOLD, WINGS_SWING_OUT};
   for (WingStage stage : order) {
@@ -857,6 +911,9 @@ void wings_to_rest(bool hold) {
   }
 }
 
+// Purpose: `wings ...` - drive both wings through their named stages.
+// Inputs: `in`, `spread`, `fold`, `out`, `rest`, `assemble` (rest, then held stiff), `release` or `limits`.
+// Outputs: the wings move (or a refusal is printed). Needs `act on` first, except `limits` and `release`.
 void cmd_wings(const char *args) {
   if (!strcmp(args, "limits")) {
     cmd_wing_limits();
@@ -998,6 +1055,8 @@ void sweep_tick() {
   g_sweep_next_ms = millis() + SWEEP_STEP_MS;
 }
 
+// Purpose: `sweep wings|eye|all|off` - start or stop a continuous sweep.  Inputs: the group, or `off`.
+// Outputs: starts or stops the sweep; sweep_tick() does the moving.
 void cmd_sweep(const char *args) {
   if (!strcmp(args, "off")) stop_sweep();
   else if (!strcmp(args, "wings")) start_sweep(SWEEP_WINGS);
@@ -1006,6 +1065,11 @@ void cmd_sweep(const char *args) {
   else LOG("sweep: wings | eye | all | off");
 }
 
+// ============================================================================== the stones
+
+// Purpose: `stone <1-4> on|off` - light or darken one stone.
+// Inputs: 1 wands, 2 cups, 3 swords, 4 pentacles, then on or off.  Outputs: the stone, or a refusal
+// saying why (ACT_EN, OE, state).
 void cmd_stone(const char *args) {
   const int which = atoi(args);
   const bool on = strstr(args, "on") != nullptr;
@@ -1023,13 +1087,16 @@ void cmd_stone(const char *args) {
   LOG("stone %d %s", which, on ? "on" : "off");
 }
 
+// =============================================================================== the panel
+
 // `epd probe` - is a panel there at all, without drawing anything (2026-12-14: `card` returned in 222 ms on the
 // real board, and the panel is sealed in). Bit-banged on the panel's own pins with SPIM1 released:
 //   1. BUSY with the nRF's weak pull-down, then pull-up: a line nobody drives follows the pull.
 //   2. RST released and pulsed: a powered controller moves BUSY while it starts.
 //   3. Registers read back over the bidirectional SDA line (4-wire, DC high for data). The rig's panel, the same
 //      JD7966x module, answered 0x70 with 83 02 01 (crown_test/src/config.h); 0x2E reads FF on that chip.
-// Ends with RST low again (the panel off), as every refresh does. docs/flashing.md has nothing to do with it.
+// Ends with RST low again (the panel off), as every refresh does.
+// Inputs: `swap` to exchange clock and data.  Outputs: printed pin levels and register bytes.
 namespace {
 
 // The two clocked pins, swappable: `epd probe swap` runs with clock and data exchanged, in case the cable crosses
@@ -1164,6 +1231,7 @@ void cmd_epd_probe(bool swap) {
 
 // `epd swap on|off` - the panel's clock and data exchanged on the real SPI, for every refresh after it (until a
 // reboot). For a cable that crosses J5 pins 3 and 4 (2026-12-14, the panel sealed in). Bench only.
+// Inputs: on or off.  Outputs: panel_spi's pins are reassigned (display/card_display.cpp owns panel_spi).
 void cmd_epd_swap(bool on) {
   panel_spi.end();
   if (on) {
@@ -1178,7 +1246,8 @@ void cmd_epd_swap(bool on) {
 // The 1200-baud touch reset the board straight back into this application every time, so PlatformIO's upload
 // never reached the bootloader and the only way in was a double tap of J18 pin 5 to pin 6. This asks for the
 // bootloader the same way the touch should, with the core's enterUf2Dfu() (GPREGRET = 0x57, then a soft reset),
-// after bringing the actuators down in order. docs/flashing.md.
+// after bringing the actuators down in order. README.md, "Flashing".
+// Inputs: none.  Outputs: the board restarts into the bootloader; the console port disappears.
 void cmd_dfu() {
   if (actuators_motion_in_progress()) {
     LOG("dfu: something is moving - try again once it stops");
@@ -1196,6 +1265,7 @@ void cmd_dfu() {
 
 // `jog <servo> <deg>` / `jog off` / `jog list` - the bench jog (actuators_jog, tools/jog.py). One servo held at a raw
 // angle, NOT clamped to its limits, for finding a mechanism's real ends by eye.
+// Inputs: a servo name and an angle, `off` or `list`.  Outputs: that servo moves and holds. Only in IDLE.
 void cmd_jog(const char *args) {
   if (!strcmp(args, "off")) {
     actuators_jog_off();
@@ -1227,6 +1297,8 @@ void cmd_jog(const char *args) {
   actuators_jog(ch, (int16_t)deg, g_state);
 }
 
+// Purpose: `card [label]` - draw the bring-up card (what answered at boot) on the panel.
+// Inputs: an optional label to print on it.  Outputs: a full refresh, about 33 s. Waits for motion first.
 void cmd_card(const char *arg) {
   if (arg[0]) {
     strncpy(g_card_label, arg, sizeof(g_card_label) - 1);
@@ -1245,6 +1317,8 @@ void cmd_card(const char *arg) {
     LOG("card: refresh did not happen");
   }
 }
+
+// ================================================================================ the cards
 
 // The real deck. `deal` with no argument draws the Fool; otherwise a major by number,
 // or a suit and a rank - "deal cups 7", "deal 16", "deal swords king".
@@ -1270,7 +1344,8 @@ bool parse_rank(const char *s, uint8_t &out) {
 
 void draw_deal() { cards_draw(epd_gfx(), g_deal, g_deal_colour); }
 
-// The last reading's own card, and the measurement behind it. Both cost a refresh.
+// Purpose: `why card` / `why claim` - put the last reading's card, or its claim screen, on the panel.
+// Inputs: `card` or `claim`.  Outputs: a full refresh, about 33 s.
 void cmd_why(const char *arg) {
   const dsp::Reading *r = reading_card();
   if (!r) {
@@ -1288,6 +1363,8 @@ void cmd_why(const char *arg) {
   }
 }
 
+// Purpose: `deal [major] | [suit rank] [mono]` - draw any card of the deck on the panel.
+// Inputs: nothing (the Fool), a major's number, or a suit and a rank.  Outputs: a full refresh, about 33 s.
 void cmd_deal(const char *arg) {
   char buf[64];
   strncpy(buf, arg, sizeof(buf) - 1);
@@ -1345,6 +1422,13 @@ void cmd_deal(const char *arg) {
   }
 }
 
+// ============================================================================ the reading
+
+// `read`, `seal` and `stop` are handled in handle_line(): they only ask main.cpp's state machine
+// (request_reading_start / reading_request_seal / request_reading_stop).
+
+// Purpose: `status` - where the reading is.  Inputs: none.
+// Outputs: the state, time, clean windows, contact quality, missed samples, and the last window per channel.
 void cmd_status() {
   const ReadingStatus &st = reading_status();
   LOG("session: %s | %.1f s elapsed%s | clean %u of %u | contact share %.0f%% | "
@@ -1379,6 +1463,8 @@ void cmd_status() {
   }
 }
 
+// Purpose: `blinks` - what the blink detector has seen.  Inputs: none.
+// Outputs: blink and double-blink counts, the rate, the threshold, and what it rejected and why.
 void cmd_blinks() {
   const dsp::BlinkStream *stream = reading_blinks();
   if (stream == nullptr) {
@@ -1415,6 +1501,9 @@ void cmd_blinks() {
   }
 }
 
+// Purpose: `why` (no argument) - the last card, its scores, and the measurement behind it.
+// Inputs: none.  Outputs: printed only.
+// NOTE: handle_line() sends every `why` to cmd_why(arg) first, so this one is never reached.
 void cmd_why() {
   const dsp::Reading *card = reading_card();
   const dsp::StateFeatures *f = reading_features();
@@ -1446,6 +1535,10 @@ void cmd_why() {
   }
 }
 
+// ============================================================================ the dispatcher
+
+// Purpose: run one typed command.  Inputs: the line, without its newline (modified in place: the
+// first space becomes the end of the command word).  Outputs: whatever that command does.
 void handle_line(char *line) {
   char *arg = strchr(line, ' ');
   if (arg) {
@@ -1525,6 +1618,8 @@ void handle_line(char *line) {
   else if (line[0]) LOG("unknown: %s (try ?)", line);
 }
 
+// Purpose: collect characters from USB into g_line, and hand each complete line to handle_line().
+// Inputs: none (reads Serial).  Outputs: none. Characters past the buffer's end are dropped.
 void read_port() {
   while (Serial.available()) {
     const char c = (char)Serial.read();

@@ -1,3 +1,37 @@
+// How a reading works, from the inside. The public API and the state diagram are in reading.h.
+//
+// SHAPE. main.cpp's state machine calls a pair of functions for each state of a reading:
+// reading_enter_X() once on the way in (reset counters, start a clock, point the IMU at the
+// right accumulator), then reading_X_step() once per loop pass until it returns STEP_DONE or
+// STEP_FAILED. Nothing here blocks for long or changes g_state - it only reads it.
+//
+// INPUTS.
+//   - ADS1299 frames: the DRDY interrupt queues 250 samples a second (sensors/eeg). pump() drains
+//     that queue, converts the montage's channels to microvolts and pushes them into crown_dsp's
+//     Pipeline, which hands back a Window (band powers + contact quality) four times a second.
+//   - The IMU (sensors/imu): sampled by sample_imu() at IMU_SAMPLE_INTERVAL_MS. Its movement
+//     goes into a Motion accumulator (how still the wearer held), its gyro into the blink detector.
+//   - Seal requests: reading_request_seal(), from a double blink (pump()) or the console's `seal`.
+//
+// PROCESS. collect() = sample_imu() + pump() + time the state. pump() sends each finished window
+// to whichever state is current:
+//   CONTACT   on_window_contact(): a rolling list of "was this window usable?"; contact has
+//             settled when enough of the last DSP_QUALITY_SETTLE_S are clean (contact_settled()).
+//   BASELINE  on_window_baseline(): crown_dsp's BaselineCollector learns the wearer's own resting
+//             band powers; finalize() gives g_baseline.
+//   READING   on_window_measure(): the FeatureAccumulator measures each band against that
+//             baseline. It seals on the timer (DSP_READING_SECONDS) or on an accepted seal request.
+//   REVEAL    reading_enter_reveal() finalizes the features and asks dsp::choose_card() for a card;
+//             reading_reveal_step() then walks RevealStep one action at a time: rail up and stones,
+//             wings in, fans out, eye open, card on the panel, dwell, fold, rail down, claim screen.
+//
+// OUTPUTS. A StepResult for main.cpp; the chosen card (g_card) on the e-ink panel and then the
+// claim (what the bands did, in dB); the stone for the card's suit, the wings and the eye during
+// the reveal; LOG lines for the console; ReadingStatus for `status`.
+//
+// FAILING. fail() is the one exit for a reading that cannot finish: it logs why, stops the EEG
+// stream and calls go_quiet(), which stops motion, then outputs, then the actuator rail, in that
+// order. reading_stop() is the same thing called from outside (console `stop`, a supply fault).
 #include "reading/reading.h"
 
 #include <Arduino.h>
@@ -15,26 +49,31 @@
 
 namespace {
 
+// ------------------------------------------------------------------------- session data
+//
+// One session's worth of crown_dsp objects and counters. All of it is reset by
+// reading_enter_contact(), so each reading starts from nothing.
+
 // Which stone lights for each suit, in crown_dsp's suit order (cups, swords, pentacles,
 // wands - the order card_display.cpp checks against deck.json).
 const StoneId SUIT_STONE[dsp::SUIT_COUNT] = {STONE_CUPS, STONE_SWORDS, STONE_PENTACLES, STONE_WANDS};
 
-dsp::Pipeline g_pipeline;
-dsp::BlinkStream g_blinks;
-dsp::DoubleBlinkTracker g_doubles;
+dsp::Pipeline g_pipeline;              // samples in, windows of band powers out
+dsp::BlinkStream g_blinks;             // finds single blinks (the seal gesture's input)
+dsp::DoubleBlinkTracker g_doubles;     // pairs blinks into the deliberate double blink
 bool g_blinks_ready = false;
-dsp::BaselineCollector g_collector;
-dsp::BaselineStats g_baseline;
-dsp::FeatureAccumulator g_accumulator;
-dsp::StateFeatures g_features;
-dsp::Reading g_card;
-dsp::Window g_window;
+dsp::BaselineCollector g_collector;    // BASELINE: gathers windows...
+dsp::BaselineStats g_baseline;         // ...into the wearer's own resting band powers
+dsp::FeatureAccumulator g_accumulator; // READING: each window against that baseline...
+dsp::StateFeatures g_features;         // ...summed into what the card is chosen from
+dsp::Reading g_card;                   // the chosen card, its name and explanation
+dsp::Window g_window;                  // the most recent window, for the console
 dsp::Event g_events[8];
 bool g_have_window = false;
 
 ReadingStatus g_status;
-bool g_ready = false;
-uint32_t g_state_started_ms = 0;
+bool g_ready = false;              // reading_begin() succeeded
+uint32_t g_state_started_ms = 0;  // when the current state was entered
 const char *g_seal_source = nullptr;  // who asked for the seal; null until someone does
 bool g_said_too_early = false;  // the hint is worth saying once a reading, not per blink
 
@@ -66,12 +105,15 @@ Motion g_motion_reading;
 Motion *g_motion_target = nullptr;
 uint32_t g_imu_last_ms = 0;
 
+// Purpose: empty a Motion accumulator.  Inputs: the accumulator.  Outputs: it, zeroed.
 void motion_reset(Motion &m) {
   m.sum = 0.0;
   m.sumsq = 0.0;
   m.n = 0;
 }
 
+// Purpose: how much the wearer moved over a stretch.
+// Inputs: an accumulator.  Outputs: RMS movement in g; 0 with fewer than 4 samples.
 float motion_rms(const Motion &m) {
   if (m.n < 4) {
     return 0.0f;
@@ -84,6 +126,9 @@ float motion_rms(const Motion &m) {
   return (float)sqrt(var);
 }
 
+// Purpose: take one IMU sample if one is due, and feed it to the movement and blink measures.
+// Inputs: the IMU, the millisecond clock.  Outputs: g_motion_target and the blink detector's gyro.
+//
 // Read whenever a reading is running, not only when a stretch is being measured: the
 // blink detector wants the gyro from the first sample it judges, and the contact state is
 // where the blink rate is worth watching. Only the accumulation is state-dependent.
@@ -114,6 +159,9 @@ void sample_imu() {
 }
 
 // -- the reveal's own steps -----------------------------------------------------------
+//
+// REVEAL is one CrownState, but inside it the mechanism moves one thing at a time. These are
+// those sub-steps, in order; reading_reveal_step() runs one per call.
 enum RevealStep : uint8_t {
   REVEAL_POWER = 0,
   REVEAL_WINGS,
@@ -131,8 +179,12 @@ bool g_mechanism_live = false;
 
 // ------------------------------------------------------------------------------ helpers
 
+// Purpose: seconds since the current state was entered.  Inputs: none.  Outputs: seconds.
 float state_elapsed_s() { return (float)(millis() - g_state_started_ms) / 1000.0f; }
 
+// Purpose: bring every actuator down safely.  Inputs: none.  Outputs: stones off, servos limp,
+//          PCA9685 outputs off, the actuator rail off. Blocks until any move in progress finishes.
+//
 // Everything off, in the order the rules require: motion stops first, then the outputs,
 // then the rail. Dropping ACT_EN while a servo is moving is the one case U21's component
 // values do not cover.
@@ -148,10 +200,12 @@ void go_quiet() {
   g_mechanism_live = false;
 }
 
+// Purpose: start timing a new state.  Inputs: none.  Outputs: g_state_started_ms.
 // Each state times itself from the moment it was entered.
 void restart_state_clock() { g_state_started_ms = millis(); }
 
-// The one way a reading ends early: say why, stop measuring, bring everything down.
+// Purpose: the one way a reading ends early: say why, stop measuring, bring everything down.
+// Inputs: the reason, in words.  Outputs: g_status.failure; the EEG stream stopped; quiet.
 // Returns STEP_FAILED so a step can end with `return fail("...")`.
 StepResult fail(const char *why) {
   LOG("reading: failed - %s", why);
@@ -164,6 +218,9 @@ StepResult fail(const char *why) {
   return STEP_FAILED;
 }
 
+// Purpose: remember whether one more CONTACT window was usable, and update the clean share.
+// Inputs: the window's end time (s) and whether it was usable.
+// Outputs: g_recent (only the last DSP_QUALITY_SETTLE_S kept) and g_status.clean_share.
 void recent_push(float t, bool usable) {
   if (g_recent_count == RECENT_MAX) {
     g_recent_head = (uint8_t)((g_recent_head + 1u) % RECENT_MAX);
@@ -191,6 +248,9 @@ void recent_push(float t, bool usable) {
   g_status.clean_share = g_recent_count ? (float)good / (float)g_recent_count : 0.0f;
 }
 
+// Purpose: has contact been good for long enough to start the baseline?
+// Inputs: g_recent, and the front end's own settling timer.
+// Outputs: true once DSP_QUALITY_SETTLE_S of windows are mostly clean and the ADS1299 has settled.
 bool contact_settled() {
   if (g_recent_count == 0) {
     return false;
@@ -209,12 +269,19 @@ bool contact_settled() {
 
 // ------------------------------------------------------------------------ the card panel
 
-// The card itself, drawn by crown_cards from software/crown/cards/deck.json's map. White line
-// on black, filling the panel: a 128 x 296 card on a 128 x 296 surface.
+// Purpose: draw the chosen card on the panel's buffer. Passed to epd_show() as its draw callback.
+// Inputs: g_card.  Outputs: the panel's frame buffer (epd_show() then refreshes it).
+//
+// The card itself, drawn by crown_cards; card_spec_of() (display/card_display.cpp) turns
+// crown_dsp's card into crown_cards' drawing. White line on black, filling the panel: a
+// 128 x 296 card on a 128 x 296 surface.
 void draw_card() {
   cards_draw(epd_gfx(), card_spec_of(g_card.card), true);
 }
 
+// Purpose: draw the claim screen. Passed to epd_show() as its draw callback.
+// Inputs: g_card (name, explanation) and g_features (the dB summary).  Outputs: the frame buffer.
+//
 // What the reading actually measured, in plain dB.
 //
 // This is not decoration and it is not the card: it is the only thing the crown can
@@ -267,7 +334,12 @@ void draw_claim() {
 }
 
 // --------------------------------------------------------------------------- the states
+//
+// What each measuring state does with one finished window. pump() picks one by g_state.
 
+// Purpose: CONTACT - is this window usable? Every channel must be GOOD or FAIR, and the
+//          window accepted by the artefact checks.
+// Inputs: one window.  Outputs: one entry in the rolling contact list (recent_push()).
 void on_window_contact(const dsp::Window &w) {
   bool usable = w.accepted;
   for (uint8_t c = 0; c < w.channels && usable; c++) {
@@ -279,18 +351,26 @@ void on_window_contact(const dsp::Window &w) {
   recent_push(w.t_end, usable);
 }
 
+// Purpose: BASELINE - add the window to the baseline.  Inputs: one window.
+// Outputs: g_collector, and the window counts in g_status.
 void on_window_baseline(const dsp::Window &w) {
   g_collector.add(w);
   g_status.clean_windows = g_collector.accepted();
   g_status.total_windows++;
 }
 
+// Purpose: READING - measure the window against the baseline.  Inputs: one window.
+// Outputs: g_accumulator, and the window counts in g_status.
 void on_window_measure(const dsp::Window &w) {
   g_accumulator.add(w);
   g_status.clean_windows = g_accumulator.accepted();
   g_status.total_windows = (uint16_t)(g_accumulator.accepted() + g_accumulator.rejected());
 }
 
+// Purpose: move everything the front end has sampled into the DSP.
+// Inputs: the ADS1299's frame queue.  Outputs: the pipeline and blink detector fed, any
+//          finished windows handed on, a seal requested on a double blink, g_status updated.
+//
 // Drains the DRDY queue into the pipeline, then computes whatever windows that completed
 // and hands each to the current state's on_window_*().
 void pump() {
@@ -311,7 +391,8 @@ void pump() {
     // channel. Its electrode, the left mastoid, is the reference, so CH1 is already
     // AF7-TP9 and the detector's TP9 input is zero by construction. README.md, "The
     // reference is the left mastoid". On a reduced montage the seal is simply off and the
-    // reading seals on config.yaml's seal_timeout_s instead.
+    // reading seals on config.yaml's seal_timeout_s instead. With EEG_MONTAGE_N = 2, as
+    // config.h ships, this line never runs: no blinks are found and nothing seals early.
     if (g_blinks_ready && EEG_MONTAGE_N == 3) {
       g_blinks.push(sample[0], sample[1], 0.0f, sample[2]);
     }
@@ -356,8 +437,9 @@ void pump() {
   }
 }
 
-// Everything the three measuring states do on every pass before judging their own
-// state: read the IMU, take in the EEG, and time the state.
+// Purpose: the work all three measuring states share on every pass, before each judges
+//          whether it is finished.  Inputs: the IMU and the EEG.  Outputs: as sample_imu()
+//          and pump(), and g_status.elapsed_s.
 void collect() {
   sample_imu();
   pump();
@@ -367,6 +449,9 @@ void collect() {
 }  // namespace
 
 // ============================================================================ public API
+//
+// Each of these is described (purpose, inputs, outputs) where it is declared, in reading.h;
+// the comments here only add how it does it.
 
 bool reading_begin() {
   g_blinks_ready = g_blinks.begin((float)ADS_SAMPLE_RATE_HZ);
@@ -391,6 +476,7 @@ bool reading_begin() {
 
 // ------------------------------------------------------------------------------ CONTACT
 
+// IDLE -> CONTACT: forget the last session, go quiet, start the EEG stream.
 bool reading_enter_contact() {
   if (!g_ready) {
     LOG("reading: not set up");
@@ -429,6 +515,7 @@ bool reading_enter_contact() {
   return true;
 }
 
+// CONTACT: DONE when contact_settled(), FAILED after DSP_QUALITY_TIMEOUT_S.
 StepResult reading_contact_step() {
   collect();
   g_status.remaining_s = DSP_QUALITY_TIMEOUT_S - g_status.elapsed_s;
@@ -447,6 +534,7 @@ StepResult reading_contact_step() {
 
 // ----------------------------------------------------------------------------- BASELINE
 
+// CONTACT -> BASELINE: an empty collector, and the IMU now measures baseline movement.
 void reading_enter_baseline() {
   g_collector.begin(4);
   g_status.clean_windows = 0;
@@ -456,6 +544,7 @@ void reading_enter_baseline() {
   restart_state_clock();
 }
 
+// BASELINE: DONE after DSP_BASELINE_SECONDS (or a full collector) if enough windows were clean.
 StepResult reading_baseline_step() {
   collect();
   g_status.remaining_s = DSP_BASELINE_SECONDS - g_status.elapsed_s;
@@ -479,6 +568,7 @@ StepResult reading_baseline_step() {
 
 // ------------------------------------------------------------------------------ READING
 
+// BASELINE -> READING: the accumulator starts from the baseline; the IMU measures the reading.
 void reading_enter_measure() {
   LOG("reading: now up to %.0f s, eyes closed, still. After %.0f s, open your eyes and "
       "double-blink to seal it; otherwise it seals on the timer.",
@@ -491,6 +581,7 @@ void reading_enter_measure() {
   restart_state_clock();
 }
 
+// READING: DONE once sealed - by the timer, or by a seal request accepted earlier.
 StepResult reading_measure_step() {
   collect();
   g_status.remaining_s = DSP_READING_SECONDS - g_status.elapsed_s;
@@ -506,6 +597,7 @@ StepResult reading_measure_step() {
   return STEP_DONE;
 }
 
+// Only records who asked; reading_measure_step() acts on it on its next pass.
 bool reading_request_seal(const char *source) {
   if (g_state != STATE_READING) {
     return false;
@@ -526,6 +618,7 @@ bool reading_request_seal(const char *source) {
 
 // ------------------------------------------------------------------------------- REVEAL
 
+// READING -> REVEAL: features from the accumulator, a card from dsp::choose_card(), logged.
 bool reading_enter_reveal() {
   g_features.valid = false;
   if (!g_accumulator.finalize(g_features, motion_rms(g_motion_reading),
@@ -552,6 +645,8 @@ bool reading_enter_reveal() {
   return true;
 }
 
+// REVEAL: one RevealStep per call.
+//
 // Each case does one thing and moves to the next once its motion has finished, so the
 // wings, the fans and the eye never move at the same time and nothing moves while the
 // panel refreshes.
@@ -599,7 +694,7 @@ StepResult reading_reveal_step() {
       break;
     case REVEAL_EYE:
       // Wings and eye never move in the same frame, so the eye waits for the wings.
-      // Open, looking EYE_REVEAL_LOOK_DEG (centred): docs/eye-orientation.md, "Poses".
+      // Open, looking EYE_REVEAL_LOOK_DEG (centred): README.md, "The third eye as worn", "Poses".
       if (moving) return STEP_RUNNING;
       actuators_eye_pose(actuators_eye_reveal_pose(), g_state);
       g_reveal_step = REVEAL_PANEL;
@@ -659,9 +754,12 @@ StepResult reading_reveal_step() {
 
 // -------------------------------------------------------------------------------- abort
 
+// From outside the state machine's steps: the console's `stop`, or main.cpp on a supply fault.
 void reading_stop(const char *why) { fail(why ? why : "stopped"); }
 
 // ------------------------------------------------------------------- for the console
+//
+// Read-only views of the session, for the console's `status` and friends.
 
 const ReadingStatus &reading_status() { return g_status; }
 const dsp::BaselineStats *reading_baseline() { return g_baseline.valid ? &g_baseline : nullptr; }

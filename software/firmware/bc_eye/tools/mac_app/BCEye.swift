@@ -11,7 +11,7 @@
 // Info.plist carries the paths to this checkout and its virtualenv under the keys
 // BCEyeProject and BCEyePython.
 //
-// See docs/flashing.md and docs/calibration.md.
+// See README.md, "Flashing" and README.md, "Calibration and the seat check".
 
 import AppKit
 import SwiftUI
@@ -647,7 +647,7 @@ struct ContentView: View {
             }
 
             // The crown came off and went back on: twenty seconds, no cues, and it says
-            // whether anything needs redoing. docs/seat-check.md.
+            // whether anything needs redoing. README.md, "Calibration and the seat check".
             HStack {
                 Button("Seat check (20 s)") {
                     runner.clear()

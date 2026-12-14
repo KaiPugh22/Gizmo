@@ -1,3 +1,4 @@
+// The panel's objects, and drawing a card onto it: see card_display.h for the steps.
 #include "display/card_display.h"
 
 #include <GxEPD2.h>
@@ -31,6 +32,8 @@ namespace {
 // card_display.h, ORIENTATION.
 const CardTurn g_turn = CARD_TURN_CW;
 
+// What plot() needs to know about the surface it is drawing on, passed through crown_cards'
+// user pointer.
 struct Target {
   Adafruit_GFX *gfx;
   const CardSpec *spec;
@@ -39,6 +42,8 @@ struct Target {
   int16_t w, h;
 };
 
+// Purpose: the panel colour for one of the card's inks. White for line work (or for
+// everything, with colour off); red or yellow for the accents crown_cards marks as such.
 uint16_t colour_for(const CardSpec &spec, CardInk ink, bool colour) {
   if (ink == CARD_INK_LINE || !colour) return GxEPD_WHITE;
   switch (card_ink_colour(spec, ink)) {
@@ -48,6 +53,8 @@ uint16_t colour_for(const CardSpec &spec, CardInk ink, bool colour) {
   }
 }
 
+// Purpose: crown_cards' pixel callback. Turns a card-space pixel onto the surface, drops it
+// if it falls outside, and draws it in its ink's colour.
 void plot(int16_t x, int16_t y, CardInk ink, void *user) {
   Target *t = static_cast<Target *>(user);
   int16_t gx = x, gy = y;

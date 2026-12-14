@@ -5,7 +5,7 @@
 // module afterwards. That is the point of the file: the core's own Servo library puts every servo on ONE
 // shared module and adds/removes pins on it while it runs, and HardwarePWM restarts the module on every such
 // change with the new channel's word at 0 (a constant-high output) - so starting or stopping one servo
-// glitches every other one on that module (review 2026-12-14, ../../docs/upstream-libraries.md).
+// glitches every other one on that module (review 2026-12-14, CREDITS.md, "Upstream libraries").
 //
 // The pulse: 1 MHz (the /16 prescaler), top 20000, so 50 Hz in 1 us steps.
 //

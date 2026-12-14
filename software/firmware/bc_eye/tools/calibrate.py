@@ -11,7 +11,7 @@ flash, but the firmware never used it.)
 
 When it has to be re-run: not every time the crown comes off. The closure thresholds
 are fitted over EVERY labelled capture on record, not the newest alone, and a set fitted
-that way holds on a seat it never saw - docs/seat-check.md has the held-out numbers.
+that way holds on a seat it never saw - README.md, "Calibration and the seat check" has the held-out numbers.
 After putting it back on, run tools/seat.py (twenty seconds, no cues). Run this when
 that says the seat is new, or after a hardware change, and the capture it records joins
 the rest.
@@ -402,7 +402,7 @@ def main():
 
     print("\n  4/4  fitting")
     # Every capture on record together, the one just recorded included: a set fitted on
-    # one capture does not survive the next seat. docs/seat-check.md.
+    # one capture does not survive the next seat. README.md, "Calibration and the seat check".
     pool = [] if "--newest-only" in flags else fitmod.eyecal_pool(since)
     if eyecal and pool and eyecal not in pool:
         pool.append(eyecal)

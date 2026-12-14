@@ -9,9 +9,15 @@
 #include "config.h"
 #include "mechanism/pca9685.h"
 
-// The PCA9685 itself is in pca9685.cpp, and the two servos on nRF pins (the fans) are lib/pin_servo. What is
-// left here is the part that is the crown's and not the parts': which channel is which limb, how many may
-// start at once, and when anything is allowed to move at all.
+// The mechanism's rules: which channel is which limb, the one clamp, how many servos may start at once, the
+// move timer, holds, the bench jog and the stones. actuators.h has the step-by-step of a move.
+//
+// The PCA9685 chip itself is in pca9685.cpp, and the two servos on nRF pins (the fans) are lib/pin_servo.
+// What is left here is the part that is the crown's and not the parts'. Every output goes through
+// out_pulse() / out_off(), which pick the right driver for the channel.
+//
+// File layout: private helpers, the limits and poses, start-up and the kill, moves (move_channels() is the
+// one place a move is checked, clamped and queued), actuators_tick(), release, stones, then the bench jog.
 
 namespace {
 
@@ -38,6 +44,8 @@ static_assert(sizeof(EYE_SERVOS) == EYE_ROLE_COUNT && sizeof(EYE_ROLE_PLUG) == E
                   sizeof(EYE_SIGN) == EYE_ROLE_COUNT,
               "one plug, centre and sign per eye role");
 
+// One servo start waiting for its turn in the stagger. A move fills g_pending; actuators_tick() fires each
+// entry when due_ms arrives.
 struct PendingStart {
   uint8_t channel;
   int16_t angle;  // already clamped; turned into U22 counts or a pin pulse when it fires
@@ -61,6 +69,7 @@ int16_t g_jog_channel = -1;
 uint32_t g_jog_ms = 0;
 constexpr uint32_t JOG_IDLE_RELEASE_MS = 20000;  // a forgotten jog goes limp on its own
 
+// Whether VACT is up, per the query power.cpp gave us (always true on the host checks).
 bool rail_up() { return g_rail_up == nullptr || g_rail_up(); }
 
 // Channels 16 and up are pin servos (actuators.h, SERVO_PIN_FIRST); the rest are U22's.
@@ -112,6 +121,7 @@ void span_of(int16_t a, int16_t past_a, int16_t b, int16_t past_b, int16_t *lo, 
   if (*hi > 180) *hi = 180;
 }
 
+// Declared here, defined below the public move functions: the one place a move is checked, clamped and queued.
 bool move_channels(ActGroup group, CrownState state, const uint8_t *channels, const int16_t *angles, uint8_t count);
 
 // Each eye role's limits in worn degrees from its centre (config.h): {most negative, most positive}.
@@ -125,7 +135,7 @@ void eye_worn_span(EyeRole role, int16_t *lo, int16_t *hi) {
 
 }  // namespace
 
-// docs/wings-assembly.md, "Angles and limits".
+// README.md, "Wings: angles, limits and assembly", "Angles and limits".
 bool actuators_wing_limits(uint8_t channel, int16_t *lo, int16_t *hi) {
   switch (channel) {
     case SERVO_WING_R:
@@ -158,7 +168,7 @@ int16_t actuators_wing_fan_spread_deg(uint8_t side) {
 
 bool actuators_wings_holding() { return g_wings_hold; }
 
-// docs/eye-orientation.md, "Roles" and "Limits".
+// README.md, "The third eye as worn", "Roles" and "Limits".
 uint8_t actuators_eye_channel(EyeRole role) {
   return EYE_SERVOS[EYE_ROLE_PLUG[role < EYE_ROLE_COUNT ? role : 0] - 1];
 }
@@ -347,6 +357,10 @@ bool actuators_move_channels(ActGroup group, CrownState state, const uint8_t *ch
 
 namespace {
 
+// The checks, in order: the state allows actuators; the outputs are on; U22 is alive; a jog is ended; the other
+// group is not moving; the count is 1-4; every eye channel really is an eye servo; no eye move while the wings
+// are held. Then the other group is released, each angle clamped, the starts queued with their stagger, and
+// the end-of-move time set. Returns false (and changes nothing) at the first check that fails.
 bool move_channels(ActGroup group, CrownState state, const uint8_t *channels, const int16_t *angles, uint8_t count) {
   if (!state_may_drive_actuators(state)) {
     LOG("actuators: refused a %s move in state %s", actuators_group_name(group),
@@ -410,8 +424,8 @@ bool move_channels(ActGroup group, CrownState state, const uint8_t *channels, co
     int16_t lo = 0, hi = 180;
     const bool wing = actuators_wing_limits(channels[i], &lo, &hi);
     if ((wing || actuators_eye_limits(channels[i], &lo, &hi)) && (angle < lo || angle > hi)) {
-      // The one clamp every wing and eye move passes: config.h's hard limits, docs/wings-assembly.md and
-      // docs/eye-orientation.md.
+      // The one clamp every wing and eye move passes: config.h's hard limits (README.md, "Wings: angles,
+      // limits and assembly" and "The third eye as worn").
       const int16_t held = angle < lo ? lo : hi;
       LOG("actuators: %s servo %u asked %d, held to its limit %d", wing ? "wing" : "eye", channels[i], angle, held);
       angle = held;
@@ -527,6 +541,7 @@ void actuators_stones_all_off() {
 
 namespace {
 
+// The names tools/jog.py and the console's `jog` use for each servo.
 struct JogName {
   const char *name;
   bool eye;

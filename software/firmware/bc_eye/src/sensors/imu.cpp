@@ -1,3 +1,4 @@
+// The IMU, through Adafruit's LSM6DS library: see imu.h.
 #include "sensors/imu.h"
 
 #include <Adafruit_LSM6DS3TRC.h>

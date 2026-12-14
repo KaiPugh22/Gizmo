@@ -1,4 +1,16 @@
-// Tunables for BC-EYE. Pins live in board_pins.h, which is generated.
+// Every tunable number for BC-EYE, in one place.
+//
+// How it is used: nothing here runs. Each section is a set of constants that one part of
+// the crown reads - the supply thresholds (power/), the servo and stone rules and the wing
+// and eye angles (mechanism/), the ADS1299 timings and montage (sensors/, reading/), the
+// panel timings (display/) and the reading's own schedule (main.cpp). Change a number here
+// and rebuild; no other file should need editing for a retune.
+//
+// What is NOT here:
+//   - Pin numbers: board_pins.h, generated from the PCB's gpio_alloc.json so the firmware
+//     always matches the board's wiring.
+//   - The reading's signal-processing thresholds: ../../config.yaml, shared with the laptop
+//     pipeline, which reaches the firmware as lib/crown_dsp/src/dsp_params.h.
 //
 // Several numbers here are marked BENCH. They are first guesses from the design notes and
 // the docs say outright to set them against the real board - an undebounced sag guard at
@@ -139,7 +151,8 @@ constexpr uint8_t eeg_mask_from(uint8_t i) {
 }
 constexpr uint8_t EEG_MONTAGE_MASK = eeg_mask_from(0);
 // Full montage, restore when all three are fitted. Row 2 (CH3) is skipped on purpose, and
-// the order matters: the double-blink seal in reading.cpp takes AF7, AF8, TP10.
+// the order matters: the double-blink seal in reading.cpp takes AF7, AF8, TP10. With N = 2
+// (as now) the seal is off and every reading ends on its timer.
 //   constexpr uint8_t EEG_MONTAGE_N = 3;
 //   constexpr uint8_t EEG_MONTAGE_ROWS[EEG_MONTAGE_N] = {0, 1, 3};
 //   constexpr const char *const EEG_MONTAGE_NAMES[EEG_MONTAGE_N] = {"AF7","AF8","TP10"};
@@ -164,11 +177,13 @@ constexpr float ADS_LOFF_SERIES_OHMS = 116700.0f;
 // over a stretch, so it needs samples spread through the stretch, not one at the end.
 constexpr uint32_t IMU_SAMPLE_INTERVAL_MS = 50;  // 20 Hz
 
-// The wings, each {right, left}. Every number here, where it comes from and how to trim it: docs/wings-assembly.md.
-// The model: hardware/cad/wings (README "How it moves", "Checks"; docs/servo-angles.md; check.json "overshoot").
+// The wings, each {right, left}. Every number here, where it comes from and how to trim it: README.md, "Wings:
+// angles, limits and assembly". The model: hardware/cad/wings (its README "How it moves", "Checks";
+// docs/servo-angles.md there; check.json "overshoot").
 // DIRECTION: on each wing the swing and the fan turn opposite ways (seen from the spline end: swing clockwise folded
 // -> in, fan counter-clockwise folded -> spread). Assumed: a bigger number turns an MG90S counter-clockwise from the
-// spline end. CHECK ON THE BENCH BEFORE MESHING (docs/wings-assembly.md, step 4); a wrong one: swap its two numbers.
+// spline end. CHECK ON THE BENCH BEFORE MESHING (README.md, "Wings: angles, limits and assembly"); a wrong one: swap
+// its two numbers.
 // Trim an end by editing its number; its hard limit moves with it.
 //
 // Swing: her 24T on her sector, 1:1, 157.5 deg folded to in, centred on 90 (whole degrees, 0.25 past each end).
@@ -185,7 +200,7 @@ constexpr int16_t WING_FAN_SPREAD_REACH_DEG = 76;
 constexpr int16_t WING_SWING_PAST_FOLDED_MAX_DEG = 3;  // the block nears the 24T: 2.79 mm at 3 deg past
 constexpr int16_t WING_SWING_PAST_IN_MAX_DEG = 0;      // the in end is a stop: the teeth run out 7.5 deg past
 constexpr int16_t WING_FAN_PAST_END_MAX_DEG = 0;       // the cam slot ends are hard stops, 1.0 deg past each end
-// The pose the gears are meshed at, and that `wings assemble` holds: every servo at its folded end.
+// The pose the gears are meshed at, and that the console's `wings assemble` holds: every servo at its folded end.
 
 static_assert(WING_FAN_SPREAD_REACH_DEG > 0 &&
                   WING_FAN_SPREAD_REACH_DEG <= (WING_FAN_FULL_DEG[0] > WING_FAN_FOLDED_DEG[0]
@@ -198,28 +213,28 @@ static_assert(WING_FAN_SPREAD_REACH_DEG <= (WING_FAN_FULL_DEG[1] > WING_FAN_FOLD
               "the fan's spread reach cannot pass its full travel");
 
 // The third eye: four DM-S0020 servos on the EYE_1..4 plugs. Every number here, where it comes from and how to change
-// it: docs/eye-orientation.md. It is mounted TURNED 90 DEG from the frame it was designed in (motors at the top): the
-// design's pitch turns it left/right, its yaw up/down, and its "upper" / "lower" lids close from the wearer's RIGHT /
+// it: README.md, "The third eye as worn". It is mounted TURNED 90 DEG from the frame it was designed in (motors at
+// the top): the design's pitch turns it left/right, its yaw up/down, and its "upper" / "lower" lids close from the wearer's RIGHT /
 // LEFT. The gaze channel sees left/right only, so only `look` follows gaze; the lids stay open while it may.
 // Every per-role array is in the order {look (left/right), tilt (up/down), right lid, left lid}; worn degrees count
 // from the centre: look + = toward the wearer's right, tilt + = up, lid + = opens.
 //
 // Which plug each role is on, EYE_n (EYE_1..4 = J22 pins 7, 8, 10, 12). No document records it: a default, to be
-// seen on the bench (docs/eye-orientation.md, "Bench check"). A wrong one: swap the two numbers.
+// seen on the bench (README.md, "The third eye as worn", "Bench check"). A wrong one: swap the two numbers.
 constexpr uint8_t EYE_ROLE_PLUG[4] = {1, 2, 3, 4};
 // The command each horn was fitted at (eye HANDOFF section 8): eye centred, lids open. Trim one by editing it; its
 // limits move with it.
 constexpr int16_t EYE_CENTRE_DEG[4] = {90, 90, 90, 90};
 // DIRECTION, per servo: +1 if a bigger number turns it the worn way (look right, tilt up, lid opens), -1 if the other.
-// Reasoned from the geometry, NOT measured; the two lids run opposite ways. CHECK ON THE BENCH (docs/eye-orientation.md,
-// "Bench check"); a wrong one: flip its sign, and its limits mirror about its centre with it.
+// Reasoned from the geometry, NOT measured; the two lids run opposite ways. CHECK ON THE BENCH (README.md, "The
+// third eye as worn", "Bench check"); a wrong one: flip its sign, and its limits mirror about its centre with it.
 constexpr int8_t EYE_SIGN[4] = {+1, -1, +1, -1};
 // Hard limits, in worn degrees from the centre. actuators.cpp clamps every eye move to them.
 constexpr int16_t EYE_LOOK_MAX_DEG = 22;           // pitch 68..112 (HANDOFF 8); the oak build is checked clear to 25
 constexpr int16_t EYE_TILT_MAX_DEG = 28;           // yaw 62..118 (HANDOFF 8); the rod's parts touch at 36
 constexpr int16_t EYE_LID_SHUT_DEG = 42;           // closing: 42 of the 45-deg travel, so the lids do not squeeze
 constexpr int16_t EYE_LID_PAST_OPEN_MAX_DEG = 3;   // opening past rest; the links meet the oak front at about 9 / 12
-// The poses (docs/eye-orientation.md, "Poses"). look(+-1) turns the eye EYE_LOOK_GAZE_DEG to either side.
+// The poses (README.md, "The third eye as worn", "Poses"). look(+-1) turns the eye EYE_LOOK_GAZE_DEG to either side.
 constexpr int16_t EYE_LOOK_GAZE_DEG = 22;
 // Each lid's opening whenever the eye may look sideways. 0 = rest, which already hides none of the iris out to 22 deg.
 constexpr int16_t EYE_LID_GAZE_OPEN_DEG = 0;
@@ -228,6 +243,8 @@ constexpr int16_t EYE_REVEAL_LOOK_DEG = 0;
 // Tilt up this much at full left to cancel the yaw linkage's dip there (3 does it); 0 = up/down held centred.
 constexpr int16_t EYE_LOOK_LEVEL_LEFT_DEG = 0;
 
+// Compile-time checks that the eye numbers above are self-consistent: a bad edit fails the build
+// instead of moving a servo past its stop.
 constexpr bool eye_plugs_ok(uint8_t i = 0, uint8_t seen = 0) {
   return i >= 4 ? seen == 0x1E
                 : (EYE_ROLE_PLUG[i] >= 1 && EYE_ROLE_PLUG[i] <= 4 && !(seen & (1u << EYE_ROLE_PLUG[i])) &&
@@ -261,7 +278,7 @@ constexpr uint32_t REVEAL_DWELL_MS = 20000;  // BENCH
 // So the reveal shows the card for REVEAL_DWELL_MS, closes the mechanism, and then puts
 // the claim up - which costs a second full refresh, about 33 s, and leaves the claim as
 // the resting screen rather than the card. The claim names the card at the top, so the
-// name is not lost. Without this a worn build shows a card and says nothing about where
+// name is not lost. Without this the crown build shows a card and says nothing about where
 // it came from: there is no console on that build to ask. graphics/cards/STYLE.md, 'The reveal's
 // two screens'.
 constexpr bool REVEAL_CLAIM_AFTER_CARD = true;

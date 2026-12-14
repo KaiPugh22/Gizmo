@@ -9,15 +9,19 @@
 //   Outputs: the card on the e-ink panel, the wings, fans and eye moved by servos, and
 //            one lit stone for the card's suit (actuators.cpp).
 //
-// HOW THE CODE IS SPLIT UP
-//   main.cpp        this file: the boot order, the state machine, the main loop
-//   reading.cpp     what happens inside each state of a reading
-//   actuators.cpp   which servo or stone is which, and when anything may move
-//   power.cpp       the 5 V supply: the actuator rail switch, sag and brownout guards
-//   crown_state.h         the states, and what each one allows (the "quiet rules")
-//   board_drivers   this board's parts: IMU, PCA9685 servo driver, panel, ADS1299
-//   config.h        every tunable number in one place
-//   console.cpp     the bench console - only in the debug build
+// HOW THE CODE IS SPLIT UP (src/, one folder per part of the crown)
+//   main.cpp            this file: the boot order, the state machine, the main loop
+//   crown_state.h       the states, and what each one allows (the "quiet rules")
+//   config.h            every tunable number in one place
+//   board_pins.h        the pin map, generated from the PCB's gpio_alloc.json
+//   reading/            what happens inside each state of a reading
+//   sensors/eeg         the ADS1299 EEG front end's settings (driver: lib/ads1299)
+//   sensors/imu         head movement from the LSM6DS3 IMU
+//   mechanism/          actuators: which servo or stone is which, and when anything may
+//                       move; pca9685: the servo driver chip and its boot-safety steps
+//   display/            the e-ink panel, and turning the chosen card into a drawing
+//   power/              the 5 V supply: the actuator rail switch, sag and brownout guards
+//   console/            the bench console - only in the debug build
 //
 // TWO BUILDS (platformio.ini)
 //   bc_eye        the crown that is worn. No USB; starts a reading by itself.
@@ -149,7 +153,7 @@ void home_mechanism() {
   wait_for_motion();
 
   // Then the eye - never at the same time as the wings: centred, lids open.
-  // docs/eye-orientation.md, "Poses".
+  // README.md, "The third eye as worn", "Poses".
   LOG("boot: homing the eye");
   actuators_eye_pose(actuators_eye_rest_pose(), g_state);
   wait_for_motion();
@@ -318,7 +322,7 @@ void setup() {
 // and the order below is the order things happen in.
 void loop() {
   // 1. Watch the supply and advance any servo moves. Wings held for assembly draw current
-  //    without moving, so they are judged like a move (docs/wings-assembly.md).
+  //    without moving, so they are judged like a move (README.md, "Wings: angles, limits and assembly").
   power_tick(g_state, actuators_motion_in_progress() || actuators_jog_active() ||
                           (actuators_wings_holding() && actuators_outputs_enabled()));
   actuators_tick();

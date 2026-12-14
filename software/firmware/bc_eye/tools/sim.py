@@ -11,7 +11,7 @@ record - config.yaml and dsp_cards.cpp remain the authority.
 The thresholds it runs on are the ones tools/calibrate.py saved (data/capture/
 calibration.json); the numbers further down are only what it falls back to without one. Its first
 twenty seconds double as the seat check, which picks the forehead channel and says
-whether this seat is the one the calibration was fitted on. docs/seat-check.md.
+whether this seat is the one the calibration was fitted on. README.md, "Calibration and the seat check".
 
 Eye closure uses the DC step of Bell's phenomenon, measured at AUC 0.981 on labelled
 data; blinks use a transient threshold. Neither uses alpha: the offline simulation puts
@@ -1020,7 +1020,7 @@ def main():
             # Mains out before anything is judged: the medians, the peak-to-peak, the
             # floor and the blink band all read c1/c2. The card still reads the samples
             # as they came, because its tables were measured on them and the filter
-            # would eat the 30-70 Hz it takes Wands from. docs/seat-check.md.
+            # would eat the 30-70 Hz it takes Wands from. README.md, "Calibration and the seat check".
             c1, tail1 = fitmod.demains(seg1, FS, tail1)
             c2, tail2 = fitmod.demains(seg2, FS, tail2)
 

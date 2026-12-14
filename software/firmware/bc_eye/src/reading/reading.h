@@ -1,7 +1,7 @@
 // The reading session: contact, baseline, reading, seal, reveal.
 //
-// A port of software/crown/session.py onto the board, driving crown_dsp. The five states and every
-// threshold in them come from config.yaml through dsp_params.h; what is added here is the
+// A port of software/crown/session.py onto the board, driving crown_dsp. The steps of a session
+// and every threshold in them come from config.yaml through dsp_params.h; what is added here is the
 // hardware's own order of events - the front end's settling time, the actuator rail
 // coming up only for the reveal, and the panel refreshing only once nothing is moving.
 //
@@ -15,6 +15,10 @@
 
 #include <crown_dsp.h>
 #include "crown_state.h"
+
+// A word on names: "state" in this file means the crown's CrownState (crown_state.h) - CONTACT,
+// BASELINE, READING, REVEAL. dsp::StateFeatures is something else: crown_dsp's summary of the
+// wearer's band powers during the READING state, which is what the card is chosen from.
 
 // What one step of a state reports back to the state machine in main.cpp.
 enum StepResult : uint8_t {
@@ -39,6 +43,9 @@ struct ReadingStatus {
   const char *failure = nullptr;  // why the last reading stopped early, if it did
 };
 
+// Purpose: set up the signal pipeline and the blink detector, once at boot.
+// Inputs: ADS_SAMPLE_RATE_HZ and the montage in config.h.  Outputs: true if a reading can run.
+//
 // Sets up the pipeline for the ADS1299's sample rate. False when there are no generated
 // filter coefficients for it, or the window does not fit the fixed buffers - both of
 // which would otherwise give plausible, wrong numbers.
@@ -99,9 +106,11 @@ void reading_stop(const char *why);
 // reading.
 bool reading_request_seal(const char *source);
 
+// The numbers above, for the console's `status`. Always valid; zeros before the first reading.
 const ReadingStatus &reading_status();
 
-// Null until the state that produces them.
+// What each stage produced, for the console to print: the wearer's baseline, the reading's
+// features, the chosen card and the most recent window. Null until the state that produces them.
 const dsp::BaselineStats *reading_baseline();
 const dsp::StateFeatures *reading_features();
 const dsp::Reading *reading_card();

@@ -1,3 +1,5 @@
+// This board's ADS1299 settings: the register table and the config struct built from it.
+// No logic runs here; see eeg.h for how it is used.
 #include "sensors/eeg.h"
 
 #include <SPI.h>

@@ -5,14 +5,14 @@ Two inputs, because no single capture carries both kinds of truth:
   eyecal-*.csv    from `blink_capture.py eyecal` - alternating OPEN/CLOSED blocks, all
                   eight channels, labelled by the voice cue the wearer followed. The only
                   ground truth for a CLOSURE. EVERY one on record is fitted together, not
-                  just the newest: docs/seat-check.md has the held-out numbers that say a
+                  just the newest: README.md, "Calibration and the seat check" has the held-out numbers that say a
                   one-capture fit does not survive the crown coming off and going back on.
 
   gazecal-*.csv   from `gazecal.py` - webcam-aligned, carrying eye aspect ratio (blink
                   truth) and iris position between the eye corners (gaze truth). Blinks
                   are fitted here and NOT from the eyecal blocks.
 
-docs/calibration.md has why each constant is placement-dependent, why the blink fit needs
+README.md, "Calibration and the seat check" has why each constant is placement-dependent, why the blink fit needs
 camera truth, how the scoring weights a miss against a false fire, and what each failure
 mode looked like when it was found. Read it before changing the grid or the scoring.
 
@@ -46,11 +46,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # the captures moved to data/capture; the tools kept writing beside themselves.
 CAPTURE = os.path.normpath(os.path.join(HERE, "..", "..", "..", "..", "data", "capture"))
 
-# UK mains. Everything the detectors judge has it taken out first: docs/seat-check.md,
+# UK mains. Everything the detectors judge has it taken out first: README.md, "Calibration and the seat check",
 # "Mains is taken out before anything is judged".
 MAINS_HZ = 50.0
 
-# The pooled closure fit. docs/seat-check.md, "One fit for every seat".
+# The pooled closure fit. README.md, "Calibration and the seat check", "One fit for every seat".
 POOL_MAX = 8            # newest usable captures that go in
 POOL_MIN_CATCH = 0.8    # a channel no setting can catch this share of is broken contact
 POOL_NEWEST_SLACK = 1.0 # what the pooled set may cost the newest capture: one miss
@@ -527,7 +527,7 @@ def fit_closure_pooled(paths, verbose=True):
 
     The same scoring as fit_closure, summed over every usable forehead channel of every
     capture at every chunk alignment, and again the middle of the whole winning region.
-    docs/seat-check.md, "One fit for every seat", has the held-out numbers behind it.
+    README.md, "Calibration and the seat check", "One fit for every seat", has the held-out numbers behind it.
 
     Returns (values, report). The hold stays at the wearer's 3 s and is not searched.
     """
